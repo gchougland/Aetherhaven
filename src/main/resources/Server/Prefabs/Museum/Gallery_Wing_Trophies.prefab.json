@@ -429,7 +429,7 @@
       "x": 10,
       "y": 0,
       "z": 4,
-      "name": "Wood_Redwood_Planks"
+      "name": "Wood_Lightwood_Planks"
     },
     {
       "x": 11,
@@ -513,13 +513,13 @@
       "x": 9,
       "y": 0,
       "z": 5,
-      "name": "Wood_Goldenwood_Decorative"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 10,
       "y": 0,
       "z": 5,
-      "name": "Wood_Redwood_Planks"
+      "name": "Wood_Lightwood_Planks"
     },
     {
       "x": 11,
@@ -603,7 +603,7 @@
       "x": 9,
       "y": 0,
       "z": 6,
-      "name": "Wood_Goldenwood_Decorative"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 10,
@@ -693,13 +693,13 @@
       "x": 9,
       "y": 0,
       "z": 7,
-      "name": "Wood_Goldenwood_Decorative"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 10,
       "y": 0,
       "z": 7,
-      "name": "Wood_Redwood_Planks"
+      "name": "Wood_Lightwood_Planks"
     },
     {
       "x": 11,
@@ -789,7 +789,7 @@
       "x": 10,
       "y": 0,
       "z": 8,
-      "name": "Wood_Redwood_Planks"
+      "name": "Wood_Lightwood_Planks"
     },
     {
       "x": 11,
@@ -1272,6 +1272,24 @@
       "name": "Wood_Redwood_Planks"
     },
     {
+      "x": 4,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 14,
       "y": 1,
       "z": 1,
@@ -1296,6 +1314,12 @@
       "name": "Wood_Redwood_Planks"
     },
     {
+      "x": 10,
+      "y": 1,
+      "z": 3,
+      "name": "Wood_Redwood_Decorative"
+    },
+    {
       "x": 14,
       "y": 1,
       "z": 3,
@@ -1308,6 +1332,12 @@
       "name": "Wood_Goldenwood_Decorative"
     },
     {
+      "x": 11,
+      "y": 1,
+      "z": 4,
+      "name": "Wood_Goldenwood_Decorative"
+    },
+    {
       "x": 12,
       "y": 1,
       "z": 4,
@@ -1326,6 +1356,19 @@
       "name": "Wood_Redwood_Planks"
     },
     {
+      "x": 10,
+      "y": 1,
+      "z": 5,
+      "name": "Wood_Redwood_Stairs",
+      "rotation": 3
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 5,
+      "name": "Wood_Goldenwood_Decorative"
+    },
+    {
       "x": 12,
       "y": 1,
       "z": 5,
@@ -1335,7 +1378,7 @@
       "x": 13,
       "y": 1,
       "z": 5,
-      "name": "Wood_Goldenwood_Decorative"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 14,
@@ -1350,6 +1393,19 @@
       "name": "Wood_Redwood_Beam"
     },
     {
+      "x": 10,
+      "y": 1,
+      "z": 6,
+      "name": "Wood_Redwood_Stairs",
+      "rotation": 3
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 6,
+      "name": "Wood_Goldenwood_Decorative"
+    },
+    {
       "x": 12,
       "y": 1,
       "z": 6,
@@ -1359,7 +1415,7 @@
       "x": 13,
       "y": 1,
       "z": 6,
-      "name": "Wood_Goldenwood_Decorative"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 14,
@@ -1368,6 +1424,19 @@
       "name": "Wood_Redwood_Planks"
     },
     {
+      "x": 10,
+      "y": 1,
+      "z": 7,
+      "name": "Wood_Redwood_Stairs",
+      "rotation": 3
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 7,
+      "name": "Wood_Goldenwood_Decorative"
+    },
+    {
       "x": 12,
       "y": 1,
       "z": 7,
@@ -1377,7 +1446,7 @@
       "x": 13,
       "y": 1,
       "z": 7,
-      "name": "Wood_Goldenwood_Decorative"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 14,
@@ -1387,6 +1456,12 @@
     },
     {
       "x": 0,
+      "y": 1,
+      "z": 8,
+      "name": "Wood_Goldenwood_Decorative"
+    },
+    {
+      "x": 11,
       "y": 1,
       "z": 8,
       "name": "Wood_Goldenwood_Decorative"
@@ -1416,6 +1491,12 @@
       "name": "Wood_Redwood_Planks"
     },
     {
+      "x": 10,
+      "y": 1,
+      "z": 9,
+      "name": "Wood_Redwood_Decorative"
+    },
+    {
       "x": 14,
       "y": 1,
       "z": 9,
@@ -1435,6 +1516,24 @@
     },
     {
       "x": 0,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
+      "x": 10,
       "y": 1,
       "z": 11,
       "name": "Wood_Redwood_Planks"
@@ -1645,6 +1744,12 @@
       "filler": 1
     },
     {
+      "x": 4,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 5,
       "y": 2,
       "z": 1,
@@ -1658,6 +1763,12 @@
       "filler": 1
     },
     {
+      "x": 7,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 8,
       "y": 2,
       "z": 1,
@@ -1669,6 +1780,12 @@
       "z": 1,
       "name": "Aetherhaven_Museum_Trophy_Shelf",
       "filler": 1
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 11,
@@ -1703,6 +1820,12 @@
     },
     {
       "x": 0,
+      "y": 2,
+      "z": 3,
+      "name": "Wood_Redwood_Decorative"
+    },
+    {
+      "x": 10,
       "y": 2,
       "z": 3,
       "name": "Wood_Redwood_Decorative"
@@ -1796,6 +1919,12 @@
       "name": "Wood_Redwood_Decorative"
     },
     {
+      "x": 10,
+      "y": 2,
+      "z": 9,
+      "name": "Wood_Redwood_Decorative"
+    },
+    {
       "x": 14,
       "y": 2,
       "z": 9,
@@ -1835,6 +1964,12 @@
       "rotation": 2
     },
     {
+      "x": 4,
+      "y": 2,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 5,
       "y": 2,
       "z": 11,
@@ -1850,6 +1985,12 @@
       "rotation": 2
     },
     {
+      "x": 7,
+      "y": 2,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 8,
       "y": 2,
       "z": 11,
@@ -1863,6 +2004,12 @@
       "z": 11,
       "name": "Aetherhaven_Museum_Trophy_Shelf",
       "rotation": 2
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 11,
@@ -2086,6 +2233,12 @@
       "filler": 1025
     },
     {
+      "x": 4,
+      "y": 3,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 5,
       "y": 3,
       "z": 1,
@@ -2100,6 +2253,12 @@
       "filler": 1025
     },
     {
+      "x": 7,
+      "y": 3,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 8,
       "y": 3,
       "z": 1,
@@ -2112,6 +2271,12 @@
       "z": 1,
       "name": "Aetherhaven_Museum_Trophy_Shelf",
       "filler": 1025
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 11,
@@ -2150,6 +2315,12 @@
       "y": 3,
       "z": 3,
       "name": "Wood_Goldenwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 3,
+      "name": "Wood_Redwood_Decorative"
     },
     {
       "x": 14,
@@ -2228,6 +2399,12 @@
       "name": "Wood_Goldenwood_Planks"
     },
     {
+      "x": 10,
+      "y": 3,
+      "z": 9,
+      "name": "Wood_Redwood_Decorative"
+    },
+    {
       "x": 14,
       "y": 3,
       "z": 9,
@@ -2268,6 +2445,12 @@
       "filler": 1024
     },
     {
+      "x": 4,
+      "y": 3,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 5,
       "y": 3,
       "z": 11,
@@ -2284,6 +2467,12 @@
       "filler": 1024
     },
     {
+      "x": 7,
+      "y": 3,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 8,
       "y": 3,
       "z": 11,
@@ -2298,6 +2487,12 @@
       "name": "Aetherhaven_Museum_Trophy_Shelf",
       "rotation": 2,
       "filler": 1024
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 11,
@@ -2508,6 +2703,24 @@
       "name": "Wood_Goldenwood_Planks"
     },
     {
+      "x": 4,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 1,
@@ -2532,6 +2745,12 @@
       "name": "Wood_Goldenwood_Planks"
     },
     {
+      "x": 10,
+      "y": 4,
+      "z": 3,
+      "name": "Wood_Redwood_Decorative"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 3,
@@ -2544,6 +2763,12 @@
       "name": "Wood_Goldenwood_Decorative"
     },
     {
+      "x": 10,
+      "y": 4,
+      "z": 4,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 4,
@@ -2556,24 +2781,6 @@
       "name": "Wood_Goldenwood_Decorative"
     },
     {
-      "x": 6,
-      "y": 4,
-      "z": 5,
-      "name": "Cloth_Block_Wool_Green"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 5,
-      "name": "Cloth_Block_Wool_Blue"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 5,
-      "name": "Cloth_Block_Wool_Yellow"
-    },
-    {
       "x": 14,
       "y": 4,
       "z": 5,
@@ -2584,12 +2791,6 @@
       "y": 4,
       "z": 6,
       "name": "Wood_Goldenwood_Decorative"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 6,
-      "name": "Cloth_Block_Wool_Yellow"
     },
     {
       "x": 7,
@@ -2598,12 +2799,6 @@
       "name": "Wood_Redwood_Beam"
     },
     {
-      "x": 8,
-      "y": 4,
-      "z": 6,
-      "name": "Cloth_Block_Wool_Green"
-    },
-    {
       "x": 14,
       "y": 4,
       "z": 6,
@@ -2614,24 +2809,6 @@
       "y": 4,
       "z": 7,
       "name": "Wood_Goldenwood_Decorative"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 7,
-      "name": "Cloth_Block_Wool_Green"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 7,
-      "name": "Cloth_Block_Wool_Blue"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 7,
-      "name": "Cloth_Block_Wool_Yellow"
     },
     {
       "x": 14,
@@ -2646,6 +2823,12 @@
       "name": "Wood_Goldenwood_Decorative"
     },
     {
+      "x": 10,
+      "y": 4,
+      "z": 8,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 8,
@@ -2656,6 +2839,12 @@
       "y": 4,
       "z": 9,
       "name": "Wood_Goldenwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 9,
+      "name": "Wood_Redwood_Decorative"
     },
     {
       "x": 14,
@@ -2680,6 +2869,24 @@
       "y": 4,
       "z": 11,
       "name": "Wood_Goldenwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 14,
@@ -2886,14 +3093,21 @@
       "name": "Wood_Redwood_Ornate"
     },
     {
-      "x": 3,
+      "x": 2,
       "y": 5,
       "z": 2,
       "name": "Deco_Lantern_Ceiling",
       "support": 15
     },
     {
-      "x": 7,
+      "x": 5,
+      "y": 5,
+      "z": 2,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 8,
       "y": 5,
       "z": 2,
       "name": "Deco_Lantern_Ceiling",
@@ -2919,6 +3133,12 @@
       "name": "Wood_Redwood_Ornate"
     },
     {
+      "x": 10,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Redwood_Decorative"
+    },
+    {
       "x": 14,
       "y": 5,
       "z": 3,
@@ -2931,13 +3151,50 @@
       "name": "Wood_Redwood_Ornate"
     },
     {
-      "x": 14,
+      "x": 10,
       "y": 5,
       "z": 4,
       "name": "Wood_Redwood_Ornate"
     },
     {
+      "x": 12,
+      "y": 5,
+      "z": 4,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 4,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
       "x": 0,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Redwood_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 5,
+      "name": "Cloth_Block_Wool_Green"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 5,
+      "name": "Cloth_Block_Wool_Blue"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 5,
+      "name": "Cloth_Block_Wool_Yellow"
+    },
+    {
+      "x": 10,
       "y": 5,
       "z": 5,
       "name": "Wood_Redwood_Ornate"
@@ -2946,7 +3203,7 @@
       "x": 14,
       "y": 5,
       "z": 5,
-      "name": "Wood_Redwood_Ornate"
+      "name": "Cloth_Block_Wool_Red"
     },
     {
       "x": 0,
@@ -2955,21 +3212,31 @@
       "name": "Wood_Redwood_Ornate"
     },
     {
-      "x": 3,
+      "x": 6,
       "y": 5,
       "z": 6,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Cloth_Block_Wool_Yellow"
     },
     {
       "x": 7,
       "y": 5,
       "z": 6,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Redwood_Beam"
     },
     {
-      "x": 11,
+      "x": 8,
+      "y": 5,
+      "z": 6,
+      "name": "Cloth_Block_Wool_Green"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Redwood_Ornate"
+    },
+    {
+      "x": 12,
       "y": 5,
       "z": 6,
       "name": "Deco_Lantern_Ceiling",
@@ -2979,7 +3246,7 @@
       "x": 14,
       "y": 5,
       "z": 6,
-      "name": "Wood_Redwood_Ornate"
+      "name": "Cloth_Block_Wool_Red"
     },
     {
       "x": 0,
@@ -2988,10 +3255,34 @@
       "name": "Wood_Redwood_Ornate"
     },
     {
-      "x": 14,
+      "x": 6,
+      "y": 5,
+      "z": 7,
+      "name": "Cloth_Block_Wool_Green"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 7,
+      "name": "Cloth_Block_Wool_Blue"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 7,
+      "name": "Cloth_Block_Wool_Yellow"
+    },
+    {
+      "x": 10,
       "y": 5,
       "z": 7,
       "name": "Wood_Redwood_Ornate"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 7,
+      "name": "Cloth_Block_Wool_Red"
     },
     {
       "x": 0,
@@ -3000,16 +3291,35 @@
       "name": "Wood_Redwood_Ornate"
     },
     {
-      "x": 14,
+      "x": 10,
       "y": 5,
       "z": 8,
       "name": "Wood_Redwood_Ornate"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 8,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 8,
+      "name": "Cloth_Block_Wool_Red"
     },
     {
       "x": 0,
       "y": 5,
       "z": 9,
       "name": "Wood_Redwood_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Redwood_Decorative"
     },
     {
       "x": 14,
@@ -3024,14 +3334,21 @@
       "name": "Wood_Redwood_Ornate"
     },
     {
-      "x": 3,
+      "x": 2,
       "y": 5,
       "z": 10,
       "name": "Deco_Lantern_Ceiling",
       "support": 15
     },
     {
-      "x": 7,
+      "x": 5,
+      "y": 5,
+      "z": 10,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 8,
       "y": 5,
       "z": 10,
       "name": "Deco_Lantern_Ceiling",
@@ -3538,54 +3855,6 @@
       "name": "Wood_Goldenwood_Planks"
     },
     {
-      "x": 2,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
       "x": 10,
       "y": 6,
       "z": 4,
@@ -3628,52 +3897,18 @@
       "name": "Wood_Goldenwood_Planks"
     },
     {
-      "x": 2,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
       "x": 4,
       "y": 6,
       "z": 5,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Goldenwood_Planks"
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 8,
       "y": 6,
       "z": 5,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Goldenwood_Planks"
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 10,
@@ -3713,54 +3948,6 @@
     },
     {
       "x": 1,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 9,
       "y": 6,
       "z": 6,
       "name": "Wood_Goldenwood_Planks"
@@ -3808,52 +3995,18 @@
       "name": "Wood_Goldenwood_Planks"
     },
     {
-      "x": 2,
-      "y": 6,
-      "z": 7,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 7,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
       "x": 4,
       "y": 6,
       "z": 7,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 7,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 7,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 7,
-      "name": "Wood_Goldenwood_Planks"
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 8,
       "y": 6,
       "z": 7,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 7,
-      "name": "Wood_Goldenwood_Planks"
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 10,
@@ -3893,54 +4046,6 @@
     },
     {
       "x": 1,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Goldenwood_Planks"
-    },
-    {
-      "x": 9,
       "y": 6,
       "z": 8,
       "name": "Wood_Goldenwood_Planks"

@@ -91,7 +91,7 @@ class MuseumGalleryLayoutTest {
     @Test
     void everyWingFileHasARoomAndEveryRoomHasABannerByItsDoorway() throws Exception {
         JsonObject interior = json(INTERIOR + "interior.json");
-        assertEquals(2, interior.get("layoutVersion").getAsInt());
+        assertEquals(3, interior.get("layoutVersion").getAsInt());
         Map<String, JsonObject> world = interiorBlocks();
         Set<String> wings = new HashSet<>();
         for (JsonElement m : interior.getAsJsonArray("modules")) {
@@ -172,18 +172,29 @@ class MuseumGalleryLayoutTest {
                 queue.add(n);
             }
         }
-        // walking: floor level only, feet and head free, a full cube underfoot
+        // walking: rooms now have stages, decks and daises, so the walk is in three dimensions. Feet and head free and
+        // not in water, a full cube, a stair or a half slab underfoot; one block up or down per step, and a step up
+        // needs head room over the cell it starts from.
+        Set<String> water = interiorFluids();
         Set<String> walked = new HashSet<>();
         ArrayDeque<int[]> walk = new ArrayDeque<>();
-        walk.add(new int[] {start[0], start[2]});
-        walked.add(start[0] + "," + start[2]);
+        walk.add(start.clone());
+        walked.add(start[0] + "," + start[1] + "," + start[2]);
         while (!walk.isEmpty()) {
             int[] c = walk.poll();
             for (int[] s : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
-                int x = c[0] + s[0], z = c[1] + s[1];
-                if (walked.contains(x + "," + z) || !standable(world, x, z)) continue;
-                walked.add(x + "," + z);
-                walk.add(new int[] {x, z});
+                for (int dy = -1; dy <= 1; dy++) {
+                    int x = c[0] + s[0], y = c[1] + dy, z = c[2] + s[1];
+                    String k = x + "," + y + "," + z;
+                    if (walked.contains(k) || !standable(world, water, x, y, z)) continue;
+                    if (dy > 0 && world.containsKey(c[0] + "," + (c[1] + 2) + "," + c[2])) continue;
+                    if (dy < 0 && world.containsKey(x + "," + (y + 2) + "," + z)) continue;
+                    // a change of level is a step only where the higher cell stands on a stair or half slab; a full
+                    // block ledge would be a jump (onto a stage) or a drop (off a deck)
+                    if (dy != 0 && !onStep(world, dy > 0 ? x : c[0], Math.max(y, c[1]), dy > 0 ? z : c[2])) continue;
+                    walked.add(k);
+                    walk.add(new int[] {x, y, z});
+                }
             }
         }
         Map<String, JsonArray> fittings = new HashMap<>();
@@ -200,25 +211,79 @@ class MuseumGalleryLayoutTest {
             assertTrue(reached > 0, wingId + " has no slots");
         }
         for (Map.Entry<String, JsonArray> f : fittings.entrySet()) {
-            int x = f.getValue().get(0).getAsInt(), z = f.getValue().get(2).getAsInt();
+            int x = f.getValue().get(0).getAsInt(), y = f.getValue().get(1).getAsInt(), z = f.getValue().get(2).getAsInt();
             boolean beside = false;
-            for (int[] s : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
-                beside |= walked.contains((x + s[0]) + "," + (z + s[1]));
-                // the Relics wing ropes off its centre row: standing at the rope, one cell further, still counts
-                JsonObject between = world.get((x + s[0]) + "," + FEET_Y + "," + (z + s[1]));
-                boolean rope = between != null && "Aetherhaven_Museum_Rope_Post".equals(between.get("name").getAsString());
-                beside |= rope && walked.contains((x + 2 * s[0]) + "," + (z + 2 * s[1]));
+            // a visitor stands level with the display or one below it (a wall mount or tank hangs at head height)
+            for (int feet = y - 1; feet <= y; feet++) {
+                for (int[] s : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    beside |= walked.contains((x + s[0]) + "," + feet + "," + (z + s[1]));
+                    // a roped-off row: standing at the rope, one cell further, still counts
+                    JsonObject between = world.get((x + s[0]) + "," + feet + "," + (z + s[1]));
+                    boolean rope = between != null && between.get("name").getAsString().startsWith("Aetherhaven_Museum_Rope_Post");
+                    beside |= rope && walked.contains((x + 2 * s[0]) + "," + feet + "," + (z + 2 * s[1]));
+                }
             }
             assertTrue(beside, "nowhere to stand beside " + f.getKey() + " at " + key(f.getValue()));
         }
     }
 
+    /** Every rope run is finished with an end post at both ends: a plain post has a rope post either side of it along x. */
+    @Test
+    void everyRopeRunEndsInEndPosts() throws Exception {
+        Map<String, JsonObject> world = interiorBlocks();
+        int plain = 0, ends = 0;
+        for (Map.Entry<String, JsonObject> e : world.entrySet()) {
+            String name = e.getValue().get("name").getAsString();
+            if (name.equals("Aetherhaven_Museum_Rope_Post_End")) ends++;
+            if (!name.equals("Aetherhaven_Museum_Rope_Post")) continue;
+            plain++;
+            int[] c = parse(e.getKey());
+            for (int dx : new int[] {-1, 1}) {
+                JsonObject n = world.get((c[0] + dx) + "," + c[1] + "," + c[2]);
+                assertTrue(n != null && n.get("name").getAsString().startsWith("Aetherhaven_Museum_Rope_Post"),
+                    "a rope post at " + e.getKey() + " carries its rope into nothing on " + (dx < 0 ? "the west" : "the east"));
+            }
+        }
+        assertTrue(plain > 0, "no rope runs found");
+        assertEquals(0, ends % 2, "a rope run with one end post");
+    }
+
     /** The cell behind a wall piece, by its yaw: a piece facing south (yaw 0) has its back to the north. */
     private static final int[][] BACK = {{0, -1}, {-1, 0}, {0, 1}, {1, 0}};
 
-    private static boolean standable(Map<String, JsonObject> world, int x, int z) {
-        return !world.containsKey(x + "," + FEET_Y + "," + z) && !world.containsKey(x + "," + (FEET_Y + 1) + "," + z)
-            && fullCube(world.get(x + "," + (FEET_Y - 1) + "," + z));
+    private static boolean standable(Map<String, JsonObject> world, Set<String> water, int x, int y, int z) {
+        String feet = x + "," + y + "," + z;
+        if (world.containsKey(feet) || water.contains(feet) || world.containsKey(x + "," + (y + 1) + "," + z)) return false;
+        JsonObject floor = world.get(x + "," + (y - 1) + "," + z);
+        if (fullCube(floor)) return true;
+        if (floor == null) return false;
+        String name = floor.get("name").getAsString();
+        return name.contains("Stairs") || name.endsWith("_Half");
+    }
+
+    private static boolean onStep(Map<String, JsonObject> world, int x, int feetY, int z) {
+        JsonObject floor = world.get(x + "," + (feetY - 1) + "," + z);
+        if (floor == null) return false;
+        String name = floor.get("name").getAsString();
+        return name.contains("Stairs") || name.endsWith("_Half");
+    }
+
+    /** Every fluid cell of every module, in interior coordinates. Nobody stands in water. */
+    private static Set<String> interiorFluids() throws Exception {
+        JsonObject interior = json(INTERIOR + "interior.json");
+        Set<String> out = new HashSet<>();
+        for (JsonElement m : interior.getAsJsonArray("modules")) {
+            JsonObject module = m.getAsJsonObject();
+            JsonArray at = module.getAsJsonArray("at");
+            JsonObject prefab = json("Server/Prefabs/" + module.get("prefab").getAsString());
+            if (!prefab.has("fluids")) continue;
+            for (JsonElement f : prefab.getAsJsonArray("fluids")) {
+                JsonObject fluid = f.getAsJsonObject();
+                out.add((fluid.get("x").getAsInt() + at.get(0).getAsInt()) + "," + (fluid.get("y").getAsInt() + at.get(1).getAsInt())
+                    + "," + (fluid.get("z").getAsInt() + at.get(2).getAsInt()));
+            }
+        }
+        return out;
     }
 
     private static boolean fullCube(JsonObject block) {

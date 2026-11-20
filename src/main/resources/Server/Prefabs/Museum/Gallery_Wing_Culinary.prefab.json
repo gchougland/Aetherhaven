@@ -1301,8 +1301,13 @@
       "x": 1,
       "y": 1,
       "z": 2,
-      "name": "Deco_Bucket",
-      "support": 15
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 3,
@@ -1342,7 +1347,7 @@
       "x": 0,
       "y": 1,
       "z": 3,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1360,7 +1365,7 @@
       "x": 0,
       "y": 1,
       "z": 4,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1378,7 +1383,7 @@
       "x": 0,
       "y": 1,
       "z": 5,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1390,7 +1395,7 @@
       "x": 0,
       "y": 1,
       "z": 6,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1426,7 +1431,7 @@
       "x": 0,
       "y": 1,
       "z": 7,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1438,7 +1443,7 @@
       "x": 0,
       "y": 1,
       "z": 8,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1456,7 +1461,7 @@
       "x": 0,
       "y": 1,
       "z": 9,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1480,8 +1485,13 @@
       "x": 1,
       "y": 1,
       "z": 10,
-      "name": "Furniture_Village_Pot",
-      "support": 15
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 10,
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 3,
@@ -1746,6 +1756,18 @@
       "name": "Soil_Clay_Brick"
     },
     {
+      "x": 1,
+      "y": 2,
+      "z": 2,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 2,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 3,
       "y": 2,
       "z": 2,
@@ -1779,7 +1801,7 @@
       "x": 0,
       "y": 2,
       "z": 3,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1798,7 +1820,7 @@
       "x": 0,
       "y": 2,
       "z": 4,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1824,20 +1846,13 @@
       "x": 0,
       "y": 2,
       "z": 5,
-      "name": "Soil_Clay_Brick"
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "z": 5,
-      "name": "Deco_Plate",
-      "support": 15
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 0,
       "y": 2,
       "z": 6,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1850,19 +1865,13 @@
       "x": 0,
       "y": 2,
       "z": 7,
-      "name": "Soil_Clay_Brick"
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "z": 7,
-      "name": "Deco_Tankard"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 0,
       "y": 2,
       "z": 8,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1888,7 +1897,7 @@
       "x": 0,
       "y": 2,
       "z": 9,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 1,
@@ -1910,6 +1919,18 @@
       "name": "Soil_Clay_Brick"
     },
     {
+      "x": 1,
+      "y": 2,
+      "z": 10,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 10,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 3,
       "y": 2,
       "z": 10,
@@ -2151,6 +2172,18 @@
       "y": 3,
       "z": 2,
       "name": "Rock_Chalk_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 2,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 2,
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -2162,7 +2195,7 @@
       "x": 0,
       "y": 3,
       "z": 3,
-      "name": "Rock_Chalk_Brick_Smooth"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 14,
@@ -2174,7 +2207,7 @@
       "x": 0,
       "y": 3,
       "z": 4,
-      "name": "Rock_Chalk_Brick_Smooth"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 13,
@@ -2194,25 +2227,25 @@
       "x": 0,
       "y": 3,
       "z": 5,
-      "name": "Rock_Chalk_Brick_Smooth"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 0,
       "y": 3,
       "z": 6,
-      "name": "Rock_Chalk_Brick_Smooth"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 0,
       "y": 3,
       "z": 7,
-      "name": "Rock_Chalk_Brick_Smooth"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 0,
       "y": 3,
       "z": 8,
-      "name": "Rock_Chalk_Brick_Smooth"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 13,
@@ -2232,7 +2265,7 @@
       "x": 0,
       "y": 3,
       "z": 9,
-      "name": "Rock_Chalk_Brick_Smooth"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 14,
@@ -2245,6 +2278,18 @@
       "y": 3,
       "z": 10,
       "name": "Rock_Chalk_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 10,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 10,
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -2451,6 +2496,20 @@
       "name": "Rock_Chalk_Brick_Smooth"
     },
     {
+      "x": 4,
+      "y": 4,
+      "z": 1,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 1,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 1,
@@ -2463,6 +2522,95 @@
       "name": "Rock_Chalk_Brick_Smooth"
     },
     {
+      "x": 1,
+      "y": 4,
+      "z": 2,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 2,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 2,
@@ -2481,6 +2629,12 @@
       "name": "Soil_Clay_Brick"
     },
     {
+      "x": 2,
+      "y": 4,
+      "z": 3,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 3,
@@ -2499,6 +2653,33 @@
       "name": "Soil_Clay_Brick"
     },
     {
+      "x": 2,
+      "y": 4,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 4,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 4,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 4,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 4,
@@ -2517,6 +2698,12 @@
       "name": "Soil_Clay_Brick"
     },
     {
+      "x": 2,
+      "y": 4,
+      "z": 5,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 5,
@@ -2535,6 +2722,89 @@
       "name": "Soil_Clay_Brick"
     },
     {
+      "x": 2,
+      "y": 4,
+      "z": 6,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 6,
@@ -2553,6 +2823,12 @@
       "name": "Soil_Clay_Brick"
     },
     {
+      "x": 2,
+      "y": 4,
+      "z": 7,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 7,
@@ -2571,6 +2847,33 @@
       "name": "Soil_Clay_Brick"
     },
     {
+      "x": 2,
+      "y": 4,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 8,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 8,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 8,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 8,
@@ -2589,6 +2892,12 @@
       "name": "Soil_Clay_Brick"
     },
     {
+      "x": 2,
+      "y": 4,
+      "z": 9,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 9,
@@ -2601,6 +2910,95 @@
       "name": "Rock_Chalk_Brick_Smooth"
     },
     {
+      "x": 1,
+      "y": 4,
+      "z": 10,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 10,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 10,
@@ -2611,6 +3009,20 @@
       "y": 4,
       "z": 11,
       "name": "Rock_Chalk_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 11,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 11,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 14,
@@ -2805,6 +3217,84 @@
       "name": "Wood_Softwood_Ornate"
     },
     {
+      "x": 1,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
       "x": 14,
       "y": 5,
       "z": 1,
@@ -2817,25 +3307,82 @@
       "name": "Wood_Softwood_Ornate"
     },
     {
+      "x": 1,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
       "x": 3,
       "y": 5,
       "z": 2,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 7,
       "y": 5,
       "z": 2,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 11,
       "y": 5,
       "z": 2,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,
@@ -2853,7 +3400,79 @@
       "x": 1,
       "y": 5,
       "z": 3,
-      "name": "Soil_Clay_Brick"
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,
@@ -2871,7 +3490,79 @@
       "x": 1,
       "y": 5,
       "z": 4,
-      "name": "Soil_Clay_Brick"
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,
@@ -2889,7 +3580,79 @@
       "x": 1,
       "y": 5,
       "z": 5,
-      "name": "Soil_Clay_Brick"
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,
@@ -2907,28 +3670,79 @@
       "x": 1,
       "y": 5,
       "z": 6,
-      "name": "Soil_Clay_Brick"
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 3,
       "y": 5,
       "z": 6,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 7,
       "y": 5,
       "z": 6,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 11,
       "y": 5,
       "z": 6,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,
@@ -2946,7 +3760,79 @@
       "x": 1,
       "y": 5,
       "z": 7,
-      "name": "Soil_Clay_Brick"
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,
@@ -2964,7 +3850,79 @@
       "x": 1,
       "y": 5,
       "z": 8,
-      "name": "Soil_Clay_Brick"
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,
@@ -2982,7 +3940,79 @@
       "x": 1,
       "y": 5,
       "z": 9,
-      "name": "Soil_Clay_Brick"
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,
@@ -2995,27 +4025,84 @@
       "y": 5,
       "z": 10,
       "name": "Wood_Softwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 3,
       "y": 5,
       "z": 10,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 7,
       "y": 5,
       "z": 10,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 11,
       "y": 5,
       "z": 10,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,
@@ -3028,6 +4115,84 @@
       "y": 5,
       "z": 11,
       "name": "Wood_Softwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 14,

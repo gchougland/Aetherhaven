@@ -3,7 +3,7 @@
   "slots": [
     {
       "itemId": "Ingredient_Hide_Light",
-      "cell": [-6, 2, -51],
+      "cell": [-7, 2, -51],
       "kind": "wall",
       "facing": "south"
     },
@@ -15,19 +15,19 @@
     },
     {
       "itemId": "Ingredient_Hide_Heavy",
-      "cell": [0, 2, -51],
+      "cell": [1, 2, -51],
       "kind": "wall",
       "facing": "south"
     },
     {
       "itemId": "Ingredient_Hide_Soft",
-      "cell": [-6, 2, -41],
+      "cell": [-7, 2, -41],
       "kind": "wall",
       "facing": "north"
     },
     {
       "itemId": "Ingredient_Hide_Scaled",
-      "cell": [0, 2, -41],
+      "cell": [1, 2, -41],
       "kind": "wall",
       "facing": "north"
     },

@@ -267,7 +267,7 @@
       "x": 13,
       "y": 0,
       "z": 2,
-      "name": "Rock_Basalt_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 14,
@@ -351,13 +351,13 @@
       "x": 12,
       "y": 0,
       "z": 3,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 13,
       "y": 0,
       "z": 3,
-      "name": "Rock_Basalt_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 14,
@@ -1272,10 +1272,22 @@
       "name": "Rock_Basalt_Brick"
     },
     {
+      "x": 11,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Basalt_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Basalt_Brick_Smooth"
+    },
+    {
       "x": 13,
       "y": 1,
       "z": 1,
-      "name": "Deco_Iron_Stack"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 14,
@@ -1304,6 +1316,12 @@
       "support": 15
     },
     {
+      "x": 11,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Basalt_Brick_Smooth"
+    },
+    {
       "x": 14,
       "y": 1,
       "z": 2,
@@ -1314,6 +1332,12 @@
       "y": 1,
       "z": 3,
       "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 3,
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 14,
@@ -1328,10 +1352,16 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
+      "x": 12,
+      "y": 1,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 13,
       "y": 1,
       "z": 4,
-      "name": "Deco_Iron_Stack"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -1432,10 +1462,16 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
+      "x": 12,
+      "y": 1,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 13,
       "y": 1,
       "z": 8,
-      "name": "Deco_Iron_Stack"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -1488,12 +1524,6 @@
       "y": 1,
       "z": 11,
       "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 13,
-      "y": 1,
-      "z": 11,
-      "name": "Deco_Iron_Stack"
     },
     {
       "x": 14,
@@ -1763,6 +1793,18 @@
       "z": 4,
       "name": "Aetherhaven_Museum_Banner_Furled",
       "rotation": 1
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -1857,6 +1899,18 @@
       "rotation": 1
     },
     {
+      "x": 12,
+      "y": 2,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 14,
       "y": 2,
       "z": 8,
@@ -2043,19 +2097,19 @@
       "x": 2,
       "y": 3,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 3,
       "y": 3,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 4,
       "y": 3,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 5,
@@ -2067,19 +2121,19 @@
       "x": 6,
       "y": 3,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 7,
       "y": 3,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 8,
       "y": 3,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 9,
@@ -2091,19 +2145,19 @@
       "x": 10,
       "y": 3,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 11,
       "y": 3,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 12,
       "y": 3,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 13,
@@ -2168,6 +2222,18 @@
       "filler": 1024
     },
     {
+      "x": 12,
+      "y": 3,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 14,
       "y": 3,
       "z": 4,
@@ -2224,6 +2290,18 @@
       "filler": 1024
     },
     {
+      "x": 12,
+      "y": 3,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 14,
       "y": 3,
       "z": 8,
@@ -2281,19 +2359,19 @@
       "x": 2,
       "y": 3,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 3,
       "y": 3,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 4,
       "y": 3,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 5,
@@ -2305,19 +2383,19 @@
       "x": 6,
       "y": 3,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 7,
       "y": 3,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 8,
       "y": 3,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 9,
@@ -2329,19 +2407,19 @@
       "x": 10,
       "y": 3,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 11,
       "y": 3,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 12,
       "y": 3,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 13,
@@ -2377,7 +2455,7 @@
       "x": 3,
       "y": 4,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Ornate"
     },
     {
       "x": 4,
@@ -2401,7 +2479,7 @@
       "x": 7,
       "y": 4,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Ornate"
     },
     {
       "x": 8,
@@ -2425,7 +2503,7 @@
       "x": 11,
       "y": 4,
       "z": 0,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Ornate"
     },
     {
       "x": 12,
@@ -2494,6 +2572,24 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
+      "x": 11,
+      "y": 4,
+      "z": 4,
+      "name": "Rock_Basalt_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 4,
@@ -2506,6 +2602,12 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
+      "x": 11,
+      "y": 4,
+      "z": 5,
+      "name": "Rock_Basalt_Brick_Smooth"
+    },
+    {
       "x": 12,
       "y": 4,
       "z": 5,
@@ -2530,6 +2632,12 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
+      "x": 11,
+      "y": 4,
+      "z": 6,
+      "name": "Rock_Basalt_Brick_Smooth"
+    },
+    {
       "x": 12,
       "y": 4,
       "z": 6,
@@ -2549,6 +2657,12 @@
     },
     {
       "x": 0,
+      "y": 4,
+      "z": 7,
+      "name": "Rock_Basalt_Brick_Smooth"
+    },
+    {
+      "x": 11,
       "y": 4,
       "z": 7,
       "name": "Rock_Basalt_Brick_Smooth"
@@ -2576,6 +2690,24 @@
       "y": 4,
       "z": 8,
       "name": "Rock_Basalt_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 8,
+      "name": "Rock_Basalt_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -2647,7 +2779,7 @@
       "x": 3,
       "y": 4,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Ornate"
     },
     {
       "x": 4,
@@ -2671,7 +2803,7 @@
       "x": 7,
       "y": 4,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Ornate"
     },
     {
       "x": 8,
@@ -2695,7 +2827,7 @@
       "x": 11,
       "y": 4,
       "z": 12,
-      "name": "Soil_Clay_Brick"
+      "name": "Rock_Basalt_Brick_Ornate"
     },
     {
       "x": 12,
@@ -2889,6 +3021,18 @@
       "support": 15
     },
     {
+      "x": 12,
+      "y": 5,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 4,
+      "name": "Soil_Clay_Brick"
+    },
+    {
       "x": 14,
       "y": 5,
       "z": 4,
@@ -3006,6 +3150,18 @@
       "z": 8,
       "name": "Deco_Lantern_Ceiling",
       "support": 15
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 8,
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -3615,13 +3771,13 @@
       "x": 12,
       "y": 6,
       "z": 4,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 13,
       "y": 6,
       "z": 4,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -3705,13 +3861,13 @@
       "x": 12,
       "y": 6,
       "z": 5,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 13,
       "y": 6,
       "z": 5,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -3795,13 +3951,13 @@
       "x": 12,
       "y": 6,
       "z": 6,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 13,
       "y": 6,
       "z": 6,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -3885,13 +4041,13 @@
       "x": 12,
       "y": 6,
       "z": 7,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 13,
       "y": 6,
       "z": 7,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -3975,13 +4131,13 @@
       "x": 12,
       "y": 6,
       "z": 8,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 13,
       "y": 6,
       "z": 8,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 14,
@@ -5531,6 +5687,36 @@
       "y": 7,
       "z": 12,
       "name": "Rock_Basalt_Brick_Smooth"
+    }
+  ],
+  "fluids": [
+    {
+      "x": 12,
+      "y": 1,
+      "z": 2,
+      "name": "Water_Source",
+      "level": 1
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 2,
+      "name": "Water_Source",
+      "level": 1
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 3,
+      "name": "Water_Source",
+      "level": 1
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 3,
+      "name": "Water_Source",
+      "level": 1
     }
   ]
 }

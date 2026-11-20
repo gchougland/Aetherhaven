@@ -3,7 +3,7 @@
   "slots": [
     {
       "itemId": "Aetherhaven_Gold_Coin",
-      "cell": [20, 1, -7],
+      "cell": [19, 2, -7],
       "kind": "case",
       "facing": "west"
     },
@@ -63,19 +63,19 @@
     },
     {
       "itemId": "Aetherhaven_Snowball",
-      "cell": [23, 1, -7],
+      "cell": [19, 2, -9],
       "kind": "case",
       "facing": "west"
     },
     {
       "itemId": "Aetherhaven_Spooky_Candy",
-      "cell": [17, 1, -7],
+      "cell": [19, 2, -5],
       "kind": "case",
       "facing": "west"
     },
     {
       "itemId": "Aetherhaven_Corin_Plushie",
-      "cell": [25, 1, -7],
+      "cell": [21, 2, -7],
       "kind": "plinth",
       "facing": "west"
     }

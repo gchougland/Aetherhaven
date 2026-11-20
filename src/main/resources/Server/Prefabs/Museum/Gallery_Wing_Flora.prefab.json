@@ -1279,6 +1279,42 @@
       "support": 15
     },
     {
+      "x": 3,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
       "x": 13,
       "y": 1,
       "z": 1,
@@ -1336,6 +1372,18 @@
       "y": 1,
       "z": 3,
       "name": "Rock_Stone_Cobble_Mossy"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
     },
     {
       "x": 14,
@@ -1438,6 +1486,18 @@
       "name": "Rock_Stone_Cobble_Mossy"
     },
     {
+      "x": 4,
+      "y": 1,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
       "x": 14,
       "y": 1,
       "z": 9,
@@ -1501,6 +1561,42 @@
       "support": 15
     },
     {
+      "x": 3,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
       "x": 13,
       "y": 1,
       "z": 11,
@@ -1704,6 +1800,48 @@
       "y": 2,
       "z": 1,
       "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 1,
+      "name": "Plant_Bush_Green",
+      "support": 15
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 1,
+      "name": "Plant_Fern",
+      "support": 15
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "z": 1,
+      "name": "Plant_Bush_Green",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 1,
+      "name": "Plant_Fern",
+      "support": 15
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 1,
+      "name": "Plant_Bush_Green",
+      "support": 15
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 1,
+      "name": "Plant_Fern",
       "support": 15
     },
     {
@@ -1736,6 +1874,18 @@
       "y": 2,
       "z": 3,
       "name": "Wood_Greenwood_Decorative"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
     },
     {
       "x": 14,
@@ -1847,6 +1997,18 @@
       "name": "Wood_Greenwood_Decorative"
     },
     {
+      "x": 4,
+      "y": 2,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
       "x": 14,
       "y": 2,
       "z": 9,
@@ -1875,6 +2037,48 @@
       "y": 2,
       "z": 11,
       "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 11,
+      "name": "Plant_Bush_Green",
+      "support": 15
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 11,
+      "name": "Plant_Fern",
+      "support": 15
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "z": 11,
+      "name": "Plant_Bush_Green",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 11,
+      "name": "Plant_Fern",
+      "support": 15
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 11,
+      "name": "Plant_Bush_Green",
+      "support": 15
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 11,
+      "name": "Plant_Fern",
       "support": 15
     },
     {
@@ -2113,6 +2317,18 @@
       "y": 3,
       "z": 3,
       "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
     },
     {
       "x": 14,
@@ -2185,6 +2401,18 @@
       "name": "Rock_Stone_Brick_Mossy"
     },
     {
+      "x": 4,
+      "y": 3,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
       "x": 14,
       "y": 3,
       "z": 9,
@@ -2453,6 +2681,18 @@
       "name": "Rock_Stone_Brick_Mossy"
     },
     {
+      "x": 4,
+      "y": 4,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 3,
@@ -2523,6 +2763,18 @@
       "y": 4,
       "z": 9,
       "name": "Rock_Stone_Brick_Mossy"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
     },
     {
       "x": 14,
@@ -2865,27 +3117,6 @@
       "support": 15
     },
     {
-      "x": 3,
-      "y": 5,
-      "z": 2,
-      "name": "Furniture_Kweebec_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 2,
-      "name": "Furniture_Kweebec_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 11,
-      "y": 5,
-      "z": 2,
-      "name": "Furniture_Kweebec_Lantern_Ceiling",
-      "support": 15
-    },
-    {
       "x": 14,
       "y": 5,
       "z": 2,
@@ -2903,6 +3134,39 @@
       "z": 3,
       "name": "Plant_Leaves_Oak",
       "support": 15
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 3,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 3,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 3,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Greenwood_Beam"
     },
     {
       "x": 14,
@@ -2924,164 +3188,183 @@
       "support": 15
     },
     {
-      "x": 14,
+      "x": 2,
       "y": 5,
       "z": 4,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": 5,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": 5,
-      "name": "Plant_Leaves_Oak",
-      "support": 15
-    },
-    {
-      "x": 14,
-      "y": 5,
-      "z": 5,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": 6,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": 6,
-      "name": "Plant_Leaves_Oak",
-      "support": 15
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": 6,
       "name": "Furniture_Kweebec_Lantern_Ceiling",
       "support": 15
     },
     {
-      "x": 7,
+      "x": 12,
       "y": 5,
-      "z": 6,
-      "name": "Furniture_Kweebec_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 11,
-      "y": 5,
-      "z": 6,
-      "name": "Furniture_Kweebec_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 14,
-      "y": 5,
-      "z": 6,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": 7,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": 7,
-      "name": "Plant_Leaves_Oak",
-      "support": 15
-    },
-    {
-      "x": 14,
-      "y": 5,
-      "z": 7,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": 8,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": 8,
-      "name": "Plant_Leaves_Oak",
-      "support": 15
-    },
-    {
-      "x": 14,
-      "y": 5,
-      "z": 8,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": 9,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": 9,
-      "name": "Plant_Leaves_Oak",
-      "support": 15
-    },
-    {
-      "x": 14,
-      "y": 5,
-      "z": 9,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": 10,
-      "name": "Wood_Greenwood_Ornate"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": 10,
-      "name": "Plant_Leaves_Oak",
-      "support": 15
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": 10,
-      "name": "Furniture_Kweebec_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 10,
-      "name": "Furniture_Kweebec_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 11,
-      "y": 5,
-      "z": 10,
+      "z": 4,
       "name": "Furniture_Kweebec_Lantern_Ceiling",
       "support": 15
     },
     {
       "x": 14,
       "y": 5,
+      "z": 4,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 5,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 5,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 6,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 6,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 7,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 7,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 8,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 8,
+      "name": "Furniture_Kweebec_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 8,
+      "name": "Furniture_Kweebec_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 9,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 9,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 9,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 9,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Greenwood_Beam"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Greenwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 10,
+      "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 5,
       "z": 10,
       "name": "Wood_Greenwood_Ornate"
     },
@@ -3579,50 +3862,43 @@
       "x": 4,
       "y": 6,
       "z": 3,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 5,
       "y": 6,
       "z": 3,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 6,
       "y": 6,
       "z": 3,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 7,
       "y": 6,
       "z": 3,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 8,
       "y": 6,
       "z": 3,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 9,
       "y": 6,
       "z": 3,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 10,
       "y": 6,
       "z": 3,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 11,
@@ -3679,43 +3955,13 @@
       "x": 4,
       "y": 6,
       "z": 4,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 4,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 10,
       "y": 6,
       "z": 4,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 11,
@@ -3769,43 +4015,27 @@
       "x": 4,
       "y": 6,
       "z": 5,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 6,
       "y": 6,
       "z": 5,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Furniture_Kweebec_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 8,
       "y": 6,
       "z": 5,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Furniture_Kweebec_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 10,
       "y": 6,
       "z": 5,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 11,
@@ -3859,43 +4089,13 @@
       "x": 4,
       "y": 6,
       "z": 6,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 10,
       "y": 6,
       "z": 6,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 11,
@@ -3949,43 +4149,27 @@
       "x": 4,
       "y": 6,
       "z": 7,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 7,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 6,
       "y": 6,
       "z": 7,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 7,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Furniture_Kweebec_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 8,
       "y": 6,
       "z": 7,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 7,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Furniture_Kweebec_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 10,
       "y": 6,
       "z": 7,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 11,
@@ -4039,43 +4223,13 @@
       "x": 4,
       "y": 6,
       "z": 8,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Greenwood_Planks"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 8,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 10,
       "y": 6,
       "z": 8,
-      "name": "Wood_Greenwood_Planks"
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 11,
@@ -4132,50 +4286,43 @@
       "x": 4,
       "y": 6,
       "z": 9,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 5,
       "y": 6,
       "z": 9,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 6,
       "y": 6,
       "z": 9,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 7,
       "y": 6,
       "z": 9,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 8,
       "y": 6,
       "z": 9,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 9,
       "y": 6,
       "z": 9,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 10,
       "y": 6,
       "z": 9,
-      "name": "Wood_Greenwood_Beam",
-      "rotation": 5
+      "name": "Wood_Greenwood_Decorative"
     },
     {
       "x": 11,

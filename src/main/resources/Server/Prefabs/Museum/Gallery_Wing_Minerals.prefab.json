@@ -1275,15 +1275,49 @@
       "x": 1,
       "y": 1,
       "z": 1,
-      "name": "Rock_Crystal_Cyan_Large",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
     },
     {
-      "x": 13,
+      "x": 2,
       "y": 1,
       "z": 1,
-      "name": "Rock_Crystal_Purple_Medium",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 14,
@@ -1298,11 +1332,35 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
+      "x": 1,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 3,
       "y": 1,
       "z": 2,
       "name": "Aetherhaven_Museum_Plinth",
       "support": 15
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 6,
@@ -1312,11 +1370,35 @@
       "support": 15
     },
     {
+      "x": 7,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 9,
       "y": 1,
       "z": 2,
       "name": "Aetherhaven_Museum_Plinth",
       "support": 15
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 12,
@@ -1360,13 +1442,6 @@
       "y": 1,
       "z": 5,
       "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Crystal_Blue_Large",
-      "support": 15
     },
     {
       "x": 5,
@@ -1405,13 +1480,6 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
-      "x": 1,
-      "y": 1,
-      "z": 7,
-      "name": "Rock_Crystal_Pink_Medium",
-      "support": 15
-    },
-    {
       "x": 5,
       "y": 1,
       "z": 7,
@@ -1458,12 +1526,36 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
+      "x": 1,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 3,
       "y": 1,
       "z": 10,
       "name": "Aetherhaven_Museum_Plinth",
       "rotation": 2,
       "support": 15
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 6,
@@ -1474,6 +1566,18 @@
       "support": 15
     },
     {
+      "x": 7,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 9,
       "y": 1,
       "z": 10,
@@ -1482,11 +1586,28 @@
       "support": 15
     },
     {
+      "x": 10,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 12,
       "y": 1,
       "z": 10,
-      "name": "Rock_Crystal_Cyan_Large",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 14,
@@ -1504,15 +1625,61 @@
       "x": 1,
       "y": 1,
       "z": 11,
-      "name": "Rock_Crystal_Purple_Large",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 13,
       "y": 1,
       "z": 11,
-      "name": "Rock_Crystal_Blue_Medium",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 14,
@@ -1707,6 +1874,54 @@
       "name": "Rock_Basalt_Brick_Decorative"
     },
     {
+      "x": 1,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 14,
       "y": 2,
       "z": 1,
@@ -1717,6 +1932,54 @@
       "y": 2,
       "z": 2,
       "name": "Rock_Basalt_Brick_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 14,
@@ -1856,6 +2119,66 @@
       "name": "Rock_Basalt_Brick_Decorative"
     },
     {
+      "x": 1,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 14,
       "y": 2,
       "z": 10,
@@ -1868,6 +2191,66 @@
       "name": "Rock_Basalt_Brick_Decorative"
     },
     {
+      "x": 1,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 14,
       "y": 2,
       "z": 11,
@@ -2060,6 +2443,78 @@
       "name": "Rock_Basalt_Brick"
     },
     {
+      "x": 1,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Crystal_Cyan_Block"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Crystal_Purple_Block"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Crystal_Blue_Block"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Crystal_Pink_Block"
+    },
+    {
       "x": 14,
       "y": 3,
       "z": 1,
@@ -2067,6 +2522,54 @@
     },
     {
       "x": 0,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
       "y": 3,
       "z": 2,
       "name": "Rock_Basalt_Brick"
@@ -2166,6 +2669,66 @@
       "name": "Rock_Basalt_Brick"
     },
     {
+      "x": 1,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 14,
       "y": 3,
       "z": 10,
@@ -2178,6 +2741,84 @@
       "name": "Rock_Basalt_Brick"
     },
     {
+      "x": 1,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Crystal_Cyan_Block"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Crystal_Purple_Block"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Crystal_Blue_Block"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 14,
       "y": 3,
       "z": 11,
@@ -2370,6 +3011,84 @@
       "name": "Rock_Basalt_Brick"
     },
     {
+      "x": 1,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 1,
@@ -2380,6 +3099,84 @@
       "y": 4,
       "z": 2,
       "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Basalt_Brick_Ornate"
     },
     {
       "x": 14,
@@ -2478,6 +3275,84 @@
       "name": "Rock_Basalt_Brick"
     },
     {
+      "x": 1,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 10,
@@ -2490,6 +3365,84 @@
       "name": "Rock_Basalt_Brick"
     },
     {
+      "x": 1,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 11,
@@ -2682,6 +3635,84 @@
       "name": "Rock_Basalt_Brick_Ornate"
     },
     {
+      "x": 1,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 14,
       "y": 5,
       "z": 1,
@@ -2694,25 +3725,82 @@
       "name": "Rock_Basalt_Brick_Ornate"
     },
     {
+      "x": 1,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 3,
       "y": 5,
       "z": 2,
-      "name": "Furniture_Temple_Light_Lantern_Ceiling",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 7,
       "y": 5,
       "z": 2,
-      "name": "Furniture_Temple_Light_Lantern_Ceiling",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 11,
       "y": 5,
       "z": 2,
-      "name": "Furniture_Temple_Light_Lantern_Ceiling",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 14,
@@ -2739,6 +3827,13 @@
       "name": "Rock_Basalt_Brick_Ornate"
     },
     {
+      "x": 13,
+      "y": 5,
+      "z": 4,
+      "name": "Furniture_Temple_Light_Lantern_Ceiling",
+      "support": 15
+    },
+    {
       "x": 14,
       "y": 5,
       "z": 4,
@@ -2763,21 +3858,7 @@
       "name": "Rock_Basalt_Brick_Ornate"
     },
     {
-      "x": 3,
-      "y": 5,
-      "z": 6,
-      "name": "Furniture_Temple_Light_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 6,
-      "name": "Furniture_Temple_Light_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 11,
+      "x": 1,
       "y": 5,
       "z": 6,
       "name": "Furniture_Temple_Light_Lantern_Ceiling",
@@ -2808,6 +3889,13 @@
       "name": "Rock_Basalt_Brick_Ornate"
     },
     {
+      "x": 13,
+      "y": 5,
+      "z": 8,
+      "name": "Furniture_Temple_Light_Lantern_Ceiling",
+      "support": 15
+    },
+    {
       "x": 14,
       "y": 5,
       "z": 8,
@@ -2832,25 +3920,82 @@
       "name": "Rock_Basalt_Brick_Ornate"
     },
     {
+      "x": 1,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 3,
       "y": 5,
       "z": 10,
-      "name": "Furniture_Temple_Light_Lantern_Ceiling",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 7,
       "y": 5,
       "z": 10,
-      "name": "Furniture_Temple_Light_Lantern_Ceiling",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 11,
       "y": 5,
       "z": 10,
-      "name": "Furniture_Temple_Light_Lantern_Ceiling",
-      "support": 15
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 14,
@@ -2865,6 +4010,84 @@
       "name": "Rock_Basalt_Brick_Ornate"
     },
     {
+      "x": 1,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
       "x": 14,
       "y": 5,
       "z": 11,
@@ -3072,7 +4295,7 @@
       "x": 3,
       "y": 6,
       "z": 1,
-      "name": "Rock_Crystal_Blue_Block"
+      "name": "Rock_Basalt"
     },
     {
       "x": 4,
@@ -3090,7 +4313,7 @@
       "x": 6,
       "y": 6,
       "z": 1,
-      "name": "Rock_Crystal_Blue_Block"
+      "name": "Rock_Basalt"
     },
     {
       "x": 7,
@@ -3108,7 +4331,7 @@
       "x": 9,
       "y": 6,
       "z": 1,
-      "name": "Rock_Crystal_Blue_Block"
+      "name": "Rock_Basalt"
     },
     {
       "x": 10,
@@ -3126,7 +4349,7 @@
       "x": 12,
       "y": 6,
       "z": 1,
-      "name": "Rock_Crystal_Blue_Block"
+      "name": "Rock_Basalt"
     },
     {
       "x": 13,
@@ -3251,69 +4474,6 @@
       "rotation": 5
     },
     {
-      "x": 3,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 11,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
       "x": 12,
       "y": 6,
       "z": 3,
@@ -3355,55 +4515,22 @@
       "x": 3,
       "y": 6,
       "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 4,
-      "name": "Rock_Basalt"
+      "name": "Furniture_Temple_Light_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 7,
       "y": 6,
       "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 4,
-      "name": "Rock_Basalt"
+      "name": "Furniture_Temple_Light_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 11,
       "y": 6,
       "z": 4,
-      "name": "Rock_Basalt"
+      "name": "Furniture_Temple_Light_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 12,
@@ -3442,1409 +4569,1151 @@
       "name": "Rock_Basalt"
     },
     {
-      "x": 3,
+      "x": 12,
       "y": 6,
       "z": 5,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 5,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 5,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 7,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 7,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 7,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 7,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 7,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 7,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 8,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 8,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 8,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 8,
+      "name": "Furniture_Temple_Light_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 8,
+      "name": "Furniture_Temple_Light_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 8,
+      "name": "Furniture_Temple_Light_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 8,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 8,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 8,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Basalt_Brick_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Basalt_Brick_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Basalt_Brick_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Basalt_Brick_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 10,
       "name": "Rock_Basalt"
     },
     {
       "x": 4,
       "y": 6,
-      "z": 5,
+      "z": 10,
       "name": "Rock_Basalt"
     },
     {
       "x": 5,
       "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Basalt"
+    },
+    {
+      "x": 5,
+      "y": 7,
       "z": 5,
       "name": "Rock_Crystal_Cyan_Block"
     },
     {
       "x": 6,
-      "y": 6,
+      "y": 7,
       "z": 5,
       "name": "Rock_Basalt"
     },
     {
       "x": 7,
-      "y": 6,
+      "y": 7,
       "z": 5,
       "name": "Rock_Basalt"
     },
     {
       "x": 8,
-      "y": 6,
+      "y": 7,
       "z": 5,
       "name": "Rock_Basalt"
     },
     {
       "x": 9,
-      "y": 6,
+      "y": 7,
       "z": 5,
       "name": "Rock_Crystal_Purple_Block"
     },
     {
       "x": 10,
-      "y": 6,
+      "y": 7,
       "z": 5,
       "name": "Rock_Basalt"
     },
     {
       "x": 11,
-      "y": 6,
+      "y": 7,
       "z": 5,
       "name": "Rock_Basalt"
     },
     {
       "x": 12,
-      "y": 6,
+      "y": 7,
       "z": 5,
       "name": "Rock_Basalt"
     },
     {
       "x": 13,
-      "y": 6,
+      "y": 7,
       "z": 5,
       "name": "Rock_Basalt"
     },
     {
       "x": 14,
-      "y": 6,
+      "y": 7,
       "z": 5,
       "name": "Rock_Basalt"
     },
     {
       "x": 0,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 1,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 2,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 3,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 4,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 5,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 6,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 7,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Crystal_Cyan_Block"
     },
     {
       "x": 8,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 9,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 10,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 11,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 12,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 13,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 14,
-      "y": 6,
+      "y": 7,
       "z": 6,
       "name": "Rock_Basalt"
     },
     {
       "x": 0,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Basalt"
     },
     {
       "x": 1,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Basalt"
     },
     {
       "x": 2,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Basalt"
     },
     {
       "x": 3,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Basalt"
     },
     {
       "x": 4,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Basalt"
     },
     {
       "x": 5,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Crystal_Cyan_Block"
     },
     {
       "x": 6,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Basalt"
     },
     {
       "x": 7,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Basalt"
     },
     {
       "x": 8,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Basalt"
     },
     {
       "x": 9,
-      "y": 6,
+      "y": 7,
       "z": 7,
       "name": "Rock_Crystal_Purple_Block"
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 6,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 11,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Beam",
-      "rotation": 5
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Crystal_Blue_Block"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Crystal_Blue_Block"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Crystal_Blue_Block"
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Crystal_Blue_Block"
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 11,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 12,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 7,
-      "z": 0,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 7,
-      "z": 1,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 7,
-      "z": 2,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 7,
-      "z": 3,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 7,
-      "z": 4,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 7,
-      "z": 5,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 10,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 11,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 12,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 13,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 14,
-      "y": 7,
-      "z": 6,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
-    },
-    {
-      "x": 9,
-      "y": 7,
-      "z": 7,
-      "name": "Rock_Basalt"
     },
     {
       "x": 10,
