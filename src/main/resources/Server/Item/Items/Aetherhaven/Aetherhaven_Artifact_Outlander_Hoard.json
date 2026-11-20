@@ -3,29 +3,13 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Outlander_Hoard.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Outlander_Hoard.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Scrap_Treasure.png",
-  "IconProperties": {
-    "Scale": 0.6,
-    "Rotation": [
-      358,
-      265,
-      341
-    ],
-    "Translation": [
-      -1,
-      -10
-    ]
-  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Outlander_Hoard.png",
   "BlockType": {
     "DrawType": "Model",
-    "CustomModel": "Blocks/Dungeons/Treasure_Object.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Outlander_Hoard.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Dungeons/Treasure_Pile_Texture.png",
-        "Weight": 1
-      },
-      {
-        "Texture": "Blocks/Dungeons/Treasure_Pile_Texture2.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Outlander_Hoard.png",
         "Weight": 1
       }
     ],
@@ -40,8 +24,7 @@
     "PhysicalMaterialId": "Metal",
     "VariantRotation": "NESW",
     "Material": "Solid",
-    "Opacity": "Semitransparent",
-    "RandomRotation": "YawStep1",
+    "Opacity": "Transparent",
     "ParticleColor": "#ffd848",
     "Particles": [
       {

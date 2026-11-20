@@ -3,29 +3,16 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Sunstone_Idol.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Sunstone_Idol.description"
   },
-  "Icon": "Icons/ItemsGenerated/Furniture_Temple_Light_Statue.png",
-  "IconProperties": {
-    "Rotation": [
-      22.5,
-      45,
-      22.5
-    ],
-    "Scale": 0.29,
-    "Translation": [
-      0,
-      -33.51
-    ]
-  },
-  "Scale": 0.6,
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Sunstone_Idol.png",
   "BlockType": {
     "BlockParticleSetId": "Stone",
     "ParticleColor": "#f3f2f2",
     "BlockSoundSetId": "Stone",
     "PhysicalMaterialId": "Stone",
-    "CustomModel": "Blocks/Decorative_Sets/Temple_Light/Gaia_Statue_01.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Sunstone_Idol.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Decorative_Sets/Temple_Light/Gaia_Statue_01_Textures/default.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Sunstone_Idol.png",
         "Weight": 1
       }
     ],
@@ -36,7 +23,7 @@
         "GatherType": "Rocks"
       }
     },
-    "HitboxType": "Statue",
+    "HitboxType": "Plant_Full",
     "Material": "Solid",
     "Opacity": "Transparent",
     "Support": {

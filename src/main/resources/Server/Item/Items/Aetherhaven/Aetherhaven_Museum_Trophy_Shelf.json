@@ -1,0 +1,56 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Trophy_Shelf.name",
+    "Description": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Trophy_Shelf.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Trophy_Shelf.png",
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Trophy_Shelf.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Museum/Trophy_Shelf.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Aetherhaven_Museum_Trophy_Shelf",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Unbreakable"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#5e3e2a",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenMuseumDisplayUse"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_museum.display.hint"
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 16,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

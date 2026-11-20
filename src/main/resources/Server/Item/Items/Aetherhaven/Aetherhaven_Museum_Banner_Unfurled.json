@@ -1,0 +1,47 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Banner_Unfurled.name",
+    "Description": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Banner_Unfurled.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Banner_Unfurled.png",
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Banner_Unfurled.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Museum/Banner_Unfurled.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Aetherhaven_Museum_Banner_Unfurled",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Unbreakable"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#2d6569",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW",
+    "RequiresAlphaBlending": true
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 16,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

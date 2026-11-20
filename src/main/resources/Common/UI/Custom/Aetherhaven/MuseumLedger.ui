@@ -1,0 +1,42 @@
+﻿$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$C.@PageOverlay { LayoutMode: Middle;
+ $C.@DecoratedContainer #LedgerWindow { Anchor: (Width: 1000, Height: 720);
+  #Title { Label { Text: "THE CURATOR'S LEDGER"; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
+  #Content { LayoutMode: Top; Padding: (Full: 20);
+   Group { LayoutMode: Left; Anchor: (Height: 24, Bottom: 8);
+    Label #LedgerSummary { Text: "ON SHOW"; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, TextColor: #dec68d); }
+    Label #LedgerHowTo { Text: "Bring finds to their displays in the galleries."; Anchor: (Width: 560); Style: (...$C.@DefaultLabelStyle, FontSize: 13, HorizontalAlignment: End, TextColor: #b7c9bb); }
+   }
+   Group { LayoutMode: Left; Anchor: (Height: 600);
+    Group { Anchor: (Width: 272, Right: 14); Background: $T.@Panel; Padding: (Full: 8);
+     Group #WingScroll { LayoutMode: TopScrolling; Anchor: (Full: 0); ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Group #Wings { LayoutMode: Top; }
+     }
+    }
+    Group { FlexWeight: 1; LayoutMode: Top; Background: $T.@Panel; Padding: (Full: 14);
+     Group { LayoutMode: Left; Anchor: (Height: 56, Bottom: 6);
+      Group { Anchor: (Width: 56, Height: 56, Right: 12); Background: $T.@Slot;
+       ItemIcon #WingBigIcon { Anchor: (Left: 6, Top: 6, Width: 44, Height: 44); }
+      }
+      Group { FlexWeight: 1; LayoutMode: Top;
+       Label #WingTitle { Anchor: (Height: 24); Style: (...$C.@DefaultLabelStyle, FontSize: 18, RenderBold: true); }
+       Label #WingBlurb { Anchor: (Height: 32); Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #b7c9bb); }
+      }
+      Label #WingProgressText { Anchor: (Width: 80); Style: (...$C.@DefaultLabelStyle, FontSize: 18, RenderBold: true, HorizontalAlignment: End, TextColor: #dec68d); }
+     }
+     $C.@ProgressBar #WingProgress { Anchor: (Height: 10, Bottom: 8); Value: 0.0; }
+     Group { Anchor: (Height: 380, Bottom: 8); Background: $T.@Inset; Padding: (Full: 6);
+      Group #ExhibitScroll { LayoutMode: TopScrolling; Anchor: (Full: 0); ScrollbarStyle: $C.@DefaultScrollbarStyle;
+       Group #Exhibits { LayoutMode: Top; }
+      }
+     }
+     Label #RewardsTitle { Text: "THE CURATOR'S THANKS"; Anchor: (Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, TextColor: #dec68d); }
+     Group #Rewards { LayoutMode: Left; Anchor: (Height: 84); }
+    }
+   }
+   Label #LedgerNote { Anchor: (Height: 22, Top: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #dec68d); }
+  }
+ }
+}
+$C.@BackButton {}

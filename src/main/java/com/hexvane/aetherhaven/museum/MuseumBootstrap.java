@@ -24,6 +24,7 @@ public final class MuseumBootstrap {
      * codecs, pages, commands and dialogue actions here.
      */
     public static void register(@Nonnull AetherhavenPlugin core, @Nonnull JavaPlugin host) {
+        MuseumPage.register(core); // m-ledger: page id AetherhavenMuseumLedger for the Ledger block
         core.getDialogueActionRegistry().register(DIALOGUE_OPEN, (action, playerRef, store, out, npcRef) -> {
             // The Curator's own town, so a member of two towns sees the Museum they are standing in.
             var binding = npcRef == null || !npcRef.isValid() ? null : store.getComponent(npcRef, TownVillagerBinding.getComponentType());

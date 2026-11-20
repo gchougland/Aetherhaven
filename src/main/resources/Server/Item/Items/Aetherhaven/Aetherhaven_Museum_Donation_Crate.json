@@ -1,0 +1,63 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Donation_Crate.name",
+    "Description": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Donation_Crate.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Donation_Crate.png",
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Donation_Crate.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Museum/Donation_Crate.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Full",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Unbreakable"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#5d3d2a",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenMuseumCrateUse"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_museum.crate.hint"
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 16,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

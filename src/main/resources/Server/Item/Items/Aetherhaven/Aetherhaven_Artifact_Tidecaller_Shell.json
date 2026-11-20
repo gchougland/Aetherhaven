@@ -3,51 +3,30 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Tidecaller_Shell.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Tidecaller_Shell.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Coral_Shell_Swirly.png",
-  "IconProperties": {
-    "Scale": 1.02,
-    "Translation": [
-      3.1,
-      -2.3
-    ],
-    "Rotation": [
-      6.935,
-      37.31,
-      33.935
-    ]
-  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Tidecaller_Shell.png",
   "BlockType": {
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Foliage/Water/Swirly.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Tidecaller_Shell.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Foliage/Water/Swirly_Textures/Beige.png",
-        "Weight": 2
-      },
-      {
-        "Texture": "Blocks/Foliage/Water/Swirly_Textures/Brown.png",
-        "Weight": 1
-      },
-      {
-        "Texture": "Blocks/Foliage/Water/Swirly_Textures/Pink.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Tidecaller_Shell.png",
         "Weight": 1
       }
     ],
-    "Group": "SeaLife",
     "HitboxType": "Plant_Large",
     "Flags": {
       "IsStackable": false
     },
-    "RandomRotation": "YawStep1",
     "Gathering": {
-      "Harvest": {},
       "Soft": {}
     },
     "BlockParticleSetId": "Stone",
     "BlockSoundSetId": "Stone",
     "PhysicalMaterialId": "Stone",
-    "TextureComputedColor": "#B29B62"
+    "TextureComputedColor": "#B29B62",
+    "Material": "Solid",
+    "VariantRotation": "NESW"
   },
   "PlayerAnimationsId": "Block",
   "ItemSoundSetId": "ISS_Blocks_Wood",

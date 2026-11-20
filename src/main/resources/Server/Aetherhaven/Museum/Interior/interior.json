@@ -1,0 +1,31 @@
+{
+  "layoutVersion": 1,
+  "template": "Aetherhaven_Museum",
+  "origin": [0, 128, 0],
+  "modules": [
+    {
+      "id": "rotunda",
+      "prefab": "Museum/Gallery_Rotunda.prefab.json",
+      "at": [0, 0, 0]
+    },
+    {
+      "id": "hall_1",
+      "prefab": "Museum/Gallery_Hall.prefab.json",
+      "at": [5, 0, -12]
+    },
+    {
+      "id": "wing_relics",
+      "prefab": "Museum/Gallery_Wing_Relics.prefab.json",
+      "at": [-10, 0, -13],
+      "wingId": "relics"
+    }
+  ],
+  "arrival": {
+    "cell": [8, 1, 15],
+    "yawDegrees": 0
+  },
+  "exitDoor": [8, 1, 17],
+  "ledger": [11, 1, 16],
+  "donationCrate": [6, 1, 16],
+  "fossilDais": [8, 2, 8]
+}

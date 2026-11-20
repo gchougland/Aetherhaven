@@ -3,28 +3,15 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Old_Road_Watcher.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Old_Road_Watcher.description"
   },
-  "Icon": "Icons/ItemsGenerated/Furniture_Ancient_Statue.png",
-  "IconProperties": {
-    "Scale": 0.264,
-    "Rotation": [
-      22.5,
-      45,
-      22.5
-    ],
-    "Translation": [
-      0,
-      -45.07
-    ]
-  },
-  "Scale": 0.6,
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Old_Road_Watcher.png",
   "BlockType": {
     "BlockParticleSetId": "Stone",
     "BlockSoundSetId": "Stone",
     "PhysicalMaterialId": "Stone",
-    "CustomModel": "Blocks/Decorative_Sets/Ancient/Statue.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Old_Road_Watcher.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Decorative_Sets/Ancient/Statue_Texture.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Old_Road_Watcher.png",
         "Weight": 1
       }
     ],
@@ -35,7 +22,7 @@
         "GatherType": "Woods"
       }
     },
-    "HitboxType": "Statue_Large",
+    "HitboxType": "Block_Three_Quarter",
     "Material": "Solid",
     "Opacity": "Transparent",
     "Support": {

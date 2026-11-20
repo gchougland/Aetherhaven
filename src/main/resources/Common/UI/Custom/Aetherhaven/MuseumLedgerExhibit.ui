@@ -1,0 +1,15 @@
+﻿$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+Group { Anchor: (Width: 304, Height: 84);
+  Group #Card { Anchor: (Width: 298, Height: 78); Background: $T.@Card;
+    Group { Anchor: (Left: 6, Top: 10, Width: 58, Height: 58); Background: $T.@Slot;
+      ItemIcon #ExIcon { Anchor: (Left: 7, Top: 7, Width: 44, Height: 44); }
+      Group #ExDim { Anchor: (Full: 0); Background: #10161d(0.80); Visible: false;
+        Label { Text: "?"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 24, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #6f8090); }
+      }
+    }
+    Label #ExName { Anchor: (Left: 74, Top: 5, Right: 8, Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true); }
+    Label #ExHint { Anchor: (Left: 74, Top: 26, Right: 8, Height: 50); Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #8b9aa6); }
+    Label #ExGiven { Anchor: (Left: 74, Top: 26, Right: 8, Height: 50); Visible: false; Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #dec68d); }
+  }
+}

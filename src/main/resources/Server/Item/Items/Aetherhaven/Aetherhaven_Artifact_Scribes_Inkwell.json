@@ -3,33 +3,21 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Scribes_Inkwell.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Scribes_Inkwell.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Inkwell.png",
-  "IconProperties": {
-    "Scale": 0.835,
-    "Translation": [
-      0.305,
-      -6.895
-    ],
-    "Rotation": [
-      22.5,
-      45,
-      22.5
-    ]
-  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Scribes_Inkwell.png",
   "BlockType": {
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Miscellaneous/Inkwell.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Scribes_Inkwell.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Miscellaneous/Inkwell_Texture.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Scribes_Inkwell.png",
         "Weight": 1
       }
     ],
     "Group": "Wood",
-    "HitboxType": "Window",
-    "VariantRotation": "Wall",
+    "HitboxType": "Block_Half",
+    "VariantRotation": "NESW",
     "Flags": {},
     "Gathering": {
       "Soft": {
@@ -39,21 +27,6 @@
     "BlockParticleSetId": "Stone",
     "Support": {
       "Down": [
-        {
-          "FaceType": "Full"
-        }
-      ],
-      "Up": [
-        {
-          "FaceType": "Full"
-        }
-      ],
-      "East": [
-        {
-          "FaceType": "Full"
-        }
-      ],
-      "West": [
         {
           "FaceType": "Full"
         }

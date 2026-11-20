@@ -3,33 +3,21 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Founders_Chart.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Founders_Chart.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Map.png",
-  "IconProperties": {
-    "Scale": 0.695,
-    "Translation": [
-      -0.895,
-      -3.895
-    ],
-    "Rotation": [
-      30.945,
-      51.195,
-      22.5
-    ]
-  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Founders_Chart.png",
   "BlockType": {
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Miscellaneous/Map.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Founders_Chart.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Miscellaneous/Map_Texture.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Founders_Chart.png",
         "Weight": 1
       }
     ],
     "Group": "Wood",
-    "HitboxType": "Window",
-    "VariantRotation": "Wall",
+    "HitboxType": "Block_Half",
+    "VariantRotation": "NESW",
     "Flags": {},
     "Gathering": {
       "Soft": {
@@ -39,11 +27,6 @@
     "BlockParticleSetId": "Stone",
     "Support": {
       "Down": [
-        {
-          "FaceType": "Full"
-        }
-      ],
-      "Up": [
         {
           "FaceType": "Full"
         }

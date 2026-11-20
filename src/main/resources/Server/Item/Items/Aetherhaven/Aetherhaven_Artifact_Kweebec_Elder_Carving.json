@@ -3,27 +3,27 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Kweebec_Elder_Carving.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Kweebec_Elder_Carving.description"
   },
-  "Icon": "Icons/ItemsGenerated/Furniture_Kweebec_Statue.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Kweebec_Elder_Carving.png",
   "IconProperties": {
+    "Scale": 0.6,
+    "Translation": [
+      0,
+      -14
+    ],
     "Rotation": [
       22.5,
       45,
       22.5
-    ],
-    "Scale": 0.68,
-    "Translation": [
-      0,
-      -15
     ]
   },
   "BlockType": {
     "BlockParticleSetId": "Wood",
     "BlockSoundSetId": "Wood",
     "PhysicalMaterialId": "Wood",
-    "CustomModel": "Blocks/Decorative_Sets/Kweebec/Statue.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Kweebec_Elder_Carving.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Decorative_Sets/Kweebec/Statue_Texture.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Kweebec_Elder_Carving.png",
         "Weight": 1
       }
     ],
@@ -34,7 +34,7 @@
         "GatherType": "Woods"
       }
     },
-    "HitboxType": "Beam",
+    "HitboxType": "Plant_Large",
     "Material": "Solid",
     "Opacity": "Transparent",
     "Support": {
@@ -45,8 +45,8 @@
       ]
     },
     "VariantRotation": "NESW",
-    "ParticleColor": "#483327",
-    "TextureComputedColor": "#482518"
+    "ParticleColor": "#98704a",
+    "TextureComputedColor": "#98704A"
   },
   "PlayerAnimationsId": "Block",
   "ItemSoundSetId": "ISS_Blocks_Wood",

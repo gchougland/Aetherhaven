@@ -1,0 +1,64 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Vivarium_Tank.name",
+    "Description": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Vivarium_Tank.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Vivarium_Tank.png",
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Vivarium_Tank.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Museum/Vivarium_Tank.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Full",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Unbreakable"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#5e3e2a",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW",
+    "RequiresAlphaBlending": true,
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenMuseumDisplayUse"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_museum.display.hint"
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 16,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

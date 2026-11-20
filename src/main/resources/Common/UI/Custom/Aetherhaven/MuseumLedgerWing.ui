@@ -1,0 +1,17 @@
+﻿$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+Group { Anchor: (Height: 70);
+  Button #WingCard { Anchor: (Height: 64); TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+    Style: (Default: (Background: $T.@Card), Hovered: (Background: $T.@CardHovered), Pressed: (Background: $T.@CardPressed));
+    Group #WingChosen { Anchor: (Full: 0); Background: $T.@CardPressed; Visible: false; HitTestVisible: false; }
+    Group { Anchor: (Left: 8, Top: 8, Width: 48, Height: 48); Background: $T.@Slot; HitTestVisible: false;
+      ItemIcon #WingIcon { Anchor: (Left: 6, Top: 6, Width: 36, Height: 36); }
+    }
+    Label #WingName { Anchor: (Left: 66, Top: 9, Right: 10, Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true); HitTestVisible: false; }
+    Label #WingDone { Text: "COMPLETE"; Anchor: (Right: 10, Top: 10, Width: 80, Height: 16); Visible: false; Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, HorizontalAlignment: End, TextColor: #8fd18a); HitTestVisible: false; }
+    Label #WingCount { Anchor: (Right: 10, Top: 33, Width: 50, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 13, HorizontalAlignment: End, TextColor: #dec68d); HitTestVisible: false; }
+    Group { Anchor: (Left: 66, Right: 66, Top: 37, Height: 10); HitTestVisible: false;
+      $C.@ProgressBar #WingBar { Anchor: (Full: 0); Value: 0.0; }
+    }
+  }
+}

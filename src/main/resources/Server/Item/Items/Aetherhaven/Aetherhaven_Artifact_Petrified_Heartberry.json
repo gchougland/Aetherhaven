@@ -3,15 +3,15 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Petrified_Heartberry.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Petrified_Heartberry.description"
   },
-  "Icon": "Icons/ItemsGenerated/Rock_Crystal_Red_Small.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Petrified_Heartberry.png",
   "BlockType": {
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Resources/Crystals/Crystal_Small.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Petrified_Heartberry.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Resources/Crystals/Crystal_Big_Textures/Red.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Petrified_Heartberry.png",
         "Weight": 1
       }
     ],
@@ -22,8 +22,7 @@
         "GatherType": "Rocks"
       }
     },
-    "VariantRotation": "DoublePipe",
-    "RandomRotation": "YawStep1",
+    "VariantRotation": "NESW",
     "BlockParticleSetId": "Crystal",
     "ParticleColor": "#f36342",
     "BlockSoundSetId": "Crystal",

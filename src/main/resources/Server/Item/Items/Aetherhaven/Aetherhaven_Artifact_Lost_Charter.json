@@ -3,31 +3,19 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Lost_Charter.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Lost_Charter.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Scroll.png",
-  "IconProperties": {
-    "Scale": 0.735,
-    "Translation": [
-      0,
-      -7.495
-    ],
-    "Rotation": [
-      22.5,
-      45,
-      22.5
-    ]
-  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Lost_Charter.png",
   "BlockType": {
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Miscellaneous/Scrolls.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Lost_Charter.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Miscellaneous/Scrolls_Texture.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Lost_Charter.png",
         "Weight": 1
       }
     ],
     "Group": "Wood",
-    "VariantRotation": "Wall",
+    "VariantRotation": "NESW",
     "Flags": {},
     "Gathering": {
       "Soft": {
@@ -37,21 +25,6 @@
     "BlockParticleSetId": "Stone",
     "Support": {
       "Down": [
-        {
-          "FaceType": "Full"
-        }
-      ],
-      "Up": [
-        {
-          "FaceType": "Full"
-        }
-      ],
-      "East": [
-        {
-          "FaceType": "Full"
-        }
-      ],
-      "West": [
         {
           "FaceType": "Full"
         }

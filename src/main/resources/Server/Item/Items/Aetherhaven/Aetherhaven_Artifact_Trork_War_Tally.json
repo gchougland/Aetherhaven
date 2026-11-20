@@ -3,25 +3,25 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Trork_War_Tally.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Trork_War_Tally.description"
   },
-  "Icon": "Icons/ItemsGenerated/Bone_Skulls.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Artifact_Trork_War_Tally.png",
   "IconProperties": {
-    "Scale": 0.58823,
+    "Scale": 0.6,
     "Translation": [
-      1.8,
-      -9
+      0,
+      -14
     ],
     "Rotation": [
-      0,
-      293.625,
-      336.375
+      22.5,
+      45,
+      22.5
     ]
   },
   "BlockType": {
     "DrawType": "Model",
-    "CustomModel": "Blocks/Dungeons/Bone_Skulls.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Artifacts/Trork_War_Tally.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Dungeons/Bone_Skulls_Texture.png",
+        "Texture": "Items/Aetherhaven/Artifacts/Trork_War_Tally.png",
         "Weight": 1
       }
     ],
@@ -35,11 +35,11 @@
     "BlockParticleSetId": "Stone",
     "BlockSoundSetId": "Bone",
     "PhysicalMaterialId": "Stone",
-    "HitboxType": "Plant_Medium",
+    "HitboxType": "Plant_Large",
     "Material": "Solid",
     "Opacity": "Semitransparent",
-    "ParticleColor": "#dccd97",
-    "TextureComputedColor": "#8E845E"
+    "ParticleColor": "#5c3e2c",
+    "TextureComputedColor": "#5C3E2C"
   },
   "PlayerAnimationsId": "Item",
   "ItemSoundSetId": "ISS_Items_Bones",
