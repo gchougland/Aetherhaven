@@ -59,6 +59,7 @@ public final class MuseumBootstrap {
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Breaking());
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Damaging());
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Placing());
+        AetherhavenTestCommand.addFeatureCheck(new MuseumProtectionCheck());
         // Each of these registers its own systems and checks, so this method need not change again.
         MuseumFixtures.register(core, host);
         MuseumInteriorLifecycle.register(core, host);
