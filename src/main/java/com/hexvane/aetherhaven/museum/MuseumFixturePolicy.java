@@ -293,10 +293,14 @@ public final class MuseumFixturePolicy {
                         List<MuseumSetPiece.Write> list = new ArrayList<>();
                         for (JsonElement write : stage.getAsJsonArray()) {
                             JsonArray w = write.getAsJsonArray();
-                            if (w.size() != 4) {
-                                throw new IllegalArgumentException("a write is not [x, y, z, \"Block\"]");
+                            if (w.size() != 4 && w.size() != 5) {
+                                throw new IllegalArgumentException("a write is not [x, y, z, \"Block\"] or [x, y, z, \"Block\", \"facing\"]");
                             }
-                            list.add(new MuseumSetPiece.Write(w.get(0).getAsInt(), w.get(1).getAsInt(), w.get(2).getAsInt(), w.get(3).getAsString()));
+                            String facing = w.size() == 5 ? w.get(4).getAsString() : null;
+                            if (facing != null && !List.of("south", "east", "north", "west").contains(facing)) {
+                                throw new IllegalArgumentException("a write faces " + facing + ", not south, east, north or west");
+                            }
+                            list.add(new MuseumSetPiece.Write(w.get(0).getAsInt(), w.get(1).getAsInt(), w.get(2).getAsInt(), w.get(3).getAsString(), facing));
                         }
                         writes.add(list);
                     }

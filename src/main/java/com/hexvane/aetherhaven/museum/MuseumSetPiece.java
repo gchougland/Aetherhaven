@@ -73,7 +73,24 @@ public record MuseumSetPiece(
     }
 
     /** One block set by a stage: a cell in the room's coordinates and a block id. In the file: {@code [x, y, z, "Block"]}. */
-    public record Write(int x, int y, int z, @Nonnull String block) {}
+    /**
+     * One cell a stage writes. {@code block} is a block id, or {@code fluid:<FluidId>} (m2-glue2: the water of a
+     * basin or a cascade, written into the fluid section like a habitat's). {@code facing} is the way the block's
+     * front looks in the ROOM's own coordinates (south when left out); the engine turns it with the room.
+     */
+    public record Write(int x, int y, int z, @Nonnull String block, @Nullable String facing) {
+        public static final String FLUID = "fluid:";
+
+        public Write(int x, int y, int z, @Nonnull String block) {
+            this(x, y, z, block, null);
+        }
+
+        /** The fluid id when this write is a fluid, else null. */
+        @Nullable
+        public String fluid() {
+            return block.startsWith(FLUID) ? block.substring(FLUID.length()) : null;
+        }
+    }
 
     /** A still model: a ModelAsset id, a point in the room's coordinates, yaw in degrees as built in a west room, scale (0: 1). */
     public record Specimen(@Nonnull String model, double x, double y, double z, float yawDegrees, double scale) {}

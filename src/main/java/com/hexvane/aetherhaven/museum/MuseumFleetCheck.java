@@ -228,19 +228,22 @@ public final class MuseumFleetCheck extends AbstractAsyncCommand {
             for (UUID townId : picked) {
                 chain = chain.thenCompose(ignored -> CompletableFuture.supplyAsync(() -> MuseumInteriorService.open(home, townId, new Transform(0.5, 130.0, 0.5)), home))
                     .thenCompose(future -> future)
-                    .thenCompose(interior -> CompletableFuture.runAsync(() -> {
+                    .thenCompose(interior -> MuseumInteriorService.census(home, interior, townId).thenAccept(census -> {
                         MuseumInteriorService.requireNoShowError(townId);
                         MuseumInteriorService.OpenReport open = MuseumInteriorService.lastOpen(townId);
-                        int displays = MuseumDisplayService.displays(interior).size();
-                        require(open != null && open.source() != MuseumInteriorService.Source.NEW && !open.rebuilt() && open.spawned() == 0 && open.removed() == 0
-                            && displays == 1, "open after the restart", "town " + townId + " opened as " + open + " with " + displays + " displays");
-                        facts.add("Opened " + townId + ": " + open + ", " + displays + " display in the world for 1 exhibit in its record.");
-                    }, interior));
+                        // m2-glue2: the one exhibit is a relic, shown as its real block on a Find Square of the Dig, so
+                        // the world is read way by way; and an open after a restart stands the bare figures up again
+                        // (spawned == removed), which repairs nothing.
+                        MuseumPlanGenerator.Plan plan = MuseumInteriorLayout.current().plan();
+                        require(open != null && open.source() != MuseumInteriorService.Source.NEW && MuseumInteriorService.onlyRestood(open, plan, census)
+                            && census.wrong().isEmpty() && census.seated() == 1, "open after the restart", "town " + townId + " opened as " + open + ": " + census.line());
+                        facts.add("Opened " + townId + ": " + open + "; " + census.line() + ".");
+                    }));
             }
             return chain.thenCompose(ignored -> CompletableFuture.runAsync(() -> {
                 int loaded = inMemory(towns);
                 require(loaded <= Math.max(loadedAtBoot, picked.size()) + picked.size(), "others", loaded + " of the fleet are in memory after " + picked.size() + " were opened");
-                facts.add("In memory now: " + loaded + " of " + FLEET + ". Nothing was built, spawned or removed for any of them by the restart.");
+                facts.add("In memory now: " + loaded + " of " + FLEET + ". Nothing was built for any of them by the restart; the three opened only stood their figures up again.");
             }, home));
         }
     }

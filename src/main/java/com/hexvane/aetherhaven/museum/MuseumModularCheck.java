@@ -291,10 +291,16 @@ public final class MuseumModularCheck extends AbstractAsyncCommand {
         int inside = 0;
         int stray = 0;
         String firstStray = null;
+        // m2-glue2 review: water is a fluid, not a block; a rebuild that moved a room must not leave its pond behind.
+        int strayWater = 0;
+        int insideWater = 0;
+        String firstWater = null;
         for (int x = minX - 24; x <= maxX + 24; x++) {
             for (int z = minZ - 24; z <= maxZ + 24; z++) {
                 for (int y = minY - 2; y <= maxY + 4; y++) {
-                    if (ChunkSectionBlockUtil.blockId(interior, x, y, z) == BlockType.EMPTY_ID) {
+                    boolean empty = ChunkSectionBlockUtil.blockId(interior, x, y, z) == BlockType.EMPTY_ID;
+                    int fluid = MuseumFixtures.fluidAt(interior, x, y, z);
+                    if (empty && fluid == 0) {
                         continue;
                     }
                     boolean in = false;
@@ -303,6 +309,18 @@ public final class MuseumModularCheck extends AbstractAsyncCommand {
                             in = true;
                             break;
                         }
+                    }
+                    if (fluid != 0 && in) {
+                        insideWater++;
+                    }
+                    if (fluid != 0 && !in) {
+                        strayWater++;
+                        if (firstWater == null) {
+                            firstWater = x + "," + y + "," + z;
+                        }
+                    }
+                    if (empty) {
+                        continue;
                     }
                     if (in) {
                         inside++;
@@ -316,11 +334,12 @@ public final class MuseumModularCheck extends AbstractAsyncCommand {
                 }
             }
         }
-        if (stray > 0 || inside == 0) {
+        if (stray > 0 || inside == 0 || strayWater > 0) {
             failures++;
         }
         facts.add("BLOCKS " + inside + " inside the " + padded.size() + " modules, " + stray + " stray blocks within 24 cells of them (x " + (minX - 24) + ".." + (maxX + 24)
-            + ", z " + (minZ - 24) + ".." + (maxZ + 24) + ")" + (firstStray == null ? "" : ", first " + firstStray));
+            + ", z " + (minZ - 24) + ".." + (maxZ + 24) + ")" + (firstStray == null ? "" : ", first " + firstStray)
+            + "; " + strayWater + " stray water cells" + (firstWater == null ? "" : ", first " + firstWater) + ", " + insideWater + " water cells inside the modules");
         return failures;
     }
 

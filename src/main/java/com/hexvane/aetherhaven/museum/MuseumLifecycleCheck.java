@@ -113,38 +113,22 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
             .thenCompose(future -> future);
     }
 
-    /** Counts the real display entities against the town record: wakes the room, waits for stored entities, never spawns. */
+    /**
+     * Counts what the real rooms show against the town record, way by way (m2-glue2: {@link MuseumInteriorService#census},
+     * every one of the eight ways, not only the first museum's item displays): wakes the recorded boxes, waits for
+     * stored entities, never spawns. A wrong reading is read again for up to eight seconds (an entity just loaded).
+     */
     private static CompletableFuture<String> count(World home, World interior, UUID townId, String when) {
-        MuseumInteriorLayout layout = MuseumInteriorLayout.current();
-        return MuseumInteriorService.shownKeys(home, townId).thenCompose(shown -> {
-            // m2-glue: only an exhibit with a seat in this plan can have a display; the rest of the record is in
-            // storage until its gallery is built (149 of 285 in the stub museum). Counting the whole record waited
-            // twenty seconds for a number that could never come, long enough for the room to be parked again.
-            Set<String> seated = new java.util.HashSet<>();
-            for (MuseumInteriorLayout.Slot slot : layout.slots()) {
-                if (shown.contains(slot.key())) {
-                    seated.add(slot.key());
-                }
+        return count(home, interior, townId, when, System.currentTimeMillis() + 8000);
+    }
+
+    private static CompletableFuture<String> count(World home, World interior, UUID townId, String when, long deadline) {
+        return MuseumInteriorService.census(home, interior, townId).thenCompose(census -> {
+            if (!census.wrong().isEmpty() && System.currentTimeMillis() < deadline) {
+                return pause(400).thenCompose(ignored -> count(home, interior, townId, when, deadline));
             }
-            int expected = seated.size();
-            return MuseumDisplayService.wake(interior, MuseumDisplayService.cellsOf(layout.slots()))
-                .thenCompose(ignored -> MuseumDisplayService.settle(interior, expected, 20000))
-                .thenCompose(found -> CompletableFuture.supplyAsync(() -> {
-                    String wrong = MuseumDisplayPlan.mismatch(layout.slots(), slot -> shown.contains(slot.key()), found);
-                    require(found.size() == expected && wrong == null, "count " + when,
-                        found.size() + " display entities in " + interior.getName() + " against " + expected + " exhibits with a seat (" + shown.size()
-                            + " in the town record)" + (wrong == null ? "" : ": " + wrong));
-                    Set<String> furniture = new java.util.TreeSet<>();
-                    for (MuseumInteriorLayout.Slot slot : layout.slots()) {
-                        if (shown.contains(slot.key())) {
-                            BlockType block = ChunkSectionBlockUtil.blockType(interior, slot.x(), slot.y(), slot.z());
-                            furniture.add(block == null ? "nothing" : block.getId());
-                        }
-                    }
-                    return "Counted " + when + ": " + found.size() + " display entities, " + expected + " exhibits in the town record with a seat"
-                        + (shown.size() == expected ? "" : " (" + (shown.size() - expected) + " more in storage)")
-                        + ", each on its own slot of layout " + layout.layoutVersion() + ", standing on " + furniture + ".";
-                }, interior));
+            require(census.wrong().isEmpty(), "count " + when, "in " + interior.getName() + ": " + census.line());
+            return CompletableFuture.completedFuture("Counted " + when + ": " + census.line() + ".");
         });
     }
 
@@ -276,9 +260,21 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
             interiorBox[0] = interior;
             MuseumInteriorService.OpenReport opened = MuseumInteriorService.lastOpen(townBox[0]);
             require(opened != null && opened.source() == MuseumInteriorService.Source.FROM_DISK, "wake", "the open did not load the world from its folder: " + opened);
-            require(opened.spawned() == 0 && opened.removed() == 0 && !opened.rebuilt(), "wake", "waking had to repair the room: " + opened);
-            facts.add("Opened again: " + opened + " (Universe.loadWorld; nothing spawned, nothing removed).");
-            return count(home, interior, townBox[0], "after waking");
+            // m2-glue2: on the real rooms a wake stands every figure and every posed model up again (saved without their
+            // movement state or model; m2-figures, m2-mounts). That is spawned == removed and no more than there are
+            // figures and posed exhibits; anything else is a repair. A reconcile right after it must find nothing to do.
+            MuseumPlanGenerator.Plan plan = MuseumInteriorLayout.current().plan();
+            return MuseumInteriorService.census(home, interior, townBox[0]).thenCompose(census -> {
+                require(MuseumInteriorService.onlyRestood(opened, plan, census), "wake", "waking had to repair the room: " + opened + " (at most "
+                    + MuseumInteriorService.restandCeiling(plan, census) + " figures and posed models may be stood up again)");
+                facts.add("Opened again: " + opened + " (Universe.loadWorld; " + opened.spawned() + " figures and posed models stood up again, of at most "
+                    + MuseumInteriorService.restandCeiling(plan, census) + "; nothing was missing and nothing extra).");
+                return MuseumInteriorService.reconcile(home, interior, townBox[0]);
+            }).thenCompose(again -> {
+                require(again.spawned() == 0 && again.removed() == 0, "wake", "a second reconcile after waking got " + again);
+                facts.add("A second reconcile did nothing.");
+                return count(home, interior, townBox[0], "after waking");
+            });
         }).thenCompose(line -> {
             facts.add(line);
             return pause(4000);
@@ -288,7 +284,19 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
                 // Long enough for the engine to put the empty room's sections to sleep again: the count wakes them.
                 return pause(12000);
             })
-            .thenCompose(ignored -> count(home, interiorBox[0], townBox[0], "sixteen seconds later, the room woken again"))
+            // m2-glue2: after sixteen seconds alone the sections were parked; a posed model comes back from a parked
+            // section without its model and a figure without its movement state, and the next reconcile (the Door's
+            // open, or the ten-second pass while somebody is inside) stands them up again. So the check does what the
+            // game does: one reconcile, which may only stand up again, then the count.
+            .thenCompose(ignored -> MuseumInteriorService.census(home, interiorBox[0], townBox[0]))
+            .thenCompose(before -> MuseumInteriorService.reconcile(home, interiorBox[0], townBox[0]).thenCompose(result -> {
+                int ceiling = MuseumInteriorService.restandCeiling(MuseumInteriorLayout.current().plan(), before);
+                require(result.spawned() == result.removed() && result.spawned() <= ceiling, "parked", "the reconcile after sixteen seconds alone repaired the room: " + result
+                    + " (at most " + ceiling + " figures and posed models may be stood up again)");
+                facts.add("Sixteen seconds alone: read before any reconcile, shown by way " + before.shown() + (before.wrong().isEmpty() ? "" : " (" + before.wrong() + ")")
+                    + "; the reconcile stood " + result.spawned() + " up again.");
+                return count(home, interiorBox[0], townBox[0], "sixteen seconds later, after that reconcile");
+            }))
             .thenAccept(facts::add);
     }
 
@@ -384,14 +392,21 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
                     require(playerRef != null && pack != null, "setup", "the caller left or has no pack");
                     MuseumDonations.Donor donor = new MuseumDonations.PlayerDonor(player, playerRef);
                     List<String> carried = new ArrayList<>();
-                    MuseumInteriorLayout.Slot next = null;
-                    for (MuseumInteriorLayout.Slot slot : MuseumInteriorLayout.current().slots()) {
-                        int held = donor.count(slot.itemId());
-                        if (held > 0) {
-                            carried.add(slot.itemId() + " x" + held);
+                    // m2-glue2: the relics' seats of the generated plan (the Find Squares of the Dig).
+                    record RelicSeat(String itemId, String key, int x, int y, int z) {}
+                    MuseumPlanGenerator.Plan plan = MuseumInteriorLayout.current().plan();
+                    RelicSeat next = null;
+                    for (MuseumSeat seat : plan.seats()) {
+                        MuseumMount mount = seat.itemId() == null || seat.mountId() == null || !"relics".equals(seat.wingId()) ? null : plan.mount(seat.roomId(), seat.mountId());
+                        if (mount == null) {
+                            continue;
                         }
-                        if (next == null && !shown.contains(slot.key())) {
-                            next = slot;
+                        int held = donor.count(seat.itemId());
+                        if (held > 0) {
+                            carried.add(seat.itemId() + " x" + held);
+                        }
+                        if (next == null && !shown.contains(seat.key())) {
+                            next = new RelicSeat(seat.itemId(), seat.key(), mount.x(), mount.y(), mount.z());
                         }
                     }
                     String said = playerRef.getUsername() + " in " + world.getName() + " carries " + (carried.isEmpty() ? "no relic of the layout" : carried.toString())
@@ -399,7 +414,7 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
                     if (next == null) {
                         return CompletableFuture.completedFuture(said + " Every relic is already shown.");
                     }
-                    MuseumInteriorLayout.Slot slot = next;
+                    RelicSeat slot = next;
                     if (!who.inside()) {
                         if (donor.count(slot.itemId()) > 0) {
                             return CompletableFuture.completedFuture(said + " Nothing given.");

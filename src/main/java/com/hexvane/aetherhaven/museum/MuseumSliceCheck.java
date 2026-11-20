@@ -98,14 +98,86 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         });
     }
 
-    private static List<MuseumInteriorLayout.Slot> relicSlots(MuseumInteriorLayout layout) {
-        List<MuseumInteriorLayout.Slot> slots = new ArrayList<>();
-        for (MuseumInteriorLayout.Slot slot : layout.slots()) {
-            if ("relics".equals(slot.wingId())) {
-                slots.add(slot);
+    // m2-glue2: the check runs on the REAL generated museum. A pick is one exhibit of the plan and the cell a visitor
+    // presses for it (its mount's anchor, or its habitat's hatch or gate); the first museum's slots are gone.
+
+    /** One exhibit of the generated plan, the cell a visitor presses for it, and the way it is really shown here. */
+    private record Pick(MuseumSeat seat, int[] cell, String way) {
+        String itemId() {
+            return seat.itemId();
+        }
+
+        String key() {
+            return seat.key();
+        }
+
+        @Override
+        public String toString() {
+            return way + " " + seat.key() + " in " + seat.roomId() + " at " + cell[0] + "," + cell[1] + "," + cell[2];
+        }
+    }
+
+    private static int[] useCell(MuseumPlanGenerator.Plan plan, MuseumSeat seat) {
+        if (seat.mountId() != null) {
+            MuseumMount mount = plan.mount(seat.roomId(), seat.mountId());
+            return mount == null ? null : new int[] {mount.x(), mount.y(), mount.z()};
+        }
+        MuseumHabitat habitat = seat.habitatId() == null ? null : plan.habitat(seat.roomId(), seat.habitatId());
+        return habitat == null || habitat.use() == null ? null : new int[] {habitat.use().x(), habitat.use().y(), habitat.use().z()};
+    }
+
+    /** Every bound seat of one wing whose item this server has, in plan order. */
+    private static List<Pick> picksOf(MuseumPlanGenerator.Plan plan, String wingId) {
+        List<Pick> picks = new ArrayList<>();
+        for (MuseumSeat seat : plan.seats()) {
+            int[] cell = seat.itemId() == null || !wingId.equals(seat.wingId()) ? null : useCell(plan, seat);
+            if (cell != null && com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(seat.itemId()) != null) {
+                picks.add(new Pick(seat, cell, seat.show()));
             }
         }
-        return slots;
+        return picks;
+    }
+
+    /**
+     * The ways of showing as a visitor meets them: the engine's words, with a habitat split into the swimmer (a fish
+     * at a Keeper's Hatch) and the walker (a critter at a Release Gate or on a leash).
+     */
+    static String visitorWay(com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, MuseumSeat seat) {
+        String way = MuseumDisplayService.wayOf(context, seat);
+        if (MuseumShows.HABITAT.equals(way) && seat.habitatId() != null) {
+            MuseumHabitat habitat = context.plan().habitat(seat.roomId(), seat.habitatId());
+            return habitat != null && MuseumHabitat.SWIM.equals(habitat.mode()) ? "swimmer" : "walker";
+        }
+        return way;
+    }
+
+    /**
+     * Interior thread. The first exhibit of every way of showing outside the given wings that is not yet on show, in
+     * plan order, and (under the keys {@code item#2} and {@code item#3}) two more of the item way for the break step.
+     */
+    static java.util.Map<String, MuseumSeat> firstOfEveryWay(com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, Set<String> notWings) {
+        java.util.Map<String, MuseumSeat> first = new java.util.LinkedHashMap<>();
+        for (MuseumSeat seat : context.plan().seats()) {
+            if (seat.itemId() == null || notWings.contains(seat.wingId()) || context.shown(seat) || useCell(context.plan(), seat) == null
+                || com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(seat.itemId()) == null) {
+                continue;
+            }
+            String way = visitorWay(context, seat);
+            if (first.putIfAbsent(way, seat) != null && MuseumShows.ITEM.equals(way)) {
+                if (first.putIfAbsent("item#2", seat) != null) {
+                    first.putIfAbsent("item#3", seat);
+                }
+            }
+        }
+        return first;
+    }
+
+    private static int sum(java.util.Map<String, Integer> counts) {
+        int total = 0;
+        for (int value : counts.values()) {
+            total += value;
+        }
+        return total;
     }
 
     private static CompletableFuture<Void> headless(List<String> facts) {
@@ -115,7 +187,8 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
             return CompletableFuture.failedFuture(new IllegalStateException("setup: no plugin or no default world"));
         }
         MuseumInteriorLayout layout = MuseumInteriorLayout.current();
-        List<MuseumInteriorLayout.Slot> slots = relicSlots(layout);
+        MuseumPlanGenerator.Plan plan = layout.plan();
+        List<Pick> slots = picksOf(plan, "relics");
         UUID townId = UUID.randomUUID();
         UUID owner = UUID.randomUUID();
         SimpleItemContainer pack = new SimpleItemContainer((short) 54);
@@ -130,23 +203,22 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         World[] interiorBox = new World[1];
         int[] rewardGold = new int[1];
         int[] total = new int[1];
-        List<KindUse> kindUses = kindUses(layout);
+        List<Pick> ways = new ArrayList<>();
+        MuseumSeat[] spareItem = new MuseumSeat[2];
         List<String> crateExpected = new ArrayList<>();
         return CompletableFuture.supplyAsync(() -> {
             require(MuseumService.available(), "setup", "the Museum pack is not loaded");
-            require(slots.size() >= 8, "layout", "the relics wing has only " + slots.size() + " slots");
+            require(!plan.isEmpty(), "layout", "this server has no generated plan (no room file was read)");
+            require(slots.size() >= 9, "layout", "the relics wing has only " + slots.size() + " seats in the plan");
             MuseumWing wing = MuseumCatalog.current().wing("relics");
             require(wing != null, "catalog", "the relics wing did not load");
-            for (MuseumInteriorLayout.Slot slot : slots) {
-                require(wing.has(slot.itemId()), "layout", "slot item " + slot.itemId() + " is not a relic of this game");
-            }
             require(PersistentWorldSupport.shouldPersistWorldData(home), "setup", "the default world does not save town data");
             TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
             TownRecord town = new TownRecord(townId, owner, home.getName(), 4096, 128, 4096, 1, 1, System.currentTimeMillis());
             town.setDisplayName("Museum Slice Fixture");
             tm.putTown(town);
-            facts.add("Layout " + (layout.standIn() ? "STAND-IN (no interior.json in the pack)" : "version " + layout.layoutVersion() + " from the pack")
-                + ", " + layout.modules().size() + " modules, " + slots.size() + " relic slots.");
+            facts.add("Layout version " + layout.layoutVersion() + ", plan " + plan.signature() + ", " + plan.rooms().size() + " rooms, " + layout.modules().size()
+                + " modules, " + plan.mounts().size() + " mounts, " + slots.size() + " relic seats in " + slots.get(0).seat().roomId() + ".");
             return town;
         }, home)
             .thenCompose(town -> MuseumInteriorService.open(home, townId, new Transform(0.5, 130.0, 0.5)))
@@ -186,122 +258,148 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
             .thenCompose(empty -> {
                 require(empty.kind() == MuseumDonations.Kind.EMPTY, "empty hand", "an empty hand got " + empty.kind());
                 // The relic is in the pack but not in the hand: a display must leave it there.
-                MuseumInteriorLayout.Slot carriedOnly = slots.get(8 % slots.size());
+                Pick carriedOnly = slots.get(8);
                 pack.addItemStack(new ItemStack(carriedOnly.itemId(), 1));
                 member.hold(null);
-                return useAt(interiorBox[0], member, carriedOnly.x(), carriedOnly.y(), carriedOnly.z());
+                return useAt(interiorBox[0], member, carriedOnly.cell()[0], carriedOnly.cell()[1], carriedOnly.cell()[2]);
             })
             .thenCompose(notHeld -> {
-                MuseumInteriorLayout.Slot carriedOnly = slots.get(8 % slots.size());
+                Pick carriedOnly = slots.get(8);
                 require(notHeld.kind() == MuseumDonations.Kind.EMPTY && member.count(carriedOnly.itemId()) == 1, "in the pack, not in the hand",
                     "a relic carried but not held got " + notHeld.kind() + " and " + member.count(carriedOnly.itemId()) + " are left in the pack");
-                // Something else in the hand (the spare copy of the first relic): the display takes neither.
+                // Something else in the hand (the spare copy of the first relic): the mount takes neither.
                 member.hold(slots.get(0).itemId());
-                return useAt(interiorBox[0], member, carriedOnly.x(), carriedOnly.y(), carriedOnly.z());
+                return useAt(interiorBox[0], member, carriedOnly.cell()[0], carriedOnly.cell()[1], carriedOnly.cell()[2]);
             })
             .thenCompose(otherInHand -> {
-                MuseumInteriorLayout.Slot carriedOnly = slots.get(8 % slots.size());
-                // Museum 2: something that belongs on none of the mount's seats is REFUSED with its own line; an older
-                // layout without a plan still answers EMPTY. Either way neither find leaves the pack.
-                require((otherInHand.kind() == MuseumDonations.Kind.EMPTY || otherInHand.kind() == MuseumDonations.Kind.REFUSED)
+                Pick carriedOnly = slots.get(8);
+                require(otherInHand.kind() == MuseumDonations.Kind.REFUSED
                         && member.count(carriedOnly.itemId()) == 1 && member.count(slots.get(0).itemId()) == 1,
-                    "another find in the hand", "a display used with another find in the hand got " + otherInHand.kind() + " " + otherInHand.detail());
+                    "another find in the hand", "a mount used with another find in the hand got " + otherInHand.kind() + " " + otherInHand.detail());
                 member.hold(null);
-                facts.add("Three relics donated from the hand through the display handler; a duplicate, a stranger, an empty hand, a relic carried in the pack but not held, and another find held at that relic's display changed nothing.");
-                return count(home, interiorBox[0], townId, layout, 3, "after donating");
+                facts.add("Three relics placed from the hand on their Find Squares through the mount handler; a duplicate, a stranger, an empty hand, a relic carried in the pack but not held, and another find held at that relic's mount changed nothing.");
+                return count(home, interiorBox[0], townId, 3, "after placing");
             })
             .thenCompose(line -> {
                 facts.add(line);
                 return MuseumInteriorService.reconcile(home, interiorBox[0], townId);
             })
             .thenCompose(result -> {
-                require(result.spawned() == 0 && result.removed() == 0 && result.kept() == 3, "make it match", "a room that was right got " + result);
-                // Break the room: take one display away, stand a twin on another slot and a stray on an empty one.
-                return CompletableFuture.supplyAsync(() -> {
-                    World interior = interiorBox[0];
-                    MuseumInteriorLayout.Slot gone = slots.get(0);
-                    for (MuseumDisplayPlan.Found found : MuseumDisplayService.list(interior)) {
-                        if (MuseumDisplayPlan.slotOf(List.of(gone), found.x(), found.y(), found.z()) != null) {
-                            MuseumDisplayService.remove(interior, found.id());
-                        }
+                require(result.spawned() == 0 && result.removed() == 0, "make it match", "a museum that was right got " + result);
+                return MuseumInteriorService.checkContext(home, interiorBox[0], townId);
+            })
+            .thenCompose(context -> CompletableFuture.supplyAsync(() -> firstOfEveryWay(context, Set.of("relics")), interiorBox[0]))
+            .thenCompose(first -> {
+                // One exhibit of every way of showing the real rooms have, each pressed on its own mount, hatch or gate.
+                for (java.util.Map.Entry<String, MuseumSeat> entry : first.entrySet()) {
+                    if (entry.getKey().equals("item#2")) {
+                        spareItem[0] = entry.getValue();
+                    } else if (entry.getKey().equals("item#3")) {
+                        spareItem[1] = entry.getValue();
+                    } else {
+                        ways.add(new Pick(entry.getValue(), useCell(plan, entry.getValue()), entry.getKey()));
                     }
-                    MuseumInteriorLayout.Slot twin = slots.get(1);
-                    MuseumDisplayService.spawn(interior, twin.itemId(), new Vector3d(twin.pointX(), twin.pointY(), twin.pointZ()), 0f);
-                    MuseumInteriorLayout.Slot stray = slots.get(4);
-                    MuseumDisplayService.spawn(interior, stray.itemId(), new Vector3d(stray.pointX(), stray.pointY(), stray.pointZ()), 0f);
-                    return MuseumDisplayService.list(interior).size();
-                }, interiorBox[0]);
-            })
-            .thenCompose(broken -> {
-                require(broken == 4, "make it match", "the broken room holds " + broken + " displays, expected 4");
-                return MuseumInteriorService.reconcile(home, interiorBox[0], townId);
-            })
-            .thenCompose(result -> {
-                require(result.spawned() == 1 && result.removed() == 2, "make it match", "a broken room got " + result);
-                return count(home, interiorBox[0], townId, layout, 3, "after repair");
-            })
-            .thenCompose(line -> {
-                facts.add("A room broken on purpose (one display removed, one twin, one stray) was repaired: 1 spawned, 2 removed. " + line);
-                // Every kind of display, two exhibits each, the second one used on the furniture's farthest cell.
-                if (!layout.standIn()) {
-                    require(kindUses.size() == 10, "kinds", "the layout gives only " + kindUses.size() + " of the ten uses (two for each of plinth, case, wall, tank, shelf): " + kindUses);
                 }
+                Set<String> have = new java.util.TreeSet<>();
+                for (Pick pick : ways) {
+                    have.add(pick.way());
+                }
+                for (String needed : List.of(MuseumShows.ITEM, MuseumShows.POSED, MuseumShows.BLOCK, MuseumShows.STAGE, MuseumShows.FIGURE, "swimmer", "walker", MuseumShows.SPECIMEN)) {
+                    require(have.contains(needed), "ways", "no room of this museum has a free exhibit shown as " + needed + " (found " + have + ")");
+                }
+                require(spareItem[0] != null && spareItem[1] != null, "ways", "the plan has fewer than three exhibits shown as items");
                 CompletableFuture<Void> chain = CompletableFuture.completedFuture(null);
-                for (KindUse use : kindUses) {
+                for (Pick pick : ways) {
                     chain = chain.thenCompose(ignored -> {
-                        pack.addItemStack(new ItemStack(use.slot().itemId(), 1));
-                        member.hold(use.slot().itemId());
-                        return useAt(interiorBox[0], member, use.cell()[0], use.cell()[1], use.cell()[2]);
-                    }).thenAccept(result -> require(result.kind() == MuseumDonations.Kind.DONATED && result.donated().equals(List.of(use.slot().itemId())),
-                        "kind " + use.what(), use.slot().key() + " used at " + java.util.Arrays.toString(use.cell()) + " got " + result.kind() + " " + result.donated() + " " + result.detail()));
+                        pack.addItemStack(new ItemStack(pick.itemId(), 1));
+                        member.hold(pick.itemId());
+                        return useAt(interiorBox[0], member, pick.cell()[0], pick.cell()[1], pick.cell()[2]);
+                    }).thenAccept(result -> require(result.kind() == MuseumDonations.Kind.DONATED && result.donated().equals(List.of(pick.itemId())),
+                        "way " + pick.way(), pick + " got " + result.kind() + " " + result.donated() + " " + result.detail()));
                 }
                 return chain;
             })
             .thenCompose(ignored -> {
-                total[0] = 3 + kindUses.size();
-                return count(home, interiorBox[0], townId, layout, total[0], "after every kind of display");
+                member.hold(null);
+                total[0] = 3 + ways.size();
+                return count(home, interiorBox[0], townId, total[0], "after one exhibit of every way of showing");
             })
             .thenCompose(line -> {
                 List<String> said = new ArrayList<>();
-                for (KindUse use : kindUses) {
-                    said.add(use.toString());
+                for (Pick pick : ways) {
+                    said.add(pick.toString());
                 }
-                facts.add("Every kind of display took its exhibit from the hand: " + String.join("; ", said) + ". " + line);
-                // The crate, with a mixed pack: two relics, one find for every other wing, next to the spare copy of
-                // a relic already shown, the relic carried earlier and whatever rewards came in.
+                facts.add("Every way of showing took its exhibit from the hand in a real room: " + String.join("; ", said) + ". " + line);
+                // Break the museum on purpose: the item display taken away, a twin stood on the posed weapon's seat and a
+                // stray on an item seat nothing was given for.
+                return CompletableFuture.supplyAsync(() -> {
+                    World interior = interiorBox[0];
+                    MuseumSeat item = null;
+                    MuseumSeat posed = null;
+                    for (Pick pick : ways) {
+                        item = MuseumShows.ITEM.equals(pick.way()) ? pick.seat() : item;
+                        posed = MuseumShows.POSED.equals(pick.way()) ? pick.seat() : posed;
+                    }
+                    int removed = 0;
+                    for (MuseumDisplayService.Display display : MuseumDisplayService.displays(interior)) {
+                        if (Math.abs(display.x() - item.x()) + Math.abs(display.y() - item.y()) + Math.abs(display.z() - item.z()) < 0.05) {
+                            removed += MuseumDisplayService.remove(interior, display.id()) ? 1 : 0;
+                        }
+                    }
+                    require(removed == 1, "make it match", "the item display of " + item.key() + " was not found to take away (" + removed + ")");
+                    require(MuseumDisplayService.spawn(interior, posed.itemId(), new Vector3d(posed.x(), posed.y(), posed.z()), 0f) != null, "make it match", "no twin could be spawned");
+                    require(MuseumDisplayService.spawn(interior, spareItem[0].itemId(), new Vector3d(spareItem[0].x(), spareItem[0].y(), spareItem[0].z()), 0f) != null,
+                        "make it match", "no stray could be spawned");
+                    return null;
+                }, interiorBox[0]);
+            })
+            .thenCompose(ignored -> MuseumInteriorService.reconcile(home, interiorBox[0], townId))
+            .thenCompose(result -> {
+                require(result.spawned() >= 1 && result.removed() >= 2, "make it match", "a broken museum got " + result);
+                facts.add("A museum broken on purpose (one item display removed, a twin on the posed seat, a stray on an empty item seat) was repaired by the one reconcile: " + result + ".");
+                return count(home, interiorBox[0], townId, total[0], "after repair");
+            })
+            .thenCompose(line -> MuseumInteriorService.reconcile(home, interiorBox[0], townId))
+            .thenCompose(result -> {
+                require(result.spawned() == 0 && result.removed() == 0, "make it match", "a second reconcile after the repair got " + result);
+                // The Prep Desk, with a mixed pack: two relics, one find for every wing that still lacks one, next to
+                // the spare copy of a relic already shown, the relic carried earlier and whatever rewards came in.
                 pack.addItemStack(new ItemStack(slots.get(5).itemId(), 1));
                 pack.addItemStack(new ItemStack(slots.get(6).itemId(), 1));
                 return MuseumInteriorService.shownKeys(home, townId);
             })
             .thenCompose(shown -> {
                 Set<String> wingsFed = new java.util.HashSet<>(Set.of("relics"));
-                for (MuseumInteriorLayout.Slot slot : layout.slots()) {
-                    MuseumWing wing = MuseumCatalog.current().wing(slot.wingId());
-                    if (wing != null && wing.has(slot.itemId()) && !shown.contains(slot.key()) && member.count(slot.itemId()) == 0 && wingsFed.add(slot.wingId())) {
-                        pack.addItemStack(new ItemStack(slot.itemId(), 1));
+                for (MuseumSeat seat : plan.seats()) {
+                    MuseumWing wing = seat.itemId() == null ? null : MuseumCatalog.current().wing(seat.wingId());
+                    // A figure piece and a living exhibit are left to their own step above: the pack gives one plain find a wing.
+                    if (wing != null && wing.has(seat.itemId()) && !shown.contains(seat.key()) && member.count(seat.itemId()) == 0
+                        && (MuseumShows.ITEM.equals(seat.show()) || MuseumShows.POSED.equals(seat.show()) || MuseumShows.BLOCK.equals(seat.show()))
+                        && com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(seat.itemId()) != null && wingsFed.add(seat.wingId())) {
+                        pack.addItemStack(new ItemStack(seat.itemId(), 1));
                     }
                 }
-                // What the crate must take: everything carried that the record lacks and that has a display.
-                for (MuseumInteriorLayout.Slot slot : layout.slots()) {
-                    MuseumWing wing = MuseumCatalog.current().wing(slot.wingId());
-                    if (wing != null && wing.has(slot.itemId()) && !shown.contains(slot.key()) && member.count(slot.itemId()) > 0) {
-                        crateExpected.add(slot.itemId());
+                // What the desk must take: everything carried that the record lacks and that has a seat.
+                for (MuseumSeat seat : plan.seats()) {
+                    MuseumWing wing = seat.itemId() == null ? null : MuseumCatalog.current().wing(seat.wingId());
+                    if (wing != null && wing.has(seat.itemId()) && !shown.contains(seat.key()) && member.count(seat.itemId()) > 0) {
+                        crateExpected.add(seat.itemId());
                     }
                 }
                 return crate(interiorBox[0], member);
             })
             .thenCompose(crate -> {
                 require(crate.kind() == MuseumDonations.Kind.DONATED && Set.copyOf(crate.donated()).equals(Set.copyOf(crateExpected)) && crate.donated().size() == crateExpected.size(),
-                    "crate", crate.kind() + " took " + crate.donated() + ", expected " + crateExpected + " (" + crate.detail() + ")");
-                require(crateExpected.size() >= 3, "crate", "the mixed pack held only " + crateExpected);
-                require(member.count(slots.get(0).itemId()) == 1, "crate", "the crate took a relic the Museum already shows");
+                    "prep desk", crate.kind() + " took " + crate.donated() + ", expected " + crateExpected + " (" + crate.detail() + ")");
+                require(crateExpected.size() >= 3, "prep desk", "the mixed pack held only " + crateExpected);
+                require(member.count(slots.get(0).itemId()) == 1, "prep desk", "the desk took a relic the Museum already shows");
                 total[0] += crateExpected.size();
                 return crate(interiorBox[0], stranger);
             })
             .thenCompose(outsider -> {
-                require(outsider.kind() == MuseumDonations.Kind.REFUSED && stranger.count(slots.get(3).itemId()) == 1, "crate", "a stranger's crate use got " + outsider.kind());
+                require(outsider.kind() == MuseumDonations.Kind.REFUSED && stranger.count(slots.get(3).itemId()) == 1, "prep desk", "a stranger's desk use got " + outsider.kind());
                 // Every reward step reached is marked paid exactly when its items exist, and the gold in the pack is
-                // the gold of those steps, less the one coin the crate put on show.
+                // the gold of those steps, less the one coin the desk put on show.
                 return CompletableFuture.supplyAsync(() -> {
                     TownRecord town = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(townId);
                     TownMuseum museum = town.getMuseum();
@@ -335,11 +433,11 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                 int onShow = crateExpected.contains(coin) ? 1 : 0;
                 require(gold > 0 && paid == gold - onShow, "rewards", "the donor holds " + paid + " gold coins, the reward steps paid give " + gold + " and " + onShow + " coin went on show");
                 rewardGold[0] = gold;
-                return count(home, interiorBox[0], townId, layout, total[0], "after the crate");
+                return count(home, interiorBox[0], townId, total[0], "after the Prep Desk");
             })
             .thenCompose(line -> {
-                facts.add("The donation crate took everything carried that the Museum lacked (" + crateExpected.size() + " finds: " + crateExpected + "), each to its own display, and left the spare copy; a stranger's crate use changed nothing; every reward step reached is marked paid once (" + rewardGold[0] + " gold in all). " + line);
-                // Two members use the same empty display at the same moment, each carrying the relic.
+                facts.add("The Prep Desk took everything carried that the Museum lacked (" + crateExpected.size() + " finds: " + crateExpected + "), each to its own seat, and left the spare copy; a stranger's use changed nothing; every reward step reached is marked paid once (" + rewardGold[0] + " gold in all). " + line);
+                // Two members use the same empty mount at the same moment, each carrying the relic.
                 String contested = slots.get(7).itemId();
                 racePackA.addItemStack(new ItemStack(contested, 1));
                 racePackB.addItemStack(new ItemStack(contested, 1));
@@ -354,31 +452,32 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                 require(donated == 1 && left == 1, "two at once", donated + " of two donations went through and " + left + " relics are left in the two packs ("
                     + pair.get(0).kind() + " " + pair.get(0).detail() + "; " + pair.get(1).kind() + " " + pair.get(1).detail() + ")");
                 total[0] += 1;
-                return count(home, interiorBox[0], townId, layout, total[0], "after two members used one display at once");
+                return count(home, interiorBox[0], townId, total[0], "after two members used one mount at once");
             })
             .thenCompose(line -> {
-                facts.add("Two members used one empty display at the same moment: one relic went on show, the other stayed in its pack. " + line);
-                return CompletableFuture.runAsync(() -> {
-                    AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).saveToDisk();
-                    try {
-                        Files.createDirectories(marker().getParent());
-                        Files.writeString(marker(), townId + "\n" + total[0]);
-                    } catch (IOException e) {
-                        throw new IllegalStateException("save: " + e);
-                    }
-                    facts.add("Town " + townId + " saved for the restart check.");
-                }, home);
-            });
+                facts.add("Two members used one empty mount at the same moment: one relic went on show, the other stayed in its pack. " + line);
+                return MuseumInteriorService.census(home, interiorBox[0], townId);
+            })
+            .thenCompose(census -> CompletableFuture.runAsync(() -> {
+                AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).saveToDisk();
+                try {
+                    Files.createDirectories(marker().getParent());
+                    Files.writeString(marker(), townId + "\n" + total[0] + "\n" + census.shown());
+                } catch (IOException e) {
+                    throw new IllegalStateException("save: " + e);
+                }
+                facts.add("Town " + townId + " saved for the restart check.");
+            }, home));
     }
 
     private static CompletableFuture<MuseumDonations.Result> crate(World interior, MuseumDonations.Donor donor) {
         return CompletableFuture.supplyAsync(() -> MuseumDonations.useCrate(interior, donor), interior).thenCompose(future -> future);
     }
 
-    /** Takes the slot's exhibit into the hand (whether or not the pack has one) and uses the display's main cell. */
-    private static CompletableFuture<MuseumDonations.Result> use(World interior, MuseumDonations.PackDonor donor, MuseumInteriorLayout.Slot slot) {
-        donor.hold(slot.itemId());
-        return useAt(interior, donor, slot.x(), slot.y(), slot.z());
+    /** Takes the pick's exhibit into the hand (whether or not the pack has one) and uses its mount's cell. */
+    private static CompletableFuture<MuseumDonations.Result> use(World interior, MuseumDonations.PackDonor donor, Pick pick) {
+        donor.hold(pick.itemId());
+        return useAt(interior, donor, pick.cell()[0], pick.cell()[1], pick.cell()[2]);
     }
 
     private static CompletableFuture<MuseumDonations.Result> useAt(World interior, MuseumDonations.Donor donor, int x, int y, int z) {
@@ -386,101 +485,28 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
             .thenCompose(future -> future);
     }
 
-    /** One Use of the kinds pass: the slot, the cell of its furniture that is pressed, and words for the report. */
-    private record KindUse(MuseumInteriorLayout.Slot slot, int[] cell, String what) {
-        @Override
-        public String toString() {
-            return what + " " + slot.key();
-        }
+    private static CompletableFuture<Void> pause(long millis) {
+        return CompletableFuture.runAsync(() -> {}, CompletableFuture.delayedExecutor(millis, TimeUnit.MILLISECONDS));
     }
 
     /**
-     * Two slots of every kind of display outside the Relics wing (which the first steps use). The second of a kind is
-     * pressed on the furniture's farthest cell: the top of a case, the upper right cell of a shelf.
+     * Counts what the real rooms show against the town record, way by way ({@link MuseumInteriorService#census}):
+     * wakes the recorded boxes, waits for stored entities, never spawns. An entity just added may need a few ticks,
+     * so a wrong reading is read again for up to six seconds. Fails unless exactly {@code expected} exhibits are in
+     * the record, every one has a seat, and every way shows what the record asks of it.
      */
-    private static List<KindUse> kindUses(MuseumInteriorLayout layout) {
-        List<KindUse> uses = new ArrayList<>();
-        MuseumCatalog catalog = MuseumCatalog.current();
-        for (String kind : List.of("plinth", "case", "wall", "tank", "shelf")) {
-            int taken = 0;
-            for (MuseumInteriorLayout.Slot slot : layout.slots()) {
-                MuseumWing wing = catalog.wing(slot.wingId());
-                if (!kind.equals(slot.kind()) || "relics".equals(slot.wingId()) || wing == null || !wing.has(slot.itemId())) {
-                    continue;
-                }
-                List<int[]> cells = slot.cells();
-                boolean filler = taken == 1 && cells.size() > 1;
-                uses.add(new KindUse(slot, filler ? cells.getLast() : cells.getFirst(), kind + (filler ? " (used on its filler cell)" : "")));
-                if (++taken == 2) {
-                    break;
-                }
+    private static CompletableFuture<String> count(World home, World interior, UUID townId, int expected, String when) {
+        return count(home, interior, townId, expected, when, System.currentTimeMillis() + 6000);
+    }
+
+    private static CompletableFuture<String> count(World home, World interior, UUID townId, int expected, String when, long deadline) {
+        return MuseumInteriorService.census(home, interior, townId).thenCompose(census -> {
+            boolean right = census.records() == expected && census.seated() == expected && census.wrong().isEmpty();
+            if (!right && census.records() == expected && System.currentTimeMillis() < deadline) {
+                return pause(300).thenCompose(ignored -> count(home, interior, townId, expected, when, deadline));
             }
-        }
-        return uses;
-    }
-
-    /**
-     * Counts the real display entities in the interior against the town record. Wakes the room, waits for stored
-     * entities, never spawns. Fails unless exactly {@code expected} exhibits are in the record AND on their slots.
-     */
-    private static CompletableFuture<String> count(World home, World interior, UUID townId, MuseumInteriorLayout layout, int expected, String when) {
-        return MuseumInteriorService.shownKeys(home, townId).thenCompose(shown -> {
-            require(shown.size() == expected, "count " + when, "the town record shows " + shown.size() + " exhibits, expected " + expected);
-            return MuseumDisplayService.wake(interior, MuseumDisplayService.cellsOf(layout.slots()))
-                .thenCompose(ignored -> MuseumDisplayService.settle(interior, expected, 20000))
-                .thenCompose(found -> CompletableFuture.supplyAsync(() -> {
-                    String wrong = MuseumDisplayPlan.mismatch(layout.slots(), slot -> shown.contains(slot.key()), found);
-                    require(found.size() == expected && wrong == null, "count " + when,
-                        found.size() + " display entities in " + interior.getName() + " against " + shown.size() + " in the town record" + (wrong == null ? "" : ": " + wrong));
-                    // Wing by wing, and each display inside the cells of its own furniture.
-                    java.util.Map<String, int[]> wings = new java.util.TreeMap<>();
-                    java.util.Map<String, String> sizes = new java.util.TreeMap<>();
-                    for (MuseumInteriorLayout.Slot slot : layout.slots()) {
-                        if (shown.contains(slot.key())) {
-                            wings.computeIfAbsent(slot.wingId(), ignored -> new int[2])[0]++;
-                        }
-                    }
-                    for (MuseumDisplayPlan.Found display : found) {
-                        MuseumInteriorLayout.Slot slot = MuseumDisplayPlan.slotOf(layout.slots(), display.x(), display.y(), display.z());
-                        require(slot != null && slot.holds(display.x(), display.y(), display.z()), "count " + when,
-                            "the display of " + display.itemId() + " at " + display.x() + ", " + display.y() + ", " + display.z() + " is outside its furniture's cells");
-                        wings.computeIfAbsent(slot.wingId(), ignored -> new int[2])[1]++;
-                        sizes.merge(slot.kind(), String.format(java.util.Locale.ROOT, "%.2f", MuseumDisplayService.scaleOf(interior, display.id())),
-                            (old, more) -> old.contains(more) ? old : old + "/" + more);
-                    }
-                    List<String> byWing = new ArrayList<>();
-                    for (java.util.Map.Entry<String, int[]> wing : wings.entrySet()) {
-                        require(wing.getValue()[0] == wing.getValue()[1], "count " + when,
-                            "wing " + wing.getKey() + " has " + wing.getValue()[1] + " display entities against " + wing.getValue()[0] + " in the town record");
-                        byWing.add(wing.getKey() + " " + wing.getValue()[1]);
-                    }
-                    // What block each shown exhibit stands on. With a real layout that must be museum furniture.
-                    Set<String> furniture = new java.util.TreeSet<>();
-                    for (MuseumInteriorLayout.Slot slot : layout.slots()) {
-                        if (shown.contains(slot.key())) {
-                            var block = com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.blockType(interior, slot.x(), slot.y(), slot.z());
-                            furniture.add(block == null ? "nothing" : block.getId());
-                        }
-                    }
-                    if (!layout.standIn()) {
-                        for (String block : furniture) {
-                            require(block.startsWith("Aetherhaven_Museum_"), "count " + when, "a shown exhibit stands on " + block + ", not on museum furniture");
-                        }
-                    }
-                    // A critter whose caged role this server has must be alive in its tank, not an item behind glass.
-                    int wantedAlive = 0;
-                    for (MuseumInteriorLayout.Slot slot : layout.slots()) {
-                        if (shown.contains(slot.key()) && "tank".equals(slot.kind()) && MuseumExhibitCritters.cagedRole(slot.itemId()) != null) {
-                            wantedAlive++;
-                        }
-                    }
-                    int alive = MuseumExhibitCritters.list(interior).size();
-                    require(alive == wantedAlive, "count " + when,
-                        alive + " live creatures in the tanks against " + wantedAlive + " donated critters that have a caged role on this server");
-                    return "Counted " + when + ": " + found.size() + " display entities in " + interior.getName() + ", " + shown.size()
-                        + " exhibits in the town record (wing by wing: " + String.join(", ", byWing) + "), each display on its own slot's point, inside its own furniture's cells, holding its own exhibit, on "
-                        + furniture + "; sizes sent by kind " + sizes + "; " + alive + " of them are live creatures, one in each donated critter's tank.";
-                }, interior));
+            require(right, "count " + when, "expected " + expected + " exhibits on show in " + interior.getName() + ": " + census.line());
+            return CompletableFuture.completedFuture("Counted " + when + ": " + census.line() + ".");
         });
     }
 
@@ -493,7 +519,10 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         }
     }
 
-    /** A player: outside, go in; inside, hold a find and use its display, for two relics and then every kind. */
+    /**
+     * A player: outside, go in; inside, hold a find and use its mount, for two relics and then one exhibit of every
+     * way of showing. The eight are also named with their cells, for a block press by packet.
+     */
     private static CompletableFuture<Void> asPlayer(Ref<EntityStore> player, Consumer<String> report) {
         if (player == null || !player.isValid()) {
             report.accept(PREFIX + "FAIL at setup: the caller has no entity.");
@@ -520,12 +549,14 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                     : PREFIX + "FAIL at entering: " + root(error)));
                 return;
             }
-            List<MuseumInteriorLayout.Slot> slots = relicSlots(MuseumInteriorLayout.current());
-            List<KindUse> kinds = kindUses(MuseumInteriorLayout.current());
+            MuseumPlanGenerator.Plan plan = MuseumInteriorLayout.current().plan();
+            List<Pick> slots = picksOf(plan, "relics");
             ItemContainer inventory = InventoryComponent.getCombined(store, player, InventoryComponent.EVERYTHING);
             InventoryComponent.Hotbar hotbar = store.getComponent(player, InventoryComponent.Hotbar.getComponentType());
-            if (slots.size() < 4 || inventory == null || hotbar == null) {
-                report.accept(PREFIX + "FAIL at setup: no slots, no pack or no hotbar.");
+            UUID townId = MuseumInteriorService.townIdOf(world);
+            World home = townId == null ? null : MuseumInteriorService.homeOf(townId);
+            if (slots.size() < 4 || inventory == null || hotbar == null || home == null) {
+                report.accept(PREFIX + "FAIL at setup: no relic seats, no pack, no hotbar or no home world.");
                 return;
             }
             // The caller's real hand: the active hotbar slot, exactly what a block Use is given. Nothing is taken
@@ -533,40 +564,44 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
             ItemContainer hand = hotbar.getInventory();
             short handSlot = (short) Math.max(0, hotbar.getActiveSlot());
             MuseumDonations.Donor donor = new MuseumDonations.PlayerDonor(player, playerRef, hand, handSlot);
-            UUID townId = MuseumInteriorService.townIdOf(world);
             intoHand(hand, handSlot, inventory, slots.get(0).itemId());
-            MuseumDonations.useDisplay(world, donor, slots.get(0).x(), slots.get(0).y(), slots.get(0).z())
+            MuseumDonations.useDisplay(world, donor, slots.get(0).cell()[0], slots.get(0).cell()[1], slots.get(0).cell()[2])
                 .thenCompose(first -> CompletableFuture.supplyAsync(() -> {
                     intoHand(hand, handSlot, inventory, slots.get(1).itemId());
-                    return MuseumDonations.useDisplay(world, donor, slots.get(1).x(), slots.get(1).y(), slots.get(1).z());
+                    return MuseumDonations.useDisplay(world, donor, slots.get(1).cell()[0], slots.get(1).cell()[1], slots.get(1).cell()[2]);
                 }, world)
                     .thenCompose(future -> future)
-                    .thenCompose(second -> CompletableFuture.supplyAsync(() -> MuseumDisplayService.list(world).size(), world)
-                        .thenAccept(displays -> report.accept(PREFIX + "player USE. " + playerRef.getUsername() + " used two displays in "
-                            + world.getName() + " (town " + townId + "): " + first.kind() + ", " + second.kind() + "; display entities in the room now: " + displays + "."))))
-                .thenCompose(ignored -> {
-                    // Then one exhibit on every kind of display, and a second one pressed on a filler cell.
+                    .thenAccept(second -> report.accept(PREFIX + "player USE. " + playerRef.getUsername() + " used two Find Squares in "
+                        + world.getName() + " (town " + townId + "): " + first.kind() + ", " + second.kind() + ".")))
+                .thenCompose(ignored -> MuseumInteriorService.checkContext(home, world, townId))
+                .thenCompose(context -> CompletableFuture.supplyAsync(() -> firstOfEveryWay(context, Set.of("relics")), world))
+                .thenCompose(first -> {
+                    // Then one exhibit of every way of showing, from the hand, on its real mount.
                     CompletableFuture<List<String>> chain = CompletableFuture.completedFuture(new ArrayList<>());
-                    for (KindUse use : kinds) {
+                    for (java.util.Map.Entry<String, MuseumSeat> entry : first.entrySet()) {
+                        if (entry.getKey().startsWith("item#")) {
+                            continue;
+                        }
+                        Pick pick = new Pick(entry.getValue(), useCell(plan, entry.getValue()), entry.getKey());
                         chain = chain.thenCompose(said -> CompletableFuture.supplyAsync(() -> {
-                            intoHand(hand, handSlot, inventory, use.slot().itemId());
-                            return MuseumDonations.useDisplay(world, donor, use.cell()[0], use.cell()[1], use.cell()[2]);
+                            intoHand(hand, handSlot, inventory, pick.itemId());
+                            return MuseumDonations.useDisplay(world, donor, pick.cell()[0], pick.cell()[1], pick.cell()[2]);
                         }, world).thenCompose(future -> future).thenApply(result -> {
-                            said.add(use + " at " + String.format(java.util.Locale.ROOT, "%.3f, %.3f, %.3f", use.slot().pointX(), use.slot().pointY(), use.slot().pointZ()) + " " + result.kind());
+                            said.add(pick + " " + result.kind());
                             return said;
                         }));
                     }
-                    return chain.thenAccept(said -> report.accept(PREFIX + "player KINDS. " + String.join("; ", said) + "."));
+                    return chain.thenAccept(said -> report.accept(PREFIX + "player WAYS. " + String.join("; ", said) + "."));
                 })
                 .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> {
-                    // Something else in the hand and the wanted relic only in the pack: the display may take neither.
+                    // Something else in the hand and the wanted relic only in the pack: the mount may take neither.
                     intoHand(hand, handSlot, inventory, slots.get(3).itemId());
                     inventory.addItemStack(new ItemStack(slots.get(2).itemId(), 1));
-                    return MuseumDonations.useDisplay(world, donor, slots.get(2).x(), slots.get(2).y(), slots.get(2).z());
+                    return MuseumDonations.useDisplay(world, donor, slots.get(2).cell()[0], slots.get(2).cell()[1], slots.get(2).cell()[2]);
                 }, world).thenCompose(future -> future))
-                .thenCompose(result -> CompletableFuture.runAsync(() -> report.accept(PREFIX + "player HAND RULE. With " + slots.get(3).itemId()
-                    + " in the hand and " + slots.get(2).itemId() + " only in the pack, that relic's display answered " + result.kind() + " (" + result.detail()
-                    + "); still carried: " + donor.count(slots.get(2).itemId()) + " and " + donor.count(slots.get(3).itemId()) + "."), world))
+                .thenCompose(result -> MuseumInteriorService.census(home, world, townId).thenAccept(census -> report.accept(PREFIX + "player HAND RULE. With "
+                    + slots.get(3).itemId() + " in the hand and " + slots.get(2).itemId() + " only in the pack, that relic's mount answered " + result.kind() + " (" + result.detail()
+                    + "); still carried: " + donor.count(slots.get(2).itemId()) + " and " + donor.count(slots.get(3).itemId()) + ". " + census.line() + ".")))
                 .exceptionally(error -> {
                     report.accept(PREFIX + "FAIL at player use: " + root(error));
                     return null;
@@ -574,10 +609,61 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         }, world);
     }
 
+    /**
+     * {@code /ah test museumwalk} (m2-glue2), console or player, with a town id or inside the galleries: names one free
+     * exhibit of every way of showing with the item to hold, the cell to press and a cell to stand on, for a visitor
+     * (or a headless player) who presses the real blocks. It changes nothing.
+     */
+    static final class Walk extends AbstractAsyncCommand {
+        Walk() {
+            super("museumwalk", "Walk-in Museum: name one free exhibit of every way of showing, its item, its cell and where to stand");
+            setPermissionGroups("hytale:WorldEditor");
+        }
+
+        @Override
+        protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
+            Consumer<String> report = reporter(ctx);
+            World world = ctx.isPlayer() && ctx.senderAsPlayerRef() != null && ctx.senderAsPlayerRef().isValid()
+                ? ctx.senderAsPlayerRef().getStore().getExternalData().getWorld() : null;
+            UUID townId = world == null ? null : MuseumInteriorService.townIdOf(world);
+            World home = townId == null ? null : MuseumInteriorService.homeOf(townId);
+            if (world == null || townId == null || home == null) {
+                report.accept("Museum walk: FAIL run it as a player standing inside a town's galleries.");
+                return CompletableFuture.completedFuture(null);
+            }
+            return MuseumInteriorService.checkContext(home, world, townId).thenCompose(context -> CompletableFuture.runAsync(() -> {
+                MuseumPlanGenerator.Plan plan = context.plan();
+                List<String> said = new ArrayList<>();
+                for (java.util.Map.Entry<String, MuseumSeat> entry : firstOfEveryWay(context, Set.of()).entrySet()) {
+                    if (entry.getKey().startsWith("item#")) {
+                        continue;
+                    }
+                    MuseumSeat seat = entry.getValue();
+                    int[] cell = useCell(plan, seat);
+                    int[] stand = null;
+                    for (int[] step : new int[][] {{0, 1}, {1, 0}, {0, -1}, {-1, 0}, {0, 2}, {2, 0}, {0, -2}, {-2, 0}}) {
+                        for (int dy = 0; dy >= -2 && stand == null; dy--) {
+                            int x = cell[0] + step[0], y = cell[1] + dy, z = cell[2] + step[1];
+                            if ("Empty".equals(blockIdAt(world, x, y, z)) && "Empty".equals(blockIdAt(world, x, y + 1, z)) && !"Empty".equals(blockIdAt(world, x, y - 1, z))) {
+                                stand = new int[] {x, y, z};
+                            }
+                        }
+                        if (stand != null) {
+                            break;
+                        }
+                    }
+                    said.add(entry.getKey() + "|" + seat.itemId() + "|" + cell[0] + " " + cell[1] + " " + cell[2] + "|"
+                        + (stand == null ? "none" : stand[0] + " " + stand[1] + " " + stand[2]) + "|" + seat.roomId() + "|" + blockIdAt(world, cell[0], cell[1], cell[2]));
+                }
+                report.accept("Museum walk: WAYS " + String.join("; ", said));
+            }, world));
+        }
+    }
+
     /** {@code /ah test museumsliceafter}: after a restart, the kept interior still shows exactly the town record. */
     static final class After extends AbstractAsyncCommand {
         After() {
-            super("museumsliceafter", "Walk-in Museum: after a restart, count the kept displays without spawning any");
+            super("museumsliceafter", "Walk-in Museum: after a restart, count what the kept galleries show without spawning anything");
             setPermissionGroups("hytale:WorldEditor");
         }
 
@@ -595,17 +681,18 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
             World home = Universe.get().getDefaultWorld();
             UUID townId;
             int expected;
+            String shownBefore;
             try {
-                String[] lines = Files.readString(marker()).trim().split("\\s+");
-                townId = UUID.fromString(lines[0]);
-                expected = lines.length > 1 ? Integer.parseInt(lines[1]) : 3;
+                String[] lines = Files.readString(marker()).trim().split("\\R");
+                townId = UUID.fromString(lines[0].trim());
+                expected = lines.length > 1 ? Integer.parseInt(lines[1].trim()) : 3;
+                shownBefore = lines.length > 2 ? lines[2].trim() : "";
             } catch (IOException | RuntimeException e) {
                 return CompletableFuture.failedFuture(new IllegalStateException("setup: no fixture marker from museumslice (" + e + ")"));
             }
             if (plugin == null || home == null) {
                 return CompletableFuture.failedFuture(new IllegalStateException("setup: no plugin or no default world"));
             }
-            MuseumInteriorLayout layout = MuseumInteriorLayout.current();
             String name = MuseumInteriorService.worldName(townId);
             return CompletableFuture.supplyAsync(() -> {
                 TownRecord town = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(townId);
@@ -620,8 +707,24 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                 CompletableFuture<World> world = already != null ? CompletableFuture.completedFuture(already) : Universe.get().loadWorld(name);
                 return world.thenCompose(interior -> {
                     require(MuseumInteriorService.homeOf(townId) == home, "interior", "the interior does not lead back to its town's world");
-                    return count(home, interior, townId, layout, expected, "after the restart")
-                        .thenApply(line -> "The interior " + how + ". " + line + " Nothing was spawned by this check.");
+                    return MuseumInteriorService.census(home, interior, townId).thenCompose(first -> {
+                        // What stood before the restart is read before anything reconciles. A posed weapon and a figure
+                        // come back as plain entities and are stood up again by the Door's reconcile (m2-glue, eight
+                        // ways restart check), so the by-way count is compared after one reconcile, and a second one
+                        // must find nothing to do.
+                        return MuseumInteriorService.reconcile(home, interior, townId)
+                            .thenCompose(result -> count(home, interior, townId, expected, "after the restart and the Door's reconcile (" + result + ")"))
+                            .thenCompose(line -> MuseumInteriorService.reconcile(home, interior, townId).thenCompose(again -> {
+                                require(again.spawned() == 0 && again.removed() == 0, "restart", "a second reconcile after the restart got " + again);
+                                return MuseumInteriorService.census(home, interior, townId).thenApply(last -> {
+                                    require(shownBefore.isEmpty() || shownBefore.equals(String.valueOf(last.shown())), "restart",
+                                        "shown by way before the restart " + shownBefore + ", after it " + last.shown());
+                                    return "The interior " + how + ". Read before any reconcile: shown by way " + first.shown()
+                                        + (first.wrong().isEmpty() ? " (already right)" : " (not yet right: " + first.wrong() + ")") + ". " + line
+                                        + " A second reconcile did nothing; shown by way is what it was before the restart.";
+                                });
+                            }));
+                    });
                 });
             });
         }

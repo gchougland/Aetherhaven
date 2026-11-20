@@ -74,6 +74,10 @@ public final class ClasspathResourceScanner {
         @Nonnull LinkedHashSet<String> out
     ) throws IOException {
         JarURLConnection conn = (JarURLConnection) anchorJarEntry.openConnection();
+        // A cached connection hands out the JVM-wide JarFile that getResourceAsStream also reads through; closing that one
+        // cuts every stream open on the plugin jar in any thread ("Stream closed" at boot, 2026-11-20). Not cached: the
+        // JarFile below is this scan's own and closing it is safe (ClasspathResourceScannerSharedJarTest).
+        conn.setUseCaches(false);
         try (JarFile jar = conn.getJarFile()) {
             Enumeration<JarEntry> entries = jar.entries();
             while (entries.hasMoreElements()) {

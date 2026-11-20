@@ -55,6 +55,7 @@ public final class MuseumBootstrap {
         interactions.register(MuseumBlockUse.CRATE_TYPE, MuseumBlockUse.Crate.class, MuseumBlockUse.Crate.CODEC);
         AetherhavenTestCommand.addFeatureCheck(new MuseumSliceCheck());
         AetherhavenTestCommand.addFeatureCheck(new MuseumSliceCheck.After());
+        AetherhavenTestCommand.addFeatureCheck(new MuseumSliceCheck.Walk());
         // Nobody digs up or builds in the galleries (Creative excepted).
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Breaking());
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Damaging());

@@ -116,29 +116,91 @@ class MuseumPlanGeneratorTest {
         }
     }
 
-    @Test
-    void theStraightHallHoldsEveryConvertedRoomUnturnedAndCanBeWalked() {
-        MuseumPlanGenerator.Generated made = shipped("straight", -1);
-        assertTrue(made.checked());
-        MuseumPlanGenerator.Plan plan = made.plan();
-        assertEquals(11, plan.rooms().size(), "ten converted rooms and one overflow room: " + plan.refusals());
+    /** The room files that ship, read the way the server reads them. Nothing here pins how many there are. */
+    private static List<MuseumPlanGenerator.RoomFile> roomFiles() {
+        List<MuseumPlanGenerator.RoomFile> files = MuseumPlanGenerator.readRooms(LOADER, new ArrayList<>());
+        assertFalse(files.isEmpty(), "no room file ships");
+        return files;
+    }
+
+    /** A room file is in the plan under its own id, or (the overflow room) as numbered copies. */
+    private static boolean placed(MuseumPlanGenerator.Plan plan, MuseumPlanGenerator.RoomFile file) {
         for (MuseumPlanGenerator.Room room : plan.rooms()) {
-            if (!room.id().startsWith("core_annex")) {
-                assertEquals(room.west() ? 0 : 0, room.rotation(), room.id() + " should stand as it was built");
+            if (room.id().equals(file.id()) || room.id().startsWith(file.id() + "#")) {
+                return true;
             }
         }
-        // The 124 exhibits of the first museum keep a bound seat, and the overflow room takes twelve more.
-        int seated = 0;
-        for (MuseumSeat seat : plan.seats()) {
-            seated += seat.spare() ? 0 : 1;
-        }
-        assertEquals(124 + 12, seated);
-        assertEquals(124 + 12, made.legacySlots().size(), "every seat on old-kit furniture is also a slot of the first museum's display code");
+        return false;
+    }
+
+    private static int catalogueSize() {
         int catalogue = 0;
         for (MuseumWing wing : wings(new ArrayList<>())) {
             catalogue += wing.exhibits().size();
         }
-        assertEquals(catalogue - seated, plan.inStorage().size(), "what has no seat is in storage, never lost");
+        return catalogue;
+    }
+
+    private static int seated(MuseumPlanGenerator.Plan plan) {
+        int seated = 0;
+        for (MuseumSeat seat : plan.seats()) {
+            seated += seat.spare() ? 0 : 1;
+        }
+        return seated;
+    }
+
+    /** A room is built as a WEST room; on the east side of its hall it stands half a turn round (plus its arm's turn). */
+    private static void assertRoomsTurnedForTheirSide(MuseumPlanGenerator.Generated made) {
+        Map<String, Integer> armTurn = new HashMap<>();
+        for (MuseumPlanGenerator.Arm arm : made.spine().arms()) {
+            armTurn.put(arm.id(), arm.turn());
+        }
+        for (MuseumPlanGenerator.Room room : made.plan().rooms()) {
+            int arm = made.spine().isHub() ? armTurn.getOrDefault(room.arm(), 0) : 0;
+            assertEquals(Math.floorMod(arm + (room.west() ? 0 : 2), 4), room.rotation(), room.id() + " should stand as built on the west side and half a turn round on the east");
+        }
+    }
+
+    @Test
+    void theMuseumThatShipsPlacesEveryRoomFileAndSeatsEveryExhibit() {
+        // The spine exactly as Interior/spine.json ships it.
+        MuseumPlanGenerator.Generated made = shipped(MuseumPlanGenerator.readSpine(LOADER, new ArrayList<>()).shape(), -1);
+        assertTrue(made.checked());
+        MuseumPlanGenerator.Plan plan = made.plan();
+        List<MuseumPlanGenerator.RoomFile> files = roomFiles();
+        for (MuseumPlanGenerator.RoomFile file : files) {
+            assertTrue(placed(plan, file), "room file " + file.id() + " is not in the plan: " + plan.refusals());
+        }
+        assertEquals(files.size(), made.roomFiles(), "the generator read the same room files");
+        for (String line : plan.refusals()) {
+            assertFalse(line.contains("refused") || line.contains("left out, the museum holds at most") || line.contains("is not in the catalogue"), line);
+        }
+        // Every exhibit of the catalogue has a seat in the rooms that ship; none waits in storage.
+        assertEquals(catalogueSize(), seated(plan) + plan.inStorage().size(), "what has no seat is in storage, never lost");
+        assertTrue(plan.inStorage().isEmpty(), "exhibits with no place in the shipped rooms: " + plan.inStorage());
+        assertTrue(made.legacySlots().isEmpty(), "no shipped room stands on the first museum's furniture: " + made.legacySlots().size() + " old slots");
+        Set<String> keys = new HashSet<>();
+        for (MuseumSeat seat : plan.seats()) {
+            assertTrue(seat.spare() || keys.add(seat.key()), seat.key() + " has two seats");
+        }
+        assertRoomsTurnedForTheirSide(made);
+        assertNoOverlap(plan);
+        assertWalkable(made);
+        assertEquals(16, plan.signature().length());
+        assertEquals(plan.signature(), shipped(made.spine().shape(), -1).plan().signature(), "the same files give the same signature");
+    }
+
+    @Test
+    void theStraightHallTakesWhatFitsUnturnedOrHalfTurnedAndCanBeWalked() {
+        MuseumPlanGenerator.Generated made = shipped("straight", -1);
+        assertTrue(made.checked());
+        MuseumPlanGenerator.Plan plan = made.plan();
+        // One hall grows by a bay for every two rooms, so it takes every room file too.
+        assertEquals(roomFiles().size(), plan.rooms().size(), String.valueOf(plan.refusals()));
+        for (MuseumPlanGenerator.Room room : plan.rooms()) {
+            assertEquals(room.west() ? 0 : 2, room.rotation(), room.id() + " should stand as it was built, or half a turn round on the east side");
+        }
+        assertEquals(catalogueSize(), seated(plan) + plan.inStorage().size(), "what has no seat is in storage, never lost");
         assertNoOverlap(plan);
         assertWalkable(made);
         assertEquals(16, plan.signature().length());
@@ -149,12 +211,24 @@ class MuseumPlanGeneratorTest {
     void theHubHasThreeArmsWithBaysAtAQuarterTurnAndCanBeWalked() {
         MuseumPlanGenerator.Generated made = shipped("hub", -1);
         MuseumPlanGenerator.Plan plan = made.plan();
-        assertEquals(11, plan.rooms().size(), String.valueOf(plan.refusals()));
+        List<MuseumPlanGenerator.RoomFile> files = roomFiles();
+        assertEquals(files.size(), plan.rooms().size(), String.valueOf(plan.refusals()));
+        // Each room stands in the arm its file (or its wing) names.
+        Map<String, MuseumWing> wingById = new HashMap<>();
+        for (MuseumWing wing : wings(new ArrayList<>())) {
+            wingById.put(wing.id(), wing);
+        }
+        Map<String, Integer> wantedPerArm = new HashMap<>();
+        for (MuseumPlanGenerator.RoomFile file : files) {
+            MuseumWing wing = wingById.get(file.wing());
+            wantedPerArm.merge(file.arm() != null ? file.arm() : wing != null ? wing.armOrDefault() : MuseumWing.DEFAULT_ARM, 1, Integer::sum);
+        }
         Map<String, Integer> perArm = new HashMap<>();
         for (MuseumPlanGenerator.Room room : plan.rooms()) {
             perArm.merge(room.arm(), 1, Integer::sum);
         }
-        assertEquals(Map.of("life", 5, "arms", 2, "town", 4), perArm);
+        assertEquals(wantedPerArm, perArm);
+        assertEquals(Set.of("life", "arms", "town"), perArm.keySet());
         Set<Integer> bayTurns = new HashSet<>();
         for (MuseumInteriorLayout.Module module : made.modules()) {
             if (module.id().contains("bay_")) {
@@ -169,9 +243,10 @@ class MuseumPlanGeneratorTest {
             }
         }
         assertEquals(Set.of(0, 1, 3), bayTurns);
+        assertRoomsTurnedForTheirSide(made);
         assertNoOverlap(plan);
         for (String line : plan.refusals()) {
-            assertFalse(line.contains("overlap"), line);
+            assertFalse(line.contains("overlap") && !line.contains("it goes to the next doorway"), line);
         }
         assertWalkable(made);
         assertNotEquals(shipped("straight", -1).plan().signature(), plan.signature());
@@ -257,7 +332,9 @@ class MuseumPlanGeneratorTest {
         for (String line : small.plan().refusals()) {
             left += line.contains("the museum holds at most 4 rooms (museum.maxRooms)") ? 1 : 0;
         }
-        assertEquals(6, left, String.valueOf(small.plan().refusals()));
+        // Every wing's room past the fourth is left out with its own line (the overflow room is not a wing's room).
+        long wingRooms = roomFiles().stream().filter(file -> !"*".equals(file.wing())).count();
+        assertEquals(wingRooms - 4, left, String.valueOf(small.plan().refusals()));
         assertTrue(small.plan().inStorage().size() > 100, "their exhibits are in storage");
     }
 

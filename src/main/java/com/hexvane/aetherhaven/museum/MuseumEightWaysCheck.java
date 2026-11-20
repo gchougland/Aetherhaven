@@ -523,8 +523,11 @@ final class MuseumEightWaysCheck extends AbstractAsyncCommand {
                     // After a restart the server itself loads a kept interior (IN_MEMORY); after a sleep it comes from its
                     // folder (FROM_DISK). Either way nothing may be built again. What this open spawns is the real
                     // galleries' own displays for this town's record: the stub room is outside the plan the open reads.
-                    require(open != null && open.source() != MuseumInteriorService.Source.NEW && !open.rebuilt() && open.removed() == 0, "open",
-                        "the kept interior was built again or lost displays at its open: " + open);
+                    // m2-glue2: on the real rooms the open stands the galleries' own bare figures up again (one on every
+                    // dais and form); that is the only thing it may take away.
+                    int figures = MuseumInteriorService.figureMounts(MuseumInteriorLayout.current().plan());
+                    require(open != null && open.source() != MuseumInteriorService.Source.NEW && !open.rebuilt() && open.removed() <= figures, "open",
+                        "the kept interior was built again or lost displays at its open: " + open + " (" + figures + " figures may be stood up again)");
                     facts.add("Opened through the Door's own open: " + open + " (kept as built; what it spawned are the real galleries' displays for this record).");
                     stubBox[0] = stub();
                     MuseumPlanGenerator.publish(stubBox[0].plan());

@@ -27,7 +27,7 @@ import org.joml.Vector3d;
 
 /**
  * The {@code creature} way of DESIGN 3.1: one caged NPC in its own Vivarium Tank (the first museum's
- * {@code MuseumExhibitCritters}, proved in the critter spike, moved here). OWNER: m2-habitats.
+ * {@code MuseumExhibitCritters} (retired by m2-glue2), proved in the critter spike, moved here). OWNER: m2-habitats.
  *
  * <p>A creature is recognised by its caged role and by standing at its seat (within {@link #NEAR} across and
  * {@link #NEAR_UP} up), nothing stored. It is the fallback of a critter whose shared habitat failed (P13) and the

@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "core_garden_court__fountain",
+  "room": "core_garden_court",
+  "wing": "flora",
+  "sticky": true,
+  "when": {
+    "wingFraction": [
+      0.25
+    ]
+  },
+  "writes": [
+    [
+      [
+        6,
+        1,
+        5,
+        "fluid:Water_Source"
+      ],
+      [
+        7,
+        1,
+        5,
+        "fluid:Water_Source"
+      ],
+      [
+        8,
+        1,
+        5,
+        "fluid:Water_Source"
+      ],
+      [
+        6,
+        1,
+        6,
+        "fluid:Water_Source"
+      ],
+      [
+        6,
+        1,
+        7,
+        "fluid:Water_Source"
+      ],
+      [
+        7,
+        1,
+        7,
+        "fluid:Water_Source"
+      ],
+      [
+        8,
+        1,
+        7,
+        "fluid:Water_Source"
+      ],
+      [
+        9,
+        1,
+        6,
+        "Rock_Marble_Brick_Smooth_Half"
+      ]
+    ]
+  ]
+}

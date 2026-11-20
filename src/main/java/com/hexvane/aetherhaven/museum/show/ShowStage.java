@@ -103,6 +103,11 @@ public final class ShowStage implements MuseumShow {
 
     @Nullable
     private static String blockAt(World world, int x, int y, int z) {
+        // m2-glue2: a section that is not in memory reads as Empty through blockType; it is "not loaded" (null), so
+        // the state waits for the next reconcile instead of being reported as a mount that lost its block.
+        if (ChunkSectionBlockUtil.blockSectionAt(world, x, y, z) == null) {
+            return null;
+        }
         BlockType type = ChunkSectionBlockUtil.blockType(world, x, y, z);
         return type == null ? null : type.getId();
     }

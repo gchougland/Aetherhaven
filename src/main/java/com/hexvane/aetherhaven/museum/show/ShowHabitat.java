@@ -254,8 +254,16 @@ public final class ShowHabitat implements MuseumShow {
         return false;
     }
 
+    /**
+     * Whether a creature at this point is in the habitat. m2-glue2 (found in the Glasshouse pond: the Blue Frog stood
+     * at y 128.88 over a bed whose top is a little under the cell line, and was replaced at every reconcile): feet up
+     * to half a cell under the lowest layer (a sunken bed, a wader) or half a cell over the top (a fish at the
+     * surface) are still inside. Sideways the box is exact.
+     */
     static boolean inside(@Nonnull MuseumHabitat habitat, double x, double y, double z) {
-        return habitat.contains((int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));
+        int cx = (int) Math.floor(x);
+        int cz = (int) Math.floor(z);
+        return habitat.contains(cx, (int) Math.floor(y), cz) || habitat.contains(cx, (int) Math.floor(y + 0.5), cz) || habitat.contains(cx, (int) Math.floor(y - 0.5), cz);
     }
 
     /** What the world holds against the plan: the resident kept for each live seat, twins, and seats with none. */

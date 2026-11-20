@@ -220,7 +220,8 @@
     }
   ],
   "setPieces": [
-    "core_angler_rivers__pool_dressing"
+    "core_angler_rivers__pool_dressing",
+    "core_angler_rivers__cascade"
   ],
   "patrons": [
     [

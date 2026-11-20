@@ -90,6 +90,9 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
         });
     }
 
+    /** One relic of the plan and the cell of its mount. */
+    private record Relic(String itemId, int x, int y, int z) {}
+
     /** State shared along the chain. */
     private static final class Run {
         World home;
@@ -97,12 +100,15 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
         UUID townId;
         UUID owner;
         MuseumInteriorLayout layout;
-        List<MuseumInteriorLayout.Slot> relics;
+        /** m2-glue2: the relics' seats of the generated plan (the Find Squares of the Dig), each with the cell to press. */
+        List<Relic> relics;
         MuseumDonations.PackDonor donor;
         int total;
         int lastStage = 1;
         final List<String> raisedByHand = new ArrayList<>();
         String otherWing;
+        String written = "";
+        String bannerLine = "";
         String takenBack;
         boolean relicsWhole;
     }
@@ -150,9 +156,11 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
         }
         r.layout = MuseumInteriorLayout.current();
         r.relics = new ArrayList<>();
-        for (MuseumInteriorLayout.Slot slot : r.layout.slots()) {
-            if ("relics".equals(slot.wingId())) {
-                r.relics.add(slot);
+        MuseumPlanGenerator.Plan plan = r.layout.plan();
+        for (MuseumSeat seat : plan.seats()) {
+            MuseumMount mount = seat.itemId() == null || seat.mountId() == null || !"relics".equals(seat.wingId()) ? null : plan.mount(seat.roomId(), seat.mountId());
+            if (mount != null) {
+                r.relics.add(new Relic(seat.itemId(), mount.x(), mount.y(), mount.z()));
             }
         }
         r.townId = UUID.randomUUID();
@@ -165,11 +173,15 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
             MuseumCatalog catalog = MuseumCatalog.current();
             MuseumWing relics = catalog.wing("relics");
             // m2-plan REQUEST 2: seats are counted, not exhibits; a pack may add a relic that has no seat in this plan.
-            require(relics != null && !r.relics.isEmpty() && r.relics.size() <= relics.exhibits().size(), "layout", "the relics wing has " + r.relics.size() + " slots");
+            require(relics != null && !r.relics.isEmpty() && r.relics.size() <= relics.exhibits().size(), "layout", "the relics wing has " + r.relics.size() + " seats in the plan");
             r.relicsWhole = r.relics.size() == relics.exhibits().size();
             r.total = catalog.totalExhibits();
             for (MuseumWing wing : catalog.wings()) {
-                if (!"relics".equals(wing.id()) && !wing.exhibits().isEmpty() && r.otherWing == null) {
+                boolean hasRoom = false;
+                for (MuseumPlanGenerator.Room room : plan.rooms()) {
+                    hasRoom |= wing.id().equals(room.wingId()) && room.pack() == null;
+                }
+                if (!"relics".equals(wing.id()) && !wing.exhibits().isEmpty() && hasRoom && r.otherWing == null) {
                     r.otherWing = wing.id();
                 }
             }
@@ -188,22 +200,30 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
             .thenCompose(town -> MuseumInteriorService.open(r.home, r.townId, new Transform(0.5, 130.0, 0.5)))
             .thenCompose(interior -> {
                 r.interior = interior;
-                java.util.Map<String, Integer> perWing = new java.util.TreeMap<>();
+                // m2-glue2: banners are counted per ROOM (a wing may have two rooms: the Armoury, the Aquarium). Every
+                // core room of a wing must carry two; a pack's room is read and reported, not failed (a pack may hang
+                // none: the game copes, its wing then shows no banner). A room of no wing (the Receiving Room) has none.
+                java.util.Map<String, Integer> perRoom = new java.util.TreeMap<>();
+                java.util.Map<String, Integer> packRooms = new java.util.TreeMap<>();
                 for (MuseumInteriorLayout.Module module : r.layout.modules()) {
-                    if (module.wingId() != null) {
-                        perWing.put(module.wingId(), 0);
+                    if (module.wingId() == null) {
+                        continue;
                     }
+                    MuseumPlanGenerator.Room room = plan.room(module.id().startsWith("room_") ? module.id().substring(5) : module.id());
+                    (room != null && room.pack() != null ? packRooms : perRoom).put(module.id(), 0);
                 }
                 for (MuseumFixtures.Banner banner : MuseumFixtures.banners(r.layout)) {
-                    perWing.merge(banner.wingId(), 1, Integer::sum);
+                    (packRooms.containsKey(banner.moduleId()) ? packRooms : perRoom).merge(banner.moduleId(), 1, Integer::sum);
                 }
-                require(!perWing.isEmpty() && perWing.values().stream().allMatch(n -> n == 2), "layout",
-                    "every wing room should have two banners by its doorway; found " + perWing);
+                require(!perRoom.isEmpty() && perRoom.values().stream().allMatch(n -> n == 2), "layout",
+                    "every core room of a wing should have two banners by its doorway; found " + perRoom);
+                r.bannerLine = perRoom.size() + " core rooms with two banners each" + (packRooms.isEmpty() ? "" : "; pack rooms " + packRooms);
                 return expect(r, "on the first visit");
             })
             .thenCompose(line -> {
+                facts.add("Banners: " + r.bannerLine + ".");
                 facts.add(line);
-                for (MuseumInteriorLayout.Slot slot : r.relics) {
+                for (Relic slot : r.relics) {
                     pack.addItemStack(new ItemStack(slot.itemId(), 1));
                 }
                 return donateRelic(r, 0, facts);
@@ -231,6 +251,16 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
             .thenCompose(ignored -> refreshAndExpect(r, "with everything written into the record"))
             .thenCompose(line -> {
                 facts.add(line);
+                return writtenPieces(r.interior, plan, true);
+            })
+            .thenCompose(first -> {
+                r.written = first;
+                // Water written by a set piece must stay where it was written: read again a few seconds later.
+                return CompletableFuture.runAsync(() -> {}, CompletableFuture.delayedExecutor(4, TimeUnit.SECONDS)).thenCompose(ignored -> writtenPieces(r.interior, plan, true));
+            })
+            .thenCompose(line -> {
+                require(line.equals(r.written), "set piece writes", "read twice four seconds apart: first " + r.written + ", then " + line);
+                facts.add(line + " (read twice, four seconds apart, the same).");
                 // A wing that is no longer complete: one exhibit taken back out of the record.
                 return CompletableFuture.runAsync(() -> {
                     TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(r.home, AetherhavenPlugin.get());
@@ -263,12 +293,75 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
             });
     }
 
+    /**
+     * m2-glue2. Interior thread read of what the real rooms' set pieces wrote, with every exhibit in the record (so
+     * every stage of every piece is due): each fluid cell holds its fluid (the Garden Court's basin, the cascade of
+     * Rivers and Lakes), and each written block that can be turned stands with its facing turned with its room (the
+     * Tank Lamps of the River Pool). Fails when {@code strict} and a fluid cell is dry or a turned block looks wrong.
+     */
+    static CompletableFuture<String> writtenPieces(World interior, MuseumPlanGenerator.Plan plan, boolean strict) {
+        return MuseumInteriorService.checkContext(Universe.get().getDefaultWorld(), interior, MuseumInteriorService.townIdOf(interior)).thenCompose(context ->
+            CompletableFuture.supplyAsync(() -> {
+                int fluids = 0, wet = 0, turned = 0, turnedRight = 0, blocks = 0, blocksRight = 0;
+                List<String> wrong = new ArrayList<>();
+                java.util.Set<String> wetPieces = new java.util.TreeSet<>();
+                // Pieces whose last stage this record does not reach. With every exhibit given that is a piece asking
+                // for more than the catalogue has (the River Pool lamps asked for six river fish; there are four).
+                java.util.Set<String> notReached = new java.util.TreeSet<>();
+                MuseumFixturePolicy.Facts facts = MuseumFixtures.facts(context.record(), MuseumCatalog.current(), plan);
+                for (MuseumFixturePolicy.ReadPiece read : MuseumFixtures.readPieces()) {
+                    MuseumSetPiece piece = read.piece();
+                    for (MuseumFixtures.Placement place : MuseumFixtures.placements(piece, plan)) {
+                        int now = MuseumFixturePolicy.stage(piece.when(), read.stages(), place.roomId(), place.wingId(), facts);
+                        int reached = MuseumFixturePolicy.shownStage(piece.sticky(), now, context.record().stage(MuseumFixtures.stageKey(piece, place.roomId())));
+                        if (reached < piece.writes().size()) {
+                            notReached.add(piece.id() + "@" + place.roomId() + " " + reached + "/" + piece.writes().size());
+                        }
+                        for (int stage = 0; stage < Math.min(reached, piece.writes().size()); stage++) {
+                            for (MuseumSetPiece.Write write : piece.writes().get(stage)) {
+                                int[] c = place.cell(write.x(), write.y(), write.z());
+                                if (write.fluid() != null) {
+                                    fluids++;
+                                    int want = com.hypixel.hytale.server.core.asset.type.fluid.Fluid.getAssetMap().getIndex(write.fluid());
+                                    if (want > 0 && MuseumFixtures.fluidAt(interior, c[0], c[1], c[2]) == want) {
+                                        wet++;
+                                        wetPieces.add(piece.id());
+                                    } else {
+                                        wrong.add(piece.id() + " " + c[0] + "," + c[1] + "," + c[2] + " holds no " + write.fluid());
+                                    }
+                                    continue;
+                                }
+                                blocks++;
+                                boolean stands = write.block().equals(MuseumFixtures.blockAt(interior, c[0], c[1], c[2]));
+                                blocksRight += stands ? 1 : 0;
+                                int rotation = MuseumFixtures.writeRotation(write, place.rotation());
+                                if (write.facing() != null) {
+                                    turned++;
+                                    if (stands && MuseumFixtures.stateAt(interior, c[0], c[1], c[2])[0] == rotation) {
+                                        turnedRight++;
+                                    } else {
+                                        wrong.add(piece.id() + " " + write.block() + " at " + c[0] + "," + c[1] + "," + c[2] + " should face " + write.facing()
+                                            + " turned with its room (turn " + rotation + "), reads " + MuseumFixtures.blockAt(interior, c[0], c[1], c[2]) + " turn "
+                                            + MuseumFixtures.stateAt(interior, c[0], c[1], c[2])[0]);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                require(!strict || wrong.isEmpty(), "set piece writes", String.valueOf(wrong));
+                return "Set piece writes of the real rooms: " + wet + " of " + fluids + " fluid cells hold their water " + wetPieces + ", " + turnedRight + " of " + turned
+                    + " written blocks with a facing stand turned with their room, " + blocksRight + " of " + blocks + " written blocks of the stages reached stand as written (a later stage may overwrite an earlier one); pieces short of their last stage "
+                    + notReached + (wrong.isEmpty() ? "" : "; WRONG " + wrong);
+            }, interior));
+    }
+
     /** Donates relic {@code index} through the display handler, then reads the dais until it shows the earned stage. */
     private static CompletableFuture<Void> donateRelic(Run r, int index, List<String> facts) {
         if (index >= r.relics.size()) {
             return CompletableFuture.completedFuture(null);
         }
-        MuseumInteriorLayout.Slot slot = r.relics.get(index);
+        Relic slot = r.relics.get(index);
         // A display takes its exhibit from the hand only, so the check's donor holds each relic as it uses the plinth.
         r.donor.hold(slot.itemId());
         return CompletableFuture.supplyAsync(() -> MuseumDonations.useDisplay(r.interior, r.donor, slot.x(), slot.y(), slot.z()), r.interior)
@@ -378,7 +471,7 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
                     "relics banners", "cell " + banner.x() + " " + banner.y() + " " + banner.z() + " holds " + low + " / " + high + " turn " + state[0]);
                 parts.add(banner.x() + " " + banner.y() + " " + banner.z() + " " + low + " turn " + state[0] + ", cell above " + high);
             }
-            require(parts.size() == 2, "relics banners", parts.size() + " banners in the relics wing, expected 2");
+            require(parts.size() >= 2 && parts.size() % 2 == 0, "relics banners", parts.size() + " banners in the relics wing, expected two for each of its rooms");
             return "Relics wing complete through the handler; its banners read: " + String.join("; ", parts) + ".";
         }, r.interior);
     }
@@ -488,7 +581,8 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
                         require(wrong == null, "blocks after the restart", wrong);
                         return want;
                     }, interior))
-                    .thenCompose(w -> describe(interior, layout, w, "after the restart, before any refresh by this check")));
+                    .thenCompose(w -> describe(interior, layout, w, "after the restart, before any refresh by this check"))
+                    .thenCompose(line -> writtenPieces(interior, layout.plan(), true).thenApply(written -> line + " " + written + ".")));
             });
         }
     }

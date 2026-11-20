@@ -364,13 +364,21 @@ public final class MuseumInteriorService {
         }
     }
 
-    /** Interior thread. Empties every cell of the boxes an older layout built. Displays are entities and stay. */
+    /**
+     * Interior thread. Empties every cell of the boxes an older layout built, its water too. Displays are entities and
+     * stay. m2-glue2 review: water lives in the fluid section, which an emptied block leaves as it was, and a cell of
+     * water alone holds no block at all; without the fluid pass a rebuild that moved a pond or a tank (hub to straight
+     * hall: 264 cells) left it standing in the void or inside whatever room now stands there.
+     */
     private static int clear(World interior, List<int[]> boxes) {
         int cleared = 0;
         for (int[] box : boxes) {
             for (int y = box[4]; y >= box[1]; y--) {
                 for (int x = box[0]; x <= box[3]; x++) {
                     for (int z = box[2]; z <= box[5]; z++) {
+                        if (MuseumFixtures.fluidAt(interior, x, y, z) != 0) {
+                            ConstructionPasteOps.applyPrefabFluidForCell(interior, x, y, z, 0, 0);
+                        }
                         if (ChunkSectionBlockUtil.blockId(interior, x, y, z) != BlockType.EMPTY_ID
                             && ChunkSectionBlockUtil.setBlockEmpty(interior, x, y, z, 0)) {
                             cleared++;
@@ -449,6 +457,123 @@ public final class MuseumInteriorService {
     }
 
     /**
+     * For the checks (m2-glue2): what the town's record asks of the plan's seats, by the way each is really shown, and
+     * what each way shows in the world right now. {@code wrong} is empty when they agree. The eight ways do not count
+     * the same thing (a figure counts its pieces, {@code stage} counts fixtures in a changed state, a creature over
+     * the live cap stands as a still), so: item, posed, figure and block are compared one by one, the three living
+     * ways (creature, habitat, specimen) as one sum, and {@code stage} only as "at least".
+     */
+    record Census(int records, int seated, @Nonnull java.util.Map<String, Integer> wanted, @Nonnull java.util.Map<String, Integer> shown,
+        @Nonnull List<String> wrong) {
+        @Nonnull
+        String line() {
+            return records + " exhibits in the town record, " + seated + " with a seat in this plan" + (records == seated ? "" : " (" + (records - seated) + " in storage)")
+                + "; wanted by way " + wanted + ", shown in the world by way " + shown + (wrong.isEmpty() ? "" : "; WRONG " + wrong);
+        }
+    }
+
+    /** Any thread. The show context the reconcile itself would use now: recorded boxes woken, saved entities back, a snapshot. Null when the town is gone. */
+    @Nonnull
+    static CompletableFuture<com.hexvane.aetherhaven.museum.show.MuseumShow.Context> checkContext(@Nonnull World home, @Nonnull World interior, @Nonnull UUID townId) {
+        MuseumPlanGenerator.Plan plan = MuseumInteriorLayout.current().plan();
+        List<int[]> boxes = new ArrayList<>();
+        return CompletableFuture.supplyAsync(() -> {
+            AetherhavenPlugin plugin = AetherhavenPlugin.get();
+            TownRecord town = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(townId);
+            if (town == null) {
+                throw new IllegalStateException("census: the town " + townId + " is gone");
+            }
+            boxes.addAll(town.getMuseum().builtInteriorBounds());
+            return town.getMuseum().snapshot();
+        }, home).thenCompose(snapshot -> {
+            List<int[]> cells = new ArrayList<>();
+            for (int[] box : boxes) {
+                cells.addAll(MuseumDisplayService.sectionCells(box[0], box[1], box[2], box[3], box[4], box[5]));
+            }
+            for (MuseumMount mount : plan.mounts()) {
+                cells.addAll(mount.cells());
+            }
+            return MuseumDisplayService.wake(interior, cells)
+                .thenCompose(ignored -> entitiesSettled(interior, System.currentTimeMillis() + 5000, -1, 0))
+                .thenApply(ignored -> new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, interior, plan, snapshot, boxes, null));
+        });
+    }
+
+    /**
+     * How many things a wake may stand up again without anything having been wrong: every figure (a bare one stands
+     * on every dais and form) and every posed model is saved without its movement state or model and is replaced by
+     * itself at the first reconcile after its section came back (m2-figures, m2-mounts; both reviewed). A wake that
+     * spawned exactly as many as it removed, and no more than this, repaired nothing.
+     */
+    static int restandCeiling(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull Census census) {
+        return figureMounts(plan) + census.wanted().getOrDefault(MuseumShows.POSED, 0);
+    }
+
+    /** The daises and forms of a plan: each carries a figure, bare or dressed. */
+    static int figureMounts(@Nonnull MuseumPlanGenerator.Plan plan) {
+        int figures = 0;
+        for (MuseumMount mount : plan.mounts()) {
+            figures += !mount.seats().isEmpty() && MuseumShows.FIGURE.equals(mount.seats().get(0).show()) ? 1 : 0;
+        }
+        return figures;
+    }
+
+    /** Whether an open that kept the galleries only stood figures and posed models up again (see {@link #restandCeiling}). */
+    static boolean onlyRestood(@Nonnull OpenReport open, @Nonnull MuseumPlanGenerator.Plan plan, @Nonnull Census census) {
+        return !open.rebuilt() && open.spawned() == open.removed() && open.spawned() <= restandCeiling(plan, census);
+    }
+
+    /** Any thread. Reads, never spawns or removes. */
+    @Nonnull
+    static CompletableFuture<Census> census(@Nonnull World home, @Nonnull World interior, @Nonnull UUID townId) {
+        return checkContext(home, interior, townId).thenCompose(context -> CompletableFuture.supplyAsync(() -> {
+            java.util.Map<String, Integer> wanted = new java.util.TreeMap<>();
+            int seated = 0;
+            for (MuseumSeat seat : context.plan().seats()) {
+                if (seat.itemId() != null && context.shown(seat)) {
+                    seated++;
+                    wanted.merge(MuseumDisplayService.wayOf(context, seat), 1, Integer::sum);
+                }
+            }
+            int records = 0;
+            for (TownMuseum.WingState wing : context.record().wings().values()) {
+                records += wing.donated().size();
+            }
+            java.util.Map<String, Integer> shown = new java.util.TreeMap<>(MuseumShows.count(context));
+            List<String> wrong = new ArrayList<>();
+            for (String way : List.of(MuseumShows.ITEM, MuseumShows.POSED, MuseumShows.FIGURE, MuseumShows.BLOCK)) {
+                if (!wanted.getOrDefault(way, 0).equals(shown.getOrDefault(way, 0))) {
+                    wrong.add(way + " shows " + shown.getOrDefault(way, 0) + " against " + wanted.getOrDefault(way, 0) + " in the record");
+                }
+            }
+            int livingWanted = 0;
+            int livingShown = 0;
+            for (String way : List.of(MuseumShows.CREATURE, MuseumShows.HABITAT, MuseumShows.SPECIMEN)) {
+                livingWanted += wanted.getOrDefault(way, 0);
+                livingShown += shown.getOrDefault(way, 0);
+            }
+            if (livingWanted != livingShown) {
+                List<String> seats = new ArrayList<>();
+                for (MuseumHabitat habitat : context.plan().habitats()) {
+                    for (MuseumSeat seat : habitat.residents()) {
+                        if (context.shown(seat)) {
+                            String role = com.hexvane.aetherhaven.museum.show.ShowHabitat.roleFor(seat, habitat);
+                            seats.add(seat.key() + " in " + habitat.key() + " (" + habitat.mode() + ", box " + java.util.Arrays.toString(habitat.boxes().get(0)) + ") role " + role
+                                + (com.hexvane.aetherhaven.museum.show.ShowHabitat.loaded(role) ? "" : " NOT LOADED"));
+                        }
+                    }
+                }
+                wrong.add("creature + habitat + specimen show " + livingShown + " against " + livingWanted + " in the record; living seats " + seats
+                    + "; habitat creatures in memory " + com.hexvane.aetherhaven.museum.show.ShowHabitat.allHabitatCreatures(context.interior()));
+            }
+            if (shown.getOrDefault(MuseumShows.STAGE, 0) < wanted.getOrDefault(MuseumShows.STAGE, 0)) {
+                wrong.add("stage shows " + shown.getOrDefault(MuseumShows.STAGE, 0) + " fixtures in a changed state against " + wanted.get(MuseumShows.STAGE) + " in the record");
+            }
+            return new Census(records, seated, wanted, shown, wrong);
+        }, interior));
+    }
+
+    /**
      * THE reconcile of DESIGN 4.2 step 6 for a generated plan, after every build, every wake and every later call: the
      * recorded boxes are woken, the saved entities are given time to come back ({@code afterWake}), then on the home
      * thread the record's sticky state is settled and a snapshot taken, and straight after that every way of showing
@@ -496,7 +621,9 @@ public final class MuseumInteriorService {
             }
             return MuseumDisplayService.wake(interior, cells)
                 .thenCompose(ignored -> afterWake
-                    ? entitiesSettled(interior, System.currentTimeMillis() + 5000, -1, 0)
+                    // m2-glue2: waiting for the saved entities can take seconds; the timers are started again right
+                    // before the reconcile so that no section or column runs out in between.
+                    ? entitiesSettled(interior, System.currentTimeMillis() + 5000, -1, 0).thenCompose(settled -> MuseumDisplayService.wake(interior, cells))
                     : CompletableFuture.<Void>completedFuture(null))
                 .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> {
                     AetherhavenPlugin plugin = AetherhavenPlugin.get();

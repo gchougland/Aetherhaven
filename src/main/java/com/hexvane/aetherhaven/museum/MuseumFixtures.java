@@ -212,6 +212,16 @@ public final class MuseumFixtures {
         MuseumPlanGenerator.Room spine = plan.spine(piece.room());
         if (spine != null) {
             out.add(new Placement(piece.room(), piece.wing(), spine.originX(), spine.originY(), spine.originZ(), spine.rotation(), spine.box()));
+            if (MuseumPlanGenerator.END.equals(piece.room())) {
+                // m2-glue2 (m2-room-spine REQUEST 3): on the hub "end" is the end wall of EVERY arm, each turned with
+                // its arm, so the alcove lights at each of them. The main arm's own end is the one added above.
+                for (MuseumPlanGenerator.Room other : plan.spine()) {
+                    if (other.id().startsWith(MuseumPlanGenerator.END + ":")
+                        && (other.originX() != spine.originX() || other.originZ() != spine.originZ() || other.rotation() != spine.rotation())) {
+                        out.add(new Placement(other.id(), piece.wing(), other.originX(), other.originY(), other.originZ(), other.rotation(), other.box()));
+                    }
+                }
+            }
             return out;
         }
         MuseumInteriorLayout.Module module = spineModule(piece.room());
@@ -534,10 +544,16 @@ public final class MuseumFixtures {
         for (int s = 0; s < Math.min(stage, piece.writes().size()); s++) {
             for (MuseumSetPiece.Write write : piece.writes().get(s)) {
                 int[] cell = place.cell(write.x(), write.y(), write.z());
+                if (write.fluid() != null) {
+                    // m2-glue2: a basin or a cascade. Written into the fluid section the way a habitat's water is
+                    // (it never flows in the void interior); the cell must be awake and hold no block.
+                    writes += writeFluid(world, write.fluid(), cell[0], cell[1], cell[2]);
+                    continue;
+                }
                 // A write replaces whatever single block stands there (setBlockByKey, as designed).
                 String standing = blockAt(world, cell[0], cell[1], cell[2]);
                 List<String> family = standing == null || standing.equals(write.block()) ? List.of(write.block()) : List.of(write.block(), standing);
-                writes += place(world, write.block(), 0, cell[0], cell[1], cell[2], family);
+                writes += place(world, write.block(), writeRotation(write, place.rotation()), cell[0], cell[1], cell[2], family);
             }
         }
         if (piece.specimen() != null && stage > 0) {
@@ -545,6 +561,54 @@ public final class MuseumFixtures {
             LOG.atFine().log("Museum: set piece %s asks for a specimen, which is not shown yet", piece.id());
         }
         return writes;
+    }
+
+    /**
+     * m2-glue2: the turn a written block gets. A block that can be turned about the upright axis (a Tank Lamp, a
+     * lantern on a wall) is turned with its room, from the facing its write names (south when it names none); a
+     * block that cannot (a cube of stone, a slab, a fire) keeps turn 0.
+     */
+    static int writeRotation(@Nonnull MuseumSetPiece.Write write, int roomRotation) {
+        int id = BlockType.getAssetMap().getIndex(write.block());
+        BlockType type = id < 0 ? null : BlockType.getAssetMap().getAsset(id);
+        var variant = type == null ? null : type.getVariantRotation();
+        // Only a block that may be turned about the upright axis: NESW, UpDownNESW or All. A slab (UpDown), a pipe
+        // and a plain cube keep turn 0.
+        if (variant != com.hypixel.hytale.server.core.asset.type.blocktype.config.VariantRotation.NESW
+            && variant != com.hypixel.hytale.server.core.asset.type.blocktype.config.VariantRotation.UpDownNESW
+            && variant != com.hypixel.hytale.server.core.asset.type.blocktype.config.VariantRotation.All) {
+            return 0;
+        }
+        return facingRotation(write.facing() == null ? "south" : write.facing(), roomRotation);
+    }
+
+    /** Interior thread. One fluid cell of a set piece; returns 1 when it was written, 0 when it stood or cannot be written. */
+    private static int writeFluid(@Nonnull World world, @Nonnull String fluidId, int x, int y, int z) {
+        int fluid = com.hypixel.hytale.server.core.asset.type.fluid.Fluid.getAssetMap().getIndex(fluidId);
+        if (fluid <= 0 || !awake(world, x, y, z)) {
+            return 0;
+        }
+        Seen seen = seen(world, x, y, z);
+        // Water stands in an empty cell or among plants (reeds, moss, seaweed); never inside any other block.
+        BlockType standing = seen == null || seen.id == BlockType.EMPTY_ID ? null : BlockType.getAssetMap().getAsset(seen.id);
+        if (seen == null || (standing != null && !standing.getId().startsWith("Plant_"))) {
+            return 0;
+        }
+        if (fluidAt(world, x, y, z) == fluid) {
+            return 0;
+        }
+        ConstructionPasteOps.applyPrefabFluidForCell(world, x, y, z, fluid, 1);
+        return 1;
+    }
+
+    /** Interior thread. The fluid id at a cell, 0 for none or not loaded. For the engine and the checks. */
+    public static int fluidAt(@Nonnull World world, int x, int y, int z) {
+        var section = ChunkSectionBlockUtil.sectionRefAt(world, x, y, z);
+        if (section == null) {
+            return 0;
+        }
+        var fluids = world.getChunkStore().getStore().getComponent(section, com.hypixel.hytale.server.core.universe.world.chunk.section.FluidSection.getComponentType());
+        return fluids == null ? 0 : fluids.getFluidId(x, y, z);
     }
 
     /**
@@ -591,7 +655,8 @@ public final class MuseumFixtures {
         List<int[]> result = List.copyOf(found);
         if (allLoaded) {
             scanned.put(key, result);
-            if (result.isEmpty()) {
+            // m2-glue2: a room of no wing (the Receiving Room, back of house) hangs no banner and no sign by design.
+            if (result.isEmpty() && place.wingId() != null) {
                 LOG.atWarning().log("Museum: set piece %s found no %s inside room %s; that room shows none",
                     read.piece().id(), read.base(), place.roomId());
             }
@@ -653,7 +718,7 @@ public final class MuseumFixtures {
     private static final String SEAL = "Aetherhaven_Museum_Seal";
 
     /** A banner by a wing's doorway, read from the wing module's prefab: its origin cell and turn. */
-    public record Banner(@Nonnull String wingId, int x, int y, int z, int rotation) {}
+    public record Banner(@Nonnull String wingId, int x, int y, int z, int rotation, @Nonnull String moduleId) {}
 
     /** What the record asks for. */
     public record Want(int stage, int shown, int total, @Nonnull Set<String> completeWings) {}
@@ -821,7 +886,7 @@ public final class MuseumFixtures {
                         continue;
                     }
                     if (block.blockId() == furled || block.blockId() == unfurled) {
-                        found.add(new Banner(module.wingId(), module.x() + block.x(), module.y() + block.y(), module.z() + block.z(), block.blockRotation()));
+                        found.add(new Banner(module.wingId(), module.x() + block.x(), module.y() + block.y(), module.z() + block.z(), block.blockRotation(), module.id()));
                     }
                 }
             } catch (RuntimeException e) {

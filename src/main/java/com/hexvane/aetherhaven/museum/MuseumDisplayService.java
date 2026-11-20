@@ -147,13 +147,8 @@ public final class MuseumDisplayService {
     public static List<MuseumDisplayPlan.Found> list(@Nonnull World world) {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<MuseumDisplayPlan.Found> found = new ArrayList<>();
-        // The live creatures of the Vivarium come first: where a tank holds both a creature and an older item
-        // display of the same critter, the creature is the one that is kept.
-        try {
-            found.addAll(MuseumExhibitCritters.list(world));
-        } catch (RuntimeException e) {
-            LOG.atWarning().withCause(e).log("Museum: the caged creatures of %s could not be listed", world.getName());
-        }
+        // m2-glue2: the first museum's caged creatures (MuseumExhibitCritters) are retired with its one-file layout;
+        // a living exhibit is ShowCreature's or ShowHabitat's under the generated plan.
         store.forEachChunk(
             Query.and(
                 ItemComponent.getComponentType(), PreventPickup.getComponentType(), PreventItemMerging.getComponentType(),
@@ -210,16 +205,8 @@ public final class MuseumDisplayService {
         int spawned = 0;
         for (MuseumInteriorLayout.Slot slot : plan.spawn()) {
             Vector3d at = new Vector3d(slot.pointX(), slot.pointY(), slot.pointZ());
-            // A critter lives in its tank when this server has its caged role; else its item stands in the glass.
-            UUID creature = null;
-            if ("tank".equals(slot.kind())) {
-                try {
-                    creature = MuseumExhibitCritters.spawn(world, slot.itemId(), at, slot.yawRadians());
-                } catch (RuntimeException e) {
-                    LOG.atWarning().withCause(e).log("Museum: no live creature for %s, its item is shown instead", slot.itemId());
-                }
-            }
-            if (creature != null || spawn(world, slot.itemId(), at, slot.yawRadians(), slot.displayScale()) != null) {
+            // The fixed stand-in layout only (no room file could be read): every exhibit stands as its item.
+            if (spawn(world, slot.itemId(), at, slot.yawRadians(), slot.displayScale()) != null) {
                 spawned++;
             }
         }
@@ -294,6 +281,23 @@ public final class MuseumDisplayService {
                 if (state != null) {
                     state.resetActiveTimer();
                     state.resetKeepAlive();
+                    // m2-glue2 (found on the real rooms, 150 cells across): the chunk COLUMN has its own keep-alive
+                    // and active timers (WorldChunk, polled by ChunkUnloadingSystem, read with javap on 0.7.7). A
+                    // column nobody is near is unloaded when its keep-alive runs out, sections and all, even though
+                    // its sections' timers were just started again: a reconcile five seconds after a wake then read
+                    // the far end of the Seam and the Reading Room as not in memory. The column's timers are started
+                    // again with its sections'.
+                    Ref<com.hypixel.hytale.server.core.universe.world.storage.ChunkStore> column = state.getChunkColumnReference();
+                    if (column != null && column.isValid()) {
+                        var chunk = chunks.getComponent(column, com.hypixel.hytale.server.core.universe.world.chunk.WorldChunk.getComponentType());
+                        if (chunk != null) {
+                            chunk.resetActiveTimer();
+                            chunk.resetKeepAlive();
+                        }
+                        if (chunks.getArchetype(column).contains(marker)) {
+                            chunks.tryRemoveComponent(column, marker);
+                        }
+                    }
                 }
                 if (chunks.getArchetype(section).contains(marker)) {
                     chunks.tryRemoveComponent(section, marker);
