@@ -91,7 +91,7 @@ class MuseumGalleryLayoutTest {
     @Test
     void everyWingFileHasARoomAndEveryRoomHasABannerByItsDoorway() throws Exception {
         JsonObject interior = json(INTERIOR + "interior.json");
-        assertEquals(3, interior.get("layoutVersion").getAsInt());
+        assertEquals(4, interior.get("layoutVersion").getAsInt());
         Map<String, JsonObject> world = interiorBlocks();
         Set<String> wings = new HashSet<>();
         for (JsonElement m : interior.getAsJsonArray("modules")) {
