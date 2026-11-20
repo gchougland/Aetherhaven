@@ -1,0 +1,23 @@
+{
+  "AudioCategory": "AudioCat_Ambient",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Environments/Interior/Room_Tone_Generic_Loop_Stereo_01.ogg"
+      ],
+      "Volume": -22,
+      "RandomSettings": {
+        "MinPitch": 0,
+        "MaxPitch": 0,
+        "MinVolume": -2.0,
+        "MaxStartOffset": 8
+      },
+      "Looping": true
+    }
+  ],
+  "Volume": 0,
+  "MaxDistance": 14,
+  "StartAttenuationDistance": 2,
+  "SpatialBlend": 0.7,
+  "MaxInstance": 12
+}

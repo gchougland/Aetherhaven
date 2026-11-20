@@ -1,0 +1,53 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/UI/Inventory/Drag_Weapons_Books_Stereo.ogg"
+      ],
+      "Volume": -3,
+      "RandomSettings": {
+        "MinPitch": -1.0,
+        "MaxPitch": 1.0,
+        "MinVolume": -1.0
+      }
+    },
+    {
+      "Files": [
+        "Sounds/Blocks/Wood/Wood_Hit_01.ogg",
+        "Sounds/Blocks/Wood/Wood_Hit_02.ogg",
+        "Sounds/Blocks/Wood/Wood_Hit_04.ogg",
+        "Sounds/Blocks/Wood/Wood_Hit_05.ogg"
+      ],
+      "Volume": -10,
+      "RandomSettings": {
+        "MinPitch": 0,
+        "MaxPitch": 2,
+        "MinVolume": -1.0
+      },
+      "RoundRobinHistorySize": 1,
+      "StartDelay": 0.18
+    },
+    {
+      "Files": [
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_01.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_03.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_05.ogg"
+      ],
+      "Volume": -15.0,
+      "RandomSettings": {
+        "MinPitch": 0.0,
+        "MaxPitch": 3.0,
+        "MinVolume": -1.0
+      },
+      "RoundRobinHistorySize": 1,
+      "StartDelay": 0.2
+    }
+  ],
+  "Volume": -2,
+  "MaxDistance": 20,
+  "StartAttenuationDistance": 4,
+  "SpatialBlend": 0.8,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 6
+}

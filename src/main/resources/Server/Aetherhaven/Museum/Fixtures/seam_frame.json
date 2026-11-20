@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "seam_frame",
+  "block": "Aetherhaven_Museum_Seam_Frame",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "block",
+  "seats": [
+    {
+      "point": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "states": {
+    "empty": "Aetherhaven_Museum_Seam_Frame",
+    "full": "Aetherhaven_Museum_Seam_Frame_Lit"
+  },
+  "accepts": [
+    "Ore_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Pick"
+}

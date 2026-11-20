@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "figure_dais",
+  "block": "Aetherhaven_Museum_Figure_Dais",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "figure",
+  "seats": [
+    {
+      "point": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "point": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "point": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "point": [
+        0,
+        0.5,
+        0
+      ]
+    }
+  ],
+  "accepts": [
+    "Armor_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Equip"
+}

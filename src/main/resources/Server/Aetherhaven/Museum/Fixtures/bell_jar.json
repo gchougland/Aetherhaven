@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "bell_jar",
+  "block": "Aetherhaven_Museum_Bell_Jar",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        0,
+        0.31,
+        0
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 0,
+    "roll": 0,
+    "scale": 0.8
+  },
+  "accepts": [
+    "Ingredient_Bone_Fragment",
+    "Ingredient_Sac_Venom",
+    "Ingredient_Chitin_Sturdy",
+    "Food_Egg",
+    "Ingredient_Spider_Silk",
+    "Ingredient_Voidheart",
+    "Ingredient_Fishbone"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Chime"
+}

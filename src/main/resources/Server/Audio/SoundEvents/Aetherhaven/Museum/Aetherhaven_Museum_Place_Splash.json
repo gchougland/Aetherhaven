@@ -1,0 +1,54 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/NPC/Ocean/Fish/Fish_Flee_01.ogg",
+        "Sounds/NPC/Ocean/Fish/Fish_Flee_02.ogg",
+        "Sounds/NPC/Ocean/Fish/Fish_Flee_03.ogg",
+        "Sounds/NPC/Ocean/Fish/Fish_Flee_04.ogg"
+      ],
+      "Volume": 0,
+      "RandomSettings": {
+        "MinPitch": -1.0,
+        "MaxPitch": 1.0,
+        "MinVolume": -1.0
+      },
+      "RoundRobinHistorySize": 1
+    },
+    {
+      "Files": [
+        "Sounds/Tools/Watering_Can/Watering_Can_Success_01.ogg",
+        "Sounds/Tools/Watering_Can/Watering_Can_Success_03.ogg"
+      ],
+      "Volume": -6,
+      "RandomSettings": {
+        "MinPitch": -1.0,
+        "MaxPitch": 1.0,
+        "MinVolume": -1.0
+      },
+      "StartDelay": 0.05
+    },
+    {
+      "Files": [
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_01.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_03.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_05.ogg"
+      ],
+      "Volume": -15.0,
+      "RandomSettings": {
+        "MinPitch": 0.0,
+        "MaxPitch": 3.0,
+        "MinVolume": -1.0
+      },
+      "RoundRobinHistorySize": 1,
+      "StartDelay": 0.2
+    }
+  ],
+  "Volume": -2,
+  "MaxDistance": 20,
+  "StartAttenuationDistance": 4,
+  "SpatialBlend": 0.8,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 6
+}

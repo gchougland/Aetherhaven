@@ -1,0 +1,18 @@
+{
+  "Parent": "Player",
+  "MinScale": 1,
+  "MaxScale": 1,
+  "DefaultAttachments": [],
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/Museum/Figure_Rest.blockyanim",
+          "Looping": true,
+          "Speed": 1,
+          "BlendingDuration": 0
+        }
+      ]
+    }
+  }
+}

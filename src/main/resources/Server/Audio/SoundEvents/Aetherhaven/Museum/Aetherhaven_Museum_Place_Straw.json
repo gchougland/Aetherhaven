@@ -1,0 +1,53 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Pitch": -2,
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Blocks/Foliage/Reed_Break_01.ogg",
+        "Sounds/Blocks/Foliage/Reed_Break_02.ogg",
+        "Sounds/Blocks/Foliage/Reed_Break_03.ogg"
+      ],
+      "Volume": -2,
+      "RandomSettings": {
+        "MinPitch": -1.0,
+        "MaxPitch": 1.0,
+        "MinVolume": -1.0
+      },
+      "RoundRobinHistorySize": 1
+    },
+    {
+      "Files": [
+        "Sounds/UI/Inventory/Drop_Blocks_Soft_Stereo.ogg"
+      ],
+      "Volume": -8,
+      "RandomSettings": {
+        "MinPitch": -1.0,
+        "MaxPitch": 1.0,
+        "MinVolume": -1.0
+      },
+      "StartDelay": 0.05
+    },
+    {
+      "Files": [
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_01.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_03.ogg",
+        "Sounds/Items/Gem/Gem_Emit_Shimmer_05.ogg"
+      ],
+      "Volume": -15.0,
+      "RandomSettings": {
+        "MinPitch": 0.0,
+        "MaxPitch": 3.0,
+        "MinVolume": -1.0
+      },
+      "RoundRobinHistorySize": 1,
+      "StartDelay": 0.2
+    }
+  ],
+  "Volume": -2,
+  "MaxDistance": 20,
+  "StartAttenuationDistance": 4,
+  "SpatialBlend": 0.8,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 6
+}

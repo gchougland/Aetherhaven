@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "keepers_hatch",
+  "block": "Aetherhaven_Museum_Keepers_Hatch",
+  "cells": [[0, 0, 0]],
+  "show": "habitat",
+  "seats": [{"point": [0, -1.0, 0]}],
+  "states": {"empty": "Aetherhaven_Museum_Keepers_Hatch", "open": "Aetherhaven_Museum_Keepers_Hatch_Open"},
+  "sound": "Aetherhaven_Museum_Place_Splash"
+}

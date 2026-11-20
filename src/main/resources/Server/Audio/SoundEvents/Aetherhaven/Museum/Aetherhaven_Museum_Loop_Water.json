@@ -1,0 +1,23 @@
+{
+  "AudioCategory": "AudioCat_Ambient",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Environments/Emitters/Lake/Emit_Lake_Water_Loop_01.ogg"
+      ],
+      "Volume": -14,
+      "RandomSettings": {
+        "MinPitch": 0,
+        "MaxPitch": 0,
+        "MinVolume": -2.0,
+        "MaxStartOffset": 8
+      },
+      "Looping": true
+    }
+  ],
+  "Volume": 0,
+  "MaxDistance": 12,
+  "StartAttenuationDistance": 2,
+  "SpatialBlend": 0.7,
+  "MaxInstance": 12
+}

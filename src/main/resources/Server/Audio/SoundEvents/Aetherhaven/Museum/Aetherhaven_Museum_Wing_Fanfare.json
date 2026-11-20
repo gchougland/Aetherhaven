@@ -1,0 +1,34 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Events/Fanfare/FanFare_1.ogg"
+      ],
+      "Volume": -1,
+      "RandomSettings": {
+        "MinPitch": 0,
+        "MaxPitch": 0,
+        "MinVolume": -1.0
+      }
+    },
+    {
+      "Files": [
+        "Sounds/UI/Discovery/Discovery_Z1_Medium_Stereo.ogg"
+      ],
+      "Volume": -7,
+      "RandomSettings": {
+        "MinPitch": 0,
+        "MaxPitch": 0,
+        "MinVolume": -1.0
+      },
+      "StartDelay": 0.6
+    }
+  ],
+  "Volume": 0,
+  "MaxDistance": 64,
+  "StartAttenuationDistance": 20,
+  "SpatialBlend": 0.3,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 1
+}

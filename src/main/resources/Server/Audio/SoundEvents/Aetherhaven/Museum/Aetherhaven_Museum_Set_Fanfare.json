@@ -1,0 +1,47 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Crafting/Workbench_Upgrade_Complete_01.ogg"
+      ],
+      "Volume": -2,
+      "RandomSettings": {
+        "MinPitch": 0,
+        "MaxPitch": 0,
+        "MinVolume": -1.0
+      }
+    },
+    {
+      "Files": [
+        "Sounds/Blocks/Crystal/Crystal_Magic_Sweetener_01.ogg",
+        "Sounds/Blocks/Crystal/Crystal_Magic_Sweetener_03.ogg"
+      ],
+      "Volume": -6,
+      "RandomSettings": {
+        "MinPitch": 0.0,
+        "MaxPitch": 3,
+        "MinVolume": -1.0
+      },
+      "StartDelay": 0.3
+    },
+    {
+      "Files": [
+        "Sounds/UI/Inventory/Drop_Items_Splatty_Stereo.ogg"
+      ],
+      "Volume": -8,
+      "RandomSettings": {
+        "MinPitch": -4,
+        "MaxPitch": 0.0,
+        "MinVolume": -1.0
+      },
+      "StartDelay": 0.9
+    }
+  ],
+  "Volume": -1,
+  "MaxDistance": 28,
+  "StartAttenuationDistance": 8,
+  "SpatialBlend": 0.6,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 3
+}

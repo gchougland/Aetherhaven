@@ -3,7 +3,7 @@
     "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Tank_Lamp.name",
     "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Tank_Lamp.description"
   },
-  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Plinth.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Tank_Lamp.png",
   "Categories": [
     "Furniture.Signs",
     "Aetherhaven.All"
@@ -14,24 +14,27 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Museum/Plinth.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Tank_Lamp.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Museum/Plinth.png",
+        "Texture": "Blocks/Aetherhaven/Museum/Tank_Lamp.png",
         "Weight": 1
       }
     ],
-    "Group": "Stone",
-    "HitboxType": "Full",
+    "Group": "Wood",
+    "HitboxType": "Aetherhaven_Museum_Tank_Lamp",
     "Gathering": {
       "Breaking": {
         "GatherType": "Unbreakable"
       }
     },
-    "BlockParticleSetId": "Stone",
-    "ParticleColor": "#d3cbba",
-    "BlockSoundSetId": "Stone",
-    "VariantRotation": "NESW"
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#4f2f20",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW",
+    "Light": {
+      "Color": "#dc9"
+    }
   },
   "Tags": {
     "Type": [
@@ -42,5 +45,5 @@
     ]
   },
   "MaxStack": 16,
-  "ItemSoundSetId": "ISS_Blocks_Stone"
+  "ItemSoundSetId": "ISS_Blocks_Wood"
 }

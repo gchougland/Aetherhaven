@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "release_gate",
+  "block": "Aetherhaven_Museum_Release_Gate",
+  "cells": [[0, 0, 0], [0, 1, 0]],
+  "show": "habitat",
+  "states": {
+    "empty": "Aetherhaven_Museum_Release_Gate",
+    "open": "Aetherhaven_Museum_Release_Gate_Open"
+  },
+  "sound": "Aetherhaven_Museum_Place_Leaves"
+}

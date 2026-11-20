@@ -3,7 +3,7 @@
     "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Geode_Cradle.name",
     "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Geode_Cradle.description"
   },
-  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Plinth.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Geode_Cradle.png",
   "Categories": [
     "Furniture.Signs",
     "Aetherhaven.All"
@@ -14,10 +14,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Museum/Plinth.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Earth/Geode_Cradle.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Museum/Plinth.png",
+        "Texture": "Blocks/Aetherhaven/Museum/Earth/Geode_Cradle.png",
         "Weight": 1
       }
     ],
@@ -29,7 +29,7 @@
       }
     },
     "BlockParticleSetId": "Stone",
-    "ParticleColor": "#d3cbba",
+    "ParticleColor": "#625c62",
     "BlockSoundSetId": "Stone",
     "VariantRotation": "NESW",
     "Interactions": {

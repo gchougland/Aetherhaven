@@ -3,7 +3,7 @@
     "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Pen_Glass.name",
     "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Pen_Glass.description"
   },
-  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Plinth.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Pen_Glass.png",
   "Categories": [
     "Furniture.Signs",
     "Aetherhaven.All"
@@ -14,10 +14,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Museum/Plinth.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Pen_Glass.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Museum/Plinth.png",
+        "Texture": "Blocks/Aetherhaven/Museum/Pen_Glass.png",
         "Weight": 1
       }
     ],
@@ -29,9 +29,10 @@
       }
     },
     "BlockParticleSetId": "Stone",
-    "ParticleColor": "#d3cbba",
+    "ParticleColor": "#c4cdd2",
     "BlockSoundSetId": "Stone",
-    "VariantRotation": "NESW"
+    "VariantRotation": "NESW",
+    "RequiresAlphaBlending": true
   },
   "Tags": {
     "Type": [

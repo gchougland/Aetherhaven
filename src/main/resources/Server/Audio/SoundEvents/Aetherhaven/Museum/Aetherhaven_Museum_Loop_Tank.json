@@ -1,0 +1,23 @@
+{
+  "AudioCategory": "AudioCat_Ambient",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Items/Cauldron/Cauldron_Bubbling_Small.ogg"
+      ],
+      "Volume": -20,
+      "RandomSettings": {
+        "MinPitch": 0,
+        "MaxPitch": 0,
+        "MinVolume": -2.0,
+        "MaxStartOffset": 8
+      },
+      "Looping": true
+    }
+  ],
+  "Volume": 0,
+  "MaxDistance": 8,
+  "StartAttenuationDistance": 2,
+  "SpatialBlend": 0.7,
+  "MaxInstance": 12
+}

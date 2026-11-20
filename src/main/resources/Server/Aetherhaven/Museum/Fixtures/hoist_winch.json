@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "hoist_winch",
+  "block": "Aetherhaven_Museum_Hoist_Winch",
+  "cells": [[0, 0, 0]],
+  "show": "specimen",
+  "fallbackShow": "item",
+  "seats": [{"point": [0, 4.0, 2.0]}],
+  "fallbackSeats": [{"point": [0, 0.2, 0.3]}],
+  "pose": {"pitch": 0, "yaw": 90, "roll": 0, "scale": 0.75},
+  "sound": "Aetherhaven_Museum_Place_Chain"
+}

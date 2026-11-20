@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "core_count",
+  "room": "rotunda",
+  "sticky": true,
+  "when": { "museumFraction": [0.08, 0.20, 0.35, 0.50, 0.65, 1.0] },
+  "writes": [ [], [], [], [], [], [] ]
+}

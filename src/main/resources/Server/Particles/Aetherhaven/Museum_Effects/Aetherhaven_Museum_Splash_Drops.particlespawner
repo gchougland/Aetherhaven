@@ -1,0 +1,93 @@
+{
+  "RenderMode": "BlendLinear",
+  "ParticleRotationInfluence": "Billboard",
+  "LinearFiltering": true,
+  "LightInfluence": 0.3,
+  "MaxConcurrentParticles": 40,
+  "ParticleLifeSpan": {
+    "Min": 0.5,
+    "Max": 0.8
+  },
+  "SpawnRate": {
+    "Min": 18,
+    "Max": 18
+  },
+  "EmitOffset": {
+    "X": {
+      "Min": -0.25,
+      "Max": 0.25
+    },
+    "Y": {
+      "Min": 0.0,
+      "Max": 0.05
+    },
+    "Z": {
+      "Min": -0.25,
+      "Max": 0.25
+    }
+  },
+  "Particle": {
+    "Texture": "Particles/Textures/Impacts/Drop.png",
+    "ScaleRatioConstraint": "OneToOne",
+    "Animation": {
+      "0": {
+        "Scale": {
+          "X": {
+            "Min": 1.0,
+            "Max": 1.0
+          }
+        },
+        "Opacity": 0.9,
+        "Color": "#babcbb"
+      },
+      "100": {
+        "Scale": {
+          "X": {
+            "Min": 0.7,
+            "Max": 0.7
+          }
+        },
+        "Opacity": 0.0,
+        "Color": "#9b9d9c"
+      }
+    },
+    "InitialAnimationFrame": {
+      "Scale": {
+        "X": {
+          "Min": 0.12,
+          "Max": 0.18
+        }
+      },
+      "Opacity": 1.0,
+      "Color": "#babcbb"
+    }
+  },
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 1.6,
+      "Max": 2.6
+    },
+    "Yaw": {
+      "Min": -180,
+      "Max": 180
+    },
+    "Pitch": {
+      "Min": 55,
+      "Max": 85
+    }
+  },
+  "SpawnBurst": true,
+  "TotalParticles": {
+    "Min": 14,
+    "Max": 18
+  },
+  "Attractors": [
+    {
+      "LinearAcceleration": {
+        "X": 0,
+        "Y": -9.0,
+        "Z": 0
+      }
+    }
+  ]
+}

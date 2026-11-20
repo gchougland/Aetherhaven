@@ -1,0 +1,37 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/NPC/Beasts/Moose_Bull/Moose_Bull_Alerted_01.ogg",
+        "Sounds/NPC/Beasts/Moose_Bull/Moose_Bull_Alerted_03.ogg"
+      ],
+      "Volume": -4,
+      "RandomSettings": {
+        "MinPitch": -1,
+        "MaxPitch": 1,
+        "MinVolume": -1.0
+      }
+    },
+    {
+      "Files": [
+        "Sounds/NPC/Ocean/Shark_Hammerhead/Shark_Dive_01.ogg",
+        "Sounds/NPC/Ocean/Shark_Hammerhead/Shark_Dive_02.ogg"
+      ],
+      "Volume": -10,
+      "RandomSettings": {
+        "MinPitch": -6,
+        "MaxPitch": 0.0,
+        "MinVolume": -1.0
+      },
+      "StartDelay": 0.4
+    }
+  ],
+  "Pitch": -9,
+  "Volume": -3,
+  "MaxDistance": 40,
+  "StartAttenuationDistance": 10,
+  "SpatialBlend": 0.8,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 1
+}

@@ -1,0 +1,24 @@
+{
+  "Spawners": [
+    {
+      "SpawnerId": "Aetherhaven_Museum_Splash_Drops",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      }
+    },
+    {
+      "SpawnerId": "Aetherhaven_Museum_Splash_Burst",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      }
+    }
+  ],
+  "LifeSpan": 3.0,
+  "BoundingRadius": 4.0,
+  "CullDistance": 48.0,
+  "IsImportant": true
+}

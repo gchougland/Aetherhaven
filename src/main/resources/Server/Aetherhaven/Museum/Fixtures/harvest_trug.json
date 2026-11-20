@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "harvest_trug",
+  "block": "Aetherhaven_Museum_Harvest_Trug",
+  "cells": [[0, 0, 0]],
+  "show": "item",
+  "seats": [{ "point": [-0.06, 0.17, 0.05] }],
+  "sound": "Aetherhaven_Museum_Place_Creak"
+}

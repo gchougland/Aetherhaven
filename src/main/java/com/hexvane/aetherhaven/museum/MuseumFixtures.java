@@ -2,9 +2,12 @@ package com.hexvane.aetherhaven.museum;
 
 import com.hexvane.aetherhaven.AetherhavenConstants;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.asset.AetherhavenPackAssetScanner;
+import com.hexvane.aetherhaven.asset.ClasspathResourceScanner;
 import com.hexvane.aetherhaven.command.AetherhavenTestCommand;
 import com.hexvane.aetherhaven.construction.ConstructionPasteOps;
 import com.hexvane.aetherhaven.construction.ConstructionPrefabSequence;
+import com.hexvane.aetherhaven.museum.show.MuseumShow;
 import com.hexvane.aetherhaven.prefab.PrefabResolveUtil;
 import com.hexvane.aetherhaven.reputation.VillagerReputationService;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
@@ -34,6 +37,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -87,12 +91,262 @@ public final class MuseumFixtures {
      * {@code MuseumPlanGenerator.reload}, which puts the pieces of placed rooms into {@code Plan.setPieces}. B0: reads
      * nothing.
      */
-    public static void reload(@Nonnull ClassLoader loader) {}
+    public static void reload(@Nonnull ClassLoader loader) {
+        List<String> refusals = new ArrayList<>();
+        List<MuseumFixturePolicy.ReadPiece> read = new ArrayList<>();
+        for (String path : ClasspathResourceScanner.listJsonFiles(loader, SET_PIECES_PATH + "/")) {
+            try (InputStream in = loader.getResourceAsStream(path)) {
+                if (in != null) {
+                    addAll(read, MuseumFixturePolicy.parseSetPieces(new InputStreamReader(in, StandardCharsets.UTF_8), path, refusals), refusals);
+                }
+            } catch (Exception e) {
+                refusals.add("Museum: " + path + " could not be read; left out");
+            }
+        }
+        for (var file : AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(SET_PIECES_PATH)) {
+            String source = String.valueOf(file.absolutePath());
+            try (InputStream in = Files.newInputStream(file.absolutePath())) {
+                addAll(read, MuseumFixturePolicy.parseSetPieces(new InputStreamReader(in, StandardCharsets.UTF_8), source, refusals), refusals);
+            } catch (Exception e) {
+                refusals.add("Museum: " + source + " could not be read; left out");
+            }
+        }
+        for (String line : refusals) {
+            LOG.atWarning().log("%s", line);
+        }
+        List<MuseumSetPiece> pieces = new ArrayList<>();
+        for (MuseumFixturePolicy.ReadPiece piece : read) {
+            pieces.add(piece.piece());
+        }
+        readPieces = List.copyOf(read);
+        setPieces = List.copyOf(pieces);
+        scanned.clear();
+        LOG.atInfo().log("Museum: %s set pieces read, %s left out", pieces.size(), refusals.size());
+    }
+
+    /** First id read wins; this mod's jar is on the classpath and is also a registered pack, so it is seen twice. */
+    private static void addAll(
+        @Nonnull List<MuseumFixturePolicy.ReadPiece> into, @Nonnull List<MuseumFixturePolicy.ReadPiece> found, @Nonnull List<String> refusals
+    ) {
+        for (MuseumFixturePolicy.ReadPiece piece : found) {
+            MuseumFixturePolicy.ReadPiece first = null;
+            for (MuseumFixturePolicy.ReadPiece seen : into) {
+                if (seen.piece().id().equals(piece.piece().id())) {
+                    first = seen;
+                    break;
+                }
+            }
+            if (first == null) {
+                into.add(piece);
+            } else if (!samePlace(first.source(), piece.source())) {
+                refusals.add("Museum: set piece " + piece.piece().id() + " in " + piece.source() + " left out: the id was already read from " + first.source());
+            }
+        }
+    }
+
+    private static boolean samePlace(@Nonnull String a, @Nonnull String b) {
+        String x = a.replace('\\', '/');
+        String y = b.replace('\\', '/');
+        int i = x.indexOf(SET_PIECES_PATH);
+        int j = y.indexOf(SET_PIECES_PATH);
+        return i >= 0 && j >= 0 && x.substring(i).equals(y.substring(j));
+    }
 
     /** Every set piece as last read, in file order. Never null. m2-plan reads it when it generates a plan. */
     @Nonnull
     public static List<MuseumSetPiece> setPieces() {
         return setPieces;
+    }
+
+    /** Checks only: replaces the pieces the engine runs and returns the ones it ran before. */
+    @Nonnull
+    static List<MuseumFixturePolicy.ReadPiece> swapPiecesForCheck(@Nonnull List<MuseumFixturePolicy.ReadPiece> pieces) {
+        List<MuseumFixturePolicy.ReadPiece> before = readPieces;
+        readPieces = List.copyOf(pieces);
+        scanned.clear();
+        return before;
+    }
+
+    /** Every set piece as last read with what only this reader knows (the scan base). Never null. */
+    @Nonnull
+    public static List<MuseumFixturePolicy.ReadPiece> readPieces() {
+        return readPieces;
+    }
+
+    private static volatile List<MuseumFixturePolicy.ReadPiece> readPieces = List.of();
+    /** Per interior world, plan signature, room and piece: the origin cells (x, y, z, turn) a scan found. */
+    private static final java.util.concurrent.ConcurrentHashMap<String, List<int[]>> scanned = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Where a room's own {0, 0, 0} stands and how it is turned. */
+    record Placement(@Nonnull String roomId, @Nullable String wingId, int x, int y, int z, int rotation, @Nullable int[] box) {
+        @Nonnull
+        int[] cell(int rx, int ry, int rz) {
+            int[] turned = MuseumPlanGenerator.turnCell(rotation, rx, rz);
+            return new int[] {x + turned[0], y + ry, z + turned[1]};
+        }
+    }
+
+    /**
+     * The rooms a piece stands in, as placed: every room of the plan for {@code "*"}; the plan's room; for a spine id
+     * the plan's room if it has one, else the first museum's module of that name (rotunda, the first hall, the last
+     * hall), unturned. Empty when the piece's room is not placed.
+     */
+    @Nonnull
+    static List<Placement> placements(@Nonnull MuseumSetPiece piece, @Nonnull MuseumPlanGenerator.Plan plan) {
+        List<Placement> out = new ArrayList<>();
+        if (MuseumFixturePolicy.EVERY_ROOM.equals(piece.room())) {
+            for (MuseumPlanGenerator.Room room : plan.rooms()) {
+                out.add(new Placement(room.id(), "*".equals(room.wingId()) ? null : room.wingId(), room.originX(), room.originY(), room.originZ(), room.rotation(), room.box()));
+            }
+            return out;
+        }
+        MuseumPlanGenerator.Room room = plan.room(piece.room());
+        if (room != null) {
+            out.add(new Placement(room.id(), piece.wing() != null ? piece.wing() : ("*".equals(room.wingId()) ? null : room.wingId()),
+                room.originX(), room.originY(), room.originZ(), room.rotation(), room.box()));
+            return out;
+        }
+        MuseumInteriorLayout.Module module = spineModule(piece.room());
+        if (module != null) {
+            out.add(new Placement(piece.room(), piece.wing(), module.x(), module.y(), module.z(), 0, null));
+        }
+        return out;
+    }
+
+    @Nullable
+    private static MuseumInteriorLayout.Module spineModule(@Nonnull String roomId) {
+        List<MuseumInteriorLayout.Module> modules = MuseumInteriorLayout.current().modules();
+        MuseumInteriorLayout.Module found = null;
+        for (MuseumInteriorLayout.Module module : modules) {
+            if (MuseumPlanGenerator.ROTUNDA.equals(roomId) && MuseumPlanGenerator.ROTUNDA.equals(module.id())) {
+                return module;
+            }
+            if (module.id().startsWith("hall")) {
+                if (MuseumPlanGenerator.HALL.equals(roomId)) {
+                    return module;
+                }
+                if (MuseumPlanGenerator.END.equals(roomId)) {
+                    found = module;
+                }
+            }
+        }
+        return found;
+    }
+
+    /** The key a piece's highest stage is saved under: its id, or {@code id@roomId} for a piece in every room. */
+    @Nonnull
+    public static String stageKey(@Nonnull MuseumSetPiece piece, @Nonnull String roomId) {
+        return MuseumFixturePolicy.EVERY_ROOM.equals(piece.room()) ? piece.id() + "@" + roomId : piece.id();
+    }
+
+    /** The facts of the conditions over a record (live or snapshot), the catalogue as resolved now and a plan. */
+    @Nonnull
+    public static MuseumFixturePolicy.Facts facts(@Nullable TownMuseum museum, @Nonnull MuseumCatalog catalog, @Nonnull MuseumPlanGenerator.Plan plan) {
+        return new MuseumFixturePolicy.Facts() {
+            @Override
+            public int museumShown() {
+                return MuseumPolicy.donatedTotal(museum, catalog.wings());
+            }
+
+            @Override
+            public int museumTotal() {
+                int total = 0;
+                for (MuseumWing wing : catalog.wings()) {
+                    total += wing.exhibits().size();
+                }
+                return total;
+            }
+
+            @Nullable
+            private MuseumWing wing(String id) {
+                for (MuseumWing wing : catalog.wings()) {
+                    if (wing.id().equals(id)) {
+                        return wing;
+                    }
+                }
+                return null;
+            }
+
+            @Override
+            public int wingShown(@Nonnull String wingId) {
+                MuseumWing wing = wing(wingId);
+                return wing == null ? 0 : MuseumPolicy.donatedCount(museum, wing);
+            }
+
+            @Override
+            public int wingTotal(@Nonnull String wingId) {
+                MuseumWing wing = wing(wingId);
+                return wing == null ? 0 : wing.exhibits().size();
+            }
+
+            @Override
+            public boolean wingComplete(@Nonnull String wingId) {
+                TownMuseum.WingState state = museum == null ? null : museum.peekWing(wingId);
+                if (state != null && state.completed()) {
+                    return true;
+                }
+                MuseumWing wing = wing(wingId);
+                return wing != null && !wing.exhibits().isEmpty() && MuseumPolicy.complete(museum, wing);
+            }
+
+            @Override
+            public boolean setComplete(@Nonnull String wingId, @Nonnull String setId) {
+                MuseumWing wing = wing(wingId);
+                if (wing == null) {
+                    return false;
+                }
+                List<MuseumWing.Exhibit> members = wing.exhibitsOf(setId);
+                if (members.isEmpty()) {
+                    return false;
+                }
+                for (MuseumWing.Exhibit exhibit : members) {
+                    if (!MuseumPolicy.shown(museum, wing, exhibit.itemId())) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            @Override
+            public boolean mountComplete(@Nonnull String roomId, @Nonnull String mountId) {
+                MuseumMount mount = plan.mount(roomId, mountId);
+                if (mount == null) {
+                    return false;
+                }
+                int bound = 0;
+                for (MuseumSeat seat : mount.seats()) {
+                    if (seat.itemId() == null) {
+                        continue;
+                    }
+                    bound++;
+                    if (museum == null || museum.donation(seat.wingId(), seat.itemId()) == null) {
+                        return false;
+                    }
+                }
+                return bound > 0;
+            }
+
+            @Override
+            public int habitatCount(@Nonnull String roomId, @Nonnull String habitatId) {
+                MuseumHabitat habitat = plan.habitat(roomId, habitatId);
+                if (habitat == null || museum == null) {
+                    return 0;
+                }
+                int count = 0;
+                for (MuseumSeat seat : habitat.residents()) {
+                    if (seat.itemId() != null && museum.donation(seat.wingId(), seat.itemId()) != null) {
+                        count++;
+                    }
+                }
+                return count;
+            }
+
+            @Override
+            public boolean shown(@Nonnull String wingId, @Nonnull String itemId) {
+                MuseumWing wing = wing(wingId);
+                return wing != null && MuseumPolicy.shown(museum, wing, itemId);
+            }
+        };
     }
 
     /**
@@ -125,8 +379,260 @@ public final class MuseumFixtures {
     public static Settled settle(
         @Nonnull UUID townId, @Nonnull TownMuseum live, @Nonnull MuseumPlanGenerator.Plan plan, @Nullable UUID donor
     ) {
-        return Settled.NONE;
+        MuseumCatalog catalog = MuseumCatalog.current();
+        MuseumFixturePolicy.Facts facts = facts(live, catalog, plan);
+        java.util.Map<String, Integer> raised = new LinkedHashMap<>();
+        List<String[]> events = new ArrayList<>();
+        for (MuseumFixturePolicy.ReadPiece read : readPieces) {
+            MuseumSetPiece piece = read.piece();
+            if (!piece.sticky()) {
+                continue;
+            }
+            for (Placement place : placements(piece, plan)) {
+                String key = stageKey(piece, place.roomId());
+                int now = MuseumFixturePolicy.stage(piece.when(), read.stages(), place.roomId(), place.wingId(), facts);
+                boolean known = live.hasStage(key);
+                int before = live.stage(key);
+                if (!known && FOSSIL_ID.equals(piece.id())) {
+                    // DESIGN 4.4: an old save keeps the fossil its count earned against the first museum's catalogue
+                    // of 124 exhibits, so growing the catalogue never takes a stage away from a town.
+                    now = Math.min(read.stages(), Math.max(now, MuseumFixturePolicy.stage(facts.museumShown(), OLD_CATALOGUE, thresholds())));
+                }
+                live.raiseStage(key, now);
+                if (now > before) {
+                    raised.put(key, Math.max(before, now));
+                    // The first read of an old save sets its high-water quietly (DESIGN 4.4): no letter for steps
+                    // the town reached before Museum 2. Otherwise one event per stage crossed, as letters match by
+                    // equality. Review fix: a key never stored is quiet even with a donor, so an old save whose first
+                    // settle comes from a placing (before the open calls settle) gets no burst of old letters. The
+                    // first open stores 0 for every key, so a new town's later steps are all known and posted.
+                    if (known) {
+                        for (int stage : MuseumFixturePolicy.crossed(before, now)) {
+                            events.add(new String[] {key, String.valueOf(stage)});
+                        }
+                    }
+                }
+            }
+        }
+        List<String> sets = new ArrayList<>();
+        // A set is marked paid only with a donor to pay: on an open or a wake nobody is paid, so it waits for the next
+        // placing instead of being lost (written down in the notes).
+        if (donor != null) {
+            for (MuseumWing wing : catalog.wings()) {
+                for (MuseumWing.ExhibitSet set : wing.sets()) {
+                    if (live.peekWing(wing.id()) != null && live.peekWing(wing.id()).paidSet(set.id())) {
+                        continue;
+                    }
+                    if (facts.setComplete(wing.id(), set.id()) && live.wing(wing.id()).markSetPaid(set.id())) {
+                        sets.add(wing.id() + ":" + set.id());
+                    }
+                }
+            }
+        }
+        World home = null;
+        for (String[] event : events) {
+            post(com.hexvane.aetherhaven.plugin.CuriosityEvents.MUSEUM_COUNT_STEP, townId, donor, java.util.Map.of("setPiece", event[0], "stage", event[1]));
+            if (FOSSIL_ID.equals(event[0]) && Integer.parseInt(event[1]) >= 2) {
+                home = home != null ? home : MuseumInteriorService.homeOf(townId);
+                if (home != null) {
+                    try {
+                        logStage(home, townId, Integer.parseInt(event[1]));
+                    } catch (RuntimeException e) {
+                        LOG.atWarning().withCause(e).log("Museum: the fossil's town log line could not be written");
+                    }
+                }
+            }
+        }
+        for (String set : sets) {
+            int colon = set.indexOf(':');
+            post(com.hexvane.aetherhaven.plugin.CuriosityEvents.MUSEUM_SET_COMPLETED, townId, donor,
+                java.util.Map.of("wingId", set.substring(0, colon), "setId", set.substring(colon + 1)));
+        }
+        if (raised.isEmpty() && sets.isEmpty()) {
+            return Settled.NONE;
+        }
+        return new Settled(raised, sets);
     }
+
+    private static void post(@Nonnull String type, @Nonnull UUID townId, @Nullable UUID donor, @Nonnull java.util.Map<String, String> data) {
+        try {
+            com.hexvane.aetherhaven.plugin.CuriosityEvents.post(type, townId, donor, data);
+        } catch (RuntimeException e) {
+            LOG.atWarning().withCause(e).log("Museum: %s could not be posted", type);
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------------ the step
+
+    /**
+     * Reconcile part 3 (registered with {@code MuseumShows.setPieceStep}): every set piece of a placed room shows the
+     * stage of the record snapshot, a sticky one at least its stored high-water. Interior thread, synchronous, wakes
+     * nothing (the dispatcher already woke the boxes), reads each cell first and writes only what differs. Returns the
+     * cells written.
+     */
+    public static int step(@Nonnull MuseumShow.Context context) {
+        MuseumFixturePolicy.Facts facts = facts(context.record(), MuseumCatalog.current(), context.plan());
+        int written = 0;
+        for (MuseumFixturePolicy.ReadPiece read : readPieces) {
+            MuseumSetPiece piece = read.piece();
+            for (Placement place : placements(piece, context.plan())) {
+                try {
+                    int now = MuseumFixturePolicy.stage(piece.when(), read.stages(), place.roomId(), place.wingId(), facts);
+                    int stage = MuseumFixturePolicy.shownStage(piece.sticky(), now, context.record().stage(stageKey(piece, place.roomId())));
+                    int cells = apply(context, read, place, stage);
+                    written += cells;
+                    if (cells > 0 && context.placed() != null && stage > 0) {
+                        // Review fix: a piece found by scanning (banners, Wing Signs) has no cell of its own; its
+                        // moment plays at the first cell the scan found instead of not at all.
+                        int[] found = null;
+                        if (read.scans()) {
+                            List<int[]> at = scan(context.interior(), context.plan().signature(), read, place);
+                            found = at.isEmpty() ? null : at.get(0);
+                        }
+                        celebrate(context.interior(), read, place, stage, found);
+                    }
+                } catch (RuntimeException e) {
+                    LOG.atWarning().withCause(e).log("Museum: set piece %s in %s could not be set", piece.id(), place.roomId());
+                }
+            }
+        }
+        return written;
+    }
+
+    /** Interior thread. Makes one piece in one room show {@code stage}. Returns the cells written. */
+    static int apply(@Nonnull MuseumShow.Context context, @Nonnull MuseumFixturePolicy.ReadPiece read, @Nonnull Placement place, int stage) {
+        MuseumSetPiece piece = read.piece();
+        World world = context.interior();
+        int writes = 0;
+        if (read.scans()) {
+            String wanted = stage <= 0 ? read.base() : piece.blocks().get(Math.min(stage, piece.blocks().size()) - 1);
+            for (int[] at : scan(world, context.plan().signature(), read, place)) {
+                writes += place(world, wanted, at[3], at[0], at[1], at[2], read.family());
+            }
+            return writes;
+        }
+        if (piece.cell() != null && !piece.blocks().isEmpty() && (stage > 0 || read.base() != null)) {
+            // With a base (the block the prefab holds there, a Bay Lamp or a Set Plaque) the piece swaps it and keeps
+            // the turn the paste gave it; stage 0 puts the base back.
+            List<String> family = read.family();
+            int[] cell = place.cell(piece.cell()[0], piece.cell()[1], piece.cell()[2]);
+            String wanted = stage <= 0 ? read.base() : piece.blocks().get(Math.min(stage, piece.blocks().size()) - 1);
+            int[] state = stateAt(world, cell[0], cell[1], cell[2]);
+            String standing = blockAt(world, cell[0], cell[1], cell[2]);
+            int rotation = standing != null && family.contains(standing) && state[1] == 0 ? state[0]
+                : facingRotation(piece.facing(), place.rotation());
+            writes += place(world, wanted, rotation, cell[0], cell[1], cell[2], family);
+        }
+        for (int s = 0; s < Math.min(stage, piece.writes().size()); s++) {
+            for (MuseumSetPiece.Write write : piece.writes().get(s)) {
+                int[] cell = place.cell(write.x(), write.y(), write.z());
+                // A write replaces whatever single block stands there (setBlockByKey, as designed).
+                String standing = blockAt(world, cell[0], cell[1], cell[2]);
+                List<String> family = standing == null || standing.equals(write.block()) ? List.of(write.block()) : List.of(write.block(), standing);
+                writes += place(world, write.block(), 0, cell[0], cell[1], cell[2], family);
+            }
+        }
+        if (piece.specimen() != null && stage > 0) {
+            // Not built tonight: a still model needs ShowSpecimen's entity rules (m2-habitats, P5).
+            LOG.atFine().log("Museum: set piece %s asks for a specimen, which is not shown yet", piece.id());
+        }
+        return writes;
+    }
+
+    /**
+     * The block turn of a written facing in a turned room: south 0, east 1, north 2, west 3 plus the room's quarter
+     * turns. UNPROVED for a facing that is not null; no core piece names one (the fossil keeps the turn that stands).
+     */
+    static int facingRotation(@Nullable String facing, int roomRotation) {
+        if (facing == null) {
+            return Math.floorMod(roomRotation, 4);
+        }
+        int index = List.of("south", "east", "north", "west").indexOf(facing);
+        return Math.floorMod(Math.max(0, index) + roomRotation, 4);
+    }
+
+    /** Interior thread. Origin cells (x, y, z, turn) inside a room's box that hold a block of the piece's family. */
+    @Nonnull
+    private static List<int[]> scan(@Nonnull World world, @Nonnull String signature, @Nonnull MuseumFixturePolicy.ReadPiece read, @Nonnull Placement place) {
+        int[] box = place.box();
+        if (box == null) {
+            return List.of();
+        }
+        String key = world.getName() + "|" + signature + "|" + place.roomId() + "|" + read.piece().id();
+        List<int[]> cached = scanned.get(key);
+        if (cached != null) {
+            return cached;
+        }
+        List<String> family = read.family();
+        List<int[]> found = new ArrayList<>();
+        boolean allLoaded = true;
+        for (int x = box[0]; x <= box[3]; x++) {
+            for (int y = box[1]; y <= box[4]; y++) {
+                for (int z = box[2]; z <= box[5]; z++) {
+                    Seen seen = seenAwake(world, x, y, z);
+                    if (seen == null) {
+                        allLoaded = false;
+                        continue;
+                    }
+                    if (seen.block != null && seen.filler == 0 && family.contains(seen.block)) {
+                        found.add(new int[] {x, y, z, seen.rotation});
+                    }
+                }
+            }
+        }
+        List<int[]> result = List.copyOf(found);
+        if (allLoaded) {
+            scanned.put(key, result);
+            if (result.isEmpty()) {
+                LOG.atWarning().log("Museum: set piece %s found no %s inside room %s; that room shows none",
+                    read.piece().id(), read.base(), place.roomId());
+            }
+        }
+        return result;
+    }
+
+    /** Interior thread. A burst and a sound where a piece just rose during a placing; the fossil keeps its own line. */
+    private static void celebrate(
+        @Nonnull World interior, @Nonnull MuseumFixturePolicy.ReadPiece read, @Nonnull Placement place, int stage, @Nullable int[] scanned
+    ) {
+        MuseumSetPiece piece = read.piece();
+        int[] at = scanned != null ? new int[] {scanned[0], scanned[1], scanned[2]}
+            : piece.cell() != null ? place.cell(piece.cell()[0], piece.cell()[1], piece.cell()[2])
+            : !piece.writes().isEmpty() && !piece.writes().get(Math.min(stage, piece.writes().size()) - 1).isEmpty()
+                ? place.cell(piece.writes().get(Math.min(stage, piece.writes().size()) - 1).get(0).x(),
+                    piece.writes().get(Math.min(stage, piece.writes().size()) - 1).get(0).y(),
+                    piece.writes().get(Math.min(stage, piece.writes().size()) - 1).get(0).z())
+                : null;
+        if (at == null) {
+            return;
+        }
+        Store<EntityStore> store = interior.getEntityStore().getStore();
+        try {
+            for (int i = 0; i < 4; i++) {
+                ParticleUtil.spawnParticleEffect(BURST, new Vector3d(at[0] + 0.5 + (i % 2 == 0 ? -0.8 : 0.8), at[1] + 0.8 + i * 0.5, at[2] + 0.5), store);
+            }
+            int sound = SoundEvent.getAssetMap().getIndex(SET_FANFARE);
+            if (sound < 0) {
+                sound = SoundEvent.getAssetMap().getIndex(AetherhavenConstants.EVENT_TITLE_SHORT_SUCCESS_SOUND_ID);
+            }
+            if (sound >= 0) {
+                SoundUtil.playSoundEvent3d(sound, SoundCategory.SFX, at[0] + 0.5, at[1] + 1.0, at[2] + 0.5, 1.0f, 1.0f, store);
+            }
+        } catch (RuntimeException e) {
+            LOG.atFine().log("Museum: the set piece moment could not play");
+        }
+        if (FOSSIL_ID.equals(piece.id()) && stage >= 2) {
+            Message line = Message.translation(MuseumFixturePolicy.chatKey(stage));
+            for (PlayerRef player : interior.getPlayerRefs()) {
+                player.sendMessage(line);
+            }
+        }
+    }
+
+    public static final String FOSSIL_ID = "core_fossil";
+    /** The first museum's catalogue, which an old save's fossil high-water is counted against (DESIGN 4.4). */
+    static final int OLD_CATALOGUE = 124;
+    private static final String SET_FANFARE = "Aetherhaven_Museum_Set_Fanfare";
 
     /** A banner by a wing's doorway, read from the wing module's prefab: its origin cell and turn. */
     public record Banner(@Nonnull String wingId, int x, int y, int z, int rotation) {}
@@ -141,6 +647,8 @@ public final class MuseumFixtures {
     static void register(@Nonnull AetherhavenPlugin core, @Nonnull JavaPlugin host) {
         AetherhavenTestCommand.addFeatureCheck(new MuseumFixtureCheck());
         AetherhavenTestCommand.addFeatureCheck(new MuseumFixtureCheck.After());
+        AetherhavenTestCommand.addFeatureCheck(new MuseumFixtureCheck.SetPieces());
+        MuseumShows.setPieceStep(context -> step(context));
     }
 
     /**
@@ -150,6 +658,10 @@ public final class MuseumFixtures {
      */
     @Nonnull
     static CompletableFuture<Void> refresh(@Nonnull World home, @Nonnull World interior, @Nonnull UUID townId) {
+        if (!MuseumPlanGenerator.current().isEmpty()) {
+            // Museum 2: the plan's reconcile runs the set piece step; one writer of the dais and the banners.
+            return CompletableFuture.completedFuture(null);
+        }
         CompletableFuture<Outcome> started;
         try {
             started = pass(home, interior, townId, false);
@@ -168,6 +680,9 @@ public final class MuseumFixtures {
 
     /** Room thread, right after exhibits went on show there. {@code completed} holds the wings this donation finished. */
     static void afterDonation(@Nonnull World room, @Nonnull List<MuseumWing> completed) {
+        if (!MuseumPlanGenerator.current().isEmpty()) {
+            return;
+        }
         UUID townId = MuseumInteriorService.townIdOf(room);
         World home = townId == null ? null : MuseumInteriorService.homeOf(townId);
         if (home == null) {
@@ -428,6 +943,27 @@ public final class MuseumFixtures {
 
     private record Seen(@Nullable String block, int rotation, int filler, int id) {}
 
+    /**
+     * Interior thread. Whether the chunk section holding a cell is in memory AND ticking (no {@code NonTicking}
+     * marker), the state {@link MuseumDisplayService#wake} leaves it in. The engine never reads a cell to decide a
+     * write, nor writes one, in a section that is not awake: it waits for the next reconcile after a wake instead.
+     */
+    private static boolean awake(@Nonnull World world, int x, int y, int z) {
+        if (y < com.hypixel.hytale.math.util.ChunkUtil.MIN_Y) {
+            return false;
+        }
+        var chunks = world.getChunkStore();
+        var ref = chunks.getChunkSectionReferenceAtBlock(x, y, z);
+        return ref != null && ref.isValid()
+            && !chunks.getStore().getArchetype(ref).contains(com.hypixel.hytale.server.core.universe.world.storage.ChunkStore.REGISTRY.getNonTickingComponentType());
+    }
+
+    /** {@link #seen} only in an awake section: null otherwise, so every caller treats it as not loaded. */
+    @Nullable
+    private static Seen seenAwake(@Nonnull World world, int x, int y, int z) {
+        return awake(world, x, y, z) ? seen(world, x, y, z) : null;
+    }
+
     /** Interior thread. The block id string standing at a cell, or null. For checks. */
     @Nullable
     public static String blockAt(@Nonnull World world, int x, int y, int z) {
@@ -454,6 +990,11 @@ public final class MuseumFixtures {
         if (type == null) {
             return 0;
         }
+        if (!awake(world, x, y, z)) {
+            // Review fix: never decide or write in a section that is not awake; the reconcile after the next wake does it.
+            LOG.atFine().log("Museum fixtures: %s at %s %s %s waits for its section to wake", blockKey, x, y, z);
+            return 0;
+        }
         List<MuseumFixturePolicy.Cell> wanted = footprint(blockKey, rotation, x, y, z);
         LinkedHashMap<Long, MuseumFixturePolicy.Cell> scanMap = new LinkedHashMap<>();
         for (String other : family) {
@@ -469,7 +1010,7 @@ public final class MuseumFixtures {
         List<MuseumFixturePolicy.Cell> scan = new ArrayList<>(scanMap.values());
         Predicate<String> inFamily = family::contains;
         MuseumFixturePolicy.Reader3 reader = (cx, cy, cz) -> {
-            Seen seen = seen(world, cx, cy, cz);
+            Seen seen = seenAwake(world, cx, cy, cz);
             return seen == null ? null : new MuseumFixturePolicy.Seen(seen.block, seen.rotation, seen.filler);
         };
         if (MuseumFixturePolicy.standsRight(blockKey, rotation, wanted, scan, inFamily, reader)) {
@@ -479,14 +1020,14 @@ public final class MuseumFixtures {
         // Fillers first, origin last, so nothing is left pointing at an origin that is already gone.
         for (int i = scan.size() - 1; i >= 0; i--) {
             MuseumFixturePolicy.Cell cell = scan.get(i);
-            Seen seen = seen(world, cell.x(), cell.y(), cell.z());
+            Seen seen = seenAwake(world, cell.x(), cell.y(), cell.z());
             if (seen != null && seen.block != null && inFamily.test(seen.block)) {
                 ChunkSectionBlockUtil.setBlock(world, cell.x(), cell.y(), cell.z(), BlockType.EMPTY_ID, BlockType.EMPTY,
                     0, FillerBlockUtil.NO_FILLER, EXACT);
                 writes++;
             }
         }
-        Seen originNow = seen(world, x, y, z);
+        Seen originNow = seenAwake(world, x, y, z);
         if (originNow == null || (originNow.id != BlockType.EMPTY_ID && (originNow.block == null || !inFamily.test(originNow.block)))) {
             LOG.atWarning().log("Museum fixtures: %s at %s %s %s is blocked by another block, left as it is", blockKey, x, y, z);
             return writes;
@@ -497,7 +1038,7 @@ public final class MuseumFixtures {
             if (cell.filler() == 0) {
                 continue;
             }
-            Seen seen = seen(world, cell.x(), cell.y(), cell.z());
+            Seen seen = seenAwake(world, cell.x(), cell.y(), cell.z());
             if (seen == null) {
                 continue;
             }

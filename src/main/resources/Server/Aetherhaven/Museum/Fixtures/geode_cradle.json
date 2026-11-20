@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "geode_cradle",
+  "block": "Aetherhaven_Museum_Geode_Cradle",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "block",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 0,
+    "roll": 0,
+    "scale": 0.6
+  },
+  "accepts": [
+    "Ingredient_Crystal_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Chime"
+}

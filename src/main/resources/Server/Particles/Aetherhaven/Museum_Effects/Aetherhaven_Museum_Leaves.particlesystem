@@ -1,0 +1,24 @@
+{
+  "Spawners": [
+    {
+      "SpawnerId": "Aetherhaven_Museum_Leaves_Fall",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      }
+    },
+    {
+      "SpawnerId": "Aetherhaven_Museum_Leaves_Petals",
+      "PositionOffset": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      }
+    }
+  ],
+  "LifeSpan": 3.0,
+  "BoundingRadius": 4.0,
+  "CullDistance": 48.0,
+  "IsImportant": true
+}

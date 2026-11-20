@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "core_banners",
+  "room": "*",
+  "sticky": false,
+  "when": { "wingComplete": "*" },
+  "base": "Aetherhaven_Museum_Banner_Furled",
+  "blocks": ["Aetherhaven_Museum_Banner_Unfurled"]
+}

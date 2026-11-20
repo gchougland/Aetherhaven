@@ -3,7 +3,7 @@
     "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Figure_Dais.name",
     "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Figure_Dais.description"
   },
-  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Plinth.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Figure_Dais.png",
   "Categories": [
     "Furniture.Signs",
     "Aetherhaven.All"
@@ -14,22 +14,22 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Museum/Plinth.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Figure_Dais.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Museum/Plinth.png",
+        "Texture": "Blocks/Aetherhaven/Museum/Figure_Dais.png",
         "Weight": 1
       }
     ],
     "Group": "Stone",
-    "HitboxType": "Full",
+    "HitboxType": "Aetherhaven_Museum_Figure_Dais",
     "Gathering": {
       "Breaking": {
         "GatherType": "Unbreakable"
       }
     },
     "BlockParticleSetId": "Stone",
-    "ParticleColor": "#d3cbba",
+    "ParticleColor": "#cec6b5",
     "BlockSoundSetId": "Stone",
     "VariantRotation": "NESW",
     "Interactions": {

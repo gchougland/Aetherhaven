@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "kind": "find_square",
+  "block": "Aetherhaven_Museum_Find_Square",
+  "cells": [[0, 0, 0]],
+  "show": "block",
+  "seats": [{ "point": [0, 1.0, 0] }],
+  "states": {
+    "empty": "Aetherhaven_Museum_Find_Square",
+    "full": "Aetherhaven_Museum_Find_Square_Flagged"
+  },
+  "sound": "Aetherhaven_Museum_Place_Brush"
+}

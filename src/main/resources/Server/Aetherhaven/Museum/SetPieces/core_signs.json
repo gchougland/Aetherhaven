@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "core_signs",
+  "room": "*",
+  "sticky": true,
+  "when": { "wingFraction": [0.5, 1.0] },
+  "base": "Aetherhaven_Museum_Wing_Sign",
+  "blocks": ["Aetherhaven_Museum_Wing_Sign_Half", "Aetherhaven_Museum_Wing_Sign_Full"]
+}

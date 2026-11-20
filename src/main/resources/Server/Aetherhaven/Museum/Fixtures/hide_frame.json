@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "hide_frame",
+  "block": "Aetherhaven_Museum_Hide_Frame",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "show": "stage",
+  "seats": [
+    {
+      "point": [
+        0,
+        1.0,
+        0
+      ]
+    }
+  ],
+  "states": {
+    "empty": "Aetherhaven_Museum_Hide_Frame"
+  },
+  "statesByItem": {
+    "Ingredient_Hide_Light": "Aetherhaven_Museum_Hide_Frame_Light",
+    "Ingredient_Hide_Medium": "Aetherhaven_Museum_Hide_Frame_Medium",
+    "Ingredient_Hide_Heavy": "Aetherhaven_Museum_Hide_Frame_Heavy",
+    "Ingredient_Hide_Soft": "Aetherhaven_Museum_Hide_Frame_Soft",
+    "Ingredient_Hide_Scaled": "Aetherhaven_Museum_Hide_Frame_Scaled",
+    "Ingredient_Hide_Dark": "Aetherhaven_Museum_Hide_Frame_Dark",
+    "Ingredient_Hide_Storm": "Aetherhaven_Museum_Hide_Frame_Storm",
+    "Ingredient_Hide_Prismic": "Aetherhaven_Museum_Hide_Frame_Prismatic",
+    "Ingredient_Voidtaken_Grizzly_Hide": "Aetherhaven_Museum_Hide_Frame_Voidtaken"
+  },
+  "accepts": [
+    "Ingredient_Hide_*",
+    "Ingredient_Voidtaken_Grizzly_Hide"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Leather"
+}

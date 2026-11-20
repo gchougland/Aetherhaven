@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "planter_bed",
+  "block": "Aetherhaven_Museum_Planter_Bed",
+  "cells": [[0, 0, 0]],
+  "show": "block",
+  "seats": [{ "point": [0, 1.0, 0] }],
+  "sound": "Aetherhaven_Museum_Place_Earth"
+}

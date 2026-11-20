@@ -192,4 +192,327 @@ public final class MuseumFixturePolicy {
     private static long key(int x, int y, int z) {
         return ((long) (x & 0x1FFFFF) << 42) | ((long) (y & 0x1FFFFF) << 21) | (z & 0x1FFFFF);
     }
+
+    // ------------------------------------------------------------------------------------ set pieces (Museum 2)
+
+    /** The highest {@code "schema"} of a set piece file this Aetherhaven reads. */
+    public static final int SET_PIECE_SCHEMA = 1;
+    /** A set piece {@code room} that means "every placed room, counting that room's own wing" (banners, signs). */
+    public static final String EVERY_ROOM = "*";
+
+    /**
+     * A set piece as read from its file, plus what only this reader knows: {@code base}, the block a cell found by
+     * scanning shows at stage 0 (for an {@link #EVERY_ROOM} piece with no {@code cell}: its cells are every cell of the
+     * room holding {@code base} or one of {@code blocks}).
+     */
+    public record ReadPiece(@Nonnull MuseumSetPiece piece, @Nullable String base, @Nonnull String source) {
+        public boolean scans() {
+            return piece.cell() == null && base != null && !piece.blocks().isEmpty();
+        }
+
+        /** Every block the piece may leave standing in a cell: base first, then one per stage. */
+        @Nonnull
+        public List<String> family() {
+            List<String> family = new ArrayList<>();
+            if (base != null) {
+                family.add(base);
+            }
+            for (String block : piece.blocks()) {
+                if (!family.contains(block)) {
+                    family.add(block);
+                }
+            }
+            return family;
+        }
+
+        public int stages() {
+            return scans() ? piece.blocks().size() : piece.stages();
+        }
+    }
+
+    /**
+     * Reads one set piece file: either one piece ({@code {"schema": 1, "id": ...}}) or several
+     * ({@code {"schema": 1, "setPieces": [ ... ]}}). Every piece left out adds ONE line to {@code refusals} naming the
+     * file and the id. Never throws.
+     */
+    @Nonnull
+    public static List<ReadPiece> parseSetPieces(@Nullable Reader reader, @Nonnull String source, @Nonnull List<String> refusals) {
+        List<ReadPiece> out = new ArrayList<>();
+        if (reader == null) {
+            return out;
+        }
+        JsonElement root;
+        try {
+            root = JsonParser.parseReader(reader);
+        } catch (RuntimeException e) {
+            refusals.add("Museum: " + source + " is not readable JSON; left out");
+            return out;
+        }
+        if (!root.isJsonObject()) {
+            refusals.add("Museum: " + source + " is not a set piece object; left out");
+            return out;
+        }
+        JsonObject file = root.getAsJsonObject();
+        int fileSchema = intOr(file, "schema", 1);
+        if (fileSchema > SET_PIECE_SCHEMA) {
+            refusals.add("Museum: " + source + " is schema " + fileSchema + ", this Aetherhaven reads up to " + SET_PIECE_SCHEMA + "; left out");
+            return out;
+        }
+        List<JsonObject> pieces = new ArrayList<>();
+        if (file.has("setPieces") && file.get("setPieces").isJsonArray()) {
+            for (JsonElement element : file.getAsJsonArray("setPieces")) {
+                if (element.isJsonObject()) {
+                    pieces.add(element.getAsJsonObject());
+                }
+            }
+        } else {
+            pieces.add(file);
+        }
+        for (JsonObject object : pieces) {
+            String id = stringOr(object, "id");
+            try {
+                int schema = intOr(object, "schema", fileSchema);
+                if (schema > SET_PIECE_SCHEMA) {
+                    refusals.add("Museum: " + source + " is schema " + schema + ", this Aetherhaven reads up to " + SET_PIECE_SCHEMA + "; left out (" + id + ")");
+                    continue;
+                }
+                String why = null;
+                MuseumSetPiece.When when = parseWhen(object.get("when"));
+                if (when == null) {
+                    why = "its when names no condition or more than one";
+                }
+                List<String> blocks = new ArrayList<>();
+                if (object.has("blocks") && object.get("blocks").isJsonArray()) {
+                    for (JsonElement block : object.getAsJsonArray("blocks")) {
+                        blocks.add(block.getAsString());
+                    }
+                }
+                List<List<MuseumSetPiece.Write>> writes = new ArrayList<>();
+                if (object.has("writes") && object.get("writes").isJsonArray()) {
+                    for (JsonElement stage : object.getAsJsonArray("writes")) {
+                        List<MuseumSetPiece.Write> list = new ArrayList<>();
+                        for (JsonElement write : stage.getAsJsonArray()) {
+                            JsonArray w = write.getAsJsonArray();
+                            if (w.size() != 4) {
+                                throw new IllegalArgumentException("a write is not [x, y, z, \"Block\"]");
+                            }
+                            list.add(new MuseumSetPiece.Write(w.get(0).getAsInt(), w.get(1).getAsInt(), w.get(2).getAsInt(), w.get(3).getAsString()));
+                        }
+                        writes.add(list);
+                    }
+                }
+                MuseumSetPiece.Specimen specimen = null;
+                if (object.has("specimen") && object.get("specimen").isJsonObject()) {
+                    JsonObject s = object.getAsJsonObject("specimen");
+                    specimen = new MuseumSetPiece.Specimen(stringOr(s, "model"), doubleOr(s, "x", 0), doubleOr(s, "y", 0), doubleOr(s, "z", 0),
+                        (float) doubleOr(s, "yawDegrees", 0), doubleOr(s, "scale", 0));
+                }
+                int[] cell = null;
+                if (object.has("cell") && object.get("cell").isJsonArray()) {
+                    JsonArray c = object.getAsJsonArray("cell");
+                    cell = c.size() == 3 ? new int[] {c.get(0).getAsInt(), c.get(1).getAsInt(), c.get(2).getAsInt()} : null;
+                }
+                boolean sticky = !object.has("sticky") || object.get("sticky").getAsBoolean();
+                MuseumSetPiece piece = new MuseumSetPiece(schema, id, stringOr(object, "room"), stringOr(object, "wing"), sticky,
+                    when == null ? MuseumSetPiece.When.NEVER : when, cell, stringOr(object, "facing"), blocks, writes, specimen);
+                String base = stringOr(object, "base");
+                ReadPiece read = new ReadPiece(piece, base == null || base.isBlank() ? null : base.trim(), source);
+                if (why == null && (piece.id().isEmpty() || piece.room().isEmpty())) {
+                    why = "it has no id or no room";
+                }
+                if (why == null && read.stages() <= 0) {
+                    why = "it has no effect (blocks with a cell or a base, writes, or a specimen)";
+                }
+                if (why == null && EVERY_ROOM.equals(piece.room()) && !read.scans()) {
+                    why = "a piece for every room needs a base block and blocks, and no cell";
+                }
+                if (why != null) {
+                    refusals.add("Museum: set piece " + (id == null || id.isEmpty() ? "(no id)" : id) + " in " + source + " left out: " + why);
+                    continue;
+                }
+                out.add(read);
+            } catch (RuntimeException e) {
+                refusals.add("Museum: set piece " + (id == null || id.isEmpty() ? "(no id)" : id) + " in " + source + " left out: " + e.getMessage());
+            }
+        }
+        return out;
+    }
+
+    /** The one condition of a {@code when}, or null when it names none or more than one. */
+    @Nullable
+    static MuseumSetPiece.When parseWhen(@Nullable JsonElement element) {
+        if (element == null || !element.isJsonObject()) {
+            return null;
+        }
+        JsonObject when = element.getAsJsonObject();
+        int named = 0;
+        double[] museum = null;
+        double[] wing = null;
+        String wingComplete = null;
+        String setComplete = null;
+        String mountComplete = null;
+        java.util.Map<String, int[]> habitat = new java.util.LinkedHashMap<>();
+        List<String> allOf = new ArrayList<>();
+        for (var entry : when.entrySet()) {
+            JsonElement v = entry.getValue();
+            switch (entry.getKey()) {
+                case "museumFraction" -> { museum = doubles(v); named++; }
+                case "wingFraction" -> { wing = doubles(v); named++; }
+                case "wingComplete" -> { wingComplete = v.getAsString(); named++; }
+                case "setComplete" -> { setComplete = v.getAsString(); named++; }
+                case "mountComplete" -> { mountComplete = v.getAsString(); named++; }
+                case "habitatCount" -> {
+                    for (var h : v.getAsJsonObject().entrySet()) {
+                        JsonArray a = h.getValue().getAsJsonArray();
+                        int[] counts = new int[a.size()];
+                        for (int i = 0; i < counts.length; i++) {
+                            counts[i] = a.get(i).getAsInt();
+                        }
+                        habitat.put(h.getKey(), counts);
+                    }
+                    if (habitat.size() != 1) {
+                        return null;
+                    }
+                    named++;
+                }
+                case "allOf" -> {
+                    for (JsonElement item : v.getAsJsonArray()) {
+                        allOf.add(item.getAsString());
+                    }
+                    if (allOf.isEmpty()) {
+                        return null;
+                    }
+                    named++;
+                }
+                default -> { return null; }
+            }
+        }
+        return named == 1 ? new MuseumSetPiece.When(museum, wing, wingComplete, setComplete, mountComplete, habitat, allOf) : null;
+    }
+
+    /** What the conditions count, over the town record, the catalogue and the plan. Pure answers, any source. */
+    public interface Facts {
+        int museumShown();
+
+        int museumTotal();
+
+        int wingShown(@Nonnull String wingId);
+
+        int wingTotal(@Nonnull String wingId);
+
+        /** The sticky completed flag, or every exhibit on show now. */
+        boolean wingComplete(@Nonnull String wingId);
+
+        /** Every exhibit of the set on show (false for a set with no exhibits). */
+        boolean setComplete(@Nonnull String wingId, @Nonnull String setId);
+
+        /** Every bound seat of the mount filled (false for an unknown mount or one with no bound seat). */
+        boolean mountComplete(@Nonnull String roomId, @Nonnull String mountId);
+
+        int habitatCount(@Nonnull String roomId, @Nonnull String habitatId);
+
+        boolean shown(@Nonnull String wingId, @Nonnull String itemId);
+    }
+
+    /**
+     * The stage a piece's condition gives right now (0 = nothing changed), capped at {@code stages}. {@code roomId} and
+     * {@code wingId} are the room the piece stands in and the wing it counts (the piece's own {@code wing}, else the
+     * room's); a wing condition with no wing gives 0. A fraction of 1.0 or more is reached only when everything is on
+     * show, never by rounding.
+     */
+    public static int stage(@Nonnull MuseumSetPiece.When when, int stages, @Nonnull String roomId, @Nullable String wingId, @Nonnull Facts facts) {
+        int stage;
+        if (when.museumFraction() != null) {
+            stage = reached(when.museumFraction(), facts.museumShown(), facts.museumTotal());
+        } else if (when.wingFraction() != null) {
+            stage = wingId == null ? 0 : reached(when.wingFraction(), facts.wingShown(wingId), facts.wingTotal(wingId));
+        } else if (when.wingComplete() != null) {
+            String wing = when.wingComplete().isBlank() || "*".equals(when.wingComplete()) ? wingId : when.wingComplete();
+            stage = wing != null && facts.wingComplete(wing) ? 1 : 0;
+        } else if (when.setComplete() != null) {
+            stage = wingId != null && facts.setComplete(wingId, when.setComplete()) ? 1 : 0;
+        } else if (when.mountComplete() != null) {
+            stage = facts.mountComplete(roomId, when.mountComplete()) ? 1 : 0;
+        } else if (!when.habitatCount().isEmpty()) {
+            var entry = when.habitatCount().entrySet().iterator().next();
+            int count = facts.habitatCount(roomId, entry.getKey());
+            stage = 0;
+            for (int threshold : entry.getValue()) {
+                if (count >= threshold) {
+                    stage++;
+                }
+            }
+        } else if (!when.allOf().isEmpty()) {
+            boolean all = wingId != null;
+            for (String item : when.allOf()) {
+                all &= wingId != null && facts.shown(wingId, item);
+            }
+            stage = all ? 1 : 0;
+        } else {
+            stage = 0;
+        }
+        return Math.max(0, Math.min(stages, stage));
+    }
+
+    /** How many thresholds {@code shown / total} has reached. 0.0 is always reached; 1.0 needs everything. */
+    static int reached(@Nonnull double[] thresholds, int shown, int total) {
+        int stage = 0;
+        for (double threshold : thresholds) {
+            boolean ok;
+            if (threshold <= 0) {
+                ok = true;
+            } else if (threshold >= 1.0) {
+                ok = total > 0 && shown >= total;
+            } else {
+                ok = total > 0 && (double) shown / total >= threshold;
+            }
+            if (ok) {
+                stage++;
+            }
+        }
+        return stage;
+    }
+
+    /** The stage a sticky piece shows: the higher of now and the stored high-water. A non-sticky one shows now. */
+    public static int shownStage(boolean sticky, int now, int stored) {
+        return sticky ? Math.max(now, stored) : now;
+    }
+
+    /** Every stage strictly above {@code from} up to {@code to}, for one event per stage crossed. */
+    @Nonnull
+    public static List<Integer> crossed(int from, int to) {
+        List<Integer> out = new ArrayList<>();
+        for (int s = Math.max(0, from) + 1; s <= to; s++) {
+            out.add(s);
+        }
+        return out;
+    }
+
+    @Nullable
+    private static double[] doubles(@Nonnull JsonElement element) {
+        JsonArray array = element.getAsJsonArray();
+        double[] out = new double[array.size()];
+        double last = -1;
+        for (int i = 0; i < out.length; i++) {
+            out[i] = array.get(i).getAsDouble();
+            if (!(out[i] > last)) {
+                throw new IllegalArgumentException("its thresholds do not rise");
+            }
+            last = out[i];
+        }
+        return out;
+    }
+
+    private static int intOr(@Nonnull JsonObject object, @Nonnull String key, int fallback) {
+        return object.has(key) && object.get(key).isJsonPrimitive() ? object.get(key).getAsInt() : fallback;
+    }
+
+    private static double doubleOr(@Nonnull JsonObject object, @Nonnull String key, double fallback) {
+        return object.has(key) && object.get(key).isJsonPrimitive() ? object.get(key).getAsDouble() : fallback;
+    }
+
+    @Nullable
+    private static String stringOr(@Nonnull JsonObject object, @Nonnull String key) {
+        return object.has(key) && object.get(key).isJsonPrimitive() ? object.get(key).getAsString() : null;
+    }
 }

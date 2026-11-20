@@ -1,0 +1,20 @@
+{
+  "Parent": "Mannequin",
+  "Model": "Characters/Aetherhaven/Museum/Figure.blockymodel",
+  "Texture": "Characters/Aetherhaven/Museum/Figure_Texture.png",
+  "MinScale": 1,
+  "MaxScale": 1,
+  "DefaultAttachments": [],
+  "AnimationSets": {
+    "Idle": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/Statue/Proud.blockyanim",
+          "Looping": true,
+          "Speed": 1,
+          "BlendingDuration": 0
+        }
+      ]
+    }
+  }
+}

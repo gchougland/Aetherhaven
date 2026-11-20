@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "kind": "resident_board",
+  "block": "Aetherhaven_Museum_Resident_Board",
+  "cells": [[0, 0, 0], [0, 1, 0]],
+  "show": "stage",
+  "seats": [{"point": [0, 1.0, -0.3]}],
+  "states": {
+    "empty": "Aetherhaven_Museum_Resident_Board",
+    "1": "Aetherhaven_Museum_Resident_Board_1",
+    "2": "Aetherhaven_Museum_Resident_Board_2",
+    "3": "Aetherhaven_Museum_Resident_Board_3",
+    "4": "Aetherhaven_Museum_Resident_Board_4"
+  }
+}

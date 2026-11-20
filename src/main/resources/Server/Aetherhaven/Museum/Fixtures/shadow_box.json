@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "shadow_box",
+  "block": "Aetherhaven_Museum_Shadow_Box",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        0,
+        0.42,
+        -0.36
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 0,
+    "roll": 0,
+    "scale": 0.6
+  },
+  "accepts": [
+    "Ingredient_Feathers_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Pin"
+}
