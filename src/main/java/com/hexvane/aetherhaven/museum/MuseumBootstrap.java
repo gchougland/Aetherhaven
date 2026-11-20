@@ -106,6 +106,12 @@ public final class MuseumBootstrap {
         MuseumFleetCheck.register(); // m2-life: /ah test museumfleet
         MuseumEightWaysCheck.register(); // m2-glue: /ah test museumeight (and museumeightafter)
         MuseumFillCommand.register(); // m2-life: /ah test museumfill
+        // The fixer wave: each owner adds its new checks inside its own class.
+        MuseumGiveCheck.register(); // m2-fix-give
+        MuseumGuardCheck.register(); // m2-fix-guard
+        MuseumSleepCheck.register(); // m2-fix-sleep
+        MuseumPackRulesCheck.register(); // m2-fix-packs
+        MuseumLettersCheck.register(); // m2-fix-letters
     }
 
     /** This feature's game-time listener, or null when it needs none. */
