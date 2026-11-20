@@ -1,0 +1,5436 @@
+{
+  "version": 8,
+  "blockIdVersion": 11,
+  "anchorX": 0,
+  "anchorY": 0,
+  "anchorZ": 0,
+  "blocks": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 3,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 4,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 4,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 4,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 4,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 4,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 4,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 4,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 4,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 5,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Decorative"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Decorative"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Decorative"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 5,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 6,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Decorative"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Decorative"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 6,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 6,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 6,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 6,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 7,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Decorative"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Decorative"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Decorative"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 7,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 8,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 8,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 8,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 8,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 8,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 8,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 8,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 8,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 8,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 8,
+      "name": "Wood_Blackwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 8,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 4,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 5,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 7,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 8,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 14,
+      "y": 0,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Pole_Rest"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 2,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Figure_Dais"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 2,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 3,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 3,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Set_Plaque"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 3,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 4,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 5,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 6,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 6,
+      "name": "Aetherhaven_Museum_Figure_Dais",
+      "rotation": 1
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 6,
+      "name": "Aetherhaven_Museum_Set_Plaque",
+      "rotation": 1
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 6,
+      "name": "Furniture_Goblin_Brazier",
+      "support": 15
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 7,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 8,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 8,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 9,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 9,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Set_Plaque",
+      "rotation": 2
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 9,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 10,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Figure_Dais",
+      "rotation": 2
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth_Half"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 10,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 11,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 11,
+      "y": 1,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 13,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 12,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Pole_Rest",
+      "filler": 1024
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Sword_Hanger"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Bow_Pegs"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Haft_Cradle",
+      "rotation": 1
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Banner_Furled",
+      "rotation": 3
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 3,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 4,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 5,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 6,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 7,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 8,
+      "name": "Aetherhaven_Museum_Sword_Hanger",
+      "rotation": 1
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Dagger_Brackets",
+      "rotation": 1
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Banner_Furled",
+      "rotation": 3
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 9,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 10,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 10,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Crossbow_Cradle",
+      "rotation": 2
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks_Half",
+      "rotation": 8
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Sword_Hanger",
+      "rotation": 2
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Haft_Cradle",
+      "rotation": 2
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Pole_Rest",
+      "filler": 2048
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Sword_Hanger",
+      "filler": 1024
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Shield_Boss"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Bow_Pegs",
+      "filler": 1024
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Haft_Cradle",
+      "rotation": 1,
+      "filler": 1024
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Banner_Furled",
+      "rotation": 3,
+      "filler": 1024
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 3,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Shield_Boss",
+      "rotation": 1
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 5,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 6,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 7,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 8,
+      "name": "Aetherhaven_Museum_Sword_Hanger",
+      "rotation": 1,
+      "filler": 1024
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Dagger_Brackets",
+      "rotation": 1,
+      "filler": 1024
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Banner_Furled",
+      "rotation": 3,
+      "filler": 1024
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 9,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 10,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 10,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Shield_Boss",
+      "rotation": 2
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Sword_Hanger",
+      "rotation": 2,
+      "filler": 1024
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Haft_Cradle",
+      "rotation": 2,
+      "filler": 1024
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 12,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 3,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 3,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 4,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 4,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 4,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 5,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 5,
+      "name": "Aetherhaven_Museum_Wing_Sign",
+      "rotation": 3
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 6,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 6,
+      "name": "Aetherhaven_Museum_Wing_Sign",
+      "rotation": 3,
+      "filler": 32
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 7,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 7,
+      "name": "Aetherhaven_Museum_Wing_Sign",
+      "rotation": 3,
+      "filler": 64
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 8,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 8,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 8,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 9,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 9,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 10,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 12,
+      "name": "Cloth_Block_Wool_Red"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 12,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 0,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Oak_Trunk",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Bay_Lamp"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Oak_Trunk",
+      "support": 15
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 2,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 3,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 3,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 4,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 4,
+      "name": "Metal_Goblin_Iron_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 4,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 4,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 4,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 4,
+      "name": "Metal_Goblin_Iron_Ornate"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 4,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 5,
+      "name": "Metal_Copper"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 5,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 11
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 5,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 9
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 5,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 6,
+      "name": "Aetherhaven_Museum_Bay_Lamp",
+      "rotation": 1
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 6,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 11
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 6,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 9
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 6,
+      "name": "Aetherhaven_Museum_Wing_Emblem_Armoury",
+      "rotation": 3
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 6,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 7,
+      "name": "Metal_Copper"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 7,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 11
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 7,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 9
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 7,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 8,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 8,
+      "name": "Metal_Goblin_Iron_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 8,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 8,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 8,
+      "name": "Metal_Goblin_Iron_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 8,
+      "name": "Metal_Goblin_Iron_Ornate"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 8,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 9,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 9,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 10,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 11,
+      "name": "Metal_Iron"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 11,
+      "name": "Metal_Iron"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 11,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 12,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 13,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 14,
+      "y": 5,
+      "z": 12,
+      "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 2,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 2,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 4,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 5,
+      "name": "Metal_Goblin_Iron"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 5,
+      "name": "Metal_Goblin_Iron"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 5,
+      "name": "Metal_Goblin_Iron"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 5,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 6,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 6,
+      "name": "Metal_Goblin_Iron"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 6,
+      "name": "Metal_Goblin_Iron_Ornate"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 6,
+      "name": "Metal_Goblin_Iron"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 6,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 7,
+      "name": "Metal_Goblin_Iron"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 7,
+      "name": "Metal_Goblin_Iron"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 7,
+      "name": "Metal_Goblin_Iron"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 7,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 8,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 5
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 10,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 10,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Bay_Lamp",
+      "rotation": 2
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 11,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 12,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 0,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 2,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 5,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 7,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 8,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 9,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 10,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 9,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 10,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 11,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 12,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 13,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 7,
+      "z": 12,
+      "name": "Rock_Marble_Brick_Smooth"
+    }
+  ]
+}

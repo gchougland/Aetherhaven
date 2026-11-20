@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "rotunda__count_plaque",
+  "room": "rotunda",
+  "sticky": true,
+  "when": {
+    "museumFraction": [
+      0.08,
+      0.2,
+      0.35,
+      0.5,
+      0.65,
+      1.0
+    ]
+  },
+  "cell": [
+    13,
+    2,
+    16
+  ],
+  "base": "Aetherhaven_Museum_Count_Plaque",
+  "blocks": [
+    "Aetherhaven_Museum_Count_Plaque_1",
+    "Aetherhaven_Museum_Count_Plaque_2",
+    "Aetherhaven_Museum_Count_Plaque_3",
+    "Aetherhaven_Museum_Count_Plaque_4",
+    "Aetherhaven_Museum_Count_Plaque_5",
+    "Aetherhaven_Museum_Count_Plaque_6"
+  ]
+}

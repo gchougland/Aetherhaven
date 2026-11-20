@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "core_festival_green",
+  "wing": "trophies",
+  "order": 140,
+  "arm": "town",
+  "nameLangKey": "aetherhaven_wings.wing.trophies.name",
+  "prefab": "Museum/Room_Festival_Green.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "harvest_table",
+      "seat": 0,
+      "itemId": "Aetherhaven_Golden_Harvest",
+      "cell": [
+        7,
+        1,
+        7
+      ],
+      "kind": "prize_table",
+      "facing": "east"
+    },
+    {
+      "mount": "harvest_table",
+      "seat": 1,
+      "itemId": "Deco_Trophy_Harvest"
+    },
+    {
+      "mount": "spring_table",
+      "seat": 0,
+      "itemId": "Aetherhaven_Trophy_New_Life",
+      "cell": [
+        2,
+        1,
+        3
+      ],
+      "kind": "prize_table",
+      "facing": "south"
+    },
+    {
+      "mount": "spring_table",
+      "seat": 1,
+      "itemId": "Aetherhaven_Trophy_Pig_Race"
+    },
+    {
+      "mount": "summer_table",
+      "seat": 0,
+      "itemId": "Aetherhaven_Trophy_Carnival",
+      "cell": [
+        11,
+        1,
+        3
+      ],
+      "kind": "prize_table",
+      "facing": "south"
+    },
+    {
+      "mount": "summer_table",
+      "seat": 1,
+      "itemId": "Aetherhaven_Trophy_Tree_Climbing"
+    },
+    {
+      "mount": "autumn_table",
+      "seat": 0,
+      "itemId": "Aetherhaven_Trophy_Hallows_Eve",
+      "cell": [
+        3,
+        1,
+        9
+      ],
+      "kind": "prize_table",
+      "facing": "north"
+    },
+    {
+      "mount": "autumn_table",
+      "seat": 1,
+      "itemId": "Aetherhaven_Trophy_Market"
+    },
+    {
+      "mount": "winter_table",
+      "seat": 0,
+      "itemId": "Aetherhaven_Trophy_Snowball",
+      "cell": [
+        12,
+        1,
+        9
+      ],
+      "kind": "prize_table",
+      "facing": "north"
+    },
+    {
+      "mount": "winter_table",
+      "seat": 1,
+      "itemId": "Aetherhaven_Trophy_Wintertide"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_festival_green__spring",
+    "core_festival_green__summer",
+    "core_festival_green__autumn",
+    "core_festival_green__winter",
+    "core_festival_green__harvest"
+  ]
+}

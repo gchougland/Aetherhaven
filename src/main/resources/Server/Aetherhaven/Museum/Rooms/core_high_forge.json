@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "id": "core_high_forge",
+  "wing": "armoury",
+  "order": 80,
+  "arm": "arms",
+  "nameLangKey": "aetherhaven_museum_room_arms_a.room.core_high_forge",
+  "prefab": "Museum/Room_High_Forge.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "thorium_figure",
+      "cell": [
+        7,
+        1,
+        2
+      ],
+      "kind": "figure_dais",
+      "facing": "south",
+      "use": [
+        [
+          7,
+          1,
+          3
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud",
+      "seat": 0,
+      "itemId": "Armor_Thorium_Head"
+    },
+    {
+      "mount": "thorium_figure",
+      "seat": 1,
+      "itemId": "Armor_Thorium_Chest"
+    },
+    {
+      "mount": "thorium_figure",
+      "seat": 2,
+      "itemId": "Armor_Thorium_Hands"
+    },
+    {
+      "mount": "thorium_figure",
+      "seat": 3,
+      "itemId": "Armor_Thorium_Legs"
+    },
+    {
+      "mount": "thorium_haft",
+      "cell": [
+        4,
+        2,
+        1
+      ],
+      "kind": "haft_cradle",
+      "facing": "south",
+      "itemId": "Weapon_Battleaxe_Thorium"
+    },
+    {
+      "mount": "thorium_sword",
+      "cell": [
+        5,
+        2,
+        1
+      ],
+      "kind": "sword_hanger",
+      "facing": "south",
+      "itemId": "Weapon_Sword_Thorium"
+    },
+    {
+      "mount": "thorium_shield",
+      "cell": [
+        9,
+        3,
+        1
+      ],
+      "kind": "shield_boss",
+      "facing": "south",
+      "itemId": "Weapon_Shield_Thorium"
+    },
+    {
+      "mount": "thorium_bow",
+      "cell": [
+        10,
+        2,
+        1
+      ],
+      "kind": "bow_pegs",
+      "facing": "south",
+      "itemId": "Weapon_Shortbow_Thorium"
+    },
+    {
+      "mount": "cobalt_figure",
+      "cell": [
+        2,
+        1,
+        6
+      ],
+      "kind": "figure_dais",
+      "facing": "east",
+      "use": [
+        [
+          3,
+          1,
+          6
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud",
+      "seat": 0,
+      "itemId": "Armor_Cobalt_Head"
+    },
+    {
+      "mount": "cobalt_figure",
+      "seat": 1,
+      "itemId": "Armor_Cobalt_Chest"
+    },
+    {
+      "mount": "cobalt_figure",
+      "seat": 2,
+      "itemId": "Armor_Cobalt_Hands"
+    },
+    {
+      "mount": "cobalt_figure",
+      "seat": 3,
+      "itemId": "Armor_Cobalt_Legs"
+    },
+    {
+      "mount": "cobalt_dagger",
+      "cell": [
+        1,
+        2,
+        9
+      ],
+      "kind": "dagger_brackets",
+      "facing": "east",
+      "itemId": "Weapon_Daggers_Cobalt"
+    },
+    {
+      "mount": "cobalt_great",
+      "cell": [
+        1,
+        1,
+        8
+      ],
+      "kind": "great_rest",
+      "facing": "east",
+      "itemId": "Weapon_Longsword_Cobalt"
+    },
+    {
+      "mount": "cobalt_shield",
+      "cell": [
+        1,
+        3,
+        4
+      ],
+      "kind": "shield_boss",
+      "facing": "east",
+      "itemId": "Weapon_Shield_Cobalt"
+    },
+    {
+      "mount": "cobalt_haft",
+      "cell": [
+        1,
+        2,
+        3
+      ],
+      "kind": "haft_cradle",
+      "facing": "east",
+      "itemId": "Weapon_Mace_Cobalt"
+    },
+    {
+      "mount": "adamantite_figure",
+      "cell": [
+        7,
+        1,
+        10
+      ],
+      "kind": "figure_dais",
+      "facing": "north",
+      "use": [
+        [
+          7,
+          1,
+          9
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud",
+      "seat": 0,
+      "itemId": "Armor_Adamantite_Head"
+    },
+    {
+      "mount": "adamantite_figure",
+      "seat": 1,
+      "itemId": "Armor_Adamantite_Chest"
+    },
+    {
+      "mount": "adamantite_figure",
+      "seat": 2,
+      "itemId": "Armor_Adamantite_Hands"
+    },
+    {
+      "mount": "adamantite_figure",
+      "seat": 3,
+      "itemId": "Armor_Adamantite_Legs"
+    },
+    {
+      "mount": "adamantite_great",
+      "cell": [
+        10,
+        1,
+        11
+      ],
+      "kind": "great_rest",
+      "facing": "north",
+      "itemId": "Weapon_Longsword_Adamantite"
+    },
+    {
+      "mount": "adamantite_sword",
+      "cell": [
+        9,
+        2,
+        11
+      ],
+      "kind": "sword_hanger",
+      "facing": "north",
+      "itemId": "Weapon_Sword_Adamantite"
+    },
+    {
+      "mount": "adamantite_shield",
+      "cell": [
+        5,
+        3,
+        11
+      ],
+      "kind": "shield_boss",
+      "facing": "north",
+      "itemId": "Weapon_Shield_Adamantite"
+    },
+    {
+      "mount": "adamantite_haft",
+      "cell": [
+        4,
+        2,
+        11
+      ],
+      "kind": "haft_cradle",
+      "facing": "north",
+      "itemId": "Weapon_Club_Adamantite"
+    },
+    {
+      "mount": "mithril_figure",
+      "cell": [
+        7,
+        1,
+        6
+      ],
+      "kind": "figure_dais",
+      "facing": "east",
+      "use": [
+        [
+          9,
+          1,
+          6
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud",
+      "seat": 0,
+      "itemId": "Armor_Mithril_Head"
+    },
+    {
+      "mount": "mithril_figure",
+      "seat": 1,
+      "itemId": "Armor_Mithril_Chest"
+    },
+    {
+      "mount": "mithril_figure",
+      "seat": 2,
+      "itemId": "Armor_Mithril_Hands"
+    },
+    {
+      "mount": "mithril_figure",
+      "seat": 3,
+      "itemId": "Armor_Mithril_Legs"
+    },
+    {
+      "mount": "mithril_sword",
+      "cell": [
+        9,
+        2,
+        5
+      ],
+      "kind": "sword_hanger",
+      "facing": "east",
+      "itemId": "Weapon_Sword_Mithril"
+    },
+    {
+      "mount": "mithril_shield",
+      "cell": [
+        9,
+        2,
+        7
+      ],
+      "kind": "shield_boss",
+      "facing": "east",
+      "itemId": "Weapon_Shield_Mithril"
+    },
+    {
+      "mount": "mithril_daggers",
+      "cell": [
+        5,
+        2,
+        5
+      ],
+      "kind": "dagger_brackets",
+      "facing": "west",
+      "itemId": "Weapon_Daggers_Mithril"
+    },
+    {
+      "mount": "mithril_bow",
+      "cell": [
+        5,
+        2,
+        7
+      ],
+      "kind": "bow_pegs",
+      "facing": "west",
+      "itemId": "Weapon_Shortbow_Mithril"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_high_forge__thorium_lamp",
+    "core_high_forge__thorium_seal",
+    "core_high_forge__cobalt_lamp",
+    "core_high_forge__cobalt_seal",
+    "core_high_forge__adamantite_lamp",
+    "core_high_forge__adamantite_seal",
+    "core_high_forge__mithril_seal"
+  ],
+  "patrons": [
+    [
+      12,
+      1,
+      4
+    ],
+    [
+      12,
+      1,
+      8
+    ]
+  ]
+}

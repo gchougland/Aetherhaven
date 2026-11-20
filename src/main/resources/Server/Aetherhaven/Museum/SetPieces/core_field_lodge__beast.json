@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "core_field_lodge__beast",
+  "room": "core_field_lodge",
+  "wing": "bestiary",
+  "sticky": true,
+  "when": {
+    "allOf": [
+      "Ingredient_Hide_Heavy",
+      "Ingredient_Hide_Medium",
+      "Ingredient_Bone_Fragment"
+    ]
+  },
+  "specimen": {
+    "model": "Bear_Grizzly",
+    "x": 5.5,
+    "y": 2,
+    "z": 6.5,
+    "yawDegrees": -90,
+    "scale": 0.7
+  }
+}

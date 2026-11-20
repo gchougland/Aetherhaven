@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "id": "core_founders_study",
+  "wing": "treasures",
+  "order": 150,
+  "arm": "town",
+  "nameLangKey": "aetherhaven_museum_room_town_b.room.founders_study.name",
+  "prefab": "Museum/Room_Founders_Study.prefab.json",
+  "size": [
+    13,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "mantel",
+      "seat": 0,
+      "itemId": "Aetherhaven_Festival_Ticket_Spring",
+      "cell": [
+        3,
+        3,
+        7
+      ],
+      "kind": "keepsake_mantel",
+      "facing": "east"
+    },
+    {
+      "mount": "mantel",
+      "seat": 1,
+      "itemId": "Aetherhaven_Festival_Ticket_Summer"
+    },
+    {
+      "mount": "mantel",
+      "seat": 2,
+      "itemId": "Aetherhaven_Festival_Ticket_Autumn"
+    },
+    {
+      "mount": "mantel",
+      "seat": 3,
+      "itemId": "Aetherhaven_Festival_Ticket_Winter"
+    },
+    {
+      "mount": "mantel",
+      "seat": 4,
+      "itemId": "Aetherhaven_Festival_Firework"
+    },
+    {
+      "mount": "mantel",
+      "seat": 5,
+      "itemId": "Aetherhaven_Snowball"
+    },
+    {
+      "mount": "mantel",
+      "seat": 6,
+      "itemId": "Aetherhaven_Spooky_Candy"
+    },
+    {
+      "mount": "desk",
+      "seat": 0,
+      "itemId": "Aetherhaven_Gold_Coin",
+      "cell": [
+        7,
+        1,
+        10
+      ],
+      "kind": "founders_desk",
+      "facing": "north"
+    },
+    {
+      "mount": "desk",
+      "seat": 1,
+      "itemId": "Aetherhaven_Calendar"
+    },
+    {
+      "mount": "desk",
+      "seat": 2,
+      "itemId": "Aetherhaven_Corin_Plushie"
+    },
+    {
+      "mount": "beacon",
+      "seat": 0,
+      "itemId": "Aetherhaven_Hunt_Beacon",
+      "cell": [
+        4,
+        0,
+        2
+      ],
+      "kind": "floor_roundel",
+      "facing": "south"
+    },
+    {
+      "mount": "scarecrow",
+      "seat": 0,
+      "itemId": "Aetherhaven_Scarecrow",
+      "cell": [
+        7,
+        0,
+        3
+      ],
+      "kind": "floor_roundel",
+      "facing": "south"
+    },
+    {
+      "mount": "rootstone",
+      "seat": 0,
+      "itemId": "Aetherhaven_Rootstone",
+      "cell": [
+        10,
+        0,
+        2
+      ],
+      "kind": "floor_roundel",
+      "facing": "south"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [],
+  "patrons": [
+    [
+      8,
+      1,
+      6
+    ],
+    [
+      5,
+      1,
+      7
+    ]
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "core_long_table__candles",
+  "room": "core_long_table",
+  "wing": "culinary",
+  "sticky": true,
+  "when": {
+    "wingFraction": [
+      0.23,
+      0.47,
+      0.7
+    ]
+  },
+  "writes": [
+    [
+      [
+        4,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ],
+      [
+        9,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ]
+    ],
+    [
+      [
+        4,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ],
+      [
+        9,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ],
+      [
+        6,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ],
+      [
+        7,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ]
+    ],
+    [
+      [
+        4,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ],
+      [
+        9,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ],
+      [
+        6,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ],
+      [
+        7,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ],
+      [
+        5,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ],
+      [
+        8,
+        2,
+        6,
+        "Furniture_Crude_Candle"
+      ]
+    ]
+  ]
+}

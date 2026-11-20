@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "core_angler_reef__whale_lamps",
+  "room": "core_angler_reef",
+  "wing": "angler",
+  "sticky": true,
+  "when": { "wingComplete": "angler" },
+  "writes": [
+    [[3, 6, 2, "Deco_Lantern"], [3, 6, 5, "Deco_Lantern"], [3, 6, 8, "Deco_Lantern"]]
+  ]
+}

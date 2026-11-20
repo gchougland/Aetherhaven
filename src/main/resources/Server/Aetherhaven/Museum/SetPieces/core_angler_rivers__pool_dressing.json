@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "core_angler_rivers__pool_dressing",
+  "room": "core_angler_rivers",
+  "wing": "angler",
+  "sticky": true,
+  "when": { "habitatCount": { "river_pool": [2, 4, 6] } },
+  "writes": [
+    [[4, 0, 5, "Soil_Sand_White"], [5, 0, 6, "Soil_Sand_White"], [6, 0, 7, "Soil_Sand_White"], [7, 0, 5, "Soil_Sand_White"], [8, 0, 6, "Soil_Sand_White"], [9, 0, 7, "Soil_Sand_White"], [3, 0, 6, "Soil_Gravel"], [6, 0, 5, "Soil_Gravel"]],
+    [[4, 0, 7, "Rock_Stone_Cobble_Mossy"], [5, 0, 5, "Soil_Gravel"], [7, 0, 7, "Rock_Stone_Cobble_Mossy"], [8, 0, 5, "Soil_Gravel"], [9, 0, 6, "Rock_Stone_Cobble_Mossy"], [3, 0, 7, "Rock_Stone_Cobble_Mossy"]],
+    [[4, 3, 4, "Aetherhaven_Museum_Tank_Lamp"], [8, 3, 4, "Aetherhaven_Museum_Tank_Lamp"]]
+  ]
+}

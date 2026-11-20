@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "id": "core_reading_room",
+  "wing": "library",
+  "order": 160,
+  "arm": "town",
+  "nameLangKey": "aetherhaven_museum_room_town_b.room.reading_room.name",
+  "prefab": "Museum/Room_Reading_Room.prefab.json",
+  "size": [
+    13,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "enkindled_shelf",
+      "seat": 0,
+      "itemId": "Lore_Note_Enkindled_Journal_Rite",
+      "cell": [
+        1,
+        2,
+        5
+      ],
+      "kind": "series_shelf",
+      "facing": "east",
+      "seats": 2
+    },
+    {
+      "mount": "enkindled_shelf",
+      "seat": 1,
+      "itemId": "Lore_Note_Enkindled_Journal_Vermin"
+    },
+    {
+      "mount": "enkindled_shelf",
+      "seat": 2,
+      "itemId": "Lore_Note_Enkindled_Ledger_Trade"
+    },
+    {
+      "mount": "enkindled_shelf",
+      "seat": 3,
+      "itemId": "Lore_Note_Enkindled_Letter_Workshops"
+    },
+    {
+      "mount": "goblin_shelf",
+      "seat": 0,
+      "itemId": "Lore_Note_Goblin_Feastmaster_Menu",
+      "cell": [
+        1,
+        2,
+        8
+      ],
+      "kind": "series_shelf",
+      "facing": "east",
+      "seats": 4
+    },
+    {
+      "mount": "goblin_shelf",
+      "seat": 1,
+      "itemId": "Lore_Note_Goblin_Why_Purple"
+    },
+    {
+      "mount": "lectern_east",
+      "cell": [
+        6,
+        1,
+        6
+      ],
+      "kind": "book_lectern",
+      "facing": "east",
+      "seats": 1
+    },
+    {
+      "mount": "lectern_west",
+      "cell": [
+        5,
+        1,
+        6
+      ],
+      "kind": "book_lectern",
+      "facing": "west",
+      "seats": 1
+    }
+  ],
+  "habitats": [],
+  "setPieces": [],
+  "patrons": [
+    [
+      8,
+      1,
+      5
+    ],
+    [
+      3,
+      1,
+      7
+    ]
+  ]
+}

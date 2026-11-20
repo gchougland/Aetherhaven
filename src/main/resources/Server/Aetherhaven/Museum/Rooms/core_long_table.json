@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "id": "core_long_table",
+  "wing": "culinary",
+  "order": 130,
+  "arm": "town",
+  "nameLangKey": "aetherhaven_wings.wing.culinary.name",
+  "prefab": "Museum/Room_Long_Table.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "place_wildmeat_cooked",
+      "itemId": "Food_Wildmeat_Cooked",
+      "cell": [
+        3,
+        1,
+        6
+      ],
+      "kind": "feast_setting",
+      "facing": "west"
+    },
+    {
+      "mount": "place_pie_meat",
+      "itemId": "Food_Pie_Meat",
+      "cell": [
+        4,
+        1,
+        5
+      ],
+      "kind": "feast_setting",
+      "facing": "north"
+    },
+    {
+      "mount": "place_pie_pumpkin",
+      "itemId": "Food_Pie_Pumpkin",
+      "cell": [
+        4,
+        1,
+        7
+      ],
+      "kind": "feast_setting",
+      "facing": "south"
+    },
+    {
+      "mount": "place_fish_grilled",
+      "itemId": "Food_Fish_Grilled",
+      "cell": [
+        5,
+        1,
+        5
+      ],
+      "kind": "feast_setting",
+      "facing": "north"
+    },
+    {
+      "mount": "place_vegetable_cooked",
+      "itemId": "Food_Vegetable_Cooked",
+      "cell": [
+        5,
+        1,
+        7
+      ],
+      "kind": "feast_setting",
+      "facing": "south"
+    },
+    {
+      "mount": "place_kebab_meat",
+      "itemId": "Food_Kebab_Meat",
+      "cell": [
+        6,
+        1,
+        5
+      ],
+      "kind": "feast_setting",
+      "facing": "north"
+    },
+    {
+      "mount": "place_kebab_vegetable",
+      "itemId": "Food_Kebab_Vegetable",
+      "cell": [
+        6,
+        1,
+        7
+      ],
+      "kind": "feast_setting",
+      "facing": "south"
+    },
+    {
+      "mount": "place_kebab_mushroom",
+      "itemId": "Food_Kebab_Mushroom",
+      "cell": [
+        7,
+        1,
+        5
+      ],
+      "kind": "feast_setting",
+      "facing": "north"
+    },
+    {
+      "mount": "place_kebab_fruit",
+      "itemId": "Food_Kebab_Fruit",
+      "cell": [
+        7,
+        1,
+        7
+      ],
+      "kind": "feast_setting",
+      "facing": "south"
+    },
+    {
+      "mount": "place_salad_caesar",
+      "itemId": "Food_Salad_Caesar",
+      "cell": [
+        8,
+        1,
+        5
+      ],
+      "kind": "feast_setting",
+      "facing": "north"
+    },
+    {
+      "mount": "place_salad_mushroom",
+      "itemId": "Food_Salad_Mushroom",
+      "cell": [
+        8,
+        1,
+        7
+      ],
+      "kind": "feast_setting",
+      "facing": "south"
+    },
+    {
+      "mount": "place_pie_apple",
+      "itemId": "Food_Pie_Apple",
+      "cell": [
+        9,
+        1,
+        5
+      ],
+      "kind": "feast_setting",
+      "facing": "north"
+    },
+    {
+      "mount": "place_salad_berry",
+      "itemId": "Food_Salad_Berry",
+      "cell": [
+        9,
+        1,
+        7
+      ],
+      "kind": "feast_setting",
+      "facing": "south"
+    },
+    {
+      "mount": "larder",
+      "seat": 0,
+      "itemId": "Food_Bread",
+      "cell": [
+        1,
+        1,
+        2
+      ],
+      "kind": "larder_dresser",
+      "facing": "east"
+    },
+    {
+      "mount": "larder",
+      "seat": 1,
+      "itemId": "Food_Cheese"
+    },
+    {
+      "mount": "larder",
+      "seat": 2,
+      "itemId": "Food_Popcorn"
+    },
+    {
+      "mount": "larder",
+      "seat": 3,
+      "itemId": "Food_Candy_Cane"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_long_table__candles"
+  ]
+}

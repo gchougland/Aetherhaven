@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "core_seam__cart",
+  "room": "core_seam",
+  "wing": "minerals",
+  "sticky": true,
+  "when": {
+    "wingFraction": [
+      0.35
+    ]
+  },
+  "writes": [
+    [
+      [
+        7,
+        2,
+        6,
+        "Rock_Stone_Cobble_Half"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "core_field_lodge__hearth",
+  "room": "core_field_lodge",
+  "wing": "bestiary",
+  "sticky": true,
+  "when": {
+    "wingFraction": [
+      0.5
+    ]
+  },
+  "writes": [
+    [
+      [
+        2,
+        1,
+        6,
+        "Deco_Fire"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "setPieces": [
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_high_forge__thorium_lamp",
+      "room": "core_high_forge",
+      "wing": "armoury",
+      "cell": [
+        7,
+        6,
+        1
+      ],
+      "base": "Aetherhaven_Museum_Bay_Lamp",
+      "blocks": [
+        "Aetherhaven_Museum_Bay_Lamp_Lit"
+      ],
+      "when": {
+        "setComplete": "thorium"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_high_forge__thorium_seal",
+      "room": "core_high_forge",
+      "wing": "armoury",
+      "cell": [
+        7,
+        1,
+        3
+      ],
+      "base": "Aetherhaven_Museum_Set_Plaque",
+      "blocks": [
+        "Aetherhaven_Museum_Set_Plaque_Sealed"
+      ],
+      "when": {
+        "setComplete": "thorium"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_high_forge__cobalt_lamp",
+      "room": "core_high_forge",
+      "wing": "armoury",
+      "cell": [
+        1,
+        6,
+        6
+      ],
+      "base": "Aetherhaven_Museum_Bay_Lamp",
+      "blocks": [
+        "Aetherhaven_Museum_Bay_Lamp_Lit"
+      ],
+      "when": {
+        "setComplete": "cobalt"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_high_forge__cobalt_seal",
+      "room": "core_high_forge",
+      "wing": "armoury",
+      "cell": [
+        3,
+        1,
+        6
+      ],
+      "base": "Aetherhaven_Museum_Set_Plaque",
+      "blocks": [
+        "Aetherhaven_Museum_Set_Plaque_Sealed"
+      ],
+      "when": {
+        "setComplete": "cobalt"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_high_forge__adamantite_lamp",
+      "room": "core_high_forge",
+      "wing": "armoury",
+      "cell": [
+        7,
+        6,
+        11
+      ],
+      "base": "Aetherhaven_Museum_Bay_Lamp",
+      "blocks": [
+        "Aetherhaven_Museum_Bay_Lamp_Lit"
+      ],
+      "when": {
+        "setComplete": "adamantite"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_high_forge__adamantite_seal",
+      "room": "core_high_forge",
+      "wing": "armoury",
+      "cell": [
+        7,
+        1,
+        9
+      ],
+      "base": "Aetherhaven_Museum_Set_Plaque",
+      "blocks": [
+        "Aetherhaven_Museum_Set_Plaque_Sealed"
+      ],
+      "when": {
+        "setComplete": "adamantite"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_high_forge__mithril_seal",
+      "room": "core_high_forge",
+      "wing": "armoury",
+      "cell": [
+        9,
+        1,
+        6
+      ],
+      "base": "Aetherhaven_Museum_Set_Plaque",
+      "blocks": [
+        "Aetherhaven_Museum_Set_Plaque_Sealed"
+      ],
+      "when": {
+        "setComplete": "mithril"
+      }
+    }
+  ]
+}

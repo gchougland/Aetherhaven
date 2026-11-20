@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "setPieces": [
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_forge_line__wood_lamp",
+      "room": "core_forge_line",
+      "wing": "armoury",
+      "cell": [
+        7,
+        5,
+        1
+      ],
+      "base": "Aetherhaven_Museum_Bay_Lamp",
+      "blocks": [
+        "Aetherhaven_Museum_Bay_Lamp_Lit"
+      ],
+      "when": {
+        "setComplete": "wood"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_forge_line__wood_seal",
+      "room": "core_forge_line",
+      "wing": "armoury",
+      "cell": [
+        7,
+        1,
+        3
+      ],
+      "base": "Aetherhaven_Museum_Set_Plaque",
+      "blocks": [
+        "Aetherhaven_Museum_Set_Plaque_Sealed"
+      ],
+      "when": {
+        "setComplete": "wood"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_forge_line__copper_lamp",
+      "room": "core_forge_line",
+      "wing": "armoury",
+      "cell": [
+        1,
+        5,
+        6
+      ],
+      "base": "Aetherhaven_Museum_Bay_Lamp",
+      "blocks": [
+        "Aetherhaven_Museum_Bay_Lamp_Lit"
+      ],
+      "when": {
+        "setComplete": "copper"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_forge_line__copper_seal",
+      "room": "core_forge_line",
+      "wing": "armoury",
+      "cell": [
+        3,
+        1,
+        6
+      ],
+      "base": "Aetherhaven_Museum_Set_Plaque",
+      "blocks": [
+        "Aetherhaven_Museum_Set_Plaque_Sealed"
+      ],
+      "when": {
+        "setComplete": "copper"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_forge_line__iron_lamp",
+      "room": "core_forge_line",
+      "wing": "armoury",
+      "cell": [
+        7,
+        6,
+        11
+      ],
+      "base": "Aetherhaven_Museum_Bay_Lamp",
+      "blocks": [
+        "Aetherhaven_Museum_Bay_Lamp_Lit"
+      ],
+      "when": {
+        "setComplete": "iron"
+      }
+    },
+    {
+      "schema": 1,
+      "sticky": true,
+      "id": "core_forge_line__iron_seal",
+      "room": "core_forge_line",
+      "wing": "armoury",
+      "cell": [
+        7,
+        1,
+        9
+      ],
+      "base": "Aetherhaven_Museum_Set_Plaque",
+      "blocks": [
+        "Aetherhaven_Museum_Set_Plaque_Sealed"
+      ],
+      "when": {
+        "setComplete": "iron"
+      }
+    }
+  ]
+}

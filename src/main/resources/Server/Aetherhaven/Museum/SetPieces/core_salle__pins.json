@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "core_salle__pins",
+  "room": "core_salle",
+  "wing": "arms",
+  "sticky": true,
+  "when": {
+    "wingComplete": "arms"
+  },
+  "writes": [
+    [
+      [
+        4,
+        2,
+        5,
+        "Furniture_Flag_Small_Red"
+      ],
+      [
+        5,
+        2,
+        7,
+        "Furniture_Flag_Small_Red"
+      ],
+      [
+        5,
+        2,
+        5,
+        "Furniture_Flag_Small_Red"
+      ]
+    ]
+  ]
+}

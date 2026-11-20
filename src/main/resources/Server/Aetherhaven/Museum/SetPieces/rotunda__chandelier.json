@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "rotunda__chandelier",
+  "room": "rotunda",
+  "sticky": true,
+  "when": {
+    "museumFraction": [
+      1.0
+    ]
+  },
+  "writes": [
+    [
+      [
+        9,
+        7,
+        9,
+        "Furniture_Tavern_Chandelier"
+      ]
+    ]
+  ]
+}

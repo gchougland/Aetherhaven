@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "core_festival_green__harvest",
+  "room": "core_festival_green",
+  "wing": "trophies",
+  "sticky": true,
+  "when": {
+    "setComplete": "harvest"
+  },
+  "writes": [
+    [
+      [
+        6,
+        4,
+        5,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        8,
+        4,
+        7,
+        "Deco_Lantern_Ceiling"
+      ]
+    ]
+  ]
+}

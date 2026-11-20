@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "id": "core_angler_reef",
+  "wing": "angler",
+  "order": 40,
+  "arm": "life",
+  "nameLangKey": "aetherhaven_museum_room_life_b.reef.name",
+  "prefab": "Museum/Room_Angler_Reef.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "whale",
+      "itemId": "Fish_Whale_Humpback_Item",
+      "cell": [
+        7,
+        1,
+        4
+      ],
+      "kind": "hoist_winch",
+      "facing": "west",
+      "scale": 0.75
+    },
+    {
+      "mount": "hammerhead",
+      "itemId": "Fish_Shark_Hammerhead_Item",
+      "cell": [
+        7,
+        1,
+        8
+      ],
+      "kind": "hoist_winch",
+      "facing": "west",
+      "scale": 0.75
+    }
+  ],
+  "habitats": [
+    {
+      "id": "reef",
+      "tag": "reef",
+      "mode": "swim",
+      "capacity": 8,
+      "boxes": [
+        [
+          [
+            9,
+            1,
+            1
+          ],
+          [
+            12,
+            4,
+            3
+          ]
+        ],
+        [
+          [
+            9,
+            1,
+            9
+          ],
+          [
+            12,
+            4,
+            11
+          ]
+        ],
+        [
+          [
+            9,
+            5,
+            3
+          ],
+          [
+            12,
+            6,
+            9
+          ]
+        ]
+      ],
+      "fillAt": 0,
+      "use": {
+        "cell": [
+          10,
+          3,
+          4
+        ],
+        "kind": "keepers_hatch",
+        "facing": "south"
+      },
+      "board": {
+        "cell": [
+          9,
+          2,
+          4
+        ],
+        "facing": "south"
+      }
+    },
+    {
+      "id": "jelly_north",
+      "tag": "jelly",
+      "mode": "swim",
+      "capacity": 3,
+      "boxes": [
+        [
+          [
+            6,
+            2,
+            1
+          ],
+          [
+            7,
+            4,
+            2
+          ]
+        ]
+      ],
+      "fillAt": 0,
+      "use": {
+        "cell": [
+          6,
+          4,
+          3
+        ],
+        "kind": "keepers_hatch",
+        "facing": "south"
+      },
+      "board": {
+        "cell": [
+          4,
+          2,
+          1
+        ],
+        "facing": "south"
+      }
+    },
+    {
+      "id": "jelly_south",
+      "tag": "jelly",
+      "mode": "swim",
+      "capacity": 3,
+      "boxes": [
+        [
+          [
+            6,
+            2,
+            10
+          ],
+          [
+            7,
+            4,
+            11
+          ]
+        ]
+      ],
+      "fillAt": 0,
+      "use": {
+        "cell": [
+          6,
+          4,
+          9
+        ],
+        "kind": "keepers_hatch",
+        "facing": "north"
+      },
+      "board": {
+        "cell": [
+          5,
+          2,
+          9
+        ],
+        "facing": "west"
+      }
+    },
+    {
+      "id": "abyss",
+      "tag": "deep",
+      "mode": "swim",
+      "capacity": 4,
+      "boxes": [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            4,
+            8
+          ]
+        ]
+      ],
+      "fillAt": 0,
+      "use": {
+        "cell": [
+          3,
+          4,
+          5
+        ],
+        "kind": "keepers_hatch",
+        "facing": "east"
+      },
+      "board": {
+        "cell": [
+          4,
+          2,
+          9
+        ],
+        "facing": "east"
+      }
+    },
+    {
+      "id": "vent",
+      "tag": "vent",
+      "mode": "swim",
+      "capacity": 2,
+      "boxes": [
+        [
+          [
+            1,
+            2,
+            10
+          ],
+          [
+            2,
+            3,
+            11
+          ]
+        ]
+      ],
+      "fillAt": 0,
+      "use": {
+        "cell": [
+          3,
+          3,
+          10
+        ],
+        "kind": "keepers_hatch",
+        "facing": "east"
+      },
+      "board": {
+        "cell": [
+          4,
+          2,
+          11
+        ],
+        "facing": "north"
+      }
+    }
+  ],
+  "setPieces": [
+    "core_angler_reef__reef_dressing",
+    "core_angler_reef__whale_lamps"
+  ],
+  "patrons": [
+    [
+      12,
+      1,
+      6
+    ],
+    [
+      5,
+      1,
+      6
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "core_salle__lamp_outlander",
+  "room": "core_salle",
+  "wing": "arms",
+  "sticky": true,
+  "when": {
+    "setComplete": "people_outlander"
+  },
+  "cell": [
+    1,
+    5,
+    6
+  ],
+  "facing": "east",
+  "base": "Aetherhaven_Museum_Bay_Lamp",
+  "blocks": [
+    "Aetherhaven_Museum_Bay_Lamp_Lit"
+  ]
+}

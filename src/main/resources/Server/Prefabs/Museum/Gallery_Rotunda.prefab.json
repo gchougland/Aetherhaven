@@ -483,7 +483,7 @@
       "x": 7,
       "y": 0,
       "z": 4,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Rock_Marble_Brick_Decorative"
     },
     {
       "x": 8,
@@ -501,7 +501,7 @@
       "x": 10,
       "y": 0,
       "z": 4,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Rock_Marble_Brick_Decorative"
     },
     {
       "x": 11,
@@ -1455,7 +1455,7 @@
       "x": 7,
       "y": 0,
       "z": 13,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Rock_Marble_Brick_Decorative"
     },
     {
       "x": 8,
@@ -1473,7 +1473,7 @@
       "x": 10,
       "y": 0,
       "z": 13,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Rock_Marble_Brick_Decorative"
     },
     {
       "x": 11,
@@ -2486,6 +2486,12 @@
       "name": "Wood_Darkwood_Decorative"
     },
     {
+      "x": 7,
+      "y": 1,
+      "z": 13,
+      "name": "Aetherhaven_Museum_Directory_Stand"
+    },
+    {
       "x": 17,
       "y": 1,
       "z": 13,
@@ -2522,31 +2528,72 @@
       "name": "Wood_Darkwood_Decorative"
     },
     {
-      "x": 17,
+      "x": 3,
       "y": 1,
       "z": 15,
-      "name": "Wood_Darkwood_Decorative"
-    },
-    {
-      "x": 0,
-      "y": 1,
-      "z": 16,
-      "name": "Wood_Darkwood_Decorative"
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "z": 16,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "z": 16,
-      "name": "Aetherhaven_Museum_Donation_Crate",
+      "name": "Furniture_Tavern_Bench",
       "rotation": 2,
       "support": 15
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "z": 15,
+      "name": "Furniture_Tavern_Bench",
+      "rotation": 2,
+      "support": 15,
+      "filler": 1
+    },
+    {
+      "x": 14,
+      "y": 1,
+      "z": 15,
+      "name": "Furniture_Tavern_Bench",
+      "rotation": 2,
+      "support": 15
+    },
+    {
+      "x": 15,
+      "y": 1,
+      "z": 15,
+      "name": "Furniture_Tavern_Bench",
+      "rotation": 2,
+      "support": 15,
+      "filler": 1
+    },
+    {
+      "x": 17,
+      "y": 1,
+      "z": 15,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 16,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 16,
+      "name": "Deco_Lantern",
+      "support": 15
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "z": 16,
+      "name": "Aetherhaven_Museum_Prep_Desk",
+      "rotation": 2,
+      "filler": 31
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 16,
+      "name": "Aetherhaven_Museum_Prep_Desk",
+      "rotation": 2
     },
     {
       "x": 11,
@@ -2987,6 +3034,13 @@
       "name": "Wood_Darkwood_Ornate"
     },
     {
+      "x": 7,
+      "y": 2,
+      "z": 13,
+      "name": "Aetherhaven_Museum_Directory_Stand",
+      "filler": 1024
+    },
+    {
       "x": 17,
       "y": 2,
       "z": 13,
@@ -3042,6 +3096,13 @@
       "rotation": 2,
       "support": 15,
       "filler": 1024
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 16,
+      "name": "Aetherhaven_Museum_Count_Plaque",
+      "rotation": 2
     },
     {
       "x": 17,
@@ -3213,13 +3274,13 @@
       "x": 2,
       "y": 3,
       "z": 0,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 3,
       "y": 3,
       "z": 0,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 4,
@@ -3261,13 +3322,13 @@
       "x": 14,
       "y": 3,
       "z": 0,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 15,
       "y": 3,
       "z": 0,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 16,
@@ -3297,19 +3358,19 @@
       "x": 0,
       "y": 3,
       "z": 2,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 17,
       "y": 3,
       "z": 2,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 0,
       "y": 3,
       "z": 3,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 5,
@@ -3327,7 +3388,7 @@
       "x": 17,
       "y": 3,
       "z": 3,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 0,
@@ -3477,7 +3538,7 @@
       "x": 0,
       "y": 3,
       "z": 14,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 5,
@@ -3495,25 +3556,33 @@
       "x": 17,
       "y": 3,
       "z": 14,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 0,
       "y": 3,
       "z": 15,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 17,
       "y": 3,
       "z": 15,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 0,
       "y": 3,
       "z": 16,
       "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 16,
+      "name": "Aetherhaven_Museum_Count_Plaque",
+      "rotation": 2,
+      "filler": 1024
     },
     {
       "x": 17,
@@ -3537,13 +3606,13 @@
       "x": 2,
       "y": 3,
       "z": 17,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 3,
       "y": 3,
       "z": 17,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 4,
@@ -3613,13 +3682,13 @@
       "x": 14,
       "y": 3,
       "z": 17,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 15,
       "y": 3,
       "z": 17,
-      "name": "Rock_Marble_Brick"
+      "name": "Wood_Darkwood_Ornate"
     },
     {
       "x": 16,
@@ -5374,20 +5443,6 @@
       "y": 7,
       "z": 9,
       "name": "Rock_Marble_Brick_Ornate"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": 9,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 13,
-      "y": 7,
-      "z": 9,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
     },
     {
       "x": 17,

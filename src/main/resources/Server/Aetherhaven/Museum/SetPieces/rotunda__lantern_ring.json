@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "rotunda__lantern_ring",
+  "room": "rotunda",
+  "sticky": true,
+  "when": {
+    "museumFraction": [
+      0.08
+    ]
+  },
+  "writes": [
+    [
+      [
+        6,
+        7,
+        6,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        11,
+        7,
+        6,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        6,
+        7,
+        11,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        11,
+        7,
+        11,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        8,
+        7,
+        6,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        11,
+        7,
+        8,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        9,
+        7,
+        11,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        6,
+        7,
+        9,
+        "Deco_Lantern_Ceiling"
+      ]
+    ]
+  ]
+}

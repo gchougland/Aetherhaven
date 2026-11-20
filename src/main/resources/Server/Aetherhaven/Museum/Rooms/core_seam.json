@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "id": "core_seam",
+  "wing": "minerals",
+  "order": 60,
+  "arm": "life",
+  "nameLangKey": "aetherhaven_museum.wing.minerals.name",
+  "prefab": "Museum/Room_Seam.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "ore_copper",
+      "cell": [
+        1,
+        4,
+        1
+      ],
+      "kind": "seam_frame",
+      "facing": "east",
+      "itemId": "Ore_Copper"
+    },
+    {
+      "mount": "ore_iron",
+      "cell": [
+        1,
+        4,
+        2
+      ],
+      "kind": "seam_frame",
+      "facing": "east",
+      "itemId": "Ore_Iron"
+    },
+    {
+      "mount": "ore_silver",
+      "cell": [
+        1,
+        3,
+        3
+      ],
+      "kind": "seam_frame",
+      "facing": "east",
+      "itemId": "Ore_Silver"
+    },
+    {
+      "mount": "ore_gold",
+      "cell": [
+        1,
+        3,
+        4
+      ],
+      "kind": "seam_frame",
+      "facing": "east",
+      "itemId": "Ore_Gold"
+    },
+    {
+      "mount": "ore_cobalt",
+      "cell": [
+        1,
+        2,
+        5
+      ],
+      "kind": "seam_frame",
+      "facing": "east",
+      "itemId": "Ore_Cobalt"
+    },
+    {
+      "mount": "ore_thorium",
+      "cell": [
+        1,
+        2,
+        6
+      ],
+      "kind": "seam_frame",
+      "facing": "east",
+      "itemId": "Ore_Thorium"
+    },
+    {
+      "mount": "ore_adamantite",
+      "cell": [
+        1,
+        1,
+        7
+      ],
+      "kind": "seam_frame",
+      "facing": "east",
+      "itemId": "Ore_Adamantite"
+    },
+    {
+      "mount": "ore_mithril",
+      "cell": [
+        1,
+        1,
+        8
+      ],
+      "kind": "seam_frame",
+      "facing": "east",
+      "itemId": "Ore_Mithril"
+    },
+    {
+      "mount": "crystal_purple",
+      "cell": [
+        2,
+        1,
+        10
+      ],
+      "kind": "geode_cradle",
+      "facing": "north",
+      "itemId": "Ingredient_Crystal_Purple"
+    },
+    {
+      "mount": "crystal_blue",
+      "cell": [
+        3,
+        2,
+        11
+      ],
+      "kind": "geode_cradle",
+      "facing": "north",
+      "itemId": "Ingredient_Crystal_Blue"
+    },
+    {
+      "mount": "crystal_red",
+      "cell": [
+        4,
+        1,
+        10
+      ],
+      "kind": "geode_cradle",
+      "facing": "north",
+      "itemId": "Ingredient_Crystal_Red"
+    },
+    {
+      "mount": "crystal_green",
+      "cell": [
+        5,
+        2,
+        11
+      ],
+      "kind": "geode_cradle",
+      "facing": "north",
+      "itemId": "Ingredient_Crystal_Green"
+    },
+    {
+      "mount": "crystal_pink",
+      "cell": [
+        6,
+        1,
+        10
+      ],
+      "kind": "geode_cradle",
+      "facing": "north",
+      "itemId": "Ingredient_Crystal_Pink"
+    },
+    {
+      "mount": "crystal_yellow",
+      "cell": [
+        7,
+        2,
+        11
+      ],
+      "kind": "geode_cradle",
+      "facing": "north",
+      "itemId": "Ingredient_Crystal_Yellow"
+    },
+    {
+      "mount": "crystal_white",
+      "cell": [
+        8,
+        1,
+        10
+      ],
+      "kind": "geode_cradle",
+      "facing": "north",
+      "itemId": "Ingredient_Crystal_White"
+    },
+    {
+      "mount": "crystal_cyan",
+      "cell": [
+        9,
+        2,
+        11
+      ],
+      "kind": "geode_cradle",
+      "facing": "north",
+      "itemId": "Ingredient_Crystal_Cyan"
+    },
+    {
+      "mount": "lapidary",
+      "cell": [
+        10,
+        2,
+        1
+      ],
+      "kind": "lapidary_tray",
+      "facing": "south",
+      "itemId": "Rock_Gem_Emerald",
+      "seat": 0
+    },
+    {
+      "mount": "lapidary",
+      "seat": 1,
+      "itemId": "Rock_Gem_Ruby"
+    },
+    {
+      "mount": "lapidary",
+      "seat": 2,
+      "itemId": "Rock_Gem_Sapphire"
+    },
+    {
+      "mount": "lapidary",
+      "seat": 3,
+      "itemId": "Rock_Gem_Topaz"
+    },
+    {
+      "mount": "lapidary",
+      "seat": 4,
+      "itemId": "Rock_Gem_Diamond"
+    },
+    {
+      "mount": "lapidary",
+      "seat": 5,
+      "itemId": "Rock_Gem_Voidstone"
+    },
+    {
+      "mount": "lapidary",
+      "seat": 6,
+      "itemId": "Rock_Gem_Zephyr"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_seam__cart"
+  ],
+  "patrons": [
+    [
+      11,
+      1,
+      4
+    ],
+    [
+      4,
+      1,
+      4
+    ],
+    [
+      6,
+      1,
+      8
+    ]
+  ]
+}

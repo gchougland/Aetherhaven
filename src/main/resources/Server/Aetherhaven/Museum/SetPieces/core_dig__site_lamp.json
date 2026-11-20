@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "core_dig__site_lamp",
+  "room": "core_dig",
+  "wing": "relics",
+  "sticky": true,
+  "when": {
+    "wingFraction": [
+      0.5
+    ]
+  },
+  "cell": [
+    6,
+    4,
+    7
+  ],
+  "facing": "south",
+  "base": "Aetherhaven_Museum_Bay_Lamp",
+  "blocks": [
+    "Aetherhaven_Museum_Bay_Lamp_Lit"
+  ]
+}

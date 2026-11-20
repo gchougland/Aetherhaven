@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "id": "core_salle",
+  "wing": "arms",
+  "order": 90,
+  "arm": "arms",
+  "nameLangKey": "aetherhaven_museum.wing.arms.name",
+  "prefab": "Museum/Room_Salle.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "pell_battleaxe",
+      "itemId": "Weapon_Battleaxe_Iron",
+      "cell": [
+        10,
+        1,
+        3
+      ],
+      "kind": "pell",
+      "facing": "south"
+    },
+    {
+      "mount": "pell_axe",
+      "itemId": "Weapon_Axe_Tribal",
+      "cell": [
+        12,
+        1,
+        3
+      ],
+      "kind": "pell",
+      "facing": "south"
+    },
+    {
+      "mount": "pell_mace",
+      "itemId": "Weapon_Mace_Iron",
+      "cell": [
+        10,
+        1,
+        9
+      ],
+      "kind": "pell",
+      "facing": "north"
+    },
+    {
+      "mount": "pell_club",
+      "itemId": "Weapon_Club_Tribal",
+      "cell": [
+        12,
+        1,
+        9
+      ],
+      "kind": "pell",
+      "facing": "north"
+    },
+    {
+      "mount": "rest_longsword_iron",
+      "itemId": "Weapon_Longsword_Iron",
+      "cell": [
+        9,
+        1,
+        1
+      ],
+      "kind": "great_rest",
+      "facing": "south"
+    },
+    {
+      "mount": "brackets_daggers_iron",
+      "itemId": "Weapon_Daggers_Iron",
+      "cell": [
+        11,
+        1,
+        1
+      ],
+      "kind": "dagger_brackets",
+      "facing": "south"
+    },
+    {
+      "mount": "rest_longsword_scarab",
+      "itemId": "Weapon_Longsword_Scarab",
+      "cell": [
+        13,
+        1,
+        1
+      ],
+      "kind": "great_rest",
+      "facing": "south"
+    },
+    {
+      "mount": "pole_staff_flame",
+      "itemId": "Weapon_Staff_Crystal_Flame",
+      "cell": [
+        13,
+        1,
+        11
+      ],
+      "kind": "pole_rest",
+      "facing": "north"
+    },
+    {
+      "mount": "pole_blowgun",
+      "itemId": "Weapon_Blowgun_Tribal",
+      "cell": [
+        11,
+        1,
+        11
+      ],
+      "kind": "pole_rest",
+      "facing": "north"
+    },
+    {
+      "mount": "pole_staff_ice",
+      "itemId": "Weapon_Staff_Crystal_Ice",
+      "cell": [
+        9,
+        1,
+        11
+      ],
+      "kind": "pole_rest",
+      "facing": "north"
+    },
+    {
+      "mount": "trophy_feran",
+      "seat": 0,
+      "itemId": "Weapon_Sword_Bone",
+      "cell": [
+        1,
+        1,
+        3
+      ],
+      "kind": "arms_trophy",
+      "facing": "east"
+    },
+    {
+      "mount": "trophy_feran",
+      "seat": 1,
+      "itemId": "Weapon_Daggers_Bone"
+    },
+    {
+      "mount": "trophy_feran",
+      "seat": 2,
+      "itemId": "Weapon_Spear_Bone"
+    },
+    {
+      "mount": "trophy_outlander",
+      "seat": 0,
+      "itemId": "Weapon_Sword_Doomed",
+      "cell": [
+        1,
+        1,
+        7
+      ],
+      "kind": "arms_trophy",
+      "facing": "east"
+    },
+    {
+      "mount": "trophy_outlander",
+      "seat": 1,
+      "itemId": "Weapon_Shield_Doomed"
+    },
+    {
+      "mount": "trophy_outlander",
+      "seat": 2,
+      "itemId": "Weapon_Shortbow_Doomed"
+    },
+    {
+      "mount": "trophy_goblin",
+      "seat": 0,
+      "itemId": "Weapon_Club_Scrap_Washboard",
+      "cell": [
+        1,
+        1,
+        11
+      ],
+      "kind": "arms_trophy",
+      "facing": "east"
+    },
+    {
+      "mount": "trophy_goblin",
+      "seat": 1,
+      "itemId": "Weapon_Shield_Scrap_Spiked"
+    },
+    {
+      "mount": "trophy_trork",
+      "seat": 0,
+      "itemId": "Weapon_Battleaxe_Stone_Trork",
+      "cell": [
+        3,
+        1,
+        1
+      ],
+      "kind": "arms_trophy",
+      "facing": "south"
+    },
+    {
+      "mount": "trophy_trork",
+      "seat": 1,
+      "itemId": "Weapon_Mace_Stone_Trork"
+    },
+    {
+      "mount": "trophy_trork",
+      "seat": 2,
+      "itemId": "Weapon_Spear_Stone_Trork"
+    },
+    {
+      "mount": "trophy_burnt_legion",
+      "seat": 0,
+      "itemId": "Weapon_Sword_Steel_Rusty",
+      "cell": [
+        5,
+        1,
+        11
+      ],
+      "kind": "arms_trophy",
+      "facing": "north"
+    },
+    {
+      "mount": "trophy_burnt_legion",
+      "seat": 1,
+      "itemId": "Weapon_Shield_Rusty"
+    },
+    {
+      "mount": "trophy_burnt_legion",
+      "seat": 2,
+      "itemId": "Weapon_Crossbow_Ancient_Steel"
+    },
+    {
+      "mount": "figure_trork",
+      "seat": 0,
+      "itemId": "Armor_Trork_Head",
+      "cell": [
+        6,
+        1,
+        1
+      ],
+      "kind": "figure_dais",
+      "facing": "south",
+      "use": [
+        [
+          6,
+          1,
+          2
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud"
+    },
+    {
+      "mount": "figure_trork",
+      "seat": 1,
+      "itemId": "Armor_Trork_Chest"
+    },
+    {
+      "mount": "figure_trork",
+      "seat": 2,
+      "itemId": "Armor_Trork_Hands"
+    },
+    {
+      "mount": "figure_trork",
+      "seat": 3,
+      "itemId": "Armor_Trork_Legs"
+    },
+    {
+      "mount": "figure_kweebec",
+      "seat": 0,
+      "itemId": "Armor_Kweebec_Head",
+      "cell": [
+        7,
+        1,
+        1
+      ],
+      "kind": "figure_dais",
+      "facing": "south",
+      "use": [
+        [
+          7,
+          1,
+          2
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud"
+    },
+    {
+      "mount": "figure_kweebec",
+      "seat": 1,
+      "itemId": "Armor_Kweebec_Chest"
+    },
+    {
+      "mount": "figure_burnt_legion",
+      "seat": 0,
+      "itemId": "Armor_Steel_Ancient_Head",
+      "cell": [
+        6,
+        1,
+        11
+      ],
+      "kind": "figure_dais",
+      "facing": "north",
+      "use": [
+        [
+          6,
+          1,
+          10
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud"
+    },
+    {
+      "mount": "figure_burnt_legion",
+      "seat": 1,
+      "itemId": "Armor_Steel_Ancient_Chest"
+    },
+    {
+      "mount": "figure_burnt_legion",
+      "seat": 2,
+      "itemId": "Armor_Steel_Ancient_Hands"
+    },
+    {
+      "mount": "figure_burnt_legion",
+      "seat": 3,
+      "itemId": "Armor_Steel_Ancient_Legs"
+    },
+    {
+      "mount": "lectern_embers",
+      "itemId": "Weapon_Spellbook_Rekindle_Embers",
+      "cell": [
+        7,
+        1,
+        11
+      ],
+      "kind": "book_lectern",
+      "facing": "north"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_salle__lamp_feran",
+    "core_salle__lamp_outlander",
+    "core_salle__lamp_goblin",
+    "core_salle__lamp_trork",
+    "core_salle__lamp_burnt_legion",
+    "core_salle__lamp_kweebec",
+    "core_salle__pins"
+  ],
+  "patrons": [
+    [
+      11,
+      1,
+      6
+    ],
+    [
+      3,
+      1,
+      6
+    ]
+  ]
+}

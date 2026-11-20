@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "id": "core_garden_court",
+  "wing": "flora",
+  "order": 30,
+  "arm": "life",
+  "nameLangKey": "aetherhaven_museum_room_life_a.room.garden_court.name",
+  "prefab": "Museum/Room_Garden_Court.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "bed_red",
+      "itemId": "Plant_Flower_Common_Red",
+      "cell": [
+        10,
+        1,
+        5
+      ],
+      "kind": "planter_bed",
+      "facing": "south"
+    },
+    {
+      "mount": "bed_yellow",
+      "itemId": "Plant_Flower_Common_Yellow",
+      "cell": [
+        12,
+        1,
+        5
+      ],
+      "kind": "planter_bed",
+      "facing": "south"
+    },
+    {
+      "mount": "bed_blue",
+      "itemId": "Plant_Flower_Common_Blue",
+      "cell": [
+        12,
+        1,
+        3
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_orchid",
+      "itemId": "Plant_Flower_Orchid_Purple",
+      "cell": [
+        10,
+        1,
+        7
+      ],
+      "kind": "planter_bed",
+      "facing": "north"
+    },
+    {
+      "mount": "bed_tall_pink",
+      "itemId": "Plant_Flower_Tall_Pink",
+      "cell": [
+        12,
+        1,
+        7
+      ],
+      "kind": "planter_bed",
+      "facing": "north"
+    },
+    {
+      "mount": "bed_flax",
+      "itemId": "Plant_Flower_Flax_Blue",
+      "cell": [
+        12,
+        1,
+        9
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_cactus",
+      "itemId": "Plant_Cactus_Flower",
+      "cell": [
+        3,
+        1,
+        5
+      ],
+      "kind": "planter_bed",
+      "facing": "south"
+    },
+    {
+      "mount": "bed_spare_dry",
+      "cell": [
+        6,
+        1,
+        3
+      ],
+      "kind": "planter_bed",
+      "facing": "east",
+      "seats": 1
+    },
+    {
+      "mount": "bed_red_cap",
+      "itemId": "Plant_Crop_Mushroom_Cap_Red",
+      "cell": [
+        4,
+        1,
+        7
+      ],
+      "kind": "planter_bed",
+      "facing": "north"
+    },
+    {
+      "mount": "bed_glow_cap",
+      "itemId": "Plant_Crop_Mushroom_Glowing_Blue",
+      "cell": [
+        2,
+        1,
+        9
+      ],
+      "kind": "planter_bed",
+      "facing": "west"
+    },
+    {
+      "mount": "bed_water_lily",
+      "itemId": "Plant_Flower_Water_White",
+      "cell": [
+        8,
+        1,
+        6
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "trug_apple",
+      "itemId": "Plant_Fruit_Apple",
+      "cell": [
+        8,
+        1,
+        1
+      ],
+      "kind": "harvest_trug",
+      "facing": "south"
+    },
+    {
+      "mount": "trug_berries",
+      "itemId": "Plant_Fruit_Berries_Red",
+      "cell": [
+        9,
+        1,
+        1
+      ],
+      "kind": "harvest_trug",
+      "facing": "south"
+    },
+    {
+      "mount": "trug_mango",
+      "itemId": "Plant_Fruit_Mango",
+      "cell": [
+        11,
+        1,
+        1
+      ],
+      "kind": "harvest_trug",
+      "facing": "south"
+    },
+    {
+      "mount": "trug_coconut",
+      "itemId": "Plant_Fruit_Coconut",
+      "cell": [
+        12,
+        1,
+        1
+      ],
+      "kind": "harvest_trug",
+      "facing": "south"
+    },
+    {
+      "mount": "trug_azure",
+      "itemId": "Plant_Fruit_Azure",
+      "cell": [
+        13,
+        1,
+        1
+      ],
+      "kind": "harvest_trug",
+      "facing": "south"
+    },
+    {
+      "mount": "trug_windwillow",
+      "itemId": "Plant_Fruit_Windwillow",
+      "cell": [
+        8,
+        1,
+        11
+      ],
+      "kind": "harvest_trug",
+      "facing": "north"
+    },
+    {
+      "mount": "trug_pumpkin",
+      "itemId": "Plant_Crop_Pumpkin_Item",
+      "cell": [
+        9,
+        1,
+        11
+      ],
+      "kind": "harvest_trug",
+      "facing": "north"
+    },
+    {
+      "mount": "trug_corn",
+      "itemId": "Plant_Crop_Corn_Item",
+      "cell": [
+        11,
+        1,
+        11
+      ],
+      "kind": "harvest_trug",
+      "facing": "north"
+    },
+    {
+      "mount": "trug_wheat",
+      "itemId": "Plant_Crop_Wheat_Item",
+      "cell": [
+        12,
+        1,
+        11
+      ],
+      "kind": "harvest_trug",
+      "facing": "north"
+    },
+    {
+      "mount": "trug_cotton",
+      "itemId": "Plant_Crop_Cotton_Item",
+      "cell": [
+        13,
+        1,
+        11
+      ],
+      "kind": "harvest_trug",
+      "facing": "north"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_garden_court__lamps"
+  ],
+  "patrons": [
+    [
+      12,
+      1,
+      6
+    ],
+    [
+      1,
+      1,
+      4
+    ]
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "id": "core_dig",
+  "wing": "relics",
+  "order": 110,
+  "arm": "arms",
+  "nameLangKey": "aetherhaven_archaeology.museum.wing.name",
+  "prefab": "Museum/Room_Dig.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "square_kweebec_seed_urn",
+      "itemId": "Aetherhaven_Artifact_Kweebec_Seed_Urn",
+      "cell": [
+        3,
+        0,
+        2
+      ],
+      "kind": "find_square",
+      "facing": "south"
+    },
+    {
+      "mount": "square_kweebec_elder_carving",
+      "itemId": "Aetherhaven_Artifact_Kweebec_Elder_Carving",
+      "cell": [
+        3,
+        0,
+        4
+      ],
+      "kind": "find_square",
+      "facing": "north"
+    },
+    {
+      "mount": "square_trork_war_tally",
+      "itemId": "Aetherhaven_Artifact_Trork_War_Tally",
+      "cell": [
+        3,
+        0,
+        8
+      ],
+      "kind": "find_square",
+      "facing": "south"
+    },
+    {
+      "mount": "square_feran_moon_mask",
+      "itemId": "Aetherhaven_Artifact_Feran_Moon_Mask",
+      "cell": [
+        3,
+        0,
+        10
+      ],
+      "kind": "find_square",
+      "facing": "north"
+    },
+    {
+      "mount": "square_scribes_inkwell",
+      "itemId": "Aetherhaven_Artifact_Scribes_Inkwell",
+      "cell": [
+        6,
+        0,
+        2
+      ],
+      "kind": "find_square",
+      "facing": "south"
+    },
+    {
+      "mount": "square_lost_charter",
+      "itemId": "Aetherhaven_Artifact_Lost_Charter",
+      "cell": [
+        6,
+        0,
+        4
+      ],
+      "kind": "find_square",
+      "facing": "north"
+    },
+    {
+      "mount": "square_founders_chart",
+      "itemId": "Aetherhaven_Artifact_Founders_Chart",
+      "cell": [
+        6,
+        0,
+        8
+      ],
+      "kind": "find_square",
+      "facing": "south"
+    },
+    {
+      "mount": "square_old_road_watcher",
+      "itemId": "Aetherhaven_Artifact_Old_Road_Watcher",
+      "cell": [
+        6,
+        0,
+        10
+      ],
+      "kind": "find_square",
+      "facing": "north"
+    },
+    {
+      "mount": "square_tidecaller_shell",
+      "itemId": "Aetherhaven_Artifact_Tidecaller_Shell",
+      "cell": [
+        9,
+        0,
+        2
+      ],
+      "kind": "find_square",
+      "facing": "south"
+    },
+    {
+      "mount": "square_petrified_heartberry",
+      "itemId": "Aetherhaven_Artifact_Petrified_Heartberry",
+      "cell": [
+        9,
+        0,
+        4
+      ],
+      "kind": "find_square",
+      "facing": "north"
+    },
+    {
+      "mount": "square_outlander_hoard",
+      "itemId": "Aetherhaven_Artifact_Outlander_Hoard",
+      "cell": [
+        9,
+        0,
+        8
+      ],
+      "kind": "find_square",
+      "facing": "south"
+    },
+    {
+      "mount": "square_sunstone_idol",
+      "itemId": "Aetherhaven_Artifact_Sunstone_Idol",
+      "cell": [
+        9,
+        0,
+        10
+      ],
+      "kind": "find_square",
+      "facing": "north"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_dig__site_lamp",
+    "core_dig__site_lamp_north"
+  ],
+  "patrons": [
+    [
+      12,
+      1,
+      4
+    ],
+    [
+      12,
+      1,
+      8
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "core_festival_green__summer",
+  "room": "core_festival_green",
+  "wing": "trophies",
+  "sticky": true,
+  "when": {
+    "setComplete": "summer"
+  },
+  "writes": [
+    [
+      [
+        13,
+        6,
+        1,
+        "Deco_Lantern_Ceiling"
+      ]
+    ]
+  ]
+}

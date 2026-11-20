@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "id": "core_forge__fire",
+  "room": "core_forge",
+  "wing": "smithing",
+  "sticky": true,
+  "when": {
+    "wingFraction": [
+      0.3,
+      0.6,
+      1
+    ]
+  },
+  "writes": [
+    [
+      [
+        6,
+        1,
+        6,
+        "Rock_Volcanic_Cracked_Incandescent"
+      ]
+    ],
+    [
+      [
+        6,
+        1,
+        6,
+        "Rock_Volcanic_Cracked_Incandescent"
+      ],
+      [
+        6,
+        2,
+        6,
+        "Deco_Fire"
+      ]
+    ],
+    [
+      [
+        6,
+        1,
+        6,
+        "Rock_Volcanic_Cracked_Incandescent"
+      ],
+      [
+        6,
+        2,
+        6,
+        "Deco_Fire"
+      ],
+      [
+        5,
+        1,
+        6,
+        "Rock_Volcanic_Cracked_Incandescent"
+      ],
+      [
+        7,
+        1,
+        6,
+        "Rock_Volcanic_Cracked_Incandescent"
+      ],
+      [
+        5,
+        2,
+        6,
+        "Deco_Fire"
+      ],
+      [
+        7,
+        2,
+        6,
+        "Deco_Fire"
+      ]
+    ]
+  ]
+}

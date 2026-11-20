@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "id": "core_field_lodge",
+  "wing": "bestiary",
+  "order": 50,
+  "arm": "life",
+  "nameLangKey": "aetherhaven_museum.wing.bestiary.name",
+  "prefab": "Museum/Room_Field_Lodge.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "hide_light",
+      "cell": [
+        1,
+        1,
+        2
+      ],
+      "kind": "hide_frame",
+      "facing": "south",
+      "itemId": "Ingredient_Hide_Light"
+    },
+    {
+      "mount": "hide_medium",
+      "cell": [
+        3,
+        1,
+        2
+      ],
+      "kind": "hide_frame",
+      "facing": "south",
+      "itemId": "Ingredient_Hide_Medium"
+    },
+    {
+      "mount": "hide_heavy",
+      "cell": [
+        5,
+        1,
+        2
+      ],
+      "kind": "hide_frame",
+      "facing": "south",
+      "itemId": "Ingredient_Hide_Heavy"
+    },
+    {
+      "mount": "hide_soft",
+      "cell": [
+        7,
+        1,
+        3
+      ],
+      "kind": "hide_frame",
+      "facing": "east",
+      "itemId": "Ingredient_Hide_Soft"
+    },
+    {
+      "mount": "hide_scaled",
+      "cell": [
+        8,
+        1,
+        4
+      ],
+      "kind": "hide_frame",
+      "facing": "east",
+      "itemId": "Ingredient_Hide_Scaled"
+    },
+    {
+      "mount": "hide_dark",
+      "cell": [
+        8,
+        1,
+        8
+      ],
+      "kind": "hide_frame",
+      "facing": "east",
+      "itemId": "Ingredient_Hide_Dark"
+    },
+    {
+      "mount": "hide_storm",
+      "cell": [
+        7,
+        1,
+        9
+      ],
+      "kind": "hide_frame",
+      "facing": "east",
+      "itemId": "Ingredient_Hide_Storm"
+    },
+    {
+      "mount": "hide_prismic",
+      "cell": [
+        5,
+        1,
+        10
+      ],
+      "kind": "hide_frame",
+      "facing": "north",
+      "itemId": "Ingredient_Hide_Prismic"
+    },
+    {
+      "mount": "hide_voidtaken",
+      "cell": [
+        3,
+        1,
+        10
+      ],
+      "kind": "hide_frame",
+      "facing": "north",
+      "itemId": "Ingredient_Voidtaken_Grizzly_Hide"
+    },
+    {
+      "mount": "hide_spare",
+      "cell": [
+        1,
+        1,
+        10
+      ],
+      "kind": "hide_frame",
+      "facing": "north",
+      "seats": 1
+    },
+    {
+      "mount": "jar_bone_fragment",
+      "cell": [
+        10,
+        2,
+        1
+      ],
+      "kind": "bell_jar",
+      "facing": "south",
+      "itemId": "Ingredient_Bone_Fragment"
+    },
+    {
+      "mount": "jar_sac_venom",
+      "cell": [
+        11,
+        2,
+        1
+      ],
+      "kind": "bell_jar",
+      "facing": "south",
+      "itemId": "Ingredient_Sac_Venom"
+    },
+    {
+      "mount": "jar_chitin_sturdy",
+      "cell": [
+        12,
+        2,
+        1
+      ],
+      "kind": "bell_jar",
+      "facing": "south",
+      "itemId": "Ingredient_Chitin_Sturdy"
+    },
+    {
+      "mount": "feather_light",
+      "cell": [
+        10,
+        3,
+        1
+      ],
+      "kind": "shadow_box",
+      "facing": "south",
+      "itemId": "Ingredient_Feathers_Light"
+    },
+    {
+      "mount": "feather_dark",
+      "cell": [
+        11,
+        3,
+        1
+      ],
+      "kind": "shadow_box",
+      "facing": "south",
+      "itemId": "Ingredient_Feathers_Dark"
+    },
+    {
+      "mount": "feather_spare_1",
+      "cell": [
+        12,
+        3,
+        1
+      ],
+      "kind": "shadow_box",
+      "facing": "south",
+      "seats": 1
+    },
+    {
+      "mount": "jar_egg",
+      "cell": [
+        10,
+        2,
+        11
+      ],
+      "kind": "bell_jar",
+      "facing": "north",
+      "itemId": "Food_Egg"
+    },
+    {
+      "mount": "jar_spider_silk",
+      "cell": [
+        11,
+        2,
+        11
+      ],
+      "kind": "bell_jar",
+      "facing": "north",
+      "itemId": "Ingredient_Spider_Silk"
+    },
+    {
+      "mount": "jar_voidheart",
+      "cell": [
+        12,
+        2,
+        11
+      ],
+      "kind": "bell_jar",
+      "facing": "north",
+      "itemId": "Ingredient_Voidheart"
+    },
+    {
+      "mount": "feather_red",
+      "cell": [
+        10,
+        3,
+        11
+      ],
+      "kind": "shadow_box",
+      "facing": "north",
+      "itemId": "Ingredient_Feathers_Red"
+    },
+    {
+      "mount": "feather_blue",
+      "cell": [
+        11,
+        3,
+        11
+      ],
+      "kind": "shadow_box",
+      "facing": "north",
+      "itemId": "Ingredient_Feathers_Blue"
+    },
+    {
+      "mount": "feather_spare_11",
+      "cell": [
+        12,
+        3,
+        11
+      ],
+      "kind": "shadow_box",
+      "facing": "north",
+      "seats": 1
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_field_lodge__hearth",
+    "core_field_lodge__beast"
+  ],
+  "patrons": [
+    [
+      11,
+      1,
+      6
+    ],
+    [
+      9,
+      1,
+      6
+    ],
+    [
+      6,
+      1,
+      4
+    ]
+  ]
+}

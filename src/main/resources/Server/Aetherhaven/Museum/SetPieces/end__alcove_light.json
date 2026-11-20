@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "end__alcove_light",
+  "room": "end",
+  "sticky": true,
+  "when": {
+    "museumFraction": [
+      0.65
+    ]
+  },
+  "writes": [
+    [
+      [
+        3,
+        4,
+        -2,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        4,
+        4,
+        -2,
+        "Deco_Lantern_Ceiling"
+      ]
+    ]
+  ]
+}
