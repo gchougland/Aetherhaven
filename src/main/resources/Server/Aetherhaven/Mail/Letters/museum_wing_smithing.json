@@ -1,0 +1,13 @@
+{
+    "id": "museum_wing_smithing",
+    "sender": "Aetherhaven_Curator",
+    "subjectLangKey": "aetherhaven_mail.letter.museum_wing_smithing.subject",
+    "bodyLangKey": "aetherhaven_mail.letter.museum_wing_smithing.body",
+    "trigger": {
+        "type": "event",
+        "event": "museum.wingCompleted",
+        "match": {
+            "wingId": "smithing"
+        }
+    }
+}

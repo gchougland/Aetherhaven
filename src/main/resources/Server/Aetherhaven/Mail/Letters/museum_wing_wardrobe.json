@@ -1,0 +1,13 @@
+{
+    "id": "museum_wing_wardrobe",
+    "sender": "Aetherhaven_Curator",
+    "subjectLangKey": "aetherhaven_mail.letter.museum_wing_wardrobe.subject",
+    "bodyLangKey": "aetherhaven_mail.letter.museum_wing_wardrobe.body",
+    "trigger": {
+        "type": "event",
+        "event": "museum.wingCompleted",
+        "match": {
+            "wingId": "wardrobe"
+        }
+    }
+}

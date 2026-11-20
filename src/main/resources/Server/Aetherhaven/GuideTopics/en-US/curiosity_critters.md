@@ -35,6 +35,6 @@ The net never catches townsfolk, villagers, guards, tamed animals or the animals
 
 You can set critters free in the wild or inside your own town, but not in someone else's.
 
-## The Vivarium
+## The Glasshouse
 
-The Museum's galleries have a Vivarium wing with a glass tank for every critter. Each empty tank tells you where that creature lives. Hold a critter and use its tank, and it moves in for the whole town to see. Filling the wing earns gold, the Curator's friendship and a few useful materials along the way.
+The Museum's Glasshouse is a garden under glass with a home for every critter. Frogs get a lily pond, mice and rabbits get burrows, the birds get a lawn and the squirrel gets an old oak. Hold a critter, use the Release Gate of its home, and it moves in for the whole town to see. Use a gate or the board beside it with an empty hand to see who lives there and where the missing ones are found. Critters given to the Museum stay for good. Filling the Glasshouse earns gold, the Curator's friendship and a few useful materials along the way.

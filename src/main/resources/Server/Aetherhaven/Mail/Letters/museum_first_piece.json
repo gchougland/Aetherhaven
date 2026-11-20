@@ -1,0 +1,10 @@
+{
+    "id": "museum_first_piece",
+    "sender": "Aetherhaven_Curator",
+    "subjectLangKey": "aetherhaven_mail.letter.museum_first_piece.subject",
+    "bodyLangKey": "aetherhaven_mail.letter.museum_first_piece.body",
+    "trigger": {
+        "type": "event",
+        "event": "museum.donated"
+    }
+}

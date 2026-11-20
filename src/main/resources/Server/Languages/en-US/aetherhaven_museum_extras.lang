@@ -1,0 +1,8 @@
+# Museum 2 extras (m2-extras): taking a piece back from its Placard.
+takeBack.done={item} is back in your pack. Its place waits for it.
+takeBack.owed=Your pack is full. {item} waits for you at the Museum Door.
+takeBack.membersOnly=Only members of this town can take a piece back.
+takeBack.busy=Someone is handling that piece right now. Try again in a moment.
+takeBack.gone=That piece is no longer on show.
+takeBack.forGood=That piece was given for good and stays in the Museum.
+takeBack.noTown=These galleries belong to no town that is loaded.

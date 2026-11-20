@@ -1,0 +1,14 @@
+{
+    "id": "museum_count_3",
+    "sender": "Aetherhaven_Curator",
+    "subjectLangKey": "aetherhaven_mail.letter.museum_count_3.subject",
+    "bodyLangKey": "aetherhaven_mail.letter.museum_count_3.body",
+    "trigger": {
+        "type": "event",
+        "event": "museum.countStep",
+        "match": {
+            "setPiece": "core_count",
+            "stage": "3"
+        }
+    }
+}

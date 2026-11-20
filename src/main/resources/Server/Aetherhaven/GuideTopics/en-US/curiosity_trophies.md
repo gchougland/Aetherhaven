@@ -37,4 +37,4 @@ Each festival gives you one trophy per game year. Come back next year and you ca
 
 Every trophy is a decoration. Place it at home like any other block, and break it to pick it up again. The Wintertide Gift Box even opens, so you can keep small things inside.
 
-If your town has a Museum, the Festival Trophies wing in its galleries has a shelf for each one. Placing them there earns gold and the Curator's thanks, with a larger gift for the full set.
+If your town has a Museum, its Festival Trophies room is a festival green indoors, with the keepsakes shown on garlanded prize tables. Hold a trophy and use its table to put it on show. When a table is full, the lanterns above it are lit. Placing them there earns gold and the Curator's thanks, with a larger gift for the full set.

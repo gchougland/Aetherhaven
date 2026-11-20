@@ -1,0 +1,13 @@
+{
+    "id": "museum_wing_treasures",
+    "sender": "Aetherhaven_Curator",
+    "subjectLangKey": "aetherhaven_mail.letter.museum_wing_treasures.subject",
+    "bodyLangKey": "aetherhaven_mail.letter.museum_wing_treasures.body",
+    "trigger": {
+        "type": "event",
+        "event": "museum.wingCompleted",
+        "match": {
+            "wingId": "treasures"
+        }
+    }
+}

@@ -1,71 +1,128 @@
 ---
 name: The Museum
-description: Walk your town's galleries and put your finds on display
+description: Walk your town's museum and give every find a place made for it
 author: Hexvane
 ---
 
 # The Museum
 
-Your town's Museum is a place you can walk through. Behind its grand door lie the galleries, where every find has its own plinth, case, shelf or tank waiting, each with a brass label. You put the finds there yourself, one by one, and watch the rooms fill up. Everything on show stays there for the whole town, with the name of whoever brought it.
+Your town's Museum is a place you walk through. Behind its door lies a rotunda with three halls, and off the halls a room for every kind of find. Armour is worn by a wooden figure, a sword hangs on a mount shaped for it, fish swim in tanks, critters roam a garden under glass, ores sit in the rock and flowers grow in soil.
+
+Every place stands ready and empty from your first visit, so the rooms themselves show what is still missing. What you place stays on show for the whole town, with the name of whoever brought it.
 
 ## Getting in
 
-Your town needs a finished Museum building first. Use the Museum's grand door to step into the galleries.
+Your town needs a finished Museum building first. Use the Museum Door to step inside. Every town has a museum of its own.
 
-To leave, use the door behind you in the rotunda. You come back out right where you went in.
+To leave, use the Museum Door in the rotunda. You come back out right where you went in.
 
 ## The rotunda
 
-You arrive in the rotunda, the round hall at the heart of the galleries. Here you will find:
+You arrive in the rotunda, the round hall at the heart of the museum. Here you will find:
 
-- The door back out.
-- The Curator's ledger on its lectern.
-- The donation crate.
-- A large empty dais in the middle. The Curator has plans for it.
+- The Museum Door back to town.
+- The **Prep Desk**, for a whole pack of finds at once.
+- The **Collector's Ledger** on its lectern.
+- The **Directory Stand**, with a floor plan of every room.
+- The **Count Plaque**, which shows how much of the collection is on show.
+- The great fossil on its dais. It grows as the collection grows.
 
-A hall leads on from the rotunda. The first room off it is the Relics of Orbis wing, with a plinth for every relic.
+A line at the top of your screen shows how much of the museum is on show, and inside a room, how much of that room.
+
+Three halls lead from the rotunda. The Directory marks them Life, Arms and Town.
+
+## Life rooms
+
+- **The Glasshouse**. Critters live in pens and on the lawn of a garden under glass, round a great oak.
+- **Aquarium: Rivers and Lakes**. River fish swim in stepped tanks, the crab and lobster walk the sand of the tide pool, a great Snapjaw is mounted on its board and shells lie on a tray of sand.
+- **Aquarium: Reef and Deep**. Walk through the reef between two tanks, past jellies in glass columns, into the dark where the deep sea creatures live and the whale and hammerhead hang from their hoists.
+- **The Garden Court**. Every flower and mushroom grows in its own bed round a fountain, and fruit lies in trugs.
+- **Bestiary**. A hunter's lodge with hides laced on frames, feathers pinned in boxes and small finds under glass bell jars.
+- **Minerals and Gems**. A mine gallery. Each ore becomes part of the rock wall in its Seam Frame, crystals sit in split geodes and gems lie in the assayer's tray.
+
+## Arms rooms
+
+- **The Forge Line** and **The High Forge**. Seven metal bays, from wood, copper and iron to thorium, cobalt, adamantite and mithril. In each bay a wooden figure wears that metal's armour, and its sword, shield and other arms rest on mounts made for them.
+- **Arms of the Peoples**. A practice salle with axes and maces on scarred posts and long blades on their rests, then a trophy of arms for each people you have fought.
+- **Relics of Orbis**. A dig, where each relic stands brushed out in its own pegged square.
+- **The Forge**. Bars cool in moulds, tools hang in their painted outlines and a blade lies on the anvil. The forge glows brighter as the room fills.
+
+## Town rooms
+
+- **The Town Kitchen**. A long table laid dish by dish, with bread and cheese on the dresser.
+- **Festival Trophies**. A festival green indoors, with the keepsakes on garlanded prize tables.
+- **The Founder's Study**. Tickets and keepsakes on the mantel, small treasures on the desk and larger ones standing on rugs.
+- **The Reading Room**. Notes and books on their shelves and lecterns.
+- **The Receiving Room**. Opened packing crates for anything that has no room of its own.
+
+Rooms added by other mods join the halls too, each with its own sign.
 
 ## Placing a find
 
 1. Hold the find in your hand.
-2. Walk up to the display kept for it.
-3. Use the display. The find leaves your pack and appears on the display with a little sparkle.
+2. Walk up to the place made for it.
+3. Use the place. The find leaves your hand and appears with a sparkle and a sound, and a line tells you it is now on show.
 
-Not sure which display is which? Use an empty one without its find to learn what it is kept for and where such a thing is found. Use a filled display to read what it is, who gave it and when.
+Armour goes on the figure in its bay. Use the figure's dais or the plaque in front of the bay, and the figure puts the piece on. With its last piece the figure changes its pose.
 
-## The donation crate
+If you hold something that belongs somewhere else, a line says so and it stays in your hand. The museum only ever takes one of each find.
 
-Back from a long trip with a full pack? Use the donation crate in the rotunda. It takes everything you carry that the Museum still lacks and sets each piece on its own display.
+## Fish and critters
 
-The crate only takes what has an empty display waiting for it, and never takes a second copy of anything already on show, so your spares stay in your pack.
+Living things share a home. Every tank has a **Keeper's Hatch** on its rim and every pen in the Glasshouse has a **Release Gate**. Hold a fish or critter that lives there and use the hatch or gate. In it goes with a splash or a scatter of leaves. The board beside it inks a card for each new resident.
 
-## The ledger
+Residents stay for good.
 
-The ledger lists every wing of the Museum and what is still missing from each one, with a hint for every find and the name of whoever gave each piece already on show. Read it on its lectern in the rotunda, or ask the Curator to view the collection.
+## The Placard
 
-The ledger is only for reading. Finds are always placed in the galleries themselves.
+Use any place with an empty hand to read its **Placard**. An empty place tells you what belongs there and where such a thing is found. A filled one tells you what it is, who gave it and when. A set shows how many of its pieces are on show and what it pays when it is whole.
 
-## Wings
+## Taking a piece back
 
-Each wing gathers one kind of find, such as relics from dig spots, critters, fish, minerals and gems, flowers, hides and feathers, festival keepsakes, or the treasures of your own town. The ledger shows them all.
+Changed your mind? Use the place with an empty hand and choose **Take back** on its Placard. You get the very piece you gave, and its place waits for it again. Rewards already paid stay paid. Only living residents stay for good.
+
+## The Prep Desk
+
+Back from a long trip with a full pack? Use the Prep Desk in the rotunda. It takes everything you carry that the museum still lacks and carries each piece to its own place. A report then lists what went where, room by room, with a button to walk straight there.
+
+The desk never takes a second copy of anything already on show, so your spares stay in your pack.
+
+## The Collector's Ledger and the Directory
+
+The **Collector's Ledger** lists every wing, what is still missing from each one with a hint for every find, and the newest arrivals. Read it at its lectern or the Count Plaque, or ask the Curator in town to view the collection. The first reward your town earns comes with a **Pocket Collector's Ledger**, so you can read it anywhere.
+
+The **Directory Stand** shows the floor plan of the whole museum. Choose a room and you can walk straight to its doorway. Inside the museum the Ledger can take you to a room as well.
+
+## The Count
+
+The Count is how much of the whole collection is on show. As it climbs, the museum changes:
+
+- At nearly one piece in every twelve, the great fossil gains its hips and legs and a ring of lanterns is lit around it.
+- At a fifth, red velvet drapes hang in the rotunda.
+- At a little over a third, the fossil gains its spine and ribs.
+- At nearly two thirds, it gains its neck and tail, and the founder's alcoves at the ends of the halls are lit.
+- When every piece is on show, the fossil is whole and the great chandelier in the rotunda is lit.
+
+The Count Plaque changes at every step, and the Curator writes to you each time.
+
+The rooms grow too. Tanks dress themselves as residents arrive, lamps come on as rooms fill, and every wing's sign gains a rosette at half and a full rosette when it is complete.
 
 ## Rewards
 
-Every wing has a few rewards. Each one is reached at a number of exhibits, and the last one is for finishing the wing.
-
+- Every wing pays a few rewards as it fills, the last one for finishing it.
+- Every set, such as a metal bay, a people's trophy, a tank or a season's table, pays once when it is whole. A whole metal bay seals its plaque, and six of the seven bays also light a lamp.
 - The person whose find reaches a reward receives it at once: gold coins and sometimes items.
-- If your pack is full, the reward waits. Make room, then ask the Curator in town to view the collection and collect it there.
-- Each reward is given once per town.
-- If your town has a Curator, rewards also improve your friendship with them.
+- If your pack is full, a wing's reward waits. Make room, then ask the Curator in town to view the collection and collect it there.
+- Each reward is given once per town, and rewards also improve your friendship with the Curator.
 
-When a wing is finished, the town log records who completed it.
+When a wing is complete its banners unfurl, and the town log records who completed it.
 
 ## Visitors
 
-Anyone may walk the galleries and read the ledger, members and visitors alike. Only members of the town can place finds, use the donation crate or collect rewards.
+Anyone who can enter may walk the museum and read the Placards, the Ledger and the Directory. Only members of the town can place finds, use the Prep Desk, take a piece back or collect rewards.
 
 ## Tips
 
-- Carry one spare of anything unusual. The Museum only ever takes one of each.
+- Carry one spare of anything unusual. The museum only ever takes one of each.
 - Every member of the town shares the same collection.
-- Festival tickets and small prizes belong in Town Treasures, so keep one from each season. Festival keepsakes have a wing of their own.
+- If a mod that added exhibits is removed, its pieces wait safely in storage and come back when the mod returns.

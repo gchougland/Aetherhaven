@@ -216,6 +216,22 @@
           "next": "how_more"
         },
         {
+          "text": "aetherhaven_curator.how.rooms",
+          "next": "how_rooms"
+        },
+        {
+          "text": "aetherhaven_curator.how.living",
+          "next": "how_living"
+        },
+        {
+          "text": "aetherhaven_curator.how.grow",
+          "next": "how_grow"
+        },
+        {
+          "text": "aetherhaven_curator.how.back",
+          "next": "how_back"
+        },
+        {
           "text": "aetherhaven_curator.back",
           "next": "main_hub"
         }
@@ -228,7 +244,51 @@
       "choices": [
         {
           "text": "aetherhaven_curator.back",
-          "next": "main_hub"
+          "next": "how"
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "how_rooms": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_curator.how.rooms.body",
+      "choices": [
+        {
+          "text": "aetherhaven_curator.back",
+          "next": "how"
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "how_living": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_curator.how.living.body",
+      "choices": [
+        {
+          "text": "aetherhaven_curator.back",
+          "next": "how"
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "how_grow": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_curator.how.grow.body",
+      "choices": [
+        {
+          "text": "aetherhaven_curator.back",
+          "next": "how"
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "how_back": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_curator.how.back.body",
+      "choices": [
+        {
+          "text": "aetherhaven_curator.back",
+          "next": "how"
         }
       ],
       "speechClip": "Talk"

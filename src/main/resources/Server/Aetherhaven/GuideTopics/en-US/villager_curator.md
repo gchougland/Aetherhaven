@@ -5,9 +5,9 @@ author: Hexvane
 npcRoleId: Aetherhaven_Curator
 ---
 
-**Professor Hobart Quillfeather** becomes available at the Inn at **Town Level 3**. Build his **Museum** to give the town galleries for its finds.
+**Professor Hobart Quillfeather** becomes available at the Inn at **Town Level 3**. Build his **Museum** to give the town a museum you can walk through, with a room for every kind of find.
 
-Open **Museum** under Curiosities for the galleries, placing finds on display and the rewards.
+Open **Museum** under Curiosities for the rooms, placing finds and the rewards.
 
 ### Recruiting Hobart
 
@@ -18,14 +18,16 @@ Open **Museum** under Curiosities for the galleries, placing finds on display an
 
 ### The collection
 
-Hobart has laid out galleries behind the Museum's grand door, with a labelled plinth, case, shelf or tank waiting for every find. Carry a find inside and place it on its display yourself, or use the donation crate in the rotunda to place everything in your pack at once.
+Behind the Museum Door Hobart has laid out a rotunda and three halls, with a place made for every find. Armour goes on a figure in its metal bay, weapons on their mounts, fish into the tanks through the Keeper's Hatch, critters into the Glasshouse through a Release Gate, ores into the rock and flowers into their beds. Carry a find inside and place it yourself, or use the **Prep Desk** in the rotunda to place everything in your pack at once.
 
-Talk to Hobart and choose **View the collection** to read his ledger. It lists every wing of the Museum and what is still missing from each one.
+Talk to Hobart and choose **View the collection** to read his Collector's Ledger. It lists every wing of the Museum and what is still missing from each one.
 
-Choose **How does the museum work?** for a reminder.
+Choose **How does the museum work?** for a reminder. He will also tell you about the halls, about fish and critters, about what changes as the museum fills and about taking a piece back.
+
+Hobart writes to you as the collection grows, and again whenever a wing is complete.
 
 ### Friendship
 
 Hobart shares gifts from his own shelves at 25, 50 and 75 reputation. The first is a stack of spare books. Later gifts are emeralds and diamonds from his old digs.
 
-He loves books, scrolls, maps and gems. He dislikes rubbish, cobwebs and anything that might knock over a plinth.
+He loves books, scrolls, maps and gems. He dislikes rubbish, cobwebs and anything that might knock over an exhibit.
