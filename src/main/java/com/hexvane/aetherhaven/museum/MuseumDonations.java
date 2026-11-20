@@ -348,6 +348,8 @@ public final class MuseumDonations {
                 }
             }
             donor.cheer();
+            // The fossil on the dais and the wing banners follow the collection: let them catch up.
+            MuseumFixtures.afterDonation(room, recorded.completed());
         }
         if (donated.isEmpty()) {
             donor.tell(Message.translation(LANG + "display.busy").param("item", Message.translation(itemNameKey(recorded.refused().getFirst().slot().itemId()))));

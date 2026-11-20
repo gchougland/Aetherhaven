@@ -216,6 +216,7 @@ public final class MuseumInteriorService {
         return ready
             .thenCompose(ignored -> shownKeys(home, townId))
             .thenCompose(shown -> MuseumDisplayService.reconcile(interior, layout.slots(), slot -> shown.contains(slot.key()), true))
+            .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored -> result))
             .thenApply(result -> {
                 if (result.spawned() > 0 || result.removed() > 0) {
                     LOG.atInfo().log("Museum interior %s: %s displays spawned, %s removed, %s kept", interior.getName(), result.spawned(), result.removed(), result.kept());
@@ -229,7 +230,8 @@ public final class MuseumInteriorService {
     public static CompletableFuture<MuseumDisplayService.Result> reconcile(@Nonnull World home, @Nonnull World interior, @Nonnull UUID townId) {
         MuseumInteriorLayout layout = MuseumInteriorLayout.current();
         return shownKeys(home, townId)
-            .thenCompose(shown -> MuseumDisplayService.reconcile(interior, layout.slots(), slot -> shown.contains(slot.key()), true));
+            .thenCompose(shown -> MuseumDisplayService.reconcile(interior, layout.slots(), slot -> shown.contains(slot.key()), true))
+            .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored -> result));
     }
 
     private record Paste(MuseumInteriorLayout.Module module, IPrefabBuffer prefab, ConstructionPrefabSequence sequence,
