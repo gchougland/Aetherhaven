@@ -33,4 +33,36 @@ public final class MuseumSettings {
     public static int maxLiveCreatures() {
         return 48;
     }
+
+    /**
+     * {@code museum.wantedBountyGold} (m2-fix-give, decision D5): gold coins paid once for placing the week's Wanted
+     * piece. Change the number here; 0 pays no coins.
+     */
+    public static final String WANTED_BOUNTY_GOLD = "museum.wantedBountyGold";
+    /**
+     * {@code museum.wantedBountyFriendship} (decision D5): the Curator's friendship paid once for the Wanted piece.
+     * -1 (the default) means "the friendship of that wing's first reward step"; any other number is used as it is.
+     */
+    public static final String WANTED_BOUNTY_FRIENDSHIP = "museum.wantedBountyFriendship";
+    static final int DEFAULT_WANTED_BOUNTY_GOLD = 10;
+    static final int DEFAULT_WANTED_BOUNTY_FRIENDSHIP = -1;
+
+    public static int wantedBountyGold() {
+        return Math.max(0, DEFAULT_WANTED_BOUNTY_GOLD);
+    }
+
+    /** The Wanted bounty's friendship for a piece of this wing (see {@link #WANTED_BOUNTY_FRIENDSHIP}). */
+    public static int wantedBountyFriendship(@javax.annotation.Nonnull MuseumWing wing) {
+        int set = DEFAULT_WANTED_BOUNTY_FRIENDSHIP;
+        if (set >= 0) {
+            return set;
+        }
+        MuseumWing.Reward first = null;
+        for (MuseumWing.Reward reward : wing.rewards()) {
+            if (first == null || reward.paidStep() < first.paidStep()) {
+                first = reward;
+            }
+        }
+        return first == null ? 0 : Math.max(0, first.curatorReputation());
+    }
 }

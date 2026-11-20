@@ -225,19 +225,19 @@
       "x": 6,
       "y": 0,
       "z": 2,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 7,
       "y": 0,
       "z": 2,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 8,
       "y": 0,
       "z": 2,
-      "name": "Rock_Marble_Brick"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 9,
@@ -315,19 +315,19 @@
       "x": 6,
       "y": 0,
       "z": 3,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 7,
       "y": 0,
       "z": 3,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 8,
       "y": 0,
       "z": 3,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Soil_Clay_Brick"
     },
     {
       "x": 9,
@@ -471,13 +471,13 @@
       "x": 2,
       "y": 0,
       "z": 5,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Slate_Brick"
     },
     {
       "x": 3,
       "y": 0,
       "z": 5,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Slate_Brick"
     },
     {
       "x": 4,
@@ -561,13 +561,13 @@
       "x": 2,
       "y": 0,
       "z": 6,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Slate_Brick"
     },
     {
       "x": 3,
       "y": 0,
       "z": 6,
-      "name": "Rock_Marble_Brick"
+      "name": "Rock_Slate_Brick"
     },
     {
       "x": 4,
@@ -651,13 +651,13 @@
       "x": 2,
       "y": 0,
       "z": 7,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Slate_Brick"
     },
     {
       "x": 3,
       "y": 0,
       "z": 7,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Slate_Brick"
     },
     {
       "x": 4,
@@ -855,19 +855,19 @@
       "x": 6,
       "y": 0,
       "z": 9,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Magma_Cooled_Brick"
     },
     {
       "x": 7,
       "y": 0,
       "z": 9,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Magma_Cooled_Brick"
     },
     {
       "x": 8,
       "y": 0,
       "z": 9,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Magma_Cooled_Brick"
     },
     {
       "x": 9,
@@ -945,19 +945,19 @@
       "x": 6,
       "y": 0,
       "z": 10,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Magma_Cooled_Brick"
     },
     {
       "x": 7,
       "y": 0,
       "z": 10,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Magma_Cooled_Brick"
     },
     {
       "x": 8,
       "y": 0,
       "z": 10,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Magma_Cooled_Brick"
     },
     {
       "x": 9,
@@ -1276,27 +1276,6 @@
       "y": 1,
       "z": 1,
       "name": "Soil_Clay_Brick"
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "z": 1,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "z": 1,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
-    },
-    {
-      "x": 10,
-      "y": 1,
-      "z": 1,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
     },
     {
       "x": 11,
@@ -1329,22 +1308,10 @@
       "name": "Rock_Slate_Brick"
     },
     {
-      "x": 6,
-      "y": 1,
-      "z": 2,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
       "x": 7,
       "y": 1,
       "z": 2,
       "name": "Aetherhaven_Museum_Figure_Dais"
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "z": 2,
-      "name": "Rock_Marble_Brick_Smooth_Half"
     },
     {
       "x": 14,
@@ -1359,29 +1326,10 @@
       "name": "Wood_Blackwood_Decorative"
     },
     {
-      "x": 1,
-      "y": 1,
-      "z": 3,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "z": 3,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
       "x": 7,
       "y": 1,
       "z": 3,
       "name": "Aetherhaven_Museum_Set_Plaque"
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "z": 3,
-      "name": "Rock_Marble_Brick_Smooth_Half"
     },
     {
       "x": 14,
@@ -1408,48 +1356,16 @@
       "name": "Cloth_Block_Wool_Red"
     },
     {
-      "x": 2,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Marble_Brick_Smooth_Half",
-      "rotation": 8
-    },
-    {
       "x": 6,
       "y": 1,
       "z": 5,
       "name": "Rock_Marble_Brick_Pillar_Base"
     },
     {
-      "x": 7,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
       "x": 8,
       "y": 1,
       "z": 5,
       "name": "Rock_Marble_Brick_Pillar_Base"
-    },
-    {
-      "x": 9,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Marble_Brick_Smooth_Half",
-      "rotation": 8
     },
     {
       "x": 0,
@@ -1472,23 +1388,11 @@
       "rotation": 1
     },
     {
-      "x": 6,
-      "y": 1,
-      "z": 6,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
       "x": 7,
       "y": 1,
       "z": 6,
       "name": "Aetherhaven_Museum_Figure_Dais",
       "rotation": 1
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "z": 6,
-      "name": "Rock_Marble_Brick_Smooth_Half"
     },
     {
       "x": 9,
@@ -1504,48 +1408,16 @@
       "name": "Cloth_Block_Wool_Red"
     },
     {
-      "x": 2,
-      "y": 1,
-      "z": 7,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "z": 7,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "z": 7,
-      "name": "Rock_Marble_Brick_Smooth_Half",
-      "rotation": 8
-    },
-    {
       "x": 6,
       "y": 1,
       "z": 7,
       "name": "Rock_Marble_Brick_Pillar_Base"
     },
     {
-      "x": 7,
-      "y": 1,
-      "z": 7,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
       "x": 8,
       "y": 1,
       "z": 7,
       "name": "Rock_Marble_Brick_Pillar_Base"
-    },
-    {
-      "x": 9,
-      "y": 1,
-      "z": 7,
-      "name": "Rock_Marble_Brick_Smooth_Half",
-      "rotation": 8
     },
     {
       "x": 0,
@@ -1573,30 +1445,11 @@
       "name": "Wood_Blackwood_Decorative"
     },
     {
-      "x": 1,
-      "y": 1,
-      "z": 9,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "z": 9,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
       "x": 7,
       "y": 1,
       "z": 9,
       "name": "Aetherhaven_Museum_Set_Plaque",
       "rotation": 2
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "z": 9,
-      "name": "Rock_Marble_Brick_Smooth_Half"
     },
     {
       "x": 14,
@@ -1617,23 +1470,11 @@
       "name": "Rock_Slate_Brick"
     },
     {
-      "x": 6,
-      "y": 1,
-      "z": 10,
-      "name": "Rock_Marble_Brick_Smooth_Half"
-    },
-    {
       "x": 7,
       "y": 1,
       "z": 10,
       "name": "Aetherhaven_Museum_Figure_Dais",
       "rotation": 2
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "z": 10,
-      "name": "Rock_Marble_Brick_Smooth_Half"
     },
     {
       "x": 14,
@@ -1652,20 +1493,6 @@
       "y": 1,
       "z": 11,
       "name": "Rock_Magma_Cooled_Brick"
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "z": 11,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
-    },
-    {
-      "x": 9,
-      "y": 1,
-      "z": 11,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
     },
     {
       "x": 10,
@@ -1897,13 +1724,6 @@
       "name": "Aetherhaven_Museum_Sword_Hanger"
     },
     {
-      "x": 9,
-      "y": 2,
-      "z": 1,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
-    },
-    {
       "x": 10,
       "y": 2,
       "z": 1,
@@ -1976,13 +1796,6 @@
       "y": 2,
       "z": 4,
       "name": "Rock_Marble_Brick_Smooth"
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "z": 4,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
     },
     {
       "x": 14,
@@ -2142,13 +1955,6 @@
       "z": 11,
       "name": "Aetherhaven_Museum_Haft_Cradle",
       "rotation": 2
-    },
-    {
-      "x": 5,
-      "y": 2,
-      "z": 11,
-      "name": "Wood_Blackwood_Planks_Half",
-      "rotation": 8
     },
     {
       "x": 9,

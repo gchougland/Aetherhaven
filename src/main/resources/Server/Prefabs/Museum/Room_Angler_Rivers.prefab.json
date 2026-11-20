@@ -1296,6 +1296,18 @@
       "name": "Rock_Stone_Cobble_Mossy"
     },
     {
+      "x": 6,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Base"
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Base"
+    },
+    {
       "x": 12,
       "y": 1,
       "z": 1,
@@ -1586,12 +1598,6 @@
       "name": "Aetherhaven_Museum_Tank_Glass"
     },
     {
-      "x": 10,
-      "y": 1,
-      "z": 8,
-      "name": "Rock_Stone_Cobble_Mossy"
-    },
-    {
       "x": 12,
       "y": 1,
       "z": 8,
@@ -1708,6 +1714,12 @@
       "y": 1,
       "z": 11,
       "name": "Rock_Stone_Cobble"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Pillar_Base"
     },
     {
       "x": 8,
@@ -1950,12 +1962,24 @@
       "name": "Aetherhaven_Museum_Resident_Board"
     },
     {
+      "x": 6,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
+    },
+    {
       "x": 7,
       "y": 2,
       "z": 1,
       "name": "Aetherhaven_Museum_Resident_Board"
     },
     {
+      "x": 10,
+      "y": 2,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
+    },
+    {
       "x": 14,
       "y": 2,
       "z": 1,
@@ -2091,6 +2115,12 @@
       "rotation": 2
     },
     {
+      "x": 10,
+      "y": 2,
+      "z": 4,
+      "name": "Rock_Stone_Mossy"
+    },
+    {
       "x": 14,
       "y": 2,
       "z": 4,
@@ -2118,8 +2148,8 @@
       "x": 10,
       "y": 2,
       "z": 5,
-      "name": "Plant_Moss_Short_Green",
-      "support": 15
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
     },
     {
       "x": 0,
@@ -2138,6 +2168,13 @@
       "y": 2,
       "z": 6,
       "name": "Rock_Stone_Cobble_Mossy"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 6,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
     },
     {
       "x": 0,
@@ -2161,8 +2198,8 @@
       "x": 10,
       "y": 2,
       "z": 7,
-      "name": "Plant_Moss_Short_Green",
-      "support": 15
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
     },
     {
       "x": 0,
@@ -2317,6 +2354,12 @@
       "z": 11,
       "name": "Aetherhaven_Museum_Resident_Board",
       "rotation": 2
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
     },
     {
       "x": 10,
@@ -2539,11 +2582,23 @@
       "filler": 1024
     },
     {
+      "x": 6,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
+    },
+    {
       "x": 7,
       "y": 3,
       "z": 1,
       "name": "Aetherhaven_Museum_Resident_Board",
       "filler": 1024
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
     },
     {
       "x": 14,
@@ -2632,6 +2687,12 @@
       "y": 3,
       "z": 5,
       "name": "Rock_Stone_Cobble_Mossy"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 5,
+      "name": "Rock_Stone_Mossy"
     },
     {
       "x": 0,
@@ -2692,6 +2753,13 @@
       "rotation": 2
     },
     {
+      "x": 3,
+      "y": 3,
+      "z": 8,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2
+    },
+    {
       "x": 13,
       "y": 3,
       "z": 8,
@@ -2764,6 +2832,12 @@
       "filler": 1024
     },
     {
+      "x": 6,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
+    },
+    {
       "x": 10,
       "y": 3,
       "z": 11,
@@ -2969,6 +3043,18 @@
       "z": 1,
       "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 1
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
     },
     {
       "x": 13,
@@ -3081,6 +3167,12 @@
       "y": 4,
       "z": 5,
       "name": "Rock_Stone_Mossy"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 5,
+      "name": "Rock_Stone_Cobble_Mossy"
     },
     {
       "x": 13,
@@ -3228,6 +3320,12 @@
       "support": 15
     },
     {
+      "x": 6,
+      "y": 4,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
+    },
+    {
       "x": 14,
       "y": 4,
       "z": 11,
@@ -3418,6 +3516,18 @@
       "y": 5,
       "z": 1,
       "name": "Rock_Stone_Cobble_Mossy"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
+    },
+    {
+      "x": 10,
+      "y": 5,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
     },
     {
       "x": 14,
@@ -3592,6 +3702,12 @@
       "name": "Plant_Reeds_Wet",
       "support": 15,
       "filler": 1024
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Pillar_Middle"
     },
     {
       "x": 14,

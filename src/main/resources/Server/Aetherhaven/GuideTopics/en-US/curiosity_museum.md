@@ -12,7 +12,7 @@ Every place stands ready and empty from your first visit, so the rooms themselve
 
 ## Getting in
 
-Your town needs a finished Museum building first. Use the Museum Door to step inside. Every town has a museum of its own.
+Your town needs a finished Museum building first. Use the Museum Door to step inside. The Door only opens where it stands inside the borders of a town with a finished Museum, and it always leads to that town's own museum.
 
 To leave, use the Museum Door in the rotunda. You come back out right where you went in.
 
@@ -71,7 +71,7 @@ If you hold something that belongs somewhere else, a line says so and it stays i
 
 Living things share a home. Every tank has a **Keeper's Hatch** on its rim and every pen in the Glasshouse has a **Release Gate**. Hold a fish or critter that lives there and use the hatch or gate. In it goes with a splash or a scatter of leaves. The board beside it inks a card for each new resident.
 
-Residents stay for good.
+A resident can be taken back from its card on the board, like any other piece.
 
 ## The Placard
 
@@ -79,17 +79,21 @@ Use any place with an empty hand to read its **Placard**. An empty place tells y
 
 ## Taking a piece back
 
-Changed your mind? Use the place with an empty hand and choose **Take back** on its Placard. You get the very piece you gave, and its place waits for it again. Rewards already paid stay paid. Only living residents stay for good.
+Changed your mind? Use the place with an empty hand and choose **Take back** on its Placard. You get the very piece you gave, and its place waits for it again. Rewards already paid stay paid. Living residents go back the same way.
 
 ## The Prep Desk
 
-Back from a long trip with a full pack? Use the Prep Desk in the rotunda. It takes everything you carry that the museum still lacks and carries each piece to its own place. A report then lists what went where, room by room, with a button to walk straight there.
+Back from a long trip with a full pack? Use the Prep Desk in the rotunda. It takes everything in your pack that the museum still lacks and carries each piece to its own place. A report then lists what went where, room by room, with a button to walk straight there.
 
-The desk never takes a second copy of anything already on show, so your spares stay in your pack.
+The desk never takes what you are wearing or what is on your hotbar, and never a second copy of anything already on show, so your spares stay in your pack.
 
 ## The Collector's Ledger and the Directory
 
 The **Collector's Ledger** lists every wing, what is still missing from each one with a hint for every find, and the newest arrivals. Read it at its lectern or the Count Plaque, or ask the Curator in town to view the collection. The first reward your town earns comes with a **Pocket Collector's Ledger**, so you can read it anywhere.
+
+Each week the Ledger names one **wanted** piece. Place it that week and the Curator pays a bounty, and the thanks for any reward it reaches are doubled. A piece pays its bounty only once.
+
+When you hold a find, its empty place glints so you can spot it, and a newly placed piece glints for a while too.
 
 The **Directory Stand** shows the floor plan of the whole museum. Choose a room and you can walk straight to its doorway. Inside the museum the Ledger can take you to a room as well.
 
@@ -119,7 +123,7 @@ When a wing is complete its banners unfurl, and the town log records who complet
 
 ## Visitors
 
-Anyone who can enter may walk the museum and read the Placards, the Ledger and the Directory. Only members of the town can place finds, use the Prep Desk, take a piece back or collect rewards.
+Anyone who can enter may walk the museum and read the Placards, the Ledger and the Directory. Only members of the town can place finds, use the Prep Desk, take a piece back or collect rewards. Visitors may sit, but they cannot switch the lights. Nobody can pour or scoop water inside, and no resident can be caught in a crate.
 
 ## Tips
 

@@ -506,25 +506,25 @@
       "x": 6,
       "y": 0,
       "z": 5,
-      "name": "Soil_Grass"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 7,
       "y": 0,
       "z": 5,
-      "name": "Soil_Grass"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 8,
       "y": 0,
       "z": 5,
-      "name": "Soil_Grass"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 9,
       "y": 0,
       "z": 5,
-      "name": "Soil_Grass"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 10,
@@ -602,13 +602,13 @@
       "x": 7,
       "y": 0,
       "z": 6,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Soil_Grass"
     },
     {
       "x": 8,
       "y": 0,
       "z": 6,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Soil_Grass"
     },
     {
       "x": 9,
@@ -1522,6 +1522,13 @@
       "support": 15
     },
     {
+      "x": 7,
+      "y": 1,
+      "z": 6,
+      "name": "Wood_Oak_Trunk",
+      "support": 15
+    },
+    {
       "x": 0,
       "y": 1,
       "z": 7,
@@ -1566,7 +1573,7 @@
       "x": 6,
       "y": 1,
       "z": 7,
-      "name": "Wood_Oak_Roots",
+      "name": "Wood_Oak_Trunk",
       "support": 15
     },
     {
@@ -2181,6 +2188,13 @@
       "name": "Rock_Slate_Brick_Smooth"
     },
     {
+      "x": 7,
+      "y": 2,
+      "z": 6,
+      "name": "Wood_Oak_Trunk",
+      "support": 15
+    },
+    {
       "x": 0,
       "y": 2,
       "z": 7,
@@ -2230,7 +2244,8 @@
       "x": 6,
       "y": 2,
       "z": 7,
-      "name": "Wood_Darkwood_Beam"
+      "name": "Wood_Oak_Trunk",
+      "support": 15
     },
     {
       "x": 7,
@@ -2630,13 +2645,6 @@
       "support": 15
     },
     {
-      "x": 12,
-      "y": 3,
-      "z": 3,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
       "x": 14,
       "y": 3,
       "z": 3,
@@ -2647,13 +2655,6 @@
       "y": 3,
       "z": 4,
       "name": "Plant_Moss_Block_Green_Dark"
-    },
-    {
-      "x": 9,
-      "y": 3,
-      "z": 4,
-      "name": "Deco_Lantern",
-      "support": 15
     },
     {
       "x": 13,
@@ -2676,17 +2677,17 @@
       "name": "Plant_Moss_Block_Green_Dark"
     },
     {
-      "x": 5,
-      "y": 3,
-      "z": 5,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
       "x": 0,
       "y": 3,
       "z": 6,
       "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 6,
+      "name": "Wood_Oak_Trunk",
+      "support": 15
     },
     {
       "x": 0,
@@ -2698,7 +2699,7 @@
       "x": 6,
       "y": 3,
       "z": 7,
-      "name": "Deco_Lantern",
+      "name": "Wood_Oak_Trunk",
       "support": 15
     },
     {
@@ -2733,13 +2734,6 @@
       "y": 3,
       "z": 9,
       "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 9,
-      "y": 3,
-      "z": 9,
-      "name": "Deco_Lantern",
-      "support": 15
     },
     {
       "x": 14,
@@ -3073,6 +3067,20 @@
       "y": 4,
       "z": 6,
       "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 6,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 6,
+      "name": "Wood_Oak_Trunk",
+      "support": 15
     },
     {
       "x": 13,
@@ -3532,6 +3540,13 @@
       "support": 15
     },
     {
+      "x": 9,
+      "y": 5,
+      "z": 4,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
       "x": 14,
       "y": 5,
       "z": 4,
@@ -3549,6 +3564,13 @@
       "z": 5,
       "name": "Plant_Vine_Wall",
       "rotation": 1,
+      "support": 15
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 5,
+      "name": "Deco_Lantern_Ceiling",
       "support": 15
     },
     {
@@ -3769,6 +3791,13 @@
       "y": 5,
       "z": 9,
       "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": 9,
+      "name": "Deco_Lantern_Ceiling",
       "support": 15
     },
     {
@@ -4193,6 +4222,13 @@
       "y": 6,
       "z": 5,
       "name": "Plant_Leaves_Oak",
+      "support": 15
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 5,
+      "name": "Deco_Lantern_Ceiling",
       "support": 15
     },
     {

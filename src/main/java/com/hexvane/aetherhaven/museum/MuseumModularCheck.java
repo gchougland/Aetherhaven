@@ -515,12 +515,22 @@ public final class MuseumModularCheck extends AbstractAsyncCommand {
                 first[0] = before.plan().signature();
                 town[0] = fixtureTown(home, plugin, null, 6656, facts);
                 name[0] = MuseumInteriorService.worldName(town[0]);
+                // m2-fix-packs review: the three exhibits of the Field Lodge's beast, so its still stands under the hub
+                // plan and the swap shows whether the one left at the hub's point is removed.
+                TownRecord fixture = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(town[0]);
+                for (String item : List.of("Ingredient_Hide_Heavy", "Ingredient_Hide_Medium", "Ingredient_Bone_Fragment")) {
+                    fixture.getMuseum().wing("bestiary").donated().putIfAbsent(item, new TownMuseum.Donation("SwapCheck", null, 1L, null));
+                }
                 return town[0];
             }, home)
                 .thenCompose(townId -> openAndRead(home, townId, facts))
                 .thenCompose(found -> {
                     failures[0] += found;
                     facts.add("FIRST PLAN hub " + first[0] + " built and read back with " + found + " problems");
+                    MuseumPlanGenerator.Generated hubNow = MuseumPlanGenerator.generated();
+                    return specimenStills("under the hub", name[0], hubNow.plan(), facts, failures);
+                })
+                .thenCompose(ignored -> {
                     MuseumInteriorLifecycle.setIdleSecondsForCheck(5);
                     return until(() -> Universe.get().getWorld(name[0]) == null, System.currentTimeMillis() + 120000);
                 })
@@ -545,7 +555,7 @@ public final class MuseumModularCheck extends AbstractAsyncCommand {
                         facts.add("WOKEN " + (right ? "from disk and rebuilt: " : "NOT AS EXPECTED: ") + report);
                         facts.addAll(second);
                         return null;
-                    });
+                    }).thenCompose(ignored -> specimenStills("after the change", name[0], after.plan(), facts, failures));
                 })
                 .orTimeout(230, TimeUnit.SECONDS)
                 .handle((done, error) -> {
@@ -556,6 +566,55 @@ public final class MuseumModularCheck extends AbstractAsyncCommand {
                     return null;
                 });
         }
+    }
+
+    /**
+     * m2-fix-packs review: after the plan changed under a built interior, every still prop of a specimen set piece's
+     * model (the Field Lodge's bear) stands at that piece's point in the NEW plan, none is left where the old plan had
+     * the room, and none is doubled. Interior thread.
+     */
+    static CompletableFuture<Void> specimenStills(String label, String worldName, MuseumPlanGenerator.Plan plan, List<String> facts, int[] failures) {
+        World interior = Universe.get().getWorld(worldName);
+        if (interior == null) {
+            facts.add("SPECIMEN STILLS not read: the interior is not loaded");
+            failures[0]++;
+            return CompletableFuture.completedFuture(null);
+        }
+        return CompletableFuture.runAsync(() -> {
+            List<double[]> points = new ArrayList<>();
+            java.util.Set<String> models = new java.util.HashSet<>();
+            for (MuseumFixturePolicy.ReadPiece read : MuseumFixtures.readPieces()) {
+                MuseumSetPiece piece = read.piece();
+                if (piece.specimen() == null) {
+                    continue;
+                }
+                models.add(piece.specimen().model());
+                for (MuseumFixtures.Placement place : MuseumFixtures.placements(piece, plan)) {
+                    points.add(MuseumFixtures.specimenPoint(piece.specimen(), place));
+                }
+            }
+            List<String> atPoint = new ArrayList<>();
+            List<String> elsewhere = new ArrayList<>();
+            for (String still : com.hexvane.aetherhaven.museum.show.ShowSpecimen.allStills(interior)) {
+                int at = still.lastIndexOf('@');
+                if (at < 0 || !models.contains(still.substring(0, at))) {
+                    continue;
+                }
+                String[] p = still.substring(at + 1).split(",");
+                boolean near = false;
+                for (double[] point : points) {
+                    near |= Math.abs(Double.parseDouble(p[0]) - point[0]) <= 0.6 && Math.abs(Double.parseDouble(p[1]) - point[1]) <= 0.6
+                        && Math.abs(Double.parseDouble(p[2]) - point[2]) <= 0.6;
+                }
+                (near ? atPoint : elsewhere).add(still);
+            }
+            // The fixture town holds the beast's three exhibits, so every placement must show exactly one still.
+            if (!elsewhere.isEmpty() || atPoint.size() != points.size() || points.isEmpty()) {
+                failures[0]++;
+            }
+            facts.add("SPECIMEN STILLS of set pieces " + label + ": " + atPoint.size() + " of " + points.size() + " at their point in this plan " + atPoint + ", "
+                + elsewhere.size() + " anywhere else " + elsewhere);
+        }, interior);
     }
 
     /** Forces the straight hall or the hub for this server run, or goes back to the server's own plan. Test servers only. */

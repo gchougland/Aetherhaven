@@ -89,6 +89,19 @@ public final class MuseumBlockUse {
      * With {@code requireBuilding} the town must have a completed Museum (the command twin; a real door is its own proof).
      */
     public static void door(@Nonnull World world, @Nonnull Ref<EntityStore> player, int x, int z, boolean requireBuilding) {
+        door(world, player, x, z, requireBuilding, false);
+    }
+
+    /** The line a real Door gives where it stands outside every town's borders (decision D2). */
+    public static final String DOOR_OUTSIDE = "aetherhaven_museum_guard.door.outsideTown";
+
+    /**
+     * The same, saying whether this is a real Door block. m2-fix-guard (hunt2 rules 3, decision D2): a real Door works
+     * only where it stands inside the borders of a town that has a Museum and leads to that town's galleries; anywhere
+     * else it refuses with one line (a crafted Door placed in the wild was a way out of any fight). The command twin
+     * keeps its fallback to the player's own town.
+     */
+    public static void door(@Nonnull World world, @Nonnull Ref<EntityStore> player, int x, int z, boolean requireBuilding, boolean realDoor) {
         if (!player.isValid()) {
             return;
         }
@@ -112,6 +125,11 @@ public final class MuseumBlockUse {
         }
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord town = tm.findTownContainingBlock(world.getName(), x, z);
+        if (town == null && realDoor) {
+            playerRef.sendMessage(Message.translation(DOOR_OUTSIDE));
+            LOG.atInfo().log("Museum: %s pressed a Door at %s,%s in %s outside every town's borders; refused", playerRef.getUsername(), x, z, world.getName());
+            return;
+        }
         if (town == null) {
             town = TownPlayerResolution.resolveActiveTown(world, store, player, tm);
         }
@@ -119,8 +137,11 @@ public final class MuseumBlockUse {
             playerRef.sendMessage(Message.translation(LANG + "door.noTown"));
             return;
         }
-        if (requireBuilding && !MuseumService.hasMuseum(plugin, town)) {
-            playerRef.sendMessage(Message.translation(LANG + "chat.needBuilding"));
+        if ((requireBuilding || realDoor) && !MuseumService.hasMuseum(plugin, town)) {
+            playerRef.sendMessage(Message.translation(realDoor ? DOOR_OUTSIDE : LANG + "chat.needBuilding"));
+            if (realDoor) {
+                LOG.atInfo().log("Museum: %s pressed a Door in town %s, which has no Museum; refused", playerRef.getUsername(), town.getTownId());
+            }
             return;
         }
         // m2-life (DESIGN 4.4): the kill switch and the stacks owed to this player are settled at the Door.
@@ -232,7 +253,7 @@ public final class MuseumBlockUse {
         @Override
         void use(World world, Ref<EntityStore> player, Vector3i block) {
             // The Museum building is the gate: a Door standing anywhere else does not open a town's galleries.
-            door(world, player, block.x, block.z, true);
+            door(world, player, block.x, block.z, true, true);
         }
     }
 

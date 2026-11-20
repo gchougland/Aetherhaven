@@ -63,7 +63,33 @@ public final class MuseumInteriorLifecycle {
     private static final Map<UUID, Long> SLEEP_AT = new HashMap<>();
     private static final Map<UUID, Integer> OPENS = new HashMap<>();
     private static final Map<UUID, CompletableFuture<Void>> SLEEPING = new HashMap<>();
+    /** Towns whose world removal has passed its last look and is running: their sleep is never given up on a timer. */
+    private static final Set<UUID> REMOVING = new java.util.HashSet<>();
     private static final Set<UUID> DISSOLVED = ConcurrentHashMap.newKeySet();
+    /**
+     * m2-fix-sleep (D12, hunt2_worlds 6): at most this many interiors fall asleep at one time. Fifty kept interiors
+     * loaded by a boot are put to sleep a few at a time instead of fifty removals queued in one sweep; a town not yet
+     * picked stays loaded and opens at once.
+     */
+    static final int MAX_SLEEPS_AT_ONCE = 2;
+    /** A sleep that has not reached its removal in this long is given up and the Door freed. */
+    static final int SLEEP_TIMEOUT_SECONDS = 60;
+    /** For the checks: the most sleeps seen under way at once, how many sleeps ended with a removal, and their time. */
+    private static int mostAtOnce;
+    private static int removals;
+    private static long removalMillis;
+    private static long longestRemovalMillis;
+    private static int givenUp;
+    /**
+     * Where removals run: threads of their own, as many as may sleep at once. {@code Universe.removeWorld} joins a
+     * task it hands to the common pool; run from the common pool itself, fifty of them starved that pool (the fleet
+     * check's first try: 15 of 50 asleep after four minutes).
+     */
+    private static final java.util.concurrent.ExecutorService REMOVER = java.util.concurrent.Executors.newFixedThreadPool(MAX_SLEEPS_AT_ONCE, runnable -> {
+        Thread thread = new Thread(runnable, "Aetherhaven-Museum-Sleep");
+        thread.setDaemon(true);
+        return thread;
+    });
     /** The checks shorten this to see the timer work; everything else leaves it alone. */
     private static volatile int idleSeconds = IDLE_SECONDS;
     private static volatile boolean started;
@@ -118,36 +144,88 @@ public final class MuseumInteriorLifecycle {
             return 0;
         }
         Store<EntityStore> store = player.getStore();
+        Handed handed = handOver(museum, uuid, MuseumStacks::decode, stack -> Player.giveItem(stack, player, store).getRemainder(),
+            () -> MuseumSaves.playerNow(player), () -> MuseumSaves.townNow(tm, town));
+        if (handed.given() > 0) {
+            playerRef.sendMessage(Message.translation(LIFE + "owedReturned").param("count", handed.given()));
+        }
+        if (!handed.kept().isEmpty()) {
+            playerRef.sendMessage(Message.translation(LIFE + "owedWaiting").param("count", handed.kept().size()));
+        }
+        LOG.atInfo().log("Museum: %s collected %d kept stacks at the Door of town %s, %d still kept", playerRef.getUsername(), handed.given(), townId,
+            handed.kept().size());
+        return handed.given();
+    }
+
+    /** What {@link #handOver} did: stacks handed over whole, and the saved texts that are owed again. */
+    record Handed(int given, @Nonnull List<String> kept) {}
+
+    /**
+     * m2-fix-sleep (hunt2_saves 1 and 6, decision D6). The hand-over itself, with the give and the two saves passed in
+     * so a check can run it without a player. Thread of the world the player stands in (the home world at the Door).
+     *
+     * <p>Order: every stack is given first; then the player's file is written ({@code savePlayer}); then every saved
+     * text that was not handed over whole is owed again in the record; then the record is asked to save
+     * ({@code saveTown}). That last part runs in a {@code finally}: a stack that cannot be rebuilt, a give that throws
+     * on one stack, or an error that leaves the loop never loses the stacks after it. A stack whose give threw is owed
+     * again whole: a player may get a little twice, but never loses what the Curator kept.
+     *
+     * @param give hands a stack over and returns what did not fit (null or empty when all of it fitted)
+     */
+    @Nonnull
+    static Handed handOver(@Nonnull TownMuseum museum, @Nonnull String uuid, @Nonnull java.util.function.Function<String, ItemStack> decode,
+                           @Nonnull java.util.function.UnaryOperator<ItemStack> give, @Nonnull Runnable savePlayer, @Nonnull Runnable saveTown) {
+        List<String> owed = museum.takeOwed(uuid);
         List<String> keep = new ArrayList<>();
         int given = 0;
-        for (String saved : museum.takeOwed(uuid)) {
-            ItemStack stack = MuseumStacks.decode(saved);
-            if (stack == null || stack.isEmpty()) {
-                keep.add(saved);
-                continue;
+        int next = 0;
+        boolean changed = false;
+        try {
+            for (; next < owed.size(); next++) {
+                String saved = owed.get(next);
+                try {
+                    ItemStack stack = decode.apply(saved);
+                    if (stack == null || stack.isEmpty()) {
+                        keep.add(saved);
+                        continue;
+                    }
+                    ItemStack rest = give.apply(stack);
+                    if (rest == null || rest.isEmpty()) {
+                        given++;
+                        changed = true;
+                        continue;
+                    }
+                    // Part of it did not fit. Keep the rest as the engine wrote it; if it cannot be written, keep the
+                    // whole saved text.
+                    boolean part = rest.getQuantity() != stack.getQuantity();
+                    String restSaved = part ? MuseumStacks.encode(rest) : saved;
+                    changed |= part;
+                    keep.add(restSaved != null ? restSaved : saved);
+                } catch (RuntimeException e) {
+                    keep.add(saved);
+                    changed = true; // the give may have put part of it in the pack before it threw
+                    LOG.atWarning().withCause(e).log("Museum: a kept stack could not be handed over at the Door; it stays kept (%s)", saved);
+                }
             }
-            ItemStack rest = Player.giveItem(stack, player, store).getRemainder();
-            if (rest == null || rest.isEmpty()) {
-                given++;
-                continue;
+        } finally {
+            // Only an error that left the loop reaches here with stacks not looked at: they are owed again unchanged.
+            for (int rest = next; rest < owed.size(); rest++) {
+                keep.add(owed.get(rest));
             }
-            // Part of it did not fit. Keep the rest as the engine wrote it; if it cannot be written, keep the whole
-            // saved text: a player may get a little twice, but never loses what the Curator kept.
-            String restSaved = rest.getQuantity() == stack.getQuantity() ? saved : MuseumStacks.encode(rest);
-            keep.add(restSaved != null ? restSaved : saved);
+            try {
+                if (changed) {
+                    savePlayer.run();
+                }
+            } catch (RuntimeException e) {
+                LOG.atWarning().withCause(e).log("Museum: the player's file could not be written right after the Door's hand-over");
+            } finally {
+                for (String saved : keep) {
+                    museum.owe(uuid, saved);
+                }
+                saveTown.run();
+            }
         }
-        for (String saved : keep) {
-            museum.owe(uuid, saved);
-        }
-        tm.updateTown(town);
-        if (given > 0) {
-            playerRef.sendMessage(Message.translation(LIFE + "owedReturned").param("count", given));
-        }
-        if (!keep.isEmpty()) {
-            playerRef.sendMessage(Message.translation(LIFE + "owedWaiting").param("count", keep.size()));
-        }
-        LOG.atInfo().log("Museum: %s collected %d kept stacks at the Door of town %s, %d still kept", playerRef.getUsername(), given, townId, keep.size());
-        return given;
+        return new Handed(given, List.copyOf(keep));
     }
 
     /** Plugin setup, called at the end of {@link MuseumBootstrap#register}. */
@@ -263,17 +341,32 @@ public final class MuseumInteriorLifecycle {
                     if (now < sleepAt) {
                         continue;
                     }
+                    if (SLEEPING.size() >= MAX_SLEEPS_AT_ONCE) {
+                        // m2-fix-sleep (D12): the rest wait for a later sweep, still loaded and ready for their Door.
+                        continue;
+                    }
                     sleep = new CompletableFuture<>();
                     SLEEPING.put(townId, sleep);
+                    mostAtOnce = Math.max(mostAtOnce, SLEEPING.size());
                 }
-                // A stop that never reports back (its world died under it) must not lock the Door for ever.
+                // A sleep that never reaches its removal (its world stopped taking work) must not lock the Door for
+                // ever. m2-fix-sleep: a timer of its own, so the sleep's future is completed only by whoever frees the
+                // Door, and never once the removal has begun (hunt2_worlds 6: the world must not be removed later under
+                // an open that the timer let through).
                 CompletableFuture<Void> guarded = sleep;
-                guarded.orTimeout(60, TimeUnit.SECONDS).whenComplete((done, error) -> {
-                    if (error != null) {
-                        synchronized (LOCK) {
-                            SLEEPING.remove(townId, guarded);
+                String name = world.getName();
+                CompletableFuture.delayedExecutor(SLEEP_TIMEOUT_SECONDS, TimeUnit.SECONDS).execute(() -> {
+                    boolean freed = false;
+                    synchronized (LOCK) {
+                        if (SLEEPING.get(townId) == guarded && !REMOVING.contains(townId)) {
+                            SLEEPING.remove(townId);
+                            givenUp++;
+                            freed = true;
                         }
-                        LOG.atWarning().log("Museum interior %s: its sleep did not finish in a minute, the Door is free again", world.getName());
+                    }
+                    if (freed) {
+                        guarded.complete(null);
+                        LOG.atWarning().log("Museum interior %s: its sleep did not finish in a minute, the Door is free again", name);
                     }
                 });
                 sleep(world, townId, sleep);
@@ -288,7 +381,8 @@ public final class MuseumInteriorLifecycle {
         String name = world.getName();
         Runnable stayAwake = () -> {
             synchronized (LOCK) {
-                SLEEPING.remove(townId);
+                // Only this sleep's own entry: a sleep given up on its timer must not clear a newer one.
+                SLEEPING.remove(townId, sleep);
                 keepAwake(townId, idleSeconds * 1000L);
             }
             sleep.complete(null);
@@ -302,25 +396,87 @@ public final class MuseumInteriorLifecycle {
                 }
                 // As the engine's own instance removal does: never on a world thread, the stop joins that thread.
                 CompletableFuture.runAsync(() -> {
+                    // m2-fix-sleep (hunt2_worlds 6): looked at again under the lock right before the removal. A sleep
+                    // whose timer freed the Door meanwhile, or an open under way, means this world is in use again: it
+                    // is left alone. Past this point the timer can no longer free the Door, so no open can begin
+                    // until the removal below has ended.
+                    boolean inUse;
+                    synchronized (LOCK) {
+                        inUse = SLEEPING.get(townId) != sleep || OPENS.containsKey(townId) || DISSOLVED.contains(townId);
+                        if (inUse) {
+                            SLEEPING.remove(townId, sleep);
+                        } else {
+                            REMOVING.add(townId);
+                        }
+                    }
+                    if (inUse) {
+                        // Review: completed outside the lock, as every other completion of a sleep is, so whatever
+                        // waits on it (an open's retry, a dissolve) never runs while this thread holds the lock.
+                        sleep.complete(null);
+                        LOG.atInfo().log("Museum interior %s: in use again before its sleep could begin; left awake", name);
+                        return;
+                    }
                     boolean removed = false;
+                    long began = System.currentTimeMillis();
                     try {
                         removed = Universe.get().removeWorld(name);
                     } catch (RuntimeException e) {
                         LOG.atWarning().withCause(e).log("Museum interior %s could not be put to sleep", name);
                     } finally {
+                        long took = System.currentTimeMillis() - began;
                         synchronized (LOCK) {
-                            SLEEPING.remove(townId);
+                            REMOVING.remove(townId);
+                            SLEEPING.remove(townId, sleep);
                             SLEEP_AT.remove(townId);
+                            if (removed) {
+                                removals++;
+                                removalMillis += took;
+                                longestRemovalMillis = Math.max(longestRemovalMillis, took);
+                            }
                         }
                         sleep.complete(null);
+                        if (removed) {
+                            LOG.atInfo().log("Museum interior %s: nobody inside, put to sleep (kept on disk) in %d ms", name, took);
+                        }
+                        // The next interior waiting for its sleep need not wait for the next five-second sweep.
+                        try {
+                            HytaleServer.SCHEDULED_EXECUTOR.execute(MuseumInteriorLifecycle::sweep);
+                        } catch (RuntimeException shuttingDown) {
+                            LOG.atFine().log("Museum interiors: no sweep after a sleep (%s)", shuttingDown);
+                        }
                     }
-                    if (removed) {
-                        LOG.atInfo().log("Museum interior %s: nobody inside, put to sleep (kept on disk)", name);
-                    }
-                });
+                }, REMOVER);
             });
         } catch (RuntimeException e) {
             stayAwake.run();
+        }
+    }
+
+    /** For the checks: what the sleeps of this server run did, in words. */
+    @Nonnull
+    static String sleepStats() {
+        synchronized (LOCK) {
+            return "sleeps under way now " + SLEEPING.size() + ", most at once " + mostAtOnce + " (cap " + MAX_SLEEPS_AT_ONCE + "), removals " + removals
+                + (removals == 0 ? "" : " taking " + removalMillis / removals + " ms on average and " + longestRemovalMillis + " ms at most")
+                + ", given up on the timer " + givenUp;
+        }
+    }
+
+    static int mostSleepsAtOnce() {
+        synchronized (LOCK) {
+            return mostAtOnce;
+        }
+    }
+
+    static int sleepsGivenUp() {
+        synchronized (LOCK) {
+            return givenUp;
+        }
+    }
+
+    static int sleepsUnderWay() {
+        synchronized (LOCK) {
+            return SLEEPING.size();
         }
     }
 

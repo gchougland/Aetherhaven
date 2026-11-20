@@ -67,6 +67,7 @@ public final class RanchCaptureCompatibility {
         var excludes = new LinkedHashSet<>(managedRoles);
         excludes.add("Aetherhaven_Ranch_*");
         excludes.add("Aetherhaven_Barn_*");
+        excludes.add("*_Museum_*"); // Museum creatures (core Aetherhaven_Museum_* and packs' <Pack>_Museum_*) are never crated.
         result.put(CAPTURE_GROUP, new GroupView(original.getId(), includes, copy(original.getExcludedTagSets()),
             copy(original.getIncludedTags()), append(original.getExcludedTags(), excludes)));
         return result;

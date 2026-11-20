@@ -103,10 +103,31 @@ public final class MuseumFixtures {
                 refusals.add("Museum: " + path + " could not be read; left out");
             }
         }
-        for (var file : AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(SET_PIECES_PATH)) {
+        java.util.Map<String, String> packs = new java.util.LinkedHashMap<>();
+        // m2-fix-packs: packs by name, then file, so the first of two ids is the same every boot (hunt2_saves 5).
+        List<AetherhavenPackAssetScanner.PackJsonFile> packFiles = new ArrayList<>(AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(SET_PIECES_PATH));
+        packFiles.sort(java.util.Comparator.comparing(AetherhavenPackAssetScanner.PackJsonFile::packName)
+            .thenComparing(file -> file.absolutePath().getFileName().toString()));
+        java.util.Set<String> coreNames = new java.util.HashSet<>();
+        for (String path : ClasspathResourceScanner.listJsonFiles(loader, SET_PIECES_PATH + "/")) {
+            coreNames.add(path.substring(path.lastIndexOf('/') + 1));
+        }
+        for (var file : packFiles) {
             String source = String.valueOf(file.absolutePath());
+            String name = file.absolutePath().getFileName().toString();
+            if (coreNames.contains(name)) {
+                // The mod's own pack (same bytes) is skipped quietly; another pack's file of a core name gets one line.
+                if (!MuseumPlanGenerator.sameBytes(loader, SET_PIECES_PATH + "/" + name, file.absolutePath())) {
+                    refusals.add(MuseumPlanGenerator.sameNameLine(SET_PIECES_PATH + "/" + name, file.packName()));
+                }
+                continue;
+            }
             try (InputStream in = Files.newInputStream(file.absolutePath())) {
+                int before = read.size();
                 addAll(read, MuseumFixturePolicy.parseSetPieces(new InputStreamReader(in, StandardCharsets.UTF_8), source, refusals), refusals);
+                for (MuseumFixturePolicy.ReadPiece piece : read.subList(before, read.size())) {
+                    packs.put(piece.piece().id(), file.packName());
+                }
             } catch (Exception e) {
                 refusals.add("Museum: " + source + " could not be read; left out");
             }
@@ -118,6 +139,8 @@ public final class MuseumFixtures {
         for (MuseumFixturePolicy.ReadPiece piece : read) {
             pieces.add(piece.piece());
         }
+        piecePacks = java.util.Map.copyOf(packs);
+        readRefusals = List.copyOf(refusals);
         readPieces = List.copyOf(read);
         setPieces = List.copyOf(pieces);
         scanned.clear();
@@ -158,6 +181,85 @@ public final class MuseumFixtures {
         return setPieces;
     }
 
+    private static volatile java.util.Map<String, String> piecePacks = java.util.Map.of();
+    private static volatile List<String> readRefusals = List.of();
+
+    /** Set piece id to the pack it came from, for every piece a pack (not this mod) brought. Never null. */
+    @Nonnull
+    public static java.util.Map<String, String> piecePacks() {
+        return piecePacks;
+    }
+
+    /** The pack a set piece came from, or null for this mod's own (and for a check's stub pieces). */
+    @Nullable
+    public static String packOf(@Nonnull String pieceId) {
+        return piecePacks.get(pieceId);
+    }
+
+    /** One line per set piece file or id the last reload left out, as logged. */
+    @Nonnull
+    public static List<String> refusals() {
+        return readRefusals;
+    }
+
+    /**
+     * m2-fix-packs (hunt2_saves 3): why a pack's piece may not stand in this plan at all, or null. A pack's piece
+     * stands only in that pack's own rooms or on the spine; never in every room ({@code "*"}), never in a room of the
+     * core or of another pack; and a piece whose one cell lies outside its room's box has nothing left to show.
+     * A room that is not placed is not a refusal (the piece simply waits, as a core piece does).
+     */
+    @Nullable
+    public static String packPieceRefusal(@Nonnull MuseumSetPiece piece, @Nonnull String pack, @Nonnull MuseumPlanGenerator.Plan plan) {
+        if (MuseumFixturePolicy.EVERY_ROOM.equals(piece.room())) {
+            return "a pack's set piece stands in that pack's own rooms or the spine (rotunda, hall, end), never in every room";
+        }
+        MuseumPlanGenerator.Room room = plan.room(piece.room());
+        if (room != null && !pack.equals(room.pack())) {
+            return "room " + piece.room() + " is not a room of that pack (a pack's set piece stands in its own rooms or the spine)";
+        }
+        MuseumPlanGenerator.Room place = plan.place(piece.room());
+        if (place != null && piece.cell() != null && !piece.blocks().isEmpty()) {
+            int[] at = plan.toWorld(piece.room(), piece.cell()[0], piece.cell()[1], piece.cell()[2]);
+            if (at != null && !inside(place.box(), at)) {
+                return "its cell " + piece.cell()[0] + "," + piece.cell()[1] + "," + piece.cell()[2] + " lies outside room " + piece.room();
+            }
+        }
+        return null;
+    }
+
+    /** One line per write of a pack's piece that lies outside its room's box (each is dropped by the engine). */
+    @Nonnull
+    public static List<String> packPieceDrops(@Nonnull MuseumSetPiece piece, @Nonnull MuseumPlanGenerator.Plan plan) {
+        List<String> lines = new ArrayList<>();
+        MuseumPlanGenerator.Room place = plan.place(piece.room());
+        if (place == null) {
+            return lines;
+        }
+        for (List<MuseumSetPiece.Write> stage : piece.writes()) {
+            for (MuseumSetPiece.Write write : stage) {
+                int[] at = plan.toWorld(piece.room(), write.x(), write.y(), write.z());
+                if (at != null && !inside(place.box(), at)) {
+                    lines.add("the write of " + write.block() + " at " + write.x() + "," + write.y() + "," + write.z() + " lies outside room " + piece.room()
+                        + " and is dropped");
+                }
+            }
+        }
+        return lines;
+    }
+
+    private static boolean inside(@Nullable int[] box, @Nonnull int[] cell) {
+        return box == null || (cell[0] >= box[0] && cell[0] <= box[3] && cell[1] >= box[1] && cell[1] <= box[4] && cell[2] >= box[2] && cell[2] <= box[5]);
+    }
+
+    /**
+     * Whether the engine writes this cell of this piece at this placement: always for this mod's own pieces and a
+     * check's stub pieces; for a pack's piece only inside the placement's box. The fixtures check reads back through
+     * this too.
+     */
+    static boolean writes(@Nonnull MuseumSetPiece piece, @Nonnull Placement place, @Nonnull int[] cell) {
+        return packOf(piece.id()) == null || inside(place.box(), cell);
+    }
+
     /** Checks only: replaces the pieces the engine runs and returns the ones it ran before. */
     @Nonnull
     static List<MuseumFixturePolicy.ReadPiece> swapPiecesForCheck(@Nonnull List<MuseumFixturePolicy.ReadPiece> pieces) {
@@ -194,6 +296,10 @@ public final class MuseumFixtures {
     @Nonnull
     static List<Placement> placements(@Nonnull MuseumSetPiece piece, @Nonnull MuseumPlanGenerator.Plan plan) {
         List<Placement> out = new ArrayList<>();
+        String pack = packOf(piece.id());
+        if (pack != null && packPieceRefusal(piece, pack, plan) != null) {
+            return out; // m2-fix-packs: the plan logged why, once
+        }
         if (MuseumFixturePolicy.EVERY_ROOM.equals(piece.room())) {
             for (MuseumPlanGenerator.Room room : plan.rooms()) {
                 out.add(new Placement(room.id(), "*".equals(room.wingId()) ? null : room.wingId(), room.originX(), room.originY(), room.originZ(), room.rotation(), room.box()));
@@ -514,6 +620,240 @@ public final class MuseumFixtures {
                 }
             }
         }
+        try {
+            written += hallSigns(context, facts);
+        } catch (RuntimeException e) {
+            LOG.atWarning().withCause(e).log("Museum: the hall-side wing signs could not be set");
+        }
+        try {
+            sweepSpecimenStrays(context, facts); // entities, not cells: not counted in what this step wrote
+        } catch (RuntimeException e) {
+            LOG.atWarning().withCause(e).log("Museum: stray set-piece specimens could not be swept");
+        }
+        return written;
+    }
+
+    /**
+     * m2-fix-packs review: the points where a specimen set piece's still should stand in this plan now (stage reached),
+     * as {model, x, y, z}. Empty for any plan that is not the server's own (a check's stub plan).
+     */
+    @Nonnull
+    static List<Object[]> wantedSpecimenPoints(@Nonnull MuseumShow.Context context, @Nonnull MuseumFixturePolicy.Facts facts) {
+        List<Object[]> out = new ArrayList<>();
+        for (MuseumFixturePolicy.ReadPiece read : readPieces) {
+            MuseumSetPiece piece = read.piece();
+            if (piece.specimen() == null || piece.specimen().model().isBlank()) {
+                continue;
+            }
+            for (Placement place : placements(piece, context.plan())) {
+                int now = MuseumFixturePolicy.stage(piece.when(), read.stages(), place.roomId(), place.wingId(), facts);
+                if (MuseumFixturePolicy.shownStage(piece.sticky(), now, context.record().stage(stageKey(piece, place.roomId()))) <= 0) {
+                    continue;
+                }
+                double[] p = specimenPoint(piece.specimen(), place);
+                out.add(new Object[] {piece.specimen().model(), p[0], p[1], p[2]});
+            }
+        }
+        return out;
+    }
+
+    /**
+     * m2-fix-packs review: the still props of a specimen set piece's model in this interior that stand at no point
+     * this plan wants (neither a set piece's nor a specimen seat's): the bear left behind when the Field Lodge moved
+     * (a spine change, a new room order, fewer rooms allowed) or when a non-sticky piece fell back. ShowSpecimen's
+     * sweep leaves set-piece models alone, so this is the only thing that removes them. Interior thread; only stills
+     * whose sections are in memory are seen, a parked one is swept when it wakes. Returns how many were removed.
+     */
+    static int sweepSpecimenStrays(@Nonnull MuseumShow.Context context, @Nonnull MuseumFixturePolicy.Facts facts) {
+        MuseumPlanGenerator.Generated made = MuseumPlanGenerator.generated();
+        if (context.plan().isEmpty() || made == null || made.plan() != context.plan()) {
+            return 0;
+        }
+        // Only this mod's own pieces name the models swept: a stranger's piece naming a figure's or a posed display's
+        // model must never make this remove them (they are non-NPC PersistentModel entities too).
+        Set<String> models = new HashSet<>();
+        for (MuseumFixturePolicy.ReadPiece read : readPieces) {
+            if (packOf(read.piece().id()) == null && read.piece().specimen() != null && !read.piece().specimen().model().isBlank()) {
+                models.add(read.piece().specimen().model());
+            }
+        }
+        if (models.isEmpty()) {
+            return 0;
+        }
+        List<Object[]> wanted = new ArrayList<>(wantedSpecimenPoints(context, facts));
+        for (com.hexvane.aetherhaven.museum.show.ShowSpecimen.Wanted want : com.hexvane.aetherhaven.museum.show.ShowSpecimen.wanted(context)) {
+            wanted.add(new Object[] {want.model(), want.x(), want.y(), want.z()});
+        }
+        World world = context.interior();
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        List<com.hypixel.hytale.component.Ref<EntityStore>> strays = new ArrayList<>();
+        List<String> where = new ArrayList<>();
+        store.forEachChunk(
+            com.hypixel.hytale.component.query.Query.and(
+                com.hypixel.hytale.server.core.modules.entity.component.PersistentModel.getComponentType(),
+                com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType()),
+            (com.hypixel.hytale.component.ArchetypeChunk<EntityStore> chunk, com.hypixel.hytale.component.CommandBuffer<EntityStore> buffer) -> {
+                for (int index = 0; index < chunk.size(); index++) {
+                    if (chunk.getComponent(index, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType()) != null) {
+                        continue;
+                    }
+                    var persistent = chunk.getComponent(index, com.hypixel.hytale.server.core.modules.entity.component.PersistentModel.getComponentType());
+                    var transform = chunk.getComponent(index, com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType());
+                    if (persistent == null || transform == null || persistent.getModelReference() == null) {
+                        continue;
+                    }
+                    String model = persistent.getModelReference().getModelAssetId();
+                    if (model == null || !models.contains(model)) {
+                        continue;
+                    }
+                    Vector3d at = transform.getPosition();
+                    boolean claimed = false;
+                    for (Object[] want : wanted) {
+                        claimed |= model.equals(want[0]) && Math.abs(at.x - (double) want[1]) <= 0.6 && Math.abs(at.y - (double) want[2]) <= 0.6
+                            && Math.abs(at.z - (double) want[3]) <= 0.6;
+                    }
+                    if (!claimed) {
+                        strays.add(chunk.getReferenceTo(index));
+                        where.add(String.format(java.util.Locale.ROOT, "%s at %.2f,%.2f,%.2f", model, at.x, at.y, at.z));
+                    }
+                }
+            });
+        int removed = 0;
+        for (int i = 0; i < strays.size(); i++) {
+            if (strays.get(i).isValid()) {
+                store.removeEntity(strays.get(i), com.hypixel.hytale.component.RemoveReason.REMOVE);
+                removed++;
+                LOG.atInfo().log("Museum: set-piece specimen %s stands at no point this plan wants and is removed", where.get(i));
+            }
+        }
+        return removed;
+    }
+
+    // ---------------------------------------------------------------- m2-fix-packs 5a: the Wing Sign seen from the hall
+
+    static final String WING_SIGN = "Aetherhaven_Museum_Wing_Sign";
+    static final String SIGNS_PIECE = "core_signs";
+
+    /**
+     * Where a room's hall-side sign stands: the free band of air above the doorway's lintel on the HALL side (hall bay
+     * cells: the pilaster layer one in from the hall wall, five up from the floor; every bay is the same prefab, turned
+     * with its arm), the 3-wide Wing Sign over the doorway's three cells turned to face the hall, and the wing's
+     * emblem in the free cell at each end of the band.
+     *
+     * @param anchor   the sign's anchor cell (its footprint covers the three cells over the doorway)
+     * @param cells    the three cells the sign covers
+     * @param rotation its block turn (the hall-facing side)
+     * @param emblems  the two emblem cells, either side of the sign
+     * @param emblem   the wing's emblem block id ({@code Aetherhaven_Museum_Wing_Emblem_<Wing>})
+     */
+    record HallSign(@Nonnull String roomId, @Nonnull String wingId, @Nonnull int[] anchor, @Nonnull List<int[]> cells, int rotation,
+        @Nonnull List<int[]> emblems, @Nonnull String emblem) {}
+
+    /** The hall-side sign of every wing room of the server's own plan; empty for any other plan (a check's stub plan). */
+    @Nonnull
+    static List<HallSign> hallSignsOf(@Nonnull MuseumPlanGenerator.Plan plan) {
+        MuseumPlanGenerator.Generated made = MuseumPlanGenerator.generated();
+        if (made == null || made.plan() != plan) {
+            return List.of();
+        }
+        List<HallSign> out = new ArrayList<>();
+        List<String> facings = List.of("south", "east", "north", "west");
+        for (MuseumPlanGenerator.Room room : plan.rooms()) {
+            int[] door = made.doors().get(room.id());
+            if (door == null || "*".equals(room.wingId()) || room.wingId().isBlank()) {
+                continue;
+            }
+            int ox = door[3], oz = door[4];
+            int ax = ox == 0 ? 1 : 0, az = oz == 0 ? 1 : 0;
+            int x = door[0] + 2 * ox, y = door[1] + 5, z = door[2] + 2 * oz;
+            String facing = ox > 0 ? "east" : ox < 0 ? "west" : oz > 0 ? "south" : "north";
+            int rotation = facings.indexOf(facing);
+            List<int[]> cells = List.of(new int[] {x - ax, y, z - az}, new int[] {x, y, z}, new int[] {x + ax, y, z + az});
+            java.util.Set<Long> band = new java.util.HashSet<>();
+            for (int[] c : cells) {
+                band.add(((long) (c[0] + 4096) << 40) | ((long) (c[1] + 4096) << 20) | (c[2] + 4096));
+            }
+            int[] anchor = null;
+            for (int[] candidate : cells) {
+                java.util.Set<Long> covered = new java.util.HashSet<>();
+                for (MuseumFixturePolicy.Cell cell : footprint(WING_SIGN, rotation, candidate[0], candidate[1], candidate[2])) {
+                    covered.add(((long) (cell.x() + 4096) << 40) | ((long) (cell.y() + 4096) << 20) | (cell.z() + 4096));
+                }
+                if (covered.equals(band)) {
+                    anchor = candidate;
+                    break;
+                }
+            }
+            if (anchor == null) {
+                continue;
+            }
+            String wing = room.wingId();
+            String emblem = "Aetherhaven_Museum_Wing_Emblem_" + Character.toUpperCase(wing.charAt(0)) + wing.substring(1);
+            out.add(new HallSign(room.id(), wing, anchor, cells, rotation,
+                List.of(new int[] {x - 2 * ax, y, z - 2 * az}, new int[] {x + 2 * ax, y, z + 2 * az}), emblem));
+        }
+        return out;
+    }
+
+    /** The sign block a room's hall sign shows now: the stage of {@code core_signs} in that room, as inside it. */
+    @Nonnull
+    static String hallSignBlock(@Nonnull MuseumShow.Context context, @Nonnull MuseumFixturePolicy.Facts facts, @Nonnull HallSign sign) {
+        for (MuseumFixturePolicy.ReadPiece read : readPieces) {
+            MuseumSetPiece piece = read.piece();
+            if (!SIGNS_PIECE.equals(piece.id()) || piece.blocks().isEmpty()) {
+                continue;
+            }
+            int now = MuseumFixturePolicy.stage(piece.when(), read.stages(), sign.roomId(), sign.wingId(), facts);
+            int stage = MuseumFixturePolicy.shownStage(piece.sticky(), now, context.record().stage(stageKey(piece, sign.roomId())));
+            return stage <= 0 ? (read.base() != null ? read.base() : WING_SIGN) : piece.blocks().get(Math.min(stage, piece.blocks().size()) - 1);
+        }
+        return WING_SIGN;
+    }
+
+    /** Every block id the hall sign may show (its family), so a stage change replaces the one before. */
+    @Nonnull
+    static List<String> hallSignFamily() {
+        for (MuseumFixturePolicy.ReadPiece read : readPieces) {
+            if (SIGNS_PIECE.equals(read.piece().id())) {
+                return read.family();
+            }
+        }
+        return List.of(WING_SIGN);
+    }
+
+    /**
+     * Interior thread. Writes each room's hall-side sign and emblems where the cells are free (air, or already the sign
+     * or the emblem); a cell holding anything else is left alone and the sign is not written there. Returns the cells
+     * written.
+     */
+    static int hallSigns(@Nonnull MuseumShow.Context context, @Nonnull MuseumFixturePolicy.Facts facts) {
+        World world = context.interior();
+        List<String> family = hallSignFamily();
+        int written = 0;
+        for (HallSign sign : hallSignsOf(context.plan())) {
+            boolean free = true;
+            for (int[] c : sign.cells()) {
+                if (!awake(world, c[0], c[1], c[2])) {
+                    free = false;
+                    break;
+                }
+                String standing = blockAt(world, c[0], c[1], c[2]);
+                free &= standing == null || family.contains(standing);
+            }
+            if (!free) {
+                continue;
+            }
+            written += place(world, hallSignBlock(context, facts, sign), sign.rotation(), sign.anchor()[0], sign.anchor()[1], sign.anchor()[2], family);
+            if (BlockType.getAssetMap().getIndex(sign.emblem()) < 0) {
+                continue; // a pack wing with no emblem block of this name
+            }
+            for (int[] c : sign.emblems()) {
+                String standing = awake(world, c[0], c[1], c[2]) ? blockAt(world, c[0], c[1], c[2]) : "?";
+                if (standing == null || sign.emblem().equals(standing)) {
+                    written += place(world, sign.emblem(), sign.rotation(), c[0], c[1], c[2], List.of(sign.emblem()));
+                }
+            }
+        }
         return written;
     }
 
@@ -544,6 +884,9 @@ public final class MuseumFixtures {
         for (int s = 0; s < Math.min(stage, piece.writes().size()); s++) {
             for (MuseumSetPiece.Write write : piece.writes().get(s)) {
                 int[] cell = place.cell(write.x(), write.y(), write.z());
+                if (!writes(piece, place, cell)) {
+                    continue; // m2-fix-packs: a pack's write outside its room's box (logged once by the plan)
+                }
                 if (write.fluid() != null) {
                     // m2-glue2: a basin or a cascade. Written into the fluid section the way a habitat's water is
                     // (it never flows in the void interior); the cell must be awake and hold no block.
@@ -557,10 +900,61 @@ public final class MuseumFixtures {
             }
         }
         if (piece.specimen() != null && stage > 0) {
-            // Not built tonight: a still model needs ShowSpecimen's entity rules (m2-habitats, P5).
-            LOG.atFine().log("Museum: set piece %s asks for a specimen, which is not shown yet", piece.id());
+            writes += showSpecimen(world, piece, place);
         }
         return writes;
+    }
+
+    /** Where a specimen piece's still stands in the world at this placement: {x, y, z}. */
+    @Nonnull
+    static double[] specimenPoint(@Nonnull MuseumSetPiece.Specimen specimen, @Nonnull Placement place) {
+        double[] turned = MuseumPlanGenerator.turnPoint(place.rotation(), specimen.x(), specimen.z());
+        return new double[] {place.x() + turned[0], place.y() + specimen.y(), place.z() + turned[1]};
+    }
+
+    /** How many still props of this model stand within 0.6 of the point (ShowSpecimen's own nearness). Interior thread. */
+    static int stillsNear(@Nonnull World world, @Nonnull String model, double x, double y, double z) {
+        int found = 0;
+        for (String still : com.hexvane.aetherhaven.museum.show.ShowSpecimen.allStills(world)) {
+            int at = still.lastIndexOf('@');
+            if (at < 0 || !still.substring(0, at).equals(model)) {
+                continue;
+            }
+            String[] p = still.substring(at + 1).split(",");
+            if (p.length == 3 && Math.abs(Double.parseDouble(p[0]) - x) <= 0.6 && Math.abs(Double.parseDouble(p[1]) - y) <= 0.6
+                && Math.abs(Double.parseDouble(p[2]) - z) <= 0.6) {
+                found++;
+            }
+        }
+        return found;
+    }
+
+    /**
+     * m2-fix-packs (point 5b): a specimen set piece (the Field Lodge's bear) through ShowSpecimen's public recipe. The
+     * point and yaw are the file's, written for a west room, turned with the room. Interior thread. Spawns only when
+     * the point's section has its entities in the store (else the next reconcile after a wake does it, and a still
+     * parked in a sleeping section is never doubled) and no still of that model already stands within 0.6 of it.
+     * ShowSpecimen's sweep leaves a set piece's model alone; {@link #sweepSpecimenStrays} removes one left behind.
+     * Returns 1 when it spawned one.
+     */
+    static int showSpecimen(@Nonnull World world, @Nonnull MuseumSetPiece piece, @Nonnull Placement place) {
+        MuseumSetPiece.Specimen specimen = piece.specimen();
+        if (specimen == null || specimen.model().isBlank()) {
+            return 0;
+        }
+        double[] point = specimenPoint(specimen, place);
+        double x = point[0], y = point[1], z = point[2];
+        if (!writes(piece, place, new int[] {(int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z)})
+            || !MuseumDisplayService.entitiesAwake(world, x, y, z) || stillsNear(world, specimen.model(), x, y, z) > 0) {
+            return 0;
+        }
+        float yaw = (float) ((((specimen.yawDegrees() + 90.0 * place.rotation()) % 360.0) + 360.0) % 360.0);
+        float scale = specimen.scale() > 0 ? (float) specimen.scale() : 1f;
+        boolean spawned = com.hexvane.aetherhaven.museum.show.ShowSpecimen.spawnStill(world, specimen.model(), x, y, z, yaw, scale) != null;
+        if (spawned) {
+            LOG.atInfo().log("Museum: set piece %s stood %s at %.2f,%.2f,%.2f yaw %.0f scale %.2f", piece.id(), specimen.model(), x, y, z, yaw, scale);
+        }
+        return spawned ? 1 : 0;
     }
 
     /**

@@ -33,11 +33,19 @@ import javax.annotation.Nonnull;
  * Nobody may dig, break or build inside a town's galleries, except a player in Creative who belongs to that town or
  * may change any town's claim. Displays, the crate and the door are used, never broken. Only cancels events; it
  * writes nothing to the Store.
+ *
+ * <p>m2-fix-guard (decision D3): the interior's own gameplay config ({@code Aetherhaven_Museum}) turns block placement
+ * off for everyone. The engine tests it before the game mode, so since then nobody places a block or pours or scoops a
+ * fluid inside, the Creative member included; that member may still break blocks and Use ordinary ones. Whoever may
+ * not build cannot Use ordinary blocks either ({@link Picking}).
  */
 public final class MuseumInteriorProtection {
     private static final long WARN_EVERY_MS = 3000L;
+    private static final com.hypixel.hytale.logger.HytaleLogger LOG = com.hypixel.hytale.logger.HytaleLogger.forEnclosingClass();
     static final String MUSEUM_BLOCK_PREFIX = "Aetherhaven_Museum_";
     private static final Map<UUID, Long> LAST_WARNED = new ConcurrentHashMap<>();
+    /** When a refused Use was last written to the log, per player (review: one line per player every few seconds). */
+    private static final Map<UUID, Long> LAST_LOGGED = new ConcurrentHashMap<>();
 
     private MuseumInteriorProtection() {}
 
@@ -176,12 +184,80 @@ public final class MuseumInteriorProtection {
             @Nonnull UseBlockEvent.Pre event
         ) {
             Ref<EntityStore> ref = chunk.getReferenceTo(index);
-            if (!event.isCancelled() && isPick(event.getBlockType()) && blocked(store, ref)) {
-                event.setCancelled(true);
+            if (event.isCancelled()) {
+                return;
+            }
+            BlockType block = event.getBlockType();
+            boolean pick = isPick(block);
+            // m2-fix-guard (hunt2 rules 4, decision D3): whoever may not build here cannot Use the ordinary blocks of
+            // the galleries either (lanterns and chandeliers stay lit; the Scarecrow and the Rootstone on show open no
+            // page). Quiet: no chat line. Seats stay usable and the museum's own blocks are never touched. A lantern is
+            // also a soft block (a "pick" below): it is refused quietly all the same, and only a pick that has no
+            // ordinary Use of its own (a flower, a crop) still gets the "do not touch" line.
+            boolean ordinary = event.getInteractionType() == com.hypixel.hytale.protocol.InteractionType.Use && !freeToUse(block);
+            if ((!pick && !ordinary) || !blocked(store, ref)) {
+                return;
+            }
+            event.setCancelled(true);
+            PlayerRef who = store.getComponent(ref, PlayerRef.getComponentType());
+            // m2-fix-guard review: at most one line per player every WARN_EVERY_MS, so a held Use key cannot flood the log.
+            long nowMs = System.currentTimeMillis();
+            UUID whoId = who == null ? null : who.getUuid();
+            Long lastLogged = whoId == null ? null : LAST_LOGGED.get(whoId);
+            if (whoId != null && lastLogged != null && nowMs - lastLogged < WARN_EVERY_MS) {
+                if (!ordinary) {
+                    warnTouching(store, ref);
+                }
+                return;
+            }
+            if (whoId != null) {
+                LAST_LOGGED.put(whoId, nowMs);
+            }
+            LOG.atInfo().log("Museum interior: Use of %s at %s by %s refused (may not build here; %s)", block == null ? "?" : block.getId(), event.getTargetBlock(),
+                who == null ? "?" : who.getUsername(), ordinary ? "an ordinary block, quietly" : "a pick");
+            if (!ordinary) {
                 warnTouching(store, ref);
             }
         }
     }
+
+    /**
+     * Whether Use on this block stays open to everyone in the galleries: a block of the museum's own (by its id, or by
+     * a Use that runs one of the museum's own interactions, which is how a pack's fixture block is wired), a seat, or
+     * a block with no Use at all. Everything else (a lantern's ChangeState, an OpenCustomUI page, a chest) is ordinary.
+     */
+    static boolean freeToUse(@Nullable BlockType block) {
+        if (block == null || block.isUnknown()) {
+            return true;
+        }
+        String id = block.getId();
+        // A block in another state carries an id of its own that starts with '*' and the base block's id.
+        if (id != null && (id.startsWith(MUSEUM_BLOCK_PREFIX) || id.startsWith("*" + MUSEUM_BLOCK_PREFIX))) {
+            return true;
+        }
+        Map<com.hypixel.hytale.protocol.InteractionType, String> interactions = block.getInteractions();
+        String rootId = interactions == null ? null : interactions.get(com.hypixel.hytale.protocol.InteractionType.Use);
+        if (rootId == null) {
+            return true;
+        }
+        var root = com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction.getAssetMap().getAsset(rootId);
+        if (root == null || root.getInteractionIds() == null) {
+            return false;
+        }
+        for (String interactionId : root.getInteractionIds()) {
+            var interaction = com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction.getAssetMap().getAsset(interactionId);
+            if (interaction == null) {
+                continue;
+            }
+            if (interaction instanceof com.hypixel.hytale.builtin.mounts.interactions.SeatingInteraction
+                || interaction.getClass().getName().startsWith(MUSEUM_PACKAGE)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static final String MUSEUM_PACKAGE = "com.hexvane.aetherhaven.museum.";
 
     /**
      * Nothing is dropped on the gallery floor: a dropped stack would lie among the exhibits of a world that goes to

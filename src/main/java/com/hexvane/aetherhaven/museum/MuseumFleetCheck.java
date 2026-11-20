@@ -30,6 +30,11 @@ import java.util.concurrent.TimeUnit;
  * boot ({@code museumfleetafter}, typed first): none of the fifty is in memory, the server is up in the time printed,
  * three of them open from their folders with nothing rebuilt, spawned or removed, and the other forty-seven stay
  * asleep. Nothing happens for a town until its Door is used.
+ *
+ * <p>m2-fix-sleep (decision D12): P11 is not attempted again. The engine loads every kept interior at boot; the
+ * restart twin now proves that boot is sound instead: the fifty fall asleep at most
+ * {@code MuseumInteriorLifecycle.MAX_SLEEPS_AT_ONCE} at a time, none is given up on its timer, and a Door used on a
+ * town still loaded, one falling asleep and one already asleep opens each, with the milliseconds printed.
  */
 public final class MuseumFleetCheck extends AbstractAsyncCommand {
     /** Every line this command prints starts with this, then PASS or FAIL. */
@@ -165,7 +170,7 @@ public final class MuseumFleetCheck extends AbstractAsyncCommand {
             facts.add(FLEET + " towns made, each with " + relic[0] + " in its record; " + FLEET + " interiors built from the plan one after another in "
                 + built / 1000 + " s (" + built / FLEET + " ms each), " + spawned[0] + " displays stood up, all " + loaded + " in memory at once, heap in use "
                 + megabytesUsed() + " MB. Stop the server now: its shutdown saves the fifty worlds. Then boot again and type museumfleetafter first."
-                + " (Putting fifty to sleep at once through the idle sweep was tried first and is slow: 15 of 50 were asleep after four minutes.)");
+                + " (The restart twin watches the fifty fall asleep a few at a time; the first try, fifty removals queued at once, had 15 of 50 asleep after four minutes.)");
         }, home));
     }
 
@@ -188,7 +193,7 @@ public final class MuseumFleetCheck extends AbstractAsyncCommand {
         @Override
         protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
             List<String> facts = new ArrayList<>();
-            return run(facts).orTimeout(120, TimeUnit.SECONDS).handle((done, error) -> {
+            return run(facts).orTimeout(330, TimeUnit.SECONDS).handle((done, error) -> {
                 say(ctx, error == null
                     ? AFTER_LINE + "PASS. " + String.join(" ", facts)
                     : AFTER_LINE + "FAIL at " + MuseumFixtureCheck.root(error).getMessage() + (facts.isEmpty() ? "" : " (before that: " + String.join(" ", facts) + ")"));
@@ -244,7 +249,101 @@ public final class MuseumFleetCheck extends AbstractAsyncCommand {
                 int loaded = inMemory(towns);
                 require(loaded <= Math.max(loadedAtBoot, picked.size()) + picked.size(), "others", loaded + " of the fleet are in memory after " + picked.size() + " were opened");
                 facts.add("In memory now: " + loaded + " of " + FLEET + ". Nothing was built for any of them by the restart; the three opened only stood their figures up again.");
-            }, home));
+            }, home)).thenCompose(ignored -> fallAsleep(home, towns, facts));
         }
+
+        /**
+         * m2-fix-sleep (D12, hunt2_worlds 6): the fifty interiors the boot loaded fall asleep a few at a time, and a Door
+         * used meanwhile opens. The idle time is shortened to {@link #CHECK_IDLE_SECONDS} so the boot grace is short;
+         * it is put back whatever happens.
+         */
+        private static CompletableFuture<Void> fallAsleep(World home, List<UUID> towns, List<String> facts) {
+            MuseumInteriorLifecycle.setIdleSecondsForCheck(CHECK_IDLE_SECONDS);
+            long began = System.currentTimeMillis();
+            int[] most = {0};
+            int givenUpBefore = MuseumInteriorLifecycle.sleepsGivenUp();
+            List<String> opens = new ArrayList<>();
+            // Wait until the sleeps are under way (some asleep, some still loaded), then use three Doors.
+            return until(() -> {
+                most[0] = Math.max(most[0], MuseumInteriorLifecycle.sleepsUnderWay());
+                int loaded = inMemory(towns);
+                return loaded <= FLEET - 6 && loaded >= 6;
+            }, System.currentTimeMillis() + 120000, most).thenCompose(midway -> {
+                require(midway, "falling asleep", "the fleet did not start falling asleep in 120 s: " + inMemory(towns) + " of " + FLEET + " in memory; "
+                    + MuseumInteriorLifecycle.sleepStats());
+                UUID loadedOne = null;
+                UUID sleepingOne = null;
+                UUID asleepOne = null;
+                for (UUID townId : towns) {
+                    boolean inMemory = Universe.get().getWorld(MuseumInteriorService.worldName(townId)) != null;
+                    boolean going = MuseumInteriorLifecycle.goingToSleep(townId);
+                    if (going && sleepingOne == null) {
+                        sleepingOne = townId;
+                    } else if (inMemory && !going && loadedOne == null) {
+                        loadedOne = townId;
+                    } else if (!inMemory && asleepOne == null) {
+                        asleepOne = townId;
+                    }
+                }
+                List<UUID> doors = new ArrayList<>();
+                List<String> what = new ArrayList<>();
+                for (Object[] pair : new Object[][] {{loadedOne, "still loaded"}, {sleepingOne, "falling asleep this moment"}, {asleepOne, "asleep on disk"}}) {
+                    if (pair[0] != null) {
+                        doors.add((UUID) pair[0]);
+                        what.add((String) pair[1]);
+                    }
+                }
+                require(doors.size() >= 2, "falling asleep", "found no town still loaded or none asleep to open while the fleet falls asleep");
+                CompletableFuture<Void> chain = CompletableFuture.completedFuture(null);
+                for (int index = 0; index < doors.size(); index++) {
+                    UUID townId = doors.get(index);
+                    String state = what.get(index);
+                    chain = chain.thenCompose(ignored -> {
+                        long t0 = System.currentTimeMillis();
+                        return CompletableFuture.supplyAsync(() -> MuseumInteriorService.open(home, townId, new Transform(0.5, 130.0, 0.5)), home)
+                            .thenCompose(future -> future)
+                            .thenAccept(interior -> {
+                                long took = System.currentTimeMillis() - t0;
+                                MuseumInteriorService.requireNoShowError(townId);
+                                MuseumInteriorService.OpenReport open = MuseumInteriorService.lastOpen(townId);
+                                require(interior.isAlive() && open != null && !open.rebuilt(), "door while falling asleep", "town " + townId + " (" + state + ") opened as " + open);
+                                opens.add("a town " + state + " opened in " + took + " ms (" + open.source() + ", rebuilt " + open.rebuilt() + ")");
+                            });
+                    });
+                }
+                return chain;
+            }).thenCompose(ignored -> until(() -> {
+                most[0] = Math.max(most[0], MuseumInteriorLifecycle.sleepsUnderWay());
+                return inMemory(towns) == 0;
+            }, System.currentTimeMillis() + 150000, most)).handle((allAsleep, error) -> {
+                MuseumInteriorLifecycle.restoreIdleSeconds();
+                if (error != null) {
+                    throw error instanceof RuntimeException run ? run : new IllegalStateException(error);
+                }
+                int givenUp = MuseumInteriorLifecycle.sleepsGivenUp() - givenUpBefore;
+                require(allAsleep, "all asleep", inMemory(towns) + " of " + FLEET + " still in memory after the wait; " + MuseumInteriorLifecycle.sleepStats());
+                require(MuseumInteriorLifecycle.mostSleepsAtOnce() <= MuseumInteriorLifecycle.MAX_SLEEPS_AT_ONCE && most[0] <= MuseumInteriorLifecycle.MAX_SLEEPS_AT_ONCE,
+                    "cap", "seen " + most[0] + " sleeps under way at once, cap " + MuseumInteriorLifecycle.MAX_SLEEPS_AT_ONCE);
+                require(givenUp == 0, "timer", givenUp + " sleeps were given up on their one-minute timer");
+                facts.add("Falling asleep (idle time " + CHECK_IDLE_SECONDS + " s for this check): " + String.join("; ", opens) + " while the others fell asleep; all "
+                    + FLEET + " asleep " + (System.currentTimeMillis() - began) / 1000 + " s after the idle time was set, at most " + most[0]
+                    + " sleeps under way at once in the samples; " + MuseumInteriorLifecycle.sleepStats() + ".");
+                return null;
+            });
+        }
+    }
+
+    /** The idle time the restart twin sets while it watches the fleet fall asleep. */
+    static final int CHECK_IDLE_SECONDS = 15;
+
+    /** Polls every 250 ms until {@code ok} or the deadline; the sampler runs on every look. */
+    private static CompletableFuture<Boolean> until(java.util.function.BooleanSupplier ok, long deadline, int[] most) {
+        if (ok.getAsBoolean()) {
+            return CompletableFuture.completedFuture(true);
+        }
+        if (System.currentTimeMillis() >= deadline) {
+            return CompletableFuture.completedFuture(false);
+        }
+        return pause(250).thenCompose(ignored -> until(ok, deadline, most));
     }
 }

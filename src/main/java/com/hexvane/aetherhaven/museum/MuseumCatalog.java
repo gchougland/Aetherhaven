@@ -122,6 +122,16 @@ public final class MuseumCatalog {
     }
 
     private static volatile List<String> refusals = List.of();
+    private static volatile Set<String> coreWingIds = Set.of();
+
+    /**
+     * The ids of the wings this mod's own wing files define, as last assembled (m2-fix-packs). The plan seats their
+     * homeless exhibits in the Receiving Room before any pack wing's, so a pack never moves a core seat there.
+     */
+    @Nonnull
+    public static Set<String> coreWingIds() {
+        return coreWingIds;
+    }
 
     /** One line per wing, file or exhibit the last reload left out, as logged. For the checks and the pack author. */
     @Nonnull
@@ -208,26 +218,30 @@ public final class MuseumCatalog {
             coreExhibitNames.add(name);
             exhibitFiles.add(new FileRef(name, null, () -> reader(loader, path)));
         }
+        List<FileRef> packWings = new ArrayList<>();
         List<FileRef> packExhibits = new ArrayList<>();
         try {
             for (var file : AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(PATH)) {
                 String name = file.absolutePath().getFileName().toString();
                 if (!coreWingNames.contains(name)) {
-                    wingFiles.add(new FileRef(name, file.packName(), () -> Files.newBufferedReader(file.absolutePath(), StandardCharsets.UTF_8)));
+                    packWings.add(new FileRef(name, file.packName(), () -> Files.newBufferedReader(file.absolutePath(), StandardCharsets.UTF_8)));
+                } else if (!MuseumPlanGenerator.sameBytes(loader, PATH + "/" + name, file.absolutePath())) {
+                    // m2-fix-packs (hunt2_saves 9): the mod's own pack is the same bytes; any other is told.
+                    lines.add(MuseumPlanGenerator.sameNameLine(PATH + "/" + name, file.packName()));
                 }
             }
             for (var file : AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(MuseumPlanGenerator.EXHIBITS_PATH)) {
                 String name = file.absolutePath().getFileName().toString();
                 if (!coreExhibitNames.contains(name)) {
                     packExhibits.add(new FileRef(name, file.packName(), () -> Files.newBufferedReader(file.absolutePath(), StandardCharsets.UTF_8)));
+                } else if (!MuseumPlanGenerator.sameBytes(loader, MuseumPlanGenerator.EXHIBITS_PATH + "/" + name, file.absolutePath())) {
+                    lines.add(MuseumPlanGenerator.sameNameLine(MuseumPlanGenerator.EXHIBITS_PATH + "/" + name, file.packName()));
                 }
             }
         } catch (RuntimeException | LinkageError e) {
             LOG.atFine().log("Museum catalogue: the packs could not be listed (%s)", e.toString());
         }
-        packExhibits.sort(Comparator.comparing(FileRef::name));
-        exhibitFiles.addAll(packExhibits);
-        return assemble(wingFiles, exhibitFiles, lines);
+        return assemble(wingFiles, exhibitFiles, packWings, packExhibits, lines);
     }
 
     @Nonnull
@@ -247,10 +261,56 @@ public final class MuseumCatalog {
      */
     @Nonnull
     static List<MuseumWing> assemble(@Nonnull List<FileRef> wingFiles, @Nonnull List<FileRef> exhibitFiles, @Nonnull List<String> lines) {
+        List<FileRef> coreWings = new ArrayList<>(), packWings = new ArrayList<>(), coreExhibits = new ArrayList<>(), packExhibits = new ArrayList<>();
+        for (FileRef file : wingFiles) {
+            (file.pack() == null ? coreWings : packWings).add(file);
+        }
+        for (FileRef file : exhibitFiles) {
+            (file.pack() == null ? coreExhibits : packExhibits).add(file);
+        }
+        return assemble(coreWings, coreExhibits, packWings, packExhibits, lines);
+    }
+
+    /**
+     * m2-fix-packs (hunt2_saves 5): the claim order is this mod's wing files, this mod's Exhibits files, then the
+     * packs' wing files, then the packs' Exhibits files; pack files by pack name, then file name. So a pack can never
+     * take an exhibit from a core wing, and which of two packs wins does not change between boots.
+     */
+    @Nonnull
+    static List<MuseumWing> assemble(
+        @Nonnull List<FileRef> coreWings, @Nonnull List<FileRef> coreExhibits, @Nonnull List<FileRef> packWings, @Nonnull List<FileRef> packExhibits,
+        @Nonnull List<String> lines
+    ) {
+        Comparator<FileRef> byPack = Comparator.comparing((FileRef file) -> file.pack() == null ? "" : file.pack()).thenComparing(FileRef::name);
+        List<FileRef> sortedPackWings = new ArrayList<>(packWings);
+        sortedPackWings.sort(byPack);
+        List<FileRef> sortedPackExhibits = new ArrayList<>(packExhibits);
+        sortedPackExhibits.sort(byPack);
+        List<FileRef> sortedCoreExhibits = new ArrayList<>(coreExhibits);
+        sortedCoreExhibits.sort(Comparator.comparing(FileRef::name));
         Map<String, MuseumWing> wings = new LinkedHashMap<>();
         // item id -> the wing that shows it, or takes it as an alias
         Map<String, String> claimed = new LinkedHashMap<>();
         Gson gson = new Gson();
+        readWings(coreWings, wings, claimed, gson, lines);
+        coreWingIds = Set.copyOf(wings.keySet());
+        readExhibits(sortedCoreExhibits, wings, claimed, gson, lines);
+        readWings(sortedPackWings, wings, claimed, gson, lines);
+        readExhibits(sortedPackExhibits, wings, claimed, gson, lines);
+        List<MuseumWing> entries = new ArrayList<>();
+        for (MuseumWing wing : wings.values()) {
+            if (wing.shell()) {
+                lines.add("Museum: wing " + wing.id() + " has no exhibit that can be shown yet and is left out (its room is not built)");
+            } else {
+                entries.add(wing);
+            }
+        }
+        return List.copyOf(entries);
+    }
+
+    private static void readWings(
+        @Nonnull List<FileRef> wingFiles, @Nonnull Map<String, MuseumWing> wings, @Nonnull Map<String, String> claimed, @Nonnull Gson gson, @Nonnull List<String> lines
+    ) {
         for (FileRef file : wingFiles) {
             try (Reader reader = file.source().open()) {
                 JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
@@ -275,6 +335,11 @@ public final class MuseumCatalog {
                 lines.add("Museum: wing file " + file.label() + " could not be read and is left out (" + ex + ")");
             }
         }
+    }
+
+    private static void readExhibits(
+        @Nonnull List<FileRef> exhibitFiles, @Nonnull Map<String, MuseumWing> wings, @Nonnull Map<String, String> claimed, @Nonnull Gson gson, @Nonnull List<String> lines
+    ) {
         for (FileRef file : exhibitFiles) {
             try (Reader reader = file.source().open()) {
                 JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
@@ -313,15 +378,6 @@ public final class MuseumCatalog {
                 lines.add("Museum: Exhibits file " + file.label() + " could not be read and is left out (" + ex + ")");
             }
         }
-        List<MuseumWing> entries = new ArrayList<>();
-        for (MuseumWing wing : wings.values()) {
-            if (wing.shell()) {
-                lines.add("Museum: wing " + wing.id() + " has no exhibit that can be shown yet and is left out (its room is not built)");
-            } else {
-                entries.add(wing);
-            }
-        }
-        return List.copyOf(entries);
     }
 
     private static boolean newerSchema(@Nonnull JsonObject root, @Nonnull FileRef file, @Nonnull List<String> lines) {

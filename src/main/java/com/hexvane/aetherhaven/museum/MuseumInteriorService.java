@@ -47,6 +47,8 @@ public final class MuseumInteriorService {
     private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
     /** Opens under way, per town. Only touched on the town's home world thread and by the completion below. */
     private static final java.util.Map<UUID, CompletableFuture<World>> OPENING = new java.util.concurrent.ConcurrentHashMap<>();
+    /** How long an open may take before it fails and frees the Door (hunt2 worlds 5). */
+    static final long OPEN_TIMEOUT_SECONDS = 60L;
     /** How the last open of a town got its world and what it did to the displays. For the in-server checks. */
     private static final java.util.Map<UUID, OpenReport> LAST_OPEN = new java.util.concurrent.ConcurrentHashMap<>();
     /**
@@ -215,6 +217,9 @@ public final class MuseumInteriorService {
             } else {
                 world = InstancesPlugin.get().spawnInstance(layout.template(), name, home, returnPoint, config -> {
                     config.setDeleteOnRemove(false);
+                    if (com.hypixel.hytale.server.core.asset.type.gameplay.GameplayConfig.getAssetMap().getAsset(GAMEPLAY_CONFIG) != null) {
+                        config.setGameplayConfig(GAMEPLAY_CONFIG);
+                    }
                     config.setSpawnProvider(new GlobalSpawnProvider(arrivalTransform(layout)));
                 });
                 source = Source.NEW;
@@ -224,10 +229,18 @@ public final class MuseumInteriorService {
             MuseumInteriorLifecycle.endOpen(townId);
             return CompletableFuture.failedFuture(e);
         }
+        // m2-fix-guard (hunt2 worlds 5): an open whose world or section load never answers must not keep the Door and
+        // the lifecycle for good. After OPEN_TIMEOUT_SECONDS the open fails (the player at the Door is sent back and
+        // told), the next press tries again, and the sweep may put the interior to sleep. A real open takes well under
+        // a second for the 16 rooms (the build logs about 50 to 150 ms), plus up to about 11 s of settling.
+        opened.orTimeout(OPEN_TIMEOUT_SECONDS, java.util.concurrent.TimeUnit.SECONDS);
         OPENING.put(townId, opened);
         opened.whenComplete((done, error) -> {
             OPENING.remove(townId, opened);
             MuseumInteriorLifecycle.endOpen(townId);
+            if (error instanceof java.util.concurrent.TimeoutException) {
+                LOG.atWarning().log("Museum interior %s: the open did not finish within %s s; the Door is free again", name, OPEN_TIMEOUT_SECONDS);
+            }
         });
         return opened;
     }
@@ -247,7 +260,9 @@ public final class MuseumInteriorService {
         String signature = layout.signature();
         boolean changed = signature != null && !signature.isEmpty() && !signature.equals(builtSignature);
         boolean due = built < layout.layoutVersion() || changed;
-        if (due && built >= layout.layoutVersion() && interior.getPlayerCount() > 0) {
+        // m2-fix-guard: also a build recorded as partial (one version under the current, see below) is never redone
+        // under a visitor; within one run nobody can stand in galleries of an older version otherwise.
+        if (due && built >= layout.layoutVersion() - 1 && interior.getPlayerCount() > 0) {
             // A reload changed the plan while somebody is inside: they keep the galleries they stand in until the
             // interior next sleeps.
             LOG.atInfo().log("Museum interior %s: the plan changed (%s, built %s) but %s players are inside; it is rebuilt at its next opening",
@@ -317,8 +332,20 @@ public final class MuseumInteriorService {
                     TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
                     TownRecord town = tm.getTown(townId);
                     if (pastes.size() < layout.modules().size()) {
-                        // A module's prefab did not resolve: leave the old version recorded so the next open builds again.
-                        LOG.atWarning().log("Museum interior %s: %s of %s modules pasted, not recorded as built", interior.getName(), pastes.size(), layout.modules().size());
+                        // m2-fix-guard (the stale lockout of the m2-glue review, finding 1): a module's prefab did not
+                        // resolve. Leaving the OLD signature recorded made the galleries stale for good (every Use
+                        // refused, every rebuild failing the same way). Now what was pasted is recorded with the plan's
+                        // signature, so the galleries work, but one version under the current, so the next open with
+                        // nobody inside builds again and may pick the missing room up.
+                        LOG.atWarning().log("Museum interior %s: %s of %s modules pasted, recorded as a partial build (version %s) so it is built again at the next empty opening",
+                            interior.getName(), pastes.size(), layout.modules().size(), layout.layoutVersion() - 1);
+                        if (town != null) {
+                            town.getMuseum().markInteriorBuilt(layout.layoutVersion() - 1, newBounds);
+                            if (signature != null && !signature.isEmpty()) {
+                                town.getMuseum().markInteriorSignature(signature);
+                            }
+                            tm.updateTown(town);
+                        }
                         return;
                     }
                     if (town != null) {
@@ -362,6 +389,34 @@ public final class MuseumInteriorService {
             interior.getWorldConfig().markChanged();
             LOG.atInfo().log("Museum interior %s: players are saved while inside from now on", interior.getName());
         }
+        guardFluids(interior);
+    }
+
+    /** The interior's own gameplay config: the parent {@code Aetherhaven} with block placement off. */
+    public static final String GAMEPLAY_CONFIG = "Aetherhaven_Museum";
+
+    /**
+     * Interior thread. m2-fix-guard (hunt2 rules 1, worlds 1; decision D3): nobody pours or scoops a fluid in the
+     * galleries. The engine's bucket interactions (PlaceFluid, RefillContainer) raise no event; their only gate is
+     * {@code World.getGameplayConfig().getWorldConfig().isBlockPlacementAllowed()}, and {@code World.getGameplayConfig()}
+     * looks the config up by its id on every call (javap, 0.7.7), so setting the id here takes effect at once. The
+     * template names this config for new interiors; an interior made from an older template keeps the id it was made
+     * with until this runs on its first open with this jar, before anyone is let in. A missing asset is never set (the
+     * engine would fall back to its own default, which allows everything).
+     */
+    static boolean guardFluids(World interior) {
+        String now = interior.getWorldConfig().getGameplayConfig();
+        if (GAMEPLAY_CONFIG.equals(now)) {
+            return false;
+        }
+        if (com.hypixel.hytale.server.core.asset.type.gameplay.GameplayConfig.getAssetMap().getAsset(GAMEPLAY_CONFIG) == null) {
+            LOG.atWarning().log("Museum interior %s: no gameplay config %s is loaded; the interior keeps %s", interior.getName(), GAMEPLAY_CONFIG, now);
+            return false;
+        }
+        interior.getWorldConfig().setGameplayConfig(GAMEPLAY_CONFIG);
+        interior.getWorldConfig().markChanged();
+        LOG.atInfo().log("Museum interior %s: gameplay config %s -> %s (no fluid placing or scooping inside)", interior.getName(), now, GAMEPLAY_CONFIG);
+        return true;
     }
 
     /**
@@ -529,10 +584,17 @@ public final class MuseumInteriorService {
         return checkContext(home, interior, townId).thenCompose(context -> CompletableFuture.supplyAsync(() -> {
             java.util.Map<String, Integer> wanted = new java.util.TreeMap<>();
             int seated = 0;
+            // m2-extras REQUEST 2: a stage fixture shows several exhibits in one block (a Series Shelf holds up to six
+            // notes), so the stage way is compared by the distinct mounts holding a shown stage exhibit.
+            Set<String> stageMounts = new HashSet<>();
             for (MuseumSeat seat : context.plan().seats()) {
                 if (seat.itemId() != null && context.shown(seat)) {
                     seated++;
-                    wanted.merge(MuseumDisplayService.wayOf(context, seat), 1, Integer::sum);
+                    String way = MuseumDisplayService.wayOf(context, seat);
+                    wanted.merge(way, 1, Integer::sum);
+                    if (MuseumShows.STAGE.equals(way)) {
+                        stageMounts.add(seat.roomId() + "/" + seat.mountId());
+                    }
                 }
             }
             int records = 0;
@@ -566,8 +628,9 @@ public final class MuseumInteriorService {
                 wrong.add("creature + habitat + specimen show " + livingShown + " against " + livingWanted + " in the record; living seats " + seats
                     + "; habitat creatures in memory " + com.hexvane.aetherhaven.museum.show.ShowHabitat.allHabitatCreatures(context.interior()));
             }
-            if (shown.getOrDefault(MuseumShows.STAGE, 0) < wanted.getOrDefault(MuseumShows.STAGE, 0)) {
-                wrong.add("stage shows " + shown.getOrDefault(MuseumShows.STAGE, 0) + " fixtures in a changed state against " + wanted.get(MuseumShows.STAGE) + " in the record");
+            if (shown.getOrDefault(MuseumShows.STAGE, 0) < stageMounts.size()) {
+                wrong.add("stage shows " + shown.getOrDefault(MuseumShows.STAGE, 0) + " fixtures in a changed state against " + stageMounts.size()
+                    + " mounts holding " + wanted.get(MuseumShows.STAGE) + " stage exhibits in the record");
             }
             return new Census(records, seated, wanted, shown, wrong);
         }, interior));
@@ -645,8 +708,12 @@ public final class MuseumInteriorService {
                 }, home))
                 .thenCompose(snapshot -> snapshot == null
                     ? CompletableFuture.completedFuture(none)
-                    : CompletableFuture.supplyAsync(
-                        () -> MuseumShows.reconcile(new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, interior, plan, snapshot, boxes, null)), interior));
+                    : CompletableFuture.supplyAsync(() -> {
+                        // m2-fix-guard: every reconcile also makes sure of the interior's config, so an interior that
+                        // the boot loaded from an older save (and that is reconciled without an open) is guarded too.
+                        guardFluids(interior);
+                        return MuseumShows.reconcile(new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, interior, plan, snapshot, boxes, null));
+                    }, interior));
         }).exceptionally(error -> {
             // One way of showing that fails must never lock the Door: the galleries are built and the record is
             // untouched by a show, so the visitor goes in and the next wake tries again.

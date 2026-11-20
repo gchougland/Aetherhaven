@@ -8,6 +8,10 @@ import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.World;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -53,6 +57,55 @@ public final class ShowBlock implements MuseumShow {
         return seat.itemId() != null && (MuseumShows.BLOCK.equals(seat.show()) || MuseumShows.POSED.equals(seat.show()));
     }
 
+    /** m2-fix-sleep: every block a block seat's cell held that was neither air nor its own exhibit, as emptied, for the checks. */
+    private static final List<String> FOREIGN = new ArrayList<>();
+
+    /** For the checks: what {@link #reconcile} found in block seats' cells and emptied (seat, cell, block), oldest first. */
+    @Nonnull
+    public static List<String> foreignEmptied() {
+        synchronized (FOREIGN) {
+            return List.copyOf(FOREIGN);
+        }
+    }
+
+    public static void clearForeign() {
+        synchronized (FOREIGN) {
+            FOREIGN.clear();
+        }
+    }
+
+    private static void foreign(MuseumSeat seat, int[] cell, String held) {
+        String line = (seat.key() != null ? seat.key() : seat.roomId() + "/" + seat.mountId() + "#" + seat.seat()) + " at " + cell[0] + "," + cell[1] + ","
+            + cell[2] + " held " + held;
+        synchronized (FOREIGN) {
+            if (FOREIGN.size() < 200) {
+                FOREIGN.add(line);
+            }
+        }
+        LOG.atInfo().log("Museum: the exhibit cell of block seat %s; emptied", line);
+    }
+
+    private static long keyOf(int[] cell) {
+        return ((long) (cell[0] + 4096) << 40) | ((long) (cell[1] + 4096) << 20) | (cell[2] + 4096);
+    }
+
+    /** Whether this cell is the seat's own fixture (its anchor or another of its cells): never emptied as a stray. */
+    private static boolean fixtureCell(Context context, MuseumSeat seat, int[] cell) {
+        MuseumMount mount = seat.mountId() == null ? null : context.plan().mount(seat.roomId(), seat.mountId());
+        if (mount == null) {
+            return seat.mountId() != null;
+        }
+        if (mount.x() == cell[0] && mount.y() == cell[1] && mount.z() == cell[2]) {
+            return true;
+        }
+        for (int[] c : mount.cells()) {
+            if (c[0] == cell[0] && c[1] == cell[1] && c[2] == cell[2]) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Nonnull
     @Override
     public Result reconcile(@Nonnull Context context) {
@@ -60,17 +113,35 @@ public final class ShowBlock implements MuseumShow {
             return Result.NONE;
         }
         World world = context.interior();
+        MuseumSeat placed = context.placed();
         int set = 0;
         int emptied = 0;
         int kept = 0;
-        // Every seat on every call: a block is cheap to read, and a placing elsewhere must never leave one wrong.
+        // The cells a shown exhibit stands in, so a seat sharing a cell with it never empties it.
+        Set<Long> wantedCells = new HashSet<>();
         for (MuseumSeat seat : context.plan().seats()) {
-            if (!mine(seat)) {
+            if (mine(seat) && context.shown(seat) && MuseumShows.BLOCK.equals(MuseumDisplayService.wayOf(context, seat))) {
+                wantedCells.add(keyOf(cellOf(seat)));
+            }
+        }
+        for (MuseumSeat seat : context.plan().seats()) {
+            // m2-fix-sleep (hunt2_worlds 8): a placing or a take-back touches its own seat only. It works from a
+            // snapshot of the record that may be older than another placing's, and must never empty that one's
+            // block; every other seat is put right by the next full reconcile.
+            if (placed != null && !seat.equals(placed)) {
                 continue;
             }
-            String itemId = MuseumDisplayService.shownItemId(context, seat);
+            // m2-fix-sleep (hunt2_saves 2): a seat the plan shows as a block is looked at even when it holds no
+            // exhibit (a spare), and whatever stands in its cell that is not its exhibit is emptied: the rooms leave
+            // that cell free (contract 4.3), so anything there is an exhibit whose seat moved, or a pack's block left
+            // behind. A posed seat keeps the old rule: its cell is emptied only of its own block.
+            boolean blockSeat = MuseumShows.BLOCK.equals(seat.show());
+            if (!mine(seat) && !blockSeat) {
+                continue;
+            }
+            String itemId = seat.itemId() == null ? null : MuseumDisplayService.shownItemId(context, seat);
             String block = itemId == null ? null : MuseumDisplayService.blockOf(seat.wingId(), seat.itemId(), itemId);
-            if (block == null) {
+            if (block == null && !blockSeat) {
                 continue;
             }
             int[] cell = cellOf(seat);
@@ -78,19 +149,33 @@ public final class ShowBlock implements MuseumShow {
             if (now == null) {
                 continue; // the section is not in memory: nothing can be read or written here now
             }
-            boolean wanted = context.shown(seat) && MuseumShows.BLOCK.equals(MuseumDisplayService.wayOf(context, seat));
+            boolean wanted = block != null && context.shown(seat) && MuseumShows.BLOCK.equals(MuseumDisplayService.wayOf(context, seat));
             if (wanted) {
                 if (block.equals(now)) {
                     kept++;
-                } else if (!air(now)) {
-                    LOG.atWarning().log("Museum: the exhibit cell %s %s %s of %s holds %s; %s is not set there", cell[0], cell[1], cell[2], seat.key(), now, block);
-                } else if (ChunkSectionBlockUtil.setBlockByKey(world, cell[0], cell[1], cell[2], block, turnOf(context, seat), 0)) {
+                    continue;
+                }
+                if (!air(now)) {
+                    if (!blockSeat || fixtureCell(context, seat, cell) || !ChunkSectionBlockUtil.setBlockEmpty(world, cell[0], cell[1], cell[2], 0)) {
+                        LOG.atWarning().log("Museum: the exhibit cell %s %s %s of %s holds %s; %s is not set there", cell[0], cell[1], cell[2], seat.key(), now, block);
+                        continue;
+                    }
+                    foreign(seat, cell, now);
+                    emptied++;
+                }
+                if (ChunkSectionBlockUtil.setBlockByKey(world, cell[0], cell[1], cell[2], block, turnOf(context, seat), 0)) {
                     set++;
-                    if (seat.equals(context.placed())) {
+                    if (seat.equals(placed)) {
                         MuseumDisplayService.placingEffect(context, seat);
                     }
                 }
-            } else if (block.equals(now) && ChunkSectionBlockUtil.setBlockEmpty(world, cell[0], cell[1], cell[2], 0)) {
+            } else if (block != null && block.equals(now)) {
+                if (!wantedCells.contains(keyOf(cell)) && ChunkSectionBlockUtil.setBlockEmpty(world, cell[0], cell[1], cell[2], 0)) {
+                    emptied++;
+                }
+            } else if (blockSeat && !air(now) && !wantedCells.contains(keyOf(cell)) && !fixtureCell(context, seat, cell)
+                && ChunkSectionBlockUtil.setBlockEmpty(world, cell[0], cell[1], cell[2], 0)) {
+                foreign(seat, cell, now);
                 emptied++;
             }
         }

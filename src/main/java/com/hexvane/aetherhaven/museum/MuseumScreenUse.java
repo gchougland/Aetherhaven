@@ -104,6 +104,13 @@ public final class MuseumScreenUse {
             return false;
         }
         MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.current();
+        // m2-fix-guard (hunt2 rules 9): galleries built from another plan (a pack came or went while somebody was
+        // inside) do not stand where the new plan's travel cells are; travel waits for the rebuild like a placing does.
+        TownRecord home = town(townId);
+        if (!plan.isEmpty() && home != null && MuseumInteriorService.stale(home.peekMuseum())) {
+            playerRef.sendMessage(Message.translation("aetherhaven_museum_glue.rearranged"));
+            return false;
+        }
         MuseumPlanGenerator.Room room = plan.room(roomId);
         int[] spot = room == null ? null : MuseumLedgerRules.landing(plan.travelCell(roomId), (x, y, z) -> solidAt(world, x, y, z));
         if (room == null || spot == null) {

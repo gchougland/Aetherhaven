@@ -35,6 +35,8 @@ import javax.annotation.Nullable;
  */
 public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<MuseumPlacardPage.Data> {
     static final String U = "aetherhaven_museum_ui.";
+    /** This wave's own new lines (m2-fix-letters). */
+    static final String L = "aetherhaven_museum_letters.";
     static final String DOC = "Aetherhaven/MuseumPlacard.ui";
     static final String SEAT_DOC = "Aetherhaven/MuseumPlacardSeat.ui";
     static final String RESIDENT_DOC = "Aetherhaven/MuseumPlacardResident.ui";
@@ -130,7 +132,7 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
             if (habitat == null) {
                 return false;
             }
-            fillHabitat(b, plan, habitat, museum);
+            fillHabitat(b, e, plan, habitat, museum, member);
         }
         return true;
     }
@@ -231,7 +233,8 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
     }
 
     private void fillHabitat(
-        @Nonnull UICommandBuilder b, @Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumHabitat habitat, @Nullable TownMuseum museum
+        @Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumHabitat habitat,
+        @Nullable TownMuseum museum, boolean member
     ) {
         MuseumWing wing = MuseumCatalog.current().wing(habitat.wingId());
         List<MuseumSeat> residents = placed(habitat.residents());
@@ -253,6 +256,14 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
                 shown++;
                 b.set(card + " #ResName.TextSpans", UiMaterialLabels.itemNameMessage(itemId));
                 b.set(card + " #ResNote.TextSpans", given(donation));
+                // D4: a living exhibit can be taken back like any other (MuseumTakeBack removes the creature).
+                boolean take = member && MuseumTakeBack.possible(museum, seat.wingId(), itemId);
+                b.set(card + " #ResTake.Visible", take);
+                if (take) {
+                    b.set(card + " #ResTakeText.TextSpans", Message.translation(U + "placard.takeBack"));
+                    e.addEventBinding(CustomUIEventBindingType.Activating, card + " #ResTake",
+                        EventData.of("Action", "Take").append("Key", seat.wingId() + ":" + itemId), false);
+                }
             } else {
                 b.set(card + " #ResName.TextSpans", Message.translation(U + "placard.missing"));
                 b.set(card + " #ResNote.TextSpans", hint(wing, itemId));
@@ -277,7 +288,30 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
         int next = MuseumLedgerRules.nextThreshold(shown, thresholds);
         b.set("#PlacardNext.TextSpans", total > 0 && shown >= total ? Message.translation(U + "habitat.full")
             : next > 0 ? Message.translation(U + "habitat.next").param("count", Integer.toString(next)) : Message.raw(""));
-        b.set("#PlacardFootNote.TextSpans", Message.translation(U + "habitat.foot"));
+        b.set("#PlacardFootNote.TextSpans", note != null ? note : Message.translation(U + (member ? "habitat.foot" : "placard.foot.guest")));
+    }
+
+    /**
+     * Rules 8: the client's key is honoured only when it names a piece of a place of THIS page's own mount, or a
+     * resident of its own habitat. Null when it does not.
+     */
+    @Nullable
+    private MuseumSeat ownSeat(@Nonnull String wingId, @Nonnull String itemId) {
+        MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.current();
+        List<MuseumSeat> seats;
+        if (mountId != null) {
+            MuseumMount mount = plan.mount(roomId, mountId);
+            seats = mount == null ? List.of() : mount.seats();
+        } else {
+            MuseumHabitat habitat = habitatId == null ? null : plan.habitat(roomId, habitatId);
+            seats = habitat == null ? List.of() : habitat.residents();
+        }
+        for (MuseumSeat seat : placed(seats)) {
+            if (itemId.equals(seat.itemId()) && wingId.equals(seat.wingId())) {
+                return seat;
+            }
+        }
+        return null;
     }
 
     /** The places that name a piece, in seat order; spare places are left out. */
@@ -327,28 +361,40 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
             int colon = data.key.indexOf(':');
             String wingId = data.key.substring(0, colon);
             String itemId = data.key.substring(colon + 1);
-            // The button may be stale (another member took it, the page was open a while): ask the rule again.
-            if (!MuseumTakeBack.possible(town.peekMuseum(), wingId, itemId)) {
+            // Rules 8: whatever key the client sent, only a piece of this page's own mount or habitat is taken back.
+            // The button may also be stale (another member took it, the page was open a while): ask the rule again.
+            if (ownSeat(wingId, itemId) == null || !MuseumTakeBack.possible(town.peekMuseum(), wingId, itemId)) {
                 note = Message.translation(U + "placard.tookFailed");
                 refresh();
                 return;
             }
             World world = store.getExternalData().getWorld();
+            PlayerRef taker = ref.isValid() ? store.getComponent(ref, PlayerRef.getComponentType()) : null;
+            if (taker == null) {
+                return;
+            }
             // The take-back works on the town's own thread and hands the stack over; this page only asks and redraws.
             // One request at a time: a double click (or a binding sent twice by a redraw) must not ask twice.
             taking = true;
-            java.util.concurrent.CompletableFuture<Boolean> asked;
+            java.util.concurrent.CompletableFuture<MuseumTakeBack.Outcome> asked;
             try {
-                asked = MuseumTakeBack.takeBack(world, ref, townId, wingId, itemId);
+                // run, not takeBack: the page must know whether the stack reached the pack or is owed at the Door.
+                // The same 20 s answer as takeBack: a late answer still finishes the work, the page shows the failure line.
+                asked = MuseumTakeBack.run(world, new MuseumDonations.PlayerDonor(ref, taker), townId, wingId, itemId)
+                    .completeOnTimeout(MuseumTakeBack.Outcome.refused("no answer in 20 s"), 20, java.util.concurrent.TimeUnit.SECONDS)
+                    .exceptionally(error -> MuseumTakeBack.Outcome.refused("error: " + error));
             } catch (RuntimeException refused) {
                 taking = false;
                 note = Message.translation(U + "placard.tookFailed");
                 refresh();
                 return;
             }
-            asked.whenComplete((ok, error) -> world.execute(() -> {
+            asked.whenComplete((outcome, error) -> world.execute(() -> {
                 taking = false;
-                note = Message.translation(U + (Boolean.TRUE.equals(ok) && error == null ? "placard.took" : "placard.tookFailed"));
+                boolean ok = error == null && outcome != null && outcome.ok();
+                note = !ok ? Message.translation(U + "placard.tookFailed")
+                    : outcome.owed() ? Message.translation(L + "placard.tookOwed")
+                    : Message.translation(U + "placard.took");
                 refresh();
             }));
         }

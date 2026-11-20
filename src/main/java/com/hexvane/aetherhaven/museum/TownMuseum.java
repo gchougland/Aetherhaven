@@ -143,6 +143,41 @@ public final class TownMuseum {
         return wantedPaid != null && wantedPaid.contains(slotKey);
     }
 
+    /**
+     * m2-fix-give (D5): slot key to the Wanted week in which its bounty was CLAIMED by a placing (not a take-back's
+     * mark). The claimed piece stays the week's pick even when it is taken back, so a take-back never causes a second
+     * pick in the same week. Null on older saves.
+     */
+    private Map<String, Long> wantedWeeks;
+
+    /** The Wanted week in which this piece's bounty was claimed, or null. */
+    @Nullable
+    public Long wantedClaimWeek(@Nonnull String slotKey) {
+        return wantedWeeks == null ? null : wantedWeeks.get(slotKey);
+    }
+
+    /** The piece whose bounty a placing claimed in this Wanted week, or null (review of m2-fix-give, D5). */
+    @Nullable
+    public String wantedClaimedIn(long week) {
+        if (wantedWeeks == null) {
+            return null;
+        }
+        for (Map.Entry<String, Long> entry : wantedWeeks.entrySet()) {
+            if (entry.getValue() != null && entry.getValue() == week) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
+    /** Remembers the week a placing claimed this piece's bounty. */
+    public void noteWantedClaim(@Nonnull String slotKey, long week) {
+        if (wantedWeeks == null) {
+            wantedWeeks = new LinkedHashMap<>();
+        }
+        wantedWeeks.put(slotKey, week);
+    }
+
     /** Marks a piece's Wanted bonus as paid. Returns false when it already was. */
     public boolean markWantedPaid(@Nonnull String slotKey) {
         if (wantedPaid(slotKey)) {

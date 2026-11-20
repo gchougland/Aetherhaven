@@ -1,5 +1,6 @@
 package com.hexvane.aetherhaven.museum.show;
 
+import com.hexvane.aetherhaven.museum.MuseumDisplayService;
 import com.hexvane.aetherhaven.museum.MuseumMount;
 import com.hexvane.aetherhaven.museum.MuseumSeat;
 import com.hexvane.aetherhaven.museum.MuseumShows;
@@ -361,7 +362,20 @@ public final class ShowFigure implements MuseumShow {
         int spawned = 0;
         int removed = 0;
         int kept = 0;
+        MuseumSeat placed = context.placed();
+        MuseumMount placedMount = placed == null || placed.mountId() == null ? null : context.plan().mount(placed.roomId(), placed.mountId());
         for (Wanted want : wanted) {
+            // m2-fix-sleep (hunt2_worlds 4): after a placing only the placed seat's own mount is looked at, and never a
+            // mount whose section is parked (NonTicking): its figure is out of the entity store, so the scan cannot see
+            // it, and a figure stood there now would be parked beside it and saved, two on one dais after the wake.
+            // Review (m2-fix-sleep): keyed on the placing itself, not on its mount. A placing on a seat without a mount
+            // (a habitat resident) touches no figure: its snapshot may be older than an armour placing on another dais.
+            if (placed != null && (placedMount == null || !want.mount().key().equals(placedMount.key()))) {
+                continue;
+            }
+            if (!MuseumDisplayService.entitiesAwake(world, want.x(), want.y(), want.z())) {
+                continue;
+            }
             boolean keep = false;
             for (Found figure : found) {
                 if (!figure.at(want.x(), want.y(), want.z()) || !figure.ref().isValid()) {

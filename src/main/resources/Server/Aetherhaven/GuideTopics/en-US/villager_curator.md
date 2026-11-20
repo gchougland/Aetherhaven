@@ -24,6 +24,8 @@ Talk to Hobart and choose **View the collection** to read his Collector's Ledger
 
 Choose **How does the museum work?** for a reminder. He will also tell you about the halls, about fish and critters, about what changes as the museum fills and about taking a piece back.
 
+Hold any find and choose **What is this I am holding?** and Hobart tells you which room it belongs in, or that it is already on show.
+
 Hobart writes to you as the collection grows, and again whenever a wing is complete.
 
 ### Friendship

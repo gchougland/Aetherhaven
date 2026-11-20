@@ -398,27 +398,31 @@ class MuseumPlanGeneratorTest {
         String all = String.join("\n", lines);
         assertEquals(2, wings.size(), all);
         MuseumWing a = wings.get(0);
-        assertEquals(List.of("One", "Two", "Four"), a.exhibits().stream().map(MuseumWing.Exhibit::itemId).toList());
-        assertEquals(List.of("Three", "Five"), wings.get(1).exhibits().stream().map(MuseumWing.Exhibit::itemId).toList());
+        // m2-fix-packs (hunt2_saves 5) CHANGED what this test pinned: the core's Exhibits files now claim before any
+        // pack's wing file, so the core's more.json keeps "Three" for wing a and the pack's wing b loses it (before,
+        // the pack wing took it from the core).
+        assertEquals(List.of("One", "Two", "Four", "Three"), a.exhibits().stream().map(MuseumWing.Exhibit::itemId).toList());
+        assertEquals(List.of("Five"), wings.get(1).exhibits().stream().map(MuseumWing.Exhibit::itemId).toList());
         assertTrue(all.contains("Museum: 1 pending exhibits of wing a in a.json are not loaded"), all);
         assertTrue(all.contains("Museum: exhibit b:Two_Old of b.json of pack Pack is left out, wing a already shows or takes that item"), all);
         assertTrue(all.contains("Museum: wing a of a2.json of pack Pack is left out, a wing with that id was already read"), all);
         assertTrue(all.contains("Museum: new.json of pack Pack is schema 2, this Aetherhaven reads up to 1; left out"), all);
-        assertTrue(all.contains("Museum: exhibit a:Three of more.json is left out, wing b already shows or takes that item"), all);
+        assertTrue(all.contains("Museum: exhibit b:Three of b.json of pack Pack is left out, wing a already shows or takes that item"), all);
+        assertFalse(all.contains("of more.json is left out"), all);
         assertTrue(all.contains("Museum: Exhibits file orphan.json of pack Pack is left out, its wing nowhere is not here"), all);
         assertTrue(all.contains("Museum: wing shell has no exhibit that can be shown yet and is left out (its room is not built)"), all);
-        // The finish step was written for two exhibits; the wing resolved to three, so finishing pays at three and
+        // The finish step was written for two exhibits; the wing resolved to four, so finishing pays at four and
         // the step keeps its number. The fraction step is kept and stored as minus its per-mille.
         assertEquals(List.of(1, 2, -500), a.rewards().stream().map(MuseumWing.Reward::paidStep).toList());
         MuseumWing.Reward finish = a.rewards().get(1);
-        assertEquals(3, finish.dueCount());
-        assertFalse(finish.due(2, 3));
-        assertTrue(finish.due(3, 3));
-        assertTrue(a.rewards().get(0).due(1, 3), "an earlier step keeps its count");
-        assertTrue(a.rewards().get(2).due(2, 3) && !a.rewards().get(2).due(1, 3));
+        assertEquals(4, finish.dueCount());
+        assertFalse(finish.due(3, 4));
+        assertTrue(finish.due(4, 4));
+        assertTrue(a.rewards().get(0).due(1, 4), "an earlier step keeps its count");
+        assertTrue(a.rewards().get(2).due(2, 4) && !a.rewards().get(2).due(1, 4));
         // An item that does not exist here: the wing shrinks and the finish follows it.
         MuseumCatalog resolved = new MuseumCatalog(wings, id -> !id.equals("Four"));
-        assertEquals(2, resolved.wing("a").rewards().get(1).dueCount());
+        assertEquals(3, resolved.wing("a").rewards().get(1).dueCount());
         assertEquals(2, resolved.wing("a").rewards().get(1).paidStep());
     }
 
@@ -516,5 +520,162 @@ class MuseumPlanGeneratorTest {
         }
         assertEquals(285, total, all);
         assertEquals(14, wings.size());
+    }
+
+    // ------------------------------------------------------------------ m2-fix-packs: what a stranger's pack may do
+
+    /** Review (hunt2_saves 5 with two packs): the same pack wins a shared item whatever order the packs are listed in. */
+    @Test
+    void twoPacksClaimingOneItemGiveItToTheFirstPackByNameInEitherListingOrder() {
+        java.util.function.Function<Boolean, List<String>> run = zedFirst -> {
+            List<String> lines = new ArrayList<>();
+            MuseumCatalog.FileRef core = new MuseumCatalog.FileRef("core.json", null, () -> new StringReader(
+                "{\"schema\":1,\"id\":\"core\",\"order\":1,\"exhibits\":[{\"itemId\":\"Mine\"}]}"));
+            MuseumCatalog.FileRef zed = new MuseumCatalog.FileRef("a_zed.json", "Zed:Pack", () -> new StringReader(
+                "{\"schema\":1,\"id\":\"zed\",\"order\":5,\"exhibits\":[{\"itemId\":\"Shared\"},{\"itemId\":\"Mine\"}]}"));
+            MuseumCatalog.FileRef alpha = new MuseumCatalog.FileRef("z_alpha.json", "Alpha:Pack", () -> new StringReader(
+                "{\"schema\":1,\"id\":\"alpha\",\"order\":6,\"exhibits\":[{\"itemId\":\"Shared\"},{\"itemId\":\"Own\"}]}"));
+            MuseumCatalog.FileRef zedMore = new MuseumCatalog.FileRef("aa.json", "Zed:Pack", () -> new StringReader(
+                "{\"schema\":1,\"wingId\":\"zed\",\"exhibits\":[{\"itemId\":\"Own\"}]}"));
+            List<MuseumWing> wings = MuseumCatalog.assemble(zedFirst ? List.of(core, zed, alpha) : List.of(core, alpha, zed), List.of(zedMore), lines);
+            List<String> out = new ArrayList<>();
+            for (MuseumWing wing : wings) {
+                out.add(wing.id() + "=" + wing.exhibits().stream().map(MuseumWing.Exhibit::itemId).toList());
+            }
+            out.add(String.join("\n", lines));
+            return out;
+        };
+        List<String> one = run.apply(true);
+        List<String> two = run.apply(false);
+        assertEquals(one, two, "the listing order of the packs changes nothing");
+        String all = one.get(one.size() - 1);
+        assertTrue(one.contains("core=[Mine]"), one.toString());
+        assertTrue(one.contains("alpha=[Shared, Own]"), one.toString());
+        assertTrue(one.contains("zed=[]") || one.stream().noneMatch(s -> s.startsWith("zed=")), one.toString());
+        assertTrue(all.contains("exhibit zed:Shared of a_zed.json of pack Zed:Pack is left out, wing alpha already shows or takes that item"), all);
+        assertTrue(all.contains("exhibit zed:Mine of a_zed.json of pack Zed:Pack is left out, wing core already shows or takes that item"), all);
+        assertTrue(all.contains("exhibit zed:Own of aa.json of pack Zed:Pack is left out, wing alpha already shows or takes that item"), all);
+    }
+
+    /** The shipped hub plan, whole: the stricter loader refuses none of the core's rooms and drops none of its writes. */
+    @Test
+    void theShippedMuseumGivesNoRefusalLineUnderTheStricterRules() {
+        MuseumPlanGenerator.Generated made = shipped("hub", -1);
+        MuseumPlanGenerator.Plan plan = made.plan();
+        for (String line : plan.refusals()) {
+            assertFalse(line.contains("refused") || line.contains("dropped") || line.contains("left out"), line);
+        }
+        assertEquals(16, plan.rooms().size(), String.valueOf(plan.refusals()));
+        assertEquals(193, plan.mounts().size());
+        long seated = plan.seats().stream().filter(seat -> seat.itemId() != null).count();
+        assertEquals(285, seated);
+        assertEquals(List.of(), plan.inStorage());
+    }
+
+    private static final String HONEST = "{\"schema\":1,\"id\":\"t_room\",\"wing\":\"relics\",\"prefab\":\"" + RELICS + "\",\"size\":[15,8,13],"
+        + "\"doorway\":{\"side\":\"east\",\"offset\":6},\"slots\":[{\"mount\":\"a\",\"itemId\":\"X\",\"cell\":[3,1,2],\"kind\":\"plinth\",\"facing\":\"south\"}]}";
+
+    @Test
+    void aSeatNumberUsedTwiceOrAGapRefusesTheRoomWithTheCheckersLine() {
+        List<String> lines = new ArrayList<>();
+        String twice = HONEST.replace("\"facing\":\"south\"}]", "\"facing\":\"south\",\"seat\":0},{\"mount\":\"a\",\"itemId\":\"Y\",\"seat\":0}]");
+        assertNull(room(twice, lines));
+        assertEquals(List.of("Museum: room t_room refused: mount a uses seat 0 twice"), lines);
+        lines.clear();
+        String gap = HONEST.replace("\"facing\":\"south\"}]", "\"facing\":\"south\",\"seat\":0},{\"mount\":\"a\",\"itemId\":\"Y\",\"seat\":2}]");
+        assertNull(room(gap, lines));
+        assertEquals(List.of("Museum: room t_room refused: mount a has seats [0, 2]; seat numbers go 0, 1, 2 with no gap"), lines);
+        assertNotNull(room(HONEST, new ArrayList<>()), "seat 0 alone is sound");
+    }
+
+    @Test
+    void theLoaderRefusesWhatThePackCheckerRefusesInItsWords() {
+        String seats = refusalsFor(HONEST.replace("\"facing\":\"south\"}]", "\"facing\":\"south\",\"seats\":2}]")).toString();
+        assertTrue(seats.contains("Museum: room t_room refused: mount a has 3 seats, kind plinth holds 1"), seats);
+        String use = refusalsFor(HONEST.replace("\"facing\":\"south\"}]", "\"facing\":\"south\",\"use\":[[5,3,5]]}]")).toString();
+        assertTrue(use.contains("Museum: room t_room refused: mount a: use cell [5, 3, 5] holds no block"), use);
+        String habitat = refusalsFor(HONEST.replace("]}", "],\"habitats\":[{\"id\":\"pool\",\"tag\":\"pond\",\"mode\":\"swim\",\"capacity\":1,"
+            + "\"boxes\":[[[0,1,3],[2,2,4]]]}]}")).toString();
+        assertTrue(habitat.contains("Museum: room t_room refused: habitat pool box [0, 1, 3] to [2, 2, 4] is not inside the room's walls"), habitat);
+        String shared = refusalsFor(HONEST.replace("\"facing\":\"south\"}]", "\"facing\":\"south\"},{\"mount\":\"b\",\"cell\":[3,1,2],\"kind\":\"plinth\",\"facing\":\"south\",\"seats\":1}]")).toString();
+        assertTrue(shared.contains("Museum: room t_room refused: mount b and mount a share the cell 3,1,2"), shared);
+        for (String line : refusalsFor(HONEST)) {
+            assertFalse(line.contains("refused"), line);
+        }
+    }
+
+    @Test
+    void aPacksSetPieceStandsOnlyInItsOwnRoomsOrTheSpineAndWritesOnlyInsideTheBox() {
+        MuseumSetPiece onCore = piece("p_on_dig", "core_dig", List.of(new MuseumSetPiece.Write(2, 1, 2, "Rock_Stone")));
+        MuseumSetPiece everywhere = piece("p_everywhere", "*", List.of(new MuseumSetPiece.Write(2, 1, 2, "Rock_Stone")));
+        MuseumSetPiece onHall = piece("p_on_hall", "hall", List.of(new MuseumSetPiece.Write(2, 1, 2, "Rock_Stone"), new MuseumSetPiece.Write(2, 1, 40, "Rock_Stone")));
+        MuseumSetPiece coreOwn = piece("core_x", "core_dig", List.of(new MuseumSetPiece.Write(2, 1, 40, "Rock_Stone")));
+        List<String> lines = new ArrayList<>();
+        MuseumPlanGenerator.Spine spine = MuseumPlanGenerator.readSpine(LOADER, lines).withShape("hub");
+        MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.generate(spine, MuseumPlanGenerator.readRooms(LOADER, lines), wings(new ArrayList<>()),
+            List.of(onCore, everywhere, onHall, coreOwn), Map.of("p_on_dig", "Hexvane:Bad", "p_everywhere", "Hexvane:Bad", "p_on_hall", "Hexvane:Bad"),
+            PREFABS, 30, true, lines).plan();
+        String all = String.join("\n", plan.refusals());
+        assertTrue(all.contains("Museum: set piece p_on_dig of pack Hexvane:Bad is left out: room core_dig is not a room of that pack"), all);
+        assertTrue(all.contains("Museum: set piece p_everywhere of pack Hexvane:Bad is left out: a pack's set piece stands in that pack's own rooms or the spine"), all);
+        assertTrue(all.contains("Museum: set piece p_on_hall of pack Hexvane:Bad: the write of Rock_Stone at 2,1,40 lies outside room hall and is dropped"), all);
+        assertFalse(all.contains("2,1,2 lies outside"), all);
+        assertFalse(all.contains("core_x"), "the core's own pieces are not judged: " + all);
+        assertTrue(plan.setPieces().stream().anyMatch(p -> p.id().equals("p_on_hall")));
+        assertTrue(plan.setPieces().stream().noneMatch(p -> p.id().equals("p_on_dig")));
+    }
+
+    @Test
+    void aPacksSetPieceInItsOwnTurnedRoomKeepsItsInsideWritesAndDropsTheOneOutside() {
+        List<String> lines = new ArrayList<>();
+        MuseumPlanGenerator.Spine spine = MuseumPlanGenerator.readSpine(LOADER, lines).withShape("hub");
+        List<MuseumPlanGenerator.RoomFile> rooms = new ArrayList<>(MuseumPlanGenerator.readRooms(LOADER, lines));
+        rooms.add(MuseumPlanGenerator.parseRoom(new StringReader(HONEST.replace("t_room", "own_room")), "Hexvane:Own", "own_room.json", new ArrayList<>()));
+        MuseumSetPiece own = piece("own_piece", "own_room", List.of(new MuseumSetPiece.Write(2, 1, 2, "Rock_Stone"), new MuseumSetPiece.Write(2, 1, 13, "Rock_Stone")));
+        MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.generate(spine, rooms, wings(new ArrayList<>()), List.of(own), Map.of("own_piece", "Hexvane:Own"),
+            PREFABS, 30, true, lines).plan();
+        MuseumPlanGenerator.Room room = plan.room("own_room");
+        assertNotNull(room, String.valueOf(plan.refusals()));
+        assertNotEquals(0, room.rotation(), "the pack's room is turned, so the box test runs on turned cells");
+        String all = String.join("\n", plan.refusals());
+        assertTrue(all.contains("Museum: set piece own_piece of pack Hexvane:Own: the write of Rock_Stone at 2,1,13 lies outside room own_room and is dropped"), all);
+        assertFalse(all.contains("2,1,2 lies outside"), all);
+        assertFalse(all.contains("own_piece of pack Hexvane:Own is left out"), all);
+        assertTrue(plan.setPieces().stream().anyMatch(p -> p.id().equals("own_piece")));
+    }
+
+    private static MuseumSetPiece piece(String id, String room, List<MuseumSetPiece.Write> writes) {
+        return new MuseumSetPiece(1, id, room, null, true, new MuseumSetPiece.When(new double[] {0.1}, null, null, null, null, null, null),
+            null, null, List.of(), List.of(writes), null);
+    }
+
+    /** Where every core seat stands: room, mount or habitat, seat number, exhibit and point. */
+    private static List<String> coreSeats(MuseumPlanGenerator.Plan plan) {
+        List<String> out = new ArrayList<>();
+        for (MuseumSeat seat : plan.seats()) {
+            if (seat.roomId().startsWith("core_")) {
+                out.add(seat.roomId() + "/" + seat.mountId() + "/" + seat.habitatId() + "#" + seat.seat() + "=" + seat.wingId() + ":" + seat.itemId()
+                    + "@" + seat.x() + "," + seat.y() + "," + seat.z());
+            }
+        }
+        return out;
+    }
+
+    @Test
+    void aRefusedPackRoomLeavesNoHoleAndMovesNoCoreSeat() {
+        List<String> lines = new ArrayList<>();
+        MuseumPlanGenerator.Spine spine = MuseumPlanGenerator.readSpine(LOADER, lines).withShape("hub");
+        List<MuseumPlanGenerator.RoomFile> core = MuseumPlanGenerator.readRooms(LOADER, lines);
+        List<MuseumWing> wings = wings(new ArrayList<>());
+        MuseumPlanGenerator.Plan alone = MuseumPlanGenerator.generate(spine, core, wings, List.of(), PREFABS, 30, true, new ArrayList<>()).plan();
+        // A pack room on the relics wing (the arms arm) whose habitat pokes through its wall.
+        String bad = HONEST.replace("t_room", "bad_room").replace("]}", "],\"habitats\":[{\"id\":\"pool\",\"tag\":\"pond\",\"mode\":\"swim\",\"capacity\":1,"
+            + "\"boxes\":[[[0,1,3],[2,2,4]]]}]}");
+        List<MuseumPlanGenerator.RoomFile> with = new ArrayList<>(core);
+        with.add(MuseumPlanGenerator.parseRoom(new StringReader(bad), "Hexvane:Bad", "bad_room.json", new ArrayList<>()));
+        MuseumPlanGenerator.Plan refused = MuseumPlanGenerator.generate(spine, with, wings, List.of(), PREFABS, 30, true, new ArrayList<>()).plan();
+        assertTrue(refused.refusals().toString().contains("Museum: room bad_room refused: habitat pool box"), String.valueOf(refused.refusals()));
+        assertEquals(alone.signature(), refused.signature(), "the same modules in the same places: no hole, no plug moved");
+        assertEquals(coreSeats(alone), coreSeats(refused));
     }
 }

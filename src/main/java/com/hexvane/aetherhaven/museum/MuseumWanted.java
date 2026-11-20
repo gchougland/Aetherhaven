@@ -62,6 +62,10 @@ public final class MuseumWanted {
             return null;
         }
         int colon = pick.indexOf(':');
+        if (museum != null && museum.wantedPaid(pick)) {
+            // Found this week already (and perhaps taken back since): its bounty is spent, the line rests till next week.
+            return null;
+        }
         return museum != null && museum.donation(pick.substring(0, colon), pick.substring(colon + 1)) != null ? null : pick;
     }
 
@@ -76,6 +80,12 @@ public final class MuseumWanted {
             return null;
         }
         long week = weekOf(gameEpochDay);
+        // D5 (m2-fix-give, review): a piece claimed this week IS the week's pick, whatever was taken back or placed
+        // since, so a take-back never causes a second pick in the same week.
+        String claimedNow = museum == null ? null : museum.wantedClaimedIn(week);
+        if (claimedNow != null) {
+            return claimedNow;
+        }
         String best = null;
         double bestScore = Double.NEGATIVE_INFINITY;
         for (MuseumWing wing : MuseumCatalog.current().wings()) {
@@ -89,7 +99,9 @@ public final class MuseumWanted {
                 if (donation != null && !placedThisWeek) {
                     continue;
                 }
-                if (museum != null && museum.wantedPaid(key) && !placedThisWeek) {
+                // Review (hunt3 extras 2, way B): a piece whose bonus is spent (claimed in another week, or taken
+                // back) never joins the draw again, also when it is placed again this week: it would steal the pick.
+                if (museum != null && museum.wantedPaid(key)) {
                     continue;
                 }
                 double weight = exhibit.wantedWeight() > 0 ? exhibit.wantedWeight() : 1.0;
@@ -127,7 +139,11 @@ public final class MuseumWanted {
         if (museum.wantedPaid(key) || !key.equals(pick(townId, museum, gameEpochDay))) {
             return false;
         }
-        return museum.markWantedPaid(key);
+        if (!museum.markWantedPaid(key)) {
+            return false;
+        }
+        museum.noteWantedClaim(key, weekOf(gameEpochDay));
+        return true;
     }
 
     /** Called once from MuseumBootstrap.register. */

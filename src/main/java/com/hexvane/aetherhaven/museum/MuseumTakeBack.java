@@ -120,8 +120,9 @@ public final class MuseumTakeBack {
             if (done.refusal() != null) {
                 return CompletableFuture.completedFuture(done.refusal());
             }
-            // From here the record is gone and saved, the stack is in our hands and the reservation is held: every path
-            // below hands the stack over (or owes it) and releases the reservation exactly once.
+            // m2-fix-give (D6, saves 1): the record still holds the piece and the reservation is held. The stack goes
+            // into the pack and the taker's file is written FIRST; only then is the record removed and saved. A hard stop
+            // between the two can at worst leave the piece both on show and in the pack for one tick, never in neither.
             MuseumSeat seat = plan.seatFor(wingId, itemId);
             List<int[]> cells = new ArrayList<>();
             if (seat != null) {
@@ -133,20 +134,48 @@ public final class MuseumTakeBack {
             }
             CompletableFuture<Void> awake = cells.isEmpty() ? CompletableFuture.completedFuture(null)
                 : MuseumDisplayService.wake(interior, cells).completeOnTimeout(null, 5, TimeUnit.SECONDS).exceptionally(error -> null);
+            // Step 2, interior: the stack into the pack and the taker's file written now (or nothing, when it cannot go).
             return awake.thenCompose(ignored -> {
+                CompletableFuture<Boolean> given;
                 try {
-                    return CompletableFuture.supplyAsync(() -> handOver(interior, home, townId, taker, plan, seat, done), interior);
+                    given = CompletableFuture.supplyAsync(() -> giveNow(interior, taker, seat, done), interior);
                 } catch (RuntimeException refused) {
-                    // The galleries closed meanwhile: the stack is owed, never lost.
-                    MuseumDonations.owe(home, townId, taker.uuid(), List.of(done.stack()));
-                    MuseumDonations.release(key);
-                    return CompletableFuture.completedFuture(new Outcome(true, true, done.stack(), "the galleries took no work; the stack is owed"));
+                    // The galleries closed meanwhile: nothing was handed out, so the record owes it (step 3).
+                    given = CompletableFuture.completedFuture(false);
                 }
-            }).exceptionally(error -> {
-                LOG.atWarning().withCause(error).log("Museum take-back of %s:%s in town %s failed after the record was removed; the stack is owed", wingId, itemId, townId);
-                MuseumDonations.owe(home, townId, taker.uuid(), List.of(done.stack()));
-                MuseumDonations.release(key);
-                return new Outcome(true, true, done.stack(), "failed after the record was removed; the stack is owed");
+                return given.exceptionally(error -> {
+                    LOG.atWarning().withCause(error).log("Museum take-back of %s: the hand-over failed before the stack reached the pack", done.key());
+                    return false;
+                });
+            }).thenCompose(inPack -> {
+                // Step 3, home: the record goes (owing the stack in the same change when it did not reach the pack) and
+                // is saved after the taker's file.
+                CompletableFuture<Removed> removedNow;
+                try {
+                    removedNow = CompletableFuture.supplyAsync(() -> removeRecord(home, townId, taker, done, wingId, itemId, inPack), home);
+                } catch (RuntimeException refused) {
+                    removedNow = CompletableFuture.failedFuture(refused);
+                }
+                return removedNow.thenCompose(after -> {
+                    // Step 4, interior: the seat's own way takes its thing down; the glint is forgotten; the key is released.
+                    try {
+                        return CompletableFuture.supplyAsync(() -> takeDown(interior, townId, taker, plan, seat, after, inPack), interior);
+                    } catch (RuntimeException refused) {
+                        MuseumDonations.release(key);
+                        return CompletableFuture.completedFuture(new Outcome(true, !inPack, done.stack(), "taken back; the galleries closed before the display was taken down"));
+                    }
+                }).exceptionally(error -> {
+                    MuseumDonations.release(key);
+                    if (inPack) {
+                        // The town's world refused the removal after the stack reached the pack: the piece is both in the
+                        // pack and still in the record. Rare (the world stopping); written down loudly.
+                        LOG.atSevere().withCause(error).log("Museum take-back of %s in town %s: the stack is in the pack but the record could not be changed", done.key(), townId);
+                        return new Outcome(true, false, done.stack(), "in the pack; the record could not be changed");
+                    }
+                    LOG.atWarning().withCause(error).log("Museum take-back of %s in town %s: nothing changed (the record keeps the piece)", done.key(), townId);
+                    taker.tell(Message.translation(L + "takeBack.noTown"));
+                    return Outcome.refused("the record could not be changed; nothing moved");
+                });
             });
         }).exceptionally(error -> {
             LOG.atWarning().withCause(error).log("Museum take-back of %s:%s in town %s could not be decided", wingId, itemId, townId);
@@ -157,7 +186,11 @@ public final class MuseumTakeBack {
     /** What the home step did: a refusal, or the stack and the snapshot to show from. */
     private record Removed(@Nullable Outcome refusal, @Nullable ItemStack stack, @Nullable TownMuseum snapshot, @Nonnull String key) {}
 
-    /** Home thread. Membership, stale galleries, the reservation, the stack; then the record goes. */
+    /**
+     * Home thread, step 1. Rules 8 (m2-fix-give): whatever key the client sent, the taker must be a member of THIS town,
+     * the record must still hold THIS exhibit with a stack this server reads, and no reservation may be open on it. The
+     * record is NOT changed here; the reservation is held from here to the end.
+     */
     private static Removed remove(
         World home, UUID townId, MuseumDonations.Donor taker, MuseumPlanGenerator.Plan plan, String key, String wingId, String itemId
     ) {
@@ -177,13 +210,16 @@ public final class MuseumTakeBack {
             taker.tell(Message.translation("aetherhaven_museum_glue.rearranged"));
             return new Removed(Outcome.refused("the galleries were built from another plan"), null, null, key);
         }
+        if (!plan.isEmpty() && plan.seatFor(wingId, itemId) == null && museum.donation(wingId, itemId) == null) {
+            taker.tell(Message.translation(L + "takeBack.gone"));
+            return new Removed(Outcome.refused("no such exhibit"), null, null, key);
+        }
         if (!MuseumDonations.reserve(key)) {
             taker.tell(Message.translation(L + "takeBack.busy"));
             return new Removed(Outcome.refused("someone is placing or taking back this piece right now"), null, null, key);
         }
-        TownMuseum.Donation donation = null;
         try {
-            donation = museum.donation(wingId, itemId);
+            TownMuseum.Donation donation = museum.donation(wingId, itemId);
             if (donation == null) {
                 MuseumDonations.release(key);
                 taker.tell(Message.translation(L + "takeBack.gone"));
@@ -195,53 +231,80 @@ public final class MuseumTakeBack {
                 taker.tell(Message.translation(L + "takeBack.forGood"));
                 return new Removed(Outcome.refused("given for good: no stack this server can read"), null, null, key);
             }
-            museum.wing(wingId).donated().remove(itemId);
-            // Decision (written in the notes): a piece taken back can never be the Wanted piece again, so taking pieces
-            // back cannot steer the week's pick onto one the player already holds.
-            museum.markWantedPaid(wingId + ":" + itemId);
-            tm.updateTown(town);
-            return new Removed(null, stack, museum.snapshot(), key);
+            return new Removed(null, stack, null, key);
         } catch (RuntimeException e) {
-            if (donation != null && museum.donation(wingId, itemId) == null) {
-                // The record was removed and something after it threw: put it back, nothing was handed out.
-                museum.wing(wingId).donated().put(itemId, donation);
-            }
             MuseumDonations.release(key);
             throw e;
         }
     }
 
-    /** Interior thread. The stack to the pack or owed; the seat reconciled; the glint forgotten; the reservation released. */
-    private static Outcome handOver(
-        World interior, World home, UUID townId, MuseumDonations.Donor taker, MuseumPlanGenerator.Plan plan, @Nullable MuseumSeat seat, Removed done
+    /** Interior thread, step 2. True when the stack is now in the taker's pack and their file was written. */
+    private static boolean giveNow(World interior, MuseumDonations.Donor taker, @Nullable MuseumSeat seat, Removed done) {
+        ItemStack stack = done.stack();
+        if (!taker.present() || !taker.fits(List.of(stack))) {
+            return false;
+        }
+        List<ItemStack> left = taker.giveFitting(List.of(stack));
+        if (!left.isEmpty()) {
+            return false;
+        }
+        // D6: the inventory changed; the file first, the record after.
+        taker.saveNow();
+        return true;
+    }
+
+    /**
+     * Home thread, step 3. The record goes; the stack is owed in the same change when it did not reach the pack; the
+     * piece's Wanted bonus is marked spent; the record is saved (after the taker's file, MuseumSaves).
+     */
+    private static Removed removeRecord(
+        World home, UUID townId, MuseumDonations.Donor taker, Removed done, String wingId, String itemId, boolean inPack
+    ) {
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        TownManager tm = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
+        TownRecord town = tm == null ? null : tm.getTown(townId);
+        if (town == null) {
+            throw new IllegalStateException("the town is gone");
+        }
+        TownMuseum museum = town.getMuseum();
+        TownMuseum.Donation donation = museum.donation(wingId, itemId);
+        if (donation == null) {
+            // Cannot happen under the reservation; never owe a piece that is no longer in the record.
+            LOG.atSevere().log("Museum take-back of %s in town %s: the record lost the piece under the reservation", done.key(), townId);
+            return new Removed(null, done.stack(), museum.snapshot(), done.key());
+        }
+        museum.wing(wingId).donated().remove(itemId);
+        if (!inPack) {
+            String text = MuseumStacks.encode(done.stack());
+            if (text != null) {
+                museum.owe(taker.uuid().toString(), text);
+            } else {
+                // Nothing to owe it as: the piece stays on show.
+                museum.wing(wingId).donated().put(itemId, donation);
+                throw new IllegalStateException("the stack cannot be written down to be owed");
+            }
+        }
+        // Decision (written in the notes): a piece taken back can never be the Wanted piece again, so taking pieces back
+        // cannot steer the week's pick onto one the player already holds.
+        museum.markWantedPaid(wingId + ":" + itemId);
+        MuseumSaves.townNow(tm, town);
+        // The kill tests time their hard stop from this line.
+        LOG.atInfo().log("Museum take-back recorded: %s took back %s in town %s (%s)", taker.name(), done.key(), townId,
+            inPack ? "in the pack, player file asked first" : "owed in the record");
+        return new Removed(null, done.stack(), museum.snapshot(), done.key());
+    }
+
+    /** Interior thread, step 4. The seat reconciled, the glint forgotten, the taker told; the reservation released. */
+    private static Outcome takeDown(
+        World interior, UUID townId, MuseumDonations.Donor taker, MuseumPlanGenerator.Plan plan, @Nullable MuseumSeat seat, Removed done, boolean inPack
     ) {
         ItemStack stack = done.stack();
-        boolean owed = false;
-        // Review fix: once the stack is in the pack or owed, nothing after it may owe it again, and the reservation is
-        // released here exactly once (an exception thrown out of this method used to reach the caller's fallback,
-        // which owed the stack a second time and released the key again, perhaps a placing's key taken meanwhile).
-        boolean settled = false;
         try {
             try {
-                if (taker.present() && taker.fits(List.of(stack))) {
-                    Vector3d at = seat == null ? new Vector3d() : new Vector3d(seat.x(), seat.y(), seat.z());
-                    taker.give(List.of(stack), interior, at);
-                    settled = true;
-                    taker.tell(Message.translation(L + "takeBack.done").param("item", Message.translation(MuseumDonations.itemNameKey(stack.getItemId()))));
-                } else {
-                    owed = true;
-                    MuseumDonations.owe(home, townId, taker.uuid(), List.of(stack));
-                    settled = true;
-                    taker.tell(Message.translation(L + "takeBack.owed").param("item", Message.translation(MuseumDonations.itemNameKey(stack.getItemId()))));
-                }
+                Message item = Message.translation(MuseumDonations.itemNameKey(stack.getItemId()));
+                taker.tell(Message.translation(L + (inPack ? "takeBack.done" : "takeBack.owed")).param("item", item));
             } catch (RuntimeException e) {
-                if (!settled) {
-                    // Not handed over: owed, never lost (a player may get a little twice, never nothing).
-                    owed = true;
-                    MuseumDonations.owe(home, townId, taker.uuid(), List.of(stack));
-                }
-                LOG.atWarning().withCause(e).log("Museum take-back of %s in town %s: the hand-over failed; %s", done.key(), townId,
-                    settled ? "the stack was already handed over" : "the stack is owed");
+                LOG.atWarning().withCause(e).log("Museum take-back of %s: the line to the taker failed", done.key());
             }
             if (seat != null && done.snapshot() != null) {
                 try {
@@ -253,7 +316,7 @@ public final class MuseumTakeBack {
                 }
                 MuseumGlint.forget(townId, seat.key());
             }
-            return new Outcome(true, owed, stack, owed ? "taken back and owed" : "taken back into the pack");
+            return new Outcome(true, !inPack, stack, inPack ? "taken back into the pack" : "taken back and owed");
         } finally {
             MuseumDonations.release(done.key());
         }
@@ -460,6 +523,120 @@ public final class MuseumTakeBack {
         }
     }
 
+    /**
+     * A pack donor whose hand-over ({@code giveFitting}) or whose file save ({@code saveNow}) throws ONCE: drives the
+     * error paths of a take-back and of a placing (m2-fix-give, rules 7; the m2-extras review's open point).
+     */
+    private static final class Failing implements MuseumDonations.Donor {
+        private final MuseumDonations.PackDonor inner;
+        final java.util.concurrent.atomic.AtomicBoolean failGive = new java.util.concurrent.atomic.AtomicBoolean();
+        final java.util.concurrent.atomic.AtomicBoolean failSave = new java.util.concurrent.atomic.AtomicBoolean();
+
+        Failing(MuseumDonations.PackDonor inner) {
+            this.inner = inner;
+        }
+
+        @Nonnull @Override public UUID uuid() { return inner.uuid(); }
+        @Nonnull @Override public String name() { return inner.name(); }
+        @Override public boolean present() { return inner.present(); }
+        @Override public int count(@Nonnull String itemId) { return inner.count(itemId); }
+        @Override public boolean takeOne(@Nonnull String itemId) { return inner.takeOne(itemId); }
+        @Override public int held(@Nonnull String itemId) { return inner.held(itemId); }
+        @Override public boolean takeHeld(@Nonnull String itemId) { return inner.takeHeld(itemId); }
+        @Nullable @Override public String heldItemId() { return inner.heldItemId(); }
+        @Nullable @Override public ItemStack takeHeldStack(@Nonnull String itemId) { return inner.takeHeldStack(itemId); }
+        @Nullable @Override public ItemStack takeOneStack(@Nonnull String itemId) { return inner.takeOneStack(itemId); }
+        @Override public boolean fits(@Nonnull List<ItemStack> stacks) { return inner.fits(stacks); }
+        @Override public void give(@Nonnull List<ItemStack> stacks, @Nonnull World room, @Nonnull Vector3d fallback) { inner.give(stacks, room, fallback); }
+        @Override public void tell(@Nonnull Message message) { inner.tell(message); }
+
+        @Nonnull
+        @Override
+        public List<ItemStack> giveFitting(@Nonnull List<ItemStack> stacks) {
+            if (failGive.getAndSet(false)) {
+                throw new IllegalStateException("injected by the check: the hand-over failed");
+            }
+            return inner.giveFitting(stacks);
+        }
+
+        @Override
+        public void saveNow() {
+            if (failSave.getAndSet(false)) {
+                throw new IllegalStateException("injected by the check: the file save failed after the take");
+            }
+        }
+    }
+
+    /** Home thread read: how many stacks are owed to the player, and takes them back out (decoded) when asked. */
+    private static CompletableFuture<List<ItemStack>> takeOwedBack(World home, UUID townId, UUID player) {
+        return CompletableFuture.supplyAsync(() -> {
+            TownRecord record = AetherhavenWorldRegistries.getOrCreateTownManager(home, AetherhavenPlugin.get()).getTown(townId);
+            require(record != null, "error paths", "the fixture town is gone");
+            List<ItemStack> out = new ArrayList<>();
+            for (String text : record.getMuseum().takeOwed(player.toString())) {
+                ItemStack stack = MuseumStacks.decode(text);
+                require(stack != null, "error paths", "an owed stack does not read: " + text);
+                out.add(stack);
+            }
+            return out;
+        }, home);
+    }
+
+    /**
+     * 6b. (a) A take-back whose hand-over throws: the piece leaves the record and is owed (never in neither place,
+     * never in both), the key is released (a placing right after works). (b) A placing whose file save throws after
+     * the stack left the hand: nothing is recorded and the stack is owed. Each owed stack is taken back out of the
+     * record and placed again, so the fixture ends as it was.
+     */
+    private static CompletableFuture<Void> failurePaths(
+        World home, World interior, UUID townId, UUID owner, MuseumDonations.PackDonor member,
+        com.hypixel.hytale.server.core.inventory.container.SimpleItemContainer pack, MuseumSeat seat, MuseumPlanGenerator.Plan plan, List<String> facts
+    ) {
+        String itemId = seat.itemId();
+        int[] cell = useCell(plan, seat);
+        Failing failing = new Failing(member);
+        failing.failGive.set(true);
+        int before = member.count(itemId);
+        return take(interior, failing, townId, seat).thenCompose(outcome -> {
+            require(outcome.ok() && outcome.owed(), "error paths (a)", "a take-back whose hand-over threw answered " + outcome.ok() + "/" + outcome.owed() + " " + outcome.detail());
+            require(member.count(itemId) == before, "error paths (a)", "the pack holds " + member.count(itemId) + " of " + itemId + " (was " + before + ")");
+            return pause(500).thenCompose(ignored -> MuseumInteriorService.shownKeys(home, townId)).thenCompose(shown -> {
+                require(!shown.contains(seat.key()), "error paths (a)", seat.key() + " is still in the record after the take-back");
+                return takeOwedBack(home, townId, owner);
+            });
+        }).thenCompose(owed -> {
+            require(owed.size() == 1 && itemId.equals(owed.getFirst().getItemId()), "error paths (a)", "owed after the failed hand-over: " + owed);
+            pack.addItemStack(owed.getFirst());
+            return place(interior, member, itemId, cell);
+        }).thenCompose(again -> {
+            require(again.kind() == MuseumDonations.Kind.DONATED, "error paths (a)", "placing after the failed take-back: " + again.kind() + " " + again.detail() + " (the key was not released?)");
+            facts.add("6b. ERROR PATHS: a take-back of " + seat.key() + " whose hand-over threw left the record and was owed (1 stack, in neither the pack twice nor the record), and a placing right after took the key.");
+            // (b) the placing whose save throws after the take: take it back first, normally.
+            return take(interior, member, townId, seat);
+        }).thenCompose(back -> {
+            require(back.ok() && !back.owed() && member.count(itemId) == before + 1, "error paths (b)", "the normal take-back before (b): " + back.detail());
+            Failing saving = new Failing(member);
+            saving.failSave.set(true);
+            member.hold(itemId);
+            return CompletableFuture.supplyAsync(() -> MuseumDonations.useDisplay(interior, saving, cell[0], cell[1], cell[2]), interior).thenCompose(f -> f);
+        }).thenCompose(failed -> {
+            require(failed.kind() == MuseumDonations.Kind.REFUSED, "error paths (b)", "a placing whose save threw answered " + failed.kind() + " " + failed.detail());
+            require(member.count(itemId) == before, "error paths (b)", "the pack holds " + member.count(itemId) + " of " + itemId + " after the failed placing");
+            return pause(500).thenCompose(ignored -> MuseumInteriorService.shownKeys(home, townId)).thenCompose(shown -> {
+                require(!shown.contains(seat.key()), "error paths (b)", seat.key() + " was recorded although the placing failed before the record");
+                return takeOwedBack(home, townId, owner);
+            });
+        }).thenCompose(owed -> {
+            require(owed.size() == 1 && itemId.equals(owed.getFirst().getItemId()), "error paths (b)", "owed after the failed placing: " + owed);
+            pack.addItemStack(owed.getFirst());
+            return place(interior, member, itemId, cell);
+        }).thenAccept(again -> {
+            require(again.kind() == MuseumDonations.Kind.DONATED, "error paths (b)", "placing after the failed placing: " + again.kind() + " " + again.detail());
+            require(member.count(itemId) == before, "error paths (b)", "the pack holds " + member.count(itemId) + " at the end (was " + before + ")");
+            facts.add("A placing of " + seat.key() + " whose save threw after the take recorded nothing and owed the stack (1); placed again normally, nothing left owed.");
+        });
+    }
+
     /** The chosen wing (small, with sets and steps) and the fixture town whose Wanted pick lies in it. */
     private static final List<String> SMALL_WINGS = List.of("library", "wardrobe", "trophies");
 
@@ -592,8 +769,16 @@ public final class MuseumTakeBack {
                 require(state.json().equals(before[0].json()), "take back", "the sticky record moved: before " + before[0].json() + " after " + state.json());
                 require(coins(pack) == gold[0], "take back", "gold changed from " + gold[0] + " to " + coins(pack));
                 require(paidEvents(town[0]).equals(paid[0]), "take back", "events " + eventLine(town[0]));
+                // D5 (m2-fix-give): taking the claimed pick back never moves the week's pick to a second piece, and the
+                // Ledger line rests (its bounty is spent).
+                TownRecord rec = AetherhavenWorldRegistries.getTownAcrossWorlds(town[0], null);
+                long today = MuseumWanted.homeDay(town[0], com.hexvane.aetherhaven.reputation.VillagerReputationService.currentGameEpochDay(home.getEntityStore().getStore()));
+                String pickNow = rec == null ? null : MuseumWanted.pick(town[0], rec.peekMuseum(), today);
+                require(wanted[0].key().equals(pickNow), "take back", "the week's Wanted pick moved from " + wanted[0].key() + " to " + pickNow + " after the take-back");
+                require(rec == null || MuseumWanted.wanted(town[0], rec.peekMuseum(), today) == null, "take back", "the Ledger names a Wanted piece again in the same week");
                 facts.add("2. TAKEN BACK into the pack: record " + state.records() + " pieces, paid steps, paid sets, completed wing, stages and the Wanted"
-                    + " mark exactly as before (the record without its donations read the same), gold the same.");
+                    + " mark exactly as before (the record without its donations read the same), gold the same; the week's pick is still "
+                    + pickNow + " and the Ledger names none (D5).");
                 return count(home, interiorBox[0], town[0], records[0] - 1, "after the take-back");
             })
             .thenCompose(line -> {
@@ -758,6 +943,8 @@ public final class MuseumTakeBack {
                     });
                 });
             })
+            // ---- 6b (m2-fix-give, rules 7 and the extras review): the error paths, driven by injected failures.
+            .thenCompose(seat -> failurePaths(home, interiorBox[0], town[0], owner, member, pack, seat, plan, facts).thenApply(ignored -> seat))
             .thenCompose(seat -> {
                 // ---- 7. A full pack: the stack is owed in the town record, handed over at the Door.
                 // The one slot holds another exhibit of the fixture wing, so the stack taken back cannot join it.

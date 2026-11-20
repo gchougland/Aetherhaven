@@ -442,6 +442,30 @@ public final class MuseumPlanGenerator {
             MuseumFixtureKinds.posedFixtures(), refusals);
     }
 
+    /**
+     * m2-fix-packs: the plan this server would have with this mod's own room files only (same catalogue, spine and
+     * set pieces), for the check that a pack's refused room leaves no hole and moves no core seat.
+     */
+    @Nonnull
+    static Generated coreOnly() {
+        ClassLoader loader = loader();
+        List<String> refusals = new ArrayList<>();
+        List<RoomFile> rooms = new ArrayList<>();
+        for (RoomFile room : readRooms(loader, refusals)) {
+            if (room.core()) {
+                rooms.add(room);
+            }
+        }
+        List<MuseumWing> wings = new ArrayList<>();
+        for (MuseumWing wing : MuseumCatalog.current().wings()) {
+            if (wing.valid()) {
+                wings.add(wing);
+            }
+        }
+        return generate(readSpine(loader, refusals), rooms, wings, MuseumFixtures.setPieces(), serverPrefabs(), MuseumSettings.maxRooms(),
+            MuseumFixtureKinds.posedFixtures(), new ArrayList<>());
+    }
+
     /** The plan of this server with its modules, or null when no pack ships a room. Never cached before it was checked. */
     @Nullable
     static Generated generated() {
@@ -620,9 +644,18 @@ public final class MuseumPlanGenerator {
             }
         }
         try {
-            for (var file : AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(ROOMS_PATH)) {
+            // m2-fix-packs (hunt2_saves 5): packs by name, then file, so the first of two claims is the same every boot.
+            List<AetherhavenPackAssetScanner.PackJsonFile> packFiles = new ArrayList<>(AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(ROOMS_PATH));
+            packFiles.sort(Comparator.comparing(AetherhavenPackAssetScanner.PackJsonFile::packName)
+                .thenComparing(file -> file.absolutePath().getFileName().toString()));
+            for (var file : packFiles) {
                 String name = file.absolutePath().getFileName().toString();
-                if (coreFiles.contains(name) && byId.values().stream().anyMatch(room -> room.core() && room.source().equals(name))) {
+                if (coreFiles.contains(name)) {
+                    // This mod's jar is also a registered pack: its own copy is the same bytes and is skipped quietly.
+                    // Another pack's file under a core file's name is left out with one line (hunt2_saves 9).
+                    if (!sameBytes(loader, ROOMS_PATH + "/" + name, file.absolutePath())) {
+                        refusals.add(sameNameLine(ROOMS_PATH + "/" + name, file.packName()));
+                    }
                     continue;
                 }
                 try (InputStream in = Files.newInputStream(file.absolutePath())) {
@@ -635,6 +668,21 @@ public final class MuseumPlanGenerator {
             LOG.atFine().log("Museum plan: the packs could not be listed for rooms (%s)", e.toString());
         }
         return new ArrayList<>(byId.values());
+    }
+
+    /** The one line for a pack file that has the path of one of this mod's files (the pack checker's words). */
+    @Nonnull
+    static String sameNameLine(@Nonnull String path, @Nonnull String pack) {
+        return "Museum: " + path + " of pack " + pack + " has the same path as a file of Aetherhaven and would replace it; rename it (left out)";
+    }
+
+    /** Whether a pack's file holds exactly the bytes of this mod's resource of that path (the mod's own pack). */
+    static boolean sameBytes(@Nonnull ClassLoader loader, @Nonnull String resource, @Nonnull java.nio.file.Path file) {
+        try (InputStream in = loader.getResourceAsStream(resource)) {
+            return in != null && java.util.Arrays.equals(in.readAllBytes(), Files.readAllBytes(file));
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private static void keep(@Nonnull Map<String, RoomFile> byId, @Nullable RoomFile room, @Nonnull List<String> refusals) {
@@ -713,6 +761,13 @@ public final class MuseumPlanGenerator {
                 }
             }
         }
+        // m2-fix-packs (hunt2_saves 4): a mount's bound seats are numbered 0, 1, 2 ... with no number twice and no
+        // gap, or two items fight over one seat key and one of them can never be placed. Same words as the checker.
+        String seatRule = seatNumbering(seats, mounts.keySet());
+        if (seatRule != null) {
+            refusals.add("Museum: room " + id + " refused: " + seatRule);
+            return null;
+        }
         List<HabitatSpec> habitats = new ArrayList<>();
         if (root.has("habitats") && root.get("habitats").isJsonArray()) {
             for (JsonElement element : root.getAsJsonArray("habitats")) {
@@ -772,6 +827,29 @@ public final class MuseumPlanGenerator {
         return new RoomFile(id, wing, integer(root, "order", 1000), textOrNull(root, "arm"), text(root, "nameLangKey", ""), pack,
             root.has("repeatable") && root.get("repeatable").getAsBoolean(), prefab, size[0], size[1], size[2], side, offset,
             new ArrayList<>(mounts.values()), habitats, pieces, patrons, source);
+    }
+
+    /** The first mount whose bound seat numbers are not exactly 0 to n-1, as the refusal reason, or null. */
+    @Nullable
+    static String seatNumbering(@Nonnull Map<String, List<SeatLine>> seats, @Nonnull java.util.Collection<String> order) {
+        for (String mountId : order) {
+            List<SeatLine> own = seats.getOrDefault(mountId, List.of());
+            Set<Integer> used = new HashSet<>();
+            List<Integer> numbers = new ArrayList<>();
+            for (SeatLine seat : own) {
+                if (!used.add(seat.seat())) {
+                    return "mount " + mountId + " uses seat " + seat.seat() + " twice";
+                }
+                numbers.add(seat.seat());
+            }
+            for (int n = 0; n < own.size(); n++) {
+                if (!used.contains(n)) {
+                    numbers.sort(Comparator.naturalOrder());
+                    return "mount " + mountId + " has seats " + numbers + "; seat numbers go 0, 1, 2 with no gap";
+                }
+            }
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------------------------------- plan-time readback
@@ -842,20 +920,41 @@ public final class MuseumPlanGenerator {
             return "size says " + room.sizeX() + "," + room.sizeY() + "," + room.sizeZ() + " but its prefab covers " + minX + "," + minY + "," + minZ
                 + " to " + maxX + "," + maxY + "," + maxZ + " (it must start at 0,0,0 and be exactly that size)";
         }
+        // m2-fix-packs (hunt2_saves 3): every rule below is one the pack checker refuses, in the checker's own words
+        // (tools/museum_pack_check.py prints "room <id> refused: <the same reason>").
+        int wet = 0;
+        for (PrefabCell cell : cells) {
+            wet += cell.fluid() ? 1 : 0;
+        }
+        if (wet > 0) {
+            return "it holds " + wet + " fluid cells; water is written by code from a habitat's boxes, never by the prefab";
+        }
+        for (PrefabCell cell : cells) {
+            if (cell.block().startsWith("Water") || cell.block().startsWith("Lava") || cell.block().startsWith("Fluid")) {
+                return cell.block() + " at " + cell.x() + "," + cell.y() + "," + cell.z() + ": no water or lava in a room prefab";
+            }
+        }
         int[] door = doorCell(room);
         int[] out = outward(room.doorSide());
-        for (int along = -1; along <= 1; along++) {
-            for (int y = 1; y <= 3; y++) {
-                int x = door[0] + (out[0] == 0 ? along : 0);
-                int z = door[1] + (out[1] == 0 ? along : 0);
-                PrefabCell block = at.get(key(x, y, z));
-                if (block != null) {
-                    return "doorway cell " + x + "," + y + "," + z + " holds " + block.block() + ", it must be open (3 wide, 3 high from y 1, centred on offset "
-                        + room.doorOffset() + " of the " + room.doorSide() + " wall)";
+        // The doorway's wall cells and the layer just inside them: a visitor walks through both.
+        for (int depth = 0; depth <= 1; depth++) {
+            for (int along = -1; along <= 1; along++) {
+                for (int y = 1; y <= 3; y++) {
+                    int x = door[0] + (out[0] == 0 ? along : 0) - out[0] * depth;
+                    int z = door[1] + (out[1] == 0 ? along : 0) - out[1] * depth;
+                    PrefabCell block = at.get(key(x, y, z));
+                    if (block != null) {
+                        return "doorway cell " + x + "," + y + "," + z + " holds " + block.block() + ", it must be open (3 wide, 3 high from y 1, centred on offset "
+                            + room.doorOffset() + " of the " + room.doorSide() + " wall)";
+                    }
                 }
             }
         }
-        Set<Long> taken = new HashSet<>();
+        String holes = shellHoles(room, at, door, out);
+        if (holes != null) {
+            return holes;
+        }
+        Map<Long, String> owner = new HashMap<>();
         for (MountSpec mount : room.mounts()) {
             MuseumFixtureKind kind = MuseumFixtureKinds.of(mount.kind());
             if (kind == null) {
@@ -874,8 +973,20 @@ public final class MuseumPlanGenerator {
                     + (block.turn() >= 0 && block.turn() < 4 ? FACINGS.get(block.turn()) : "turn " + block.turn()) + (block.filler() != 0 ? " (not its anchor cell)" : "")
                     + ", wanted " + kind.block() + " facing " + mount.facing();
             }
-            if (!taken.add(key(mount.x(), mount.y(), mount.z()))) {
-                return "slot " + mount.id() + " at " + mount.x() + "," + mount.y() + "," + mount.z() + " is the second slot on that cell";
+            String fixture = fixtureRefusal(room, mount, kind, at, owner);
+            if (fixture != null) {
+                return fixture;
+            }
+        }
+        for (HabitatSpec spec : room.habitats()) {
+            for (int[] box : spec.boxes()) {
+                int[] size = {room.sizeX(), room.sizeY(), room.sizeZ()};
+                for (int axis = 0; axis < 3; axis++) {
+                    if (box[axis] < 1 || box[axis + 3] > size[axis] - 2) {
+                        return "habitat " + spec.id() + " box [" + box[0] + ", " + box[1] + ", " + box[2] + "] to [" + box[3] + ", " + box[4] + ", " + box[5]
+                            + "] is not inside the room's walls";
+                    }
+                }
             }
         }
         for (HabitatSpec spec : room.habitats()) {
@@ -897,6 +1008,135 @@ public final class MuseumPlanGenerator {
                         + (block == null ? "nothing" : block.block()) + ", wanted " + kind.block();
                 }
             }
+        }
+        return null;
+    }
+
+    /**
+     * The shell must be closed but for the doorway (a room stands in a void): every cell of the floor, the ceiling and
+     * the four walls holds a block. Cells are walked in the checker's order so its "first" cells are the same.
+     */
+    @Nullable
+    private static String shellHoles(@Nonnull RoomFile room, @Nonnull Map<Long, PrefabCell> at, @Nonnull int[] door, @Nonnull int[] out) {
+        int sx = room.sizeX(), sy = room.sizeY(), sz = room.sizeZ();
+        Set<Long> doorway = new HashSet<>();
+        for (int along = -1; along <= 1; along++) {
+            for (int y = 1; y <= 3; y++) {
+                doorway.add(key(door[0] + (out[0] == 0 ? along : 0), y, door[1] + (out[1] == 0 ? along : 0)));
+            }
+        }
+        List<int[]> holes = new ArrayList<>();
+        java.util.function.BiConsumer<int[], Boolean> look = (c, skip) -> {
+            if (!at.containsKey(key(c[0], c[1], c[2])) && !doorway.contains(key(c[0], c[1], c[2]))) {
+                holes.add(c);
+            }
+        };
+        for (int x = 0; x < sx; x++) {
+            for (int z = 0; z < sz; z++) {
+                look.accept(new int[] {x, 0, z}, false);
+                look.accept(new int[] {x, sy - 1, z}, false);
+            }
+        }
+        for (int y = 1; y < sy - 1; y++) {
+            for (int x = 0; x < sx; x++) {
+                look.accept(new int[] {x, y, 0}, false);
+                look.accept(new int[] {x, y, sz - 1}, false);
+            }
+            for (int z = 1; z < sz - 1; z++) {
+                look.accept(new int[] {0, y, z}, false);
+                look.accept(new int[] {sx - 1, y, z}, false);
+            }
+        }
+        if (holes.isEmpty()) {
+            return null;
+        }
+        List<String> first = new ArrayList<>();
+        for (int[] c : holes.subList(0, Math.min(4, holes.size()))) {
+            first.add(c[0] + "," + c[1] + "," + c[2]);
+        }
+        return holes.size() + " holes in the shell, first " + String.join(", ", first);
+    }
+
+    /**
+     * One mount's fixture against its prefab (m2-fix-packs, hunt2_saves 3): every cell of the fixture inside the room
+     * and free of other blocks, no cell shared with another mount, a block show's exhibit cell air (the generator's
+     * own seat point, as ShowBlock writes it), a figure's two cells free, every use cell a block, and no more seats
+     * than the kind holds. Null when it is sound.
+     */
+    @Nullable
+    private static String fixtureRefusal(
+        @Nonnull RoomFile room, @Nonnull MountSpec mount, @Nonnull MuseumFixtureKind kind, @Nonnull Map<Long, PrefabCell> at, @Nonnull Map<Long, String> owner
+    ) {
+        String id = mount.id();
+        int x = mount.x(), y = mount.y(), z = mount.z();
+        int[] right = rightOf(mount.facing());
+        int[] front = frontOf(mount.facing());
+        List<int[]> cells = new ArrayList<>();
+        if (LEGACY_KINDS.contains(mount.kind())) {
+            cells.addAll(new MuseumInteriorLayout.Slot(room.wing(), "", x, y, z, mount.kind(), mount.facing()).cells());
+        } else {
+            cells.add(new int[] {x, y, z});
+            for (int[] c : kind.cells()) {
+                if (c[0] != 0 || c[1] != 0 || c[2] != 0) {
+                    cells.add(new int[] {x + c[0] * right[0] + c[2] * front[0], y + c[1], z + c[0] * right[1] + c[2] * front[1]});
+                }
+            }
+        }
+        for (int i = 0; i < cells.size(); i++) {
+            int[] c = cells.get(i);
+            String where = c[0] + "," + c[1] + "," + c[2];
+            String first = owner.putIfAbsent(key(c[0], c[1], c[2]), id);
+            if (first != null && !first.equals(id)) {
+                return "mount " + id + " and mount " + first + " share the cell " + where;
+            }
+            if (i > 0) {
+                PrefabCell held = at.get(key(c[0], c[1], c[2]));
+                if (held != null && !kind.blocks().contains(held.block())) {
+                    return "mount " + id + " needs " + where + " free for its fixture, it holds " + held.block();
+                }
+            }
+            if (c[0] < 0 || c[0] >= room.sizeX() || c[1] < 0 || c[1] >= room.sizeY() || c[2] < 0 || c[2] >= room.sizeZ()) {
+                return "mount " + id + " reaches outside the room at " + where;
+            }
+        }
+        if (MuseumShows.BLOCK.equals(kind.show())) {
+            double[] p = kind.seats().isEmpty() ? new double[] {0, 1.0, 0} : kind.seats().get(0).point();
+            int ex = (int) Math.floor(x + 0.5 + p[0] * right[0] + p[2] * front[0]);
+            int ey = (int) Math.floor(y + p[1]);
+            int ez = (int) Math.floor(z + 0.5 + p[0] * right[1] + p[2] * front[1]);
+            PrefabCell held = at.get(key(ex, ey, ez));
+            if (held != null) {
+                return "mount " + id + " shows a real block at " + ex + "," + ey + "," + ez + ", which must be air; it holds " + held.block();
+            }
+            if (p[2] >= 1) {
+                // A block shown in FRONT (the Picture Frame): every cell in front of the fixture stays air.
+                for (int[] c : kind.cells()) {
+                    int fx = x + c[0] * right[0] + (c[2] + 1) * front[0];
+                    int fy = y + c[1];
+                    int fz = z + c[0] * right[1] + (c[2] + 1) * front[1];
+                    PrefabCell ahead = at.get(key(fx, fy, fz));
+                    if ((fx != ex || fy != ey || fz != ez) && ahead != null) {
+                        return "mount " + id + " needs the cell " + fx + "," + fy + "," + fz + " in front of it free, it holds " + ahead.block();
+                    }
+                }
+            }
+        }
+        if (MuseumShows.FIGURE.equals(kind.show())) {
+            for (int up = 1; up <= 2; up++) {
+                if (at.containsKey(key(x, y + up, z))) {
+                    return "the figure on mount " + id + " needs " + x + "," + (y + up) + "," + z + " free";
+                }
+            }
+        }
+        for (int[] use : mount.use()) {
+            if (!at.containsKey(key(use[0], use[1], use[2]))) {
+                return "mount " + id + ": use cell " + java.util.Arrays.toString(use) + " holds no block";
+            }
+        }
+        int seats = mount.seats().size() + mount.spareSeats();
+        int holdsSeats = Math.max(1, kind.seats().size());
+        if (seats > holdsSeats) {
+            return "mount " + id + " has " + seats + " seats, kind " + mount.kind() + " holds " + holdsSeats;
         }
         return null;
     }
@@ -968,6 +1208,15 @@ public final class MuseumPlanGenerator {
         @Nonnull Spine spine, @Nonnull List<RoomFile> allRooms, @Nonnull List<MuseumWing> wings, @Nonnull List<MuseumSetPiece> setPieces,
         @Nullable Prefabs prefabs, int maxRooms, boolean posed, @Nonnull List<String> refusals
     ) {
+        return generate(spine, allRooms, wings, setPieces, MuseumFixtures.piecePacks(), prefabs, maxRooms, posed, refusals);
+    }
+
+    /** The same, with the pack of each set piece given ({@code id -> pack name}; a piece not in it is the core's). */
+    @Nonnull
+    static Generated generate(
+        @Nonnull Spine spine, @Nonnull List<RoomFile> allRooms, @Nonnull List<MuseumWing> wings, @Nonnull List<MuseumSetPiece> setPieces,
+        @Nonnull Map<String, String> piecePacks, @Nullable Prefabs prefabs, int maxRooms, boolean posed, @Nonnull List<String> refusals
+    ) {
         refusals = new ArrayList<>(refusals);
         Map<String, MuseumWing> wingById = new LinkedHashMap<>();
         for (MuseumWing wing : wings) {
@@ -990,16 +1239,8 @@ public final class MuseumPlanGenerator {
                     refusals.add("Museum: room " + room.id() + " refused: " + reason);
                     continue;
                 }
+                // (A prefab holding any fluid is refused inside refusalOf, in the checker's words.)
                 cellsOf.put(room.id(), cells);
-                int wet = 0;
-                for (PrefabCell cell : cells) {
-                    wet += cell.fluid() ? 1 : 0;
-                }
-                if (wet > 0 && !room.habitats().isEmpty()) {
-                    refusals.add("Museum: room " + room.id() + " refused: its prefab holds " + wet + " cells of water and it has habitats; a habitat's water is written by code, never by the prefab");
-                    cellsOf.remove(room.id());
-                    continue;
-                }
             }
             if (overflow) {
                 annex = annex == null && room.core() ? room : annex;
@@ -1092,6 +1333,10 @@ public final class MuseumPlanGenerator {
                 }
             }
         }
+        // m2-fix-packs: the core's homeless exhibits take the Receiving Room's seats first (stable sort), so a pack wing
+        // (a refused pack room's exhibits, or a pack wing ordered before a core wing) never moves a core seat there.
+        Set<String> coreWings = MuseumCatalog.coreWingIds();
+        homeless.sort(Comparator.comparing((String[] h) -> !coreWings.isEmpty() && !coreWings.contains(h[0])));
         List<RoomFile> placedRooms = new ArrayList<>(rooms);
         List<String> inStorage = new ArrayList<>();
         int perRoom = 0;
@@ -1116,6 +1361,9 @@ public final class MuseumPlanGenerator {
         for (; next < homeless.size(); next++) {
             inStorage.add(MuseumSeat.key(homeless.get(next)[0], homeless.get(next)[1]));
         }
+        // m2-fix-packs: the Receiving Room is the core's, so it takes its doorway before any pack room on its arm; a
+        // pack coming or going then never moves it (stable sort: core rooms, the Receiving Room, then pack rooms).
+        placedRooms.sort(Comparator.comparing((RoomFile room) -> !room.core()));
         if (!inStorage.isEmpty()) {
             refusals.add("Museum: " + inStorage.size() + " exhibits have no place in this plan and are in storage (their gallery is not built here): first "
                 + inStorage.subList(0, Math.min(6, inStorage.size())));
@@ -1374,8 +1622,25 @@ public final class MuseumPlanGenerator {
             }
         }
         List<MuseumSetPiece> pieces = new ArrayList<>();
+        Plan placedPlan = new Plan(planRooms, mounts, habitats, List.of(), List.of(), List.of(), "", spinePieces);
         for (MuseumSetPiece piece : setPieces) {
-            if (piece != null && piece.room() != null && roomIds.contains(piece.room())) {
+            if (piece == null || piece.room() == null) {
+                continue;
+            }
+            // m2-fix-packs (hunt2_saves 3): a pack's piece stands only in that pack's own rooms or the spine, and a
+            // write outside its room's box is dropped. The engine (MuseumFixtures) applies the same rule.
+            String pack = piecePacks.get(piece.id());
+            if (pack != null) {
+                String refused = MuseumFixtures.packPieceRefusal(piece, pack, placedPlan);
+                if (refused != null) {
+                    refusals.add("Museum: set piece " + piece.id() + " of pack " + pack + " is left out: " + refused);
+                    continue;
+                }
+                for (String dropped : MuseumFixtures.packPieceDrops(piece, placedPlan)) {
+                    refusals.add("Museum: set piece " + piece.id() + " of pack " + pack + ": " + dropped);
+                }
+            }
+            if (roomIds.contains(piece.room())) {
                 pieces.add(piece);
             }
         }

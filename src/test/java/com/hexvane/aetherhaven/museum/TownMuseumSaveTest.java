@@ -35,6 +35,7 @@ class TownMuseumSaveTest {
         assertEquals(0, museum.owedCount("someone"));
         assertTrue(museum.takeOwed("someone").isEmpty());
         assertFalse(museum.wantedPaid("angler:Fish_Pike_Item"));
+        assertNull(museum.wantedClaimWeek("angler:Fish_Pike_Item"), "m2-fix-give: an older save knows no claim week");
         assertNull(museum.donation("nowhere", "Nothing"));
         assertNull(museum.peekWing("nowhere"));
         for (TownMuseum.WingState wing : museum.wings().values()) {
@@ -46,6 +47,19 @@ class TownMuseumSaveTest {
             }
         }
         assertNotNull(museum.snapshot());
+    }
+
+    /** m2-fix-give (D5): the week a Wanted bounty was claimed survives a save and a load, and the snapshot. */
+    @Test
+    void theWantedClaimWeekIsSavedAndLoaded() {
+        TownMuseum museum = new TownMuseum();
+        assertTrue(museum.markWantedPaid("library:Lore_Note"));
+        museum.noteWantedClaim("library:Lore_Note", -102737L);
+        TownMuseum loaded = GSON.fromJson(GSON.toJson(museum), TownMuseum.class);
+        assertTrue(loaded.wantedPaid("library:Lore_Note"));
+        assertEquals(-102737L, loaded.wantedClaimWeek("library:Lore_Note"));
+        assertEquals(-102737L, loaded.snapshot().wantedClaimWeek("library:Lore_Note"));
+        assertNull(loaded.wantedClaimWeek("library:Other"));
     }
 
     @Test

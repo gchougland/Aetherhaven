@@ -1,0 +1,8 @@
+{
+  "Parent": "Aetherhaven",
+  "World": {
+    "AllowBlockBreaking": true,
+    "AllowBlockGathering": false,
+    "AllowBlockPlacement": false
+  }
+}

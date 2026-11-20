@@ -36,7 +36,7 @@
   "IsSpawningNPC": false,
   "IsSpawnMarkersEnabled": false,
   "IsAllNPCFrozen": false,
-  "GameplayConfig": "Aetherhaven",
+  "GameplayConfig": "Aetherhaven_Museum",
   "IsCompassUpdating": true,
   "IsSavingPlayers": true,
   "IsSavingChunks": true,

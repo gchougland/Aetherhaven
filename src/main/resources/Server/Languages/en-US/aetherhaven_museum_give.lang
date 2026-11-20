@@ -1,0 +1,2 @@
+# Museum 2 fixer m2-fix-give: what does not fit in the pack waits at the Museum Door.
+owedAtDoor=Your pack is full. {count} more wait for you at the Museum Door.

@@ -1,4 +1,4 @@
-﻿"""Checks an Aetherhaven Museum pack before a server ever sees it.
+"""Checks an Aetherhaven Museum pack before a server ever sees it.
 
 Usage:
     python museum_pack_check.py <pack folder or .zip> [--core <Aetherhaven jar or resources folder>]
@@ -36,10 +36,10 @@ FACINGS = ["south", "east", "north", "west"]  # block rotation 0..3, measured by
 ARMS = {"life", "arms", "town"}
 SHOWS = {"item", "posed", "figure", "creature", "habitat", "block", "stage", "specimen"}
 HABITAT_TAGS = {"brook", "river", "jungle", "tidepool", "reef", "jelly", "deep", "vent", "pond", "burrow",
-                "rockery", "frost", "tub", "lawn"}
+                "rockery", "frost", "tub", "lawn", "oak"}
 MODES = {"swim", "walk", "leash"}
 TEMPLATES = {"Template_Aetherhaven_Museum_Swim": "Swim", "Template_Aetherhaven_Museum_Habitat": "Habitat",
-             "Template_Aetherhaven_Museum_Leashed": "Leashed"}
+             "Template_Aetherhaven_Museum_Leashed": "Leashed", "Template_Aetherhaven_Museum_Caged": "Caged"}
 SPINE_ROOMS = {"rotunda", "hall", "end"}
 WHEN_KINDS = {"museumFraction", "wingFraction", "wingComplete", "setComplete", "mountComplete", "habitatCount",
               "allOf"}
@@ -212,6 +212,11 @@ def read_core(path):
         data = load_json(src, rel, report)
         if isinstance(data, dict) and data.get("kind"):
             core["kinds"][data["kind"]] = data
+    core["rooms"] = set()
+    for rel in src.under(MUSEUM + "Rooms/"):
+        data = load_json(src, rel, report)
+        if isinstance(data, dict) and data.get("id"):
+            core["rooms"].add(data["id"])
     return core
 
 
@@ -277,7 +282,8 @@ def lang_keys(src, report):
 class Prefab:
     def __init__(self, data):
         self.cells = {}
-        self.fluids = list(data.get("fluids") or [])
+        # An "Empty" fluid entry holds nothing (the server reads it as fluid 0), so it is not a fluid cell.
+        self.fluids = [f for f in data.get("fluids") or [] if isinstance(f, dict) and f.get("name") not in (None, "", "Empty")]
         ax, ay, az = data.get("anchorX", 0), data.get("anchorY", 0), data.get("anchorZ", 0)
         for block in data.get("blocks") or []:
             name = block.get("name")
@@ -328,6 +334,8 @@ def check_pack(pack_path, core_path=None, prefix=None, self_mode=False):
                     report.error("manifest.json", "has no %s" % field)
             if manifest.get("IncludesAssetPack") is not True:
                 report.error("manifest.json", '"IncludesAssetPack" must be true or the server reads none of the files')
+    # The pack's name as the server logs it ("Group:Name"), so the lines below read as the server's.
+    pack_name = "%s:%s" % (manifest.get("Group"), manifest.get("Name")) if isinstance(manifest, dict) else "?"
     if prefix is None and isinstance(manifest, dict) and manifest.get("Name"):
         words = re.findall(r"[A-Z]?[a-z0-9]+|[A-Z]+(?![a-z])", manifest["Name"])
         prefix = (words[0] if words else manifest["Name"]).lower() + "_"
@@ -340,9 +348,17 @@ def check_pack(pack_path, core_path=None, prefix=None, self_mode=False):
 
     # ---- never replace a core file
     if not self_mode:
-        for rel in src.files:
+        museum_dirs = ("Server/Aetherhaven/Museum/Wings/", "Server/Aetherhaven/Museum/Exhibits/",
+                       "Server/Aetherhaven/Museum/Rooms/", "Server/Aetherhaven/Museum/SetPieces/")
+        for rel in sorted(src.files):
             if rel in core["files"] and rel.startswith("Server/") and rel != "manifest.json":
-                report.error(rel, "has the same path as a file of Aetherhaven and would replace it; rename it")
+                if rel.startswith(museum_dirs):
+                    # The server's own words, and like the server the file is then left out of every other check.
+                    report.error(rel, "%s of pack %s has the same path as a file of Aetherhaven and would replace it; rename it (left out)"
+                                 % (rel, pack_name))
+                    del src.files[rel]
+                else:
+                    report.error(rel, "has the same path as a file of Aetherhaven and would replace it; rename it")
 
     langs = lang_keys(src, report)
 
@@ -425,14 +441,18 @@ def check_pack(pack_path, core_path=None, prefix=None, self_mode=False):
             return
         if exhibit.get("pending"):
             return
+        label = "%s of pack %s" % (rel.rsplit("/", 1)[1], pack_name)
         for alias in [item] + list(exhibit.get("alsoAccepts") or []):
             if alias in seen:
                 report.error(rel, "item %s is listed twice in this pack" % alias)
             seen.add(alias)
-            if alias in claims and claims[alias] != wing_id:
-                report.error(rel, "item %s is already an exhibit of wing %s; another wing may not claim it (use alsoAccepts for your own variants)" % (alias, claims[alias]))
-            elif alias in claims and not self_mode and wing_id in core["wings"]:
-                report.error(rel, "item %s is already an exhibit of wing %s" % (alias, wing_id))
+            # The core's files claim first, then the packs' (the server's order, hunt2_saves 5): a core item is the
+            # core's. The words are the server's claim line.
+            if alias in claims and not self_mode and (claims[alias] != wing_id or wing_id in core["wings"]):
+                if alias == item:
+                    report.error(rel, "exhibit %s:%s of %s is left out, wing %s already shows or takes that item" % (wing_id, item, label, claims[alias]))
+                else:
+                    report.error(rel, "exhibit %s:%s of %s does not take %s, wing %s already shows or takes that item" % (wing_id, item, label, alias, claims[alias]))
         fixture = exhibit.get("fixture")
         if fixture and fixture != "habitat" and fixture not in kinds:
             report.error(rel, "exhibit %s wants fixture %s, which is no core kind and no kind of this pack" % (item, fixture))
@@ -543,7 +563,7 @@ def check_pack(pack_path, core_path=None, prefix=None, self_mode=False):
 
     # ---- NPC roles
     for name, rel in role_files.items():
-        if "_Museum_" not in name:
+        if "_Museum_" not in name or name.startswith("Template_"):
             continue
         data = load_json(src, rel, report)
         if not isinstance(data, dict):
@@ -586,7 +606,7 @@ def check_pack(pack_path, core_path=None, prefix=None, self_mode=False):
         data = load_json(src, rel, report)
         if data is None or not check_schema(data, rel, report):
             continue
-        check_set_piece(rel, data, room_ids, room_prefabs, wings, report, prefixed)
+        check_set_piece(rel, data, room_ids, room_prefabs, wings, report, prefixed, pack_name, core.get("rooms") or set(), self_mode)
 
     if not (wing_files or src.under(MUSEUM + "Exhibits/") or room_files):
         report.error(pack_path, "has no Server/Aetherhaven/Museum/Wings, Exhibits or Rooms files")
@@ -635,12 +655,14 @@ def check_room(src, rel, data, wings, added, pending, kinds, report, room_prefab
         report.error(rel_prefab, "cannot be read as a prefab (%s)" % error)
         return
     room_prefabs[rid] = (prefab, size)
+    # Every "refused:" line below is word for word the line the server logs ("Museum: room <id> refused: ...") when it
+    # leaves the room out (MuseumPlanGenerator.refusalOf, m2-fix-packs). Keep the two in step.
     refuse = "room %s refused: " % rid
     if prefab.min[1] < 0:
         report.error(rel_prefab, refuse + "a block lies below y 0")
     if prefab.min != (0, 0, 0) or prefab.max != (sx - 1, sy - 1, sz - 1):
-        report.error(rel_prefab, refuse + "the prefab spans %s to %s, the room file says size %s (0,0,0 to %d,%d,%d)"
-                     % (where_cell(prefab.min), where_cell(prefab.max), size, sx - 1, sy - 1, sz - 1))
+        report.error(rel_prefab, refuse + "size says %d,%d,%d but its prefab covers %s to %s (it must start at 0,0,0 and be exactly that size)"
+                     % (sx, sy, sz, where_cell(prefab.min), where_cell(prefab.max)))
     if prefab.fluids:
         report.error(rel_prefab, refuse + "it holds %d fluid cells; water is written by code from a habitat's boxes, never by the prefab" % len(prefab.fluids))
     for cell, block in prefab.cells.items():
@@ -650,12 +672,13 @@ def check_room(src, rel, data, wings, added, pending, kinds, report, room_prefab
             report.warn(rel_prefab, "%s at %s grows in water, and a room prefab holds none (a habitat's water comes later, from code)" % (block["name"], where_cell(cell)))
         if OFF_PALETTE.search(block["name"]):
             report.warn(rel_prefab, "%s at %s is teal or cyan; the museum's rooms keep away from it" % (block["name"], where_cell(cell)))
-    # the doorway: 3 wide, 3 high from y 1, centred on z 6, in the east wall (x = depth - 1)
-    for z in (5, 6, 7):
-        for y in (1, 2, 3):
-            for x in (sx - 1, sx - 2):
+    # the doorway: 3 wide, 3 high from y 1, centred on z 6, in the east wall (x = depth - 1) and the layer inside it
+    for x in (sx - 1, sx - 2):
+        for z in (5, 6, 7):
+            for y in (1, 2, 3):
                 if prefab.solid(x, y, z):
-                    report.error(rel_prefab, refuse + "the doorway cell %d,%d,%d holds %s" % (x, y, z, prefab.name(x, y, z)))
+                    report.error(rel_prefab, refuse + "doorway cell %d,%d,%d holds %s, it must be open (3 wide, 3 high from y 1, centred on offset 6 of the east wall)"
+                                 % (x, y, z, prefab.name(x, y, z)))
     # closed on every side but the doorway (the room stands in a void)
     holes = []
     for x in range(sx):
@@ -723,27 +746,31 @@ def check_room(src, rel, data, wings, added, pending, kinds, report, room_prefab
                 continue
             rotation = FACINGS.index(facing)
             x, y, z = cell
-            mounts[mount] = {"kind": kind, "kind_id": kind_id, "seats": 0, "cap": slot.get("seats") or kind.get("seats", 1)}
+            mounts[mount] = {"kind": kind, "kind_id": kind_id, "seats": 0, "numbers": [], "spare": int(slot.get("seats") or 0)}
             held = prefab.name(x, y, z)
             if held not in kind["blocks"]:
-                report.error(rel, refuse + "slot %s at %s holds %s, wanted %s" % (mount, where_cell(cell), held or "air", kind["block"]))
+                report.error(rel, refuse + "slot %s at %s holds %s, wanted %s" % (mount, where_cell(cell), held or "nothing", kind["block"]))
             elif prefab.rotation(x, y, z) != rotation:
-                report.error(rel, refuse + "slot %s at %s is turned %d, facing %s wants %d" % (mount, where_cell(cell), prefab.rotation(x, y, z), facing, rotation))
+                turned = prefab.rotation(x, y, z)
+                report.error(rel, refuse + "slot %s at %s holds %s turned %s, wanted %s facing %s"
+                             % (mount, where_cell(cell), held, FACINGS[turned] if 0 <= turned < 4 else "turn %d" % turned, kind["block"], facing))
             for r, u, f in kind.get("cells") or [[0, 0, 0]]:
                 dx, dz = turn(rotation, r, f)
                 at = (x + dx, y + u, z + dz)
-                if at in used_cells:
+                if at in used_cells and used_cells[at] != mount:
                     report.error(rel, refuse + "mount %s and mount %s share the cell %s" % (mount, used_cells[at], where_cell(at)))
-                used_cells[at] = mount
+                used_cells.setdefault(at, mount)
                 if (r, u, f) != (0, 0, 0) and prefab.solid(*at) and prefab.name(*at) not in kind["blocks"]:
                     report.error(rel, refuse + "mount %s needs %s free for its fixture, it holds %s" % (mount, where_cell(at), prefab.name(*at)))
-                if not (0 <= at[0] < sx and 1 <= at[1] < sy - 1 and 0 <= at[2] < sz):
+                # Inside the room's box: a Find Square or Floor Roundel is set into the floor, a Picture Frame into a wall.
+                if not (0 <= at[0] < sx and 0 <= at[1] < sy and 0 <= at[2] < sz):
                     report.error(rel, refuse + "mount %s reaches outside the room at %s" % (mount, where_cell(at)))
             if kind.get("show") == "block":
+                # The exhibit cell exactly as the server finds it: floor of the seat point from the anchor's floor centre.
+                import math
                 point = kind.get("blockSeat") or BLOCK_SEAT_DEFAULT
                 dx, dz = turn(rotation, point[0], point[2])
-                import math
-                at = (x + int(math.floor(dx + 0.5 if dx else 0)), y + int(math.floor(point[1])), z + int(math.floor(dz + 0.5 if dz else 0)))
+                at = (int(math.floor(x + 0.5 + dx)), int(math.floor(y + point[1])), int(math.floor(z + 0.5 + dz)))
                 if prefab.solid(*at):
                     report.error(rel, refuse + "mount %s shows a real block at %s, which must be air; it holds %s" % (mount, where_cell(at), prefab.name(*at)))
                 if point[2] >= 1:
@@ -761,11 +788,15 @@ def check_room(src, rel, data, wings, added, pending, kinds, report, room_prefab
                 if not (isinstance(use, list) and len(use) == 3) or not prefab.solid(*use):
                     report.error(rel, refuse + "mount %s: use cell %s holds no block" % (mount, use))
         item = slot.get("itemId")
+        if mount not in mounts:
+            continue
         entry = mounts[mount]
         if item:
             if item in named:
                 report.error(rel, "item %s has two seats in this room" % item)
             named.add(item)
+            number = slot.get("seat")
+            entry["numbers"].append(number if isinstance(number, int) else entry["seats"])
             entry["seats"] += 1
             shown += 1
             if item in pending and item not in wing_items:
@@ -777,8 +808,19 @@ def check_room(src, rel, data, wings, added, pending, kinds, report, room_prefab
         if slot.get("pose") and slot.get("pose") not in ("Rest", "Proud", "Tailor", "Bow"):
             report.error(rel, "mount %s: pose %r is not Rest, Proud, Tailor or Bow" % (mount, slot["pose"]))
     for mount, entry in mounts.items():
-        cap = entry["kind"].get("seats", 1)
-        used = max(entry["seats"], int(entry["cap"]) if entry["seats"] == 0 else entry["seats"])
+        # Seat numbers of a mount's bound lines go 0, 1, 2 with none twice and no gap (hunt2_saves 4).
+        seen_numbers = set()
+        for number in entry["numbers"]:
+            if number in seen_numbers:
+                report.error(rel, refuse + "mount %s uses seat %d twice" % (mount, number))
+                break
+            seen_numbers.add(number)
+        else:
+            if seen_numbers != set(range(len(entry["numbers"]))):
+                report.error(rel, refuse + "mount %s has seats %s; seat numbers go 0, 1, 2 with no gap" % (mount, sorted(entry["numbers"])))
+        # Bound seats plus the spare seats of its first line, against the seat points of its kind.
+        cap = max(1, entry["kind"].get("seats", 1))
+        used = entry["seats"] + entry["spare"]
         if used > cap:
             report.error(rel, refuse + "mount %s has %d seats, kind %s holds %d" % (mount, used, entry["kind_id"], cap))
     creatures = 0
@@ -789,57 +831,91 @@ def check_room(src, rel, data, wings, added, pending, kinds, report, room_prefab
         if habitat.get("mode") not in MODES:
             report.error(rel, "habitat %s: mode %r is not swim, walk or leash" % (hid, habitat.get("mode")))
         creatures += int(habitat.get("capacity") or 0)
-        boxes = habitat.get("boxes") or []
+        boxes = []
+        for box in habitat.get("boxes") or []:
+            a, b = box
+            boxes.append(([min(a[i], b[i]) for i in range(3)], [max(a[i], b[i]) for i in range(3)]))
         if not boxes:
             report.error(rel, "habitat %s has no boxes" % hid)
-        for box in boxes:
-            lo, hi = box
+
+        def in_union(cx, cy, cz):
+            return any(lo[0] <= cx <= hi[0] and lo[1] <= cy <= hi[1] and lo[2] <= cz <= hi[2] for lo, hi in boxes)
+
+        walled = True
+        for lo, hi in boxes:
             for axis, limit in enumerate((sx, sy, sz)):
-                if lo[axis] < 1 or hi[axis] > limit - 2 or lo[axis] > hi[axis]:
+                if lo[axis] < 1 or hi[axis] > limit - 2:
                     report.error(rel, refuse + "habitat %s box %s to %s is not inside the room's walls" % (hid, lo, hi))
+                    walled = False
                     break
-            if habitat.get("mode") == "walk":
-                for bx in range(lo[0] - 1, hi[0] + 2):
-                    for bz in range(lo[2] - 1, hi[2] + 2):
-                        edge = bx in (lo[0] - 1, hi[0] + 1) or bz in (lo[2] - 1, hi[2] + 1)
-                        if edge and not (prefab.solid(bx, lo[1], bz) and prefab.solid(bx, lo[1] + 1, bz)):
-                            report.error(rel, refuse + "walk habitat %s: the wall at %d,%d,%d is not 2 high" % (hid, bx, lo[1], bz))
-                            break
-                    else:
-                        continue
+        if walled and habitat.get("mode") == "walk":
+            # The server's own walk (ShowHabitat.refusal): every cell of the bottom layer, its four sides outside the union.
+            open_at = None
+            for lo, hi in boxes:
+                for bx in range(lo[0], hi[0] + 1):
+                    for bz in range(lo[2], hi[2] + 1):
+                        for ox, oz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            nx, nz = bx + ox, bz + oz
+                            if open_at or in_union(nx, lo[1], nz):
+                                continue
+                            for up in (0, 1):
+                                if not prefab.solid(nx, lo[1] + up, nz):
+                                    open_at = (nx, lo[1] + up, nz)
+                                    break
+            if open_at:
+                report.error(rel, refuse + "habitat %s: walk habitat %s needs a wall 2 high: %s is open" % (hid, hid, where_cell(open_at)))
+        if walled and habitat.get("mode") == "leash":
+            for item, home in (habitat.get("homes") or {}).items():
+                margin = max([min(home[0] - lo[0], hi[0] + 1 - home[0], home[2] - lo[2], hi[2] + 1 - home[2]) for lo, hi in boxes] or [0])
+                if margin < 1.5:
+                    report.error(rel, refuse + "habitat %s: leash habitat %s: home of %s is %.2f from the edge, needs 1.5" % (hid, hid, item, max(0, margin)))
                     break
-            if habitat.get("mode") == "leash":
-                for item, home in (habitat.get("homes") or {}).items():
-                    margin = min(home[0] - lo[0], hi[0] + 1 - home[0], home[2] - lo[2], hi[2] + 1 - home[2])
-                    if margin < 1.5:
-                        report.error(rel, refuse + "leash habitat %s: home of %s is %.1f from the edge, at least 1.5" % (hid, item, margin))
         use = habitat.get("use") or {}
         if use.get("cell") and use.get("kind"):
             kind = kinds.get(use["kind"])
             held = prefab.name(*use["cell"])
-            if kind is None or held not in kind["blocks"]:
-                report.error(rel, refuse + "habitat %s: its %s at %s holds %s" % (hid, use.get("kind"), where_cell(use["cell"]), held or "air"))
+            if kind is not None and held not in kind["blocks"]:
+                report.error(rel, refuse + "habitat %s use at %s holds %s, wanted %s" % (hid, where_cell(use["cell"]), held or "nothing", kind["block"]))
+            elif kind is None:
+                report.error(rel, "habitat %s: its use kind %s is no core kind and no kind of this pack" % (hid, use.get("kind")))
         else:
             report.error(rel, "habitat %s has no use cell (a Keeper's Hatch or Release Gate)" % hid)
         if habitat.get("fillAt", 0) < 0 or (habitat.get("capacity") or 0) < 1:
             report.error(rel, "habitat %s needs a capacity of 1 or more" % hid)
     if shown > ROOM_EXHIBITS:
-        report.error(rel, "room %s shows %d exhibits, the budget is %d" % (rid, shown, ROOM_EXHIBITS))
+        (report.warn if self_mode else report.error)(rel, "room %s shows %d exhibits, the budget is %d" % (rid, shown, ROOM_EXHIBITS))
     if creatures > ROOM_CREATURES:
-        report.error(rel, "room %s has room for %d live creatures, the budget is %d" % (rid, creatures, ROOM_CREATURES))
+        (report.warn if self_mode else report.error)(rel, "room %s has room for %d live creatures, the budget is %d (a pack room; the core's own rooms are allowed more)" % (rid, creatures, ROOM_CREATURES))
     for cell in data.get("patrons") or []:
         if not (isinstance(cell, list) and len(cell) == 3) or prefab.solid(*cell) or not prefab.solid(cell[0], cell[1] - 1, cell[2]):
             report.warn(rel, "patron cell %s is not a free cell on a floor" % (cell,))
 
 
-def check_set_piece(rel, data, room_ids, room_prefabs, wings, report, prefixed):
+# The spine pieces a pack's set piece may name, with the size of the box the server keeps its writes in (x, y, z):
+# the rotunda, the first hall bay of an arm and an arm's end wall (MuseumPlanGenerator: pivot 17, hall x 5 to 12,
+# bays 13 long, 10 tall).
+SPINE_BOXES = {"rotunda": (18, 10, 19), "hall": (8, 10, 13), "end": (8, 10, 1)}
+for _arm in ARMS:
+    SPINE_BOXES["hall:" + _arm] = SPINE_BOXES["hall"]
+    SPINE_BOXES["end:" + _arm] = SPINE_BOXES["end"]
+
+
+def check_set_piece(rel, data, room_ids, room_prefabs, wings, report, prefixed, pack_name="?", core_rooms=(), self_mode=False):
     sid = data.get("id")
     if not sid:
         report.error(rel, 'has no "id"')
         return
     prefixed(rel, "set piece id", sid)
     room = data.get("room")
-    if room not in room_ids:
+    # The server's lines for a pack's piece (MuseumFixtures.packPieceRefusal / packPieceDrops, m2-fix-packs).
+    head = "set piece %s of pack %s" % (sid, pack_name)
+    if self_mode:
+        pass
+    elif room == "*":
+        report.error(rel, head + " is left out: a pack's set piece stands in that pack's own rooms or the spine (rotunda, hall, end), never in every room")
+    elif room in core_rooms and room not in room_ids:
+        report.error(rel, head + " is left out: room %s is not a room of that pack (a pack's set piece stands in its own rooms or the spine)" % room)
+    elif room not in room_ids and room not in SPINE_BOXES:
         report.error(rel, "set piece %s: room %s is not a room of this pack or rotunda, hall, end" % (sid, room))
     when = data.get("when") or {}
     used = [k for k in when if k in WHEN_KINDS]
@@ -877,24 +953,30 @@ def check_set_piece(rel, data, room_ids, room_prefabs, wings, report, prefixed):
         report.error(rel, "set piece %s has blocks but no cell" % sid)
     if writes and stages and len(writes) != stages:
         report.error(rel, "set piece %s has %d stages in its condition and %d lists of writes" % (sid, stages, len(writes)))
-    if room in room_prefabs:
-        prefab, size = room_prefabs[room]
-        cells = []
-        if data.get("cell"):
-            cells.append(data["cell"][:3])
+    box = room_prefabs[room][1] if room in room_prefabs else SPINE_BOXES.get(room)
+    prefab = room_prefabs[room][0] if room in room_prefabs else None
+    if box is not None:
+        def outside(c):
+            return not all(0 <= c[i] < box[i] for i in range(3))
+
+        if data.get("cell") and blocks and outside(data["cell"][:3]) and not self_mode:
+            report.error(rel, head + " is left out: its cell %s lies outside room %s" % (where_cell(data["cell"][:3]), room))
         for stage in writes or []:
             for write in stage:
-                if not (isinstance(write, list) and len(write) == 4 and isinstance(write[3], str)):
-                    report.error(rel, "set piece %s: a write is [x, y, z, \"Block_Id\"], got %s" % (sid, write))
+                if not (isinstance(write, list) and len(write) in (4, 5) and isinstance(write[3], str)):
+                    report.error(rel, "set piece %s: a write is [x, y, z, \"Block_Id\"] or [x, y, z, \"Block_Id\", \"facing\"], got %s" % (sid, write))
                     continue
-                cells.append(write[:3])
+                cell = write[:3]
                 if OFF_PALETTE.search(write[3]):
                     report.warn(rel, "set piece %s writes %s, which is teal or cyan" % (sid, write[3]))
-        for cell in cells:
-            if not all(0 < cell[i] < size[i] - 1 for i in range(3)):
-                report.error(rel, "set piece %s: cell %s is not inside the room's walls" % (sid, where_cell(cell)))
-            elif prefab.solid(*cell):
-                report.warn(rel, "set piece %s overwrites %s at %s; a stage is clearer on an air cell" % (sid, prefab.name(*cell), where_cell(cell)))
+                if outside(cell):
+                    if not self_mode:
+                        report.error(rel, head + ": the write of %s at %s lies outside room %s and is dropped" % (write[3], where_cell(cell), room))
+                    continue
+                if prefab is not None and not all(0 < cell[i] < box[i] - 1 for i in range(3)):
+                    report.warn(rel, "set piece %s writes %s into the shell of room %s at %s; keep the room closed to the void" % (sid, write[3], room, where_cell(cell)))
+                elif prefab is not None and prefab.solid(*cell):
+                    report.warn(rel, "set piece %s overwrites %s at %s; a stage is clearer on an air cell" % (sid, prefab.name(*cell), where_cell(cell)))
 
 
 def write_zip(pack_path, out):

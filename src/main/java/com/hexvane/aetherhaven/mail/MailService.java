@@ -154,15 +154,57 @@ public final class MailService {
         if (ref == null || !ref.isValid()) {
             return;
         }
-        Store<EntityStore> store = ref.getStore();
-        World world = store.getExternalData().getWorld();
-        TownManager manager = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+        route(event);
+    }
+
+    /**
+     * Any thread. The town lives in its home world, wherever the player stands: inside the Museum's galleries (an
+     * instance world of its own) the player's world holds no town at all. So the letters are delivered on the home
+     * world's thread, at once when the event was posted there, and the day is read from the home world. Public for the
+     * museum's letters check, which drives it from the galleries' thread for a fixture member.
+     */
+    public static void route(@Nonnull CuriosityEvents.Event event) {
+        if (event.townId() == null || event.playerUuid() == null) {
+            return;
+        }
+        World home = homeWorldOf(event.townId());
+        if (home == null) {
+            return;
+        }
+        if (home.isInThread()) {
+            deliverForEvent(home, event);
+        } else {
+            try {
+                home.execute(() -> deliverForEvent(home, event));
+            } catch (RuntimeException refused) {
+                LOGGER.atWarning().withCause(refused).log("Mail for event %s could not reach town %s", event.type(), event.townId());
+            }
+        }
+    }
+
+    /** The world a town is kept in, or null when no loaded world holds it. Any thread. */
+    @Nullable
+    static World homeWorldOf(@Nonnull UUID townId) {
+        TownRecord town = AetherhavenWorldRegistries.getTownAcrossWorlds(townId, null);
+        if (town == null || town.getWorldName() == null) {
+            return null;
+        }
+        return Universe.get().getWorld(town.getWorldName());
+    }
+
+    /** Home world thread of the event's town. Delivers the letters that answer the event, each once per member. */
+    static void deliverForEvent(@Nonnull World home, @Nonnull CuriosityEvents.Event event) {
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        if (plugin == null || event.townId() == null || event.playerUuid() == null) {
+            return;
+        }
+        TownManager manager = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
         TownRecord town = manager.getTown(event.townId());
         if (town == null || !town.hasMemberOrOwner(event.playerUuid())) {
             return;
         }
         TownMail.Box box = town.getMail().box(event.playerUuid().toString());
-        long day = VillagerReputationService.currentGameEpochDay(store);
+        long day = VillagerReputationService.currentGameEpochDay(home.getEntityStore().getStore());
         List<String> delivered = new ArrayList<>();
         int level = TownPopulation.levelFor(TownPopulation.count(town));
         for (MailPolicy.Delivery delivery :
@@ -193,6 +235,10 @@ public final class MailService {
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
         UUID player = playerRef.getUuid();
         if (plugin == null || player == null || !AetherhavenFeatures.isLoaded(AetherhavenPluginIds.MAIL)) {
+            return;
+        }
+        // The Museum's galleries hold no town: asking would only build an empty town manager for each interior.
+        if (com.hexvane.aetherhaven.museum.MuseumInteriorService.townIdOf(world) != null) {
             return;
         }
         TownManager manager = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);

@@ -288,9 +288,25 @@ public final class ShowSpecimen implements MuseumShow {
         }
         World world = context.interior();
         Store<EntityStore> store = world.getEntityStore().getStore();
-        Matching matching = match(wanted(context), list(world));
+        List<Wanted> wanted = wanted(context);
+        Matching matching = match(wanted, list(world));
+        MuseumSeat placed = context.placed();
+        // m2-fix-sleep (hunt2_worlds 4): the match runs over every wanted still so the claims stay right, but after a
+        // placing only the placed seat's still is acted on, and never a still whose section is parked (NonTicking):
+        // it is out of the entity store, so it reads as missing, and a still stood there now would be its twin.
+        Wanted placedWant = null;
+        if (placed != null) {
+            for (Wanted want : wanted) {
+                if (want.seatKey().equals(placed.key())) {
+                    placedWant = want;
+                }
+            }
+        }
         int removed = 0;
         for (Still twin : matching.twins()) {
+            if (placed != null && (placedWant == null || !near(placedWant, twin))) {
+                continue;
+            }
             if (twin.ref().isValid()) {
                 store.removeEntity(twin.ref(), RemoveReason.REMOVE);
                 removed++;
@@ -298,10 +314,15 @@ public final class ShowSpecimen implements MuseumShow {
         }
         int spawned = 0;
         for (Wanted want : matching.missing()) {
+            if (placed != null && !want.seatKey().equals(placed.key())) {
+                continue;
+            }
+            if (!com.hexvane.aetherhaven.museum.MuseumDisplayService.entitiesAwake(world, want.x(), want.y(), want.z())) {
+                continue;
+            }
             spawned += spawnStill(world, want.model(), want.x(), want.y(), want.z(), want.yawDegrees(), want.scale()) != null ? 1 : 0;
         }
         // Review fix: a take-back of a specimen seat (no sweep follows a placing) removes its still at once.
-        MuseumSeat placed = context.placed();
         if (placed != null && MuseumShows.SPECIMEN.equals(placed.show()) && !context.shown(placed)) {
             Wanted gone = specimenOf(context.plan(), placed);
             if (gone != null) {

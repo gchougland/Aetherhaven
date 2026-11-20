@@ -4,7 +4,7 @@
   "wing": "trophies",
   "order": 140,
   "arm": "town",
-  "nameLangKey": "aetherhaven_wings.wing.trophies.name",
+  "nameLangKey": "aetherhaven_trophies.museum.wing.name",
   "prefab": "Museum/Room_Festival_Green.prefab.json",
   "size": [
     15,

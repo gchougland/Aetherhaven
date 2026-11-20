@@ -320,6 +320,9 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
                         for (int stage = 0; stage < Math.min(reached, piece.writes().size()); stage++) {
                             for (MuseumSetPiece.Write write : piece.writes().get(stage)) {
                                 int[] c = place.cell(write.x(), write.y(), write.z());
+                                if (!MuseumFixtures.writes(piece, place, c)) {
+                                    continue; // m2-fix-packs: a pack's write outside its room is dropped by the engine too
+                                }
                                 if (write.fluid() != null) {
                                     fluids++;
                                     int want = com.hypixel.hytale.server.core.asset.type.fluid.Fluid.getAssetMap().getIndex(write.fluid());
@@ -349,10 +352,65 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
                         }
                     }
                 }
+                // m2-fix-packs 5b: every specimen set piece whose stage is reached stands as ONE still at its turned point.
+                int specimens = 0, specimensRight = 0;
+                List<String> specimenFacts = new ArrayList<>();
+                for (MuseumFixturePolicy.ReadPiece read : MuseumFixtures.readPieces()) {
+                    MuseumSetPiece piece = read.piece();
+                    if (piece.specimen() == null) {
+                        continue;
+                    }
+                    for (MuseumFixtures.Placement place : MuseumFixtures.placements(piece, plan)) {
+                        int now = MuseumFixturePolicy.stage(piece.when(), read.stages(), place.roomId(), place.wingId(), facts);
+                        if (MuseumFixturePolicy.shownStage(piece.sticky(), now, context.record().stage(MuseumFixtures.stageKey(piece, place.roomId()))) <= 0) {
+                            continue;
+                        }
+                        double[] p = MuseumFixtures.specimenPoint(piece.specimen(), place);
+                        if (!MuseumDisplayService.entitiesAwake(interior, p[0], p[1], p[2])) {
+                            specimenFacts.add(piece.id() + " not read: its section's entities are parked");
+                            continue;
+                        }
+                        int near = MuseumFixtures.stillsNear(interior, piece.specimen().model(), p[0], p[1], p[2]);
+                        specimens++;
+                        specimensRight += near == 1 ? 1 : 0;
+                        specimenFacts.add(String.format(java.util.Locale.ROOT, "%s %s at %.2f,%.2f,%.2f: %d standing", piece.id(), piece.specimen().model(), p[0], p[1], p[2], near));
+                    }
+                }
+                if (specimensRight != specimens) {
+                    wrong.add("specimen set pieces " + specimenFacts);
+                }
                 require(!strict || wrong.isEmpty(), "set piece writes", String.valueOf(wrong));
+                // m2-fix-packs 5a: each wing room's sign and emblems on the HALL side of its doorway, read back.
+                List<MuseumFixtures.HallSign> signs = MuseumFixtures.hallSignsOf(plan);
+                List<String> family = MuseumFixtures.hallSignFamily();
+                int signsRight = 0, emblemsWanted = 0, emblemsRight = 0;
+                java.util.Map<String, String> perArm = new java.util.TreeMap<>();
+                List<String> signsWrong = new ArrayList<>();
+                for (MuseumFixtures.HallSign sign : signs) {
+                    int[] a = sign.anchor();
+                    String standing = MuseumFixtures.blockAt(interior, a[0], a[1], a[2]);
+                    boolean right = standing != null && family.contains(standing) && MuseumFixtures.stateAt(interior, a[0], a[1], a[2])[0] == sign.rotation();
+                    signsRight += right ? 1 : 0;
+                    if (!right) {
+                        signsWrong.add(sign.roomId() + " " + a[0] + "," + a[1] + "," + a[2] + " reads " + standing);
+                    }
+                    if (com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType.getAssetMap().getIndex(sign.emblem()) >= 0) {
+                        for (int[] e : sign.emblems()) {
+                            emblemsWanted++;
+                            emblemsRight += sign.emblem().equals(MuseumFixtures.blockAt(interior, e[0], e[1], e[2])) ? 1 : 0;
+                        }
+                    }
+                    MuseumPlanGenerator.Room room = plan.room(sign.roomId());
+                    perArm.putIfAbsent(room == null ? "?" : room.arm(), sign.roomId() + " " + standing + " at " + a[0] + "," + a[1] + "," + a[2] + " turn "
+                        + MuseumFixtures.stateAt(interior, a[0], a[1], a[2])[0] + " (wanted " + sign.rotation() + "), emblem " + sign.emblem());
+                }
+                require(!strict || (!signs.isEmpty() && signsRight == signs.size() && emblemsRight == emblemsWanted), "hall signs",
+                    signsRight + " of " + signs.size() + " signs, " + emblemsRight + " of " + emblemsWanted + " emblems " + signsWrong);
                 return "Set piece writes of the real rooms: " + wet + " of " + fluids + " fluid cells hold their water " + wetPieces + ", " + turnedRight + " of " + turned
                     + " written blocks with a facing stand turned with their room, " + blocksRight + " of " + blocks + " written blocks of the stages reached stand as written (a later stage may overwrite an earlier one); pieces short of their last stage "
-                    + notReached + (wrong.isEmpty() ? "" : "; WRONG " + wrong);
+                    + notReached + (wrong.isEmpty() ? "" : "; WRONG " + wrong) + ". Hall-side wing signs: " + signsRight + " of " + signs.size()
+                    + " doorways carry their room's sign facing the hall, " + emblemsRight + " of " + emblemsWanted + " emblems beside them; first of each arm " + perArm + ". Specimen set pieces: " + specimensRight + " of " + specimens
+                    + " stand once at their turned point " + specimenFacts;
             }, interior));
     }
 

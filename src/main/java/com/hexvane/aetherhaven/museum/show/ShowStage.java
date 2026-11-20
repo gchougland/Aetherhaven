@@ -93,6 +93,33 @@ public final class ShowStage implements MuseumShow {
         return base(kind);
     }
 
+    /**
+     * How far up its states a block stands: the empty state 0, a count state its number, {@code full} and an item's
+     * own state above every count. A block that is none of them ranks 0.
+     */
+    static int rank(@Nonnull MuseumFixtureKind kind, @Nonnull String block) {
+        if (block.equals(base(kind))) {
+            return 0;
+        }
+        if (kind.statesByItem().containsValue(block)) {
+            return 100000;
+        }
+        for (java.util.Map.Entry<String, String> state : kind.states().entrySet()) {
+            if (!state.getValue().equals(block)) {
+                continue;
+            }
+            if ("full".equals(state.getKey())) {
+                return 50000;
+            }
+            try {
+                return Integer.parseInt(state.getKey());
+            } catch (NumberFormatException other) {
+                return 0; // "empty", "open" and the like
+            }
+        }
+        return 0;
+    }
+
     /** The state of a Resident Board for {@code shown} of {@code total} residents: 0 blank, 4 all inked. */
     public static int boardStep(int shown, int total) {
         if (total <= 0 || shown <= 0) {
@@ -143,12 +170,27 @@ public final class ShowStage implements MuseumShow {
         int raised = 0;
         int lowered = 0;
         int kept = 0;
+        MuseumSeat placed = context.placed();
+        // m2-fix-sleep (hunt2_worlds 8): a placing or a take-back works from a snapshot of the record that may be older
+        // than another placing's, so it touches only its own seat's mount and habitat; on a placing (not a take-back)
+        // a mount's state only goes up, so two placings on one Series Shelf a moment apart never step it back. Every
+        // other state is put right by the next full reconcile.
+        boolean placing = placed != null && context.shown(placed);
         for (MuseumMount mount : context.plan().mounts()) {
+            if (placed != null && !(mount.roomId().equals(placed.roomId()) && mount.id().equals(placed.mountId()))) {
+                continue;
+            }
             MuseumFixtureKind kind = MuseumFixtureKinds.of(mount.kind());
             if (kind == null || (kind.states().isEmpty() && kind.statesByItem().isEmpty())) {
                 continue;
             }
             String want = wanted(context, mount, kind);
+            if (placing) {
+                String now = blockAt(world, mount.x(), mount.y(), mount.z());
+                if (now != null && rank(kind, now) > rank(kind, want)) {
+                    continue;
+                }
+            }
             int done = swap(world, mount.x(), mount.y(), mount.z(), want, kind.blocks(), "mount " + mount.key());
             if (done == WRITTEN) {
                 if (want.equals(base(kind))) {
@@ -160,8 +202,10 @@ public final class ShowStage implements MuseumShow {
                 kept++;
             }
         }
-        MuseumSeat placed = context.placed();
         for (MuseumHabitat habitat : context.plan().habitats()) {
+            if (placed != null && !(habitat.id().equals(placed.habitatId()) && habitat.roomId().equals(placed.roomId()))) {
+                continue;
+            }
             MuseumHabitat.Board board = habitat.board();
             MuseumFixtureKind boardKind = board == null ? null : MuseumFixtureKinds.of("resident_board");
             if (boardKind != null) {

@@ -150,10 +150,17 @@ public final class MuseumService {
         if (due.isEmpty()) {
             return new Payout(0, false);
         }
-        ItemContainer inventory = InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING);
+        // Rewards go where a pickup goes (hotbar, storage, backpack), never into armour or utility slots.
+        ItemContainer inventory = InventoryComponent.getCombined(store, ref, InventoryComponent.HOTBAR_STORAGE_BACKPACK);
         int paid = 0;
         boolean waiting = false;
         for (MuseumWing.Reward reward : due) {
+            if (!rewardItemsExist(reward)) {
+                // Rules 5 (m2-fix-give): an item of this step is not in the game here (its pack is off). The step
+                // waits, unpaid, exactly as on the placing path; it is never marked paid without its item.
+                waiting = true;
+                continue;
+            }
             List<ItemStack> stacks = stacksFor(reward);
             boolean room = inventory != null;
             for (ItemStack stack : stacks) {
@@ -184,8 +191,12 @@ public final class MuseumService {
             curatorReputation(world, tm, town, playerRef.getUuid(), reward.curatorReputation());
             paid++;
         }
+        if (paid > 0) {
+            // D6: the player's file first (the rewards are in it), then the record that marks the steps paid.
+            MuseumSaves.playerNow(ref);
+        }
         if (save && paid > 0) {
-            tm.updateTown(town);
+            MuseumSaves.townNow(tm, town);
         }
         return new Payout(paid, waiting);
     }

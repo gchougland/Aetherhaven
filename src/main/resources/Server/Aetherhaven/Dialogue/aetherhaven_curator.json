@@ -27,6 +27,30 @@
           "next": "gift_confirm"
         },
         {
+          "text": "aetherhaven_museum_letters.whatIsThis.ask",
+          "next": null,
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "not",
+                "condition": {
+                  "type": "npc_binding_is_visitor"
+                }
+              },
+              {
+                "type": "player_holds_any_item"
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "museum_what_is_this"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_curator.collection",
           "next": null,
           "condition": {

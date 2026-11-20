@@ -1,0 +1,7 @@
+# The Museum's Placard after a take back, and the Curator's "What is this?" (m2-fix-letters).
+placard.tookOwed=Your pack was full. The piece waits for you at the Museum Door.
+whatIsThis.ask=What is this I am holding?
+whatIsThis.room=Professor Quillfeather: Oh, {item}! How splendid. Its place is waiting for it in {room}.
+whatIsThis.shown=Professor Quillfeather: Ah, {item}. We already have one on show in {room}, so do keep that one.
+whatIsThis.none=Professor Quillfeather: {item}? A fine thing, I am sure, but not one the museum collects.
+whatIsThis.empty=Professor Quillfeather: Your hands are empty, my friend. Hold the thing you wonder about and ask again.

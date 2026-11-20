@@ -505,6 +505,9 @@ public final class ShowHabitat implements MuseumShow {
             store.removeEntity(found.ref(), RemoveReason.REMOVE);
             removed++;
         }
+        // m2-fix-guard (hunt2 worlds 2B, decision D9): any creature that is not the museum's own goes too, wherever
+        // it stands in the interior (one let out of a Capture Crate in the hall, a pen or a room).
+        removed += com.hexvane.aetherhaven.museum.MuseumForeignCreatures.sweep(world);
         return removed;
     }
 
