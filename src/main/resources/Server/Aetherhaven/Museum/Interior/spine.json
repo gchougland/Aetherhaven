@@ -7,7 +7,7 @@
     128,
     0
   ],
-  "shape": "straight",
+  "shape": "hub",
   "rotunda": "Museum/Gallery_Rotunda.prefab.json",
   "hub": "Museum/Gallery_Hub.prefab.json",
   "bay": "Museum/Gallery_Hall_Bay.prefab.json",

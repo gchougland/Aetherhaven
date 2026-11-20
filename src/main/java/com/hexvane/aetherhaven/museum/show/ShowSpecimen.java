@@ -93,7 +93,7 @@ public final class ShowSpecimen implements MuseumShow {
             MuseumWing.Exhibit exhibit = ShowHabitat.exhibit(seat);
             if (MuseumShows.SPECIMEN.equals(seat.show())) {
                 // The wing's specimenModel, else the fish's own creature model (the wings do not name it yet).
-                Wanted want = specimenOf(seat);
+                Wanted want = specimenOf(context.plan(), seat);
                 if (want != null) {
                     out.add(want);
                 }
@@ -259,14 +259,25 @@ public final class ShowSpecimen implements MuseumShow {
 
     /** The still model and point a specimen seat would show, whether or not it is given; null when none can be named. */
     @Nullable
-    private static Wanted specimenOf(@Nonnull MuseumSeat seat) {
+    private static Wanted specimenOf(@Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
         MuseumWing.Exhibit exhibit = ShowHabitat.exhibit(seat);
         String model = exhibit == null ? null : exhibit.specimenModel();
         if (model == null && seat.itemId() != null) {
             String fish = ShowHabitat.fishModel(seat.itemId());
             model = fish != null && ModelAsset.getAssetMap().getAsset(fish) != null ? fish : null;
         }
-        return model == null ? null : new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), seat.yawDegrees(), scaleOf(seat, exhibit));
+        if (model == null) {
+            return null;
+        }
+        // m2-glue: the mount's kind turns and sizes its specimen, as the Catch Board and the Hoist Winch were fitted
+        // (yaw = the mount's facing plus pose.yaw; size = the room slot's, else the exhibit's, else pose.scale).
+        com.hexvane.aetherhaven.museum.MuseumFixtureKind kind = com.hexvane.aetherhaven.museum.MuseumDisplayService.kindOf(plan, seat);
+        com.hexvane.aetherhaven.museum.MuseumFixtureKind.Pose pose = kind == null || kind.pose() == null ? null : kind.pose();
+        float yaw = (float) ((((seat.yawDegrees() + (pose == null ? 0 : pose.yaw())) % 360.0) + 360.0) % 360.0);
+        float scale = seat.scale() > 0 ? (float) seat.scale()
+            : exhibit != null && exhibit.scale() > 0 ? (float) exhibit.scale()
+            : pose != null && pose.scale() > 0 ? (float) pose.scale() : 1f;
+        return new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), yaw, scale);
     }
 
     @Nonnull
@@ -292,7 +303,7 @@ public final class ShowSpecimen implements MuseumShow {
         // Review fix: a take-back of a specimen seat (no sweep follows a placing) removes its still at once.
         MuseumSeat placed = context.placed();
         if (placed != null && MuseumShows.SPECIMEN.equals(placed.show()) && !context.shown(placed)) {
-            Wanted gone = specimenOf(placed);
+            Wanted gone = specimenOf(context.plan(), placed);
             if (gone != null) {
                 removed += removeUnclaimed(context, gone.model(), gone.x(), gone.y(), gone.z());
             }

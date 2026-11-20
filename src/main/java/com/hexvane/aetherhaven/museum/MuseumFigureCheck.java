@@ -407,7 +407,8 @@ public final class MuseumFigureCheck extends AbstractAsyncCommand {
         return ShowFigure.MODEL_PREFIX + pose;
     }
 
-    static void say(CommandContext ctx, String text) {
+    static void say(CommandContext ctx, String said) {
+        String text = MuseumInteriorService.checkLine(said);
         ctx.sendMessage(Message.raw(text));
         LOGGER.atInfo().log(text);
     }

@@ -330,11 +330,18 @@ public final class MuseumInteriorService {
                     }
                 }, home));
         }
+        // m2-glue: under a generated plan the eight ways of showing are the ONE path (the first museum's slot
+        // reconcile and fixture refresh stand aside; their stray sweep would take every Museum 2 display for a stray).
+        // What an older layout built is swept too, so a display left at an old place does not outlive an upgrade.
+        boolean planned = !layout.plan().isEmpty();
+        List<int[]> alsoSwept = build ? oldBounds : List.<int[]>of();
         return ready
-            .thenCompose(ignored -> shownKeys(home, townId))
-            .thenCompose(shown -> MuseumDisplayService.reconcile(interior, layout.slots(), slot -> shown.contains(slot.key()), true))
-            .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored -> result))
-            .thenCompose(result -> shows(home, interior, townId, layout).thenApply(shown -> result))
+            .thenCompose(ignored -> planned
+                ? shows(home, interior, townId, layout, source != Source.NEW, alsoSwept)
+                    .thenApply(shown -> new MuseumDisplayService.Result(shown.spawned(), shown.removed(), shown.kept()))
+                : shownKeys(home, townId)
+                    .thenCompose(shown -> MuseumDisplayService.reconcile(interior, layout.slots(), slot -> shown.contains(slot.key()), true))
+                    .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored2 -> result)))
             .thenApply(result -> {
                 if (result.spawned() > 0 || result.removed() > 0) {
                     LOG.atInfo().log("Museum interior %s: %s displays spawned, %s removed, %s kept", interior.getName(), result.spawned(), result.removed(), result.kept());
@@ -390,46 +397,95 @@ public final class MuseumInteriorService {
     public static CompletableFuture<MuseumDisplayService.Result> reconcile(@Nonnull World home, @Nonnull World interior, @Nonnull UUID townId) {
         MuseumInteriorLayout layout = MuseumInteriorLayout.current();
         MuseumInteriorLifecycle.touch(townId);
+        if (!layout.plan().isEmpty()) {
+            return shows(home, interior, townId, layout, true, List.of())
+                .thenApply(shown -> new MuseumDisplayService.Result(shown.spawned(), shown.removed(), shown.kept()));
+        }
         return shownKeys(home, townId)
             .thenCompose(shown -> MuseumDisplayService.reconcile(interior, layout.slots(), slot -> shown.contains(slot.key()), true))
-            .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored -> result))
-            .thenCompose(result -> shows(home, interior, townId, layout).thenApply(shown -> result));
+            .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored -> result));
     }
 
     /**
-     * THE reconcile of DESIGN 4.2 step 6 for a generated plan, after every build and every wake: on the home thread
-     * the record's sticky state is settled and a snapshot taken, then every way of showing makes the interior match
-     * it. The sections of every mount, habitat and built box are woken first. Nothing happens for a fixed layout.
+     * Home thread. Whether a town's galleries were built from another plan than the one this server has now (a
+     * reload or a pack change while somebody was inside). DECISION (m2-glue, m2-plan review finding 4): nothing is
+     * rebuilt under a visitor's feet and the new plan is never laid over the old galleries: no reconcile and no
+     * placing happens there until the interior is next opened with nobody inside, which rebuilds it.
+     */
+    static boolean stale(@Nullable TownMuseum museum) {
+        if (museum == null) {
+            return false;
+        }
+        String built = museum.builtInteriorSignature();
+        String now = MuseumInteriorLayout.current().signature();
+        return built != null && !built.isEmpty() && now != null && !now.isEmpty() && !built.equals(now);
+    }
+
+    /** Interior thread. Every museum entity of any way that is in the entity store now (for the settle below). */
+    private static int entitiesInMemory(World world) {
+        int count = MuseumDisplayService.list(world).size() + MuseumDisplayService.displays(world).size();
+        count += com.hexvane.aetherhaven.museum.show.ShowHabitat.allHabitatCreatures(world).size();
+        count += com.hexvane.aetherhaven.museum.show.ShowSpecimen.allStills(world).size();
+        count += com.hexvane.aetherhaven.museum.show.ShowFigure.findAll(world).size();
+        return count;
+    }
+
+    /**
+     * Any thread. Completes when the saved entities of the woken sections have come back into the store: the count of
+     * museum entities (displays, creatures, figures, still specimens) read the same three times a quarter second
+     * apart, or the time is up. A reconcile that runs before this stands a second set up beside the one still loading
+     * (m2-habitats' review, REQUEST 9).
+     */
+    @Nonnull
+    private static CompletableFuture<Void> entitiesSettled(World world, long deadline, int last, int same) {
+        return CompletableFuture.supplyAsync(() -> entitiesInMemory(world), world).thenCompose(count -> {
+            int steady = count == last ? same + 1 : 0;
+            if (steady >= 2 || System.currentTimeMillis() >= deadline) {
+                return CompletableFuture.<Void>completedFuture(null);
+            }
+            return CompletableFuture.runAsync(() -> {}, CompletableFuture.delayedExecutor(250, java.util.concurrent.TimeUnit.MILLISECONDS))
+                .thenCompose(ignored -> entitiesSettled(world, deadline, count, steady));
+        });
+    }
+
+    /**
+     * THE reconcile of DESIGN 4.2 step 6 for a generated plan, after every build, every wake and every later call: the
+     * recorded boxes are woken, the saved entities are given time to come back ({@code afterWake}), then on the home
+     * thread the record's sticky state is settled and a snapshot taken, and straight after that every way of showing
+     * makes the interior match it. The snapshot is taken AFTER the wake so that a placing cannot land between the
+     * picture and the sweep. Nothing happens for a fixed layout, nor for galleries built from another plan.
      */
     @Nonnull
     private static CompletableFuture<com.hexvane.aetherhaven.museum.show.MuseumShow.Result> shows(
-        World home, World interior, UUID townId, MuseumInteriorLayout layout) {
+        World home, World interior, UUID townId, MuseumInteriorLayout layout, boolean afterWake, List<int[]> alsoSwept) {
         MuseumPlanGenerator.Plan plan = layout.plan();
+        com.hexvane.aetherhaven.museum.show.MuseumShow.Result none = com.hexvane.aetherhaven.museum.show.MuseumShow.Result.NONE;
         if (plan.isEmpty()) {
-            return CompletableFuture.completedFuture(com.hexvane.aetherhaven.museum.show.MuseumShow.Result.NONE);
+            return CompletableFuture.completedFuture(none);
         }
         List<int[]> boxes = new ArrayList<>();
         SHOW_ERRORS.remove(townId);
         return CompletableFuture.supplyAsync(() -> {
             AetherhavenPlugin plugin = AetherhavenPlugin.get();
-            if (plugin == null) {
-                return null;
-            }
-            TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
-            TownRecord town = tm.getTown(townId);
+            TownRecord town = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(townId);
             if (town == null) {
-                return null;
+                return Boolean.FALSE;
             }
-            TownMuseum museum = town.getMuseum();
-            MuseumFixtures.Settled settled = MuseumFixtures.settle(townId, museum, plan, null);
-            if (!settled.raised().isEmpty() || !settled.setsCompleted().isEmpty()) {
-                tm.updateTown(town);
+            MuseumWanted.noteHomeDay(townId, com.hexvane.aetherhaven.reputation.VillagerReputationService.currentGameEpochDay(home.getEntityStore().getStore()));
+            TownMuseum museum = town.peekMuseum();
+            if (stale(museum)) {
+                LOG.atInfo().log("Museum interior %s: built from plan %s, the server now has %s; nothing is shown or moved until it is opened empty and rebuilt",
+                    interior.getName(), museum.builtInteriorSignature(), layout.signature());
+                return Boolean.FALSE;
             }
-            boxes.addAll(museum.builtInteriorBounds());
-            return museum.snapshot();
-        }, home).thenCompose(snapshot -> {
-            if (snapshot == null) {
-                return CompletableFuture.completedFuture(com.hexvane.aetherhaven.museum.show.MuseumShow.Result.NONE);
+            if (museum != null) {
+                boxes.addAll(museum.builtInteriorBounds());
+            }
+            boxes.addAll(alsoSwept);
+            return Boolean.TRUE;
+        }, home).thenCompose(go -> {
+            if (!go) {
+                return CompletableFuture.completedFuture(none);
             }
             List<int[]> cells = new ArrayList<>();
             for (int[] box : boxes) {
@@ -438,8 +494,32 @@ public final class MuseumInteriorService {
             for (MuseumMount mount : plan.mounts()) {
                 cells.addAll(mount.cells());
             }
-            return MuseumDisplayService.wake(interior, cells).thenCompose(ignored -> CompletableFuture.supplyAsync(
-                () -> MuseumShows.reconcile(new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, interior, plan, snapshot, boxes, null)), interior));
+            return MuseumDisplayService.wake(interior, cells)
+                .thenCompose(ignored -> afterWake
+                    ? entitiesSettled(interior, System.currentTimeMillis() + 5000, -1, 0)
+                    : CompletableFuture.<Void>completedFuture(null))
+                .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> {
+                    AetherhavenPlugin plugin = AetherhavenPlugin.get();
+                    if (plugin == null) {
+                        return (TownMuseum) null;
+                    }
+                    TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
+                    TownRecord town = tm.getTown(townId);
+                    if (town == null) {
+                        return (TownMuseum) null;
+                    }
+                    TownMuseum museum = town.getMuseum();
+                    // Contract 6: settle on every open and wake, right before the snapshot (donor null: nobody is paid).
+                    MuseumFixtures.Settled settled = MuseumFixtures.settle(townId, museum, plan, null);
+                    if (!settled.raised().isEmpty() || !settled.setsCompleted().isEmpty()) {
+                        tm.updateTown(town);
+                    }
+                    return museum.snapshot();
+                }, home))
+                .thenCompose(snapshot -> snapshot == null
+                    ? CompletableFuture.completedFuture(none)
+                    : CompletableFuture.supplyAsync(
+                        () -> MuseumShows.reconcile(new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, interior, plan, snapshot, boxes, null)), interior));
         }).exceptionally(error -> {
             // One way of showing that fails must never lock the Door: the galleries are built and the record is
             // untouched by a show, so the visitor goes in and the next wake tries again.
@@ -449,12 +529,87 @@ public final class MuseumInteriorService {
                 cause = cause.getCause();
             }
             SHOW_ERRORS.put(townId, cause.toString());
-            return com.hexvane.aetherhaven.museum.show.MuseumShow.Result.NONE;
+            return none;
         });
     }
 
     /** The last error a town's shows threw on this server run (cleared at each reconcile). The checks fail on it. */
     static final java.util.Map<UUID, String> SHOW_ERRORS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** The error a town's shows threw at their last reconcile on this server run, or null. */
+    @Nullable
+    static String showError(@Nonnull UUID townId) {
+        return SHOW_ERRORS.get(townId);
+    }
+
+    /** {@code town: error} of any town whose shows threw at their last reconcile on this server run, or null. */
+    @Nullable
+    static String anyShowError() {
+        for (java.util.Map.Entry<UUID, String> entry : SHOW_ERRORS.entrySet()) {
+            return entry.getKey() + ": " + entry.getValue();
+        }
+        return null;
+    }
+
+    /**
+     * What a museum check prints (m2-plan REQUEST 12): its own line, unless a way of showing threw during the last
+     * reconcile of any town on this server run; then a line that said PASS says FAIL and why.
+     */
+    @Nonnull
+    static String checkLine(@Nonnull String text) {
+        String error = anyShowError();
+        if (error == null || !text.contains("PASS")) {
+            return text;
+        }
+        return text.replaceFirst("PASS", java.util.regex.Matcher.quoteReplacement(
+            "FAIL at shows: a way of showing threw during the last reconcile of town " + error + " (the rest of this check said PASS)"));
+    }
+
+    /** Throws when a town's shows threw at their last reconcile: the last step of every museum check (m2-plan REQUEST 12). */
+    static void requireNoShowError(@Nullable UUID townId) {
+        String error = townId == null ? null : SHOW_ERRORS.get(townId);
+        if (error != null) {
+            throw new IllegalStateException("shows: a way of showing threw during the last reconcile of town " + townId + ": " + error);
+        }
+    }
+
+    /**
+     * The room task's listener (m2-mounts review REQUEST R1): while somebody is inside, the full reconcile runs again
+     * every ten seconds. It is idempotent and leaves parked sections alone; it is what stands up a far room's posed
+     * model or a Prep Desk placing once that room is awake, and it keeps every built box awake.
+     */
+    static final class KeepShown implements MuseumRoomTask.Listener {
+        static final int KEEP_SECONDS = 10;
+        private final java.util.Map<UUID, Integer> ticks = new java.util.concurrent.ConcurrentHashMap<>();
+
+        @Override
+        public void tick(@Nonnull World interior, @Nonnull UUID townId) {
+            if (interior.getPlayerCount() <= 0 || MuseumInteriorLayout.current().plan().isEmpty()) {
+                ticks.remove(townId);
+                return;
+            }
+            int count = ticks.merge(townId, 1, Integer::sum);
+            if (count * MuseumRoomTask.PERIOD_SECONDS < KEEP_SECONDS) {
+                return;
+            }
+            ticks.put(townId, 0);
+            World home = homeOf(townId);
+            if (home == null) {
+                return;
+            }
+            try {
+                // Always after the settle: a far room this wake has just un-parked gets its entities back a moment later.
+                shows(home, interior, townId, MuseumInteriorLayout.current(), true, List.of());
+            } catch (RuntimeException e) {
+                LOG.atFine().withCause(e).log("Museum interior %s: the periodic reconcile could not start", interior.getName());
+            }
+        }
+
+        @Override
+        public void asleep(@Nonnull UUID townId) {
+            ticks.remove(townId);
+        }
+    }
 
     /** {modules, prefab cells, milliseconds} of a town's last build on this server run. For the in-server checks. */
     static final java.util.Map<UUID, long[]> LAST_BUILD = new java.util.concurrent.ConcurrentHashMap<>();

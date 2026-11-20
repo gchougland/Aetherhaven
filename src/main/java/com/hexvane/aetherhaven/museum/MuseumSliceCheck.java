@@ -76,7 +76,8 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
     }
 
     private static Consumer<String> reporter(CommandContext ctx) {
-        return text -> {
+        return said -> {
+            String text = MuseumInteriorService.checkLine(said);
             ctx.sendMessage(Message.raw(text));
             LOGGER.atInfo().log(text);
         };
@@ -200,7 +201,10 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
             })
             .thenCompose(otherInHand -> {
                 MuseumInteriorLayout.Slot carriedOnly = slots.get(8 % slots.size());
-                require(otherInHand.kind() == MuseumDonations.Kind.EMPTY && member.count(carriedOnly.itemId()) == 1 && member.count(slots.get(0).itemId()) == 1,
+                // Museum 2: something that belongs on none of the mount's seats is REFUSED with its own line; an older
+                // layout without a plan still answers EMPTY. Either way neither find leaves the pack.
+                require((otherInHand.kind() == MuseumDonations.Kind.EMPTY || otherInHand.kind() == MuseumDonations.Kind.REFUSED)
+                        && member.count(carriedOnly.itemId()) == 1 && member.count(slots.get(0).itemId()) == 1,
                     "another find in the hand", "a display used with another find in the hand got " + otherInHand.kind() + " " + otherInHand.detail());
                 member.hold(null);
                 facts.add("Three relics donated from the hand through the display handler; a duplicate, a stranger, an empty hand, a relic carried in the pack but not held, and another find held at that relic's display changed nothing.");
@@ -310,6 +314,16 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                             boolean paid = museum.wing(wing.id()).paid(reward.paidStep());
                             require(reached == paid, "rewards", "step " + reward.paidStep() + " of " + wing.id() + " is " + (paid ? "" : "not ") + "marked paid with " + donated + " donated");
                             gold += paid ? reward.goldCoins() : 0;
+                        }
+                        // Museum 2: a set that became whole is paid once too (settle marks it, the donation pays it).
+                        for (MuseumWing.ExhibitSet set : wing.sets()) {
+                            boolean whole = !wing.exhibitsOf(set.id()).isEmpty();
+                            for (MuseumWing.Exhibit member0 : wing.exhibitsOf(set.id())) {
+                                whole &= MuseumPolicy.shown(museum, wing, member0.itemId());
+                            }
+                            boolean paidSet = museum.wing(wing.id()).paidSet(set.id());
+                            require(whole == paidSet, "rewards", "set " + set.id() + " of " + wing.id() + " is " + (paidSet ? "" : "not ") + "marked paid and is " + (whole ? "" : "not ") + "whole");
+                            gold += paidSet && set.reward() != null ? set.reward().goldCoins() : 0;
                         }
                     }
                     return gold;
@@ -617,6 +631,13 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
     // /ah test museummounts and museummountsafter: the four ways of m2-mounts (item, posed, block, stage) and the
     // placing rules, on two stub rooms this check builds itself far from the galleries (m2-plan's generator and the
     // real rooms are other roles' work). The plan it publishes for the run is taken back at the end.
+
+    /** The yaw a posed sword must have on a hanger whose facing gives {@code facingYaw}: plus the kind's own pose.yaw. */
+    static float posedYaw(double facingYaw) {
+        MuseumFixtureKind kind = MuseumFixtureKinds.of("sword_hanger");
+        double pose = kind == null ? 0 : kind.poseFor("Sword").yaw();
+        return (float) ((((facingYaw + pose) % 360.0) + 360.0) % 360.0);
+    }
 
     static final String MOUNTS_PREFIX = "Museum mounts check: ";
     static final String MOUNTS_AFTER_PREFIX = "Museum mounts restart check: ";
@@ -1009,8 +1030,14 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                             MuseumDisplayService.Display straight = displayOn(interior, stub.seat("hanger", 0));
                             MuseumDisplayService.Display turnedOne = displayOn(interior, stub.seat("hanger_turned", 0));
                             require(straight != null && straight.model() && turnedOne != null && turnedOne.model(), "posed", "a posed sword has no entity or no model: " + straight + " / " + turnedOne);
-                            require(Math.abs(straight.yawDegrees() - 180f) < 0.5f && Math.abs(turnedOne.yawDegrees() - 270f) < 0.5f, "posed yaw",
-                                "unturned " + straight.yawDegrees() + " (wanted 180), turned " + turnedOne.yawDegrees() + " (wanted 270)");
+                            // The yaw is the mount's facing in its room plus the kind's own pose.yaw for the item's family
+                            // (the art role's number, read from Fixtures/sword_hanger.json), never a number written here.
+                            MuseumFixtureKind hangerKind = MuseumFixtureKinds.of("sword_hanger");
+                            double poseYaw = hangerKind == null ? 0 : hangerKind.poseFor("Sword").yaw();
+                            float wantStraight = (float) ((((180.0 + poseYaw) % 360.0) + 360.0) % 360.0);
+                            float wantTurned = (float) ((((270.0 + poseYaw) % 360.0) + 360.0) % 360.0);
+                            require(Math.abs(straight.yawDegrees() - wantStraight) < 0.5f && Math.abs(turnedOne.yawDegrees() - wantTurned) < 0.5f, "posed yaw",
+                                "unturned " + straight.yawDegrees() + " (wanted " + wantStraight + "), turned " + turnedOne.yawDegrees() + " (wanted " + wantTurned + ")");
                             MuseumDisplayService.Display shield = displayOn(interior, stub.seat("boss_fallback", 0));
                             require(shield != null && !shield.model(), "fallback way", "the shield of the fallback seat is " + shield);
                             facts.add("Posed: the crude sword in the unturned room stands at yaw " + straight.yawDegrees() + ", the copper sword in the room a quarter turn on at yaw "
@@ -1229,7 +1256,7 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                     MuseumDisplayService.Display swordNow = displayOn(interior, stub.seat("hanger", 0));
                     MuseumDisplayService.Display turnedNow = displayOn(interior, stub.seat("hanger_turned", 0));
                     require(swordNow != null && swordNow.model() && turnedNow != null && turnedNow.model(), "restart", "after the reconcile the posed swords are " + swordNow + " / " + turnedNow);
-                    require(Math.abs(swordNow.yawDegrees() - 180f) < 0.5f && Math.abs(turnedNow.yawDegrees() - 270f) < 0.5f, "restart yaw", swordNow.yawDegrees() + " / " + turnedNow.yawDegrees());
+                    require(Math.abs(swordNow.yawDegrees() - posedYaw(180.0)) < 0.5f && Math.abs(turnedNow.yawDegrees() - posedYaw(270.0)) < 0.5f, "restart yaw", swordNow.yawDegrees() + " / " + turnedNow.yawDegrees());
                     java.util.Map<String, Integer> all = MuseumShows.count(context);
                     boolean shelf = stub.mount("shelf") != null;
                     int packed = stub.mount("pack") == null ? 0 : 1;

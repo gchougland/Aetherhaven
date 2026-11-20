@@ -72,7 +72,8 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
     }
 
     private static Consumer<String> reporter(CommandContext ctx) {
-        return text -> {
+        return said -> {
+            String text = MuseumInteriorService.checkLine(said);
             ctx.sendMessage(Message.raw(text));
             LOGGER.atInfo().log(text);
         };
@@ -115,13 +116,24 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
     /** Counts the real display entities against the town record: wakes the room, waits for stored entities, never spawns. */
     private static CompletableFuture<String> count(World home, World interior, UUID townId, String when) {
         MuseumInteriorLayout layout = MuseumInteriorLayout.current();
-        return MuseumInteriorService.shownKeys(home, townId).thenCompose(shown ->
-            MuseumDisplayService.wake(interior, MuseumDisplayService.cellsOf(layout.slots()))
-                .thenCompose(ignored -> MuseumDisplayService.settle(interior, shown.size(), 20000))
+        return MuseumInteriorService.shownKeys(home, townId).thenCompose(shown -> {
+            // m2-glue: only an exhibit with a seat in this plan can have a display; the rest of the record is in
+            // storage until its gallery is built (149 of 285 in the stub museum). Counting the whole record waited
+            // twenty seconds for a number that could never come, long enough for the room to be parked again.
+            Set<String> seated = new java.util.HashSet<>();
+            for (MuseumInteriorLayout.Slot slot : layout.slots()) {
+                if (shown.contains(slot.key())) {
+                    seated.add(slot.key());
+                }
+            }
+            int expected = seated.size();
+            return MuseumDisplayService.wake(interior, MuseumDisplayService.cellsOf(layout.slots()))
+                .thenCompose(ignored -> MuseumDisplayService.settle(interior, expected, 20000))
                 .thenCompose(found -> CompletableFuture.supplyAsync(() -> {
                     String wrong = MuseumDisplayPlan.mismatch(layout.slots(), slot -> shown.contains(slot.key()), found);
-                    require(found.size() == shown.size() && wrong == null, "count " + when,
-                        found.size() + " display entities in " + interior.getName() + " against " + shown.size() + " in the town record" + (wrong == null ? "" : ": " + wrong));
+                    require(found.size() == expected && wrong == null, "count " + when,
+                        found.size() + " display entities in " + interior.getName() + " against " + expected + " exhibits with a seat (" + shown.size()
+                            + " in the town record)" + (wrong == null ? "" : ": " + wrong));
                     Set<String> furniture = new java.util.TreeSet<>();
                     for (MuseumInteriorLayout.Slot slot : layout.slots()) {
                         if (shown.contains(slot.key())) {
@@ -129,9 +141,11 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
                             furniture.add(block == null ? "nothing" : block.getId());
                         }
                     }
-                    return "Counted " + when + ": " + found.size() + " display entities, " + shown.size()
-                        + " exhibits in the town record, each on its own slot of layout " + layout.layoutVersion() + ", standing on " + furniture + ".";
-                }, interior)));
+                    return "Counted " + when + ": " + found.size() + " display entities, " + expected + " exhibits in the town record with a seat"
+                        + (shown.size() == expected ? "" : " (" + (shown.size() - expected) + " more in storage)")
+                        + ", each on its own slot of layout " + layout.layoutVersion() + ", standing on " + furniture + ".";
+                }, interior));
+        });
     }
 
     private static boolean inside(List<int[]> boxes, int x, int y, int z) {

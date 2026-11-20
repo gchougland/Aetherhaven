@@ -514,7 +514,8 @@ public final class MuseumHabitatCheck extends AbstractAsyncCommand {
         return AetherhavenPlugin.get().getDataDirectory().resolve("museum-habitat-fixture.txt");
     }
 
-    static void say(CommandContext ctx, String text) {
+    static void say(CommandContext ctx, String said) {
+        String text = MuseumInteriorService.checkLine(said);
         ctx.sendMessage(Message.raw(text));
         LOG.atInfo().log(text);
     }

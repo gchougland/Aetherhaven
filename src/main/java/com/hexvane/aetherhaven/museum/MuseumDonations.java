@@ -426,6 +426,13 @@ public final class MuseumDonations {
         boolean member = town.hasMemberOrOwner(donor.uuid());
         TownMuseum museum = town.peekMuseum();
         MuseumCatalog catalog = MuseumCatalog.current();
+        if (!MuseumPlanGenerator.current().isEmpty() && MuseumInteriorService.stale(museum)) {
+            // m2-glue: the plan changed while somebody was inside. These galleries are the old ones; the new plan's
+            // mounts are not where the visitor sees them, so nothing is placed until the interior was opened empty
+            // and rebuilt. The find stays in the hand.
+            donor.tell(Message.translation("aetherhaven_museum_glue.rearranged"));
+            return stop(Kind.REFUSED, "the galleries were built from another plan; they are rebuilt at the next opening of the empty interior");
+        }
         if (crate && !member) {
             donor.tell(Message.translation(LANG + "display.membersOnly"));
             return stop(Kind.REFUSED, "not a member");
@@ -557,6 +564,7 @@ public final class MuseumDonations {
             }
             Store<EntityStore> store = home.getEntityStore().getStore();
             long day = VillagerReputationService.currentGameEpochDay(store);
+            MuseumWanted.noteHomeDay(townId, day);
             TownMuseum museum = town.getMuseum();
             // The Wanted piece of the week doubles the Curator's friendship this placing earns (DESIGN 5.3).
             int friendship = 1;
@@ -847,7 +855,10 @@ public final class MuseumDonations {
             List<int[]> boxes = recorded.snapshot().builtInteriorBounds();
             for (MuseumSeat seat : seats) {
                 try {
-                    MuseumShows.reconcile(new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, room, plan, recorded.snapshot(), boxes, seat));
+                    com.hexvane.aetherhaven.museum.show.MuseumShow.Context placing =
+                        new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, room, plan, recorded.snapshot(), boxes, seat);
+                    MuseumShows.reconcile(placing);
+                    MuseumDisplayService.placingEffectAfter(placing, seat);
                 } catch (RuntimeException e) {
                     // The record holds the gift; the next wake's reconcile stands it up.
                     LOG.atWarning().withCause(e).log("Museum: %s was recorded but could not be shown now", seat.key());

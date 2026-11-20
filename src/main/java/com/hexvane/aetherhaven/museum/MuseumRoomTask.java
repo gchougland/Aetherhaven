@@ -81,6 +81,16 @@ public final class MuseumRoomTask {
     /** The shared scheduler's thread. Looks only; every listener call goes to its interior's own thread. */
     private static void pass() {
         try {
+            // m2-glue: nothing ticks for an interior until the server has finished booting. Interiors that were in
+            // memory at shutdown are loaded again by the boot itself; the first pass then reached the HUD line two
+            // seconds into the plugin's own start, the HUD asked for the plan, and the plan's read of the room files
+            // (ClasspathResourceScanner closes the jar it lists) cut the stream the plugin was reading on the main
+            // thread at that moment: "Failed to start Hexvane:Aetherhaven ... Stream closed", the server gone. Seen
+            // in two of six restarts with kept interiors (run folders final-1 boot 2 and r4-fleet boot 2).
+            HytaleServer server = HytaleServer.get();
+            if (server != null && !server.isBooted()) {
+                return;
+            }
             Map<UUID, World> now = new HashMap<>();
             for (World world : new ArrayList<>(Universe.get().getWorlds().values())) {
                 UUID townId = MuseumInteriorService.townIdOf(world);

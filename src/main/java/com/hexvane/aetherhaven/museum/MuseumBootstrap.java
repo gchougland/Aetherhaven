@@ -90,6 +90,7 @@ public final class MuseumBootstrap {
         MuseumRoomTask.addListener(new MuseumHud.RoomLine()); // m2-screens
         MuseumRoomTask.addListener(new MuseumGlint.Emitter()); // m2-extras
         MuseumRoomTask.addListener(new MuseumPatrons.OnWake()); // m2-extras
+        MuseumRoomTask.addListener(new MuseumInteriorService.KeepShown()); // m2-glue: the reconcile again while somebody is inside
         // m2-extras: the late things (Wave 3).
         MuseumTakeBack.register(core, host);
         MuseumGlint.register(core, host);
@@ -102,6 +103,7 @@ public final class MuseumBootstrap {
         MuseumFigureCheck.register(); // m2-figures: /ah test museumfigure (and figure)
         MuseumHabitatCheck.register(); // m2-habitats: /ah test museumhabitat
         MuseumFleetCheck.register(); // m2-life: /ah test museumfleet
+        MuseumEightWaysCheck.register(); // m2-glue: /ah test museumeight (and museumeightafter)
         MuseumFillCommand.register(); // m2-life: /ah test museumfill
     }
 

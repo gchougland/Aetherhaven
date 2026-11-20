@@ -206,9 +206,17 @@ public final class MuseumFixtures {
                 room.originX(), room.originY(), room.originZ(), room.rotation(), room.box()));
             return out;
         }
+        // m2-glue: the plan carries the spine as pasted (origin, turn, box), so the fossil's dais and a hall piece are
+        // found in a hub and in a turned arm. Only a plan made by hand (a check's stub plan) has none; then the
+        // layout's own modules answer, with their turn.
+        MuseumPlanGenerator.Room spine = plan.spine(piece.room());
+        if (spine != null) {
+            out.add(new Placement(piece.room(), piece.wing(), spine.originX(), spine.originY(), spine.originZ(), spine.rotation(), spine.box()));
+            return out;
+        }
         MuseumInteriorLayout.Module module = spineModule(piece.room());
         if (module != null) {
-            out.add(new Placement(piece.room(), piece.wing(), module.x(), module.y(), module.z(), 0, null));
+            out.add(new Placement(piece.room(), piece.wing(), module.x(), module.y(), module.z(), module.rotation(), null));
         }
         return out;
     }
@@ -611,7 +619,15 @@ public final class MuseumFixtures {
             for (int i = 0; i < 4; i++) {
                 ParticleUtil.spawnParticleEffect(BURST, new Vector3d(at[0] + 0.5 + (i % 2 == 0 ? -0.8 : 0.8), at[1] + 0.8 + i * 0.5, at[2] + 0.5), store);
             }
-            int sound = SoundEvent.getAssetMap().getIndex(SET_FANFARE);
+            // m2-sense REQUEST 2: a set sealed gets its seal at the plaque, a wing made whole its own fanfare.
+            if (piece.when().setComplete() != null
+                && com.hypixel.hytale.server.core.asset.type.particle.config.ParticleSystem.getAssetMap().getAsset(SEAL) != null) {
+                ParticleUtil.spawnParticleEffect(SEAL, new Vector3d(at[0] + 0.5, at[1] + 0.5, at[2] + 0.5), store);
+            }
+            int sound = SoundEvent.getAssetMap().getIndex(piece.when().wingComplete() != null ? WING_FANFARE : SET_FANFARE);
+            if (sound < 0) {
+                sound = SoundEvent.getAssetMap().getIndex(SET_FANFARE);
+            }
             if (sound < 0) {
                 sound = SoundEvent.getAssetMap().getIndex(AetherhavenConstants.EVENT_TITLE_SHORT_SUCCESS_SOUND_ID);
             }
@@ -633,6 +649,8 @@ public final class MuseumFixtures {
     /** The first museum's catalogue, which an old save's fossil high-water is counted against (DESIGN 4.4). */
     static final int OLD_CATALOGUE = 124;
     private static final String SET_FANFARE = "Aetherhaven_Museum_Set_Fanfare";
+    private static final String WING_FANFARE = "Aetherhaven_Museum_Wing_Fanfare";
+    private static final String SEAL = "Aetherhaven_Museum_Seal";
 
     /** A banner by a wing's doorway, read from the wing module's prefab: its origin cell and turn. */
     public record Banner(@Nonnull String wingId, int x, int y, int z, int rotation) {}
@@ -795,7 +813,9 @@ public final class MuseumFixtures {
                     everyModuleRead = false;
                     continue;
                 }
-                ConstructionPrefabSequence sequence = ConstructionPasteOps.buildSequence(prefab, Rotation.None);
+                // m2-plan REQUEST 1: a room is read with the turn it was pasted with, or a turned room's banners are
+                // looked for (and written) at unturned cells.
+                ConstructionPrefabSequence sequence = ConstructionPasteOps.buildSequence(prefab, module.yaw());
                 for (ConstructionPasteOps.PendingBlock block : sequence.pendingBlocks()) {
                     if (block.filler() != FillerBlockUtil.NO_FILLER || block.blockId() == 0) {
                         continue;

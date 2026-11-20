@@ -378,7 +378,7 @@ public final class MuseumCatalog {
                 }
             }
             kept.add(!lost ? exhibit : new MuseumWing.Exhibit(exhibit.itemId(), exhibit.hintLangKey(), exhibit.set(), exhibit.fixture(), exhibit.habitat(),
-                exhibit.creature(), aliases, exhibit.noteLangKey(), exhibit.specimenModel(), exhibit.scale(), exhibit.showBlock(), false, exhibit.wantedWeight()));
+                exhibit.creature(), aliases, exhibit.noteLangKey(), exhibit.specimenModel(), exhibit.scale(), exhibit.showBlock(), false, exhibit.wantedWeight(), exhibit.seatOffset(), exhibit.yawOffset()));
         }
         return kept;
     }

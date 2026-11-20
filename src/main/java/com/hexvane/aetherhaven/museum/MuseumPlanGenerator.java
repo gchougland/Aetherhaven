@@ -119,11 +119,21 @@ public final class MuseumPlanGenerator {
         @Nonnull List<MuseumSetPiece> setPieces,
         @Nonnull List<String> refusals,
         @Nonnull List<String> inStorage,
-        @Nonnull String signature
+        @Nonnull String signature,
+        @Nonnull List<Room> spine
     ) {
         public static final Plan EMPTY = new Plan(List.of(), List.of(), List.of(), List.of(), List.of(), List.of(), "");
 
+        /** A plan with no spine pieces (the checks' stub plans): spine ids then resolve through the layout's modules. */
+        public Plan(
+            @Nonnull List<Room> rooms, @Nonnull List<MuseumMount> mounts, @Nonnull List<MuseumHabitat> habitats, @Nonnull List<MuseumSetPiece> setPieces,
+            @Nonnull List<String> refusals, @Nonnull List<String> inStorage, @Nonnull String signature
+        ) {
+            this(rooms, mounts, habitats, setPieces, refusals, inStorage, signature, List.of());
+        }
+
         public Plan {
+            spine = List.copyOf(spine);
             rooms = List.copyOf(rooms);
             mounts = List.copyOf(mounts);
             habitats = List.copyOf(habitats);
@@ -144,6 +154,29 @@ public final class MuseumPlanGenerator {
                 }
             }
             return null;
+        }
+
+        /**
+         * A spine piece as pasted (m2-glue): {@code rotunda} (the hub when the spine is a hub), {@code hall} (the first
+         * bay of the MAIN arm) and {@code end} (that arm's end wall); with several arms also {@code hall:<arm>} and
+         * {@code end:<arm>} for each arm. The main arm is the one that is not turned (north, "arms"), else the first.
+         * Origin, turn and box are in interior world cells, like a room's. Null when the plan carries no spine.
+         */
+        @Nullable
+        public Room spine(@Nonnull String id) {
+            for (Room piece : spine) {
+                if (piece.id().equals(id)) {
+                    return piece;
+                }
+            }
+            return null;
+        }
+
+        /** A room or, failing that, a spine piece: whatever a set piece's {@code room} may name. */
+        @Nullable
+        public Room place(@Nonnull String id) {
+            Room room = room(id);
+            return room != null ? room : spine(id);
         }
 
         /** The room whose box holds this cell, or null (the rotunda and the hall are not rooms). */
@@ -245,7 +278,7 @@ public final class MuseumPlanGenerator {
         /** A cell in a room's own coordinates as an interior world cell, or null when the room is not in the plan. */
         @Nullable
         public int[] toWorld(@Nonnull String roomId, int x, int y, int z) {
-            Room room = room(roomId);
+            Room room = place(roomId);
             if (room == null) {
                 return null;
             }
@@ -256,7 +289,7 @@ public final class MuseumPlanGenerator {
         /** A facing written in a room's own coordinates as it stands in the world. */
         @Nonnull
         public String toWorldFacing(@Nonnull String roomId, @Nonnull String facing) {
-            Room room = room(roomId);
+            Room room = place(roomId);
             return room == null ? facing : turnFacing(room.rotation(), facing);
         }
     }
@@ -1106,6 +1139,16 @@ public final class MuseumPlanGenerator {
         List<String> lines = new ArrayList<>();
         modules.add(new MuseumInteriorLayout.Module(ROTUNDA, spine.isHub() ? spine.hub() : spine.rotunda(), o[0], o[1], o[2], null, 0));
         int[] rotundaBox = {o[0], o[1], o[2], o[0] + spine.pivot(), o[1] + 9, o[2] + spine.pivot() + 1};
+        // The spine pieces as pasted, for set pieces that name "rotunda", "hall" or "end" (m2-glue).
+        List<Room> spinePieces = new ArrayList<>();
+        spinePieces.add(new Room(ROTUNDA, "*", "", null, 0, "", spine.isHub() ? spine.hub() : spine.rotunda(), 0, true, 0, o[0], o[1], o[2], rotundaBox, null, List.of()));
+        Arm mainArm = arms.get(0);
+        for (Arm arm : arms) {
+            if (arm.turn() == 0) {
+                mainArm = arm;
+                break;
+            }
+        }
         int cap = spine.isHub() ? spine.maxBays() : Integer.MAX_VALUE / 4;
         for (Arm arm : arms) {
             String tag = spine.isHub() ? arm.id() + "_" : "";
@@ -1181,6 +1224,22 @@ public final class MuseumPlanGenerator {
             }
             int[] end = aboutPivot(q, spine.pivot(), spine.hallMinX(), -spine.bayLength() * bays - 1);
             modules.add(new MuseumInteriorLayout.Module("hall_" + tag + "end", spine.end(), o[0] + end[0], o[1], o[2] + end[1], null, q));
+            int hallWide = spine.hallMaxX() - spine.hallMinX() + 1;
+            int[] first = aboutPivot(q, spine.pivot(), spine.hallMinX(), -spine.bayLength());
+            Room hallPiece = new Room(HALL + ":" + arm.id(), "*", "", null, 0, arm.id(), spine.bay(), 1, true, q, o[0] + first[0], o[1], o[2] + first[1],
+                boxOf(o[0] + first[0], o[1], o[2] + first[1], q, hallWide, 10, spine.bayLength()), null, List.of());
+            Room endPiece = new Room(END + ":" + arm.id(), "*", "", null, 0, arm.id(), spine.end(), bays, true, q, o[0] + end[0], o[1], o[2] + end[1],
+                boxOf(o[0] + end[0], o[1], o[2] + end[1], q, hallWide, 10, 1), null, List.of());
+            if (spine.isHub()) {
+                spinePieces.add(hallPiece);
+                spinePieces.add(endPiece);
+            }
+            if (arm == mainArm) {
+                spinePieces.add(new Room(HALL, "*", "", null, 0, arm.id(), spine.bay(), 1, true, q, hallPiece.originX(), hallPiece.originY(), hallPiece.originZ(),
+                    hallPiece.box(), null, List.of()));
+                spinePieces.add(new Room(END, "*", "", null, 0, arm.id(), spine.end(), bays, true, q, endPiece.originX(), endPiece.originY(), endPiece.originZ(),
+                    endPiece.box(), null, List.of()));
+            }
         }
 
         // 4. Rooms, mounts, seats and habitats in interior world cells, turned with their room.
@@ -1253,11 +1312,16 @@ public final class MuseumPlanGenerator {
                     String[] who = given.get(room.id() + "/" + spec.id() + "#" + line.seat());
                     MuseumWing.Exhibit exhibit = who == null ? null : wanted.get(MuseumSeat.key(who[0], who[1]));
                     double[] p = points.isEmpty() ? new double[] {0, 1.0, 0} : points.get(Math.min(line.seat(), points.size() - 1)).point();
+                    double[] off = exhibit == null ? null : exhibit.seatOffset();
+                    if (off != null) {
+                        // m2-glue: the exhibit's own offset, in the fixture's {right, up, front}, turned with it.
+                        p = new double[] {p[0] + off[0], p[1] + off[1], p[2] + off[2]};
+                    }
                     double sx = mx + 0.5 + p[0] * right[0] + p[2] * front[0];
                     double sz = mz + 0.5 + p[0] * right[1] + p[2] * front[1];
                     seats.add(new MuseumSeat(room.id(), spec.id(), null, line.seat(), who == null ? room.wing() : who[0], who == null ? null : who[1],
                         exhibit == null ? List.of() : exhibit.alsoAccepts(), exhibit == null ? null : exhibit.set(), show, sx, my + p[1] + line.lift(), sz,
-                        yawDegrees(facing, line.turn()), line.scale()));
+                        yawDegrees(facing, line.turn() + (exhibit == null ? 0 : exhibit.yawOffset())), line.scale()));
                     if (who != null && LEGACY_KINDS.contains(spec.kind())) {
                         legacy.add(new MuseumInteriorLayout.Slot(who[0], who[1], mx, my, mz, spec.kind(), facing, line.scale(), line.turn(), line.lift()));
                     }
@@ -1320,7 +1384,7 @@ public final class MuseumPlanGenerator {
         if (checked) {
             signature = signatureOf(modules, prefabs);
         }
-        Plan plan = new Plan(planRooms, mounts, habitats, pieces, refusals, inStorage, signature);
+        Plan plan = new Plan(planRooms, mounts, habitats, pieces, refusals, inStorage, signature, spinePieces);
         return new Generated(spine, plan, modules, legacy, lines, allRooms.size(), checked, doors);
     }
 

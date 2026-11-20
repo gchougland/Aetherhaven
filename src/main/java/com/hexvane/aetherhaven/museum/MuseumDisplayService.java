@@ -265,7 +265,7 @@ public final class MuseumDisplayService {
     @Nonnull
     public static CompletableFuture<Void> wake(@Nonnull World world, @Nonnull Collection<int[]> cells) {
         Set<Long> seen = new HashSet<>();
-        List<CompletableFuture<?>> loads = new ArrayList<>();
+        List<CompletableFuture<Ref<com.hypixel.hytale.server.core.universe.world.storage.ChunkStore>>> loads = new ArrayList<>();
         for (int[] cell : cells) {
             int sx = Math.floorDiv(cell[0], 32);
             int sy = Math.floorDiv(cell[1], 32);
@@ -274,7 +274,32 @@ public final class MuseumDisplayService {
                 loads.add(world.getChunkStore().getChunkSectionReferenceAsync(sx, sy, sz, GetChunkFlags.SET_TICKING));
             }
         }
-        return CompletableFuture.allOf(loads.toArray(CompletableFuture[]::new));
+        // m2-glue (the cause of "0 display entities against 28", m2-life's finding, and of m2-mounts' twins): a section
+        // nobody is near stops ticking when its ACTIVE TIMER runs out, a few seconds after it was loaded
+        // (SectionUnloadingSystem.tryUnload, read with javap on the 0.7.7 jar: not HOT, then ticking and
+        // pollActiveTimer <= 0 puts the NonTicking marker on). Its entities are then parked in the section, out of
+        // the entity store. Asking for a section that is already in memory with SET_TICKING hands back its reference
+        // and changes nothing, so a room that had sat for a few seconds stayed parked through every wake. Here the
+        // timers are started again and the marker is taken off, on the world's thread: the section ticks for
+        // another window and its entities come back into the store.
+        return CompletableFuture.allOf(loads.toArray(CompletableFuture[]::new)).thenCompose(ignored -> CompletableFuture.runAsync(() -> {
+            var chunks = world.getChunkStore().getStore();
+            var marker = com.hypixel.hytale.server.core.universe.world.storage.ChunkStore.REGISTRY.getNonTickingComponentType();
+            for (var load : loads) {
+                Ref<com.hypixel.hytale.server.core.universe.world.storage.ChunkStore> section = load.getNow(null);
+                if (section == null || !section.isValid()) {
+                    continue;
+                }
+                var state = chunks.getComponent(section, com.hypixel.hytale.server.core.universe.world.chunk.section.ChunkSection.getComponentType());
+                if (state != null) {
+                    state.resetActiveTimer();
+                    state.resetKeepAlive();
+                }
+                if (chunks.getArchetype(section).contains(marker)) {
+                    chunks.tryRemoveComponent(section, marker);
+                }
+            }
+        }, world));
     }
 
     /** Every section between two corners (inclusive), as one cell each, for {@link #wake}. */
@@ -717,6 +742,50 @@ public final class MuseumDisplayService {
             }
         }
         return false;
+    }
+
+    /**
+     * World thread, right after {@code MuseumShows.reconcile} with {@code placed} set (m2-glue; m2-figures REQUEST 2,
+     * m2-habitats REQUEST 8, m2-sense REQUEST 3). The item, posed and block ways play the placing effect themselves
+     * when they stand the thing up; a figure, a stage block, a caged creature, a still specimen and a habitat resident
+     * are played here, so every one of the eight ways is seen and heard. A habitat's effect is at its hatch or gate:
+     * the splash (or the leaves) and that kind's own sound.
+     */
+    public static void placingEffectAfter(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull MuseumSeat seat) {
+        String way = seat.show();
+        if (!context.shown(seat) || MuseumShows.ITEM.equals(way) || MuseumShows.POSED.equals(way) || MuseumShows.BLOCK.equals(way)) {
+            return;
+        }
+        MuseumHabitat habitat = MuseumShows.HABITAT.equals(way) && seat.habitatId() != null ? context.plan().habitat(seat.roomId(), seat.habitatId()) : null;
+        MuseumHabitat.Use use = habitat == null ? null : habitat.use();
+        if (use == null) {
+            placingEffect(context, seat);
+            return;
+        }
+        Store<EntityStore> store = context.interior().getEntityStore().getStore();
+        Vector3d at = new Vector3d(use.x() + 0.5, use.y() + 0.9, use.z() + 0.5);
+        String burst = "release_gate".equals(use.kind()) ? "Aetherhaven_Museum_Leaves" : "Aetherhaven_Museum_Splash";
+        try {
+            if (com.hypixel.hytale.server.core.asset.type.particle.config.ParticleSystem.getAssetMap().getAsset(burst) != null) {
+                com.hypixel.hytale.server.core.universe.world.ParticleUtil.spawnParticleEffect(burst, at, store);
+            }
+        } catch (RuntimeException noBurst) {
+            LOG.atFine().log("Museum: no %s in this game", burst);
+        }
+        MuseumFixtureKind kind = MuseumFixtureKinds.of(use.kind());
+        String sound = kind == null ? null : kind.sound();
+        if (sound == null) {
+            return;
+        }
+        try {
+            int index = com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent.getAssetMap().getIndex(sound);
+            if (index != Integer.MIN_VALUE && index != com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent.EMPTY_ID) {
+                com.hypixel.hytale.server.core.universe.world.SoundUtil.playSoundEvent3d(
+                    index, com.hypixel.hytale.protocol.SoundCategory.SFX, at.x, at.y, at.z, 1f, 1f, store);
+            }
+        } catch (RuntimeException noSound) {
+            LOG.atFine().log("Museum: placing sound %s is not in this game", sound);
+        }
     }
 
     /**

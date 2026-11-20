@@ -47,6 +47,8 @@ public record MuseumWing(
      * @param showBlock     the block that is set for it when its kind shows blocks and the item is not the block; or null
      * @param pending       no source was checked yet: a pending exhibit is never loaded
      * @param wantedWeight  how often the Wanted line picks it; 0 means the default of 1
+     * @param seatOffset    {right, up, front} in blocks added to its seat point, or null
+     * @param yawOffset     degrees added to its yaw
      */
     public record Exhibit(
         String itemId,
@@ -61,9 +63,22 @@ public record MuseumWing(
         double scale,
         @Nullable String showBlock,
         boolean pending,
-        double wantedWeight
+        double wantedWeight,
+        @Nullable double[] seatOffset,
+        double yawOffset
     ) {
+        /** An exhibit as the records before the offsets were added wrote it. */
+        public Exhibit(String itemId, @Nullable String hintLangKey, @Nullable String set, @Nullable String fixture, @Nullable String habitat,
+            @Nullable String creature, List<String> alsoAccepts, @Nullable String noteLangKey, @Nullable String specimenModel, double scale,
+            @Nullable String showBlock, boolean pending, double wantedWeight) {
+            this(itemId, hintLangKey, set, fixture, habitat, creature, alsoAccepts, noteLangKey, specimenModel, scale, showBlock, pending, wantedWeight, null, 0);
+        }
+
         public Exhibit {
+            // m2-glue: {right, up, front} in blocks added to the seat point for this one exhibit, and degrees added to
+            // its yaw (a model authored off its origin, a staff that would sink into its socket). Folded into the
+            // plan's seat by the generator; the shows read only the seat.
+            seatOffset = seatOffset == null || seatOffset.length != 3 ? null : seatOffset.clone();
             itemId = itemId == null ? "" : itemId.trim();
             hintLangKey = blankToNull(hintLangKey);
             set = blankToNull(set);

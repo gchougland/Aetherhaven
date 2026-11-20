@@ -79,18 +79,19 @@ public final class MuseumFixtureKinds {
 
     static {
         // The 41 display fixtures of DESIGN 3.2 to 3.5.
-        add(kind("figure_dais", FIGURE_DAIS, List.of(new int[] {0, 0, 0}), MuseumShows.FIGURE, 4));
-        add(kind("tailor_form", TAILOR_FORM, List.of(new int[] {0, 0, 0}), MuseumShows.FIGURE, 4));
+        add(kind("figure_dais", FIGURE_DAIS, List.of(new int[] {0, 0, 0}), MuseumShows.FIGURE, 4).at(0, 0.5, 0));
+        add(kind("tailor_form", TAILOR_FORM, List.of(new int[] {0, 0, 0}), MuseumShows.FIGURE, 4).at(0, 0.375, 0));
         add(kind("sword_hanger", SWORD_HANGER, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.POSED, 1));
         add(kind("great_rest", GREAT_REST, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}, new int[] {0, 2, 0}), MuseumShows.POSED, 1));
-        add(kind("dagger_brackets", DAGGER_BRACKETS, List.of(new int[] {0, 0, 0}), MuseumShows.POSED, 1));
+        add(kind("dagger_brackets", DAGGER_BRACKETS, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.POSED, 1));
         add(kind("haft_cradle", HAFT_CRADLE, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.POSED, 1));
         add(kind("bow_pegs", BOW_PEGS, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.POSED, 1));
         add(kind("shield_boss", SHIELD_BOSS, List.of(new int[] {0, 0, 0}), MuseumShows.POSED, 1));
         add(kind("pole_rest", POLE_REST, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}, new int[] {0, 2, 0}), MuseumShows.POSED, 1));
         add(kind("crossbow_cradle", CROSSBOW_CRADLE, List.of(new int[] {0, 0, 0}), MuseumShows.POSED, 1));
         add(kind("pell", PELL, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.POSED, 1));
-        add(kind("arms_trophy", ARMS_TROPHY, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.POSED, 3));
+        add(kind("arms_trophy", ARMS_TROPHY, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {2, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}, new int[] {2, 1, 0},
+            new int[] {0, 2, 0}, new int[] {1, 2, 0}, new int[] {2, 2, 0}), MuseumShows.POSED, 3));
         add(kind("book_lectern", BOOK_LECTERN, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.POSED, 1));
         add(kind("keepers_hatch", KEEPERS_HATCH, List.of(new int[] {0, 0, 0}), MuseumShows.HABITAT, 1).state("empty", KEEPERS_HATCH).state("open", "Aetherhaven_Museum_Keepers_Hatch_Open"));
         add(kind("release_gate", RELEASE_GATE, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.HABITAT, 1).state("empty", RELEASE_GATE).state("open", "Aetherhaven_Museum_Release_Gate_Open"));
@@ -99,16 +100,16 @@ public final class MuseumFixtureKinds {
         add(kind("hoist_winch", HOIST_WINCH, List.of(new int[] {0, 0, 0}), MuseumShows.SPECIMEN, 1));
         add(kind("strand_tray", STRAND_TRAY, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}), MuseumShows.ITEM, 6));
         add(kind("seam_frame", SEAM_FRAME, List.of(new int[] {0, 0, 0}), MuseumShows.BLOCK, 1).state("empty", SEAM_FRAME).state("full", "Aetherhaven_Museum_Seam_Frame_Lit"));
-        add(kind("lapidary_tray", LAPIDARY_TRAY, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}), MuseumShows.ITEM, 5));
+        add(kind("lapidary_tray", LAPIDARY_TRAY, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}), MuseumShows.ITEM, 7));
         add(kind("geode_cradle", GEODE_CRADLE, List.of(new int[] {0, 0, 0}), MuseumShows.BLOCK, 1));
         add(kind("planter_bed", PLANTER_BED, List.of(new int[] {0, 0, 0}), MuseumShows.BLOCK, 1));
         add(kind("harvest_trug", HARVEST_TRUG, List.of(new int[] {0, 0, 0}), MuseumShows.ITEM, 1));
         add(kind("hide_frame", HIDE_FRAME, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.STAGE, 1));
         add(kind("shadow_box", SHADOW_BOX, List.of(new int[] {0, 0, 0}), MuseumShows.ITEM, 1));
         add(kind("bell_jar", BELL_JAR, List.of(new int[] {0, 0, 0}), MuseumShows.ITEM, 1));
-        add(kind("find_square", FIND_SQUARE, List.of(new int[] {0, 0, 0}), MuseumShows.POSED, 1).state("empty", FIND_SQUARE).state("full", "Aetherhaven_Museum_Find_Square_Flagged"));
+        add(kind("find_square", FIND_SQUARE, List.of(new int[] {0, 0, 0}), MuseumShows.BLOCK, 1).state("empty", FIND_SQUARE).state("full", "Aetherhaven_Museum_Find_Square_Flagged"));
         add(kind("ingot_mould", INGOT_MOULD, List.of(new int[] {0, 0, 0}), MuseumShows.ITEM, 1));
-        add(kind("tool_board", TOOL_BOARD, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.POSED, 4));
+        add(kind("tool_board", TOOL_BOARD, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.POSED, 2));
         add(kind("anvil", ANVIL, List.of(new int[] {0, 0, 0}), MuseumShows.POSED, 1));
         add(kind("bolt_rack", BOLT_RACK, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 5));
         add(kind("feast_setting", FEAST_SETTING, List.of(new int[] {0, 0, 0}), MuseumShows.ITEM, 1).state("empty", FEAST_SETTING).state("full", "Aetherhaven_Museum_Feast_Setting_Served"));
@@ -124,7 +125,7 @@ public final class MuseumFixtureKinds {
         add(kind("plinth", "Aetherhaven_Museum_Plinth", List.of(new int[] {0, 0, 0}), MuseumShows.ITEM, 1));
         add(kind("case", "Aetherhaven_Museum_Display_Case", List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.ITEM, 1));
         add(kind("wall", "Aetherhaven_Museum_Wall_Mount", List.of(new int[] {0, 0, 0}), MuseumShows.ITEM, 1));
-        add(kind("tank", "Aetherhaven_Museum_Vivarium_Tank", List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.CREATURE, 1));
+        add(kind("tank", "Aetherhaven_Museum_Vivarium_Tank", List.of(new int[] {0, 0, 0}), MuseumShows.CREATURE, 1));
         add(kind("shelf", "Aetherhaven_Museum_Trophy_Shelf", List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 1));
         current = java.util.Collections.unmodifiableMap(new LinkedHashMap<>(CORE));
     }
@@ -139,6 +140,7 @@ public final class MuseumFixtureKinds {
         final String show;
         final int seats;
         final Map<String, String> states = new LinkedHashMap<>();
+        double[] point;
 
         Draft(String kind, String block, List<int[]> cells, String show, int seats) {
             this.kind = kind;
@@ -152,6 +154,12 @@ public final class MuseumFixtureKinds {
             states.put(key, blockId);
             return this;
         }
+
+        /** Every seat of the kind at this one point {right, up, front} (the figure's dais top). */
+        Draft at(double right, double up, double front) {
+            point = new double[] {right, up, front};
+            return this;
+        }
     }
 
     private static Draft kind(String kind, String block, List<int[]> cells, String show, int seats) {
@@ -160,8 +168,15 @@ public final class MuseumFixtureKinds {
 
     private static void add(Draft draft) {
         MuseumFixtureKind plain = MuseumFixtureKind.of(draft.kind, draft.block, draft.cells, draft.show, draft.seats);
+        List<MuseumFixtureKind.Seat> seats = plain.seats();
+        if (draft.point != null) {
+            seats = new ArrayList<>();
+            for (int index = 0; index < Math.max(1, draft.seats); index++) {
+                seats.add(new MuseumFixtureKind.Seat(draft.point));
+            }
+        }
         CORE.put(draft.kind, new MuseumFixtureKind(plain.schema(), plain.kind(), plain.block(), plain.cells(), plain.show(), plain.fallbackShow(),
-            plain.seats(), plain.fallbackSeats(), plain.pose(), plain.poseByFamily(), draft.states, plain.statesByItem(), plain.fallbackKind(),
+            seats, plain.fallbackSeats(), plain.pose(), plain.poseByFamily(), draft.states, plain.statesByItem(), plain.fallbackKind(),
             plain.accepts(), plain.sound()));
     }
 

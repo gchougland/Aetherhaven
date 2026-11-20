@@ -204,7 +204,7 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
         for (int index = 0; index < shown; index++) {
             var reward = wing.rewards().get(index);
             // Through the frozen helpers only (contract 6): a fraction-only step is stored as its paidStep().
-            needed.add(MuseumLedgerRules.neededFor(reward.atCount(), wing.exhibits().size(), count -> reward.due(count, wing.exhibits().size())));
+            needed.add(MuseumLedgerRules.neededFor(reward.dueCount(), wing.exhibits().size(), count -> reward.due(count, wing.exhibits().size())));
             paid.add(state != null && state.paid(reward.paidStep()));
         }
         var states = MuseumLedgerRules.stepStates(needed, paid, donated);
@@ -248,7 +248,7 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
     /** The foot of the left page: the Wanted line (MuseumWanted), the five newest arrivals, pieces in storage. */
     private void drawLeftFoot(UICommandBuilder b, Store<EntityStore> store, TownMuseum museum) {
         var catalog = MuseumCatalog.current();
-        String wanted = MuseumWanted.wanted(townId, museum, VillagerReputationService.currentGameEpochDay(store));
+        String wanted = MuseumWanted.wanted(townId, museum, MuseumWanted.homeDay(townId, VillagerReputationService.currentGameEpochDay(store)));
         int colon = wanted == null ? -1 : wanted.indexOf(':');
         var wantedWing = colon > 0 ? catalog.wing(wanted.substring(0, colon)) : null;
         var wantedExhibit = wantedWing == null ? null : wantedWing.exhibit(wanted.substring(colon + 1));

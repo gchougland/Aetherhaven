@@ -16,6 +16,26 @@ import javax.annotation.Nullable;
 public final class MuseumWanted {
     private MuseumWanted() {}
 
+    /** The last game day read on each town's HOME world thread (m2-glue; m2-screens' review). */
+    private static final java.util.Map<UUID, Long> HOME_DAY = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * Home world thread. The Wanted week is counted in the town's HOME world days, whatever world the reader stands
+     * in (the interior has a clock of its own). The open, every reconcile and every placing note the day here.
+     */
+    public static void noteHomeDay(@Nonnull UUID townId, long homeEpochDay) {
+        HOME_DAY.put(townId, homeEpochDay);
+    }
+
+    /**
+     * Any thread. The day to pass to {@link #wanted} and {@link #claim}: the town's home world day as last noted, or
+     * {@code ownDay} when this server run never read it (the reader is then in the home world or nothing was opened).
+     */
+    public static long homeDay(@Nonnull UUID townId, long ownDay) {
+        Long noted = HOME_DAY.get(townId);
+        return noted == null ? ownDay : noted;
+    }
+
     /**
      * The piece wanted this week as a slot key {@code wing:itemId}, or null. Derived from the town id and the game
      * week, weighted by each exhibit's {@code wantedWeight}; nothing is stored for the choice itself.

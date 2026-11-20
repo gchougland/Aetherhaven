@@ -67,7 +67,8 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
     }
 
     static Consumer<String> reporter(CommandContext ctx) {
-        return text -> {
+        return said -> {
+            String text = MuseumInteriorService.checkLine(said);
             ctx.sendMessage(Message.raw(text));
             LOGGER.atInfo().log(text);
         };
@@ -103,6 +104,41 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
         final List<String> raisedByHand = new ArrayList<>();
         String otherWing;
         String takenBack;
+        boolean relicsWhole;
+    }
+
+    /**
+     * Home thread. What the galleries must show for a record under a generated plan: the count's stage, but never
+     * below the fossil's stored high-water (a sticky piece never steps down), and a wing whose completed flag is set
+     * keeps its banners. Under a fixed layout (no plan) this is {@link MuseumFixtures#want} unchanged.
+     */
+    static MuseumFixtures.Want shownWant(World home, UUID townId) {
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        TownRecord town = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(townId);
+        TownMuseum museum = town == null ? null : town.peekMuseum();
+        MuseumFixtures.Want want = MuseumFixtures.want(museum, MuseumCatalog.current());
+        if (museum == null || MuseumPlanGenerator.current().isEmpty()) {
+            return want;
+        }
+        java.util.Set<String> complete = new java.util.HashSet<>(want.completeWings());
+        for (var wing : museum.wings().entrySet()) {
+            if (wing.getValue() != null && wing.getValue().completed()) {
+                complete.add(wing.getKey());
+            }
+        }
+        return new MuseumFixtures.Want(Math.max(want.stage(), Math.min(MuseumFixturePolicy.FOSSIL_STAGES, museum.stage(MuseumFixtures.FOSSIL_ID))),
+            want.shown(), want.total(), java.util.Set.copyOf(complete));
+    }
+
+    /** The one way the galleries are made to match the record: the open's own reconcile (settle, snapshot, shows). */
+    private static CompletableFuture<Void> refresh(World home, World interior, UUID townId) {
+        if (MuseumPlanGenerator.current().isEmpty()) {
+            return MuseumFixtures.refresh(home, interior, townId);
+        }
+        return MuseumInteriorService.reconcile(home, interior, townId).thenAccept(result -> {
+            String error = MuseumInteriorService.SHOW_ERRORS.get(townId);
+            require(error == null, "shows", "a show threw during the reconcile: " + error);
+        });
     }
 
     private static CompletableFuture<Void> run(List<String> facts) {
@@ -128,7 +164,9 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
             require(!r.layout.standIn() && r.layout.fossilDais() != null, "layout", "no gallery layout with a fossil dais in this pack");
             MuseumCatalog catalog = MuseumCatalog.current();
             MuseumWing relics = catalog.wing("relics");
-            require(relics != null && r.relics.size() == relics.exhibits().size(), "layout", "the relics wing has " + r.relics.size() + " slots");
+            // m2-plan REQUEST 2: seats are counted, not exhibits; a pack may add a relic that has no seat in this plan.
+            require(relics != null && !r.relics.isEmpty() && r.relics.size() <= relics.exhibits().size(), "layout", "the relics wing has " + r.relics.size() + " slots");
+            r.relicsWhole = r.relics.size() == relics.exhibits().size();
             r.total = catalog.totalExhibits();
             for (MuseumWing wing : catalog.wings()) {
                 if (!"relics".equals(wing.id()) && !wing.exhibits().isEmpty() && r.otherWing == null) {
@@ -245,7 +283,7 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
                     r.raisedByHand.add(want.stage() + " at " + want.shown() + " (dais holds " + MuseumFixturePolicy.fossilBlock(want.stage()) + ")");
                     r.lastStage = want.stage();
                 }
-                if (index + 1 == r.relics.size()) {
+                if (index + 1 == r.relics.size() && r.relicsWhole) {
                     require(want.completeWings().contains("relics"), "relics complete", "the record does not see the wing complete");
                     return bannerLine(r, "relics").thenAccept(facts::add);
                 }
@@ -261,7 +299,7 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
     }
 
     private static CompletableFuture<MuseumFixtures.Want> poll(Run r, long deadline) {
-        return CompletableFuture.supplyAsync(() -> MuseumFixtures.want(r.home, r.townId), r.home)
+        return CompletableFuture.supplyAsync(() -> shownWant(r.home, r.townId), r.home)
             .thenCompose(want -> CompletableFuture.supplyAsync(() -> MuseumFixtures.mismatch(r.interior, r.layout, want), r.interior)
                 .thenCompose(wrong -> {
                     if (wrong == null) {
@@ -278,9 +316,9 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
     }
 
     private static CompletableFuture<String> refreshAndExpect(Run r, String when) {
-        return MuseumFixtures.refresh(r.home, r.interior, r.townId)
+        return refresh(r.home, r.interior, r.townId)
             .thenCompose(ignored -> MuseumFixtures.wake(r.interior, r.layout))
-            .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> MuseumFixtures.want(r.home, r.townId), r.home))
+            .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> shownWant(r.home, r.townId), r.home))
             .thenCompose(want -> CompletableFuture.supplyAsync(() -> {
                 String wrong = MuseumFixtures.mismatch(r.interior, r.layout, want);
                 require(wrong == null, "blocks " + when, wrong + " (record: " + want.shown() + " of " + want.total() + ", stage " + want.stage() + ")");
@@ -439,7 +477,7 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
             }
             MuseumInteriorLayout layout = MuseumInteriorLayout.current();
             String name = MuseumInteriorService.worldName(townId);
-            return CompletableFuture.supplyAsync(() -> MuseumFixtures.want(home, townId), home).thenCompose(want -> {
+            return CompletableFuture.supplyAsync(() -> shownWant(home, townId), home).thenCompose(want -> {
                 require(want.shown() > 0, "town", "the saved record of " + townId + " shows nothing");
                 World already = Universe.get().getWorld(name);
                 require(already != null || Universe.get().isWorldLoadable(name), "interior", "no world " + name);
