@@ -1,0 +1,6 @@
+{
+  "fossil": {
+    "comment": "Fractions of the whole catalog on show that raise the great fossil to stages 2, 3 and 4. Stage 1 stands from the first visit; stage 5 only when everything is on show.",
+    "stageThresholds": [0.08, 0.35, 0.65]
+  }
+}

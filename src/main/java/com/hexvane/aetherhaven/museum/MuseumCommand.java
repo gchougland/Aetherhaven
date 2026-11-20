@@ -33,11 +33,15 @@ public final class MuseumCommand extends AbstractPlayerCommand {
         MuseumService.open(ref, store, playerRef, true);
     }
 
-    /** Walks into the galleries of the town the player stands in (or their own town), like using the Door. */
+    /**
+     * Walks into the galleries of the town the player stands in (or their own town), like using the Door. Operators
+     * and tests only: players walk in through the Door of the Museum building, or this would be a way out of any
+     * fight from anywhere.
+     */
     public static final class Enter extends AbstractPlayerCommand {
         public Enter() {
             super("enter", "aetherhaven_museum.commands.museum.enter.desc");
-            this.setPermissionGroups("hytale:Adventurer");
+            this.setPermissionGroups("hytale:WorldEditor");
         }
 
         @Override

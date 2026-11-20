@@ -21,8 +21,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nonnull;
 
 /**
- * Nobody but a player in Creative may dig, break or build inside a town's galleries. Displays, the crate and the door
- * are used, never broken. Only cancels events; it writes nothing to the Store.
+ * Nobody may dig, break or build inside a town's galleries, except a player in Creative who belongs to that town or
+ * may change any town's claim. Displays, the crate and the door are used, never broken. Only cancels events; it
+ * writes nothing to the Store.
  */
 public final class MuseumInteriorProtection {
     private static final long WARN_EVERY_MS = 3000L;
@@ -37,7 +38,20 @@ public final class MuseumInteriorProtection {
             return false;
         }
         Player player = store.getComponent(ref, Player.getComponentType());
-        return player == null || player.getGameMode() != GameMode.Creative;
+        if (player == null || player.getGameMode() != GameMode.Creative) {
+            return true;
+        }
+        // Creative alone is not enough: a visitor in Creative must not rearrange another town's galleries.
+        PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());
+        if (playerRef == null) {
+            return true;
+        }
+        if (com.hexvane.aetherhaven.town.TownTerritoryBypassAccess.canModifyAnyTownClaim(playerRef, player)) {
+            return false;
+        }
+        UUID townId = MuseumInteriorService.townIdOf(world);
+        var town = townId == null ? null : com.hexvane.aetherhaven.town.AetherhavenWorldRegistries.getTownAcrossWorlds(townId, null);
+        return town == null || !town.hasMemberOrOwner(playerRef.getUuid());
     }
 
     static void warn(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref) {

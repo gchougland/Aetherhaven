@@ -38,7 +38,7 @@
   "IsAllNPCFrozen": false,
   "GameplayConfig": "Aetherhaven",
   "IsCompassUpdating": true,
-  "IsSavingPlayers": false,
+  "IsSavingPlayers": true,
   "IsSavingChunks": true,
   "SaveNewChunks": true,
   "IsUnloadingChunks": true,
@@ -51,7 +51,7 @@
   "Plugin": {
     "Instance": {
       "RemovalConditions": [],
-      "PreventReconnection": false
+      "PreventReconnection": true
     }
   }
 }

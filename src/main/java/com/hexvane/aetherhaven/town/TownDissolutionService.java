@@ -71,6 +71,7 @@ public final class TownDissolutionService {
         // Players' items a festival was holding for this town are handed back or set down at the charter, not deleted.
         com.hexvane.aetherhaven.festival.FestivalHeldItemsService.releaseAll(world, entityStore, town);
         tm.removeTown(townId);
+        com.hexvane.aetherhaven.museum.MuseumInteriorLifecycle.onTownDissolved(townId);
         TownBorderMapOverlayService.onWorldTownsChanged(world);
         TownMapMarkerProvider.removeTownMarkerFromAllPlayers(world, townId);
         TownMapMarkerCache.scheduleRebuild(world);

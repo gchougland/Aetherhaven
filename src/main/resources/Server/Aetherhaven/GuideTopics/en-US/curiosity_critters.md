@@ -37,4 +37,4 @@ You can set critters free in the wild or inside your own town, but not in someon
 
 ## The Vivarium
 
-The museum has a Vivarium wing with one spot for every critter. Each exhibit has a hint about where that creature lives. Donate critters to fill it and earn gold, curator reputation and a few useful materials along the way.
+The Museum's galleries have a Vivarium wing with a glass tank for every critter. Each empty tank tells you where that creature lives. Carry a critter in and use its tank, and it moves in for the whole town to see. Filling the wing earns gold, the Curator's friendship and a few useful materials along the way.

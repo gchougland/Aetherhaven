@@ -32,6 +32,37 @@ public final class TownMuseum {
         interiorLayout = layoutVersion;
     }
 
+    /**
+     * What the interior's last build put down, each box as {minX, minY, minZ, maxX, maxY, maxZ} in the interior
+     * world. Null on saves from before bounds were recorded (layout version 1 and the stand-in).
+     */
+    private List<int[]> interiorBounds;
+
+    /** The boxes the last build covered; empty when they were never recorded. */
+    @Nonnull
+    public List<int[]> builtInteriorBounds() {
+        List<int[]> boxes = new ArrayList<>();
+        if (interiorBounds != null) {
+            for (int[] box : interiorBounds) {
+                if (box != null && box.length == 6) {
+                    boxes.add(box.clone());
+                }
+            }
+        }
+        return boxes;
+    }
+
+    /** Records a build: its layout version and the boxes it covered, so a later layout can clear them first. */
+    public void markInteriorBuilt(int layoutVersion, @Nonnull List<int[]> bounds) {
+        interiorLayout = layoutVersion;
+        interiorBounds = new ArrayList<>();
+        for (int[] box : bounds) {
+            if (box != null && box.length == 6) {
+                interiorBounds.add(box.clone());
+            }
+        }
+    }
+
     /** Who gave an exhibit and when. The day is a game epoch day, which is negative in year one. */
     public static final class Donation {
         private String donor;

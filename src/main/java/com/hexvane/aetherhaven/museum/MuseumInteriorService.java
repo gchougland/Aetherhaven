@@ -47,6 +47,36 @@ public final class MuseumInteriorService {
     private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
     /** Opens under way, per town. Only touched on the town's home world thread and by the completion below. */
     private static final java.util.Map<UUID, CompletableFuture<World>> OPENING = new java.util.concurrent.ConcurrentHashMap<>();
+    /** How the last open of a town got its world and what it did to the displays. For the in-server checks. */
+    private static final java.util.Map<UUID, OpenReport> LAST_OPEN = new java.util.concurrent.ConcurrentHashMap<>();
+    /**
+     * What layout version 1 built, as {minX, minY, minZ, maxX, maxY, maxZ} in the interior world. A town that built
+     * its interior before bounds were recorded has no record of them, so they are kept here: rotunda, hall, Relics
+     * wing as they were pasted (each one cell wider all round, as the paste woke them).
+     */
+    static final int[][] VERSION_1_BOUNDS = {
+        {-1, 127, -1, 18, 139, 19},
+        {4, 127, -13, 13, 137, 0},
+        {-11, 127, -14, 5, 137, 0},
+    };
+
+    /** How an open got its world: made new, found in memory, or loaded from its folder after it slept. */
+    public enum Source { NEW, IN_MEMORY, FROM_DISK }
+
+    public record OpenReport(@Nonnull Source source, boolean rebuilt, int cleared, int spawned, int removed, int kept) {}
+
+    /** The last finished open of a town on this server run, or null. */
+    @Nullable
+    public static OpenReport lastOpen(@Nonnull UUID townId) {
+        return LAST_OPEN.get(townId);
+    }
+
+    /** An open of this town that is under way now, or null. */
+    @Nullable
+    static CompletableFuture<World> openingOf(@Nonnull UUID townId) {
+        CompletableFuture<World> running = OPENING.get(townId);
+        return running == null || running.isDone() ? null : running;
+    }
 
     private MuseumInteriorService() {}
 
@@ -143,34 +173,61 @@ public final class MuseumInteriorService {
         if (!InstancesPlugin.doesInstanceAssetExist(layout.template())) {
             return CompletableFuture.failedFuture(new IllegalStateException("No instance template named " + layout.template()));
         }
+        if (MuseumInteriorLifecycle.dissolved(townId)) {
+            return CompletableFuture.failedFuture(new IllegalStateException("Town " + townId + " was dissolved"));
+        }
         String name = worldName(townId);
         Universe universe = Universe.get();
-        World loaded = universe.getWorld(name);
-        boolean onDisk = loaded == null && universe.isWorldLoadable(name);
-        boolean fresh = loaded == null && !onDisk;
         // A second open while one is under way (two players at the door, a double press) joins it: spawning the same
         // world name twice, or pasting twice at once, must never happen.
         CompletableFuture<World> running = OPENING.get(townId);
         if (running != null && !running.isDone()) {
             return running;
         }
-        TownMuseum museum = town.peekMuseum();
-        int built = fresh || museum == null ? -1 : museum.builtInteriorLayout();
-        CompletableFuture<World> world;
-        if (loaded != null) {
-            world = CompletableFuture.completedFuture(loaded);
-        } else if (onDisk) {
-            // Kept from an earlier run but not loaded now: load it as it is, never copy the template over it.
-            world = universe.loadWorld(name);
-        } else {
-            world = InstancesPlugin.get().spawnInstance(layout.template(), name, home, returnPoint, config -> {
-                config.setDeleteOnRemove(false);
-                config.setSpawnProvider(new GlobalSpawnProvider(arrivalTransform(layout)));
-            });
+        // An interior that is being put to sleep this moment is still in the universe's map until its world has
+        // stopped: wait for the sleep to end, then open again and load it from its folder.
+        CompletableFuture<Void> sleeping = MuseumInteriorLifecycle.beginOpen(townId);
+        if (sleeping != null) {
+            return sleeping.handle((done, error) -> null)
+                .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> open(home, townId, returnPoint), home))
+                .thenCompose(again -> again);
         }
-        CompletableFuture<World> opened = world.thenCompose(interior -> prepare(home, interior, townId, layout, built));
+        // From here the sweep leaves this interior alone until endOpen.
+        CompletableFuture<World> opened;
+        try {
+            World loaded = universe.getWorld(name);
+            boolean onDisk = loaded == null && universe.isWorldLoadable(name);
+            boolean fresh = loaded == null && !onDisk;
+            TownMuseum museum = town.peekMuseum();
+            int built = fresh || museum == null ? -1 : museum.builtInteriorLayout();
+            List<int[]> oldBounds = fresh || museum == null ? List.of() : museum.builtInteriorBounds();
+            CompletableFuture<World> world;
+            Source source;
+            if (loaded != null) {
+                world = CompletableFuture.completedFuture(loaded);
+                source = Source.IN_MEMORY;
+            } else if (onDisk) {
+                // Kept from an earlier run, or put to sleep: load it as it is, never copy the template over it.
+                world = universe.loadWorld(name);
+                source = Source.FROM_DISK;
+                LOG.atInfo().log("Museum interior %s: woken from its folder", name);
+            } else {
+                world = InstancesPlugin.get().spawnInstance(layout.template(), name, home, returnPoint, config -> {
+                    config.setDeleteOnRemove(false);
+                    config.setSpawnProvider(new GlobalSpawnProvider(arrivalTransform(layout)));
+                });
+                source = Source.NEW;
+            }
+            opened = world.thenCompose(interior -> prepare(home, interior, townId, layout, built, oldBounds, source));
+        } catch (RuntimeException e) {
+            MuseumInteriorLifecycle.endOpen(townId);
+            return CompletableFuture.failedFuture(e);
+        }
         OPENING.put(townId, opened);
-        opened.whenComplete((done, error) -> OPENING.remove(townId, opened));
+        opened.whenComplete((done, error) -> {
+            OPENING.remove(townId, opened);
+            MuseumInteriorLifecycle.endOpen(townId);
+        });
         return opened;
     }
 
@@ -182,9 +239,15 @@ public final class MuseumInteriorService {
             new Rotation3f(0f, (float) Math.toRadians(layout.arrivalYawDegrees()), 0f));
     }
 
-    private static CompletableFuture<World> prepare(World home, World interior, UUID townId, MuseumInteriorLayout layout, int built) {
+    private static CompletableFuture<World> prepare(
+        World home, World interior, UUID townId, MuseumInteriorLayout layout, int built, List<int[]> recordedBounds, Source source) {
         boolean build = built < layout.layoutVersion();
         List<Paste> pastes = build ? resolveModules(layout) : List.of();
+        // What an older layout built here and must be cleared before the new one is pasted.
+        List<int[]> oldBounds = !build || built < 0 ? List.<int[]>of()
+            : !recordedBounds.isEmpty() ? recordedBounds
+            : built == 1 ? List.of(VERSION_1_BOUNDS) : List.<int[]>of();
+        int[] cleared = new int[1];
         List<int[]> cells = new ArrayList<>(MuseumDisplayService.cellsOf(layout.slots()));
         int[] arrival = layout.arrival();
         cells.add(arrival);
@@ -192,14 +255,36 @@ public final class MuseumInteriorService {
         for (Paste paste : pastes) {
             cells.addAll(MuseumDisplayService.sectionCells(paste.minX, paste.minY, paste.minZ, paste.maxX, paste.maxY, paste.maxZ));
         }
+        List<int[]> newBounds = new ArrayList<>();
+        for (Paste paste : pastes) {
+            newBounds.add(new int[] {paste.minX, paste.minY, paste.minZ, paste.maxX, paste.maxY, paste.maxZ});
+        }
         if (build && pastes.isEmpty()) {
             int[] floor = standInFloor(layout);
             cells.addAll(MuseumDisplayService.sectionCells(floor[0], floor[1], floor[2], floor[3], floor[1] + 2, floor[4]));
+            newBounds.add(new int[] {floor[0], floor[1], floor[2], floor[3], floor[1] + 2, floor[4]});
         }
-        CompletableFuture<Void> ready = MuseumDisplayService.wake(interior, cells);
+        // The old room is woken too: its blocks are cleared, and its displays must be in memory to be found and
+        // moved (a display in a sleeping section is invisible to the reconcile and would be left behind as a twin).
+        for (int[] box : oldBounds) {
+            cells.addAll(MuseumDisplayService.sectionCells(box[0], box[1], box[2], box[3], box[4], box[5]));
+        }
+        // Every open, not only a build: an interior made from the first template has a world config of its own that
+        // says players are not saved while inside, which let a donated relic come back into the pack after a logout.
+        CompletableFuture<Void> ready = CompletableFuture.runAsync(() -> savePlayersInside(interior), interior)
+            .thenCompose(ignored -> MuseumDisplayService.wake(interior, cells));
         if (build) {
             ready = ready
-                .thenCompose(ignored -> CompletableFuture.runAsync(() -> build(interior, layout, pastes), interior))
+                .thenCompose(ignored -> oldBounds.isEmpty()
+                    ? CompletableFuture.<Void>completedFuture(null)
+                    : MuseumDisplayService.settle(interior, -1, 6000).thenAccept(found -> {}))
+                .thenCompose(ignored -> CompletableFuture.runAsync(() -> {
+                    cleared[0] = clear(interior, oldBounds);
+                    if (!oldBounds.isEmpty()) {
+                        LOG.atInfo().log("Museum interior %s: layout %s replaces %s, %s blocks of the old room cleared", interior.getName(), layout.layoutVersion(), built, cleared[0]);
+                    }
+                    build(interior, layout, pastes);
+                }, interior))
                 .thenCompose(ignored -> CompletableFuture.runAsync(() -> {
                     AetherhavenPlugin plugin = AetherhavenPlugin.get();
                     if (plugin == null) {
@@ -207,8 +292,13 @@ public final class MuseumInteriorService {
                     }
                     TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
                     TownRecord town = tm.getTown(townId);
+                    if (pastes.size() < layout.modules().size()) {
+                        // A module's prefab did not resolve: leave the old version recorded so the next open builds again.
+                        LOG.atWarning().log("Museum interior %s: %s of %s modules pasted, not recorded as built", interior.getName(), pastes.size(), layout.modules().size());
+                        return;
+                    }
                     if (town != null) {
-                        town.getMuseum().markInteriorBuilt(layout.layoutVersion());
+                        town.getMuseum().markInteriorBuilt(layout.layoutVersion(), newBounds);
                         tm.updateTown(town);
                     }
                 }, home));
@@ -221,14 +311,57 @@ public final class MuseumInteriorService {
                 if (result.spawned() > 0 || result.removed() > 0) {
                     LOG.atInfo().log("Museum interior %s: %s displays spawned, %s removed, %s kept", interior.getName(), result.spawned(), result.removed(), result.kept());
                 }
+                LAST_OPEN.put(townId, new OpenReport(source, build, cleared[0], result.spawned(), result.removed(), result.kept()));
                 return interior;
             });
+    }
+
+    /**
+     * Interior thread. A player's pack must be saved while they are in the galleries: what they donate is recorded in
+     * the town at once, so a pack that was last saved at the Door would bring every donated relic back after a
+     * logout, and lose the reward they were paid.
+     */
+    private static void savePlayersInside(World interior) {
+        if (!interior.getWorldConfig().isSavingPlayers()) {
+            interior.getWorldConfig().setSavingPlayers(true);
+            interior.getWorldConfig().markChanged();
+            LOG.atInfo().log("Museum interior %s: players are saved while inside from now on", interior.getName());
+        }
+    }
+
+    /** Interior thread. Empties every cell of the boxes an older layout built. Displays are entities and stay. */
+    private static int clear(World interior, List<int[]> boxes) {
+        int cleared = 0;
+        for (int[] box : boxes) {
+            for (int y = box[4]; y >= box[1]; y--) {
+                for (int x = box[0]; x <= box[3]; x++) {
+                    for (int z = box[2]; z <= box[5]; z++) {
+                        if (ChunkSectionBlockUtil.blockId(interior, x, y, z) != BlockType.EMPTY_ID
+                            && ChunkSectionBlockUtil.setBlockEmpty(interior, x, y, z, 0)) {
+                            cleared++;
+                        }
+                    }
+                }
+            }
+        }
+        return cleared;
+    }
+
+    /** The cells the current layout's modules cover (as pasted, one cell wider all round). For the in-server checks. */
+    @Nonnull
+    static List<int[]> moduleBounds(@Nonnull MuseumInteriorLayout layout) {
+        List<int[]> boxes = new ArrayList<>();
+        for (Paste paste : resolveModules(layout)) {
+            boxes.add(new int[] {paste.minX, paste.minY, paste.minZ, paste.maxX, paste.maxY, paste.maxZ});
+        }
+        return boxes;
     }
 
     /** Any thread. Makes the displays of a town's loaded interior match its record again. */
     @Nonnull
     public static CompletableFuture<MuseumDisplayService.Result> reconcile(@Nonnull World home, @Nonnull World interior, @Nonnull UUID townId) {
         MuseumInteriorLayout layout = MuseumInteriorLayout.current();
+        MuseumInteriorLifecycle.touch(townId);
         return shownKeys(home, townId)
             .thenCompose(shown -> MuseumDisplayService.reconcile(interior, layout.slots(), slot -> shown.contains(slot.key()), true))
             .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored -> result));

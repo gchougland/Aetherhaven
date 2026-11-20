@@ -44,6 +44,6 @@ Now and then you unearth a relic. You are sure to find one at least every sixth 
 
 There are twelve relics to collect, eight Rare and four Epic. Each one tells a small story of Orbis: a Kweebec Seed Urn, a Trork War Tally, a Feran Moon Mask, a Founder's Chart and more.
 
-Every relic can be placed at home as decoration. If your town has a Museum, the Relics of Orbis wing has a place for each of them and rewards you as the collection grows.
+Every relic can be placed at home as decoration. If your town has a Museum, walk into its galleries: the Relics of Orbis wing has a plinth waiting for each of them. Hold a relic and use its plinth to put it on show. The wing rewards you as the collection grows.
 
 The first relic your town ever finds is written into the town log.

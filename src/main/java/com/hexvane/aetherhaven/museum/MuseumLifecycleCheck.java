@@ -1,0 +1,535 @@
+package com.hexvane.aetherhaven.museum;
+
+import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
+import com.hexvane.aetherhaven.town.TownDissolutionService;
+import com.hexvane.aetherhaven.town.TownManager;
+import com.hexvane.aetherhaven.town.TownPlayerResolution;
+import com.hexvane.aetherhaven.town.TownRecord;
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.logger.HytaleLogger;
+import com.hypixel.hytale.math.vector.Transform;
+import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
+import com.hypixel.hytale.server.core.command.system.CommandContext;
+import com.hypixel.hytale.server.core.command.system.basecommands.AbstractAsyncCommand;
+import com.hypixel.hytale.server.core.inventory.InventoryComponent;
+import com.hypixel.hytale.server.core.inventory.ItemStack;
+import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.Universe;
+import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+/**
+ * {@code /ah test museumlifecycle}: the life of a town's interior as a world, proved on a real server from the console.
+ * It takes the first town of the default world whose Museum holds something (run {@code /ah test museumslice} first,
+ * or boot a run folder that has one), opens its interior, counts the real display entities against the town record,
+ * looks for blocks standing outside the layout's modules, lets the real timer put the empty interior to sleep, opens
+ * it again from its folder and counts once more, twice.
+ * {@code /ah test museumlifecyclestate} says which interiors are in memory and which only on disk.
+ * {@code /ah test museumlifecycledissolve} dissolves that town through the real dissolution and looks for the world
+ * and its folder. For test servers only.
+ */
+final class MuseumLifecycleCheck extends AbstractAsyncCommand {
+    static final String PREFIX = "Museum lifecycle check: ";
+    private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
+
+    MuseumLifecycleCheck() {
+        super("museumlifecycle", "Walk-in Museum: sleep when empty, wake from disk, displays counted, no blocks left behind");
+        setPermissionGroups("hytale:WorldEditor");
+    }
+
+    private static void require(boolean ok, String stage, String cause) {
+        if (!ok) {
+            throw new IllegalStateException(stage + ": " + cause);
+        }
+    }
+
+    private static Throwable root(Throwable error) {
+        Throwable cause = error;
+        while (cause.getCause() != null) {
+            cause = cause.getCause();
+        }
+        return cause;
+    }
+
+    private static Consumer<String> reporter(CommandContext ctx) {
+        return text -> {
+            ctx.sendMessage(Message.raw(text));
+            LOGGER.atInfo().log(text);
+        };
+    }
+
+    private static CompletableFuture<Void> pause(long ms) {
+        return CompletableFuture.runAsync(() -> {}, CompletableFuture.delayedExecutor(ms, TimeUnit.MILLISECONDS));
+    }
+
+    private static CompletableFuture<Boolean> until(BooleanSupplier ok, long deadline) {
+        if (ok.getAsBoolean()) {
+            return CompletableFuture.completedFuture(true);
+        }
+        if (System.currentTimeMillis() >= deadline) {
+            return CompletableFuture.completedFuture(false);
+        }
+        return pause(500).thenCompose(ignored -> until(ok, deadline));
+    }
+
+    private static Path folder(String name) {
+        return Universe.get().getWorldsPath().resolve(name);
+    }
+
+    /** Home thread. The first town here whose Museum holds something. */
+    private static TownRecord fixtureTown(World home, AetherhavenPlugin plugin) {
+        TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
+        for (TownRecord town : tm.allTowns()) {
+            if (!MuseumInteriorService.shownKeysNow(home, town.getTownId()).isEmpty()) {
+                return town;
+            }
+        }
+        throw new IllegalStateException("setup: no town of " + home.getName() + " has anything in its Museum (run ah test museumslice first)");
+    }
+
+    private static CompletableFuture<World> open(World home, UUID townId) {
+        return CompletableFuture.supplyAsync(() -> MuseumInteriorService.open(home, townId, new Transform(0.5, 130.0, 0.5)), home)
+            .thenCompose(future -> future);
+    }
+
+    /** Counts the real display entities against the town record: wakes the room, waits for stored entities, never spawns. */
+    private static CompletableFuture<String> count(World home, World interior, UUID townId, String when) {
+        MuseumInteriorLayout layout = MuseumInteriorLayout.current();
+        return MuseumInteriorService.shownKeys(home, townId).thenCompose(shown ->
+            MuseumDisplayService.wake(interior, MuseumDisplayService.cellsOf(layout.slots()))
+                .thenCompose(ignored -> MuseumDisplayService.settle(interior, shown.size(), 20000))
+                .thenCompose(found -> CompletableFuture.supplyAsync(() -> {
+                    String wrong = MuseumDisplayPlan.mismatch(layout.slots(), slot -> shown.contains(slot.key()), found);
+                    require(found.size() == shown.size() && wrong == null, "count " + when,
+                        found.size() + " display entities in " + interior.getName() + " against " + shown.size() + " in the town record" + (wrong == null ? "" : ": " + wrong));
+                    Set<String> furniture = new java.util.TreeSet<>();
+                    for (MuseumInteriorLayout.Slot slot : layout.slots()) {
+                        if (shown.contains(slot.key())) {
+                            BlockType block = ChunkSectionBlockUtil.blockType(interior, slot.x(), slot.y(), slot.z());
+                            furniture.add(block == null ? "nothing" : block.getId());
+                        }
+                    }
+                    return "Counted " + when + ": " + found.size() + " display entities, " + shown.size()
+                        + " exhibits in the town record, each on its own slot of layout " + layout.layoutVersion() + ", standing on " + furniture + ".";
+                }, interior)));
+    }
+
+    private static boolean inside(List<int[]> boxes, int x, int y, int z) {
+        for (int[] box : boxes) {
+            if (x >= box[0] && x <= box[3] && y >= box[1] && y <= box[4] && z >= box[2] && z <= box[5]) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Looks at every cell of a box well wider than anything any layout built (the old boxes, the new ones, eight
+     * cells more all round) and counts the blocks standing outside the current layout's modules.
+     */
+    private static CompletableFuture<String> leftovers(World home, World interior, UUID townId) {
+        MuseumInteriorLayout layout = MuseumInteriorLayout.current();
+        List<int[]> modules = MuseumInteriorService.moduleBounds(layout);
+        if (modules.isEmpty()) {
+            return CompletableFuture.completedFuture("No module could be read (stand-in room), so no look for blocks left behind.");
+        }
+        return CompletableFuture.supplyAsync(() -> {
+            TownRecord town = AetherhavenWorldRegistries.getOrCreateTownManager(home, AetherhavenPlugin.get()).getTown(townId);
+            TownMuseum museum = town == null ? null : town.peekMuseum();
+            require(museum != null, "record", "the town has no Museum record");
+            return new Object[] {museum.builtInteriorLayout(), museum.builtInteriorBounds()};
+        }, home).thenCompose(record -> {
+            int built = (Integer) record[0];
+            @SuppressWarnings("unchecked")
+            List<int[]> recorded = (List<int[]>) record[1];
+            require(built == layout.layoutVersion(), "record", "the town record says layout " + built + ", the pack has " + layout.layoutVersion());
+            List<int[]> all = new ArrayList<>(modules);
+            all.addAll(List.of(MuseumInteriorService.VERSION_1_BOUNDS));
+            int[] scan = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+            for (int[] box : all) {
+                for (int axis = 0; axis < 3; axis++) {
+                    scan[axis] = Math.min(scan[axis], box[axis] - 8);
+                    scan[axis + 3] = Math.max(scan[axis + 3], box[axis + 3] + 8);
+                }
+            }
+            return MuseumDisplayService.wake(interior, MuseumDisplayService.sectionCells(scan[0], scan[1], scan[2], scan[3], scan[4], scan[5]))
+                .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> {
+                    int insideCount = 0;
+                    int outside = 0;
+                    String firstOutside = null;
+                    for (int x = scan[0]; x <= scan[3]; x++) {
+                        for (int y = scan[1]; y <= scan[4]; y++) {
+                            for (int z = scan[2]; z <= scan[5]; z++) {
+                                if (ChunkSectionBlockUtil.blockId(interior, x, y, z) == BlockType.EMPTY_ID) {
+                                    continue;
+                                }
+                                if (inside(modules, x, y, z)) {
+                                    insideCount++;
+                                } else {
+                                    outside++;
+                                    if (firstOutside == null) {
+                                        BlockType block = ChunkSectionBlockUtil.blockType(interior, x, y, z);
+                                        firstOutside = (block == null ? "?" : block.getId()) + " at " + x + ", " + y + ", " + z;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    require(insideCount > 0, "blocks", "no block at all inside the modules, so the look found nothing real");
+                    require(outside == 0, "blocks", outside + " blocks stand outside the modules of layout " + layout.layoutVersion() + ", first " + firstOutside);
+                    return "Looked at every cell from " + scan[0] + ", " + scan[1] + ", " + scan[2] + " to " + scan[3] + ", " + scan[4] + ", " + scan[5]
+                        + ": " + insideCount + " blocks inside the " + modules.size() + " modules of layout " + layout.layoutVersion()
+                        + ", 0 blocks outside them; " + recorded.size() + " built boxes in the town record.";
+                }, interior));
+        });
+    }
+
+    @Override
+    protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
+        Consumer<String> report = reporter(ctx);
+        List<String> facts = new ArrayList<>();
+        return run(facts).orTimeout(240, TimeUnit.SECONDS).handle((done, error) -> {
+            MuseumInteriorLifecycle.restoreIdleSeconds();
+            report.accept(error == null
+                ? PREFIX + "PASS. " + String.join(" ", facts)
+                : PREFIX + "FAIL at " + root(error) + (facts.isEmpty() ? "" : " (before that: " + String.join(" ", facts) + ")"));
+            return null;
+        });
+    }
+
+    private static CompletableFuture<Void> run(List<String> facts) {
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        World home = Universe.get().getDefaultWorld();
+        if (plugin == null || home == null) {
+            return CompletableFuture.failedFuture(new IllegalStateException("setup: no plugin or no default world"));
+        }
+        UUID[] townBox = new UUID[1];
+        World[] interiorBox = new World[1];
+        String[] nameBox = new String[1];
+        long[] clock = new long[1];
+        return CompletableFuture.supplyAsync(() -> fixtureTown(home, plugin), home).thenCompose(town -> {
+            UUID townId = town.getTownId();
+            townBox[0] = townId;
+            nameBox[0] = MuseumInteriorService.worldName(townId);
+            boolean loaded = Universe.get().getWorld(nameBox[0]) != null;
+            boolean onDisk = Universe.get().isWorldLoadable(nameBox[0]);
+            facts.add("Town " + townId + ": its interior was " + (loaded ? "in memory" : onDisk ? "asleep on disk" : "not made yet") + " when the check began, built from layout "
+                + (town.peekMuseum() == null ? -1 : town.peekMuseum().builtInteriorLayout()) + "; the pack has layout " + MuseumInteriorLayout.current().layoutVersion() + ".");
+            return open(home, townId);
+        }).thenCompose(interior -> {
+            interiorBox[0] = interior;
+            MuseumInteriorService.OpenReport opened = MuseumInteriorService.lastOpen(townBox[0]);
+            facts.add("First open: " + opened + ".");
+            return count(home, interior, townBox[0], "after the first open");
+        }).thenCompose(line -> {
+            facts.add(line);
+            return leftovers(home, interiorBox[0], townBox[0]);
+        }).thenCompose(line -> {
+            facts.add(line);
+            // The real timer, with a short idle time. The hold after an open still applies.
+            MuseumInteriorLifecycle.setIdleSecondsForCheck(5);
+            clock[0] = System.currentTimeMillis();
+            return until(() -> Universe.get().getWorld(nameBox[0]) == null, System.currentTimeMillis() + 120000);
+        }).thenCompose(asleep -> {
+            require(asleep, "sleep", "the empty interior was still in memory after 120 s");
+            require(Universe.get().isWorldLoadable(nameBox[0]), "sleep", "the interior left memory but its folder is not loadable");
+            require(!interiorBox[0].isAlive(), "sleep", "the world left the universe but is still alive");
+            facts.add("Nobody inside: the timer put it to sleep after " + (System.currentTimeMillis() - clock[0]) / 1000
+                + " s (world gone from the universe and stopped, folder " + folder(nameBox[0]).getFileName() + " kept).");
+            return open(home, townBox[0]);
+        }).thenCompose(interior -> {
+            require(interior != interiorBox[0] && interior.isAlive(), "wake", "the open did not give a new live world");
+            interiorBox[0] = interior;
+            MuseumInteriorService.OpenReport opened = MuseumInteriorService.lastOpen(townBox[0]);
+            require(opened != null && opened.source() == MuseumInteriorService.Source.FROM_DISK, "wake", "the open did not load the world from its folder: " + opened);
+            require(opened.spawned() == 0 && opened.removed() == 0 && !opened.rebuilt(), "wake", "waking had to repair the room: " + opened);
+            facts.add("Opened again: " + opened + " (Universe.loadWorld; nothing spawned, nothing removed).");
+            return count(home, interior, townBox[0], "after waking");
+        }).thenCompose(line -> {
+            facts.add(line);
+            return pause(4000);
+        }).thenCompose(ignored -> count(home, interiorBox[0], townBox[0], "four seconds later"))
+            .thenCompose(line -> {
+                facts.add(line);
+                // Long enough for the engine to put the empty room's sections to sleep again: the count wakes them.
+                return pause(12000);
+            })
+            .thenCompose(ignored -> count(home, interiorBox[0], townBox[0], "sixteen seconds later, the room woken again"))
+            .thenAccept(facts::add);
+    }
+
+    /** {@code /ah test museumlifecyclestate}: which interiors are in memory, which only on disk. Changes nothing. */
+    static final class State extends AbstractAsyncCommand {
+        State() {
+            super("museumlifecyclestate", "Walk-in Museum: which interiors are loaded and which are asleep on disk");
+            setPermissionGroups("hytale:WorldEditor");
+        }
+
+        @Override
+        protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
+            List<String> lines = new ArrayList<>();
+            int loaded = 0;
+            int asleep = 0;
+            try (Stream<Path> folders = Files.list(Universe.get().getWorldsPath())) {
+                for (Path path : folders.toList()) {
+                    String name = path.getFileName().toString();
+                    if (!name.toLowerCase(Locale.ROOT).startsWith(MuseumInteriorService.WORLD_PREFIX)) {
+                        continue;
+                    }
+                    World world = Universe.get().getWorld(name);
+                    if (world != null) {
+                        loaded++;
+                        lines.add(name + " in memory with " + world.getPlayerCount() + " players");
+                    } else {
+                        asleep++;
+                        lines.add(name + " asleep on disk");
+                    }
+                }
+            } catch (IOException e) {
+                lines.add("could not list the worlds folder: " + e);
+            }
+            int deleted = 0;
+            try (Stream<Path> folders = Files.list(Universe.get().getWorldsDeletedPath())) {
+                deleted = (int) folders.filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).startsWith(MuseumInteriorService.WORLD_PREFIX)).count();
+            } catch (IOException none) {
+                // No such folder: nothing was ever deleted here.
+            }
+            long up = (System.currentTimeMillis() - java.lang.management.ManagementFactory.getRuntimeMXBean().getStartTime()) / 1000;
+            reporter(ctx).accept("Museum lifecycle state: " + (loaded + asleep) + " interior folders, " + loaded + " in memory, " + asleep + " asleep, "
+                + deleted + " in worlds-deleted, " + up + " s after the server process began. " + String.join("; ", lines));
+            return CompletableFuture.completedFuture(null);
+        }
+    }
+
+    private record Who(UUID townId, World home, boolean inside) {}
+
+    /**
+     * {@code /ah test museumlifecyclerelic}, typed by a player. Says which relics of the layout the caller carries,
+     * read from the real pack. Outside an interior it then gives one relic the caller's town does not show yet,
+     * unless the caller holds it already. Inside it gives nothing and places that relic through
+     * {@link MuseumDonations#useDisplay}, the handler the display block's Use calls.
+     */
+    static final class Relic extends AbstractAsyncCommand {
+        private static final String RELIC = "Museum lifecycle relic: ";
+
+        Relic() {
+            super("museumlifecyclerelic", "Walk-in Museum: what relics the caller carries; outside gives one, inside places it on its display");
+            setPermissionGroups("hytale:WorldEditor");
+        }
+
+        @Override
+        protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
+            Consumer<String> report = reporter(ctx);
+            Ref<EntityStore> player = ctx.isPlayer() ? ctx.senderAsPlayerRef() : null;
+            AetherhavenPlugin plugin = AetherhavenPlugin.get();
+            if (player == null || !player.isValid() || plugin == null) {
+                report.accept(RELIC + "FAIL at setup: type this as a player.");
+                return CompletableFuture.completedFuture(null);
+            }
+            World world = player.getStore().getExternalData().getWorld();
+            return CompletableFuture.supplyAsync(() -> {
+                Store<EntityStore> store = world.getEntityStore().getStore();
+                require(player.isValid(), "setup", "the caller left");
+                if (MuseumInteriorService.isInterior(world)) {
+                    UUID townId = MuseumInteriorService.townIdOf(world);
+                    World home = townId == null ? null : MuseumInteriorService.homeOf(townId);
+                    require(home != null, "setup", "the town of this interior is in no loaded world");
+                    return new Who(townId, home, true);
+                }
+                TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+                TownRecord town = TownPlayerResolution.resolveActiveTown(world, store, player, tm);
+                require(town != null, "setup", "the caller has no town here");
+                return new Who(town.getTownId(), world, false);
+            }, world).thenCompose(who -> MuseumInteriorService.shownKeys(who.home(), who.townId()).thenCompose(shown -> {
+                Supplier<CompletableFuture<String>> work = () -> {
+                    Store<EntityStore> store = world.getEntityStore().getStore();
+                    PlayerRef playerRef = player.isValid() ? store.getComponent(player, PlayerRef.getComponentType()) : null;
+                    ItemContainer pack = playerRef == null ? null : InventoryComponent.getCombined(store, player, InventoryComponent.EVERYTHING);
+                    require(playerRef != null && pack != null, "setup", "the caller left or has no pack");
+                    MuseumDonations.Donor donor = new MuseumDonations.PlayerDonor(player, playerRef);
+                    List<String> carried = new ArrayList<>();
+                    MuseumInteriorLayout.Slot next = null;
+                    for (MuseumInteriorLayout.Slot slot : MuseumInteriorLayout.current().slots()) {
+                        int held = donor.count(slot.itemId());
+                        if (held > 0) {
+                            carried.add(slot.itemId() + " x" + held);
+                        }
+                        if (next == null && !shown.contains(slot.key())) {
+                            next = slot;
+                        }
+                    }
+                    String said = playerRef.getUsername() + " in " + world.getName() + " carries " + (carried.isEmpty() ? "no relic of the layout" : carried.toString())
+                        + "; the town record shows " + shown.size() + " exhibits.";
+                    if (next == null) {
+                        return CompletableFuture.completedFuture(said + " Every relic is already shown.");
+                    }
+                    MuseumInteriorLayout.Slot slot = next;
+                    if (!who.inside()) {
+                        if (donor.count(slot.itemId()) > 0) {
+                            return CompletableFuture.completedFuture(said + " Nothing given.");
+                        }
+                        pack.addItemStack(new ItemStack(slot.itemId(), 1));
+                        return CompletableFuture.completedFuture(said + " Gave one " + slot.itemId() + ", which the town does not show yet; carries " + donor.count(slot.itemId()) + " of it now.");
+                    }
+                    if (donor.count(slot.itemId()) == 0) {
+                        return CompletableFuture.completedFuture(said + " Nothing to place: the caller does not carry " + slot.itemId() + ".");
+                    }
+                    return MuseumDonations.useDisplay(world, donor, slot.x(), slot.y(), slot.z())
+                        .thenCompose(result -> CompletableFuture.supplyAsync(() -> said + " Used the display of " + slot.itemId() + " through the display handler: " + result.kind()
+                            + "; carries " + donor.count(slot.itemId()) + " of it now; display entities in the room now: " + MuseumDisplayService.list(world).size() + ".", world));
+                };
+                return CompletableFuture.supplyAsync(work, world).thenCompose(future -> future);
+            })).orTimeout(60, TimeUnit.SECONDS).handle((line, error) -> {
+                report.accept(error == null ? RELIC + line : RELIC + "FAIL at " + root(error));
+                return null;
+            });
+        }
+    }
+
+    /**
+     * {@code /ah test museumlifecyclecount}: for every interior folder of this server, opens the interior (waking it
+     * when it sleeps) and counts its real display entities against its town's record.
+     */
+    static final class Count extends AbstractAsyncCommand {
+        Count() {
+            super("museumlifecyclecount", "Walk-in Museum: count the real displays of every interior against its town record");
+            setPermissionGroups("hytale:WorldEditor");
+        }
+
+        @Override
+        protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
+            Consumer<String> report = reporter(ctx);
+            List<CompletableFuture<String>> lines = new ArrayList<>();
+            try (Stream<Path> folders = Files.list(Universe.get().getWorldsPath())) {
+                for (Path path : folders.toList()) {
+                    String name = path.getFileName().toString();
+                    if (!name.toLowerCase(Locale.ROOT).startsWith(MuseumInteriorService.WORLD_PREFIX)) {
+                        continue;
+                    }
+                    UUID townId;
+                    try {
+                        townId = UUID.fromString(name.substring(MuseumInteriorService.WORLD_PREFIX.length()));
+                    } catch (IllegalArgumentException notATown) {
+                        continue;
+                    }
+                    World home = MuseumInteriorService.homeOf(townId);
+                    if (home == null) {
+                        lines.add(CompletableFuture.completedFuture(name + ": its town is in no loaded world"));
+                        continue;
+                    }
+                    boolean asleep = Universe.get().getWorld(name) == null;
+                    lines.add(open(home, townId)
+                        .thenCompose(interior -> count(home, interior, townId, "now")
+                            .thenApply(line -> name + " (" + (asleep ? "was asleep, woken for the count" : "was in memory") + ", " + interior.getPlayerCount() + " players inside): " + line))
+                        .exceptionally(error -> name + ": FAIL at " + root(error)));
+                }
+            } catch (IOException e) {
+                lines.add(CompletableFuture.completedFuture("could not list the worlds folder: " + e));
+            }
+            return CompletableFuture.allOf(lines.toArray(CompletableFuture[]::new)).orTimeout(90, TimeUnit.SECONDS).handle((done, error) -> {
+                report.accept("Museum lifecycle count: " + (error != null ? "FAIL at " + root(error)
+                    : lines.isEmpty() ? "no interior on this server."
+                    : lines.stream().map(CompletableFuture::join).collect(Collectors.joining(" | "))));
+                return null;
+            });
+        }
+    }
+
+    /** {@code /ah test museumlifecycleidle}: for this server run, empty interiors sleep after a few seconds. */
+    static final class Idle extends AbstractAsyncCommand {
+        Idle() {
+            super("museumlifecycleidle", "Walk-in Museum: empty interiors sleep after five seconds on this test server run");
+            setPermissionGroups("hytale:WorldEditor");
+        }
+
+        @Override
+        protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
+            MuseumInteriorLifecycle.setIdleSecondsForCheck(5);
+            reporter(ctx).accept("Museum lifecycle idle: empty interiors now sleep after 5 s until this server stops.");
+            return CompletableFuture.completedFuture(null);
+        }
+    }
+
+    /** {@code /ah test museumlifecycledissolve}: dissolves the fixture town for real and looks for its interior. */
+    static final class Dissolve extends AbstractAsyncCommand {
+        Dissolve() {
+            super("museumlifecycledissolve", "Walk-in Museum: a dissolved town takes its interior world and folder with it");
+            setPermissionGroups("hytale:WorldEditor");
+        }
+
+        @Override
+        protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
+            Consumer<String> report = reporter(ctx);
+            List<String> facts = new ArrayList<>();
+            AetherhavenPlugin plugin = AetherhavenPlugin.get();
+            // A player standing inside an interior dissolves the town it belongs to, to see where they are put.
+            UUID inside = null;
+            if (ctx.isPlayer()) {
+                com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> caller = ctx.senderAsPlayerRef();
+                if (caller != null && caller.isValid()) {
+                    inside = MuseumInteriorService.townIdOf(caller.getStore().getExternalData().getWorld());
+                }
+            }
+            UUID insideTown = inside;
+            World home = insideTown == null ? Universe.get().getDefaultWorld() : MuseumInteriorService.homeOf(insideTown);
+            if (plugin == null || home == null) {
+                report.accept("Museum lifecycle dissolve: FAIL at setup: no plugin or no home world");
+                return CompletableFuture.completedFuture(null);
+            }
+            UUID[] townBox = new UUID[1];
+            String[] nameBox = new String[1];
+            return CompletableFuture.supplyAsync(() -> {
+                TownRecord town = insideTown == null ? fixtureTown(home, plugin) : AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(insideTown);
+                require(town != null, "setup", "the town of this interior is not in " + home.getName());
+                townBox[0] = town.getTownId();
+                nameBox[0] = MuseumInteriorService.worldName(town.getTownId());
+                boolean loaded = Universe.get().getWorld(nameBox[0]) != null;
+                require(loaded || Universe.get().isWorldLoadable(nameBox[0]), "setup", "the town has no interior yet");
+                facts.add("Town " + town.getTownId() + ": interior " + (loaded ? "in memory" : "asleep on disk") + " with its folder present, "
+                    + (loaded ? Universe.get().getWorld(nameBox[0]).getPlayerCount() : 0) + " players inside.");
+                TownDissolutionService.dissolveTown(home, plugin, town, home.getEntityStore().getStore());
+                require(AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(town.getTownId()) == null, "dissolve", "the town is still in its manager");
+                return town;
+            }, home)
+                .thenCompose(town -> until(() -> Universe.get().getWorld(nameBox[0]) == null && !Files.exists(folder(nameBox[0])), System.currentTimeMillis() + 45000))
+                .thenCompose(gone -> {
+                    require(Universe.get().getWorld(nameBox[0]) == null, "world", "the interior world is still in the universe 45 s after the town was dissolved");
+                    require(gone, "folder", "the folder " + folder(nameBox[0]) + " is still there 45 s after the town was dissolved");
+                    facts.add("The town was dissolved through TownDissolutionService: the interior world left the universe and the folder " + nameBox[0] + " no longer exists.");
+                    return open(home, townBox[0]).handle((world, error) -> error == null ? "an interior was opened again" : null);
+                })
+                .thenAccept(reopened -> {
+                    require(reopened == null, "reopen", "an open for the dissolved town made a world again");
+                    require(!Files.exists(folder(nameBox[0])), "reopen", "the folder came back");
+                    facts.add("An open for the dissolved town is refused and makes nothing.");
+                })
+                .orTimeout(90, TimeUnit.SECONDS)
+                .handle((done, error) -> {
+                    report.accept(error == null
+                        ? "Museum lifecycle dissolve: PASS. " + String.join(" ", facts)
+                        : "Museum lifecycle dissolve: FAIL at " + root(error) + (facts.isEmpty() ? "" : " (before that: " + String.join(" ", facts) + ")"));
+                    return null;
+                });
+        }
+    }
+}
