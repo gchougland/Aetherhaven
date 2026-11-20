@@ -172,11 +172,18 @@ public final class MuseumCatalog {
     }
 
     private static void add(@Nonnull List<MuseumWing> entries, @Nullable MuseumWing wing, @Nonnull String source) {
-        if (wing != null && wing.valid()) {
-            entries.add(wing);
-        } else {
+        if (wing == null || !wing.valid()) {
             LOG.atWarning().log("Ignoring museum wing without an id or exhibits: %s", source);
+            return;
         }
+        // This mod's jar is on the classpath and is also a registered pack, so each of its files is seen twice.
+        // The first one read wins, as it does when the catalog is built.
+        for (MuseumWing seen : entries) {
+            if (seen.id().equals(wing.id())) {
+                return;
+            }
+        }
+        entries.add(wing);
     }
 
     @Nullable

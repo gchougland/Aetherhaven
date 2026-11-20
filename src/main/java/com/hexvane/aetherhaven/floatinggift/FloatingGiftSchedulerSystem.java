@@ -53,6 +53,10 @@ public final class FloatingGiftSchedulerSystem extends EntityTickingSystem<Entit
         if (!cfg.isFloatingGiftEnabled()) {
             return;
         }
+        // The Museum galleries are a sealed room in an empty world: a gift there could never be reached.
+        if (com.hexvane.aetherhaven.museum.MuseumInteriorService.isInterior(store.getExternalData().getWorld())) {
+            return;
+        }
         if (FloatingGiftSystem.countActiveGifts(store) >= cfg.getFloatingGiftMaxActivePerWorld()) {
             return;
         }

@@ -48,6 +48,17 @@ public final class MuseumBootstrap {
         core.registerAetherhavenSubcommand(new MuseumCommand());
         AetherhavenTestCommand.addFeatureCheck(new MuseumCheckCommand());
         AetherhavenTestCommand.addFeatureCheck(new MuseumCheckCommand.Open());
+        // The walk-in Museum: the three block interactions and the in-server checks that count real displays.
+        var interactions = core.getCodecRegistry(com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction.CODEC);
+        interactions.register(MuseumBlockUse.DISPLAY_TYPE, MuseumBlockUse.Display.class, MuseumBlockUse.Display.CODEC);
+        interactions.register(MuseumBlockUse.DOOR_TYPE, MuseumBlockUse.Door.class, MuseumBlockUse.Door.CODEC);
+        interactions.register(MuseumBlockUse.CRATE_TYPE, MuseumBlockUse.Crate.class, MuseumBlockUse.Crate.CODEC);
+        AetherhavenTestCommand.addFeatureCheck(new MuseumSliceCheck());
+        AetherhavenTestCommand.addFeatureCheck(new MuseumSliceCheck.After());
+        // Nobody digs up or builds in the galleries (Creative excepted).
+        host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Breaking());
+        host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Damaging());
+        host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Placing());
     }
 
     /** This feature's game-time listener, or null when it needs none. */
@@ -59,5 +70,6 @@ public final class MuseumBootstrap {
     /** Runs on every asset catalog reload: server start, /ah reload and a pack registering. Load this feature's JSON here. */
     public static void reloadCatalogs(@Nonnull ClassLoader loader) {
         MuseumCatalog.reload(loader);
+        MuseumInteriorLayout.reload(loader);
     }
 }

@@ -70,6 +70,37 @@ chat.needBuilding=A Museum must be built first.
 chat.unavailable=The Museum is not available on this server.
 chat.wingCompleted=The {wing} wing is complete. The whole town can be proud.
 
+commands.museum.enter.desc=Walk into your town's Museum galleries
+commands.museum.exit.desc=Leave the Museum galleries
+
+display.hint=Press {key} to place or read the exhibit
+door.hint=Press {key} to go through the Museum door
+crate.hint=Press {key} to donate everything the Museum still lacks
+
+display.unknown=Nothing is meant to stand here yet.
+display.noTown=These galleries belong to no town.
+display.empty=This place is kept for {item}. {hint}
+display.emptyNoHint=This place is kept for {item}.
+display.membersOnly=Only members of this town may place exhibits.
+display.busy={item} is being placed by someone else right now.
+display.notHeld=You no longer carry that one.
+display.filled={item}. Donated by {donor} on {date}.
+display.filledNoDay={item}. Donated by {donor}.
+display.filledUnknown={item}. On show.
+display.donated={item} is now on show. Thank you.
+display.donatedReward={item} is now on show, and you received a reward. Thank you.
+display.donatedRewardWaits={item} is now on show. A reward is waiting. Make room in your pack, then donate again or see the Curator.
+crate.nothing=You carry nothing the Museum still lacks.
+crate.summary={count} new exhibits went from your pack to their displays. Thank you.
+crate.summaryReward={count} new exhibits went from your pack to their displays, and you received a reward. Thank you.
+crate.summaryRewardWaits={count} new exhibits went from your pack to their displays. A reward is waiting. Make room in your pack.
+door.noTown=This door belongs to no town.
+door.failed=The galleries could not be opened. Try again in a moment.
+door.alreadyInside=You are already inside the galleries.
+door.notInside=You are not inside the galleries.
+chat.donateInGalleries=Bring your finds into the Museum galleries and place each on its display, or use the donation crate.
+interior.noBuilding=The galleries are kept just as they are. Nothing here can be broken or built.
+
 page.summary=EXHIBITS {donated} / {total}
 page.tooltip.donated={item}. Donated by {donor}.
 page.tooltip.donatedUnknown={item}. On show.

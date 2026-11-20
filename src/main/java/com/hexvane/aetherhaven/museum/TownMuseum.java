@@ -18,7 +18,19 @@ public final class TownMuseum {
     /** Wing id to what that wing holds. */
     private Map<String, WingState> wings;
 
+    /** The layout version the town's walk-in interior was last built from. Null on saves from before the interior. */
+    private Integer interiorLayout;
+
     public TownMuseum() {}
+
+    /** The layout version of the interior as it stands, or -1 when it was never built. */
+    public int builtInteriorLayout() {
+        return interiorLayout == null ? -1 : interiorLayout;
+    }
+
+    public void markInteriorBuilt(int layoutVersion) {
+        interiorLayout = layoutVersion;
+    }
 
     /** Who gave an exhibit and when. The day is a game epoch day, which is negative in year one. */
     public static final class Donation {

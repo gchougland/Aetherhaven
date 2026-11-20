@@ -48,6 +48,11 @@ public final class MuseumService {
     /** The Curator's role. The Museum works without that villager; only the reputation reward needs them. */
     public static final String CURATOR_ROLE = "Aetherhaven_Curator";
     public static final String LANG = "aetherhaven_museum.";
+    /**
+     * Off: nothing is donated from a page (the Museum contract). Exhibits go on show only through the walk-in
+     * galleries ({@link MuseumDonations}), so the town record and the displays never disagree.
+     */
+    static final boolean PAGE_DONATIONS = false;
     public static final String KEY_WING_LOG = LANG + "log.wingCompleted";
     private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
 
@@ -104,6 +109,16 @@ public final class MuseumService {
             return false;
         }
         World world = store.getExternalData().getWorld();
+        UUID inside = MuseumInteriorService.townIdOf(world);
+        if (inside != null) {
+            // Inside a town's galleries the ledger is that town's own, and guests may read it, as at the Ledger block.
+            if (AetherhavenWorldRegistries.getTownAcrossWorlds(inside, null) == null) {
+                playerRef.sendMessage(Message.translation(LANG + "chat.noTown"));
+                return false;
+            }
+            player.getPageManager().openCustomPage(ref, store, new MuseumPage(playerRef, inside, false, true));
+            return true;
+        }
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord named = townId == null ? null : tm.getTown(townId);
         TownRecord town = named != null && named.hasMemberOrOwner(playerRef.getUuid())
@@ -135,6 +150,11 @@ public final class MuseumService {
         @Nonnull MuseumWing wing,
         @Nonnull String itemId
     ) {
+        if (!PAGE_DONATIONS) {
+            // Exhibits are donated only in the walk-in galleries, at their display or the donation crate.
+            playerRef.sendMessage(Message.translation(LANG + "chat.donateInGalleries"));
+            return new Outcome(MuseumPolicy.Refusal.NOT_HELD, 0, false, false);
+        }
         ItemContainer inventory = InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING);
         int held = inventory == null ? 0 : InventoryMaterials.count(inventory, itemId);
         TownMuseum museum = town.getMuseum();
@@ -196,6 +216,10 @@ public final class MuseumService {
         @Nonnull TownRecord town
     ) {
         List<String> given = new ArrayList<>();
+        if (!PAGE_DONATIONS) {
+            playerRef.sendMessage(Message.translation(LANG + "chat.donateInGalleries"));
+            return given;
+        }
         ItemContainer inventory = InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING);
         if (inventory == null) {
             return given;
@@ -303,7 +327,7 @@ public final class MuseumService {
     }
 
     /** Friendship with the Curator, when the town has one. A town without a Curator simply skips this. */
-    private static void curatorReputation(
+    static void curatorReputation(
         @Nonnull World world, @Nonnull TownManager tm, @Nonnull TownRecord town, @Nonnull UUID playerUuid, int amount
     ) {
         if (amount <= 0) {
