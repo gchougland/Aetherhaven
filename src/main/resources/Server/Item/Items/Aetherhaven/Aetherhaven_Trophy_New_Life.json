@@ -3,7 +3,7 @@
     "Name": "aetherhaven_trophies.items.Aetherhaven_Trophy_New_Life.name",
     "Description": "aetherhaven_trophies.items.Aetherhaven_Trophy_New_Life.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Nest.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Trophy_New_Life.png",
   "Categories": [
     "Blocks.Deco",
     "Aetherhaven.All"
@@ -11,10 +11,10 @@
   "BlockType": {
     "DrawType": "Model",
     "Opacity": "Semitransparent",
-    "CustomModel": "Blocks/Miscellaneous/Nest.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Trophies/New_Life.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Miscellaneous/Nest_Texture.png",
+        "Texture": "Items/Aetherhaven/Trophies/New_Life.png",
         "Weight": 1
       }
     ],

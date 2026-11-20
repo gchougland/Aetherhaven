@@ -713,6 +713,7 @@ aetherhaven.plotcreator.error.specialtyRequired = Required specialty equipment i
 aetherhaven.plotcreator.error.huntArenaRequired = Leave a clear 9 by 9 floor around the Hunt Beacon inside the building bounds. The portal and Hunter markers show where the fight happens.
 aetherhaven.plotcreator.spot.specialty.Aetherhaven_Hunt_Beacon = Hunt Beacon and arena
 aetherhaven.plotcreator.spot.specialty.Aetherhaven_Warehouse_Ledger_Desk = Warehouse Ledger Desk
+aetherhaven.plotcreator.spot.specialty.Aetherhaven_Museum_Door = Museum Door
 aetherhaven.plotcreator.spot.specialty.Bench_Alchemy = Alchemist's Workbench
 aetherhaven.plotcreator.spot.specialty.Bench_Farming = Farmer's Workbench
 aetherhaven.plotcreator.spot.specialty.Bench_WorkBench = Workbench

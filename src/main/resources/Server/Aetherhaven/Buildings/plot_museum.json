@@ -1,7 +1,7 @@
 {
   "id": "plot_museum",
   "displayName": "Museum",
-  "description": "Build Professor Quillfeather a hall to show the town's finds.",
+  "description": "A marble front for Professor Quillfeather, with the grand door to the town's galleries.",
   "touristDestination": true,
   "prefabPath": "Museum.prefab.json",
   "selfBuildGameDays": 1.0,
@@ -12,9 +12,9 @@
     0
   ],
   "managementBlockLocalPos": [
-    -6,
+    -4,
     1,
-    -2
+    -3
   ],
   "rotationYaw": "None",
   "autonomyNavFloorYAboveMinY": 1.0,
@@ -24,24 +24,28 @@
   "materials": [
     {
       "resourceTypeId": "Wood_All",
-      "count": 520
+      "count": 80
     },
     {
       "resourceTypeId": "Rock",
-      "count": 180
+      "count": 420
+    },
+    {
+      "itemId": "Aetherhaven_Museum_Door",
+      "count": 1
     }
   ],
   "pois": [
     {
-      "localX": -6,
+      "localX": -4,
       "localY": 0,
-      "localZ": 0,
+      "localZ": -1,
       "tags": [
         "workActivity:leisure",
         "WORK"
       ],
       "capacity": 1,
-      "blockTypeId": "Wood_Hardwood_Planks",
+      "blockTypeId": "Wood_Darkwood_Planks",
       "interactionKind": "WORK_SURFACE",
       "workResidentKind": "curator",
       "interactionTargetYawDegrees": -90.0
@@ -55,14 +59,14 @@
   "frontFacing": "South",
   "boundsLocal": {
     "min": [
-      -8,
+      -6,
       -1,
-      -6
+      -4
     ],
     "max": [
+      5,
       8,
-      10,
-      6
+      4
     ]
   }
 }

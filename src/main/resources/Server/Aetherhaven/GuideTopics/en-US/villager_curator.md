@@ -5,9 +5,9 @@ author: Hexvane
 npcRoleId: Aetherhaven_Curator
 ---
 
-**Professor Hobart Quillfeather** becomes available at the Inn at **Town Level 3**. Build his **Museum** to give the town a hall for its finds.
+**Professor Hobart Quillfeather** becomes available at the Inn at **Town Level 3**. Build his **Museum** to give the town galleries for its finds.
 
-Open **Museum** under Curiosities for the wings, the exhibits and their rewards.
+Open **Museum** under Curiosities for the galleries, placing finds on display and the rewards.
 
 ### Recruiting Hobart
 
@@ -18,9 +18,11 @@ Open **Museum** under Curiosities for the wings, the exhibits and their rewards.
 
 ### The collection
 
-Talk to Hobart and choose **View the collection**. He shows every wing of the Museum and what is still missing from each one.
+Hobart has laid out galleries behind the Museum's grand door, with a labelled plinth, case, shelf or tank waiting for every find. Carry a find inside and place it on its display yourself, or use the donation crate in the rotunda to place everything in your pack at once.
 
-Choose **What does the museum want?** for a reminder. Hobart collects relics from dig spots, critters, minerals, plants and keepsakes.
+Talk to Hobart and choose **View the collection** to read his ledger. It lists every wing of the Museum and what is still missing from each one.
+
+Choose **How does the museum work?** for a reminder.
 
 ### Friendship
 

@@ -12,7 +12,7 @@
   "plot_crystal_keepers_shop": [],
   "plot_crafter": ["Bench_WorkBench"],
   "plot_doctor": [],
-  "plot_museum": [],
+  "plot_museum": ["Aetherhaven_Museum_Door"],
   "plot_flower_shop": [],
   "plot_halloween": [],
   "plot_inn": [],

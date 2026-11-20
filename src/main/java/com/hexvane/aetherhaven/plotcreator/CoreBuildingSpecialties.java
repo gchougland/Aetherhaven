@@ -25,6 +25,7 @@ public final class CoreBuildingSpecialties {
     public static String label(String block) {
         if("Aetherhaven_Hunt_Beacon".equals(block))return "Hunt Beacon and arena preview";
         if("Aetherhaven_Warehouse_Ledger_Desk".equals(block))return "Warehouse Ledger Desk";
+        if("Aetherhaven_Museum_Door".equals(block))return "Museum Door";
         if("Bench_Alchemy".equals(block))return "Alchemist's Workbench";
         if("Bench_Farming".equals(block))return "Farmer's Workbench";
         if("Bench_WorkBench".equals(block))return "Workbench";

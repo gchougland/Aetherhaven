@@ -4,7 +4,7 @@
 
 ### Added
 
-- **Museum** Recruit Professor Hobart Quillfeather, build the Museum and donate your finds to fill its wings for gold and gifts.
+- **Museum** Recruit Professor Hobart Quillfeather, build the Museum, then walk its galleries and place each find on its own display for gold and gifts.
 - **Dig spots and relics** Dig spots appear around your town each morning. Craft a Trowel to unearth clay, gems and twelve relics of old Orbis.
 - **Critter catching** Craft a Critter Net to catch frogs, birds, crabs and other small creatures, then set them free in your garden or show them in the Museum.
 - **Festival trophies** Be in your town during a festival to take home its keepsake, eight in all.

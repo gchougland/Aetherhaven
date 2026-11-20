@@ -9,7 +9,7 @@
     "Aetherhaven.All"
   ],
   "Set": "Aetherhaven",
-  "Icon": "Icons/ItemsGenerated/Deco_Halloween_Pumpkin_Lamp_Orange.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Trophy_Hallows_Eve.png",
   "IconProperties": {
     "Scale": 1,
     "Rotation": [
@@ -26,11 +26,11 @@
     "BlockParticleSetId": "Dirt",
     "BlockSoundSetId": "Plushie",
     "PhysicalMaterialId": "Wool",
-    "CustomModel": "Blocks/Decorative_Sets/Halloween/Pumpkin_Lamp_Small.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Trophies/Hallows_Eve.blockymodel",
     "CustomModelScale": 1,
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Decorative_Sets/Halloween/Pumpkin_Lamp_Small_02.png",
+        "Texture": "Items/Aetherhaven/Trophies/Hallows_Eve.png",
         "Weight": 1
       }
     ],
@@ -110,7 +110,7 @@
         "Off": {
           "InteractionHint": "server.interactionHints.turnon",
           "Light": null,
-          "CustomModel": "Blocks/Decorative_Sets/Halloween/Pumpkin_Lamp_Small_Off.blockymodel"
+          "CustomModel": "Items/Aetherhaven/Trophies/Hallows_Eve_Off.blockymodel"
         }
       }
     },

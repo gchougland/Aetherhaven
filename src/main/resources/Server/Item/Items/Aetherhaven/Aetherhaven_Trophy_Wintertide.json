@@ -9,7 +9,7 @@
     "Aetherhaven.All"
   ],
   "Set": "Aetherhaven",
-  "Icon": "Icons/ItemsGenerated/Furniture_Christmas_Chest_Small_Red.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Trophy_Wintertide.png",
   "IconProperties": {
     "Rotation": [
       22.5,
@@ -26,10 +26,10 @@
     "BlockParticleSetId": "Wood",
     "BlockSoundSetId": "Cloth",
     "PhysicalMaterialId": "Wool",
-    "CustomModel": "Blocks/Decorative_Sets/Christmas/Chest_Small.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Trophies/Wintertide.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Decorative_Sets/Christmas/Chest_Small_Textures/Red.png",
+        "Texture": "Items/Aetherhaven/Trophies/Wintertide.png",
         "Weight": 1
       }
     ],

@@ -3,7 +3,7 @@
     "Name": "aetherhaven_trophies.items.Aetherhaven_Trophy_Snowball.name",
     "Description": "aetherhaven_trophies.items.Aetherhaven_Trophy_Snowball.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Target.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Trophy_Snowball.png",
   "Categories": [
     "Blocks.Deco",
     "Aetherhaven.All"
@@ -12,10 +12,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Miscellaneous/HayTarget.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Trophies/Snowball.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Miscellaneous/HayTarget_Texture.png",
+        "Texture": "Items/Aetherhaven/Trophies/Snowball.png",
         "Weight": 1
       }
     ],

@@ -10,14 +10,10 @@
   "Set": "Aetherhaven",
   "BlockType": {
     "DrawType": "Model",
-    "CustomModel": "Blocks/Dungeons/Treasure_Pile_Small.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Trophies/Market.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Dungeons/Treasure_Pile_Texture.png",
-        "Weight": 1
-      },
-      {
-        "Texture": "Blocks/Dungeons/Treasure_Pile_Texture2.png",
+        "Texture": "Items/Aetherhaven/Trophies/Market.png",
         "Weight": 1
       }
     ],
@@ -66,7 +62,7 @@
       "Aetherhaven"
     ]
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Scrap_Treasure_Pile_Small.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Trophy_Market.png",
   "ItemSoundSetId": "ISS_Blocks_Wood",
   "Quality": "Epic",
   "MaxStack": 10

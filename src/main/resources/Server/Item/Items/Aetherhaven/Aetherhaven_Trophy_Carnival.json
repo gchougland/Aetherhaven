@@ -3,7 +3,7 @@
     "Name": "aetherhaven_trophies.items.Aetherhaven_Trophy_Carnival.name",
     "Description": "aetherhaven_trophies.items.Aetherhaven_Trophy_Carnival.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Goblin_Plush.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Trophy_Carnival.png",
   "Categories": [
     "Blocks.Deco",
     "Aetherhaven.All"
@@ -16,10 +16,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Miscellaneous/Goblin_Plush.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Trophies/Carnival.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Miscellaneous/Goblin_Plush_Texture.png",
+        "Texture": "Items/Aetherhaven/Trophies/Carnival.png",
         "Weight": 1
       }
     ],
@@ -69,7 +69,7 @@
         }
       ]
     },
-    "TextureComputedColor": "#61852a"
+    "TextureComputedColor": "#a984c4"
   },
   "PlayerAnimationsId": "Block",
   "IconProperties": {

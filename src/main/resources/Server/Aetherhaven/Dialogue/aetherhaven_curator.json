@@ -212,6 +212,21 @@
       "text": "aetherhaven_curator.how.body",
       "choices": [
         {
+          "text": "aetherhaven_curator.how.more",
+          "next": "how_more"
+        },
+        {
+          "text": "aetherhaven_curator.back",
+          "next": "main_hub"
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "how_more": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_curator.how.more.body",
+      "choices": [
+        {
           "text": "aetherhaven_curator.back",
           "next": "main_hub"
         }

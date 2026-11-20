@@ -3,103 +3,79 @@
   "prefabPath": "Museum.prefab.json",
   "materials": [
     {
-      "itemId": "Wood_Darkwood_Roof",
-      "count": 204
+      "itemId": "Rock_Marble_Brick_Smooth",
+      "count": 250
     },
     {
-      "itemId": "Wood_Beech_Trunk",
-      "count": 120
+      "itemId": "Rock_Slate_Brick_Smooth",
+      "count": 112
     },
     {
-      "itemId": "Wood_Hardwood_Planks",
-      "count": 99
+      "itemId": "Rock_Marble_Brick_Ornate",
+      "count": 58
     },
     {
-      "resourceTypeId": "Wood_All",
-      "count": 79
+      "itemId": "Rock_Marble_Brick",
+      "count": 42
     },
     {
-      "itemId": "Rock_Stone_Brick",
-      "count": 77
+      "itemId": "Rock_Slate_Brick_Smooth_Half",
+      "count": 42
     },
     {
-      "itemId": "Furniture_Village_Window",
-      "count": 65
+      "itemId": "Rock_Marble_Brick_Decorative",
+      "count": 28
     },
     {
-      "itemId": "Rock_Stone_Cobble",
-      "count": 44
+      "itemId": "Wood_Blackwood_Planks",
+      "count": 22
     },
     {
       "itemId": "Wood_Darkwood_Planks",
-      "count": 39
+      "count": 19
     },
     {
-      "itemId": "Ingredient_Bone_Fragment",
-      "count": 32
+      "itemId": "Rock_Marble_Brick_Pillar_Middle",
+      "count": 16
     },
     {
-      "resourceTypeId": "Rock",
-      "count": 30
+      "itemId": "Cloth_Block_Wool_Cyan",
+      "count": 14
     },
     {
-      "itemId": "Rock_Marble_Brick_Smooth",
-      "count": 23
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 14
     },
     {
-      "itemId": "Wood_Darkwood_Roof_Flat",
-      "count": 17
-    },
-    {
-      "itemId": "Rock_Stone_Brick_Smooth",
-      "count": 13
+      "itemId": "Rock_Marble_Brick_Smooth_Half",
+      "count": 12
     },
     {
       "itemId": "Deco_Lantern",
       "count": 10
     },
     {
-      "itemId": "Rock_Marble_Brick",
+      "itemId": "Ingredient_Fibre",
       "count": 10
     },
     {
-      "itemId": "Ingredient_Fibre",
+      "resourceTypeId": "Rock",
+      "count": 10
+    },
+    {
+      "itemId": "Furniture_Village_Window",
       "count": 8
     },
     {
-      "itemId": "Rock_Stone_Brick_Mossy",
-      "count": 7
+      "itemId": "Rock_Marble_Brick_Pillar_Base",
+      "count": 6
     },
     {
-      "itemId": "Cloth_Block_Wool_Red",
-      "count": 4
-    },
-    {
-      "itemId": "Soil_Clay",
-      "count": 2
+      "itemId": "Aetherhaven_Museum_Door",
+      "count": 1
     },
     {
       "itemId": "Furniture_Crude_Candle",
-      "count": 1
-    },
-    {
-      "itemId": "Furniture_Village_Door",
-      "count": 1
-    },
-    {
-      "itemId": "Rock_Crystal_Blue_Block",
-      "count": 1
-    },
-    {
-      "itemId": "Rock_Crystal_Green_Block",
-      "count": 1
-    },
-    {
-      "itemId": "Rock_Crystal_Pink_Block",
-      "count": 1
-    },
-    {
-      "itemId": "Rock_Stone_Brick_Decorative",
       "count": 1
     }
   ]

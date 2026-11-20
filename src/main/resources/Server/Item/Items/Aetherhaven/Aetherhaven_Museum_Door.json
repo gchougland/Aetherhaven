@@ -3,6 +3,32 @@
     "Name": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Door.name",
     "Description": "aetherhaven_museum_blocks.items.Aetherhaven_Museum_Door.description"
   },
+  "Recipe": {
+    "TimeSeconds": 3,
+    "Input": [
+      {
+        "ResourceTypeId": "Rock",
+        "Quantity": 30
+      },
+      {
+        "ResourceTypeId": "Wood_All",
+        "Quantity": 20
+      },
+      {
+        "ItemId": "Aetherhaven_Gold_Coin",
+        "Quantity": 25
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Misc"
+        ]
+      }
+    ]
+  },
   "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Door.png",
   "Categories": [
     "Furniture.Signs",
@@ -25,7 +51,7 @@
     "HitboxType": "Aetherhaven_Museum_Door",
     "Gathering": {
       "Breaking": {
-        "GatherType": "Unbreakable"
+        "GatherType": "Benches"
       }
     },
     "BlockParticleSetId": "Stone",

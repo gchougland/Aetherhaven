@@ -8,7 +8,7 @@
     "Blocks.Deco",
     "Aetherhaven.All"
   ],
-  "Icon": "Icons/ItemsGenerated/Furniture_Flag_Small_Red.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Trophy_Pig_Race.png",
   "IconProperties": {
     "Scale": 0.5,
     "Rotation": [
@@ -25,10 +25,10 @@
     "BlockParticleSetId": "Wood",
     "BlockSoundSetId": "Wood",
     "PhysicalMaterialId": "Wood",
-    "CustomModel": "Blocks/Miscellaneous/Flag_Small.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Trophies/Pig_Race.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Miscellaneous/Flag_Small_Textures/Flag_Small_Red.png",
+        "Texture": "Items/Aetherhaven/Trophies/Pig_Race.png",
         "Weight": 1
       }
     ],

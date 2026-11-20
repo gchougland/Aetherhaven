@@ -3,7 +3,7 @@
     "Name": "aetherhaven_trophies.items.Aetherhaven_Trophy_Tree_Climbing.name",
     "Description": "aetherhaven_trophies.items.Aetherhaven_Trophy_Tree_Climbing.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Kweebec_Plush.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Trophy_Tree_Climbing.png",
   "Categories": [
     "Blocks.Deco",
     "Aetherhaven.All"
@@ -16,10 +16,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Miscellaneous/Kweebec_Plush.blockymodel",
+    "CustomModel": "Items/Aetherhaven/Trophies/Tree_Climbing.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Miscellaneous/Kweebec_Plush_Texture.png",
+        "Texture": "Items/Aetherhaven/Trophies/Tree_Climbing.png",
         "Weight": 1
       }
     ],
