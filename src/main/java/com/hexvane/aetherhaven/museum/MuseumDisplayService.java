@@ -312,4 +312,439 @@ public final class MuseumDisplayService {
                 .thenCompose(ignored -> settle(world, expected, deadline, found.size(), steady));
         });
     }
+
+    // ================================================================================================ Museum 2
+    // What the four ways of m2-mounts (item, posed, block, stage) share. Everything below works on a generated plan
+    // (MuseumPlanGenerator.Plan) and a SNAPSHOT of the town record, on the interior's thread.
+
+    /** The sparkle of every placing once m2-sense ships it; until then the vanilla one. */
+    public static final String PLACE_SPARKLE = "Aetherhaven_Museum_Place_Sparkle";
+
+    /** A display entity as the Museum 2 shows see it: its item, its place, its yaw and whether it carries a model. */
+    public record Display(@Nonnull UUID id, @Nonnull String itemId, double x, double y, double z, float yawDegrees, boolean model) {}
+
+    /** World thread. Every display entity in memory now, with its yaw and whether a model is on it. */
+    @Nonnull
+    public static List<Display> displays(@Nonnull World world) {
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        List<Display> plain = new ArrayList<>();
+        store.forEachChunk(
+            Query.and(
+                ItemComponent.getComponentType(), PreventPickup.getComponentType(), PreventItemMerging.getComponentType(),
+                Intangible.getComponentType(), TransformComponent.getComponentType(), UUIDComponent.getComponentType()),
+            (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
+                for (int index = 0; index < chunk.size(); index++) {
+                    ItemComponent item = chunk.getComponent(index, ItemComponent.getComponentType());
+                    TransformComponent transform = chunk.getComponent(index, TransformComponent.getComponentType());
+                    UUIDComponent id = chunk.getComponent(index, UUIDComponent.getComponentType());
+                    if (item == null || transform == null || id == null || ItemStack.isEmpty(item.getItemStack())) {
+                        continue;
+                    }
+                    Vector3d at = transform.getPosition();
+                    float yaw = (float) Math.toDegrees(transform.getRotation().yaw());
+                    plain.add(new Display(id.getUuid(), item.getItemStack().getItemId(), at.x, at.y, at.z, yaw, false));
+                }
+            });
+        // Whether a model is on it is read after the walk: a component that is not part of the query is asked by ref.
+        List<Display> found = new ArrayList<>(plain.size());
+        for (Display display : plain) {
+            Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(display.id());
+            ModelComponent model = ref == null || !ref.isValid() ? null : store.getComponent(ref, ModelComponent.getComponentType());
+            found.add(model != null && model.getModel() != null
+                ? new Display(display.id(), display.itemId(), display.x(), display.y(), display.z(), display.yawDegrees(), true)
+                : display);
+        }
+        return found;
+    }
+
+    /** The item id a seat's record really holds (an alias may have been given), else the exhibit's own id. */
+    @Nullable
+    public static String shownItemId(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull MuseumSeat seat) {
+        if (seat.itemId() == null) {
+            return null;
+        }
+        if (seat.alsoAccepts().isEmpty()) {
+            // Nothing but the exhibit itself fills this seat: no saved stack has to be read to know what stands here.
+            return seat.itemId();
+        }
+        TownMuseum.Donation donation = context.record().donation(seat.wingId(), seat.itemId());
+        String given = donation == null ? null : MuseumStacks.itemIdOf(donation.stack());
+        return given != null && seat.takes(given) && Item.getAssetMap().getAsset(given) != null ? given : seat.itemId();
+    }
+
+    /**
+     * The block that stands for an exhibit: the exhibit's {@code showBlock}, else the item's own block. Null when the
+     * item cannot be placed as a block on this server.
+     */
+    @Nullable
+    public static String blockOf(@Nonnull String wingId, @Nonnull String exhibitId, @Nonnull String itemId) {
+        MuseumWing wing = MuseumCatalog.current().wing(wingId);
+        MuseumWing.Exhibit exhibit = wing == null ? null : wing.exhibit(exhibitId);
+        String block = exhibit == null ? null : exhibit.showBlock();
+        if (block == null) {
+            Item item = Item.getAssetMap().getAsset(itemId);
+            block = item != null && item.hasBlockType() ? item.getBlockId() : null;
+        }
+        return block != null && BlockType.getAssetMap().getIndex(block) >= 0 ? block : null;
+    }
+
+    /**
+     * How a seat is REALLY shown here, after the fallbacks of DESIGN 3.1 that depend on the item: a {@code posed}
+     * seat whose item has no model file of its own (a relic or a trophy is a block item) stands as its real block
+     * when it is placeable, else as its item; a {@code block} seat whose item is no block is shown as its item.
+     * Every other word is returned as the plan wrote it.
+     */
+    @Nonnull
+    public static String wayOf(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull MuseumSeat seat) {
+        String show = seat.show();
+        if (seat.itemId() == null || !(MuseumShows.POSED.equals(show) || MuseumShows.BLOCK.equals(show))) {
+            return show;
+        }
+        String itemId = shownItemId(context, seat);
+        if (MuseumShows.POSED.equals(show)) {
+            Item item = Item.getAssetMap().getAsset(itemId);
+            if (item != null && item.getModel() != null && item.getTexture() != null) {
+                return MuseumShows.POSED;
+            }
+        }
+        return blockOf(seat.wingId(), seat.itemId(), itemId) != null ? MuseumShows.BLOCK : MuseumShows.ITEM;
+    }
+
+    /** Every bound seat of the plan that is really shown this way; after a placing, only the placed seat. */
+    @Nonnull
+    public static List<MuseumSeat> seatsOf(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull String way) {
+        List<MuseumSeat> seats = new ArrayList<>();
+        if (context.placed() != null) {
+            if (context.placed().itemId() != null && way.equals(wayOf(context, context.placed()))) {
+                seats.add(context.placed());
+            }
+            return seats;
+        }
+        for (MuseumSeat seat : context.plan().seats()) {
+            if (seat.itemId() != null && way.equals(wayOf(context, seat))) {
+                seats.add(seat);
+            }
+        }
+        return seats;
+    }
+
+    /** The kind of the mount a seat belongs to, or null (a habitat seat, or a kind this server does not know). */
+    @Nullable
+    public static MuseumFixtureKind kindOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
+        MuseumMount mount = seat.mountId() == null ? null : plan.mount(seat.roomId(), seat.mountId());
+        return mount == null ? null : MuseumFixtureKinds.of(mount.kind());
+    }
+
+    /** The weapon or tool family of an item id: the word after {@code Weapon_} or {@code Tool_}, else null. */
+    @Nullable
+    public static String familyOf(@Nonnull String itemId) {
+        String[] parts = itemId.split("_");
+        return parts.length >= 2 && ("Weapon".equals(parts[0]) || "Tool".equals(parts[0])) ? parts[1] : null;
+    }
+
+    private static MuseumFixtureKind.Pose poseOf(MuseumPlanGenerator.Plan plan, MuseumSeat seat, String itemId) {
+        MuseumFixtureKind kind = kindOf(plan, seat);
+        return kind == null ? MuseumFixtureKind.Pose.NONE : kind.poseFor(familyOf(itemId));
+    }
+
+    /** The yaw a seat's display must have in the world, in degrees from 0 to 360: the seat's own plus its kind's pose. */
+    public static float yawOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat, @Nonnull String itemId, boolean posed) {
+        double yaw = seat.yawDegrees() + (posed ? poseOf(plan, seat, itemId).yaw() : 0);
+        return (float) (((yaw % 360.0) + 360.0) % 360.0);
+    }
+
+    /**
+     * The size a seat's exhibit is shown at, before the item's own {@code Scale}: the room slot's, else the
+     * exhibit's, else the kind's pose for the item's family, else 1.
+     */
+    public static float scaleOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat, @Nonnull String itemId) {
+        if (seat.scale() > 0) {
+            return (float) seat.scale();
+        }
+        MuseumWing wing = MuseumCatalog.current().wing(seat.wingId());
+        MuseumWing.Exhibit exhibit = wing == null || seat.itemId() == null ? null : wing.exhibit(seat.itemId());
+        if (exhibit != null && exhibit.scale() > 0) {
+            return (float) exhibit.scale();
+        }
+        double pose = poseOf(plan, seat, itemId).scale();
+        return pose > 0 ? (float) pose : 1f;
+    }
+
+    private static <T> T none(T sample) {
+        return null;
+    }
+
+    /**
+     * A Model made from the item's OWN model file and texture (a weapon has no ModelAsset), at {@code scale} times the
+     * item's own {@code Scale} (spellbooks 1.2 to 1.3, the Doomed shield 1.2: the pose survey measured them "in
+     * game"). Null when the item has no model file. The 22-argument constructor is the one in the 0.7.7 jar (javap).
+     */
+    @Nullable
+    public static Model itemModel(@Nonnull Item item, float scale) {
+        if (item.getModel() == null || item.getTexture() == null) {
+            return null;
+        }
+        ModelAsset player = ModelAsset.getAssetMap().getAsset("Player");
+        if (player == null) {
+            return null;
+        }
+        Model t = Model.createUnitScaleModel(player);
+        float own = item.getScale() > 0f ? item.getScale() : 1f;
+        return new Model(
+            "Aetherhaven_Exhibit_" + item.getId(), scale * own, none(t.getRandomAttachmentIds()), none(t.getAttachments()),
+            com.hypixel.hytale.math.shape.Box.horizontallyCentered(0.5, 0.5, 0.5), item.getModel(), item.getTexture(),
+            none(t.getGradientSet()), none(t.getGradientId()), 0f, 0f, 0f, 0f, java.util.Map.of(), none(t.getCamera()), none(t.getLight()),
+            none(t.getParticles()), none(t.getTrails()), none(t.getPhysicsValues()), none(t.getDetailBoxes()), none(t.getPhobia()),
+            none(t.getPhobiaModelAssetId()));
+    }
+
+    /**
+     * World thread. A posed display: today's display entity (the item, so it is saved and recognised by item and
+     * place) carrying the item's own model at an attitude. Angles in degrees. Null when the item has no model file.
+     * The model is NOT saved by the engine; {@link #reconcileSeats} stands the display up again after a reload.
+     */
+    @Nullable
+    public static UUID spawnPosed(
+        @Nonnull World world, @Nonnull String itemId, @Nonnull Vector3d at, float pitchDegrees, float yawDegrees, float rollDegrees, float scale
+    ) {
+        Item item = Item.getAssetMap().getAsset(itemId);
+        Model model = item == null ? null : itemModel(item, scale <= 0f ? 1f : scale);
+        if (model == null) {
+            return null;
+        }
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        Rotation3f rotation = new Rotation3f((float) Math.toRadians(pitchDegrees), (float) Math.toRadians(yawDegrees), (float) Math.toRadians(rollDegrees));
+        Holder<EntityStore> holder = store.getRegistry().newHolder();
+        holder.addComponent(NetworkId.getComponentType(), new NetworkId(store.getExternalData().takeNextNetworkId()));
+        holder.addComponent(TransformComponent.getComponentType(), new TransformComponent(new Vector3d(at), rotation));
+        holder.addComponent(HeadRotation.getComponentType(), new HeadRotation(rotation));
+        holder.addComponent(Intangible.getComponentType(), Intangible.INSTANCE);
+        holder.addComponent(PropComponent.getComponentType(), PropComponent.get());
+        holder.ensureComponent(UUIDComponent.getComponentType());
+        holder.addComponent(ItemComponent.getComponentType(), new ItemComponent(new ItemStack(itemId, 1)));
+        holder.addComponent(PreventPickup.getComponentType(), PreventPickup.INSTANCE);
+        holder.addComponent(PreventItemMerging.getComponentType(), PreventItemMerging.INSTANCE);
+        holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(model));
+        Ref<EntityStore> ref = store.addEntity(holder, AddReason.SPAWN);
+        UUIDComponent id = ref == null || !ref.isValid() ? null : store.getComponent(ref, UUIDComponent.getComponentType());
+        return id == null ? null : id.getUuid();
+    }
+
+    /**
+     * Whether this display stands on this seat: the seat is the NEAREST display seat of the plan to it, within the
+     * tolerance. Nearest, because the seats of one tray or mantel may be closer together than the tolerance.
+     */
+    private static boolean on(MuseumSeat seat, Display display, List<MuseumSeat> displaySeats) {
+        return seat.equals(seatUnder(displaySeats, display));
+    }
+
+    @Nullable
+    private static MuseumSeat seatUnder(List<MuseumSeat> displaySeats, Display display) {
+        MuseumSeat best = null;
+        double bestDistance = MuseumDisplayPlan.TOLERANCE * MuseumDisplayPlan.TOLERANCE;
+        for (MuseumSeat seat : displaySeats) {
+            double dx = seat.x() - display.x();
+            double dy = seat.y() - display.y();
+            double dz = seat.z() - display.z();
+            double distance = dx * dx + dy * dy + dz * dz;
+            if (distance <= bestDistance) {
+                best = seat;
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    /** Every bound seat of the plan that is really shown as a display entity (the item and the posed way). */
+    @Nonnull
+    private static List<MuseumSeat> displaySeats(com.hexvane.aetherhaven.museum.show.MuseumShow.Context context) {
+        List<MuseumSeat> seats = new ArrayList<>();
+        for (MuseumSeat seat : context.plan().seats()) {
+            if (seat.itemId() != null) {
+                String way = wayOf(context, seat);
+                if (MuseumShows.ITEM.equals(way) || MuseumShows.POSED.equals(way)) {
+                    seats.add(seat);
+                }
+            }
+        }
+        return seats;
+    }
+
+    private static boolean sameYaw(float a, float b) {
+        double off = Math.abs((((a - b) % 360.0) + 540.0) % 360.0 - 180.0);
+        return off < 1.0;
+    }
+
+    private static boolean right(MuseumPlanGenerator.Plan plan, MuseumSeat seat, Display display, String itemId, boolean posed) {
+        // A posed display that came back from disk has lost its model (the engine saves the item, not a code-built
+        // model): it is not right, and is stood up again. So is one whose room was turned under it.
+        return display.itemId().equals(itemId) && (!posed || (display.model() && sameYaw(display.yawDegrees(), yawOf(plan, seat, itemId, true))));
+    }
+
+    /**
+     * World thread. THE reconcile of the {@code item} and the {@code posed} way: one right display on every shown
+     * seat of that way, none on a seat the record does not have. Idempotent. After a placing only the placed seat is
+     * touched, and its placing effect is played.
+     */
+    @Nonnull
+    public static com.hexvane.aetherhaven.museum.show.MuseumShow.Result reconcileSeats(
+        @Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull String way
+    ) {
+        if (context.plan().isEmpty()) {
+            return com.hexvane.aetherhaven.museum.show.MuseumShow.Result.NONE;
+        }
+        boolean posed = MuseumShows.POSED.equals(way);
+        World world = context.interior();
+        List<MuseumSeat> seats = seatsOf(context, way);
+        if (seats.isEmpty()) {
+            return com.hexvane.aetherhaven.museum.show.MuseumShow.Result.NONE;
+        }
+        List<Display> found = displays(world);
+        List<MuseumSeat> all = displaySeats(context);
+        int spawned = 0;
+        int removed = 0;
+        int kept = 0;
+        for (MuseumSeat seat : seats) {
+            if (!entitiesAwake(world, seat.x(), seat.y(), seat.z())) {
+                // Review fix (the twins of THE OPEN FINDING): a display in a section with the NonTicking marker is
+                // parked in the section, not in the entity store, so the scan above cannot see it; and an entity
+                // added there is parked at once (UpdateLocationSystems.updateEntityInChunk removes it with
+                // UNLOAD), so spawn() hands back no id while a second display is saved. Such a seat is left alone
+                // until a reconcile finds its section awake.
+                continue;
+            }
+            boolean wanted = context.shown(seat);
+            String itemId = shownItemId(context, seat);
+            boolean have = false;
+            for (Display display : found) {
+                if (!on(seat, display, all)) {
+                    continue;
+                }
+                if (wanted && !have && itemId != null && right(context.plan(), seat, display, itemId, posed)) {
+                    have = true;
+                } else if (remove(world, display.id())) {
+                    removed++;
+                }
+            }
+            if (!wanted || itemId == null) {
+                continue;
+            }
+            if (have) {
+                kept++;
+                continue;
+            }
+            Vector3d at = new Vector3d(seat.x(), seat.y(), seat.z());
+            float scale = scaleOf(context.plan(), seat, itemId);
+            UUID made;
+            if (posed) {
+                MuseumFixtureKind.Pose pose = poseOf(context.plan(), seat, itemId);
+                made = spawnPosed(world, itemId, at, (float) pose.pitch(), yawOf(context.plan(), seat, itemId, true), (float) pose.roll(), scale);
+            } else {
+                made = spawn(world, itemId, at, (float) Math.toRadians(yawOf(context.plan(), seat, itemId, false)), scale);
+            }
+            if (made != null) {
+                spawned++;
+                if (seat.equals(context.placed())) {
+                    placingEffect(context, seat);
+                }
+            }
+        }
+        return new com.hexvane.aetherhaven.museum.show.MuseumShow.Result(spawned, removed, kept);
+    }
+
+    /**
+     * World thread. Whether the entities of the chunk section holding this point are in the entity store now: the
+     * section is in memory and does not carry the engine's {@code NonTicking} marker. Only then can a scan see a
+     * display there, and only then does a spawned display stay in the store instead of being parked in the section.
+     */
+    public static boolean entitiesAwake(@Nonnull World world, double x, double y, double z) {
+        com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.ChunkStore> section =
+            com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.sectionRefAt(world, (int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z));
+        return section != null
+            && !world.getChunkStore().getStore().getArchetype(section)
+                .contains(com.hypixel.hytale.server.core.universe.world.storage.ChunkStore.REGISTRY.getNonTickingComponentType());
+    }
+
+    /** World thread. How many seats of this way hold their right display now. */
+    public static int countSeats(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull String way) {
+        if (context.plan().isEmpty()) {
+            return 0;
+        }
+        boolean posed = MuseumShows.POSED.equals(way);
+        List<Display> found = displays(context.interior());
+        List<MuseumSeat> all = displaySeats(context);
+        int count = 0;
+        for (MuseumSeat seat : all) {
+            if (!way.equals(wayOf(context, seat))) {
+                continue;
+            }
+            String itemId = shownItemId(context, seat);
+            for (Display display : found) {
+                if (itemId != null && on(seat, display, all) && right(context.plan(), seat, display, itemId, posed)) {
+                    count++;
+                    break;
+                }
+            }
+        }
+        return count;
+    }
+
+    /**
+     * World thread. Removes every display entity inside the recorded boxes that stands on no {@code item} or
+     * {@code posed} seat of the plan. Both ways own the same kind of entity, so it is swept once (by the item way).
+     */
+    public static int sweepDisplays(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context) {
+        if (context.plan().isEmpty() || context.boxes().isEmpty()) {
+            return 0;
+        }
+        List<MuseumSeat> seats = displaySeats(context);
+        int removed = 0;
+        for (Display display : displays(context.interior())) {
+            if (!inBoxes(context.boxes(), display.x(), display.y(), display.z())) {
+                continue;
+            }
+            if (seatUnder(seats, display) == null && remove(context.interior(), display.id())) {
+                removed++;
+            }
+        }
+        return removed;
+    }
+
+    private static boolean inBoxes(List<int[]> boxes, double x, double y, double z) {
+        for (int[] box : boxes) {
+            if (box != null && box.length == 6 && x >= box[0] && x < box[3] + 1 && y >= box[1] && y < box[4] + 1 && z >= box[2] && z < box[5] + 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * World thread. What a placing looks and sounds like at a seat (DESIGN 3.1): the sparkle and the kind's own
+     * sound. An id that is not in this game yet (m2-sense ships them) is skipped without a word.
+     */
+    public static void placingEffect(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull MuseumSeat seat) {
+        Store<EntityStore> store = context.interior().getEntityStore().getStore();
+        try {
+            String sparkle = com.hypixel.hytale.server.core.asset.type.particle.config.ParticleSystem.getAssetMap().getAsset(PLACE_SPARKLE) != null
+                ? PLACE_SPARKLE : MuseumDonations.SPARKLE;
+            com.hypixel.hytale.server.core.universe.world.ParticleUtil.spawnParticleEffect(sparkle, new Vector3d(seat.x(), seat.y() + 0.2, seat.z()), store);
+        } catch (RuntimeException noSparkle) {
+            LOG.atFine().log("Museum: no placing sparkle in this game");
+        }
+        MuseumFixtureKind kind = kindOf(context.plan(), seat);
+        String sound = kind == null ? null : kind.sound();
+        if (sound == null) {
+            return;
+        }
+        try {
+            int index = com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent.getAssetMap().getIndex(sound);
+            if (index != Integer.MIN_VALUE && index != com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent.EMPTY_ID) {
+                com.hypixel.hytale.server.core.universe.world.SoundUtil.playSoundEvent3d(
+                    index, com.hypixel.hytale.protocol.SoundCategory.SFX, seat.x(), seat.y(), seat.z(), 1f, 1f, store);
+            }
+        } catch (RuntimeException noSound) {
+            LOG.atFine().log("Museum: placing sound %s is not in this game", sound);
+        }
+    }
 }

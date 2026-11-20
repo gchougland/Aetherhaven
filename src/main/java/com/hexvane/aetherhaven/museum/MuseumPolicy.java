@@ -77,9 +77,14 @@ public final class MuseumPolicy {
         List<MuseumWing.Reward> due = new ArrayList<>();
         int donated = donatedCount(museum, wing);
         TownMuseum.WingState state = museum == null ? null : museum.peekWing(wing.id());
+        int total = wing.exhibits().size();
         for (MuseumWing.Reward reward : wing.rewards()) {
-            boolean paid = state != null && state.paid(reward.atCount());
-            if (!paid && donated >= neededFor(wing, reward)) {
+            // A step is marked and checked only by its paidStep (its atCount, or minus the per-mille of its
+            // atFraction) and reached only by due(): old steps keep their numbers, fraction steps need no migration.
+            boolean paid = state != null && state.paid(reward.paidStep());
+            // A full wing has reached every step, also one that asks for more than this server can show.
+            boolean reached = reward.due(donated, total) || (total > 0 && donated >= total);
+            if (!paid && reached) {
                 due.add(reward);
             }
         }
@@ -95,10 +100,26 @@ public final class MuseumPolicy {
         @Nullable String donorUuid,
         @Nullable Long day
     ) {
+        return record(museum, wing, itemId, donor, donorUuid, day, null);
+    }
+
+    /**
+     * The same, with the given stack as {@code MuseumStacks.encode} wrote it (DESIGN 4.4, 5.4): what take-back hands
+     * out again. Null means "given for good".
+     */
+    public static boolean record(
+        @Nonnull TownMuseum museum,
+        @Nonnull MuseumWing wing,
+        @Nonnull String itemId,
+        @Nullable String donor,
+        @Nullable String donorUuid,
+        @Nullable Long day,
+        @Nullable String stack
+    ) {
         if (check(museum, wing, itemId, 1) != Refusal.NONE) {
             return false;
         }
-        museum.wing(wing.id()).donated().put(itemId, new TownMuseum.Donation(donor, donorUuid, day));
+        museum.wing(wing.id()).donated().put(itemId, new TownMuseum.Donation(donor, donorUuid, day, stack));
         return true;
     }
 

@@ -199,13 +199,212 @@ public final class MuseumFixtureKinds {
      * Called once from MuseumBootstrap.register during plugin setup. m2-mounts: register any system, component or
      * codec the mounts, the donations and the four block and item shows need here. Empty in B0.
      */
-    static void register(@Nonnull com.hexvane.aetherhaven.AetherhavenPlugin core, @Nonnull com.hypixel.hytale.server.core.plugin.JavaPlugin host) {}
+    static void register(@Nonnull com.hexvane.aetherhaven.AetherhavenPlugin core, @Nonnull com.hypixel.hytale.server.core.plugin.JavaPlugin host) {
+        // The mounts' own in-server check (the slice check itself is added by the Bootstrap).
+        com.hexvane.aetherhaven.command.AetherhavenTestCommand.addFeatureCheck(new MuseumSliceCheck.Mounts());
+        com.hexvane.aetherhaven.command.AetherhavenTestCommand.addFeatureCheck(new MuseumSliceCheck.MountsAfter());
+    }
+
+    private static final com.hypixel.hytale.logger.HytaleLogger LOG = com.hypixel.hytale.logger.HytaleLogger.forEnclosingClass();
+    /** Where each kind that came from a file was read, by kind id. Kinds that are only constants are not in it. */
+    private static volatile Map<String, String> sources = Map.of();
+
+    /** The file a kind was read from (a jar path or a pack file), or null when it is only the Java constant. */
+    @Nullable
+    public static String sourceOf(@Nullable String kind) {
+        return kind == null ? null : sources.get(kind);
+    }
 
     /**
-     * Runs on every asset catalog reload (called from MuseumBootstrap.reloadCatalogs). m2-mounts: read the Fixtures
-     * folder of the jar and of every pack over the constants (proof P4). B0 keeps the constants.
+     * Runs on every asset catalog reload (called from MuseumBootstrap.reloadCatalogs). Reads
+     * {@code Server/Aetherhaven/Museum/Fixtures/*.json} of the jar, then of every pack, over the constants (proof P4).
+     *
+     * <p>Rules: the first file read for a kind id wins (the jar comes first, so a pack can add kinds and can never
+     * replace a core file); a file's missing parts are taken from the constant of the same id when there is one; a
+     * file with a schema above 1, without a kind or a block, or with a way of showing that is not one of the eight
+     * is left out with one log line.
      */
     public static void reload(@Nonnull ClassLoader loader) {
-        current = java.util.Collections.unmodifiableMap(new LinkedHashMap<>(CORE));
+        Map<String, MuseumFixtureKind> next = new LinkedHashMap<>(CORE);
+        Map<String, String> from = new LinkedHashMap<>();
+        for (String path : com.hexvane.aetherhaven.asset.ClasspathResourceScanner.listJsonFiles(loader, PATH + "/")) {
+            try (java.io.InputStream in = loader.getResourceAsStream(path)) {
+                if (in != null) {
+                    merge(next, from, new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8), path);
+                }
+            } catch (Exception unreadable) {
+                LOG.atWarning().withCause(unreadable).log("Museum: fixture kind %s could not be read; left out", path);
+            }
+        }
+        for (var file : com.hexvane.aetherhaven.asset.AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(PATH)) {
+            String source = file.packName() + ":" + file.absolutePath().getFileName();
+            try (java.io.Reader in = java.nio.file.Files.newBufferedReader(file.absolutePath(), java.nio.charset.StandardCharsets.UTF_8)) {
+                merge(next, from, in, source);
+            } catch (Exception unreadable) {
+                LOG.atWarning().withCause(unreadable).log("Museum: fixture kind %s could not be read; left out", source);
+            }
+        }
+        current = java.util.Collections.unmodifiableMap(next);
+        sources = Map.copyOf(from);
+    }
+
+    private static void merge(Map<String, MuseumFixtureKind> into, Map<String, String> from, java.io.Reader in, String source) {
+        MuseumFixtureKind kind = parse(in, source);
+        if (kind == null) {
+            return;
+        }
+        // This mod's jar is on the classpath and is also a registered pack: its files are seen twice. First wins.
+        if (from.containsKey(kind.kind())) {
+            String first = from.get(kind.kind());
+            if (!first.endsWith(kind.kind() + ".json") || !source.endsWith(kind.kind() + ".json")) {
+                LOG.atInfo().log("Museum: fixture kind %s of %s is already read from %s; left out", kind.kind(), source, first);
+            }
+            return;
+        }
+        into.put(kind.kind(), kind);
+        from.put(kind.kind(), source);
+    }
+
+    /**
+     * One {@code Fixtures/<kind>.json}, read by hand so every part may be missing and nothing depends on how a JSON
+     * library treats records. Null (with one log line) when the file must be left out.
+     */
+    @Nullable
+    static MuseumFixtureKind parse(@Nonnull java.io.Reader in, @Nonnull String source) {
+        com.google.gson.JsonElement root = com.google.gson.JsonParser.parseReader(in);
+        if (root == null || !root.isJsonObject()) {
+            LOG.atWarning().log("Museum: %s is not a fixture kind; left out", source);
+            return null;
+        }
+        com.google.gson.JsonObject json = root.getAsJsonObject();
+        int schema = json.has("schema") && json.get("schema").isJsonPrimitive() ? json.get("schema").getAsInt() : 1;
+        if (schema > MuseumPlanGenerator.SCHEMA) {
+            LOG.atWarning().log("Museum: %s is schema %s, this Aetherhaven reads up to %s; left out", source, schema, MuseumPlanGenerator.SCHEMA);
+            return null;
+        }
+        String id = text(json, "kind");
+        MuseumFixtureKind base = id == null ? null : CORE.get(id);
+        String block = text(json, "block");
+        String show = text(json, "show");
+        if (id == null || (block == null && base == null)) {
+            LOG.atWarning().log("Museum: fixture kind %s has no kind or no block; left out", source);
+            return null;
+        }
+        if (show != null && !MuseumShows.known(show)) {
+            LOG.atWarning().log("Museum: fixture kind %s shows by '%s', which is not one of %s; left out", source, show, MuseumShows.WORDS);
+            return null;
+        }
+        String fallbackShow = text(json, "fallbackShow");
+        if (fallbackShow != null && !MuseumShows.known(fallbackShow)) {
+            LOG.atWarning().log("Museum: fixture kind %s falls back to '%s', which is not one of %s; left out", source, fallbackShow, MuseumShows.WORDS);
+            return null;
+        }
+        List<int[]> cells = new ArrayList<>();
+        if (json.has("cells") && json.get("cells").isJsonArray()) {
+            for (com.google.gson.JsonElement cell : json.getAsJsonArray("cells")) {
+                double[] read = numbers(cell);
+                if (read != null) {
+                    cells.add(new int[] {(int) Math.round(read[0]), (int) Math.round(read[1]), (int) Math.round(read[2])});
+                }
+            }
+        }
+        List<MuseumFixtureKind.Seat> seats = seats(json, "seats");
+        List<MuseumFixtureKind.Seat> fallbackSeats = seats(json, "fallbackSeats");
+        Map<String, MuseumFixtureKind.Pose> poseByFamily = new LinkedHashMap<>();
+        if (json.has("poseByFamily") && json.get("poseByFamily").isJsonObject()) {
+            for (Map.Entry<String, com.google.gson.JsonElement> entry : json.getAsJsonObject("poseByFamily").entrySet()) {
+                MuseumFixtureKind.Pose pose = pose(entry.getValue());
+                if (pose != null) {
+                    poseByFamily.put(entry.getKey(), pose);
+                }
+            }
+        }
+        Map<String, String> states = strings(json, "states");
+        Map<String, String> statesByItem = strings(json, "statesByItem");
+        List<String> accepts = new ArrayList<>();
+        if (json.has("accepts") && json.get("accepts").isJsonArray()) {
+            for (com.google.gson.JsonElement pattern : json.getAsJsonArray("accepts")) {
+                if (pattern.isJsonPrimitive() && !pattern.getAsString().isBlank()) {
+                    accepts.add(pattern.getAsString().trim());
+                }
+            }
+        }
+        MuseumFixtureKind.Pose pose = json.has("pose") ? pose(json.get("pose")) : null;
+        return new MuseumFixtureKind(
+            schema,
+            id,
+            block != null ? block : base.block(),
+            !cells.isEmpty() ? cells : base != null ? base.cells() : null,
+            show != null ? show : base != null ? base.show() : null,
+            fallbackShow != null ? fallbackShow : base != null ? base.fallbackShow() : null,
+            !seats.isEmpty() ? seats : base != null ? base.seats() : null,
+            !fallbackSeats.isEmpty() ? fallbackSeats : base != null ? base.fallbackSeats() : null,
+            pose != null ? pose : base != null ? base.pose() : null,
+            !poseByFamily.isEmpty() ? poseByFamily : base != null ? base.poseByFamily() : null,
+            !states.isEmpty() ? states : base != null ? base.states() : null,
+            !statesByItem.isEmpty() ? statesByItem : base != null ? base.statesByItem() : null,
+            json.has("fallbackKind") ? text(json, "fallbackKind") : base != null ? base.fallbackKind() : null,
+            !accepts.isEmpty() ? accepts : base != null ? base.accepts() : null,
+            json.has("sound") ? text(json, "sound") : base != null ? base.sound() : null);
+    }
+
+    @Nullable
+    private static String text(com.google.gson.JsonObject json, String name) {
+        com.google.gson.JsonElement value = json.get(name);
+        return value == null || !value.isJsonPrimitive() || value.getAsString().isBlank() ? null : value.getAsString().trim();
+    }
+
+    @Nullable
+    private static double[] numbers(@Nullable com.google.gson.JsonElement value) {
+        if (value == null || !value.isJsonArray() || value.getAsJsonArray().size() != 3) {
+            return null;
+        }
+        double[] read = new double[3];
+        for (int index = 0; index < 3; index++) {
+            com.google.gson.JsonElement number = value.getAsJsonArray().get(index);
+            if (!number.isJsonPrimitive() || !number.getAsJsonPrimitive().isNumber()) {
+                return null;
+            }
+            read[index] = number.getAsDouble();
+        }
+        return read;
+    }
+
+    private static List<MuseumFixtureKind.Seat> seats(com.google.gson.JsonObject json, String name) {
+        List<MuseumFixtureKind.Seat> seats = new ArrayList<>();
+        if (json.has(name) && json.get(name).isJsonArray()) {
+            for (com.google.gson.JsonElement seat : json.getAsJsonArray(name)) {
+                // { "point": [r, u, f] } as the design writes it, or the bare triple.
+                double[] point = seat.isJsonObject() ? numbers(seat.getAsJsonObject().get("point")) : numbers(seat);
+                seats.add(new MuseumFixtureKind.Seat(point));
+            }
+        }
+        return seats;
+    }
+
+    @Nullable
+    private static MuseumFixtureKind.Pose pose(@Nullable com.google.gson.JsonElement value) {
+        if (value == null || !value.isJsonObject()) {
+            return null;
+        }
+        com.google.gson.JsonObject json = value.getAsJsonObject();
+        return new MuseumFixtureKind.Pose(number(json, "pitch"), number(json, "yaw"), number(json, "roll"), number(json, "scale"));
+    }
+
+    private static double number(com.google.gson.JsonObject json, String name) {
+        com.google.gson.JsonElement value = json.get(name);
+        return value != null && value.isJsonPrimitive() && value.getAsJsonPrimitive().isNumber() ? value.getAsDouble() : 0;
+    }
+
+    private static Map<String, String> strings(com.google.gson.JsonObject json, String name) {
+        Map<String, String> read = new LinkedHashMap<>();
+        if (json.has(name) && json.get(name).isJsonObject()) {
+            for (Map.Entry<String, com.google.gson.JsonElement> entry : json.getAsJsonObject(name).entrySet()) {
+                if (entry.getValue().isJsonPrimitive() && !entry.getValue().getAsString().isBlank()) {
+                    read.put(entry.getKey(), entry.getValue().getAsString().trim());
+                }
+            }
+        }
+        return read;
     }
 }

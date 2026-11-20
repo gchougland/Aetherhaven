@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "tank",
+  "block": "Aetherhaven_Museum_Vivarium_Tank",
+  "cells": [[0, 0, 0], [0, 1, 0]],
+  "show": "creature",
+  "fallbackShow": "item",
+  "seats": [{ "point": [0, 0.28, 0] }],
+  "fallbackSeats": [{ "point": [0, 0.28, 0] }]
+}

@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_art_furniture.items.Aetherhaven_Museum_Wing_Emblem_Library.name",
+    "Description": "aetherhaven_museum_art_furniture.items.Aetherhaven_Museum_Wing_Emblem_Library.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Wing_Emblem_Library.png",
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Wing_Emblem.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Museum/Wing_Emblem_Library.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Full",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Unbreakable"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#4f2f20",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW"
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 16,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

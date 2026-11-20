@@ -17,6 +17,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
@@ -56,7 +57,13 @@ import org.joml.Vector3d;
  */
 public final class MuseumDonations {
     public static final String SPARKLE = "Block_Gem_Sparks";
+    /** The pocket Collector's Ledger item (m2-art-furniture). Until its file exists it is simply not handed out. */
+    public static final String POCKET_LEDGER = "Aetherhaven_Museum_Pocket_Ledger";
+    /** The sticky mark in {@code TownMuseum.stages} that says a town was handed its pocket Ledger. */
+    public static final String POCKET_LEDGER_MARK = "core_pocket_ledger";
     private static final String LANG = MuseumService.LANG;
+    /** The mounts' own bundle, {@code aetherhaven_museum_mounts.lang}. */
+    private static final String MOUNTS = "aetherhaven_museum_mounts.";
     private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
     /** Exhibits being donated right now, as townId:wingId:itemId. */
     private static final Set<String> PENDING = ConcurrentHashMap.newKeySet();
@@ -87,6 +94,37 @@ public final class MuseumDonations {
             return takeOne(itemId);
         }
 
+        /** The item id in the hand right now, or null for an empty hand or a hand that is not known. */
+        @Nullable
+        default String heldItemId() {
+            return null;
+        }
+
+        /**
+         * Takes one of the item out of the hand and returns the very stack that left it (its quality, wear and
+         * metadata kept), or null when nothing was taken.
+         */
+        @Nullable
+        default ItemStack takeHeldStack(@Nonnull String itemId) {
+            return takeHeld(itemId) ? new ItemStack(itemId, 1) : null;
+        }
+
+        /** The same out of the whole pack (the Prep Desk). */
+        @Nullable
+        default ItemStack takeOneStack(@Nonnull String itemId) {
+            return takeOne(itemId) ? new ItemStack(itemId, 1) : null;
+        }
+
+        /** Room thread. Opens the Placard of a mount or a habitat for this donor; false when no page was opened. */
+        default boolean placard(@Nonnull UUID townId, @Nonnull String roomId, @Nullable String mountId, @Nullable String habitatId) {
+            return false;
+        }
+
+        /** Room thread. Opens the Prep Desk's report for this donor; false when no page was opened. */
+        default boolean prepReport(@Nonnull UUID townId, @Nonnull MuseumPrepReportPage.Report report) {
+            return false;
+        }
+
         boolean fits(@Nonnull List<ItemStack> stacks);
 
         /** Puts the stacks in the pack; whatever does not fit lands at the donor's feet (or at {@code fallback}). */
@@ -110,36 +148,162 @@ public final class MuseumDonations {
 
     // ------------------------------------------------------------------------------------------------ entry points
 
-    /** Room thread. Using the display block at this cell. */
+    /**
+     * Room thread. Using the display block at this cell: a mount, a Set Plaque, a hatch, a gate or a board of the
+     * generated plan (Museum 2), else a display of the first museum's layout.
+     */
     @Nonnull
     public static CompletableFuture<Result> useDisplay(@Nonnull World room, @Nonnull Donor donor, int x, int y, int z) {
+        MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.current();
+        if (!plan.isEmpty()) {
+            MuseumMount mount = plan.mountAt(x, y, z);
+            MuseumHabitat habitat = mount == null ? plan.habitatAt(x, y, z) : null;
+            if (mount != null || habitat != null) {
+                return useMount(room, donor, plan, mount, habitat);
+            }
+        }
         MuseumInteriorLayout.Slot slot = MuseumInteriorLayout.current().slotAt(x, y, z);
         if (slot == null) {
             donor.tell(Message.translation(LANG + "display.unknown"));
             return CompletableFuture.completedFuture(Result.of(Kind.NOT_A_DISPLAY, "no slot at " + x + "," + y + "," + z));
         }
-        return run(room, donor, List.of(slot), false);
+        return run(room, donor, null, List.of(Spot.of(slot)), false, false);
     }
 
-    /** Room thread. Using the donation crate: everything carried that the Museum lacks, each to its own display. */
+    /**
+     * Room thread. One mount (or one habitat) is one Use target with one or more seats; the item in the hand picks
+     * the seat (DESIGN 4.4: a mount cell maps to a list, the held item or an alias picks). Something that belongs on
+     * none of its seats is left in the hand and the donor is told; an empty hand reads the mount.
+     */
+    private static CompletableFuture<Result> useMount(
+        World room, Donor donor, MuseumPlanGenerator.Plan plan, @Nullable MuseumMount mount, @Nullable MuseumHabitat habitat
+    ) {
+        List<MuseumSeat> seats = new ArrayList<>();
+        for (MuseumSeat seat : mount != null ? mount.seats() : habitat.residents()) {
+            if (seat.itemId() != null) {
+                seats.add(seat);
+            }
+        }
+        String roomId = mount != null ? mount.roomId() : habitat.roomId();
+        String where = mount != null ? "mount " + mount.key() : "habitat " + habitat.key();
+        if (seats.isEmpty()) {
+            donor.tell(Message.translation(MOUNTS + "spare"));
+            return CompletableFuture.completedFuture(Result.of(Kind.NOTHING, where + " is spare: nothing belongs on it yet"));
+        }
+        for (MuseumSeat seat : seats) {
+            for (String id : idsOf(seat)) {
+                if (donor.held(id) > 0) {
+                    return run(room, donor, plan, List.of(Spot.of(seat, id)), false, false);
+                }
+            }
+        }
+        UUID townId = MuseumInteriorService.townIdOf(room);
+        boolean placard = townId != null && donor.placard(townId, roomId, mount == null ? null : mount.id(), habitat == null ? null : habitat.id());
+        String inHand = donor.heldItemId();
+        if (inHand != null) {
+            // Something else is in the hand. It stays there, and the donor learns why.
+            if (!placard) {
+                donor.tell(Message.translation(MOUNTS + "wrongMount").param("item", Message.translation(itemNameKey(inHand))));
+            }
+            return CompletableFuture.completedFuture(Result.of(Kind.REFUSED, inHand + " does not belong on " + where));
+        }
+        if (placard) {
+            return CompletableFuture.completedFuture(Result.of(Kind.EMPTY, "the placard of " + where + " was opened"));
+        }
+        // An empty hand and no Placard yet: today's line about the first seat that is still waiting.
+        List<Spot> spots = new ArrayList<>();
+        for (MuseumSeat seat : seats) {
+            spots.add(Spot.of(seat, seat.itemId()));
+        }
+        return run(room, donor, plan, spots, false, true);
+    }
+
+    private static List<String> idsOf(MuseumSeat seat) {
+        List<String> ids = new ArrayList<>();
+        ids.add(seat.itemId());
+        ids.addAll(seat.alsoAccepts());
+        return ids;
+    }
+
+    /**
+     * Room thread. Using the Prep Desk or the old donation crate: everything carried that the Museum lacks, each to
+     * its own place. With a generated plan that is every bound seat of it; else the first museum's slots.
+     */
     @Nonnull
     public static CompletableFuture<Result> useCrate(@Nonnull World room, @Nonnull Donor donor) {
-        return run(room, donor, MuseumInteriorLayout.current().slots(), true);
+        MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.current();
+        if (plan.isEmpty()) {
+            List<Spot> spots = new ArrayList<>();
+            for (MuseumInteriorLayout.Slot slot : MuseumInteriorLayout.current().slots()) {
+                spots.add(Spot.of(slot));
+            }
+            return run(room, donor, null, spots, true, false);
+        }
+        List<Spot> spots = new ArrayList<>();
+        for (MuseumSeat seat : plan.seats()) {
+            if (seat.itemId() == null) {
+                continue;
+            }
+            String carried = seat.itemId();
+            for (String id : idsOf(seat)) {
+                if (donor.count(id) > 0) {
+                    carried = id;
+                    break;
+                }
+            }
+            spots.add(Spot.of(seat, carried));
+        }
+        return run(room, donor, plan, spots, true, false);
     }
 
     // ------------------------------------------------------------------------------------------------ the pipeline
 
-    private record Choice(MuseumInteriorLayout.Slot slot, MuseumWing wing) {}
+    /**
+     * One place a gift may go: a slot of the first museum's layout, or a seat of a generated plan. {@code itemId} is
+     * the exhibit (what the record is keyed by); {@code heldId} is what the donor really carries for it, the exhibit
+     * itself or one of its aliases.
+     */
+    private record Spot(
+        String wingId, String itemId, String heldId, double x, double y, double z,
+        @Nullable MuseumInteriorLayout.Slot slot, @Nullable MuseumSeat seat
+    ) {
+        static Spot of(MuseumInteriorLayout.Slot slot) {
+            return new Spot(slot.wingId(), slot.itemId(), slot.itemId(), slot.pointX(), slot.pointY(), slot.pointZ(), slot, null);
+        }
+
+        static Spot of(MuseumSeat seat, String heldId) {
+            return new Spot(seat.wingId(), seat.itemId(), heldId, seat.x(), seat.y(), seat.z(), null, seat);
+        }
+
+        /** The slot key of DESIGN 4.4, {@code wing:itemId}. */
+        String key() {
+            return wingId + ":" + itemId;
+        }
+    }
+
+    /** {@code given[0]} is the very stack that left the donor's hand or pack, once it has. */
+    private record Choice(Spot spot, MuseumWing wing, ItemStack[] given) {}
 
     private record Decision(@Nullable Result stop, List<Choice> reserved, List<MuseumWing> wings) {}
 
     private record Taken(List<Choice> taken, List<Choice> missed, Map<String, Boolean> rewardFits) {}
 
-    /** {@code paidNow} names the reward steps this donation marked paid, as wingId to the steps' counts. */
+    /**
+     * {@code paidNow} names the reward steps this donation marked paid, as wingId to the steps' paidStep numbers.
+     * {@code snapshot} is the town record as it stood right after the writing, for the shows; {@code sets} are the
+     * sets this placing completed, as {@code wing:setId}.
+     */
     private record Recorded(
         List<Choice> shown, List<Choice> refused, List<ItemStack> rewards, boolean rewardWaiting, List<MuseumWing> completed,
-        Map<String, List<Integer>> paidNow
-    ) {}
+        Map<String, List<Integer>> paidNow, @Nullable TownMuseum snapshot, List<String> sets, List<ItemStack> stickyRewards
+    ) {
+        Recorded(
+            List<Choice> shown, List<Choice> refused, List<ItemStack> rewards, boolean rewardWaiting, List<MuseumWing> completed,
+            Map<String, List<Integer>> paidNow, @Nullable TownMuseum snapshot, List<String> sets
+        ) {
+            this(shown, refused, rewards, rewardWaiting, completed, paidNow, snapshot, sets, List.of());
+        }
+    }
 
     /** Every exhibit recorded since this server started, as townId:wingId:itemId. Only ever added to. */
     private static final Set<String> PLACED = ConcurrentHashMap.newKeySet();
@@ -154,7 +318,9 @@ public final class MuseumDonations {
         return PLACED.contains(townId + ":" + slotKey);
     }
 
-    private static CompletableFuture<Result> run(World room, Donor donor, List<MuseumInteriorLayout.Slot> slots, boolean crate) {
+    private static CompletableFuture<Result> run(
+        World room, Donor donor, @Nullable MuseumPlanGenerator.Plan plan, List<Spot> slots, boolean crate, boolean firstMissing
+    ) {
         UUID townId = MuseumInteriorService.townIdOf(room);
         World home = townId == null ? null : MuseumInteriorService.homeOf(townId);
         if (townId == null || home == null) {
@@ -166,21 +332,20 @@ public final class MuseumDonations {
         // Taken out of the map only when there is a place to hand them over, so they can never fall between.
         List<ItemStack> owed = donor.present() && !slots.isEmpty() ? OWED.remove(donor.uuid()) : null;
         if (owed != null && !owed.isEmpty()) {
-            MuseumInteriorLayout.Slot near = slots.getFirst();
-            donor.give(owed, room, point(near));
+            donor.give(owed, room, point(slots.getFirst()));
         }
         // A display takes its exhibit from the hand only; the crate takes everything carried.
         Map<String, Integer> held = new HashMap<>();
         Map<String, Integer> carried = new HashMap<>();
-        for (MuseumInteriorLayout.Slot slot : slots) {
-            int inPack = donor.count(slot.itemId());
-            carried.put(slot.itemId(), inPack);
-            held.put(slot.itemId(), crate ? inPack : donor.held(slot.itemId()));
+        for (Spot slot : slots) {
+            int inPack = donor.count(slot.heldId());
+            carried.put(slot.heldId(), inPack);
+            held.put(slot.heldId(), crate ? inPack : donor.held(slot.heldId()));
         }
-        int unplaceable = crate ? carriedWithoutDisplay(donor) : 0;
+        int unplaceable = crate ? carriedWithoutDisplay(donor, plan) : 0;
         CompletableFuture<Decision> decided;
         try {
-            decided = CompletableFuture.supplyAsync(() -> decide(home, townId, donor, slots, held, carried, crate, unplaceable), home);
+            decided = CompletableFuture.supplyAsync(() -> decide(home, townId, donor, slots, held, carried, crate, unplaceable, firstMissing), home);
         } catch (RuntimeException refused) {
             donor.tell(Message.translation(LANG + "display.noTown"));
             return CompletableFuture.completedFuture(Result.of(Kind.REFUSED, "the town's world takes no work: " + refused));
@@ -193,17 +358,18 @@ public final class MuseumDonations {
                 .thenCompose(taken -> {
                     CompletableFuture<Recorded> recording;
                     try {
-                        recording = CompletableFuture.supplyAsync(() -> record(home, townId, donor, decision, taken), home);
+                        recording = CompletableFuture.supplyAsync(() -> record(home, townId, donor, plan, decision, taken), home);
                     } catch (RuntimeException refused) {
                         // The town's world stopped taking work after the item left the pack: nothing was recorded,
                         // so the item goes straight back.
                         release(townId, decision.reserved());
                         LOG.atWarning().withCause(refused).log("Museum: the world of town %s refused the record; %s items handed back to %s",
                             townId, taken.taken().size(), donor.name());
-                        Recorded nothing = new Recorded(List.of(), taken.taken(), List.of(), false, List.of(), Map.of());
-                        return CompletableFuture.supplyAsync(() -> show(room, home, townId, donor, nothing, crate), room);
+                        Recorded nothing = new Recorded(List.of(), taken.taken(), List.of(), false, List.of(), Map.of(), null, List.of());
+                        return CompletableFuture.supplyAsync(() -> show(room, home, townId, donor, plan, nothing, crate), room);
                     }
-                    return recording.thenCompose(recorded -> CompletableFuture.supplyAsync(() -> show(room, home, townId, donor, recorded, crate), room));
+                    return recording.thenCompose(recorded -> wakeSeats(room, recorded)
+                        .thenCompose(awake -> CompletableFuture.supplyAsync(() -> show(room, home, townId, donor, plan, recorded, crate), room)));
                 })
                 .exceptionally(error -> {
                     // Whatever broke, nothing may stay reserved.
@@ -218,12 +384,13 @@ public final class MuseumDonations {
     }
 
     /** Room thread. How many different exhibits the donor carries that have no display anywhere in the galleries. */
-    private static int carriedWithoutDisplay(Donor donor) {
+    private static int carriedWithoutDisplay(Donor donor, @Nullable MuseumPlanGenerator.Plan plan) {
         MuseumInteriorLayout layout = MuseumInteriorLayout.current();
         int count = 0;
         for (MuseumWing wing : MuseumCatalog.current().wings()) {
             for (MuseumWing.Exhibit exhibit : wing.exhibits()) {
-                if (layout.slotFor(wing.id(), exhibit.itemId()) == null && donor.count(exhibit.itemId()) > 0) {
+                boolean placed = plan != null ? plan.seatFor(wing.id(), exhibit.itemId()) != null : layout.slotFor(wing.id(), exhibit.itemId()) != null;
+                if (!placed && donor.count(exhibit.itemId()) > 0) {
                     count++;
                 }
             }
@@ -233,12 +400,12 @@ public final class MuseumDonations {
 
     /** Town thread. Membership and the rules; reserves what may be donated. */
     private static Decision decide(
-        World home, UUID townId, Donor donor, List<MuseumInteriorLayout.Slot> slots, Map<String, Integer> held,
-        Map<String, Integer> inPack, boolean crate, int unplaceable
+        World home, UUID townId, Donor donor, List<Spot> slots, Map<String, Integer> held,
+        Map<String, Integer> inPack, boolean crate, int unplaceable, boolean firstMissing
     ) {
         List<Choice> reserved = new ArrayList<>();
         try {
-            return decide(home, townId, donor, slots, held, inPack, crate, unplaceable, reserved);
+            return decide(home, townId, donor, slots, held, inPack, crate, unplaceable, firstMissing, reserved);
         } catch (RuntimeException e) {
             // A failure while deciding must never leave an exhibit reserved.
             release(townId, reserved);
@@ -247,8 +414,8 @@ public final class MuseumDonations {
     }
 
     private static Decision decide(
-        World home, UUID townId, Donor donor, List<MuseumInteriorLayout.Slot> slots, Map<String, Integer> held,
-        Map<String, Integer> inPack, boolean crate, int unplaceable, List<Choice> reserved
+        World home, UUID townId, Donor donor, List<Spot> given, Map<String, Integer> held,
+        Map<String, Integer> inPack, boolean crate, int unplaceable, boolean firstMissing, List<Choice> reserved
     ) {
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
         TownRecord town = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(townId);
@@ -263,11 +430,24 @@ public final class MuseumDonations {
             donor.tell(Message.translation(LANG + "display.membersOnly"));
             return stop(Kind.REFUSED, "not a member");
         }
+        List<Spot> slots = given;
+        if (firstMissing && !crate && given.size() > 1) {
+            // An empty hand on a mount of several seats: speak about the first seat that is still waiting.
+            Spot pick = given.getFirst();
+            for (Spot spot : given) {
+                MuseumWing wing = catalog.wing(spot.wingId());
+                if (wing != null && wing.has(spot.itemId()) && !MuseumPolicy.shown(museum, wing, spot.itemId())) {
+                    pick = spot;
+                    break;
+                }
+            }
+            slots = List.of(pick);
+        }
         List<MuseumWing> wings = new ArrayList<>();
-        for (MuseumInteriorLayout.Slot slot : slots) {
+        for (Spot slot : slots) {
             MuseumWing wing = catalog.wing(slot.wingId());
             MuseumWing.Exhibit exhibit = wing == null ? null : wing.exhibit(slot.itemId());
-            int carried = held.getOrDefault(slot.itemId(), 0);
+            int carried = held.getOrDefault(slot.heldId(), 0);
             if (wing == null || exhibit == null) {
                 if (!crate) {
                     donor.tell(Message.translation(LANG + "display.unknown"));
@@ -286,7 +466,7 @@ public final class MuseumDonations {
             }
             if (carried <= 0 || !member) {
                 if (!crate) {
-                    if (carried <= 0 && member && inPack.getOrDefault(slot.itemId(), 0) > 0) {
+                    if (carried <= 0 && member && inPack.getOrDefault(slot.heldId(), 0) > 0) {
                         // It is in the pack, not in the hand: nothing leaves a pack unless the donor holds it out.
                         donor.tell(Message.translation(LANG + "display.holdIt").param("item", item));
                         return stop(Kind.EMPTY, "the donor carries it but does not hold it");
@@ -307,7 +487,7 @@ public final class MuseumDonations {
                 }
                 continue;
             }
-            reserved.add(new Choice(slot, wing));
+            reserved.add(new Choice(slot, wing, new ItemStack[1]));
             if (!wings.contains(wing)) {
                 wings.add(wing);
             }
@@ -335,8 +515,12 @@ public final class MuseumDonations {
         List<Choice> missed = new ArrayList<>();
         boolean here = donor.present();
         for (Choice choice : decision.reserved()) {
-            String itemId = choice.slot().itemId();
-            if (here && (crate ? donor.takeOne(itemId) : donor.takeHeld(itemId))) {
+            String itemId = choice.spot().heldId();
+            // The very stack that leaves the hand is kept: it is what the record saves and what goes back if the
+            // record refuses, so a fish keeps its quality and a tool its wear (never a fresh stack of one).
+            ItemStack given = !here ? null : crate ? donor.takeOneStack(itemId) : donor.takeHeldStack(itemId);
+            if (given != null) {
+                choice.given()[0] = given;
                 taken.add(choice);
             } else {
                 missed.add(choice);
@@ -345,35 +529,47 @@ public final class MuseumDonations {
         Map<String, Boolean> fits = new HashMap<>();
         for (MuseumWing wing : decision.wings()) {
             for (MuseumWing.Reward reward : wing.rewards()) {
-                fits.put(wing.id() + ":" + reward.atCount(), here && donor.fits(MuseumService.stacksFor(reward)));
+                fits.put(wing.id() + ":" + reward.paidStep(), here && donor.fits(MuseumService.stacksFor(reward)));
             }
         }
         return new Taken(taken, missed, fits);
     }
 
     /** Town thread. Writes the donations, marks reward steps paid, saves, releases every reservation. */
-    private static Recorded record(World home, UUID townId, Donor donor, Decision decision, Taken taken) {
+    private static Recorded record(World home, UUID townId, Donor donor, @Nullable MuseumPlanGenerator.Plan plan, Decision decision, Taken taken) {
         List<Choice> shown = new ArrayList<>();
         List<Choice> refused = new ArrayList<>(taken.taken());
         List<ItemStack> rewards = new ArrayList<>();
         List<MuseumWing> completed = new ArrayList<>();
         boolean waiting = false;
         Map<String, List<Integer>> paidNow = new LinkedHashMap<>();
+        TownMuseum snapshot = null;
+        List<String> sets = new ArrayList<>();
+        // Rewards whose mark can never be opened again (a set paid by settle, the pocket Ledger's mark): if the donor
+        // has left before the hand-over they are owed, never dropped (review fix).
+        List<ItemStack> sticky = new ArrayList<>();
         try {
             AetherhavenPlugin plugin = AetherhavenPlugin.get();
             TownManager tm = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
             TownRecord town = tm == null ? null : tm.getTown(townId);
             if (town == null || taken.taken().isEmpty()) {
-                return new Recorded(shown, refused, rewards, false, completed, paidNow);
+                return new Recorded(shown, refused, rewards, false, completed, paidNow, null, sets);
             }
             Store<EntityStore> store = home.getEntityStore().getStore();
             long day = VillagerReputationService.currentGameEpochDay(store);
             TownMuseum museum = town.getMuseum();
+            // The Wanted piece of the week doubles the Curator's friendship this placing earns (DESIGN 5.3).
+            int friendship = 1;
             for (Choice choice : taken.taken()) {
-                if (MuseumPolicy.record(museum, choice.wing(), choice.slot().itemId(), donor.name(), donor.uuid().toString(), day)) {
-                    PLACED.add(pendingKey(townId, choice.slot()));
+                ItemStack given = choice.given()[0];
+                String saved = given == null ? null : MuseumStacks.encode(given);
+                if (MuseumPolicy.record(museum, choice.wing(), choice.spot().itemId(), donor.name(), donor.uuid().toString(), day, saved)) {
+                    PLACED.add(pendingKey(townId, choice.spot()));
                     shown.add(choice);
                     refused.remove(choice);
+                    if (wantedClaim(townId, museum, choice.wing().id(), choice.spot().itemId(), day)) {
+                        friendship = 2;
+                    }
                 }
             }
             for (MuseumWing wing : decision.wings()) {
@@ -387,7 +583,7 @@ public final class MuseumDonations {
                     TownLogService.appendEntry(town, new TownLogEntry(day, MuseumService.KEY_WING_LOG, params));
                 }
                 for (MuseumWing.Reward reward : MuseumPolicy.dueRewards(museum, wing)) {
-                    if (!Boolean.TRUE.equals(taken.rewardFits().get(wing.id() + ":" + reward.atCount()))) {
+                    if (!Boolean.TRUE.equals(taken.rewardFits().get(wing.id() + ":" + reward.paidStep()))) {
                         waiting = true;
                         continue;
                     }
@@ -397,17 +593,54 @@ public final class MuseumDonations {
                         continue;
                     }
                     // Marked before it is handed over: a step is never paid twice.
-                    state.markPaid(reward.atCount());
-                    paidNow.computeIfAbsent(wing.id(), ignored -> new ArrayList<>()).add(reward.atCount());
+                    state.markPaid(reward.paidStep());
+                    paidNow.computeIfAbsent(wing.id(), ignored -> new ArrayList<>()).add(reward.paidStep());
                     rewards.addAll(MuseumService.stacksFor(reward));
-                    MuseumService.curatorReputation(home, tm, town, donor.uuid(), reward.curatorReputation());
+                    MuseumService.curatorReputation(home, tm, town, donor.uuid(), reward.curatorReputation() * friendship);
                 }
             }
+            if (plan != null && !shown.isEmpty()) {
+                // Sticky stages and finished sets are settled on the live record, right before the picture the shows
+                // work from is taken. A set that became complete now was marked paid there: its reward is paid here.
+                MuseumFixtures.Settled settled;
+                try {
+                    settled = MuseumFixtures.settle(townId, museum, plan, donor.uuid());
+                } catch (RuntimeException e) {
+                    // Review fix: another role's step must never stop the donation from being saved below. A settle
+                    // that threw part way may already have marked a set paid whose reward is then not handed out
+                    // here; that is m2-setpieces' to keep atomic, and is logged.
+                    LOG.atWarning().withCause(e).log("Museum: settling town %s after a placing failed; the placing is saved", townId);
+                    settled = null;
+                }
+                for (String key : settled == null ? List.<String>of() : settled.setsCompleted()) {
+                    int cut = key.indexOf(':');
+                    MuseumWing wing = cut <= 0 ? null : MuseumCatalog.current().wing(key.substring(0, cut));
+                    MuseumWing.ExhibitSet set = wing == null ? null : wing.set(key.substring(cut + 1));
+                    sets.add(key);
+                    MuseumWing.SetReward reward = set == null ? null : set.reward();
+                    if (reward == null) {
+                        continue;
+                    }
+                    List<ItemStack> setStacks = MuseumService.stacksFor(new MuseumWing.Reward(0, reward.goldCoins(), 0, reward.items()));
+                    rewards.addAll(setStacks);
+                    sticky.addAll(setStacks);
+                    MuseumService.curatorReputation(home, tm, town, donor.uuid(), reward.curatorReputation() * friendship);
+                }
+            }
+            if (!shown.isEmpty() && !museum.hasStage(POCKET_LEDGER_MARK) && Item.getAssetMap().getAsset(POCKET_LEDGER) != null && paidAnyStep(museum)) {
+                // The pocket Collector's Ledger: once per town, with the first reward step it is paid in any wing; a
+                // town that was paid steps before Museum 2 gets it with its next placing (contract 4.6).
+                museum.raiseStage(POCKET_LEDGER_MARK, 1);
+                ItemStack ledger = new ItemStack(POCKET_LEDGER, 1);
+                rewards.add(ledger);
+                sticky.add(ledger);
+            }
             tm.updateTown(town);
+            snapshot = museum.snapshot();
             for (Choice choice : shown) {
                 CuriosityEvents.post(CuriosityEvents.MUSEUM_DONATED, townId, donor.uuid(), Map.of(
                     "wingId", choice.wing().id(),
-                    "itemId", choice.slot().itemId(),
+                    "itemId", choice.spot().itemId(),
                     "donated", Integer.toString(MuseumPolicy.donatedCount(museum, choice.wing())),
                     "total", Integer.toString(choice.wing().exhibits().size())));
             }
@@ -419,7 +652,105 @@ public final class MuseumDonations {
         } finally {
             release(townId, decision.reserved());
         }
-        return new Recorded(shown, refused, rewards, waiting, completed, paidNow);
+        return new Recorded(shown, refused, rewards, waiting, completed, paidNow, snapshot, sets, sticky);
+    }
+
+    /** Town thread. The Wanted claim (m2-extras); a failure there costs the bonus, never the placing (review fix). */
+    private static boolean wantedClaim(UUID townId, TownMuseum museum, String wingId, String itemId, long day) {
+        try {
+            return MuseumWanted.claim(townId, museum, wingId, itemId, day);
+        } catch (RuntimeException e) {
+            LOG.atWarning().withCause(e).log("Museum: the Wanted claim of %s:%s in town %s failed; no bonus", wingId, itemId, townId);
+            return false;
+        }
+    }
+
+    /**
+     * Any thread. The sections of the plan seats just filled are woken before anything is stood up there. The Prep
+     * Desk fills seats in rooms the donor is not standing in; an entity spawned into a section that is asleep is not
+     * seen by the next scan (the check of this role saw eleven such twins after a restart).
+     */
+    private static CompletableFuture<Void> wakeSeats(World room, Recorded recorded) {
+        List<int[]> cells = new ArrayList<>();
+        for (Choice choice : recorded.shown()) {
+            MuseumSeat seat = choice.spot().seat();
+            if (seat != null) {
+                cells.add(new int[] {(int) Math.floor(seat.x()), (int) Math.floor(seat.y()), (int) Math.floor(seat.z())});
+            }
+        }
+        if (cells.isEmpty()) {
+            return CompletableFuture.completedFuture(null);
+        }
+        // Review fix: bounded. The hand-over (refused items, rewards) runs after this; a section load that never
+        // answers (a world shutting down) must not hold them back for ever.
+        return MuseumDisplayService.wake(room, cells)
+            .completeOnTimeout(null, 5, java.util.concurrent.TimeUnit.SECONDS)
+            .exceptionally(error -> {
+                LOG.atWarning().withCause(error).log("Museum: the sections of %s seats could not be woken before the placing was shown", cells.size());
+                return null;
+            });
+    }
+
+    private static boolean paidAnyStep(TownMuseum museum) {
+        for (TownMuseum.WingState state : museum.wings().values()) {
+            if (state != null && !state.paidSteps().isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Any thread. Stacks a player is owed and could not be handed (they left the galleries before the hand-over) are
+     * written into the town record ({@code TownMuseum.owed}, saved with the town), so they outlive a restart; the
+     * Door hands them over at the player's next visit (m2-life). A stack the engine cannot write as text, or a town
+     * whose world takes no work, keeps the old in-memory list for this server run.
+     */
+    static CompletableFuture<Integer> owe(@Nonnull World home, @Nonnull UUID townId, @Nonnull UUID player, @Nonnull List<ItemStack> stacks) {
+        List<String> saved = new ArrayList<>();
+        List<ItemStack> savable = new ArrayList<>();
+        List<ItemStack> unsaved = new ArrayList<>();
+        for (ItemStack stack : stacks) {
+            String text = ItemStack.isEmpty(stack) ? null : MuseumStacks.encode(stack);
+            if (text != null) {
+                saved.add(text);
+                savable.add(stack);
+            } else if (!ItemStack.isEmpty(stack)) {
+                unsaved.add(stack);
+            }
+        }
+        if (!unsaved.isEmpty()) {
+            oweInMemory(player, unsaved);
+        }
+        if (saved.isEmpty()) {
+            return CompletableFuture.completedFuture(0);
+        }
+        try {
+            return CompletableFuture.supplyAsync(() -> {
+                AetherhavenPlugin plugin = AetherhavenPlugin.get();
+                TownManager tm = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
+                TownRecord town = tm == null ? null : tm.getTown(townId);
+                if (town == null) {
+                    oweInMemory(player, savable);
+                    return 0;
+                }
+                for (String text : saved) {
+                    town.getMuseum().owe(player.toString(), text);
+                }
+                tm.updateTown(town);
+                return saved.size();
+            }, home);
+        } catch (RuntimeException refused) {
+            oweInMemory(player, savable);
+            return CompletableFuture.completedFuture(0);
+        }
+    }
+
+    private static void oweInMemory(UUID player, List<ItemStack> stacks) {
+        OWED.merge(player, new ArrayList<>(stacks), (old, more) -> {
+            old.addAll(more);
+            return old;
+        });
     }
 
     /**
@@ -427,13 +758,14 @@ public final class MuseumDonations {
      * a moment ago are opened again in the town's own world (they wait in the ledger), and items to hand back are
      * kept for the donor's next Use.
      */
-    private static void donorLeft(World home, UUID townId, Donor donor, List<ItemStack> back, Recorded recorded) {
+    private static void donorLeft(World home, UUID townId, Donor donor, List<ItemStack> refusedBack, Recorded recorded) {
+        // Review fix: a set's reward and the pocket Ledger are marked for good (settle and the stage never move back),
+        // so they are owed like the refused items; before this they were dropped when the donor had left.
+        List<ItemStack> back = new ArrayList<>(refusedBack);
+        back.addAll(recorded.stickyRewards());
         if (!back.isEmpty()) {
-            OWED.merge(donor.uuid(), new ArrayList<>(back), (old, more) -> {
-                old.addAll(more);
-                return old;
-            });
-            LOG.atWarning().log("Museum: %s left before %s items could be handed back; they are kept for their next visit (until the server stops)", donor.name(), back.size());
+            owe(home, townId, donor.uuid(), back);
+            LOG.atWarning().log("Museum: %s left before %s items could be handed back; they are kept in the town record for their next visit", donor.name(), back.size());
         }
         if (recorded.paidNow().isEmpty()) {
             return;
@@ -458,17 +790,21 @@ public final class MuseumDonations {
     }
 
     /** Room thread. Hands back what the record refused, gives rewards, stands the exhibits up, tells the donor. */
-    private static Result show(World room, World home, UUID townId, Donor donor, Recorded recorded, boolean crate) {
+    private static Result show(
+        World room, World home, UUID townId, Donor donor, @Nullable MuseumPlanGenerator.Plan plan, Recorded recorded, boolean crate
+    ) {
         Vector3d fallback = null;
         List<ItemStack> back = new ArrayList<>();
         for (Choice choice : recorded.refused()) {
-            back.add(new ItemStack(choice.slot().itemId(), 1));
-            fallback = point(choice.slot());
+            // The same stack object that left the hand goes back (DESIGN 4.4), never a fresh stack of one.
+            ItemStack given = choice.given()[0];
+            back.add(given != null ? given : new ItemStack(choice.spot().heldId(), 1));
+            fallback = point(choice.spot());
         }
         List<String> donated = new ArrayList<>();
         for (Choice choice : recorded.shown()) {
-            donated.add(choice.slot().itemId());
-            fallback = fallback == null ? point(choice.slot()) : fallback;
+            donated.add(choice.spot().itemId());
+            fallback = fallback == null ? point(choice.spot()) : fallback;
         }
         if (fallback == null) {
             donor.tell(Message.translation(LANG + "display.notHeld"));
@@ -484,10 +820,15 @@ public final class MuseumDonations {
                 donor.give(recorded.rewards(), room, fallback);
             }
         }
-        // Only the slots just filled are touched; nothing else in the room is spawned or removed here.
+        // Only the places just filled are touched; nothing else in the room is spawned or removed here.
         List<MuseumInteriorLayout.Slot> slots = new ArrayList<>();
+        List<MuseumSeat> seats = new ArrayList<>();
         for (Choice choice : recorded.shown()) {
-            slots.add(choice.slot());
+            if (choice.spot().seat() != null) {
+                seats.add(choice.spot().seat());
+            } else if (choice.spot().slot() != null) {
+                slots.add(choice.spot().slot());
+            }
         }
         if (!slots.isEmpty()) {
             MuseumDisplayService.reconcileNow(room, slots, slot -> true, false);
@@ -499,19 +840,62 @@ public final class MuseumDonations {
                     LOG.atFine().log("Museum sparkle %s is not in this game", SPARKLE);
                 }
             }
+        }
+        if (!seats.isEmpty() && plan != null && recorded.snapshot() != null) {
+            // Museum 2: each seat's own way stands the exhibit up and plays its placing effect; stage and block
+            // states and the set pieces change in the same pass (MuseumShows.reconcile with the placed seat).
+            List<int[]> boxes = recorded.snapshot().builtInteriorBounds();
+            for (MuseumSeat seat : seats) {
+                try {
+                    MuseumShows.reconcile(new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, room, plan, recorded.snapshot(), boxes, seat));
+                } catch (RuntimeException e) {
+                    // The record holds the gift; the next wake's reconcile stands it up.
+                    LOG.atWarning().withCause(e).log("Museum: %s was recorded but could not be shown now", seat.key());
+                }
+                if (seat.key() != null) {
+                    MuseumGlint.mark(townId, seat.key());
+                }
+            }
+        }
+        if (!slots.isEmpty() || !seats.isEmpty()) {
             donor.cheer();
             // The fossil on the dais and the wing banners follow the collection: let them catch up.
             MuseumFixtures.afterDonation(room, recorded.completed());
         }
         if (donated.isEmpty()) {
-            donor.tell(Message.translation(LANG + "display.busy").param("item", Message.translation(itemNameKey(recorded.refused().getFirst().slot().itemId()))));
+            donor.tell(Message.translation(LANG + "display.busy").param("item", Message.translation(itemNameKey(recorded.refused().getFirst().spot().itemId()))));
             return new Result(Kind.REFUSED, List.of(), "the town record refused it; the item was handed back");
         }
         String suffix = !recorded.rewards().isEmpty() ? "Reward" : recorded.rewardWaiting() ? "RewardWaits" : "";
         if (crate) {
-            donor.tell(Message.translation(LANG + "crate.summary" + suffix).param("count", Integer.toString(donated.size())));
+            boolean reported = false;
+            if (plan != null) {
+                // The Prep Desk's own page (m2-screens); until it opens one, the chat line below stays.
+                List<MuseumPrepReportPage.Placed> placed = new ArrayList<>();
+                for (Choice choice : recorded.shown()) {
+                    MuseumSeat seat = choice.spot().seat();
+                    String set = seat == null || seat.setId() == null || !recorded.sets().contains(seat.wingId() + ":" + seat.setId()) ? null : seat.setId();
+                    placed.add(new MuseumPrepReportPage.Placed(seat == null ? "" : seat.roomId(), choice.wing().id(), choice.spot().itemId(), set));
+                }
+                List<MuseumPrepReportPage.Refused> refused = new ArrayList<>();
+                for (Choice choice : recorded.refused()) {
+                    refused.add(new MuseumPrepReportPage.Refused(choice.spot().itemId(), LANG + "display.busy"));
+                }
+                reported = donor.prepReport(townId, new MuseumPrepReportPage.Report(placed, refused));
+            }
+            if (!reported) {
+                donor.tell(Message.translation(LANG + "crate.summary" + suffix).param("count", Integer.toString(donated.size())));
+            }
         } else {
             donor.tell(Message.translation(LANG + "display.donated" + suffix).param("item", Message.translation(itemNameKey(donated.getFirst()))));
+        }
+        for (String key : recorded.sets()) {
+            int cut = key.indexOf(':');
+            MuseumWing wing = cut <= 0 ? null : MuseumCatalog.current().wing(key.substring(0, cut));
+            MuseumWing.ExhibitSet set = wing == null ? null : wing.set(key.substring(cut + 1));
+            if (set != null && set.nameLangKey() != null) {
+                donor.tell(Message.translation(MOUNTS + "setCompleted").param("set", Message.translation(set.nameLangKey())));
+            }
         }
         for (MuseumWing wing : recorded.completed()) {
             donor.tell(Message.translation(LANG + "chat.wingCompleted").param("wing", Message.translation(wing.nameLangKey())));
@@ -546,16 +930,17 @@ public final class MuseumDonations {
 
     private static void release(UUID townId, List<Choice> reserved) {
         for (Choice choice : reserved) {
-            PENDING.remove(pendingKey(townId, choice.slot()));
+            PENDING.remove(pendingKey(townId, choice.spot()));
         }
     }
 
-    private static String pendingKey(UUID townId, MuseumInteriorLayout.Slot slot) {
-        return townId + ":" + slot.key();
+    /** The reservation key of DESIGN 4.4, {@code townId:wing:itemId}: the same text as {@code MuseumSeat.reservationKey}. */
+    private static String pendingKey(UUID townId, Spot spot) {
+        return MuseumSeat.reservationKey(townId, spot.wingId(), spot.itemId());
     }
 
-    private static Vector3d point(MuseumInteriorLayout.Slot slot) {
-        return new Vector3d(slot.pointX(), slot.pointY(), slot.pointZ());
+    private static Vector3d point(Spot spot) {
+        return new Vector3d(spot.x(), spot.y(), spot.z());
     }
 
     /** The translation key of an item's name, as the game derives it. */
@@ -606,8 +991,55 @@ public final class MuseumDonations {
             if (handContainer == null) {
                 return handSlot != -2 && takeOne(itemId);
             }
+            return takeHeldStack(itemId) != null;
+        }
+
+        @Nullable
+        @Override
+        public String heldItemId() {
+            if (handContainer == null || !ref.isValid() || handSlot < 0 || handSlot >= handContainer.getCapacity()) {
+                return null;
+            }
+            ItemStack stack = handContainer.getItemStack(handSlot);
+            return ItemStack.isEmpty(stack) ? null : stack.getItemId();
+        }
+
+        @Nullable
+        @Override
+        public ItemStack takeHeldStack(@Nonnull String itemId) {
+            if (handContainer == null) {
+                return handSlot != -2 ? takeOneStack(itemId) : null;
+            }
             // Read again: the hand may have changed since the Use was pressed.
-            return held(itemId) > 0 && handContainer.removeItemStackFromSlot(handSlot, 1).succeeded();
+            if (held(itemId) <= 0) {
+                return null;
+            }
+            ItemStack before = handContainer.getItemStack(handSlot);
+            var taken = handContainer.removeItemStackFromSlot(handSlot, 1);
+            return taken.succeeded() ? oneOf(taken.getOutput(), before) : null;
+        }
+
+        @Nullable
+        @Override
+        public ItemStack takeOneStack(@Nonnull String itemId) {
+            ItemContainer pack = pack();
+            return pack == null ? null : MuseumDonations.takeOneStack(pack, itemId);
+        }
+
+        @Override
+        public boolean placard(@Nonnull UUID townId, @Nonnull String roomId, @Nullable String mountId, @Nullable String habitatId) {
+            if (!ref.isValid()) {
+                return false;
+            }
+            if (mountId != null) {
+                return MuseumPlacardPage.openMount(ref, ref.getStore(), playerRef, townId, roomId, mountId);
+            }
+            return habitatId != null && MuseumPlacardPage.openHabitat(ref, ref.getStore(), playerRef, townId, roomId, habitatId);
+        }
+
+        @Override
+        public boolean prepReport(@Nonnull UUID townId, @Nonnull MuseumPrepReportPage.Report report) {
+            return ref.isValid() && MuseumPrepReportPage.open(ref, ref.getStore(), playerRef, townId, report);
         }
 
         @Nullable
@@ -725,6 +1157,25 @@ public final class MuseumDonations {
             return itemId.equals(inHand) && takeOne(itemId);
         }
 
+        @Nullable
+        @Override
+        public String heldItemId() {
+            String held = inHand;
+            return held != null && count(held) > 0 ? held : null;
+        }
+
+        @Nullable
+        @Override
+        public ItemStack takeHeldStack(@Nonnull String itemId) {
+            return itemId.equals(inHand) ? MuseumDonations.takeOneStack(pack, itemId) : null;
+        }
+
+        @Nullable
+        @Override
+        public ItemStack takeOneStack(@Nonnull String itemId) {
+            return MuseumDonations.takeOneStack(pack, itemId);
+        }
+
         @Nonnull
         @Override
         public UUID uuid() {
@@ -777,16 +1228,34 @@ public final class MuseumDonations {
     }
 
     private static boolean takeOne(ItemContainer pack, String itemId) {
+        return takeOneStack(pack, itemId) != null;
+    }
+
+    /** Takes one of the item out of a container and returns the stack that left it, or null. */
+    @Nullable
+    private static ItemStack takeOneStack(ItemContainer pack, String itemId) {
         for (short slot = 0; slot < pack.getCapacity(); slot++) {
             ItemStack stack = pack.getItemStack(slot);
             if (ItemStack.isEmpty(stack) || !itemId.equals(stack.getItemId())) {
                 continue;
             }
-            if (pack.removeItemStackFromSlot(slot, 1).succeeded()) {
-                return true;
+            var taken = pack.removeItemStackFromSlot(slot, 1);
+            if (taken.succeeded()) {
+                return oneOf(taken.getOutput(), stack);
             }
         }
-        return false;
+        return null;
+    }
+
+    /**
+     * The one item a removal took: the transaction's own output (the engine's stack, with its metadata and wear) when
+     * it is one item, else one of what stood in the slot before. Never a stack made from the id alone.
+     */
+    private static ItemStack oneOf(@Nullable ItemStack output, ItemStack before) {
+        if (!ItemStack.isEmpty(output)) {
+            return output.getQuantity() == 1 ? output : output.withQuantity(1);
+        }
+        return before.getQuantity() == 1 ? before : before.withQuantity(1);
     }
 
     private static List<ItemStack> addAll(ItemContainer pack, List<ItemStack> stacks) {

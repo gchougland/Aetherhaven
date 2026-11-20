@@ -164,7 +164,7 @@ public final class MuseumService {
                 continue;
             }
             // Marked first: whatever happens while giving, a step is never paid twice.
-            museum.wing(wing.id()).markPaid(reward.atCount());
+            museum.wing(wing.id()).markPaid(reward.paidStep());
             // Each stack was checked alone, so together they may not fit: whatever is left over lands at the player's feet.
             List<ItemStack> overflow = new ArrayList<>();
             for (ItemStack stack : stacks) {

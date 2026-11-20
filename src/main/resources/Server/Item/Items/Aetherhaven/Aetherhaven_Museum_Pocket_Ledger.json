@@ -1,0 +1,47 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_art_furniture.items.Aetherhaven_Museum_Pocket_Ledger.name",
+    "Description": "aetherhaven_museum_art_furniture.items.Aetherhaven_Museum_Pocket_Ledger.description"
+  },
+  "Categories": [
+    "Items.Tools",
+    "Aetherhaven.All"
+  ],
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Pocket_Ledger.png",
+  "Model": "Items/Aetherhaven/Museum/Pocket_Ledger.blockymodel",
+  "Texture": "Items/Aetherhaven/Museum/Pocket_Ledger.png",
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Quality": "Uncommon",
+  "IconProperties": {
+    "Scale": 1.1,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -6
+    ]
+  },
+  "Interactions": {
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "AetherhavenMuseumLedgerItemUse"
+        }
+      ],
+      "HudInputBindingEntry": "aetherhaven_museum_art_furniture.pocketLedger.secondary"
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Tool"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

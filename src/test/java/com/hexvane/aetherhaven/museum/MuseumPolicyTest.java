@@ -146,4 +146,62 @@ class MuseumPolicyTest {
         assertNull(bare.donation("shells", "Shell_A"));
         assertEquals("", gson.fromJson("{}", TownMuseum.Donation.class).donor());
     }
+
+    @Test
+    void theGivenStackIsSavedWithItsRecordAndAnOlderRecordHasNone() {
+        var gson = new Gson();
+        var wing = wing();
+        var town = new TownRecord();
+        String stack = "{\"Id\": \"Shell_A\", \"Quantity\": 1, \"Durability\": 7.0}";
+        assertTrue(MuseumPolicy.record(town.getMuseum(), wing, "Shell_A", "Mira", "uuid-1", DAY, stack));
+        assertTrue(MuseumPolicy.record(town.getMuseum(), wing, "Shell_B", "Mira", "uuid-1", DAY));
+        var loaded = gson.fromJson(gson.toJson(town), TownRecord.class).getMuseum();
+        assertEquals(stack, loaded.donation("shells", "Shell_A").stack());
+        assertNull(loaded.donation("shells", "Shell_B").stack());
+        // A second stack never replaces the first: the rule that refuses a duplicate holds whatever is offered with it.
+        assertFalse(MuseumPolicy.record(loaded, wing, "Shell_A", "Tobin", "uuid-2", DAY, "{\"Id\": \"Shell_A\"}"));
+        assertEquals(stack, loaded.donation("shells", "Shell_A").stack());
+    }
+
+    @Test
+    void aFixtureKindFileIsReadOverItsConstantAndABadOneIsLeftOut() {
+        // An art role's file for a core kind may name only what it adds: block, cells and way stay the constant's.
+        var hanger = MuseumFixtureKinds.parse(new java.io.StringReader(
+            "{\"schema\": 1, \"kind\": \"sword_hanger\", \"seats\": [{\"point\": [0, 0.3, 0.2]}], \"fallbackShow\": \"item\","
+                + " \"fallbackSeats\": [[0, 0.2, 0.1]], \"pose\": {\"yaw\": 90, \"scale\": 0.9}, \"poseByFamily\": {\"Longsword\": {\"scale\": 0.7}},"
+                + " \"accepts\": [\"Weapon_Sword_*\"], \"sound\": \"Aetherhaven_Museum_Place_Steel\"}"), "test");
+        assertNotNull(hanger);
+        assertEquals(MuseumFixtureKinds.SWORD_HANGER, hanger.block());
+        assertEquals(2, hanger.cells().size());
+        assertEquals("posed", hanger.show());
+        assertEquals("item", hanger.fallbackShow());
+        assertArrayEquals(new double[] {0, 0.3, 0.2}, hanger.seats().getFirst().point());
+        assertArrayEquals(new double[] {0, 0.2, 0.1}, hanger.fallbackSeats().getFirst().point());
+        assertEquals(90, hanger.poseFor("Sword").yaw());
+        assertEquals(0.9, hanger.poseFor(null).scale());
+        assertEquals(0.7, hanger.poseFor("Longsword").scale());
+        assertEquals("Aetherhaven_Museum_Place_Steel", hanger.sound());
+        // A pack's own kind needs its block; states and statesByItem are block ids by name.
+        var peg = MuseumFixtureKinds.parse(new java.io.StringReader(
+            "{\"kind\": \"pack_peg\", \"block\": \"Pack_Peg\", \"show\": \"stage\", \"states\": {\"full\": \"Pack_Peg_Full\"}, \"statesByItem\": {\"Pack_Hide\": \"Pack_Peg_Hide\"}}"), "test");
+        assertNotNull(peg);
+        assertTrue(peg.valid());
+        assertEquals(List.of("Pack_Peg", "Pack_Peg_Full", "Pack_Peg_Hide"), peg.blocks());
+        assertEquals(1, peg.seats().size());
+        // Left out: a newer schema, a way that is not one of the eight, a new kind without a block, not an object.
+        assertNull(MuseumFixtureKinds.parse(new java.io.StringReader("{\"schema\": 2, \"kind\": \"pack_peg\", \"block\": \"Pack_Peg\"}"), "test"));
+        assertNull(MuseumFixtureKinds.parse(new java.io.StringReader("{\"kind\": \"pack_peg\", \"block\": \"Pack_Peg\", \"show\": \"hologram\"}"), "test"));
+        assertNull(MuseumFixtureKinds.parse(new java.io.StringReader("{\"kind\": \"pack_peg\"}"), "test"));
+        assertNull(MuseumFixtureKinds.parse(new java.io.StringReader("[]"), "test"));
+    }
+
+    @Test
+    void aResidentBoardInksByQuartersAndIsAllInkedOnlyWhenTheHabitatIsFull() {
+        assertEquals(0, com.hexvane.aetherhaven.museum.show.ShowStage.boardStep(0, 8));
+        assertEquals(1, com.hexvane.aetherhaven.museum.show.ShowStage.boardStep(1, 8));
+        assertEquals(2, com.hexvane.aetherhaven.museum.show.ShowStage.boardStep(4, 8));
+        assertEquals(3, com.hexvane.aetherhaven.museum.show.ShowStage.boardStep(7, 8));
+        assertEquals(4, com.hexvane.aetherhaven.museum.show.ShowStage.boardStep(8, 8));
+        assertEquals(0, com.hexvane.aetherhaven.museum.show.ShowStage.boardStep(3, 0));
+    }
 }

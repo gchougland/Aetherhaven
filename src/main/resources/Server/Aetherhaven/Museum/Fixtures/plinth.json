@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "plinth",
+  "block": "Aetherhaven_Museum_Plinth",
+  "cells": [[0, 0, 0]],
+  "show": "item",
+  "seats": [{ "point": [0, 0.875, 0] }],
+  "pose": { "pitch": 0, "yaw": 0, "roll": 0, "scale": 0.6 }
+}

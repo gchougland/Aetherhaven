@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "kind": "shelf",
+  "block": "Aetherhaven_Museum_Trophy_Shelf",
+  "cells": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]],
+  "show": "item",
+  "seats": [{ "point": [0.5, 0.844, -0.31] }],
+  "pose": { "pitch": 0, "yaw": 0, "roll": 0, "scale": 0.6 }
+}
