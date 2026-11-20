@@ -123,6 +123,10 @@ public final class MuseumBlockUse {
             playerRef.sendMessage(Message.translation(LANG + "chat.needBuilding"));
             return;
         }
+        // m2-life (DESIGN 4.4): the kill switch and the stacks owed to this player are settled at the Door.
+        if (!MuseumInteriorLifecycle.atDoor(world, player, playerRef, town.getTownId())) {
+            return;
+        }
         MuseumInteriorService.enter(world, player, town.getTownId()).whenComplete((interior, error) -> {
             if (error != null) {
                 LOG.atWarning().withCause(error).log("Museum: %s could not enter the galleries", playerRef.getUsername());

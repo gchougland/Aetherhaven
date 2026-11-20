@@ -1,28 +1,34 @@
 {
+  "schema": 1,
   "id": "culinary",
   "order": 80,
+  "arm": "town",
   "nameLangKey": "aetherhaven_wings.wing.culinary.name",
   "descriptionLangKey": "aetherhaven_wings.wing.culinary.description",
   "iconItemId": "Food_Pie_Apple",
   "exhibits": [
-    { "itemId": "Food_Bread", "hintLangKey": "aetherhaven_wings.hint.culinary.bread" },
-    { "itemId": "Food_Cheese", "hintLangKey": "aetherhaven_wings.hint.culinary.cheese" },
-    { "itemId": "Food_Popcorn", "hintLangKey": "aetherhaven_wings.hint.culinary.popcorn" },
-    { "itemId": "Food_Vegetable_Cooked", "hintLangKey": "aetherhaven_wings.hint.culinary.roastVegetable" },
-    { "itemId": "Food_Wildmeat_Cooked", "hintLangKey": "aetherhaven_wings.hint.culinary.roastMeat" },
-    { "itemId": "Food_Kebab_Meat", "hintLangKey": "aetherhaven_wings.hint.culinary.kebabMeat" },
-    { "itemId": "Food_Kebab_Vegetable", "hintLangKey": "aetherhaven_wings.hint.culinary.kebabVegetable" },
-    { "itemId": "Food_Kebab_Mushroom", "hintLangKey": "aetherhaven_wings.hint.culinary.kebabMushroom" },
-    { "itemId": "Food_Salad_Berry", "hintLangKey": "aetherhaven_wings.hint.culinary.saladBerry" },
-    { "itemId": "Food_Salad_Mushroom", "hintLangKey": "aetherhaven_wings.hint.culinary.saladMushroom" },
-    { "itemId": "Food_Salad_Caesar", "hintLangKey": "aetherhaven_wings.hint.culinary.saladCaesar" },
-    { "itemId": "Food_Pie_Apple", "hintLangKey": "aetherhaven_wings.hint.culinary.pieApple" },
-    { "itemId": "Food_Pie_Pumpkin", "hintLangKey": "aetherhaven_wings.hint.culinary.piePumpkin" },
-    { "itemId": "Food_Pie_Meat", "hintLangKey": "aetherhaven_wings.hint.culinary.pieMeat" }
+    {"itemId": "Food_Bread", "nameLangKey": "server.items.Food_Bread.name", "hintLangKey": "aetherhaven_wings.hint.culinary.bread", "fixture": "larder_dresser"},
+    {"itemId": "Food_Cheese", "nameLangKey": "server.items.Food_Cheese.name", "hintLangKey": "aetherhaven_wings.hint.culinary.cheese", "fixture": "larder_dresser"},
+    {"itemId": "Food_Popcorn", "nameLangKey": "server.items.Food_Popcorn.name", "hintLangKey": "aetherhaven_wings.hint.culinary.popcorn", "fixture": "larder_dresser"},
+    {"itemId": "Food_Vegetable_Cooked", "nameLangKey": "server.items.Food_Vegetable_Cooked.name", "hintLangKey": "aetherhaven_wings.hint.culinary.roastVegetable", "fixture": "feast_setting"},
+    {"itemId": "Food_Wildmeat_Cooked", "nameLangKey": "server.items.Food_Wildmeat_Cooked.name", "hintLangKey": "aetherhaven_wings.hint.culinary.roastMeat", "fixture": "feast_setting"},
+    {"itemId": "Food_Kebab_Meat", "nameLangKey": "server.items.Food_Kebab_Meat.name", "hintLangKey": "aetherhaven_wings.hint.culinary.kebabMeat", "fixture": "feast_setting"},
+    {"itemId": "Food_Kebab_Vegetable", "nameLangKey": "server.items.Food_Kebab_Vegetable.name", "hintLangKey": "aetherhaven_wings.hint.culinary.kebabVegetable", "fixture": "feast_setting"},
+    {"itemId": "Food_Kebab_Mushroom", "nameLangKey": "server.items.Food_Kebab_Mushroom.name", "hintLangKey": "aetherhaven_wings.hint.culinary.kebabMushroom", "fixture": "feast_setting"},
+    {"itemId": "Food_Salad_Berry", "nameLangKey": "server.items.Food_Salad_Berry.name", "hintLangKey": "aetherhaven_wings.hint.culinary.saladBerry", "fixture": "feast_setting"},
+    {"itemId": "Food_Salad_Mushroom", "nameLangKey": "server.items.Food_Salad_Mushroom.name", "hintLangKey": "aetherhaven_wings.hint.culinary.saladMushroom", "fixture": "feast_setting"},
+    {"itemId": "Food_Salad_Caesar", "nameLangKey": "server.items.Food_Salad_Caesar.name", "hintLangKey": "aetherhaven_wings.hint.culinary.saladCaesar", "fixture": "feast_setting"},
+    {"itemId": "Food_Pie_Apple", "nameLangKey": "server.items.Food_Pie_Apple.name", "hintLangKey": "aetherhaven_wings.hint.culinary.pieApple", "fixture": "feast_setting"},
+    {"itemId": "Food_Pie_Pumpkin", "nameLangKey": "server.items.Food_Pie_Pumpkin.name", "hintLangKey": "aetherhaven_wings.hint.culinary.piePumpkin", "fixture": "feast_setting"},
+    {"itemId": "Food_Pie_Meat", "nameLangKey": "server.items.Food_Pie_Meat.name", "hintLangKey": "aetherhaven_wings.hint.culinary.pieMeat", "fixture": "feast_setting"},
+    {"itemId": "Food_Kebab_Fruit", "nameLangKey": "server.items.Food_Kebab_Fruit.name", "hintLangKey": "aetherhaven_museum.hint.culinary.kebabFruit", "fixture": "feast_setting"},
+    {"itemId": "Food_Fish_Grilled", "nameLangKey": "server.items.Food_Fish_Grilled.name", "hintLangKey": "aetherhaven_museum.hint.culinary.fishGrilled", "fixture": "feast_setting"},
+    {"itemId": "Food_Candy_Cane", "nameLangKey": "server.items.Food_Candy_Cane.name", "hintLangKey": "aetherhaven_museum.hint.culinary.candyCane", "fixture": "larder_dresser"}
   ],
   "rewards": [
-    { "atCount": 4, "goldCoins": 10, "curatorReputation": 2 },
-    { "atCount": 8, "goldCoins": 25, "curatorReputation": 3, "items": [ { "itemId": "Ingredient_Spices", "count": 5 } ] },
-    { "atCount": 14, "goldCoins": 60, "curatorReputation": 5, "items": [ { "itemId": "Ingredient_Spices", "count": 10 } ] }
+    {"atCount": 4, "goldCoins": 10, "curatorReputation": 2},
+    {"atCount": 8, "goldCoins": 25, "curatorReputation": 3, "items": [{"itemId": "Ingredient_Spices", "count": 5}]},
+    {"atCount": 14, "goldCoins": 60, "curatorReputation": 5, "items": [{"itemId": "Ingredient_Spices", "count": 10}]},
+    {"atCount": 17, "goldCoins": 85, "curatorReputation": 8}
   ]
 }

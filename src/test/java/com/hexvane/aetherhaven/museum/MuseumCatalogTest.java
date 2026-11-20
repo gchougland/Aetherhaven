@@ -38,13 +38,13 @@ class MuseumCatalogTest {
     }
 
     @Test
-    void theFourWingsLoadInOrderWithTenToFourteenExhibitsEach() {
+    void theFourWingsLoadInOrderWithAtLeastTenExhibitsEach() {
         var catalog = shipped();
         var own = catalog.wings().stream().filter(wing -> OWN.containsKey(wing.id())).toList();
         assertEquals(List.of("minerals", "flora", "bestiary", "treasures"), own.stream().map(MuseumWing::id).toList());
         for (var wing : own) {
             assertEquals(OWN.get(wing.id()), wing.order(), wing.id());
-            assertTrue(wing.exhibits().size() >= 10 && wing.exhibits().size() <= 14, wing.id() + " shows " + wing.exhibits().size());
+            assertTrue(wing.exhibits().size() >= 10, wing.id() + " shows " + wing.exhibits().size());
             assertTrue(wing.has(wing.iconItemId()) || !wing.iconItemId().isEmpty(), wing.id() + " has no icon");
         }
         assertEquals(catalog.wings().stream().mapToInt(wing -> wing.exhibits().size()).sum(), catalog.totalExhibits());
@@ -150,7 +150,8 @@ class MuseumCatalogTest {
         for (var wing : shipped().wings()) {
             if (!OWN.containsKey(wing.id())) continue;
             for (var exhibit : wing.exhibits())
-                if (!items.obtainable(exhibit.itemId()) && !GRANTED_BY_CODE.contains(exhibit.itemId())) unobtainable.add(wing.id() + ":" + exhibit.itemId());
+                if (!items.obtainable(exhibit.itemId()) && !GRANTED_BY_CODE.contains(exhibit.itemId())
+                    && !MuseumSourcesOutsideTheIndex.REASONS.containsKey(exhibit.itemId())) unobtainable.add(wing.id() + ":" + exhibit.itemId());
         }
         assertTrue(unobtainable.isEmpty(), "No recipe, drop, gathering, trader, shop or production gives " + unobtainable);
     }

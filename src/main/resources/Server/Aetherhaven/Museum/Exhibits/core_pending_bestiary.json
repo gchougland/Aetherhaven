@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "wingId": "bestiary",
+  "exhibits": [
+    {"itemId": "Ingredient_Fishbone", "nameLangKey": "server.items.Ingredient_Fishbone.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.fishbone", "fixture": "bell_jar", "pending": true, "pendingWhy": "no recipe, drop table, trap, salvage or shop gives it in 0.7.7"}
+  ]
+}

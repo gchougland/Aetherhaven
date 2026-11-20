@@ -63,6 +63,19 @@ public final class MuseumInteriorLifecycle {
 
     private MuseumInteriorLifecycle() {}
 
+    /**
+     * HOME world thread: a player used this town's Door (or its command twin) from the town and is about to be sent
+     * into the galleries; {@code MuseumBlockUse.door} (m2-mounts) calls this right before
+     * {@code MuseumInteriorService.enter}. m2-life (DESIGN 4.4): the kill switch ({@code MuseumSettings.interiorEnabled()}
+     * false: tell the player the galleries are closed for works and return false, so nothing is opened or built) and
+     * handing over {@code TownMuseum.owed} stacks ({@code MuseumStacks.decode}) go here. B0: lets everyone in.
+     *
+     * @return true to let the player in
+     */
+    public static boolean atDoor(@Nonnull World home, @Nonnull Ref<EntityStore> player, @Nonnull PlayerRef playerRef, @Nonnull UUID townId) {
+        return true;
+    }
+
     /** Plugin setup, called at the end of {@link MuseumBootstrap#register}. */
     static void register(@Nonnull AetherhavenPlugin core, @Nonnull JavaPlugin host) {
         AetherhavenTestCommand.addFeatureCheck(new MuseumLifecycleCheck());

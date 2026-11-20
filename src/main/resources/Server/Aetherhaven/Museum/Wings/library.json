@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "library",
+  "order": 140,
+  "arm": "town",
+  "nameLangKey": "aetherhaven_museum.wing.library.name",
+  "descriptionLangKey": "aetherhaven_museum.wing.library.description",
+  "iconItemId": "Lore_Note_Enkindled_Journal_Rite",
+  "exhibits": [
+    {"itemId": "Lore_Note_Enkindled_Journal_Rite", "nameLangKey": "server.items.Lore_Note_Enkindled_Journal_Rite.name", "hintLangKey": "aetherhaven_museum.hint.library.enkindledJournalRite", "set": "enkindled", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Enkindled_Journal_Vermin", "nameLangKey": "server.items.Lore_Note_Enkindled_Journal_Vermin.name", "hintLangKey": "aetherhaven_museum.hint.library.enkindledJournalVermin", "set": "enkindled", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Enkindled_Ledger_Trade", "nameLangKey": "server.items.Lore_Note_Enkindled_Ledger_Trade.name", "hintLangKey": "aetherhaven_museum.hint.library.enkindledLedgerTrade", "set": "enkindled", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Enkindled_Letter_Workshops", "nameLangKey": "server.items.Lore_Note_Enkindled_Letter_Workshops.name", "hintLangKey": "aetherhaven_museum.hint.library.enkindledLetterWorkshops", "set": "enkindled", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Goblin_Feastmaster_Menu", "nameLangKey": "server.items.Lore_Note_Goblin_Feastmaster_Menu.name", "hintLangKey": "aetherhaven_museum.hint.library.goblinFeastmasterMenu", "set": "goblin", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Goblin_Why_Purple", "nameLangKey": "server.items.Lore_Note_Goblin_Why_Purple.name", "hintLangKey": "aetherhaven_museum.hint.library.goblinWhyPurple", "set": "goblin", "fixture": "series_shelf"}
+  ],
+  "sets": [
+    {"id": "enkindled", "nameLangKey": "aetherhaven_museum.set.library.enkindled", "reward": {"goldCoins": 10, "curatorReputation": 3}},
+    {"id": "goblin", "nameLangKey": "aetherhaven_museum.set.library.goblin", "reward": {"goldCoins": 10, "curatorReputation": 3}}
+  ],
+  "rewards": [
+    {"atCount": 1, "goldCoins": 20, "curatorReputation": 3},
+    {"atCount": 3, "goldCoins": 50, "curatorReputation": 5},
+    {"atCount": 6, "goldCoins": 150, "curatorReputation": 10}
+  ]
+}

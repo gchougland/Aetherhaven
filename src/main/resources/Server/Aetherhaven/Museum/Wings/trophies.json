@@ -1,22 +1,31 @@
 {
+  "schema": 1,
   "id": "trophies",
   "order": 70,
+  "arm": "town",
   "nameLangKey": "aetherhaven_trophies.museum.wing.name",
   "descriptionLangKey": "aetherhaven_trophies.museum.wing.description",
   "iconItemId": "Aetherhaven_Trophy_Market",
   "exhibits": [
-    { "itemId": "Aetherhaven_Trophy_Carnival", "hintLangKey": "aetherhaven_trophies.museum.hint.carnival" },
-    { "itemId": "Aetherhaven_Trophy_Hallows_Eve", "hintLangKey": "aetherhaven_trophies.museum.hint.hallowsEve" },
-    { "itemId": "Aetherhaven_Trophy_Market", "hintLangKey": "aetherhaven_trophies.museum.hint.market" },
-    { "itemId": "Aetherhaven_Trophy_New_Life", "hintLangKey": "aetherhaven_trophies.museum.hint.newLife" },
-    { "itemId": "Aetherhaven_Trophy_Pig_Race", "hintLangKey": "aetherhaven_trophies.museum.hint.pigRace" },
-    { "itemId": "Aetherhaven_Trophy_Snowball", "hintLangKey": "aetherhaven_trophies.museum.hint.snowball" },
-    { "itemId": "Aetherhaven_Trophy_Tree_Climbing", "hintLangKey": "aetherhaven_trophies.museum.hint.treeClimbing" },
-    { "itemId": "Aetherhaven_Trophy_Wintertide", "hintLangKey": "aetherhaven_trophies.museum.hint.wintertide" }
+    {"itemId": "Aetherhaven_Trophy_Carnival", "nameLangKey": "aetherhaven_trophies.items.Aetherhaven_Trophy_Carnival.name", "hintLangKey": "aetherhaven_trophies.museum.hint.carnival", "set": "summer", "fixture": "prize_table"},
+    {"itemId": "Aetherhaven_Trophy_Hallows_Eve", "nameLangKey": "aetherhaven_trophies.items.Aetherhaven_Trophy_Hallows_Eve.name", "hintLangKey": "aetherhaven_trophies.museum.hint.hallowsEve", "set": "autumn", "fixture": "prize_table"},
+    {"itemId": "Aetherhaven_Trophy_Market", "nameLangKey": "aetherhaven_trophies.items.Aetherhaven_Trophy_Market.name", "hintLangKey": "aetherhaven_trophies.museum.hint.market", "set": "autumn", "fixture": "prize_table"},
+    {"itemId": "Aetherhaven_Trophy_New_Life", "nameLangKey": "aetherhaven_trophies.items.Aetherhaven_Trophy_New_Life.name", "hintLangKey": "aetherhaven_trophies.museum.hint.newLife", "set": "spring", "fixture": "prize_table"},
+    {"itemId": "Aetherhaven_Trophy_Pig_Race", "nameLangKey": "aetherhaven_trophies.items.Aetherhaven_Trophy_Pig_Race.name", "hintLangKey": "aetherhaven_trophies.museum.hint.pigRace", "set": "spring", "fixture": "prize_table"},
+    {"itemId": "Aetherhaven_Trophy_Snowball", "nameLangKey": "aetherhaven_trophies.items.Aetherhaven_Trophy_Snowball.name", "hintLangKey": "aetherhaven_trophies.museum.hint.snowball", "set": "winter", "fixture": "prize_table"},
+    {"itemId": "Aetherhaven_Trophy_Tree_Climbing", "nameLangKey": "aetherhaven_trophies.items.Aetherhaven_Trophy_Tree_Climbing.name", "hintLangKey": "aetherhaven_trophies.museum.hint.treeClimbing", "set": "summer", "fixture": "prize_table"},
+    {"itemId": "Aetherhaven_Trophy_Wintertide", "nameLangKey": "aetherhaven_trophies.items.Aetherhaven_Trophy_Wintertide.name", "hintLangKey": "aetherhaven_trophies.museum.hint.wintertide", "set": "winter", "fixture": "prize_table"}
+  ],
+  "sets": [
+    {"id": "summer", "nameLangKey": "aetherhaven_museum.set.trophies.summer", "reward": {"goldCoins": 10, "curatorReputation": 3}},
+    {"id": "autumn", "nameLangKey": "aetherhaven_museum.set.trophies.autumn", "reward": {"goldCoins": 10, "curatorReputation": 3}},
+    {"id": "spring", "nameLangKey": "aetherhaven_museum.set.trophies.spring", "reward": {"goldCoins": 10, "curatorReputation": 3}},
+    {"id": "winter", "nameLangKey": "aetherhaven_museum.set.trophies.winter", "reward": {"goldCoins": 10, "curatorReputation": 3}},
+    {"id": "harvest", "nameLangKey": "aetherhaven_museum.set.trophies.harvest", "reward": {"goldCoins": 10, "curatorReputation": 3}}
   ],
   "rewards": [
-    { "atCount": 2, "goldCoins": 25, "curatorReputation": 5 },
-    { "atCount": 4, "goldCoins": 50, "curatorReputation": 5, "items": [ { "itemId": "Rock_Gem_Topaz", "count": 5 } ] },
-    { "atCount": 8, "goldCoins": 250, "curatorReputation": 15, "items": [ { "itemId": "Rock_Gem_Diamond", "count": 5 } ] }
+    {"atCount": 2, "goldCoins": 25, "curatorReputation": 5},
+    {"atCount": 4, "goldCoins": 50, "curatorReputation": 5, "items": [{"itemId": "Rock_Gem_Topaz", "count": 5}]},
+    {"atCount": 8, "goldCoins": 250, "curatorReputation": 15, "items": [{"itemId": "Rock_Gem_Diamond", "count": 5}]}
   ]
 }

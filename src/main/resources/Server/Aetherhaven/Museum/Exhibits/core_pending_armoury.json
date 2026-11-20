@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "wingId": "armoury",
+  "exhibits": [
+    {"itemId": "Armor_Bronze_Head", "nameLangKey": "server.items.Armor_Bronze_Head.name", "hintLangKey": "aetherhaven_museum.hint.armoury.bronzeHead", "set": "bronze", "fixture": "figure_dais", "pending": true, "pendingWhy": "its only recipe asks for a bench with the id TODO, which no block in 0.7.7 has, and no drop table, trader or salvage gives it"},
+    {"itemId": "Armor_Bronze_Chest", "nameLangKey": "server.items.Armor_Bronze_Chest.name", "hintLangKey": "aetherhaven_museum.hint.armoury.bronzeChest", "set": "bronze", "fixture": "figure_dais", "pending": true, "pendingWhy": "its only recipe asks for a bench with the id TODO, which no block in 0.7.7 has, and no drop table, trader or salvage gives it"},
+    {"itemId": "Armor_Bronze_Hands", "nameLangKey": "server.items.Armor_Bronze_Hands.name", "hintLangKey": "aetherhaven_museum.hint.armoury.bronzeHands", "set": "bronze", "fixture": "figure_dais", "pending": true, "pendingWhy": "its only recipe asks for a bench with the id TODO, which no block in 0.7.7 has, and no drop table, trader or salvage gives it"},
+    {"itemId": "Armor_Bronze_Legs", "nameLangKey": "server.items.Armor_Bronze_Legs.name", "hintLangKey": "aetherhaven_museum.hint.armoury.bronzeLegs", "set": "bronze", "fixture": "figure_dais", "pending": true, "pendingWhy": "its only recipe asks for a bench with the id TODO, which no block in 0.7.7 has, and no drop table, trader or salvage gives it"},
+    {"itemId": "Armor_Bronze_Ornate_Head", "nameLangKey": "server.items.Armor_Bronze_Ornate_Head.name", "hintLangKey": "aetherhaven_museum.hint.armoury.bronzeOrnateHead", "set": "bronze_ornate", "fixture": "figure_dais", "pending": true, "pendingWhy": "its only recipe asks for a bench with the id TODO, which no block in 0.7.7 has, and no drop table, trader or salvage gives it"},
+    {"itemId": "Armor_Bronze_Ornate_Chest", "nameLangKey": "server.items.Armor_Bronze_Ornate_Chest.name", "hintLangKey": "aetherhaven_museum.hint.armoury.bronzeOrnateChest", "set": "bronze_ornate", "fixture": "figure_dais", "pending": true, "pendingWhy": "its only recipe asks for a bench with the id TODO, which no block in 0.7.7 has, and no drop table, trader or salvage gives it"},
+    {"itemId": "Armor_Bronze_Ornate_Hands", "nameLangKey": "server.items.Armor_Bronze_Ornate_Hands.name", "hintLangKey": "aetherhaven_museum.hint.armoury.bronzeOrnateHands", "set": "bronze_ornate", "fixture": "figure_dais", "pending": true, "pendingWhy": "its only recipe asks for a bench with the id TODO, which no block in 0.7.7 has, and no drop table, trader or salvage gives it"}
+  ]
+}

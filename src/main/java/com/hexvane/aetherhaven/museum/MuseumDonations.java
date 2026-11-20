@@ -530,6 +530,20 @@ public final class MuseumDonations {
             .param("date", AetherhavenCalendar.formatDateFromEpochDay(donation.day()));
     }
 
+    /**
+     * Takes the two-player reservation of DESIGN 4.4 ({@code MuseumSeat.reservationKey}, {@code townId:wing:itemId}) on
+     * the town thread. True when it was free and is now held; the caller must {@link #release(String)} it. A placing
+     * and a take-back (m2-extras) share these keys, so the two can never cross on one exhibit.
+     */
+    public static boolean reserve(@Nonnull String reservationKey) {
+        return PENDING.add(reservationKey);
+    }
+
+    /** Gives back a reservation taken with {@link #reserve}. */
+    public static void release(@Nonnull String reservationKey) {
+        PENDING.remove(reservationKey);
+    }
+
     private static void release(UUID townId, List<Choice> reserved) {
         for (Choice choice : reserved) {
             PENDING.remove(pendingKey(townId, choice.slot()));

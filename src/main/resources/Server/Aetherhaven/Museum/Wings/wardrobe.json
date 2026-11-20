@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "wardrobe",
+  "order": 130,
+  "arm": "arms",
+  "nameLangKey": "aetherhaven_museum.wing.wardrobe.name",
+  "descriptionLangKey": "aetherhaven_museum.wing.wardrobe.description",
+  "iconItemId": "Ingredient_Bolt_Silk",
+  "exhibits": [
+    {"itemId": "Ingredient_Bolt_Wool", "nameLangKey": "server.items.Ingredient_Bolt_Wool.name", "hintLangKey": "aetherhaven_museum.hint.wardrobe.boltWool", "set": "bolts", "fixture": "bolt_rack"},
+    {"itemId": "Ingredient_Bolt_Linen", "nameLangKey": "server.items.Ingredient_Bolt_Linen.name", "hintLangKey": "aetherhaven_museum.hint.wardrobe.boltLinen", "set": "bolts", "fixture": "bolt_rack"},
+    {"itemId": "Ingredient_Bolt_Cotton", "nameLangKey": "server.items.Ingredient_Bolt_Cotton.name", "hintLangKey": "aetherhaven_museum.hint.wardrobe.boltCotton", "set": "bolts", "fixture": "bolt_rack"},
+    {"itemId": "Ingredient_Bolt_Silk", "nameLangKey": "server.items.Ingredient_Bolt_Silk.name", "hintLangKey": "aetherhaven_museum.hint.wardrobe.boltSilk", "set": "bolts", "fixture": "bolt_rack"},
+    {"itemId": "Ingredient_Bolt_Cindercloth", "nameLangKey": "server.items.Ingredient_Bolt_Cindercloth.name", "hintLangKey": "aetherhaven_museum.hint.wardrobe.boltCindercloth", "set": "bolts", "fixture": "bolt_rack"}
+  ],
+  "sets": [
+    {"id": "bolts", "nameLangKey": "aetherhaven_museum.set.wardrobe.bolts", "reward": {"goldCoins": 10, "curatorReputation": 3}}
+  ],
+  "rewards": [
+    {"atCount": 1, "goldCoins": 20, "curatorReputation": 3},
+    {"atCount": 2, "goldCoins": 50, "curatorReputation": 5},
+    {"atCount": 5, "goldCoins": 150, "curatorReputation": 10}
+  ]
+}

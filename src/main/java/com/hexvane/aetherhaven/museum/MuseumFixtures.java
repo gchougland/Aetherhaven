@@ -75,6 +75,59 @@ public final class MuseumFixtures {
 
     private MuseumFixtures() {}
 
+    // ------------------------------------------------------------------ Museum 2 seams (B0, review). OWNER: m2-setpieces.
+
+    /** {@code Server/Aetherhaven/Museum/SetPieces} in the jar and in every pack. */
+    public static final String SET_PIECES_PATH = "Server/Aetherhaven/Museum/SetPieces";
+    private static volatile List<MuseumSetPiece> setPieces = List.of();
+
+    /**
+     * Reads every {@code SetPieces/*.json} of the jar and every pack into {@link MuseumSetPiece} records (DESIGN 4.1:
+     * {@code schema}, one log line per file left out). Called from {@code MuseumBootstrap.reloadCatalogs} BEFORE
+     * {@code MuseumPlanGenerator.reload}, which puts the pieces of placed rooms into {@code Plan.setPieces}. B0: reads
+     * nothing.
+     */
+    public static void reload(@Nonnull ClassLoader loader) {}
+
+    /** Every set piece as last read, in file order. Never null. m2-plan reads it when it generates a plan. */
+    @Nonnull
+    public static List<MuseumSetPiece> setPieces() {
+        return setPieces;
+    }
+
+    /**
+     * What one {@link #settle} changed in the live record.
+     *
+     * @param raised        set piece id to its new highest stage (only pieces whose stored stage rose)
+     * @param setsCompleted {@code wing:setId} of every set that became complete now and was marked paid now; the caller
+     *                      pays each set's {@code SetReward} to the donor through its own reward path
+     */
+    public record Settled(@Nonnull java.util.Map<String, Integer> raised, @Nonnull List<String> setsCompleted) {
+        public static final Settled NONE = new Settled(java.util.Map.of(), List.of());
+
+        public Settled {
+            raised = java.util.Map.copyOf(raised);
+            setsCompleted = List.copyOf(setsCompleted);
+        }
+    }
+
+    /**
+     * HOME world thread, on the LIVE record. Brings the record's sticky state up to the collection: raises every sticky
+     * set piece's stage ({@code TownMuseum.raiseStage}, never lowers; on an old save this is where the fossil gets its
+     * high-water of DESIGN 4.4), marks newly complete sets paid ({@code WingState.markSetPaid}) and posts
+     * {@code CuriosityEvents.MUSEUM_COUNT_STEP} and {@code MUSEUM_SET_COMPLETED}. It never touches a world.
+     *
+     * <p>Callers, each right BEFORE it takes {@code TownMuseum.snapshot()} for {@code MuseumShows.reconcile}: m2-plan
+     * ({@code MuseumInteriorService}, every open and wake, {@code donor} null) and m2-mounts ({@code MuseumDonations},
+     * after a placing is recorded, with the donor). The caller saves the town afterwards. B0: changes nothing.
+     */
+    @Nonnull
+    public static Settled settle(
+        @Nonnull UUID townId, @Nonnull TownMuseum live, @Nonnull MuseumPlanGenerator.Plan plan, @Nullable UUID donor
+    ) {
+        return Settled.NONE;
+    }
+
     /** A banner by a wing's doorway, read from the wing module's prefab: its origin cell and turn. */
     public record Banner(@Nonnull String wingId, int x, int y, int z, int rotation) {}
 

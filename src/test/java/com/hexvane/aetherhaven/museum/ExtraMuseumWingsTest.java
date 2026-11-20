@@ -26,6 +26,8 @@ class ExtraMuseumWingsTest {
     private static final Path WINGS = Path.of("src/main/resources/Server/Aetherhaven/Museum/Wings");
     private static final Path LANG = Path.of("src/main/resources/Server/Languages/en-US/aetherhaven_wings.lang");
     private static final String BUNDLE = "aetherhaven_wings.";
+    /** Museum 2 added exhibits to these wings; their hints live in the Museum's own bundle. */
+    private static final String MUSEUM_BUNDLE = "aetherhaven_museum.";
     private static final Map<String, Integer> OURS = Map.of("culinary", 80, "angler", 90, "smithing", 100);
 
     private static JsonObject read(Path file) throws IOException {
@@ -89,12 +91,13 @@ class ExtraMuseumWingsTest {
             assertTrue(text(wing, "nameLangKey").startsWith(BUNDLE), id);
             assertTrue(text(wing, "descriptionLangKey").startsWith(BUNDLE), id);
             var exhibits = wing.getAsJsonArray("exhibits");
-            assertTrue(exhibits.size() >= 10 && exhibits.size() <= 14, id + " shows " + exhibits.size());
+            assertTrue(exhibits.size() >= 14, id + " shows " + exhibits.size());
             var seen = new HashSet<String>();
             for (var element : exhibits) {
                 var exhibit = element.getAsJsonObject();
                 assertTrue(seen.add(text(exhibit, "itemId")), id + " lists " + exhibit + " twice");
-                assertTrue(text(exhibit, "hintLangKey").startsWith(BUNDLE), id + " " + exhibit);
+                String hint = text(exhibit, "hintLangKey");
+                assertTrue(hint.startsWith(BUNDLE) || hint.startsWith(MUSEUM_BUNDLE), id + " " + exhibit);
             }
             assertTrue(seen.contains(text(wing, "iconItemId")), id + " icon is not one of its exhibits");
         }
@@ -158,6 +161,7 @@ class ExtraMuseumWingsTest {
             assertTrue(keys.contains(text(wing, "descriptionLangKey")), text(wing, "descriptionLangKey"));
             for (var element : wing.getAsJsonArray("exhibits")) {
                 String key = text(element.getAsJsonObject(), "hintLangKey");
+                if (!key.startsWith(BUNDLE)) continue; // a Museum 2 exhibit: MuseumCatalogTest checks its text
                 assertTrue(keys.contains(key), key);
                 hints++;
             }
@@ -178,7 +182,7 @@ class ExtraMuseumWingsTest {
             for (String item : allItemIds(entry.getValue())) if (!items.exists(item)) missing.add(entry.getKey() + ":" + item);
             for (var element : entry.getValue().getAsJsonArray("exhibits")) {
                 String item = text(element.getAsJsonObject(), "itemId");
-                if (items.exists(item) && !items.obtainable(item)) unobtainable.add(entry.getKey() + ":" + item);
+                if (items.exists(item) && !items.obtainable(item) && !MuseumSourcesOutsideTheIndex.REASONS.containsKey(item)) unobtainable.add(entry.getKey() + ":" + item);
             }
         }
         assertTrue(missing.isEmpty(), "Not items in the game: " + missing);

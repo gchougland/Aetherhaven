@@ -1,27 +1,29 @@
 {
+  "schema": 1,
   "id": "treasures",
   "order": 60,
+  "arm": "town",
   "nameLangKey": "aetherhaven_museum.wing.treasures.name",
   "descriptionLangKey": "aetherhaven_museum.wing.treasures.description",
   "iconItemId": "Aetherhaven_Gold_Coin",
   "exhibits": [
-    { "itemId": "Aetherhaven_Gold_Coin", "hintLangKey": "aetherhaven_museum.hint.treasures.goldCoin" },
-    { "itemId": "Aetherhaven_Calendar", "hintLangKey": "aetherhaven_museum.hint.treasures.calendar" },
-    { "itemId": "Aetherhaven_Scarecrow", "hintLangKey": "aetherhaven_museum.hint.treasures.scarecrow" },
-    { "itemId": "Aetherhaven_Hunt_Beacon", "hintLangKey": "aetherhaven_museum.hint.treasures.huntBeacon" },
-    { "itemId": "Aetherhaven_Rootstone", "hintLangKey": "aetherhaven_museum.hint.treasures.rootstone" },
-    { "itemId": "Aetherhaven_Festival_Firework", "hintLangKey": "aetherhaven_museum.hint.treasures.firework" },
-    { "itemId": "Aetherhaven_Festival_Ticket_Spring", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketSpring" },
-    { "itemId": "Aetherhaven_Festival_Ticket_Summer", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketSummer" },
-    { "itemId": "Aetherhaven_Festival_Ticket_Autumn", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketAutumn" },
-    { "itemId": "Aetherhaven_Festival_Ticket_Winter", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketWinter" },
-    { "itemId": "Aetherhaven_Snowball", "hintLangKey": "aetherhaven_museum.hint.treasures.snowball" },
-    { "itemId": "Aetherhaven_Spooky_Candy", "hintLangKey": "aetherhaven_museum.hint.treasures.spookyCandy" },
-    { "itemId": "Aetherhaven_Corin_Plushie", "hintLangKey": "aetherhaven_museum.hint.treasures.corinPlushie" }
+    {"itemId": "Aetherhaven_Gold_Coin", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Gold_Coin.name", "hintLangKey": "aetherhaven_museum.hint.treasures.goldCoin", "fixture": "founders_desk"},
+    {"itemId": "Aetherhaven_Calendar", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Calendar.name", "hintLangKey": "aetherhaven_museum.hint.treasures.calendar", "fixture": "founders_desk"},
+    {"itemId": "Aetherhaven_Scarecrow", "nameLangKey": "aetherhaven_fields.items.scarecrow.name", "hintLangKey": "aetherhaven_museum.hint.treasures.scarecrow", "fixture": "floor_roundel"},
+    {"itemId": "Aetherhaven_Hunt_Beacon", "nameLangKey": "aetherhaven_monster_hunter.item.Beacon.name", "hintLangKey": "aetherhaven_museum.hint.treasures.huntBeacon", "fixture": "floor_roundel"},
+    {"itemId": "Aetherhaven_Rootstone", "nameLangKey": "aetherhaven_grove.items.rootstone.name", "hintLangKey": "aetherhaven_museum.hint.treasures.rootstone", "fixture": "floor_roundel"},
+    {"itemId": "Aetherhaven_Festival_Firework", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Festival_Firework.name", "hintLangKey": "aetherhaven_museum.hint.treasures.firework", "fixture": "keepsake_mantel"},
+    {"itemId": "Aetherhaven_Festival_Ticket_Spring", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Festival_Ticket_Spring.name", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketSpring", "fixture": "keepsake_mantel"},
+    {"itemId": "Aetherhaven_Festival_Ticket_Summer", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Festival_Ticket_Summer.name", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketSummer", "fixture": "keepsake_mantel"},
+    {"itemId": "Aetherhaven_Festival_Ticket_Autumn", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Festival_Ticket_Autumn.name", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketAutumn", "fixture": "keepsake_mantel"},
+    {"itemId": "Aetherhaven_Festival_Ticket_Winter", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Festival_Ticket_Winter.name", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketWinter", "fixture": "keepsake_mantel"},
+    {"itemId": "Aetherhaven_Snowball", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Snowball.name", "hintLangKey": "aetherhaven_museum.hint.treasures.snowball", "fixture": "keepsake_mantel"},
+    {"itemId": "Aetherhaven_Spooky_Candy", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Spooky_Candy.name", "hintLangKey": "aetherhaven_museum.hint.treasures.spookyCandy", "fixture": "keepsake_mantel"},
+    {"itemId": "Aetherhaven_Corin_Plushie", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Corin_Plushie.name", "hintLangKey": "aetherhaven_museum.hint.treasures.corinPlushie", "fixture": "founders_desk"}
   ],
   "rewards": [
-    { "atCount": 4, "goldCoins": 20, "curatorReputation": 2 },
-    { "atCount": 8, "goldCoins": 40, "curatorReputation": 3, "items": [ { "itemId": "Aetherhaven_Festival_Firework", "count": 5 } ] },
-    { "atCount": 13, "goldCoins": 100, "curatorReputation": 5, "items": [ { "itemId": "Aetherhaven_Festival_Firework", "count": 10 } ] }
+    {"atCount": 4, "goldCoins": 20, "curatorReputation": 2},
+    {"atCount": 8, "goldCoins": 40, "curatorReputation": 3, "items": [{"itemId": "Aetherhaven_Festival_Firework", "count": 5}]},
+    {"atCount": 13, "goldCoins": 100, "curatorReputation": 5, "items": [{"itemId": "Aetherhaven_Festival_Firework", "count": 10}]}
   ]
 }

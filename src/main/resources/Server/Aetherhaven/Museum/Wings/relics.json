@@ -1,27 +1,29 @@
 {
+  "schema": 1,
   "id": "relics",
   "order": 40,
+  "arm": "arms",
   "nameLangKey": "aetherhaven_archaeology.museum.wing.name",
   "descriptionLangKey": "aetherhaven_archaeology.museum.wing.description",
   "iconItemId": "Aetherhaven_Artifact_Sunstone_Idol",
   "exhibits": [
-    { "itemId": "Aetherhaven_Artifact_Kweebec_Seed_Urn", "hintLangKey": "aetherhaven_archaeology.museum.hint.kweebecSeedUrn" },
-    { "itemId": "Aetherhaven_Artifact_Kweebec_Elder_Carving", "hintLangKey": "aetherhaven_archaeology.museum.hint.kweebecElderCarving" },
-    { "itemId": "Aetherhaven_Artifact_Trork_War_Tally", "hintLangKey": "aetherhaven_archaeology.museum.hint.trorkWarTally" },
-    { "itemId": "Aetherhaven_Artifact_Feran_Moon_Mask", "hintLangKey": "aetherhaven_archaeology.museum.hint.feranMoonMask" },
-    { "itemId": "Aetherhaven_Artifact_Tidecaller_Shell", "hintLangKey": "aetherhaven_archaeology.museum.hint.tidecallerShell" },
-    { "itemId": "Aetherhaven_Artifact_Scribes_Inkwell", "hintLangKey": "aetherhaven_archaeology.museum.hint.scribesInkwell" },
-    { "itemId": "Aetherhaven_Artifact_Lost_Charter", "hintLangKey": "aetherhaven_archaeology.museum.hint.lostCharter" },
-    { "itemId": "Aetherhaven_Artifact_Old_Road_Watcher", "hintLangKey": "aetherhaven_archaeology.museum.hint.oldRoadWatcher" },
-    { "itemId": "Aetherhaven_Artifact_Founders_Chart", "hintLangKey": "aetherhaven_archaeology.museum.hint.foundersChart" },
-    { "itemId": "Aetherhaven_Artifact_Petrified_Heartberry", "hintLangKey": "aetherhaven_archaeology.museum.hint.petrifiedHeartberry" },
-    { "itemId": "Aetherhaven_Artifact_Outlander_Hoard", "hintLangKey": "aetherhaven_archaeology.museum.hint.outlanderHoard" },
-    { "itemId": "Aetherhaven_Artifact_Sunstone_Idol", "hintLangKey": "aetherhaven_archaeology.museum.hint.sunstoneIdol" }
+    {"itemId": "Aetherhaven_Artifact_Kweebec_Seed_Urn", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Kweebec_Seed_Urn.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.kweebecSeedUrn", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Kweebec_Elder_Carving", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Kweebec_Elder_Carving.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.kweebecElderCarving", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Trork_War_Tally", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Trork_War_Tally.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.trorkWarTally", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Feran_Moon_Mask", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Feran_Moon_Mask.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.feranMoonMask", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Tidecaller_Shell", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Tidecaller_Shell.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.tidecallerShell", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Scribes_Inkwell", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Scribes_Inkwell.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.scribesInkwell", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Lost_Charter", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Lost_Charter.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.lostCharter", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Old_Road_Watcher", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Old_Road_Watcher.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.oldRoadWatcher", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Founders_Chart", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Founders_Chart.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.foundersChart", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Petrified_Heartberry", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Petrified_Heartberry.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.petrifiedHeartberry", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Outlander_Hoard", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Outlander_Hoard.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.outlanderHoard", "fixture": "find_square"},
+    {"itemId": "Aetherhaven_Artifact_Sunstone_Idol", "nameLangKey": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Sunstone_Idol.name", "hintLangKey": "aetherhaven_archaeology.museum.hint.sunstoneIdol", "fixture": "find_square"}
   ],
   "rewards": [
-    { "atCount": 3, "goldCoins": 25, "curatorReputation": 5, "items": [ { "itemId": "Ingredient_Bar_Iron", "count": 5 } ] },
-    { "atCount": 6, "goldCoins": 50, "curatorReputation": 5, "items": [ { "itemId": "Rock_Gem_Topaz", "count": 5 } ] },
-    { "atCount": 9, "goldCoins": 100, "curatorReputation": 10, "items": [ { "itemId": "Rock_Gem_Sapphire", "count": 5 } ] },
-    { "atCount": 12, "goldCoins": 250, "curatorReputation": 15, "items": [ { "itemId": "Rock_Gem_Diamond", "count": 5 } ] }
+    {"atCount": 3, "goldCoins": 25, "curatorReputation": 5, "items": [{"itemId": "Ingredient_Bar_Iron", "count": 5}]},
+    {"atCount": 6, "goldCoins": 50, "curatorReputation": 5, "items": [{"itemId": "Rock_Gem_Topaz", "count": 5}]},
+    {"atCount": 9, "goldCoins": 100, "curatorReputation": 10, "items": [{"itemId": "Rock_Gem_Sapphire", "count": 5}]},
+    {"atCount": 12, "goldCoins": 250, "curatorReputation": 15, "items": [{"itemId": "Rock_Gem_Diamond", "count": 5}]}
   ]
 }

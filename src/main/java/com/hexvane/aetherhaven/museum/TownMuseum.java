@@ -63,20 +63,129 @@ public final class TownMuseum {
         }
     }
 
+    // ------------------------------------------------------------------ Museum 2 (DESIGN 4.4), all null on old saves
+
+    /** SHA-256 over the modules and prefab cells the interior was last built from. Null before Museum 2. */
+    private String interiorSignature;
+    /** Sticky set piece id to the highest stage the town ever reached. A stage never goes down. */
+    private Map<String, Integer> stages;
+    /** Player uuid to the stacks (as MuseumStacks.encode writes them) the museum still owes that player. */
+    private Map<String, List<String>> owed;
+    /** Slot keys ({@code wing:itemId}) whose Wanted bonus was paid. Once per piece, for ever. */
+    private List<String> wantedPaid;
+
+    /**
+     * A deep copy for another thread. The record itself is read and written on the HOME world's thread only; the
+     * shows run on the interior's thread and get this (MuseumShow.Context.record).
+     */
+    @Nonnull
+    public TownMuseum snapshot() {
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        TownMuseum copy = gson.fromJson(gson.toJson(this), TownMuseum.class);
+        return copy == null ? new TownMuseum() : copy;
+    }
+
+    /** The signature of the plan the interior was last built from; empty when it never was. */
+    @Nonnull
+    public String builtInteriorSignature() {
+        return interiorSignature == null ? "" : interiorSignature;
+    }
+
+    public void markInteriorSignature(@Nonnull String signature) {
+        interiorSignature = signature;
+    }
+
+    /** The highest stage a sticky set piece ever reached in this town; 0 when it never changed. */
+    public int stage(@Nonnull String setPieceId) {
+        Integer stage = stages == null ? null : stages.get(setPieceId);
+        return stage == null ? 0 : Math.max(0, stage);
+    }
+
+    /** Whether any stage was ever stored for this set piece (the fossil's high-water on an old save is set once). */
+    public boolean hasStage(@Nonnull String setPieceId) {
+        return stages != null && stages.containsKey(setPieceId);
+    }
+
+    /** Raises a sticky set piece's stage. Never lowers it. Returns true when the stored stage changed. */
+    public boolean raiseStage(@Nonnull String setPieceId, int stage) {
+        if (stage < 0 || (hasStage(setPieceId) && stage <= stage(setPieceId))) {
+            return false;
+        }
+        if (stages == null) {
+            stages = new LinkedHashMap<>();
+        }
+        stages.put(setPieceId, stage);
+        return true;
+    }
+
+    /** Remembers a stack the museum owes a player who is not here to take it. */
+    public void owe(@Nonnull String playerUuid, @Nonnull String encodedStack) {
+        if (owed == null) {
+            owed = new LinkedHashMap<>();
+        }
+        owed.computeIfAbsent(playerUuid, key -> new ArrayList<>()).add(encodedStack);
+    }
+
+    /** Takes everything owed to a player out of the record: the caller must hand it over or owe it again. */
+    @Nonnull
+    public List<String> takeOwed(@Nonnull String playerUuid) {
+        List<String> stacks = owed == null ? null : owed.remove(playerUuid);
+        return stacks == null ? new ArrayList<>() : new ArrayList<>(stacks);
+    }
+
+    /** How many stacks are owed to a player. */
+    public int owedCount(@Nonnull String playerUuid) {
+        List<String> stacks = owed == null ? null : owed.get(playerUuid);
+        return stacks == null ? 0 : stacks.size();
+    }
+
+    public boolean wantedPaid(@Nonnull String slotKey) {
+        return wantedPaid != null && wantedPaid.contains(slotKey);
+    }
+
+    /** Marks a piece's Wanted bonus as paid. Returns false when it already was. */
+    public boolean markWantedPaid(@Nonnull String slotKey) {
+        if (wantedPaid(slotKey)) {
+            return false;
+        }
+        if (wantedPaid == null) {
+            wantedPaid = new ArrayList<>();
+        }
+        wantedPaid.add(slotKey);
+        return true;
+    }
+
     /** Who gave an exhibit and when. The day is a game epoch day, which is negative in year one. */
     public static final class Donation {
         private String donor;
         private String donorUuid;
         private Long day;
+        /** The given stack as MuseumStacks.encode wrote it. Null on records older than Museum 2: "given for good". */
+        private String stack;
 
         public Donation() {}
+
+        /** A record that keeps the given stack, so it can be taken back exactly (DESIGN 5.4). */
+        public Donation(@Nullable String donor, @Nullable String donorUuid, @Nullable Long day, @Nullable String stack) {
+            this(donor, donorUuid, day);
+            this.stack = stack;
+        }
+
+        /** The given stack as saved text, or null when none was kept. Read it with MuseumStacks.decode. */
+        @Nullable
+        public String stack() {
+            return stack;
+        }
+
+        public void setStack(@Nullable String encodedStack) {
+            stack = encodedStack;
+        }
 
         public Donation(@Nullable String donor, @Nullable String donorUuid, @Nullable Long day) {
             this.donor = donor;
             this.donorUuid = donorUuid;
             this.day = day;
         }
-
         @Nonnull
         public String donor() {
             return donor == null ? "" : donor;
@@ -128,6 +237,25 @@ public final class TownMuseum {
             if (!paid(atCount)) {
                 paidSteps().add(atCount);
             }
+        }
+
+        /** Set ids of this wing whose reward was paid (DESIGN 4.4). Null on old saves. */
+        private List<String> paidSets;
+
+        public boolean paidSet(@Nonnull String setId) {
+            return paidSets != null && paidSets.contains(setId);
+        }
+
+        /** Marks a set's reward as paid. Returns false when it already was. */
+        public boolean markSetPaid(@Nonnull String setId) {
+            if (paidSet(setId)) {
+                return false;
+            }
+            if (paidSets == null) {
+                paidSets = new ArrayList<>();
+            }
+            paidSets.add(setId);
+            return true;
         }
 
         public boolean completed() {

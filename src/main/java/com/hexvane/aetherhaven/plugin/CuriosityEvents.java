@@ -24,6 +24,10 @@ public final class CuriosityEvents {
     public static final String MUSEUM_DONATED = "museum.donated";
     /** The last exhibit of a wing was donated. Data: wingId. */
     public static final String MUSEUM_WING_COMPLETED = "museum.wingCompleted";
+    /** A sticky museum set piece reached a higher stage (the Count steps are the set piece core_count). Data: setPiece, stage. */
+    public static final String MUSEUM_COUNT_STEP = "museum.countStep";
+    /** Every exhibit of a set (a bay, a people, a tank) is on show for the first time. Data: wingId, setId. */
+    public static final String MUSEUM_SET_COMPLETED = "museum.setCompleted";
     /** A dig spot was dug up. Data: itemId, rarity. */
     public static final String ARCHAEOLOGY_UNEARTHED = "archaeology.unearthed";
     /** A critter was caught. Data: itemId, critter (the creature's role id). */

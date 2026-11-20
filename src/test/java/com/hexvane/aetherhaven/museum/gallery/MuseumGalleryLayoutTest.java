@@ -37,7 +37,7 @@ class MuseumGalleryLayoutTest {
     private static final int FEET_Y = 1;
 
     @Test
-    void everyExhibitOfEveryWingHasExactlyOneSlotInWingOrderAndItsCellHoldsThatDisplay() throws Exception {
+    void everyExhibitOfTheOldInteriorHasExactlyOneSlotInWingOrderAndItsCellHoldsThatDisplay() throws Exception {
         Map<String, JsonObject> world = interiorBlocks();
         Set<String> cells = new HashSet<>();
         Map<String, Integer> slotsOfKind = new HashMap<>();
@@ -78,7 +78,10 @@ class MuseumGalleryLayoutTest {
                     assertTrue(fullCube(world.get(behind)), item + ": no wall behind it at " + behind);
                 }
             }
-            assertEquals(exhibits, slotItems, wingId + ": one slot per exhibit, in the order of the wing file");
+            // Museum 2 grew the wings; this old interior keeps a slot for each of today's exhibits, which lead each wing file
+            // in their old order. The new exhibits get their places from the Museum 2 rooms.
+            assertTrue(slotItems.size() <= exhibits.size(), wingId + ": more slots than exhibits");
+            assertEquals(exhibits.subList(0, slotItems.size()), slotItems, wingId + ": the slots are the wing's leading exhibits, in order");
             assertEquals(new HashSet<>(exhibits).size(), exhibits.size(), wingId + ": an exhibit is listed twice");
         }
         // no display block stands anywhere without a slot

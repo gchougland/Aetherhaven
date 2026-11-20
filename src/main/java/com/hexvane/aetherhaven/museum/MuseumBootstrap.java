@@ -63,6 +63,46 @@ public final class MuseumBootstrap {
         // Each of these registers its own systems and checks, so this method need not change again.
         MuseumFixtures.register(core, host);
         MuseumInteriorLifecycle.register(core, host);
+        registerMuseum2(core, host);
+    }
+
+    /**
+     * The B0 seams of Museum 2 (DESIGN 7.1). Every line hands over to a class one role owns; that role fills its own
+     * file and this method does not change again. The coordinator is the only writer of this file.
+     */
+    private static void registerMuseum2(@Nonnull AetherhavenPlugin core, @Nonnull JavaPlugin host) {
+        var interactions = core.getCodecRegistry(com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction.CODEC);
+        // m2-screens: the Directory Stand block and the pocket Collector's Ledger item.
+        interactions.register(MuseumScreenUse.DIRECTORY_TYPE, MuseumScreenUse.Directory.class, MuseumScreenUse.Directory.CODEC);
+        interactions.register(MuseumScreenUse.LEDGER_ITEM_TYPE, MuseumScreenUse.LedgerItem.class, MuseumScreenUse.LedgerItem.CODEC);
+        // The engine roles' own setup hooks (systems, components, codecs), one per role that has no other.
+        MuseumPlanGenerator.register(core, host); // m2-plan
+        MuseumFixtureKinds.register(core, host); // m2-mounts
+        com.hexvane.aetherhaven.museum.show.ShowFigure.register(core, host); // m2-figures
+        com.hexvane.aetherhaven.museum.show.ShowHabitat.register(core, host); // m2-habitats
+        // m2-screens: the pages and the HUD line.
+        MuseumPlacardPage.register(core);
+        MuseumDirectoryPage.register(core);
+        MuseumPrepReportPage.register(core);
+        MuseumHud.register(core, host);
+        // m2-life: the awake-only two-second room task. Its listeners are added here and nowhere else.
+        MuseumRoomTask.register(core, host);
+        MuseumRoomTask.addListener(new MuseumHud.RoomLine()); // m2-screens
+        MuseumRoomTask.addListener(new MuseumGlint.Emitter()); // m2-extras
+        MuseumRoomTask.addListener(new MuseumPatrons.OnWake()); // m2-extras
+        // m2-extras: the late things (Wave 3).
+        MuseumTakeBack.register(core, host);
+        MuseumGlint.register(core, host);
+        MuseumPatrons.register(core, host);
+        MuseumWanted.register(core, host);
+        // m2-words (Wave 3): the town dialogue "What is this?" registers its dialogue action here.
+        MuseumWhatIsThis.register(core);
+        // The checks and commands; each owner adds its other test commands inside its own register().
+        MuseumModularCheck.register(); // m2-plan: /ah test museumplan (and museumspine)
+        MuseumFigureCheck.register(); // m2-figures: /ah test museumfigure (and figure)
+        MuseumHabitatCheck.register(); // m2-habitats: /ah test museumhabitat
+        MuseumFleetCheck.register(); // m2-life: /ah test museumfleet
+        MuseumFillCommand.register(); // m2-life: /ah test museumfill
     }
 
     /** This feature's game-time listener, or null when it needs none. */
@@ -75,5 +115,9 @@ public final class MuseumBootstrap {
     public static void reloadCatalogs(@Nonnull ClassLoader loader) {
         MuseumCatalog.reload(loader);
         MuseumInteriorLayout.reload(loader);
+        // Museum 2 (B0 seams): fixture kinds first, then the plan that is generated from everything above.
+        MuseumFixtureKinds.reload(loader); // m2-mounts
+        MuseumFixtures.reload(loader); // m2-setpieces: SetPieces/*.json, read before the plan that holds them
+        MuseumPlanGenerator.reload(loader); // m2-plan
     }
 }

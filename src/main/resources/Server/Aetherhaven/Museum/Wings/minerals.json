@@ -1,26 +1,43 @@
 {
+  "schema": 1,
   "id": "minerals",
   "order": 10,
+  "arm": "life",
   "nameLangKey": "aetherhaven_museum.wing.minerals.name",
   "descriptionLangKey": "aetherhaven_museum.wing.minerals.description",
   "iconItemId": "Rock_Gem_Ruby",
   "exhibits": [
-    { "itemId": "Ore_Copper", "hintLangKey": "aetherhaven_museum.hint.minerals.copper" },
-    { "itemId": "Ore_Iron", "hintLangKey": "aetherhaven_museum.hint.minerals.iron" },
-    { "itemId": "Ore_Silver", "hintLangKey": "aetherhaven_museum.hint.minerals.silver" },
-    { "itemId": "Ore_Gold", "hintLangKey": "aetherhaven_museum.hint.minerals.gold" },
-    { "itemId": "Ore_Cobalt", "hintLangKey": "aetherhaven_museum.hint.minerals.cobalt" },
-    { "itemId": "Ore_Thorium", "hintLangKey": "aetherhaven_museum.hint.minerals.thorium" },
-    { "itemId": "Ore_Adamantite", "hintLangKey": "aetherhaven_museum.hint.minerals.adamantite" },
-    { "itemId": "Rock_Gem_Emerald", "hintLangKey": "aetherhaven_museum.hint.minerals.emerald" },
-    { "itemId": "Rock_Gem_Ruby", "hintLangKey": "aetherhaven_museum.hint.minerals.ruby" },
-    { "itemId": "Rock_Gem_Sapphire", "hintLangKey": "aetherhaven_museum.hint.minerals.sapphire" },
-    { "itemId": "Rock_Gem_Topaz", "hintLangKey": "aetherhaven_museum.hint.minerals.topaz" },
-    { "itemId": "Rock_Gem_Diamond", "hintLangKey": "aetherhaven_museum.hint.minerals.diamond" }
+    {"itemId": "Ore_Copper", "nameLangKey": "server.items.Ore_Copper.name", "hintLangKey": "aetherhaven_museum.hint.minerals.copper", "fixture": "seam_frame", "showBlock": "Ore_Copper_Stone"},
+    {"itemId": "Ore_Iron", "nameLangKey": "server.items.Ore_Iron.name", "hintLangKey": "aetherhaven_museum.hint.minerals.iron", "fixture": "seam_frame", "showBlock": "Ore_Iron_Stone"},
+    {"itemId": "Ore_Silver", "nameLangKey": "server.items.Ore_Silver.name", "hintLangKey": "aetherhaven_museum.hint.minerals.silver", "fixture": "seam_frame", "showBlock": "Ore_Silver_Stone"},
+    {"itemId": "Ore_Gold", "nameLangKey": "server.items.Ore_Gold.name", "hintLangKey": "aetherhaven_museum.hint.minerals.gold", "fixture": "seam_frame", "showBlock": "Ore_Gold_Stone"},
+    {"itemId": "Ore_Cobalt", "nameLangKey": "server.items.Ore_Cobalt.name", "hintLangKey": "aetherhaven_museum.hint.minerals.cobalt", "fixture": "seam_frame", "showBlock": "Ore_Cobalt_Slate"},
+    {"itemId": "Ore_Thorium", "nameLangKey": "server.items.Ore_Thorium.name", "hintLangKey": "aetherhaven_museum.hint.minerals.thorium", "fixture": "seam_frame", "showBlock": "Ore_Thorium_Sandstone"},
+    {"itemId": "Ore_Adamantite", "nameLangKey": "server.items.Ore_Adamantite.name", "hintLangKey": "aetherhaven_museum.hint.minerals.adamantite", "fixture": "seam_frame", "showBlock": "Ore_Adamantite_Magma"},
+    {"itemId": "Rock_Gem_Emerald", "nameLangKey": "server.items.Rock_Gem_Emerald.name", "hintLangKey": "aetherhaven_museum.hint.minerals.emerald", "set": "lapidary", "fixture": "lapidary_tray"},
+    {"itemId": "Rock_Gem_Ruby", "nameLangKey": "server.items.Rock_Gem_Ruby.name", "hintLangKey": "aetherhaven_museum.hint.minerals.ruby", "set": "lapidary", "fixture": "lapidary_tray"},
+    {"itemId": "Rock_Gem_Sapphire", "nameLangKey": "server.items.Rock_Gem_Sapphire.name", "hintLangKey": "aetherhaven_museum.hint.minerals.sapphire", "set": "lapidary", "fixture": "lapidary_tray"},
+    {"itemId": "Rock_Gem_Topaz", "nameLangKey": "server.items.Rock_Gem_Topaz.name", "hintLangKey": "aetherhaven_museum.hint.minerals.topaz", "set": "lapidary", "fixture": "lapidary_tray"},
+    {"itemId": "Rock_Gem_Diamond", "nameLangKey": "server.items.Rock_Gem_Diamond.name", "hintLangKey": "aetherhaven_museum.hint.minerals.diamond", "set": "lapidary", "fixture": "lapidary_tray"},
+    {"itemId": "Ore_Mithril", "nameLangKey": "server.items.Ore_Mithril.name", "hintLangKey": "aetherhaven_museum.hint.minerals.oreMithril", "fixture": "seam_frame", "showBlock": "Ore_Mithril_Stone"},
+    {"itemId": "Rock_Gem_Voidstone", "nameLangKey": "server.items.Rock_Gem_Voidstone.name", "hintLangKey": "aetherhaven_museum.hint.minerals.gemVoidstone", "set": "lapidary", "fixture": "lapidary_tray"},
+    {"itemId": "Rock_Gem_Zephyr", "nameLangKey": "server.items.Rock_Gem_Zephyr.name", "hintLangKey": "aetherhaven_museum.hint.minerals.gemZephyr", "set": "lapidary", "fixture": "lapidary_tray"},
+    {"itemId": "Ingredient_Crystal_Blue", "nameLangKey": "server.items.Ingredient_Crystal_Blue.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalBlue", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Blue_Medium"},
+    {"itemId": "Ingredient_Crystal_Cyan", "nameLangKey": "server.items.Ingredient_Crystal_Cyan.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalCyan", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Cyan_Medium"},
+    {"itemId": "Ingredient_Crystal_Green", "nameLangKey": "server.items.Ingredient_Crystal_Green.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalGreen", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Green_Medium"},
+    {"itemId": "Ingredient_Crystal_Pink", "nameLangKey": "server.items.Ingredient_Crystal_Pink.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalPink", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Pink_Medium"},
+    {"itemId": "Ingredient_Crystal_Purple", "nameLangKey": "server.items.Ingredient_Crystal_Purple.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalPurple", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Purple_Medium"},
+    {"itemId": "Ingredient_Crystal_Red", "nameLangKey": "server.items.Ingredient_Crystal_Red.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalRed", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Red_Medium"},
+    {"itemId": "Ingredient_Crystal_White", "nameLangKey": "server.items.Ingredient_Crystal_White.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalWhite", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_White_Medium"},
+    {"itemId": "Ingredient_Crystal_Yellow", "nameLangKey": "server.items.Ingredient_Crystal_Yellow.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalYellow", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Yellow_Medium"}
+  ],
+  "sets": [
+    {"id": "lapidary", "nameLangKey": "aetherhaven_museum.set.minerals.lapidary", "reward": {"goldCoins": 25, "curatorReputation": 5}}
   ],
   "rewards": [
-    { "atCount": 4, "goldCoins": 15, "curatorReputation": 2 },
-    { "atCount": 8, "goldCoins": 30, "curatorReputation": 3, "items": [ { "itemId": "Ingredient_Bar_Iron", "count": 5 } ] },
-    { "atCount": 12, "goldCoins": 75, "curatorReputation": 5, "items": [ { "itemId": "Ingredient_Bar_Gold", "count": 5 } ] }
+    {"atCount": 4, "goldCoins": 15, "curatorReputation": 2},
+    {"atCount": 8, "goldCoins": 30, "curatorReputation": 3, "items": [{"itemId": "Ingredient_Bar_Iron", "count": 5}]},
+    {"atCount": 12, "goldCoins": 75, "curatorReputation": 5, "items": [{"itemId": "Ingredient_Bar_Gold", "count": 5}]},
+    {"atCount": 23, "goldCoins": 145, "curatorReputation": 8}
   ]
 }

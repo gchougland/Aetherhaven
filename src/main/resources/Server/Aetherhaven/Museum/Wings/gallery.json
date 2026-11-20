@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "gallery",
+  "order": 150,
+  "arm": "town",
+  "nameLangKey": "aetherhaven_museum.wing.gallery.name",
+  "descriptionLangKey": "aetherhaven_museum.wing.gallery.description",
+  "iconItemId": "Goblin_Painting_Orbis_Replica",
+  "exhibits": [],
+  "rewards": []
+}

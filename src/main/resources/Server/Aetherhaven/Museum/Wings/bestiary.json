@@ -1,26 +1,36 @@
 {
+  "schema": 1,
   "id": "bestiary",
   "order": 30,
+  "arm": "life",
   "nameLangKey": "aetherhaven_museum.wing.bestiary.name",
   "descriptionLangKey": "aetherhaven_museum.wing.bestiary.description",
   "iconItemId": "Ingredient_Hide_Medium",
   "exhibits": [
-    { "itemId": "Ingredient_Hide_Light", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideLight" },
-    { "itemId": "Ingredient_Hide_Medium", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideMedium" },
-    { "itemId": "Ingredient_Hide_Heavy", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideHeavy" },
-    { "itemId": "Ingredient_Hide_Soft", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideSoft" },
-    { "itemId": "Ingredient_Hide_Scaled", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideScaled" },
-    { "itemId": "Ingredient_Feathers_Light", "hintLangKey": "aetherhaven_museum.hint.bestiary.feathersLight" },
-    { "itemId": "Ingredient_Feathers_Dark", "hintLangKey": "aetherhaven_museum.hint.bestiary.feathersDark" },
-    { "itemId": "Ingredient_Feathers_Red", "hintLangKey": "aetherhaven_museum.hint.bestiary.feathersRed" },
-    { "itemId": "Ingredient_Bone_Fragment", "hintLangKey": "aetherhaven_museum.hint.bestiary.bone" },
-    { "itemId": "Ingredient_Sac_Venom", "hintLangKey": "aetherhaven_museum.hint.bestiary.venom" },
-    { "itemId": "Ingredient_Chitin_Sturdy", "hintLangKey": "aetherhaven_museum.hint.bestiary.chitin" },
-    { "itemId": "Food_Egg", "hintLangKey": "aetherhaven_museum.hint.bestiary.egg" }
+    {"itemId": "Ingredient_Hide_Light", "nameLangKey": "server.items.Ingredient_Hide_Light.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideLight", "fixture": "hide_frame"},
+    {"itemId": "Ingredient_Hide_Medium", "nameLangKey": "server.items.Ingredient_Hide_Medium.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideMedium", "fixture": "hide_frame"},
+    {"itemId": "Ingredient_Hide_Heavy", "nameLangKey": "server.items.Ingredient_Hide_Heavy.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideHeavy", "fixture": "hide_frame"},
+    {"itemId": "Ingredient_Hide_Soft", "nameLangKey": "server.items.Ingredient_Hide_Soft.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideSoft", "fixture": "hide_frame"},
+    {"itemId": "Ingredient_Hide_Scaled", "nameLangKey": "server.items.Ingredient_Hide_Scaled.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideScaled", "fixture": "hide_frame"},
+    {"itemId": "Ingredient_Feathers_Light", "nameLangKey": "server.items.Ingredient_Feathers_Light.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.feathersLight", "fixture": "shadow_box"},
+    {"itemId": "Ingredient_Feathers_Dark", "nameLangKey": "server.items.Ingredient_Feathers_Dark.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.feathersDark", "fixture": "shadow_box"},
+    {"itemId": "Ingredient_Feathers_Red", "nameLangKey": "server.items.Ingredient_Feathers_Red.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.feathersRed", "fixture": "shadow_box"},
+    {"itemId": "Ingredient_Bone_Fragment", "nameLangKey": "server.items.Ingredient_Bone_Fragment.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.bone", "fixture": "bell_jar"},
+    {"itemId": "Ingredient_Sac_Venom", "nameLangKey": "server.items.Ingredient_Sac_Venom.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.venom", "fixture": "bell_jar"},
+    {"itemId": "Ingredient_Chitin_Sturdy", "nameLangKey": "server.items.Ingredient_Chitin_Sturdy.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.chitin", "fixture": "bell_jar"},
+    {"itemId": "Food_Egg", "nameLangKey": "server.items.Food_Egg.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.egg", "fixture": "bell_jar"},
+    {"itemId": "Ingredient_Hide_Dark", "nameLangKey": "server.items.Ingredient_Hide_Dark.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideDark", "fixture": "hide_frame"},
+    {"itemId": "Ingredient_Hide_Storm", "nameLangKey": "server.items.Ingredient_Hide_Storm.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.hideStorm", "fixture": "hide_frame"},
+    {"itemId": "Ingredient_Hide_Prismic", "nameLangKey": "server.items.Ingredient_Hide_Prismic.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.hidePrismic", "fixture": "hide_frame"},
+    {"itemId": "Ingredient_Voidtaken_Grizzly_Hide", "nameLangKey": "server.items.Ingredient_Voidtaken_Grizzly_Hide.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.voidtakenGrizzlyHide", "fixture": "hide_frame"},
+    {"itemId": "Ingredient_Feathers_Blue", "nameLangKey": "server.items.Ingredient_Feathers_Blue.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.feathersBlue", "fixture": "shadow_box"},
+    {"itemId": "Ingredient_Spider_Silk", "nameLangKey": "server.items.Ingredient_Spider_Silk.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.spiderSilk", "fixture": "bell_jar"},
+    {"itemId": "Ingredient_Voidheart", "nameLangKey": "server.items.Ingredient_Voidheart.name", "hintLangKey": "aetherhaven_museum.hint.bestiary.voidheart", "fixture": "bell_jar"}
   ],
   "rewards": [
-    { "atCount": 4, "goldCoins": 15, "curatorReputation": 2 },
-    { "atCount": 8, "goldCoins": 30, "curatorReputation": 3, "items": [ { "itemId": "Ingredient_Leather_Medium", "count": 5 } ] },
-    { "atCount": 12, "goldCoins": 75, "curatorReputation": 5, "items": [ { "itemId": "Ingredient_Leather_Heavy", "count": 5 } ] }
+    {"atCount": 4, "goldCoins": 15, "curatorReputation": 2},
+    {"atCount": 8, "goldCoins": 30, "curatorReputation": 3, "items": [{"itemId": "Ingredient_Leather_Medium", "count": 5}]},
+    {"atCount": 12, "goldCoins": 75, "curatorReputation": 5, "items": [{"itemId": "Ingredient_Leather_Heavy", "count": 5}]},
+    {"atCount": 19, "goldCoins": 120, "curatorReputation": 8}
   ]
 }

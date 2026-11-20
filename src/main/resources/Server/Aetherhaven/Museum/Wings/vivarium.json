@@ -1,90 +1,34 @@
 {
-    "id":  "vivarium",
-    "order":  50,
-    "nameLangKey":  "aetherhaven_critters.museum.wing.name",
-    "descriptionLangKey":  "aetherhaven_critters.museum.wing.description",
-    "iconItemId":  "Aetherhaven_Critter_Frog_Green",
-    "exhibits":  [
-                     {
-                         "itemId":  "Aetherhaven_Critter_Frog_Blue",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.frogBlue"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Frog_Green",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.frogGreen"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Frog_Orange",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.frogOrange"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Gecko",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.gecko"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Meerkat",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.meerkat"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Mouse",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.mouse"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Squirrel",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.squirrel"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Sparrow",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.sparrow"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Finch_Green",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.finchGreen"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Bluebird",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.bluebird"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Crab",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.crab"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Rabbit",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.rabbit"
-                     },
-                     {
-                         "itemId":  "Aetherhaven_Critter_Snail_Frost",
-                         "hintLangKey":  "aetherhaven_critters.museum.hint.snailFrost"
-                     }
-                 ],
-    "rewards":  [
-                    {
-                        "atCount":  4,
-                        "goldCoins":  25,
-                        "curatorReputation":  5
-                    },
-                    {
-                        "atCount":  8,
-                        "goldCoins":  50,
-                        "curatorReputation":  10,
-                        "items":  [
-                                      {
-                                          "itemId":  "Ingredient_Fabric_Scrap_Linen",
-                                          "count":  10
-                                      }
-                                  ]
-                    },
-                    {
-                        "atCount":  13,
-                        "goldCoins":  100,
-                        "curatorReputation":  15,
-                        "items":  [
-                                      {
-                                          "itemId":  "Ingredient_Life_Essence",
-                                          "count":  10
-                                      }
-                                  ]
-                    }
-                ]
+  "schema": 1,
+  "id": "vivarium",
+  "order": 50,
+  "arm": "life",
+  "nameLangKey": "aetherhaven_critters.museum.wing.name",
+  "descriptionLangKey": "aetherhaven_critters.museum.wing.description",
+  "iconItemId": "Aetherhaven_Critter_Frog_Green",
+  "exhibits": [
+    {"itemId": "Aetherhaven_Critter_Frog_Blue", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Frog_Blue.name", "hintLangKey": "aetherhaven_critters.museum.hint.frogBlue", "set": "pond", "fixture": "habitat", "habitat": "pond"},
+    {"itemId": "Aetherhaven_Critter_Frog_Green", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Frog_Green.name", "hintLangKey": "aetherhaven_critters.museum.hint.frogGreen", "set": "pond", "fixture": "habitat", "habitat": "pond"},
+    {"itemId": "Aetherhaven_Critter_Frog_Orange", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Frog_Orange.name", "hintLangKey": "aetherhaven_critters.museum.hint.frogOrange", "set": "pond", "fixture": "habitat", "habitat": "pond"},
+    {"itemId": "Aetherhaven_Critter_Gecko", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Gecko.name", "hintLangKey": "aetherhaven_critters.museum.hint.gecko", "fixture": "habitat", "habitat": "rockery"},
+    {"itemId": "Aetherhaven_Critter_Meerkat", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Meerkat.name", "hintLangKey": "aetherhaven_critters.museum.hint.meerkat", "set": "burrow", "fixture": "habitat", "habitat": "burrow"},
+    {"itemId": "Aetherhaven_Critter_Mouse", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Mouse.name", "hintLangKey": "aetherhaven_critters.museum.hint.mouse", "set": "burrow", "fixture": "habitat", "habitat": "burrow"},
+    {"itemId": "Aetherhaven_Critter_Squirrel", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Squirrel.name", "hintLangKey": "aetherhaven_critters.museum.hint.squirrel", "fixture": "habitat", "habitat": "oak"},
+    {"itemId": "Aetherhaven_Critter_Sparrow", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Sparrow.name", "hintLangKey": "aetherhaven_critters.museum.hint.sparrow", "set": "lawn", "fixture": "habitat", "habitat": "lawn"},
+    {"itemId": "Aetherhaven_Critter_Finch_Green", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Finch_Green.name", "hintLangKey": "aetherhaven_critters.museum.hint.finchGreen", "set": "lawn", "fixture": "habitat", "habitat": "lawn"},
+    {"itemId": "Aetherhaven_Critter_Bluebird", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Bluebird.name", "hintLangKey": "aetherhaven_critters.museum.hint.bluebird", "set": "lawn", "fixture": "habitat", "habitat": "lawn"},
+    {"itemId": "Aetherhaven_Critter_Crab", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Crab.name", "hintLangKey": "aetherhaven_critters.museum.hint.crab", "fixture": "habitat", "habitat": "tub"},
+    {"itemId": "Aetherhaven_Critter_Rabbit", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Rabbit.name", "hintLangKey": "aetherhaven_critters.museum.hint.rabbit", "set": "burrow", "fixture": "habitat", "habitat": "burrow"},
+    {"itemId": "Aetherhaven_Critter_Snail_Frost", "nameLangKey": "aetherhaven_critters.items.Aetherhaven_Critter_Snail_Frost.name", "hintLangKey": "aetherhaven_critters.museum.hint.snailFrost", "fixture": "habitat", "habitat": "frost"}
+  ],
+  "sets": [
+    {"id": "pond", "nameLangKey": "aetherhaven_museum.set.vivarium.pond", "reward": {"goldCoins": 10, "curatorReputation": 3}},
+    {"id": "burrow", "nameLangKey": "aetherhaven_museum.set.vivarium.burrow", "reward": {"goldCoins": 10, "curatorReputation": 3}},
+    {"id": "lawn", "nameLangKey": "aetherhaven_museum.set.vivarium.lawn", "reward": {"goldCoins": 10, "curatorReputation": 3}}
+  ],
+  "rewards": [
+    {"atCount": 4, "goldCoins": 25, "curatorReputation": 5},
+    {"atCount": 8, "goldCoins": 50, "curatorReputation": 10, "items": [{"itemId": "Ingredient_Fabric_Scrap_Linen", "count": 10}]},
+    {"atCount": 13, "goldCoins": 100, "curatorReputation": 15, "items": [{"itemId": "Ingredient_Life_Essence", "count": 10}]}
+  ]
 }
