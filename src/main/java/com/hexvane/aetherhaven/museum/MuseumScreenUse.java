@@ -2,9 +2,21 @@ package com.hexvane.aetherhaven.museum;
 
 import com.hexvane.aetherhaven.plugin.AetherhavenPluginIds;
 import com.hexvane.aetherhaven.plugin.SubpluginInteractionGuard;
+import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
+import com.hexvane.aetherhaven.town.TownRecord;
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
+import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import java.util.UUID;
+import org.joml.Vector3d;
 import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.entity.InteractionContext;
@@ -33,11 +45,98 @@ public final class MuseumScreenUse {
 
     private MuseumScreenUse() {}
 
-    /** World thread, after the interaction's own tick. m2-screens: open MuseumDirectoryPage for the interior's town. */
-    static void directory(@Nonnull World world, @Nonnull Ref<EntityStore> player) {}
+    /** World thread, after the interaction's own tick: opens the Directory for the town whose galleries these are. */
+    static void directory(@Nonnull World world, @Nonnull Ref<EntityStore> player) {
+        Store<EntityStore> store = player.getStore();
+        PlayerRef playerRef = store.getComponent(player, PlayerRef.getComponentType());
+        if (playerRef == null) {
+            return;
+        }
+        UUID townId = MuseumLedgerRules.townIdFromWorldName(world.getName());
+        if (townId == null || town(townId) == null) {
+            playerRef.sendMessage(Message.translation(MuseumService.LANG + "chat.noTown"));
+            return;
+        }
+        MuseumDirectoryPage.open(player, store, playerRef, townId);
+    }
 
-    /** World thread, after the interaction's own tick. m2-screens: open the Ledger (S3) for the holder's town, anywhere. */
-    static void ledgerItem(@Nonnull World world, @Nonnull Ref<EntityStore> player) {}
+    /** World thread, after the interaction's own tick: opens the Ledger (S3) for the holder's town, anywhere. */
+    static void ledgerItem(@Nonnull World world, @Nonnull Ref<EntityStore> player) {
+        Store<EntityStore> store = player.getStore();
+        PlayerRef playerRef = store.getComponent(player, PlayerRef.getComponentType());
+        if (playerRef != null) {
+            MuseumService.open(player, store, playerRef, false, null);
+        }
+    }
+
+    /** The town of these galleries, looked up in every loaded world (never by making a manager for the interior). */
+    @Nullable
+    static TownRecord town(@Nonnull UUID townId) {
+        return AetherhavenWorldRegistries.getTownAcrossWorlds(townId, null);
+    }
+
+    /** Pieces on show and places in one room of the plan: {shown, total}. A spare place is not counted. */
+    @Nonnull
+    static int[] roomCount(@Nonnull MuseumPlanGenerator.Plan plan, @Nullable TownMuseum museum, @Nonnull String roomId) {
+        int shown = 0;
+        int total = 0;
+        for (MuseumSeat seat : plan.seats()) {
+            if (!seat.roomId().equals(roomId) || seat.itemId() == null) {
+                continue;
+            }
+            total++;
+            if (museum != null && museum.donation(seat.wingId(), seat.itemId()) != null) {
+                shown++;
+            }
+        }
+        return new int[] {shown, total};
+    }
+
+    /**
+     * P15: walks the player to a room's doorway cell inside the galleries. Only inside the town's own interior, only
+     * onto a free floor cell found by {@link MuseumLedgerRules#landing}; false (and a line) otherwise. World thread.
+     */
+    static boolean travel(
+        @Nonnull World world, @Nonnull Ref<EntityStore> player, @Nonnull PlayerRef playerRef, @Nonnull UUID townId, @Nonnull String roomId
+    ) {
+        if (!townId.equals(MuseumLedgerRules.townIdFromWorldName(world.getName()))) {
+            playerRef.sendMessage(Message.translation(MuseumDirectoryPage.U + "directory.outside"));
+            return false;
+        }
+        MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.current();
+        MuseumPlanGenerator.Room room = plan.room(roomId);
+        int[] spot = room == null ? null : MuseumLedgerRules.landing(plan.travelCell(roomId), (x, y, z) -> solidAt(world, x, y, z));
+        if (room == null || spot == null) {
+            playerRef.sendMessage(Message.translation(MuseumDirectoryPage.U + "directory.noFloor"));
+            return false;
+        }
+        walkTo(world, player, spot);
+        playerRef.sendMessage(Message.translation(MuseumDirectoryPage.U + "directory.travelled").param("room", roomName(room)));
+        return true;
+    }
+
+    /** Sends the player to the middle of a floor cell found by {@link MuseumLedgerRules#landing}, keeping its facing. World thread. */
+    static void walkTo(@Nonnull World world, @Nonnull Ref<EntityStore> player, @Nonnull int[] spot) {
+        Store<EntityStore> store = player.getStore();
+        TransformComponent transform = store.getComponent(player, TransformComponent.getComponentType());
+        Rotation3f facing = transform == null ? new Rotation3f(Rotation3f.ZERO) : new Rotation3f(transform.getRotation());
+        store.putComponent(player, Teleport.getComponentType(),
+            Teleport.createForPlayer(world, new Vector3d(spot[0] + 0.5, spot[1], spot[2] + 0.5), facing));
+    }
+
+    /** 1 solid, 0 air, -1 not loaded. Interior thread. */
+    static int solidAt(@Nonnull World world, int x, int y, int z) {
+        var section = ChunkSectionBlockUtil.blockSectionAt(world, x, y, z);
+        if (section == null) {
+            return -1;
+        }
+        return section.get(x, y, z) == BlockType.EMPTY_ID ? 0 : 1;
+    }
+
+    @Nonnull
+    static Message roomName(@Nonnull MuseumPlanGenerator.Room room) {
+        return room.nameLangKey().isEmpty() ? Message.raw(room.id()) : Message.translation(room.nameLangKey());
+    }
 
     /** Use on the Directory Stand. */
     public static final class Directory extends SimpleBlockInteraction {

@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "layoutVersion": 5,
+  "template": "Aetherhaven_Museum",
+  "origin": [
+    0,
+    128,
+    0
+  ],
+  "shape": "straight",
+  "rotunda": "Museum/Gallery_Rotunda.prefab.json",
+  "hub": "Museum/Gallery_Hub.prefab.json",
+  "bay": "Museum/Gallery_Hall_Bay.prefab.json",
+  "end": "Museum/Gallery_Hall_End.prefab.json",
+  "plug": "Museum/Gallery_Hall_Plug.prefab.json",
+  "bayLength": 13,
+  "bayDoor": 6,
+  "hallMinX": 5,
+  "hallMaxX": 12,
+  "pivot": 17,
+  "maxBaysPerArm": 6,
+  "overflowCopies": 1,
+  "arms": [
+    {
+      "id": "life",
+      "turn": 1,
+      "neck": 0
+    },
+    {
+      "id": "arms",
+      "turn": 0,
+      "neck": 1
+    },
+    {
+      "id": "town",
+      "turn": 3,
+      "neck": 0
+    }
+  ],
+  "arrival": {
+    "cell": [
+      8,
+      1,
+      15
+    ],
+    "yawDegrees": 0
+  },
+  "exitDoor": [
+    8,
+    1,
+    17
+  ],
+  "ledger": [
+    11,
+    1,
+    16
+  ],
+  "donationCrate": [
+    6,
+    1,
+    16
+  ],
+  "fossilDais": [
+    8,
+    2,
+    8
+  ]
+}

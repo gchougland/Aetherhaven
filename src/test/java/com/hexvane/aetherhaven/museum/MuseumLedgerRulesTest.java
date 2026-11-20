@@ -1,6 +1,7 @@
 package com.hexvane.aetherhaven.museum;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import com.hexvane.aetherhaven.museum.MuseumLedgerRules.StepState;
@@ -69,5 +70,85 @@ class MuseumLedgerRulesTest {
         assertNull(MuseumLedgerRules.townIdFromWorldName("default"));
         assertNull(MuseumLedgerRules.townIdFromWorldName("instance-aetherhaven_museum-not-a-town"));
         assertNull(MuseumLedgerRules.townIdFromWorldName(null));
+    }
+
+    /** A small room: floor at y 0 for x 0..4, z 0..4; a pillar at 2,1,2; nothing loaded beyond x 6. */
+    private static int world(int x, int y, int z) {
+        if (x > 6) return -1;
+        if (y == 0 && x >= 0 && x <= 4 && z >= 0 && z <= 4) return 1;
+        if (x == 2 && z == 2 && (y == 1 || y == 2)) return 1;
+        return 0;
+    }
+
+    @Test
+    void travelLandsOnTheTargetWhenItIsAFreeFloorCell() {
+        assertArrayEquals(new int[] {1, 1, 1}, MuseumLedgerRules.landing(new int[] {1, 1, 1}, MuseumLedgerRulesTest::world));
+    }
+
+    @Test
+    void travelStepsAsideFromAPillarAndNeverIntoTheVoid() {
+        assertArrayEquals(new int[] {3, 1, 2}, MuseumLedgerRules.landing(new int[] {2, 1, 2}, MuseumLedgerRulesTest::world));
+        // A target one cell too low (inside the floor) is lifted onto it.
+        assertArrayEquals(new int[] {1, 1, 1}, MuseumLedgerRules.landing(new int[] {1, 0, 1}, MuseumLedgerRulesTest::world));
+        // Over the void, or where nothing is loaded, there is no landing: the button says so instead of dropping the player.
+        assertNull(MuseumLedgerRules.landing(new int[] {10, 1, 10}, MuseumLedgerRulesTest::world));
+        assertNull(MuseumLedgerRules.landing(new int[] {8, 1, 1}, MuseumLedgerRulesTest::world));
+        assertNull(MuseumLedgerRules.landing(null, MuseumLedgerRulesTest::world));
+    }
+
+    @Test
+    void fractionIsClampedAndEmptyIsZero() {
+        assertEquals(0f, MuseumLedgerRules.fraction(0, 0));
+        assertEquals(0.5f, MuseumLedgerRules.fraction(4, 8));
+        assertEquals(1f, MuseumLedgerRules.fraction(9, 8));
+    }
+
+    @Test
+    void nextThresholdIsTheSmallestAboveTheCount() {
+        assertEquals(5, MuseumLedgerRules.nextThreshold(3, List.of(new int[] {1, 5, 8}, new int[] {6})));
+        assertEquals(-1, MuseumLedgerRules.nextThreshold(8, List.of(new int[] {1, 5, 8})));
+    }
+
+    @Test
+    void newestArrivalsComeFirst() {
+        var arrivals = List.of(new MuseumLedgerRules.Arrival(3, "a"), new MuseumLedgerRules.Arrival(9, "b"),
+            new MuseumLedgerRules.Arrival(0, "c"), new MuseumLedgerRules.Arrival(9, "d"));
+        assertEquals(List.of("b", "d", "a"), MuseumLedgerRules.newest(arrivals, 3));
+    }
+
+    private static MuseumPlanGenerator.Room room(String id, String arm, int bay, boolean west, int order) {
+        return new MuseumPlanGenerator.Room(id, "w", "", null, order, arm, "Room", bay, west, 0, 0, 0, 0, new int[6], null, List.of());
+    }
+
+    @Test
+    void directoryDrawsBaysFromTheFarEndDownToTheRotunda() {
+        var bays = MuseumDirectoryPage.bays(List.of(room("a", "life", 0, true, 10), room("b", "life", 0, false, 20),
+            room("c", "life", 1, true, 30), room("d", "life", 1, true, 40)));
+        assertEquals(3, bays.size());
+        assertEquals("d", bays.get(0).west().id());
+        assertEquals("c", bays.get(1).west().id());
+        assertEquals("a", bays.get(2).west().id());
+        assertEquals("b", bays.get(2).east().id());
+    }
+
+    @Test
+    void prepReportGroupsPiecesWithNoKnownRoomByTheirWing() {
+        var placed = List.of(new MuseumPrepReportPage.Placed("room_a", "armoury", "a", null),
+            new MuseumPrepReportPage.Placed("", "armoury", "b", null),
+            new MuseumPrepReportPage.Placed("", "flora", "c", null),
+            new MuseumPrepReportPage.Placed("gone", "flora", "d", null),
+            new MuseumPrepReportPage.Placed("room_a", "armoury", "e", null));
+        var groups = MuseumPrepReportPage.byRoom(placed, id -> id.equals("room_a"));
+        assertEquals(List.of("room_a", "wing:armoury", "wing:flora"), List.copyOf(groups.keySet()));
+        assertEquals(2, groups.get("room_a").size());
+        assertEquals(2, groups.get("wing:flora").size());
+    }
+
+    @Test
+    void aFractionOnlyStepAsksForTheSmallestCountItsDueTestAccepts() {
+        var half = new MuseumWing.Reward(0, 10, 0, List.of(), 0.5);
+        assertEquals(7, MuseumLedgerRules.neededFor(half.atCount(), 13, shown -> half.due(shown, 13)));
+        assertEquals(5, MuseumLedgerRules.neededFor(5, 13, shown -> false));
+        assertEquals(13, MuseumLedgerRules.neededFor(40, 13, shown -> false));
     }
 }

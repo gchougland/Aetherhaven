@@ -200,6 +200,7 @@ public final class MuseumInteriorService {
             boolean fresh = loaded == null && !onDisk;
             TownMuseum museum = town.peekMuseum();
             int built = fresh || museum == null ? -1 : museum.builtInteriorLayout();
+            String builtSignature = fresh || museum == null ? null : museum.builtInteriorSignature();
             List<int[]> oldBounds = fresh || museum == null ? List.of() : museum.builtInteriorBounds();
             CompletableFuture<World> world;
             Source source;
@@ -218,7 +219,7 @@ public final class MuseumInteriorService {
                 });
                 source = Source.NEW;
             }
-            opened = world.thenCompose(interior -> prepare(home, interior, townId, layout, built, oldBounds, source));
+            opened = world.thenCompose(interior -> prepare(home, interior, townId, layout, built, builtSignature, oldBounds, source));
         } catch (RuntimeException e) {
             MuseumInteriorLifecycle.endOpen(townId);
             return CompletableFuture.failedFuture(e);
@@ -240,8 +241,23 @@ public final class MuseumInteriorService {
     }
 
     private static CompletableFuture<World> prepare(
-        World home, World interior, UUID townId, MuseumInteriorLayout layout, int built, List<int[]> recordedBounds, Source source) {
-        boolean build = built < layout.layoutVersion();
+        World home, World interior, UUID townId, MuseumInteriorLayout layout, int built, @Nullable String builtSignature, List<int[]> recordedBounds, Source source) {
+        // A generated layout is rebuilt when the identity of what is pasted changed (a room came or went, a prefab
+        // was edited), not only when a number rose (DESIGN 4.2 step 5).
+        String signature = layout.signature();
+        boolean changed = signature != null && !signature.isEmpty() && !signature.equals(builtSignature);
+        boolean due = built < layout.layoutVersion() || changed;
+        if (due && built >= layout.layoutVersion() && interior.getPlayerCount() > 0) {
+            // A reload changed the plan while somebody is inside: they keep the galleries they stand in until the
+            // interior next sleeps.
+            LOG.atInfo().log("Museum interior %s: the plan changed (%s, built %s) but %s players are inside; it is rebuilt at its next opening",
+                interior.getName(), signature, builtSignature, interior.getPlayerCount());
+            due = false;
+        }
+        boolean build = due;
+        if (signature != null) {
+            LOG.atInfo().log("Museum interior %s: plan signature %s, built signature %s, built version %s -> %s", interior.getName(), signature, builtSignature, built, build ? "BUILD" : "keep");
+        }
         List<Paste> pastes = build ? resolveModules(layout) : List.of();
         // What an older layout built here and must be cleared before the new one is pasted.
         List<int[]> oldBounds = !build || built < 0 ? List.<int[]>of()
@@ -283,7 +299,15 @@ public final class MuseumInteriorService {
                     if (!oldBounds.isEmpty()) {
                         LOG.atInfo().log("Museum interior %s: layout %s replaces %s, %s blocks of the old room cleared", interior.getName(), layout.layoutVersion(), built, cleared[0]);
                     }
+                    long began = System.nanoTime();
                     build(interior, layout, pastes);
+                    long millis = (System.nanoTime() - began) / 1_000_000L;
+                    int blocks = 0;
+                    for (Paste paste : pastes) {
+                        blocks += paste.sequence.pendingBlocks().size();
+                    }
+                    LAST_BUILD.put(townId, new long[] {pastes.size(), blocks, millis});
+                    LOG.atInfo().log("Museum interior %s: pasted %s modules, %s prefab cells in %s ms", interior.getName(), pastes.size(), blocks, millis);
                 }, interior))
                 .thenCompose(ignored -> CompletableFuture.runAsync(() -> {
                     AetherhavenPlugin plugin = AetherhavenPlugin.get();
@@ -299,6 +323,9 @@ public final class MuseumInteriorService {
                     }
                     if (town != null) {
                         town.getMuseum().markInteriorBuilt(layout.layoutVersion(), newBounds);
+                        if (signature != null && !signature.isEmpty()) {
+                            town.getMuseum().markInteriorSignature(signature);
+                        }
                         tm.updateTown(town);
                     }
                 }, home));
@@ -307,6 +334,7 @@ public final class MuseumInteriorService {
             .thenCompose(ignored -> shownKeys(home, townId))
             .thenCompose(shown -> MuseumDisplayService.reconcile(interior, layout.slots(), slot -> shown.contains(slot.key()), true))
             .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored -> result))
+            .thenCompose(result -> shows(home, interior, townId, layout).thenApply(shown -> result))
             .thenApply(result -> {
                 if (result.spawned() > 0 || result.removed() > 0) {
                     LOG.atInfo().log("Museum interior %s: %s displays spawned, %s removed, %s kept", interior.getName(), result.spawned(), result.removed(), result.kept());
@@ -364,8 +392,72 @@ public final class MuseumInteriorService {
         MuseumInteriorLifecycle.touch(townId);
         return shownKeys(home, townId)
             .thenCompose(shown -> MuseumDisplayService.reconcile(interior, layout.slots(), slot -> shown.contains(slot.key()), true))
-            .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored -> result));
+            .thenCompose(result -> MuseumFixtures.refresh(home, interior, townId).thenApply(ignored -> result))
+            .thenCompose(result -> shows(home, interior, townId, layout).thenApply(shown -> result));
     }
+
+    /**
+     * THE reconcile of DESIGN 4.2 step 6 for a generated plan, after every build and every wake: on the home thread
+     * the record's sticky state is settled and a snapshot taken, then every way of showing makes the interior match
+     * it. The sections of every mount, habitat and built box are woken first. Nothing happens for a fixed layout.
+     */
+    @Nonnull
+    private static CompletableFuture<com.hexvane.aetherhaven.museum.show.MuseumShow.Result> shows(
+        World home, World interior, UUID townId, MuseumInteriorLayout layout) {
+        MuseumPlanGenerator.Plan plan = layout.plan();
+        if (plan.isEmpty()) {
+            return CompletableFuture.completedFuture(com.hexvane.aetherhaven.museum.show.MuseumShow.Result.NONE);
+        }
+        List<int[]> boxes = new ArrayList<>();
+        SHOW_ERRORS.remove(townId);
+        return CompletableFuture.supplyAsync(() -> {
+            AetherhavenPlugin plugin = AetherhavenPlugin.get();
+            if (plugin == null) {
+                return null;
+            }
+            TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
+            TownRecord town = tm.getTown(townId);
+            if (town == null) {
+                return null;
+            }
+            TownMuseum museum = town.getMuseum();
+            MuseumFixtures.Settled settled = MuseumFixtures.settle(townId, museum, plan, null);
+            if (!settled.raised().isEmpty() || !settled.setsCompleted().isEmpty()) {
+                tm.updateTown(town);
+            }
+            boxes.addAll(museum.builtInteriorBounds());
+            return museum.snapshot();
+        }, home).thenCompose(snapshot -> {
+            if (snapshot == null) {
+                return CompletableFuture.completedFuture(com.hexvane.aetherhaven.museum.show.MuseumShow.Result.NONE);
+            }
+            List<int[]> cells = new ArrayList<>();
+            for (int[] box : boxes) {
+                cells.addAll(MuseumDisplayService.sectionCells(box[0], box[1], box[2], box[3], box[4], box[5]));
+            }
+            for (MuseumMount mount : plan.mounts()) {
+                cells.addAll(mount.cells());
+            }
+            return MuseumDisplayService.wake(interior, cells).thenCompose(ignored -> CompletableFuture.supplyAsync(
+                () -> MuseumShows.reconcile(new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, interior, plan, snapshot, boxes, null)), interior));
+        }).exceptionally(error -> {
+            // One way of showing that fails must never lock the Door: the galleries are built and the record is
+            // untouched by a show, so the visitor goes in and the next wake tries again.
+            LOG.atWarning().withCause(error).log("Museum interior %s: the shows could not be reconciled; the visitor enters anyway", interior.getName());
+            Throwable cause = error;
+            while (cause.getCause() != null) {
+                cause = cause.getCause();
+            }
+            SHOW_ERRORS.put(townId, cause.toString());
+            return com.hexvane.aetherhaven.museum.show.MuseumShow.Result.NONE;
+        });
+    }
+
+    /** The last error a town's shows threw on this server run (cleared at each reconcile). The checks fail on it. */
+    static final java.util.Map<UUID, String> SHOW_ERRORS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** {modules, prefab cells, milliseconds} of a town's last build on this server run. For the in-server checks. */
+    static final java.util.Map<UUID, long[]> LAST_BUILD = new java.util.concurrent.ConcurrentHashMap<>();
 
     private record Paste(MuseumInteriorLayout.Module module, IPrefabBuffer prefab, ConstructionPrefabSequence sequence,
         int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {}
@@ -380,7 +472,7 @@ public final class MuseumInteriorService {
                     LOG.atWarning().log("Museum interior: module %s has no prefab %s in any pack", module.id(), module.prefab());
                     continue;
                 }
-                ConstructionPrefabSequence sequence = ConstructionPasteOps.buildSequence(prefab, Rotation.None);
+                ConstructionPrefabSequence sequence = ConstructionPasteOps.buildSequence(prefab, module.yaw());
                 var blocks = sequence.pendingBlocks();
                 if (blocks.isEmpty()) {
                     continue;
@@ -411,8 +503,8 @@ public final class MuseumInteriorService {
         int index = 0;
         for (Paste paste : pastes) {
             Vector3i origin = new Vector3i(paste.module.x(), paste.module.y(), paste.module.z());
-            ConstructionPasteOps.forcePasteAllSolids(interior, origin, Rotation.None, false, paste.prefab);
-            ConstructionPasteOps.placeInteractiveBlockEntitiesFromPrefab(interior, origin, Rotation.None, paste.prefab);
+            ConstructionPasteOps.forcePasteAllSolids(interior, origin, paste.module.yaw(), false, paste.prefab);
+            ConstructionPasteOps.placeInteractiveBlockEntitiesFromPrefab(interior, origin, paste.module.yaw(), paste.prefab);
             ConstructionPasteOps.finishFluidsAndEntities(
                 interior, origin, paste.sequence.prefabRotation(), index++, false, paste.prefab, paste.sequence.prefabEntitiesInOrder(), store);
         }

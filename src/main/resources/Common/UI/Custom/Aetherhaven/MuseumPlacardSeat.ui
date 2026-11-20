@@ -1,0 +1,15 @@
+$M = "MuseumTheme.ui";
+Group { Anchor: (Height: 74);
+ Group #Seat { Anchor: (Bottom: 6); Background: $M.@Card;
+  Group #SeatSlot { Anchor: (Left: 6, Top: 6, Width: 56, Height: 56); Background: $M.@Slot;
+   ItemIcon #SeatIcon { Anchor: (Left: 10, Top: 10, Width: 36, Height: 36); }
+   Group #SeatShade { Anchor: (Left: 6, Top: 6, Width: 44, Height: 44); Background: #2a2228(0.86); Visible: false; }
+  }
+  Label #SeatName { Anchor: (Left: 74, Top: 7, Right: 124, Height: 20); Style: (...$M.@InkLabel, FontSize: 15, RenderBold: true); }
+  Label #SeatMissing { Anchor: (Left: 74, Top: 7, Right: 124, Height: 20); Text: "Not yet found"; Visible: false; Style: (...$M.@InkLabel, FontSize: 15, RenderBold: true, TextColor: #94806c); }
+  Label #SeatNote { Anchor: (Left: 74, Top: 28, Right: 124, Height: 34); Style: (...$M.@InkLabel, FontSize: 12, Wrap: true, TextColor: #6b5444); }
+  Button #SeatTake { Anchor: (Right: 10, Top: 17, Width: 108, Height: 32); Style: $M.@ButtonStyle; Visible: false;
+   Label #SeatTakeText { Text: "Take back"; Style: $M.@ButtonLabel; HitTestVisible: false; }
+  }
+ }
+}

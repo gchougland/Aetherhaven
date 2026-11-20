@@ -1,0 +1,36 @@
+$C = "../Common.ui";
+$M = "MuseumTheme.ui";
+// One hall bay of the Directory: the west room, the hall, the east room.
+Group { Anchor: (Height: 82); LayoutMode: Left;
+ Group #BayWestSlot { FlexWeight: 1; Padding: (Top: 4, Bottom: 4);
+  Button #BayWest { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: $M.@CardStyle;
+   Group #BayWestChosen { Background: $M.@CardChosen; Visible: false; HitTestVisible: false; }
+   Group { Anchor: (Left: 6, Top: 7, Width: 52, Height: 52); Background: $M.@Slot; HitTestVisible: false;
+    ItemIcon #BayWestIcon { Anchor: (Left: 10, Top: 10, Width: 32, Height: 32); }
+   }
+   Label #BayWestName { Anchor: (Left: 66, Top: 6, Right: 8, Height: 20); Style: (...$M.@InkLabel, FontSize: 14, RenderBold: true); HitTestVisible: false; }
+   Label #BayWestCount { Anchor: (Left: 66, Top: 27, Right: 8, Height: 16); Style: (...$M.@InkLabel, FontSize: 12, TextColor: #6b5444); HitTestVisible: false; }
+   Group { Anchor: (Left: 66, Right: 10, Top: 47, Height: 12); Background: $M.@Track; OutlineSize: 1; OutlineColor: #4f2f20; Padding: (Full: 2); HitTestVisible: false;
+    ProgressBar #BayWestBar { Bar: $M.@Fill; Value: 0.0; }
+   }
+  }
+ }
+ Group #BayHall { Anchor: (Width: 96); Background: #4f2f20; Padding: (Left: 3, Right: 3);
+  Group { Background: #873930;
+   Label #BayHallLabel { Style: (...$M.@SmallHead, FontSize: 10, TextColor: #f5efde, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true); }
+  }
+ }
+ Group #BayEastSlot { FlexWeight: 1; Padding: (Top: 4, Bottom: 4);
+  Button #BayEast { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: $M.@CardStyle;
+   Group #BayEastChosen { Background: $M.@CardChosen; Visible: false; HitTestVisible: false; }
+   Group { Anchor: (Left: 6, Top: 7, Width: 52, Height: 52); Background: $M.@Slot; HitTestVisible: false;
+    ItemIcon #BayEastIcon { Anchor: (Left: 10, Top: 10, Width: 32, Height: 32); }
+   }
+   Label #BayEastName { Anchor: (Left: 66, Top: 6, Right: 8, Height: 20); Style: (...$M.@InkLabel, FontSize: 14, RenderBold: true); HitTestVisible: false; }
+   Label #BayEastCount { Anchor: (Left: 66, Top: 27, Right: 8, Height: 16); Style: (...$M.@InkLabel, FontSize: 12, TextColor: #6b5444); HitTestVisible: false; }
+   Group { Anchor: (Left: 66, Right: 10, Top: 47, Height: 12); Background: $M.@Track; OutlineSize: 1; OutlineColor: #4f2f20; Padding: (Full: 2); HitTestVisible: false;
+    ProgressBar #BayEastBar { Bar: $M.@Fill; Value: 0.0; }
+   }
+  }
+ }
+}

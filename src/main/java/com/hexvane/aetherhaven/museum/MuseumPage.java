@@ -9,6 +9,7 @@ import com.hexvane.aetherhaven.town.TownPlayerResolution;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
 import com.hexvane.aetherhaven.ui.UiMaterialLabels;
+import com.hexvane.aetherhaven.reputation.VillagerReputationService;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -37,7 +38,7 @@ import javax.annotation.Nonnull;
 public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumPage.Data> {
     private record Context(AetherhavenPlugin plugin, TownManager manager, TownRecord town, boolean member, boolean inTownWorld) {}
 
-    private static final int COLUMNS = 2, MAX_STEPS = 4;
+    private static final int COLUMNS = 2, MAX_STEPS = 4, MAX_ARRIVALS = 5;
     static final String L = "aetherhaven_museum_ledger.";
     private final UUID townId;
     private final boolean requireBuilding;
@@ -122,8 +123,12 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
         int total = MuseumPolicy.donatedTotal(museum, wings);
         b.set("#LedgerSummary.TextSpans", Message.translation(L + "summary")
             .param("donated", Integer.toString(total)).param("total", Integer.toString(catalog.totalExhibits())));
+        b.set("#LedgerCount.Value", MuseumLedgerRules.fraction(total, catalog.totalExhibits()));
+        b.set("#LedgerTitle.TextSpans", Message.translation(L + "title"));
+        b.set("#WingsHead.TextSpans", Message.translation(L + "wings"));
         b.set("#LedgerHowTo.TextSpans", Message.translation(L + "howTo"));
         b.set("#RewardsTitle.TextSpans", Message.translation(L + "rewards"));
+        drawLeftFoot(b, store, museum);
         b.clear("#Wings");
         for (int index = 0; index < wings.size(); index++) {
             var wing = wings.get(index);
@@ -142,6 +147,14 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
         }
         var wing = catalog.wing(selected);
         drawWing(b, e, c, wing);
+        // Go to room: only inside this town's own galleries, and only when the plan has a room of the chosen wing.
+        String roomId = wing == null ? null : roomOf(wing.id());
+        boolean go = roomId != null && townId.equals(MuseumLedgerRules.townIdFromWorldName(store.getExternalData().getWorld().getName()));
+        b.set("#LedgerGo.Visible", go);
+        if (go) {
+            b.set("#LedgerGoText.TextSpans", Message.translation(L + "go"));
+            e.addEventBinding(CustomUIEventBindingType.Activating, "#LedgerGo", EventData.of("Action", "Go").append("Key", roomId), false);
+        }
         b.set("#LedgerNote.TextSpans", note != null ? note
             : total == 0 ? Message.translation(L + "note.empty")
             : wing != null && MuseumPolicy.donatedCount(museum, wing) >= wing.exhibits().size()
@@ -190,8 +203,9 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
         var paid = new ArrayList<Boolean>();
         for (int index = 0; index < shown; index++) {
             var reward = wing.rewards().get(index);
-            needed.add(MuseumPolicy.neededFor(wing, reward));
-            paid.add(state != null && state.paid(reward.atCount()));
+            // Through the frozen helpers only (contract 6): a fraction-only step is stored as its paidStep().
+            needed.add(MuseumLedgerRules.neededFor(reward.atCount(), wing.exhibits().size(), count -> reward.due(count, wing.exhibits().size())));
+            paid.add(state != null && state.paid(reward.paidStep()));
         }
         var states = MuseumLedgerRules.stepStates(needed, paid, donated);
         for (int index = 0; index < shown; index++) {
@@ -209,6 +223,9 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
             b.set(step + " #StepCoinCount.Text", reward.goldCoins() > 0 ? Integer.toString(reward.goldCoins()) : "");
             var first = reward.items().isEmpty() ? null : reward.items().getFirst();
             b.set(step + " #StepItem.Visible", first != null);
+            // The iron frames go with their icons, so a step without an item shows no empty frame.
+            b.set(step + " #StepCoinSlot.Visible", reward.goldCoins() > 0);
+            b.set(step + " #StepItemSlot.Visible", first != null);
             b.set(step + " #StepItem.ItemId", first == null ? GoldCoinPayment.coinItemId() : first.itemId());
             b.set(step + " #StepItemCount.Text", first == null ? "" : Integer.toString(first.count()));
             boolean collectHere = stepState == MuseumLedgerRules.StepState.READY && c.member() && c.inTownWorld();
@@ -218,6 +235,59 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
             if (collectHere)
                 e.addEventBinding(CustomUIEventBindingType.Activating, step, EventData.of("Action", "Collect"), false);
         }
+    }
+
+    /** The first room of the plan that shows this wing, or null. */
+    private static String roomOf(String wingId) {
+        for (var room : MuseumPlanGenerator.current().rooms()) {
+            if (room.wingId().equals(wingId)) return room.id();
+        }
+        return null;
+    }
+
+    /** The foot of the left page: the Wanted line (MuseumWanted), the five newest arrivals, pieces in storage. */
+    private void drawLeftFoot(UICommandBuilder b, Store<EntityStore> store, TownMuseum museum) {
+        var catalog = MuseumCatalog.current();
+        String wanted = MuseumWanted.wanted(townId, museum, VillagerReputationService.currentGameEpochDay(store));
+        int colon = wanted == null ? -1 : wanted.indexOf(':');
+        var wantedWing = colon > 0 ? catalog.wing(wanted.substring(0, colon)) : null;
+        var wantedExhibit = wantedWing == null ? null : wantedWing.exhibit(wanted.substring(colon + 1));
+        b.set("#LedgerWanted.Visible", wantedExhibit != null);
+        if (wantedExhibit != null) {
+            b.set("#WantedHead.TextSpans", Message.translation(L + "wanted"));
+            b.set("#WantedIcon.ItemId", wantedExhibit.itemId());
+            b.set("#WantedText.TextSpans", Message.translation(L + "wanted.line").param("item", UiMaterialLabels.itemNameMessage(wantedExhibit.itemId()))
+                .param("hint", wantedExhibit.hintLangKey() == null ? Message.translation(L + "missingNoHint") : Message.translation(wantedExhibit.hintLangKey())));
+        }
+        var newest = MuseumLedgerRules.newest(arrivals(museum, catalog), MAX_ARRIVALS);
+        b.set("#LedgerArrivals.Visible", !newest.isEmpty());
+        b.clear("#Arrivals");
+        if (!newest.isEmpty()) {
+            b.set("#ArrivalsHead.TextSpans", Message.translation(L + "arrivals"));
+            for (int index = 0; index < newest.size(); index++) {
+                b.append("#Arrivals", "Aetherhaven/MuseumLedgerArrival.ui");
+                b.set("#Arrivals[" + index + "] #ArrivalIcon.ItemId", newest.get(index));
+            }
+        }
+        int stored = MuseumPlanGenerator.current().inStorage().size();
+        b.set("#LedgerStorage.Visible", stored > 0);
+        if (stored > 0) b.set("#LedgerStorage.TextSpans", Message.translation(L + "storage").param("count", Integer.toString(stored)));
+    }
+
+    /** Every record that has an exhibit on this server, as (day, item id); a record without a day counts as day 0. */
+    private static java.util.List<MuseumLedgerRules.Arrival> arrivals(TownMuseum museum, MuseumCatalog catalog) {
+        var out = new ArrayList<MuseumLedgerRules.Arrival>();
+        if (museum == null) return out;
+        for (var wing : catalog.wings()) {
+            var state = museum.peekWing(wing.id());
+            if (state == null) continue;
+            for (var entry : state.donated().entrySet()) {
+                if (!wing.has(entry.getKey())) continue;
+                Long day = entry.getValue() == null ? null : entry.getValue().day();
+                out.add(new MuseumLedgerRules.Arrival(day == null ? 0L : day, entry.getKey()));
+            }
+        }
+        return out;
     }
 
     private static Message given(TownMuseum.Donation donation) {
@@ -235,6 +305,9 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
         switch (data.action) {
             case "Wing" -> { if (MuseumCatalog.current().wing(data.key) != null) selected = data.key; }
             case "Collect" -> { if (wing != null) collect(ref, store, c, wing); }
+            case "Go" -> {
+                if (data.key != null && MuseumScreenUse.travel(store.getExternalData().getWorld(), ref, playerRef, townId, data.key)) { close(); return; }
+            }
             default -> {}
         }
         var b = new UICommandBuilder(); var e = new UIEventBuilder();

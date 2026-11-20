@@ -1,0 +1,11 @@
+$M = "MuseumTheme.ui";
+Group { Anchor: (Width: 124, Height: 150);
+ Group #Resident { Anchor: (Left: 3, Right: 3, Bottom: 6); Background: $M.@Card;
+  Group #ResSlot { Anchor: (Top: 8, Width: 64, Height: 64); Background: $M.@Slot;
+   ItemIcon #ResIcon { Anchor: (Left: 12, Top: 12, Width: 40, Height: 40); }
+   Group #ResShade { Anchor: (Left: 7, Top: 7, Width: 50, Height: 50); Background: #2a2228(0.86); Visible: false; }
+  }
+  Label #ResName { Anchor: (Left: 6, Right: 6, Top: 76, Height: 36); Style: (...$M.@InkLabel, FontSize: 13, RenderBold: true, Wrap: true, HorizontalAlignment: Center); }
+  Label #ResNote { Anchor: (Left: 6, Right: 6, Top: 110, Height: 30); Style: (...$M.@InkLabel, FontSize: 11, Wrap: true, HorizontalAlignment: Center, TextColor: #6b5444); }
+ }
+}

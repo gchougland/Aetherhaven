@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "core_trophies",
+  "wing": "trophies",
+  "order": 100,
+  "arm": "town",
+  "nameLangKey": "aetherhaven_trophies.museum.wing.name",
+  "prefab": "Museum/Gallery_Wing_Trophies.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "west",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "s01",
+      "itemId": "Aetherhaven_Trophy_Carnival",
+      "cell": [
+        11,
+        2,
+        1
+      ],
+      "kind": "shelf",
+      "facing": "south"
+    },
+    {
+      "mount": "s02",
+      "itemId": "Aetherhaven_Trophy_Hallows_Eve",
+      "cell": [
+        8,
+        2,
+        1
+      ],
+      "kind": "shelf",
+      "facing": "south"
+    },
+    {
+      "mount": "s03",
+      "itemId": "Aetherhaven_Trophy_Market",
+      "cell": [
+        5,
+        2,
+        1
+      ],
+      "kind": "shelf",
+      "facing": "south"
+    },
+    {
+      "mount": "s04",
+      "itemId": "Aetherhaven_Trophy_New_Life",
+      "cell": [
+        2,
+        2,
+        1
+      ],
+      "kind": "shelf",
+      "facing": "south"
+    },
+    {
+      "mount": "s05",
+      "itemId": "Aetherhaven_Trophy_Pig_Race",
+      "cell": [
+        12,
+        2,
+        11
+      ],
+      "kind": "shelf",
+      "facing": "north"
+    },
+    {
+      "mount": "s06",
+      "itemId": "Aetherhaven_Trophy_Snowball",
+      "cell": [
+        9,
+        2,
+        11
+      ],
+      "kind": "shelf",
+      "facing": "north"
+    },
+    {
+      "mount": "s07",
+      "itemId": "Aetherhaven_Trophy_Tree_Climbing",
+      "cell": [
+        6,
+        2,
+        11
+      ],
+      "kind": "shelf",
+      "facing": "north"
+    },
+    {
+      "mount": "s08",
+      "itemId": "Aetherhaven_Trophy_Wintertide",
+      "cell": [
+        3,
+        2,
+        11
+      ],
+      "kind": "shelf",
+      "facing": "north"
+    }
+  ]
+}

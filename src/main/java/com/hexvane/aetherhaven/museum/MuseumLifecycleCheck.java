@@ -316,7 +316,9 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
             }
             long up = (System.currentTimeMillis() - java.lang.management.ManagementFactory.getRuntimeMXBean().getStartTime()) / 1000;
             reporter(ctx).accept("Museum lifecycle state: " + (loaded + asleep) + " interior folders, " + loaded + " in memory, " + asleep + " asleep, "
-                + deleted + " in worlds-deleted, " + up + " s after the server process began. " + String.join("; ", lines));
+                + deleted + " in worlds-deleted, " + up + " s after the server process began. Room task: "
+                + MuseumRoomTask.counters()[0] + " interior ticks, " + MuseumRoomTask.counters()[1] + " wakes, " + MuseumRoomTask.counters()[2]
+                + " sleeps, " + MuseumRoomTask.listeners().size() + " listeners. " + String.join("; ", lines));
             return CompletableFuture.completedFuture(null);
         }
     }
@@ -450,6 +452,94 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
                 report.accept("Museum lifecycle count: " + (error != null ? "FAIL at " + root(error)
                     : lines.isEmpty() ? "no interior on this server."
                     : lines.stream().map(CompletableFuture::join).collect(Collectors.joining(" | "))));
+                return null;
+            });
+        }
+    }
+
+    /**
+     * {@code /ah test museumlifecyclekill}, typed by a player standing in their town (not inside). With the galleries
+     * closed for this run, presses the Door through the same handler a block Use calls and looks where the player is
+     * and which interiors exist; a stack the town keeps for the player that this server cannot rebuild must still be
+     * kept after the press. Then opens the galleries again and presses once more: the player must arrive inside.
+     */
+    static final class Kill extends AbstractAsyncCommand {
+        private static final String MARK = "museum-life-check:not-a-stack";
+
+        Kill() {
+            super("museumlifecyclekill", "Walk-in Museum: the kill switch keeps the Door shut, and kept stacks are never lost at the Door");
+            setPermissionGroups("hytale:WorldEditor");
+        }
+
+        @Override
+        protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
+            Consumer<String> report = reporter(ctx);
+            Ref<EntityStore> player = ctx.isPlayer() ? ctx.senderAsPlayerRef() : null;
+            if (player == null || !player.isValid()) {
+                report.accept("Museum kill switch check: FAIL at setup: type this as a player standing in their town.");
+                return CompletableFuture.completedFuture(null);
+            }
+            World home = player.getStore().getExternalData().getWorld();
+            AetherhavenPlugin plugin = AetherhavenPlugin.get();
+            List<String> facts = new ArrayList<>();
+            UUID[] townBox = new UUID[1];
+            String[] uuidBox = new String[1];
+            PlayerRef[] refBox = new PlayerRef[1];
+            return CompletableFuture.supplyAsync(() -> {
+                require(!MuseumInteriorService.isInterior(home), "setup", "the caller is inside the galleries");
+                Store<EntityStore> store = home.getEntityStore().getStore();
+                PlayerRef playerRef = store.getComponent(player, PlayerRef.getComponentType());
+                TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
+                TownRecord town = TownPlayerResolution.resolveActiveTown(home, store, player, tm);
+                require(playerRef != null && town != null, "setup", "the caller has no town here");
+                townBox[0] = town.getTownId();
+                uuidBox[0] = playerRef.getUuid().toString();
+                refBox[0] = playerRef;
+                town.getMuseum().owe(uuidBox[0], MARK);
+                tm.updateTown(town);
+                MuseumInteriorLifecycle.closeForCheck(true);
+                MuseumBlockUse.doorAtPlayer(home, player, false);
+                return null;
+            }, home).thenCompose(ignored -> pause(4000)).thenCompose(ignored -> CompletableFuture.supplyAsync(() -> {
+                World now = player.isValid() ? player.getStore().getExternalData().getWorld() : null;
+                require(now == home, "closed", "the player is no longer in " + home.getName() + " after pressing a closed Door");
+                TownRecord town = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(townBox[0]);
+                int kept = town.getMuseum().owedCount(uuidBox[0]);
+                facts.add("Galleries closed: the Door press left the player in " + home.getName() + ".");
+                MuseumInteriorLifecycle.closeForCheck(false);
+                boolean loadedBefore = Universe.get().getWorld(MuseumInteriorService.worldName(townBox[0])) != null;
+                facts.add("Interior of the town in memory after the closed press: " + loadedBefore + ".");
+                MuseumBlockUse.doorAtPlayer(home, player, false);
+                return kept;
+            }, home)).thenCompose(kept -> until(() -> {
+                // Moving between worlds gives the player a new entity: ask the connection for the current one.
+                Ref<EntityStore> now = refBox[0].getReference();
+                return now != null && now.isValid() && MuseumInteriorService.isInterior(now.getStore().getExternalData().getWorld());
+            },
+                System.currentTimeMillis() + 30000).thenApply(inside -> {
+                require(inside, "open", "the player did not arrive in the galleries within 30 s of pressing the open Door");
+                facts.add("Galleries open again: the same press took the player inside.");
+                return kept;
+            })).thenCompose(kept -> CompletableFuture.supplyAsync(() -> {
+                TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
+                TownRecord town = tm.getTown(townBox[0]);
+                List<String> after = town.getMuseum().takeOwed(uuidBox[0]);
+                boolean markKept = after.contains(MARK);
+                for (String saved : after) {
+                    if (!MARK.equals(saved)) {
+                        town.getMuseum().owe(uuidBox[0], saved);
+                    }
+                }
+                tm.updateTown(town);
+                require(kept >= 1 && markKept, "owed", "a kept stack this server cannot rebuild was dropped at the Door (kept after the closed press "
+                    + kept + ", after the open press " + markKept + ")");
+                facts.add("A kept stack that cannot be rebuilt here stayed kept through both presses, and was cleared by the check.");
+                return null;
+            }, home)).orTimeout(60, TimeUnit.SECONDS).handle((done, error) -> {
+                MuseumInteriorLifecycle.closeForCheck(false);
+                report.accept(error == null
+                    ? "Museum kill switch check: PASS. " + String.join(" ", facts)
+                    : "Museum kill switch check: FAIL at " + root(error) + (facts.isEmpty() ? "" : " (before that: " + String.join(" ", facts) + ")"));
                 return null;
             });
         }

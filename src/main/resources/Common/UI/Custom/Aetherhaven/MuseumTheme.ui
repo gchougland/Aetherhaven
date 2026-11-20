@@ -1,0 +1,33 @@
+// The museum's own look for every museum screen (m2-screens): walnut frame, parchment page, oxblood ribbons,
+// blackened iron icon frames, brass only as a one pixel rule and the dot of a seal. No gold fields, no teal.
+@Frame = PatchStyle(TexturePath: "MuseumWalnut.png", Border: 14);
+@Page = PatchStyle(TexturePath: "MuseumParchment.png", Border: 8);
+@Ribbon = PatchStyle(TexturePath: "MuseumRibbon.png", HorizontalBorder: 12, VerticalBorder: 0);
+@Slot = PatchStyle(TexturePath: "MuseumIronSlot.png", Border: 7);
+@SlotEmpty = PatchStyle(TexturePath: "MuseumIronSlotEmpty.png", Border: 7);
+@Track = PatchStyle(Color: #d9ccae);
+@Fill = PatchStyle(Color: #6e2230);
+@Card = PatchStyle(TexturePath: "MuseumCard.png", Border: 3);
+@CardHover = PatchStyle(TexturePath: "MuseumCardHover.png", Border: 3);
+@CardChosen = PatchStyle(TexturePath: "MuseumCardChosen.png", Border: 3);
+@Button = PatchStyle(TexturePath: "MuseumButton.png", Border: 6);
+@ButtonHover = PatchStyle(TexturePath: "MuseumButtonHover.png", Border: 6);
+@Seal = PatchStyle(TexturePath: "MuseumSeal.png");
+
+@Ink = #3a2418;
+@InkSoft = #6b5444;
+@InkFaint = #94806c;
+@Cream = #f5efde;
+@Oxblood = #7a2430;
+@Brass = #a37d36;
+@Spine = #2f1712;
+
+@InkLabel = LabelStyle(FontSize: 14, TextColor: #3a2418);
+@HeadLabel = LabelStyle(FontName: "Secondary", FontSize: 18, TextColor: #f5efde, HorizontalAlignment: Center, VerticalAlignment: Center);
+@SmallHead = LabelStyle(FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1, TextColor: #7a2430);
+@ButtonLabel = LabelStyle(FontSize: 13, RenderBold: true, TextColor: #f5efde, HorizontalAlignment: Center, VerticalAlignment: Center);
+@ButtonStyle = (Default: (Background: @Button), Hovered: (Background: @ButtonHover), Pressed: (Background: @ButtonHover));
+@CardStyle = (Default: (Background: @Card), Hovered: (Background: @CardHover), Pressed: (Background: @CardChosen));
+
+// A one pixel brass rule across the page.
+@Rule = Group { Anchor: (Height: 1, Top: 6, Bottom: 6); Background: #a37d36; };

@@ -1,0 +1,443 @@
+package com.hexvane.aetherhaven.museum;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.StringReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.junit.jupiter.api.Test;
+
+/**
+ * The Museum 2 plan as generated from the files that ship: the straight hall and the hub with three arms, read back
+ * against the prefabs cell by cell, walked from the arrival cell, and the things a plan must refuse.
+ */
+class MuseumPlanGeneratorTest {
+    private static final ClassLoader LOADER = MuseumPlanGeneratorTest.class.getClassLoader();
+    private static final Map<String, List<MuseumPlanGenerator.PrefabCell>> READ = new HashMap<>();
+
+    /** The prefab JSON as shipped: blocks with their turn and filler, fluids as cells with no block. */
+    private static final MuseumPlanGenerator.Prefabs PREFABS = prefab -> READ.computeIfAbsent(prefab, path -> {
+        try (InputStream in = LOADER.getResourceAsStream("Server/Prefabs/" + path)) {
+            if (in == null) {
+                return null;
+            }
+            JsonObject root = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            List<MuseumPlanGenerator.PrefabCell> cells = new ArrayList<>();
+            for (JsonElement element : root.getAsJsonArray("blocks")) {
+                JsonObject b = element.getAsJsonObject();
+                cells.add(new MuseumPlanGenerator.PrefabCell(b.get("x").getAsInt(), b.get("y").getAsInt(), b.get("z").getAsInt(), b.get("name").getAsString(),
+                    b.has("rotation") ? b.get("rotation").getAsInt() : 0, b.has("filler") ? b.get("filler").getAsInt() : 0, false));
+            }
+            if (root.has("fluids")) {
+                for (JsonElement element : root.getAsJsonArray("fluids")) {
+                    JsonObject f = element.getAsJsonObject();
+                    cells.add(new MuseumPlanGenerator.PrefabCell(f.get("x").getAsInt(), f.get("y").getAsInt(), f.get("z").getAsInt(), "", 0, 0, true));
+                }
+            }
+            return cells;
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+    });
+
+    private static List<MuseumWing> wings(List<String> lines) {
+        return MuseumCatalog.readAll(LOADER, lines);
+    }
+
+    private static MuseumPlanGenerator.Generated shipped(String shape, int necks) {
+        List<String> lines = new ArrayList<>();
+        MuseumPlanGenerator.Spine spine = MuseumPlanGenerator.readSpine(LOADER, lines).withShape(shape);
+        if (necks >= 0) {
+            spine = spine.withNecks(necks);
+        }
+        return MuseumPlanGenerator.generate(spine, MuseumPlanGenerator.readRooms(LOADER, lines), wings(new ArrayList<>()), List.of(), PREFABS, 30, true, lines);
+    }
+
+    /** Every block of every module where the plan pastes it. */
+    private static Set<Long> world(MuseumPlanGenerator.Generated made) {
+        Set<Long> solid = new HashSet<>();
+        for (MuseumInteriorLayout.Module module : made.modules()) {
+            List<MuseumPlanGenerator.PrefabCell> cells = PREFABS.cells(module.prefab());
+            assertNotNull(cells, module.prefab());
+            for (MuseumPlanGenerator.PrefabCell cell : cells) {
+                if (!cell.block().isEmpty()) {
+                    int[] t = MuseumPlanGenerator.turnCell(module.rotation(), cell.x(), cell.z());
+                    solid.add(key(module.x() + t[0], module.y() + cell.y(), module.z() + t[1]));
+                }
+            }
+        }
+        return solid;
+    }
+
+    private static long key(int x, int y, int z) {
+        return ((long) (x + 4096) << 40) | ((long) (y + 4096) << 20) | (z + 4096);
+    }
+
+    private static void assertWalkable(MuseumPlanGenerator.Generated made) {
+        Set<Long> solid = world(made);
+        int[] o = made.spine().origin();
+        int[] a = made.spine().arrival();
+        List<int[]> targets = new ArrayList<>();
+        for (MuseumPlanGenerator.Room room : made.plan().rooms()) {
+            assertNotNull(room.doorwayInside(), room.id() + " has no travel cell");
+            targets.add(room.doorwayInside());
+        }
+        List<int[]> missed = MuseumPlanGenerator.unreachable(c -> solid.contains(key(c[0], c[1], c[2])),
+            new int[] {o[0] + a[0], o[1] + a[1], o[2] + a[2]}, targets, 400000);
+        assertTrue(missed.isEmpty(), missed.size() + " travel cells cannot be walked to from the arrival cell, first "
+            + (missed.isEmpty() ? "" : missed.get(0)[0] + "," + missed.get(0)[1] + "," + missed.get(0)[2]));
+        // Every mount stands where the plan says: its own block, turned with its room.
+        for (MuseumMount mount : made.plan().mounts()) {
+            assertTrue(solid.contains(key(mount.x(), mount.y(), mount.z())), mount.key() + " has no block at its anchor");
+        }
+    }
+
+    private static void assertNoOverlap(MuseumPlanGenerator.Plan plan) {
+        List<MuseumPlanGenerator.Room> rooms = plan.rooms();
+        for (int a = 0; a < rooms.size(); a++) {
+            for (int b = a + 1; b < rooms.size(); b++) {
+                assertFalse(MuseumPlanGenerator.overlap(rooms.get(a).box(), rooms.get(b).box()), rooms.get(a).id() + " overlaps " + rooms.get(b).id());
+            }
+        }
+    }
+
+    @Test
+    void theStraightHallHoldsEveryConvertedRoomUnturnedAndCanBeWalked() {
+        MuseumPlanGenerator.Generated made = shipped("straight", -1);
+        assertTrue(made.checked());
+        MuseumPlanGenerator.Plan plan = made.plan();
+        assertEquals(11, plan.rooms().size(), "ten converted rooms and one overflow room: " + plan.refusals());
+        for (MuseumPlanGenerator.Room room : plan.rooms()) {
+            if (!room.id().startsWith("core_annex")) {
+                assertEquals(room.west() ? 0 : 0, room.rotation(), room.id() + " should stand as it was built");
+            }
+        }
+        // The 124 exhibits of the first museum keep a bound seat, and the overflow room takes twelve more.
+        int seated = 0;
+        for (MuseumSeat seat : plan.seats()) {
+            seated += seat.spare() ? 0 : 1;
+        }
+        assertEquals(124 + 12, seated);
+        assertEquals(124 + 12, made.legacySlots().size(), "every seat on old-kit furniture is also a slot of the first museum's display code");
+        int catalogue = 0;
+        for (MuseumWing wing : wings(new ArrayList<>())) {
+            catalogue += wing.exhibits().size();
+        }
+        assertEquals(catalogue - seated, plan.inStorage().size(), "what has no seat is in storage, never lost");
+        assertNoOverlap(plan);
+        assertWalkable(made);
+        assertEquals(16, plan.signature().length());
+        assertEquals(plan.signature(), shipped("straight", -1).plan().signature(), "the same files give the same signature");
+    }
+
+    @Test
+    void theHubHasThreeArmsWithBaysAtAQuarterTurnAndCanBeWalked() {
+        MuseumPlanGenerator.Generated made = shipped("hub", -1);
+        MuseumPlanGenerator.Plan plan = made.plan();
+        assertEquals(11, plan.rooms().size(), String.valueOf(plan.refusals()));
+        Map<String, Integer> perArm = new HashMap<>();
+        for (MuseumPlanGenerator.Room room : plan.rooms()) {
+            perArm.merge(room.arm(), 1, Integer::sum);
+        }
+        assertEquals(Map.of("life", 5, "arms", 2, "town", 4), perArm);
+        Set<Integer> bayTurns = new HashSet<>();
+        for (MuseumInteriorLayout.Module module : made.modules()) {
+            if (module.id().contains("bay_")) {
+                bayTurns.add(module.rotation());
+            }
+            if (module.id().equals("hall_life_bay_1")) {
+                // The north arm's first bay (anchor 5, -13) a quarter turn about the rotunda's centre.
+                assertEquals(List.of(-13, 12, 1), List.of(module.x(), module.z(), module.rotation()));
+            }
+            if (module.id().equals("hall_town_bay_1")) {
+                assertEquals(List.of(30, 5, 3), List.of(module.x(), module.z(), module.rotation()));
+            }
+        }
+        assertEquals(Set.of(0, 1, 3), bayTurns);
+        assertNoOverlap(plan);
+        for (String line : plan.refusals()) {
+            assertFalse(line.contains("overlap"), line);
+        }
+        assertWalkable(made);
+        assertNotEquals(shipped("straight", -1).plan().signature(), plan.signature());
+    }
+
+    @Test
+    void cornerRoomsThatWouldCollideAreMovedToTheNextDoorwayWithALine() {
+        MuseumPlanGenerator.Generated tight = shipped("hub", 0);
+        List<String> moved = new ArrayList<>();
+        for (String line : tight.plan().refusals()) {
+            if (line.contains("it would overlap")) {
+                moved.add(line);
+            }
+        }
+        assertFalse(moved.isEmpty(), "without a neck bay the corner rooms of two arms share cells");
+        assertTrue(moved.get(0).startsWith("Museum: room core_"), moved.get(0));
+        assertNoOverlap(tight.plan());
+        assertWalkable(tight);
+    }
+
+    private static final String RELICS = "Museum/Gallery_Wing_Relics.prefab.json";
+
+    private static MuseumPlanGenerator.RoomFile room(String json, List<String> lines) {
+        return MuseumPlanGenerator.parseRoom(new StringReader(json), "TestPack", "test.json", lines);
+    }
+
+    private static List<String> refusalsFor(String json) {
+        List<String> lines = new ArrayList<>();
+        MuseumPlanGenerator.RoomFile room = room(json, lines);
+        List<MuseumPlanGenerator.RoomFile> rooms = new ArrayList<>();
+        if (room != null) {
+            rooms.add(room);
+        }
+        return MuseumPlanGenerator.generate(MuseumPlanGenerator.Spine.STRAIGHT, rooms, wings(new ArrayList<>()), List.of(), PREFABS, 30, true, lines).plan().refusals();
+    }
+
+    @Test
+    void aRoomThatLiesAboutItsPrefabIsRefusedWholeAndTheLineSaysWhy() {
+        // The Relics room is 15 x 8 x 13, doorway in its east wall centred on 6, a plinth at 3,1,2 facing south.
+        String honest = "{\"schema\":1,\"id\":\"t_room\",\"wing\":\"relics\",\"prefab\":\"" + RELICS + "\",\"size\":[15,8,13],"
+            + "\"doorway\":{\"side\":\"east\",\"offset\":6},\"slots\":[{\"mount\":\"a\",\"itemId\":\"X\",\"cell\":[3,1,2],\"kind\":\"plinth\",\"facing\":\"south\"}]}";
+        for (String line : refusalsFor(honest)) {
+            assertFalse(line.contains("refused"), line);
+        }
+        String size = refusalsFor(honest.replace("[15,8,13]", "[14,8,13]")).toString();
+        assertTrue(size.contains("Museum: room t_room refused: size says 14,8,13 but its prefab covers 0,0,0 to 14,7,12"), size);
+        String door = refusalsFor(honest.replace("\"side\":\"east\"", "\"side\":\"west\"")).toString();
+        assertTrue(door.contains("Museum: room t_room refused: doorway cell 0,1,5 holds "), door);
+        String block = refusalsFor(honest.replace("[3,1,2]", "[3,0,2]")).toString();
+        assertTrue(block.contains("Museum: room t_room refused: slot a at 3,0,2 holds ") && block.contains(", wanted Aetherhaven_Museum_Plinth"), block);
+        String turn = refusalsFor(honest.replace("\"facing\":\"south\"", "\"facing\":\"east\"")).toString();
+        assertTrue(turn.contains("Museum: room t_room refused: slot a at 3,1,2 holds Aetherhaven_Museum_Plinth turned south, wanted Aetherhaven_Museum_Plinth facing east"), turn);
+        String kind = refusalsFor(honest.replace("\"plinth\"", "\"no_such_stand\"")).toString();
+        assertTrue(kind.contains("names kind no_such_stand, which no pack here has"), kind);
+        String prefab = refusalsFor(honest.replace(RELICS, "Museum/No_Such_Room.prefab.json")).toString();
+        assertTrue(prefab.contains("Museum: room t_room refused: its prefab Museum/No_Such_Room.prefab.json is in no pack here"), prefab);
+        String wing = refusalsFor(honest.replace("\"wing\":\"relics\"", "\"wing\":\"no_such_wing\"")).toString();
+        assertTrue(wing.contains("Museum: room t_room is left out, its wing no_such_wing is not in the catalogue here"), wing);
+        // Review: a room bigger than contract 4.2 allows is refused before its prefab is read (rooms are checked for
+        // overlap with rooms only, never with hall bays).
+        String deep = refusalsFor(honest.replace("[15,8,13]", "[30,8,13]")).toString();
+        assertTrue(deep.contains("Museum: room t_room refused: size 30,8,13 is 13 along the hall, 30 away from it and 8 tall"), deep);
+        String tall = refusalsFor(honest.replace("[15,8,13]", "[15,12,13]")).toString();
+        assertTrue(tall.contains("refused: size 15,12,13 is 13 along the hall, 15 away from it and 12 tall"), tall);
+        String sideways = refusalsFor(honest.replace("\"side\":\"east\"", "\"side\":\"north\"")).toString();
+        assertTrue(sideways.contains("refused: size 15,8,13 is 15 along the hall, 13 away from it"), sideways);
+        String offWall = refusalsFor(honest.replace("\"offset\":6", "\"offset\":40")).toString();
+        assertTrue(offWall.contains("refused: doorway offset 40 is not inside its east wall (2 to 10 for a wall 13 long)"), offWall);
+    }
+
+    @Test
+    void aNewerSchemaASecondRoomIdAndRoomsPastTheCapAreLeftOutWithOneLineEach() {
+        List<String> lines = new ArrayList<>();
+        assertNull(room("{\"schema\":2,\"id\":\"t\",\"wing\":\"relics\",\"prefab\":\"" + RELICS + "\"}", lines));
+        assertEquals(List.of("Museum: test.json is schema 2, this Aetherhaven reads up to 1; left out"), lines);
+        assertNotNull(room("{\"id\":\"t\",\"wing\":\"relics\",\"prefab\":\"" + RELICS + "\"}", new ArrayList<>()), "a file with no schema is schema 1");
+
+        List<String> capped = new ArrayList<>();
+        MuseumPlanGenerator.Generated small = MuseumPlanGenerator.generate(MuseumPlanGenerator.Spine.STRAIGHT, MuseumPlanGenerator.readRooms(LOADER, capped),
+            wings(new ArrayList<>()), List.of(), PREFABS, 4, true, capped);
+        assertEquals(4, small.plan().rooms().size());
+        int left = 0;
+        for (String line : small.plan().refusals()) {
+            left += line.contains("the museum holds at most 4 rooms (museum.maxRooms)") ? 1 : 0;
+        }
+        assertEquals(6, left, String.valueOf(small.plan().refusals()));
+        assertTrue(small.plan().inStorage().size() > 100, "their exhibits are in storage");
+    }
+
+    @Test
+    void aSeatIsGivenOnceSparesGoToTheWingAndTurnsFoldIntoTheSeat() {
+        List<String> lines = new ArrayList<>();
+        List<MuseumWing> wings = wings(new ArrayList<>());
+        String first = wings.stream().filter(w -> w.id().equals("relics")).findFirst().orElseThrow().exhibits().get(0).itemId();
+        String second = wings.stream().filter(w -> w.id().equals("relics")).findFirst().orElseThrow().exhibits().get(1).itemId();
+        // West-built Relics room used twice: bound seat, a second claim on the same exhibit, a spare.
+        String json = "{\"id\":\"t_a\",\"wing\":\"relics\",\"order\":1,\"prefab\":\"" + RELICS + "\",\"size\":[15,8,13],\"doorway\":{\"side\":\"east\",\"offset\":6},"
+            + "\"slots\":[{\"mount\":\"a\",\"itemId\":\"" + first + "\",\"cell\":[3,1,2],\"kind\":\"plinth\",\"facing\":\"south\",\"turn\":30,\"lift\":0.25,\"scale\":0.5},"
+            + "{\"mount\":\"b\",\"cell\":[6,1,2],\"kind\":\"plinth\",\"facing\":\"south\",\"seats\":1}]}";
+        String twin = json.replace("t_a", "t_b").replace("\"order\":1", "\"order\":2");
+        List<MuseumPlanGenerator.RoomFile> rooms = List.of(room(json, lines), room(twin, lines));
+        MuseumPlanGenerator.Generated made = MuseumPlanGenerator.generate(MuseumPlanGenerator.Spine.STRAIGHT, rooms, wings, List.of(), PREFABS, 30, true, lines);
+        MuseumPlanGenerator.Plan plan = made.plan();
+        MuseumSeat seat = plan.seatFor("relics", first);
+        assertNotNull(seat);
+        assertEquals("t_a", seat.roomId());
+        assertTrue(plan.refusals().toString().contains("Museum: room t_b slot a names relics:" + first + ", which already has a place"), String.valueOf(plan.refusals()));
+        // t_a is the west room of bay 1 (anchor -10, -13): cell 3,1,2 is world -7,129,-11; south keeps looking south.
+        MuseumMount mount = plan.mount("t_a", "a");
+        assertEquals(List.of(-7, 129, -11), List.of(mount.x(), mount.y(), mount.z()));
+        assertEquals("south", mount.facing());
+        assertEquals(210f, seat.yawDegrees(), "south is 180, plus the slot's own 30");
+        assertEquals(0.5, seat.scale());
+        assertEquals(mount.y() + MuseumFixtureKinds.of("plinth").seats().get(0).point()[1] + 0.25, seat.y(), 1e-9);
+        // t_b is the east room of bay 1: the same prefab half a turn round, so its plinth looks north.
+        MuseumMount turned = plan.mount("t_b", "a");
+        assertEquals("north", turned.facing());
+        assertEquals(2, plan.room("t_b").rotation());
+        assertEquals(List.of(27 - 3, 129, -1 - 2), List.of(turned.x(), turned.y(), turned.z()));
+        // The spare of t_a goes to the second relic; a Use on that cell finds its seat.
+        MuseumSeat spare = plan.seatFor("relics", second);
+        assertNotNull(spare);
+        assertEquals("b", spare.mountId());
+        assertEquals(1, plan.seatsAt(-4, 129, -11).size());
+        assertNotNull(plan.travelCell("t_a"));
+        assertEquals(plan.room("t_a"), plan.roomAt(-7, 129, -11));
+    }
+
+    @Test
+    void theCatalogueReadsExhibitsFilesSkipsPendingLinesAndLogsEveryClaimMadeTwice() {
+        List<String> lines = new ArrayList<>();
+        MuseumCatalog.FileRef wingA = new MuseumCatalog.FileRef("a.json", null, () -> new StringReader(
+            "{\"schema\":1,\"id\":\"a\",\"order\":1,\"nameLangKey\":\"n\",\"exhibits\":[{\"itemId\":\"One\"},{\"itemId\":\"Two\",\"alsoAccepts\":[\"Two_Old\"]},"
+                + "{\"itemId\":\"Later\",\"pending\":true}],\"rewards\":[{\"atCount\":1,\"goldCoins\":5},{\"atCount\":2,\"goldCoins\":10},{\"atFraction\":0.5,\"goldCoins\":5}]}"));
+        MuseumCatalog.FileRef shell = new MuseumCatalog.FileRef("shell.json", null, () -> new StringReader("{\"id\":\"shell\",\"order\":2,\"exhibits\":[]}"));
+        MuseumCatalog.FileRef wingB = new MuseumCatalog.FileRef("b.json", "Pack", () -> new StringReader(
+            "{\"id\":\"b\",\"order\":3,\"exhibits\":[{\"itemId\":\"Two_Old\"},{\"itemId\":\"Three\"}]}"));
+        MuseumCatalog.FileRef again = new MuseumCatalog.FileRef("a2.json", "Pack", () -> new StringReader("{\"id\":\"a\",\"exhibits\":[{\"itemId\":\"Nine\"}]}"));
+        MuseumCatalog.FileRef newer = new MuseumCatalog.FileRef("new.json", "Pack", () -> new StringReader("{\"schema\":2,\"id\":\"c\",\"exhibits\":[{\"itemId\":\"Ten\"}]}"));
+        MuseumCatalog.FileRef more = new MuseumCatalog.FileRef("more.json", null, () -> new StringReader(
+            "{\"schema\":1,\"wingId\":\"a\",\"exhibits\":[{\"itemId\":\"Four\"},{\"itemId\":\"Three\"},{\"itemId\":\"Soon\",\"pending\":true}]}"));
+        MuseumCatalog.FileRef byWing = new MuseumCatalog.FileRef("bywing.json", "Pack", () -> new StringReader("{\"wing\":\"b\",\"exhibits\":[{\"itemId\":\"Five\"}]}"));
+        MuseumCatalog.FileRef pendingOnly = new MuseumCatalog.FileRef("pending.json", null, () -> new StringReader(
+            "{\"wingId\":\"shell\",\"exhibits\":[{\"itemId\":\"Six\",\"pending\":true}]}"));
+        MuseumCatalog.FileRef orphan = new MuseumCatalog.FileRef("orphan.json", "Pack", () -> new StringReader("{\"wingId\":\"nowhere\",\"exhibits\":[{\"itemId\":\"Seven\"}]}"));
+        List<MuseumWing> wings = MuseumCatalog.assemble(List.of(wingA, shell, wingB, again, newer), List.of(more, byWing, pendingOnly, orphan), lines);
+        String all = String.join("\n", lines);
+        assertEquals(2, wings.size(), all);
+        MuseumWing a = wings.get(0);
+        assertEquals(List.of("One", "Two", "Four"), a.exhibits().stream().map(MuseumWing.Exhibit::itemId).toList());
+        assertEquals(List.of("Three", "Five"), wings.get(1).exhibits().stream().map(MuseumWing.Exhibit::itemId).toList());
+        assertTrue(all.contains("Museum: 1 pending exhibits of wing a in a.json are not loaded"), all);
+        assertTrue(all.contains("Museum: exhibit b:Two_Old of b.json of pack Pack is left out, wing a already shows or takes that item"), all);
+        assertTrue(all.contains("Museum: wing a of a2.json of pack Pack is left out, a wing with that id was already read"), all);
+        assertTrue(all.contains("Museum: new.json of pack Pack is schema 2, this Aetherhaven reads up to 1; left out"), all);
+        assertTrue(all.contains("Museum: exhibit a:Three of more.json is left out, wing b already shows or takes that item"), all);
+        assertTrue(all.contains("Museum: Exhibits file orphan.json of pack Pack is left out, its wing nowhere is not here"), all);
+        assertTrue(all.contains("Museum: wing shell has no exhibit that can be shown yet and is left out (its room is not built)"), all);
+        // The finish step was written for two exhibits; the wing resolved to three, so finishing pays at three and
+        // the step keeps its number. The fraction step is kept and stored as minus its per-mille.
+        assertEquals(List.of(1, 2, -500), a.rewards().stream().map(MuseumWing.Reward::paidStep).toList());
+        MuseumWing.Reward finish = a.rewards().get(1);
+        assertEquals(3, finish.dueCount());
+        assertFalse(finish.due(2, 3));
+        assertTrue(finish.due(3, 3));
+        assertTrue(a.rewards().get(0).due(1, 3), "an earlier step keeps its count");
+        assertTrue(a.rewards().get(2).due(2, 3) && !a.rewards().get(2).due(1, 3));
+        // An item that does not exist here: the wing shrinks and the finish follows it.
+        MuseumCatalog resolved = new MuseumCatalog(wings, id -> !id.equals("Four"));
+        assertEquals(2, resolved.wing("a").rewards().get(1).dueCount());
+        assertEquals(2, resolved.wing("a").rewards().get(1).paidStep());
+    }
+
+    /** The Relics room's shell with other blocks at two of its plinth cells: a stub room for kinds no real room has yet. */
+    private static MuseumPlanGenerator.Prefabs stubRooms(Map<String, Map<String, String>> swaps) {
+        return prefab -> {
+            Map<String, String> swap = swaps.get(prefab);
+            if (swap == null) {
+                return PREFABS.cells(prefab);
+            }
+            List<MuseumPlanGenerator.PrefabCell> cells = new ArrayList<>();
+            for (MuseumPlanGenerator.PrefabCell cell : PREFABS.cells(RELICS)) {
+                String block = swap.get(cell.x() + "," + cell.y() + "," + cell.z());
+                cells.add(block == null ? cell : new MuseumPlanGenerator.PrefabCell(cell.x(), cell.y(), cell.z(), block, cell.turn(), cell.filler(), false));
+            }
+            return cells;
+        };
+    }
+
+    @Test
+    void aFigureMountHasFourSeatsAndAHabitatTurnsWithItsRoom() {
+        List<String> lines = new ArrayList<>();
+        List<MuseumWing> wings = wings(new ArrayList<>());
+        MuseumWing angler = wings.stream().filter(w -> w.id().equals("angler")).findFirst().orElseThrow();
+        List<String> river = angler.exhibits().stream().filter(e -> "river".equals(e.habitat())).map(MuseumWing.Exhibit::itemId).toList();
+        assertTrue(river.size() >= 3 && river.get(0).equals("Fish_Pike_Item"), String.valueOf(river));
+        String figure = "{\"schema\":1,\"id\":\"t_fig\",\"wing\":\"armoury\",\"order\":1,\"prefab\":\"Test/Figure_Room\",\"size\":[15,8,13],"
+            + "\"doorway\":{\"side\":\"east\",\"offset\":6},\"slots\":["
+            + "{\"mount\":\"iron_figure\",\"seat\":0,\"itemId\":\"Armor_Iron_Head\",\"cell\":[3,1,2],\"kind\":\"figure_dais\",\"facing\":\"south\","
+            + "\"use\":[[6,1,2]],\"pose\":\"Rest\",\"poseComplete\":\"Proud\"},"
+            + "{\"mount\":\"iron_figure\",\"seat\":1,\"itemId\":\"Armor_Iron_Chest\"},{\"mount\":\"iron_figure\",\"seat\":2,\"itemId\":\"Armor_Iron_Hands\"},"
+            + "{\"mount\":\"iron_figure\",\"seat\":3,\"itemId\":\"Armor_Iron_Legs\"}],\"patrons\":[[7,1,6]]}";
+        String tank = "{\"schema\":1,\"id\":\"t_tank\",\"wing\":\"angler\",\"order\":2,\"prefab\":\"Test/Tank_Room\",\"size\":[15,8,13],"
+            + "\"doorway\":{\"side\":\"east\",\"offset\":6},\"habitats\":[{\"id\":\"river_pool\",\"tag\":\"river\",\"mode\":\"swim\",\"capacity\":2,"
+            + "\"boxes\":[[[8,1,8],[10,2,10]]],\"fillAt\":1,\"use\":{\"cell\":[3,1,2],\"kind\":\"keepers_hatch\",\"facing\":\"south\"},"
+            + "\"board\":{\"cell\":[6,1,2],\"facing\":\"south\"},\"homes\":{\"Fish_Pike_Item\":[9.5,1.5,9.0]}}]}";
+        MuseumPlanGenerator.Prefabs prefabs = stubRooms(Map.of(
+            "Test/Figure_Room", Map.of("3,1,2", MuseumFixtureKinds.FIGURE_DAIS, "6,1,2", MuseumFixtureKinds.SET_PLAQUE),
+            "Test/Tank_Room", Map.of("3,1,2", MuseumFixtureKinds.KEEPERS_HATCH, "6,1,2", MuseumFixtureKinds.RESIDENT_BOARD)));
+        MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.generate(MuseumPlanGenerator.Spine.STRAIGHT, List.of(room(figure, lines), room(tank, lines)),
+            wings, List.of(), prefabs, 30, true, lines).plan();
+        for (String line : plan.refusals()) {
+            assertFalse(line.contains("refused"), line);
+        }
+        // The figure: one mount, four seats in order, one Use target more (the set's plaque), its two poses.
+        MuseumMount mount = plan.mount("t_fig", "iron_figure");
+        assertNotNull(mount);
+        assertEquals(List.of("Armor_Iron_Head", "Armor_Iron_Chest", "Armor_Iron_Hands", "Armor_Iron_Legs"), mount.seats().stream().map(MuseumSeat::itemId).toList());
+        assertEquals(List.of(0, 1, 2, 3), mount.seats().stream().map(MuseumSeat::seat).toList());
+        assertTrue(mount.seats().stream().allMatch(seat -> MuseumShows.FIGURE.equals(seat.show()) && "armoury".equals(seat.wingId())));
+        assertEquals(0, mount.spareSeats());
+        assertEquals("Rest", mount.pose());
+        assertEquals("Proud", mount.poseComplete());
+        assertEquals(mount, plan.mountAt(-7, 129, -11), "the dais itself");
+        assertEquals(mount, plan.mountAt(-4, 129, -11), "its extra Use cell, the set's plaque");
+        assertEquals(4, plan.seatsAt(-4, 129, -11).size());
+        assertEquals(1, mount.seatFor("Armor_Iron_Chest").seat());
+        assertEquals(wings.stream().filter(w -> w.id().equals("armoury")).findFirst().orElseThrow().exhibit("Armor_Iron_Legs").set(), mount.seats().get(3).setId());
+        assertEquals(List.of(-3, 129, -7), List.of(plan.room("t_fig").patrons().get(0)[0], plan.room("t_fig").patrons().get(0)[1], plan.room("t_fig").patrons().get(0)[2]));
+        // The tank room is the east room of bay 1, half a turn round its anchor 27, -1: cell (x, z) is (27 - x, -1 - z).
+        assertEquals(2, plan.room("t_tank").rotation());
+        MuseumHabitat habitat = plan.habitat("t_tank", "river_pool");
+        assertNotNull(habitat);
+        assertEquals(1, habitat.boxes().size());
+        assertEquals(List.of(17, 129, -11, 19, 130, -9), java.util.Arrays.stream(habitat.boxes().get(0)).boxed().toList());
+        assertEquals(new MuseumHabitat.Use(24, 129, -3, "keepers_hatch", "north"), habitat.use());
+        assertEquals(new MuseumHabitat.Board(21, 129, -3, "north"), habitat.board());
+        assertEquals(habitat, plan.habitatAt(24, 130, -3));
+        assertEquals(river.subList(0, 2), habitat.residents().stream().map(MuseumSeat::itemId).toList(), "the first two river fish, up to the capacity");
+        assertTrue(habitat.residents().stream().allMatch(seat -> MuseumShows.HABITAT.equals(seat.show()) && "river_pool".equals(seat.habitatId()) && seat.mountId() == null));
+        MuseumSeat pike = plan.seatFor("angler", "Fish_Pike_Item");
+        assertEquals(List.of(18.5, 129.5, -9.0), List.of(pike.x(), pike.y(), pike.z()), "its written home, turned with the room");
+        assertTrue(habitat.contains((int) Math.floor(pike.x()), (int) Math.floor(pike.y()), (int) Math.floor(pike.z())));
+        MuseumSeat second = habitat.residents().get(1);
+        assertEquals(List.of(18.5, 130.0, -9.5), List.of(second.x(), second.y(), second.z()), "no written home: the middle of the first box");
+        assertEquals(2, plan.seatsAt(24, 129, -3).size());
+        assertTrue(plan.inStorage().contains("angler:" + river.get(2)), "a third river fish has no place while the pool holds two");
+    }
+
+    @Test
+    void theShippedCatalogueHasTheTrophiesOfTheExhibitsFileAndNoShellWing() {
+        List<String> lines = new ArrayList<>();
+        List<MuseumWing> wings = wings(lines);
+        String all = String.join("\n", lines);
+        MuseumWing trophies = wings.stream().filter(w -> w.id().equals("trophies")).findFirst().orElseThrow();
+        assertEquals(10, trophies.exhibits().size(), all);
+        MuseumWing.Reward finish = trophies.rewards().get(trophies.rewards().size() - 1);
+        assertEquals(8, finish.paidStep(), "the step a town may already have been paid keeps its number");
+        assertEquals(10, finish.dueCount(), "finishing the wing is ten trophies now");
+        assertTrue(wings.stream().noneMatch(w -> w.id().equals("gallery")), "a wing whose pieces are all pending is not in the catalogue");
+        assertTrue(all.contains("Museum: wing gallery has no exhibit that can be shown yet and is left out"), all);
+        int total = 0;
+        for (MuseumWing wing : wings) {
+            total += wing.exhibits().size();
+        }
+        assertEquals(285, total, all);
+        assertEquals(14, wings.size());
+    }
+}

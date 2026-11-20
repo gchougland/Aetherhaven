@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "id": "core_angler",
+  "wing": "angler",
+  "order": 40,
+  "arm": "life",
+  "nameLangKey": "aetherhaven_wings.wing.angler.name",
+  "prefab": "Museum/Gallery_Wing_Angler.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "west",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "s01",
+      "itemId": "Fish_Minnow_Item",
+      "cell": [
+        6,
+        2,
+        2
+      ],
+      "kind": "case",
+      "facing": "south"
+    },
+    {
+      "mount": "s02",
+      "itemId": "Fish_Bluegill_Item",
+      "cell": [
+        6,
+        2,
+        10
+      ],
+      "kind": "case",
+      "facing": "north"
+    },
+    {
+      "mount": "s03",
+      "itemId": "Fish_Pike_Item",
+      "cell": [
+        8,
+        3,
+        1
+      ],
+      "kind": "wall",
+      "facing": "south"
+    },
+    {
+      "mount": "s04",
+      "itemId": "Fish_Catfish_Item",
+      "cell": [
+        4,
+        3,
+        1
+      ],
+      "kind": "wall",
+      "facing": "south"
+    },
+    {
+      "mount": "s05",
+      "itemId": "Fish_Salmon_Item",
+      "cell": [
+        8,
+        3,
+        11
+      ],
+      "kind": "wall",
+      "facing": "north"
+    },
+    {
+      "mount": "s06",
+      "itemId": "Fish_Trout_Rainbow_Item",
+      "cell": [
+        4,
+        3,
+        11
+      ],
+      "kind": "wall",
+      "facing": "north"
+    },
+    {
+      "mount": "s07",
+      "itemId": "Fish_Crab_Item",
+      "cell": [
+        2,
+        2,
+        3
+      ],
+      "kind": "plinth",
+      "facing": "west"
+    },
+    {
+      "mount": "s08",
+      "itemId": "Fish_Lobster_Item",
+      "cell": [
+        2,
+        2,
+        9
+      ],
+      "kind": "plinth",
+      "facing": "west"
+    },
+    {
+      "mount": "s09",
+      "itemId": "Fish_Eel_Moray_Item",
+      "cell": [
+        13,
+        3,
+        6
+      ],
+      "kind": "wall",
+      "facing": "west"
+    },
+    {
+      "mount": "s10",
+      "itemId": "Fish_Pufferfish_Item",
+      "cell": [
+        10,
+        2,
+        6
+      ],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "mount": "s11",
+      "itemId": "Fish_Clownfish_Item",
+      "cell": [
+        11,
+        2,
+        2
+      ],
+      "kind": "case",
+      "facing": "south"
+    },
+    {
+      "mount": "s12",
+      "itemId": "Fish_Jellyfish_Blue_Item",
+      "cell": [
+        11,
+        2,
+        10
+      ],
+      "kind": "case",
+      "facing": "north"
+    },
+    {
+      "mount": "s13",
+      "itemId": "Deco_Starfish",
+      "cell": [
+        3,
+        2,
+        2
+      ],
+      "kind": "case",
+      "facing": "south"
+    },
+    {
+      "mount": "s14",
+      "itemId": "Deco_Coral_Shell_Sanddollar",
+      "cell": [
+        3,
+        2,
+        10
+      ],
+      "kind": "case",
+      "facing": "north"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+$C = "../Common.ui";
+$M = "MuseumTheme.ui";
+// S4 Directory (m2-screens): the floor plan drawn from the generated plan. Rooms west and east of each hall bay,
+// the rotunda at the foot. Click a room, then Go to room.
+$C.@PageOverlay { LayoutMode: Middle;
+ Group #DirFrame { Anchor: (Width: 1120, Height: 760); Background: $M.@Frame; Padding: (Full: 20);
+  Group #DirPage { Background: $M.@Page; Padding: (Full: 18, Top: 14); LayoutMode: Top;
+   Group #DirRibbon { Anchor: (Height: 44, Left: 220, Right: 220); Background: $M.@Ribbon;
+    Label #DirTitle { Anchor: (Left: 24, Right: 24); Text: "Directory of the Galleries"; Style: $M.@HeadLabel; }
+   }
+   Label #DirSummary { Anchor: (Height: 22, Top: 6); Style: (...$M.@InkLabel, FontSize: 14, RenderBold: true, HorizontalAlignment: Center); }
+   $M.@Rule {}
+   Group { FlexWeight: 1; LayoutMode: Left;
+    Group #DirPlan { FlexWeight: 1; LayoutMode: Top;
+     Group #DirScroll { FlexWeight: 1; LayoutMode: BottomScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Group #DirBays { LayoutMode: Top; }
+     }
+     Group { Anchor: (Height: 10, Width: 96); Background: #4f2f20; Padding: (Left: 3, Right: 3); Group { Background: #873930; } }
+     Group #DirRotunda { Anchor: (Height: 64, Left: 220, Right: 220); Background: $M.@CardChosen; OutlineSize: 2; OutlineColor: #5a1b24;
+      Label #DirRotundaName { Anchor: (Top: 8, Height: 22); Text: "The Rotunda"; Style: (FontName: "Secondary", FontSize: 17, TextColor: #7a2430, HorizontalAlignment: Center); }
+      Label #DirRotundaNote { Anchor: (Top: 32, Height: 20); Text: "The Door, the Prep Desk and the fossil"; Style: (...$M.@InkLabel, FontSize: 12, HorizontalAlignment: Center, TextColor: #6b5444); }
+     }
+    }
+    Group { Anchor: (Width: 1, Left: 14, Right: 14); Background: #a37d36; }
+    Group #DirDetail { Anchor: (Width: 290); LayoutMode: Top;
+     Label #DirDetailHead { Anchor: (Height: 18); Text: "THE ROOM"; Style: $M.@SmallHead; }
+     Group { Anchor: (Height: 84, Top: 6); LayoutMode: Left;
+      Group { Anchor: (Width: 72, Height: 72); Background: $M.@Slot;
+       ItemIcon #DirDetailIcon { Anchor: (Left: 14, Top: 14, Width: 44, Height: 44); }
+      }
+      Group { FlexWeight: 1; LayoutMode: Top; Padding: (Left: 12);
+       Label #DirDetailName { Anchor: (Height: 46); Style: (FontName: "Secondary", FontSize: 17, TextColor: #3a2418, Wrap: true); }
+       Label #DirDetailWing { Anchor: (Height: 18); Style: (...$M.@InkLabel, FontSize: 12, TextColor: #6b5444); }
+      }
+     }
+     Label #DirDetailCount { Anchor: (Height: 24, Top: 4); Style: (...$M.@InkLabel, FontSize: 15, RenderBold: true); }
+     Group { Anchor: (Height: 16, Top: 2); Background: $M.@Track; OutlineSize: 1; OutlineColor: #4f2f20; Padding: (Full: 2);
+      ProgressBar #DirDetailBar { Bar: $M.@Fill; Value: 0.0; }
+     }
+     Label #DirDetailPack { Anchor: (Height: 36, Top: 8); Style: (...$M.@InkLabel, FontSize: 12, Wrap: true, TextColor: #94806c); }
+     Group { FlexWeight: 1; }
+     Label #DirDetailNote { Anchor: (Height: 40); Style: (...$M.@InkLabel, FontSize: 12, Wrap: true, TextColor: #7a2430); }
+     Button #DirGo { Anchor: (Height: 40, Top: 6); Style: $M.@ButtonStyle;
+      Label #DirGoText { Text: "Go to room"; Style: $M.@ButtonLabel; HitTestVisible: false; }
+     }
+    }
+   }
+  }
+ }
+}
+$C.@BackButton {}

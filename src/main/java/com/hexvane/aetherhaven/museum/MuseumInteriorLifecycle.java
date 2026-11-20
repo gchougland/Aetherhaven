@@ -2,6 +2,11 @@ package com.hexvane.aetherhaven.museum;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.command.AetherhavenTestCommand;
+import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
+import com.hexvane.aetherhaven.town.TownManager;
+import com.hexvane.aetherhaven.town.TownRecord;
+import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.builtin.instances.InstancesPlugin;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -48,6 +53,8 @@ public final class MuseumInteriorLifecycle {
     public static final int HOLD_AFTER_OPEN_SECONDS = 30;
     private static final int SWEEP_SECONDS = 5;
     private static final String LANG = "aetherhaven_museum_interior.";
+    private static final String LIFE = "aetherhaven_museum_life.";
+    private static volatile boolean closedForCheck;
     private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
 
     /** Guards everything below. Begin-sleep and begin-open are decided under it, so they can never both win. */
@@ -73,7 +80,74 @@ public final class MuseumInteriorLifecycle {
      * @return true to let the player in
      */
     public static boolean atDoor(@Nonnull World home, @Nonnull Ref<EntityStore> player, @Nonnull PlayerRef playerRef, @Nonnull UUID townId) {
+        if (!interiorEnabled()) {
+            playerRef.sendMessage(Message.translation(LIFE + "closed"));
+            return false;
+        }
+        handOverOwed(home, player, playerRef, townId);
         return true;
+    }
+
+    /** The kill switch: the server setting, unless a check has closed the galleries for its own run. */
+    static boolean interiorEnabled() {
+        return !closedForCheck && MuseumSettings.interiorEnabled();
+    }
+
+    /** Only {@code /ah test museumlifecyclekill} uses this, and it always opens the galleries again. */
+    static void closeForCheck(boolean closed) {
+        closedForCheck = closed;
+    }
+
+    /**
+     * Home thread, outside any tick. Gives this player every stack the town kept for them ({@code TownMuseum.owed}).
+     * A stack this server cannot rebuild (its item is gone with a pack, or the saved text is from another version)
+     * and whatever does not fit in the pack stay owed: nothing kept for a player is ever thrown away here.
+     *
+     * @return how many stacks were handed over
+     */
+    static int handOverOwed(@Nonnull World home, @Nonnull Ref<EntityStore> player, @Nonnull PlayerRef playerRef, @Nonnull UUID townId) {
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        if (plugin == null || !player.isValid()) {
+            return 0;
+        }
+        TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
+        TownRecord town = tm.getTown(townId);
+        TownMuseum museum = town == null ? null : town.peekMuseum();
+        String uuid = playerRef.getUuid().toString();
+        if (museum == null || museum.owedCount(uuid) == 0) {
+            return 0;
+        }
+        Store<EntityStore> store = player.getStore();
+        List<String> keep = new ArrayList<>();
+        int given = 0;
+        for (String saved : museum.takeOwed(uuid)) {
+            ItemStack stack = MuseumStacks.decode(saved);
+            if (stack == null || stack.isEmpty()) {
+                keep.add(saved);
+                continue;
+            }
+            ItemStack rest = Player.giveItem(stack, player, store).getRemainder();
+            if (rest == null || rest.isEmpty()) {
+                given++;
+                continue;
+            }
+            // Part of it did not fit. Keep the rest as the engine wrote it; if it cannot be written, keep the whole
+            // saved text: a player may get a little twice, but never loses what the Curator kept.
+            String restSaved = rest.getQuantity() == stack.getQuantity() ? saved : MuseumStacks.encode(rest);
+            keep.add(restSaved != null ? restSaved : saved);
+        }
+        for (String saved : keep) {
+            museum.owe(uuid, saved);
+        }
+        tm.updateTown(town);
+        if (given > 0) {
+            playerRef.sendMessage(Message.translation(LIFE + "owedReturned").param("count", given));
+        }
+        if (!keep.isEmpty()) {
+            playerRef.sendMessage(Message.translation(LIFE + "owedWaiting").param("count", keep.size()));
+        }
+        LOG.atInfo().log("Museum: %s collected %d kept stacks at the Door of town %s, %d still kept", playerRef.getUsername(), given, townId, keep.size());
+        return given;
     }
 
     /** Plugin setup, called at the end of {@link MuseumBootstrap#register}. */
@@ -84,6 +158,11 @@ public final class MuseumInteriorLifecycle {
         AetherhavenTestCommand.addFeatureCheck(new MuseumLifecycleCheck.Idle());
         AetherhavenTestCommand.addFeatureCheck(new MuseumLifecycleCheck.Relic());
         AetherhavenTestCommand.addFeatureCheck(new MuseumLifecycleCheck.Count());
+        AetherhavenTestCommand.addFeatureCheck(new MuseumLifecycleCheck.Kill());
+        // Museum 2: the things on show are alive and planted now, so a visitor's hands meet more than blocks.
+        host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Picking());
+        host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Dropping());
+        host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Harming());
         if (!started) {
             started = true;
             HytaleServer.SCHEDULED_EXECUTOR.scheduleWithFixedDelay(MuseumInteriorLifecycle::sweep, SWEEP_SECONDS, SWEEP_SECONDS, TimeUnit.SECONDS);
@@ -103,6 +182,20 @@ public final class MuseumInteriorLifecycle {
 
     static boolean dissolved(@Nonnull UUID townId) {
         return DISSOLVED.contains(townId);
+    }
+
+    /** Whether an open of this town's interior (build or wake, then its reconcile) is still under way. */
+    static boolean opening(@Nonnull UUID townId) {
+        synchronized (LOCK) {
+            return OPENS.containsKey(townId);
+        }
+    }
+
+    /** Whether this town's interior is being put to sleep at this moment. */
+    static boolean goingToSleep(@Nonnull UUID townId) {
+        synchronized (LOCK) {
+            return SLEEPING.containsKey(townId);
+        }
     }
 
     /** Any thread. Something is using this town's interior now: it stays awake a full idle time from here. */

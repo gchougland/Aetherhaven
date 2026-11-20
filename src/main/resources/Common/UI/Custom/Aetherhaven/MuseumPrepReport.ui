@@ -1,0 +1,26 @@
+$C = "../Common.ui";
+$M = "MuseumTheme.ui";
+// S5 The Prep Desk's report (m2-screens): what was placed, room by room, and what was refused.
+$C.@PageOverlay { LayoutMode: Middle;
+ Group #PrepFrame { Anchor: (Width: 660, Height: 680); Background: $M.@Frame; Padding: (Full: 20);
+  Group #PrepPage { Background: $M.@Page; Padding: (Full: 18, Top: 14); LayoutMode: Top;
+   Group #PrepRibbon { Anchor: (Height: 44, Left: 60, Right: 60); Background: $M.@Ribbon;
+    Label #PrepTitle { Anchor: (Left: 24, Right: 24); Text: "The Prep Desk"; Style: $M.@HeadLabel; }
+   }
+   Label #PrepSummary { Anchor: (Height: 32, Top: 8); Style: (FontName: "Secondary", FontSize: 20, TextColor: #3a2418, HorizontalAlignment: Center); }
+   Label #PrepLine { Anchor: (Height: 20); Style: (...$M.@InkLabel, FontSize: 12, HorizontalAlignment: Center, TextColor: #6b5444); }
+   $M.@Rule {}
+   Group #PrepScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Group #PrepRooms { LayoutMode: Top; }
+    Label #PrepRefusedHead { Anchor: (Height: 22, Top: 6); Text: "LEFT IN YOUR PACK"; Visible: false; Style: $M.@SmallHead; }
+    Group #PrepRefused { LayoutMode: Top; }
+   }
+   $M.@Rule {}
+   Group { Anchor: (Height: 40, Top: 4); LayoutMode: Right;
+    Button #PrepClose { Anchor: (Width: 132, Height: 36); Style: $M.@ButtonStyle;
+     Label #PrepCloseText { Text: "Close"; Style: $M.@ButtonLabel; HitTestVisible: false; }
+    }
+   }
+  }
+ }
+}

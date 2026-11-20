@@ -1,0 +1,41 @@
+$C = "../Common.ui";
+$M = "MuseumTheme.ui";
+// S1 Placard of a mount or set, S2 Habitat Placard (m2-screens). A small framed card; nothing is placed from it.
+$C.@PageOverlay { LayoutMode: Middle;
+ Group #PlacardFrame { Anchor: (Width: 620, Height: 650); Background: $M.@Frame; Padding: (Full: 20);
+  Group #PlacardPage { Background: $M.@Page; Padding: (Full: 18, Top: 14); LayoutMode: Top;
+   Group #PlacardRibbon { Anchor: (Height: 44, Left: 40, Right: 40); Background: $M.@Ribbon;
+    Label #PlacardTitle { Anchor: (Left: 24, Right: 24); Text: "The Iron Bay"; Style: $M.@HeadLabel; }
+   }
+   Label #PlacardKind { Anchor: (Height: 18, Top: 6); Text: "SWORD HANGER"; Style: (...$M.@SmallHead, HorizontalAlignment: Center); }
+   Label #PlacardLine { Anchor: (Height: 38, Top: 2, Left: 20, Right: 20); Style: (...$M.@InkLabel, FontSize: 13, Wrap: true, HorizontalAlignment: Center, TextColor: #6b5444); }
+   $M.@Rule {}
+   Group #PlacardScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Group #PlacardSeats { LayoutMode: Top; }
+    Group #PlacardCards { LayoutMode: LeftCenterWrap; Visible: false; }
+   }
+   $M.@Rule {}
+   Group #PlacardFooter { Anchor: (Height: 60); LayoutMode: Left;
+    Group { FlexWeight: 1; LayoutMode: Top;
+     Label #PlacardTally { Anchor: (Height: 22); Text: "Iron bay: 3 of 8"; Style: (...$M.@InkLabel, FontSize: 15, RenderBold: true); }
+     Group { Anchor: (Height: 16, Top: 3, Right: 24); Background: $M.@Track; OutlineSize: 1; OutlineColor: #4f2f20; Padding: (Full: 2);
+      ProgressBar #PlacardBar { Bar: $M.@Fill; Value: 0.0; }
+     }
+     Label #PlacardNext { Anchor: (Height: 18, Top: 3); Text: "When the bay is whole"; Style: (...$M.@InkLabel, FontSize: 12, TextColor: #6b5444); }
+    }
+    Label #PlacardRewardHead { Anchor: (Width: 64, Right: 6); Text: "REWARD"; Style: (...$M.@SmallHead, HorizontalAlignment: End, VerticalAlignment: Center); }
+    Group #PlacardRewardSlot { Anchor: (Width: 56, Height: 56); Background: $M.@Slot;
+     ItemIcon #PlacardRewardIcon { Anchor: (Left: 10, Top: 10, Width: 36, Height: 36); }
+     Label #PlacardRewardCount { Anchor: (Right: 6, Bottom: 3, Width: 40, Height: 16); Style: (...$M.@InkLabel, FontSize: 12, RenderBold: true, HorizontalAlignment: End); }
+    }
+    Group #PlacardSeal { Anchor: (Width: 56, Height: 56, Left: 8); Background: $M.@Seal; Visible: false; }
+   }
+   Group { Anchor: (Height: 40, Top: 10); LayoutMode: Right;
+    Label #PlacardFootNote { FlexWeight: 1; Style: (...$M.@InkLabel, FontSize: 12, VerticalAlignment: Center, TextColor: #94806c); }
+    Button #PlacardClose { Anchor: (Width: 132, Height: 36); Style: $M.@ButtonStyle;
+     Label #PlacardCloseText { Text: "Close"; Style: $M.@ButtonLabel; HitTestVisible: false; }
+    }
+   }
+  }
+ }
+}

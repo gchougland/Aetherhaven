@@ -1,0 +1,15 @@
+$M = "MuseumTheme.ui";
+// S6 Gallery HUD line (m2-screens): a small walnut plaque, top centre, inside the galleries only.
+Group #MuseumHudPlaque { Anchor: (Top: 16, Width: 440, Height: 66); Background: $M.@Frame; Padding: (Full: 8);
+ Group #MuseumHudInner { Background: $M.@Page; LayoutMode: Left; Padding: (Left: 4, Right: 14, Top: 3, Bottom: 3);
+  Group { Anchor: (Width: 44, Height: 44); Background: $M.@Slot;
+   ItemIcon #MuseumHudIcon { Anchor: (Left: 9, Top: 9, Width: 26, Height: 26); }
+  }
+  Group { FlexWeight: 1; LayoutMode: Top; Padding: (Left: 10, Top: 4);
+   Label #MuseumHudText { Anchor: (Height: 22); Text: "Museum of Elmbrook: 57 of 285 on show"; Style: (FontName: "Secondary", FontSize: 15, TextColor: #3a2418, VerticalAlignment: Center); }
+   Group { Anchor: (Height: 9, Top: 3); Background: $M.@Track; OutlineSize: 1; OutlineColor: #4f2f20; Padding: (Full: 2);
+    ProgressBar #MuseumHudBar { Bar: $M.@Fill; Value: 0.2; }
+   }
+  }
+ }
+}

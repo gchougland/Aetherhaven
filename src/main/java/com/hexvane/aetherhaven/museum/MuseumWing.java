@@ -127,10 +127,31 @@ public record MuseumWing(
      * DESIGN 4.4) is the other way to name a step: a fraction of the wing, stored in {@code paidSteps} as minus its
      * per-mille ({@link #paidStepOf}). B0 only carries the number; m2-plan makes a fraction-only step count.
      */
-    public record Reward(int atCount, int goldCoins, int curatorReputation, List<RewardItem> items, double atFraction) {
+    public record Reward(int atCount, int goldCoins, int curatorReputation, List<RewardItem> items, double atFraction, int dueAt) {
         /** A step as files wrote it before Museum 2. */
         public Reward(int atCount, int goldCoins, int curatorReputation, List<RewardItem> items) {
-            this(atCount, goldCoins, curatorReputation, items, 0);
+            this(atCount, goldCoins, curatorReputation, items, 0, 0);
+        }
+
+        /** A step as a file writes it: by count or by fraction. */
+        public Reward(int atCount, int goldCoins, int curatorReputation, List<RewardItem> items, double atFraction) {
+            this(atCount, goldCoins, curatorReputation, items, atFraction, 0);
+        }
+
+        /**
+         * How many exhibits an {@code atCount} step is reached at on THIS server (0 for a fraction step). It is
+         * {@code atCount} unless the step is the wing's finish and the wing resolved to another size here (exhibits
+         * added by an Exhibits file, or left out because their item does not exist): then the catalogue sets
+         * {@code dueAt}, and the step keeps its number in {@code paidSteps} for ever ({@link #paidStep}).
+         */
+        public int dueCount() {
+            return atCount > 0 ? (dueAt > 0 ? dueAt : atCount) : 0;
+        }
+
+        /** The same step, reached at {@code count} exhibits on this server. Its number in {@code paidSteps} does not change. */
+        @Nonnull
+        Reward withDueAt(int count) {
+            return new Reward(atCount, goldCoins, curatorReputation, items, atFraction, count == atCount ? 0 : Math.max(0, count));
         }
 
         /** The int a fraction step is stored as in {@code paidSteps}: minus its per-mille, so 1.0 is -1000. */
@@ -153,7 +174,7 @@ public record MuseumWing(
          */
         public boolean due(int shown, int total) {
             if (atCount > 0) {
-                return shown >= atCount;
+                return shown >= dueCount();
             }
             long perMille = Math.round(atFraction * 1000.0);
             return perMille > 0 && total > 0 && shown * 1000L >= perMille * total;
@@ -202,14 +223,38 @@ public record MuseumWing(
         Map<Integer, Reward> byStep = new LinkedHashMap<>();
         if (rewards != null) {
             for (Reward reward : rewards) {
-                if (reward != null && reward.atCount() > 0) {
-                    byStep.putIfAbsent(reward.atCount(), reward);
+                // A step counts when it has a count or a fraction (a step with both is an atCount step). It is kept
+                // under the int it is stored as in paidSteps, which never changes.
+                if (reward != null && reward.paidStep() != 0) {
+                    byStep.putIfAbsent(reward.paidStep(), reward);
                 }
             }
         }
         List<Reward> sorted = new ArrayList<>(byStep.values());
-        sorted.sort(java.util.Comparator.comparingInt(Reward::atCount));
+        // Count steps first, by count; then fraction steps, by fraction.
+        sorted.sort(java.util.Comparator.comparing((Reward reward) -> reward.atCount() <= 0)
+            .thenComparingInt(Reward::atCount).thenComparingDouble(Reward::atFraction));
         rewards = List.copyOf(sorted);
+    }
+
+    /**
+     * This wing with the exhibits it really has on this server. A count step that was the finish of {@code before}
+     * exhibits is reached at the new size instead (it keeps its number in {@code paidSteps}): the finish reward is
+     * paid on the count that resolved here.
+     */
+    @Nonnull
+    MuseumWing resized(@Nonnull List<Exhibit> now) {
+        int before = exhibits.size();
+        List<Reward> steps = new ArrayList<>();
+        for (Reward reward : rewards) {
+            steps.add(reward.atCount() > 0 && reward.dueCount() == before && now.size() != before ? reward.withDueAt(now.size()) : reward);
+        }
+        return new MuseumWing(id, order, nameLangKey, descriptionLangKey, iconItemId, now, steps, arm, sets);
+    }
+
+    /** A wing file that names no exhibit of its own: in the catalogue only if an Exhibits file gives it some. */
+    public boolean shell() {
+        return !id.isEmpty() && exhibits.isEmpty();
     }
 
     public boolean valid() {

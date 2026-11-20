@@ -36,7 +36,61 @@ public final class MuseumInteriorLayout {
     private static volatile MuseumInteriorLayout current;
 
     /** A gallery module: a prefab pasted with its anchor at {@code x, y, z} (world cells of the interior). */
-    public record Module(@Nonnull String id, @Nonnull String prefab, int x, int y, int z, @Nullable String wingId) {}
+    public record Module(@Nonnull String id, @Nonnull String prefab, int x, int y, int z, @Nullable String wingId, int rotation) {
+        /** An unturned module. */
+        public Module(@Nonnull String id, @Nonnull String prefab, int x, int y, int z, @Nullable String wingId) {
+            this(id, prefab, x, y, z, wingId, 0);
+        }
+
+        public Module {
+            rotation = Math.floorMod(rotation, 4);
+        }
+
+        /** The turn the prefab is pasted with: {@code rotation} quarter turns (the cell rule is MuseumPlanGenerator.turnCell). */
+        @Nonnull
+        public com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation yaw() {
+            return switch (rotation) {
+                case 1 -> com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.Ninety;
+                case 2 -> com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.OneEighty;
+                case 3 -> com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.TwoSeventy;
+                default -> com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.None;
+            };
+        }
+    }
+
+    /** The generation this layout was made from, or null for the fixed files and the stand-in. */
+    @Nullable
+    private MuseumPlanGenerator.Generated generated;
+
+    /** True when this layout was assembled from room files: it is rebuilt when its signature changes. */
+    public boolean generated() {
+        return generated != null;
+    }
+
+    /** The identity of what a generated layout pastes, or null for a fixed layout. */
+    @Nullable
+    public String signature() {
+        return generated == null ? null : generated.plan().signature();
+    }
+
+    /** The plan this layout was made from ({@code Plan.EMPTY} for a fixed layout). */
+    @Nonnull
+    public MuseumPlanGenerator.Plan plan() {
+        return generated == null ? MuseumPlanGenerator.Plan.EMPTY : generated.plan();
+    }
+
+    /** A layout from a generated plan: the spine's fixed points, the plan's modules, the old-kit slots. */
+    @Nonnull
+    static MuseumInteriorLayout ofGenerated(@Nonnull MuseumPlanGenerator.Generated made) {
+        MuseumPlanGenerator.Spine spine = made.spine();
+        int[] o = spine.origin();
+        MuseumInteriorLayout layout = new MuseumInteriorLayout(spine.layoutVersion(), spine.template(), made.modules(), made.legacySlots(),
+            add(o, spine.arrival()), spine.arrivalYaw(), spine.exitDoor() == null ? null : add(o, spine.exitDoor()),
+            spine.ledger() == null ? null : add(o, spine.ledger()), spine.crate() == null ? null : add(o, spine.crate()),
+            spine.fossil() == null ? null : add(o, spine.fossil()), false);
+        layout.generated = made;
+        return layout;
+    }
 
     /** One exhibit's place. {@code x, y, z} is the cell of the display block itself. */
     public record Slot(
@@ -327,10 +381,29 @@ public final class MuseumInteriorLayout {
     /** The layout this server uses: the pack's files when present, else the stand-in. */
     @Nonnull
     public static MuseumInteriorLayout current() {
+        // Room files in any pack make the Museum a generated plan (Museum 2). A plan made before the game's items
+        // were loaded is not checked and is never kept: the next call makes it again.
         MuseumInteriorLayout layout = current;
-        if (layout != null) {
+        try {
+            MuseumPlanGenerator.Generated made = MuseumPlanGenerator.generated();
+            if (made != null) {
+                if (layout != null && layout.generated == made) {
+                    return layout;
+                }
+                MuseumInteriorLayout fresh = ofGenerated(made);
+                if (made.checked()) {
+                    current = fresh;
+                    lastGood = fresh;
+                }
+                return fresh;
+            }
+        } catch (RuntimeException e) {
+            LOG.atWarning().withCause(e).log("Museum interior: the plan could not be generated, the fixed layout is used");
+        }
+        if (layout != null && layout.generated == null) {
             return layout;
         }
+        layout = null;
         ClassLoader loader = source == null ? MuseumInteriorLayout.class.getClassLoader() : source;
         List<String> wingIds = new ArrayList<>();
         List<String> relics = new ArrayList<>();
