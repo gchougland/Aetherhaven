@@ -1,0 +1,89 @@
+{
+  "Type": "Abstract",
+  "StartState": "Idle",
+  "Parameters": {
+    "Appearance": {
+      "Value": "Sparrow",
+      "Description": "Model of a creature kept near its home point by a leash the museum sets, with no wall."
+    },
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Sparrow.name",
+      "Description": "Translation key for NPC name display"
+    }
+  },
+  "Appearance": {
+    "Compute": "Appearance"
+  },
+  "MaxHealth": 100,
+  "Invulnerable": true,
+  "KnockbackScale": 0.0,
+  "ApplySeparation": false,
+  "IsMemory": false,
+  "BreathesInWater": true,
+  "DefaultNPCAttitude": "Neutral",
+  "DefaultPlayerAttitude": "Neutral",
+  "MotionControllerList": [
+    {
+      "Type": "Walk",
+      "MaxWalkSpeed": 1,
+      "Gravity": 10,
+      "MaxFallSpeed": 15,
+      "MaxRotationSpeed": 360,
+      "Acceleration": 10
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "Idle"
+      },
+      "Instructions": [
+        {
+          "Sensor": {
+            "Type": "Leash",
+            "Range": 1.0
+          },
+          "BodyMotion": {
+            "Type": "Seek",
+            "SlowDownDistance": 0.6,
+            "StopDistance": 0.3,
+            "RelativeSpeed": 0.5
+          }
+        },
+        {
+          "Sensor": {
+            "Type": "Eval",
+            "Expression": "blocked"
+          },
+          "BodyMotion": {
+            "Type": "Timer",
+            "Time": [
+              1,
+              2
+            ],
+            "Motion": {
+              "Type": "Wander",
+              "MaxHeadingChange": 90,
+              "RelativeSpeed": 0.5
+            }
+          }
+        },
+        {
+          "Sensor": {
+            "Type": "Any"
+          },
+          "BodyMotion": {
+            "Type": "WanderInCircle",
+            "Radius": 1.2,
+            "MaxHeadingChange": 60,
+            "RelativeSpeed": 0.5
+          }
+        }
+      ]
+    }
+  ],
+  "NameTranslationKey": {
+    "Compute": "NameTranslationKey"
+  }
+}

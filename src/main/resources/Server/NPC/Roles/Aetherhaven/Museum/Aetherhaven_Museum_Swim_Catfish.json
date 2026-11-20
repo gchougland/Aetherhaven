@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Swim",
+  "Modify": {
+    "Appearance": "Catfish",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Catfish.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

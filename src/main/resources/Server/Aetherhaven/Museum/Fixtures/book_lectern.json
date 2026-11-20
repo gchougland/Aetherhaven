@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "book_lectern",
+  "block": "Aetherhaven_Museum_Book_Lectern",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0,
+        1.26,
+        0.0
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        1.12,
+        0.02
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": -90,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Weapon_Spellbook_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Page"
+}

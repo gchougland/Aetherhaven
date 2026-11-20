@@ -3,7 +3,7 @@
     "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Anvil.name",
     "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Anvil.description"
   },
-  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Plinth.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Anvil.png",
   "Categories": [
     "Furniture.Signs",
     "Aetherhaven.All"
@@ -14,10 +14,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Museum/Plinth.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Anvil.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Museum/Plinth.png",
+        "Texture": "Blocks/Aetherhaven/Museum/Anvil.png",
         "Weight": 1
       }
     ],
@@ -29,7 +29,7 @@
       }
     },
     "BlockParticleSetId": "Stone",
-    "ParticleColor": "#d3cbba",
+    "ParticleColor": "#4a4b55",
     "BlockSoundSetId": "Stone",
     "VariantRotation": "NESW",
     "Interactions": {

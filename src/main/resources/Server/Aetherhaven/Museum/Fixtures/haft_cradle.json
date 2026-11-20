@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "kind": "haft_cradle",
+  "block": "Aetherhaven_Museum_Haft_Cradle",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0.0,
+        0.0938,
+        -0.1562
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        0.22,
+        -0.18
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 90,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Weapon_Axe_*",
+    "Weapon_Mace_*",
+    "Weapon_Club_*",
+    "Weapon_Battleaxe_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Wood_Knock"
+}

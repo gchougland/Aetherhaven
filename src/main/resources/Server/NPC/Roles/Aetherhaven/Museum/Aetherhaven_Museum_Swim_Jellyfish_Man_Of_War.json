@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Swim",
+  "Modify": {
+    "Appearance": "Jellyfish_Man_Of_War",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Jellyfish_Man_Of_War.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

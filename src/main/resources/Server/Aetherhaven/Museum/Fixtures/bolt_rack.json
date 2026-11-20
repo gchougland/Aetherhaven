@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "bolt_rack",
+  "block": "Aetherhaven_Museum_Bolt_Rack",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        -0.125,
+        1.406,
+        -0.094
+      ]
+    },
+    {
+      "point": [
+        0.5,
+        1.406,
+        -0.094
+      ]
+    },
+    {
+      "point": [
+        1.125,
+        1.406,
+        -0.094
+      ]
+    },
+    {
+      "point": [
+        0.219,
+        0.781,
+        -0.094
+      ]
+    },
+    {
+      "point": [
+        0.781,
+        0.781,
+        -0.094
+      ]
+    }
+  ],
+  "accepts": [
+    "Ingredient_Bolt_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Cloth"
+}

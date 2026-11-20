@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "founders_desk",
+  "block": "Aetherhaven_Museum_Founders_Desk",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        0.0156,
+        0.7891,
+        -0.0312
+      ]
+    },
+    {
+      "point": [
+        0.6562,
+        0.7656,
+        0.0312
+      ]
+    },
+    {
+      "point": [
+        1.2031,
+        0.5,
+        0.0938
+      ]
+    }
+  ],
+  "accepts": [
+    "Aetherhaven_Gold_Coin",
+    "Aetherhaven_Calendar",
+    "Aetherhaven_*_Plushie"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Quill"
+}

@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Swim",
+  "Modify": {
+    "Appearance": "Frostgill",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Frostgill.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Swim",
+  "Modify": {
+    "Appearance": "Pufferfish",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Pufferfish.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

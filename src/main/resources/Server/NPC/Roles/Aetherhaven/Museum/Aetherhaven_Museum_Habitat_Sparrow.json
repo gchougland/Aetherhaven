@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Habitat",
+  "Modify": {
+    "Appearance": "Sparrow",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Sparrow.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

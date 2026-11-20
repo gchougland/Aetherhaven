@@ -3,7 +3,7 @@
     "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Floor_Roundel.name",
     "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Floor_Roundel.description"
   },
-  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Plinth.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Floor_Roundel.png",
   "Categories": [
     "Furniture.Signs",
     "Aetherhaven.All"
@@ -14,23 +14,23 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Museum/Plinth.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Floor_Roundel.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Museum/Plinth.png",
+        "Texture": "Blocks/Aetherhaven/Museum/Floor_Roundel.png",
         "Weight": 1
       }
     ],
-    "Group": "Stone",
+    "Group": "Wood",
     "HitboxType": "Full",
     "Gathering": {
       "Breaking": {
         "GatherType": "Unbreakable"
       }
     },
-    "BlockParticleSetId": "Stone",
-    "ParticleColor": "#d3cbba",
-    "BlockSoundSetId": "Stone",
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#5a1b24",
+    "BlockSoundSetId": "Wood",
     "VariantRotation": "NESW",
     "Interactions": {
       "Use": {
@@ -41,7 +41,12 @@
         ]
       }
     },
-    "InteractionHint": "aetherhaven_museum.display.hint"
+    "InteractionHint": "aetherhaven_museum.display.hint",
+    "Supporting": {
+      "Up": [
+        {}
+      ]
+    }
   },
   "Tags": {
     "Type": [
@@ -52,5 +57,5 @@
     ]
   },
   "MaxStack": 16,
-  "ItemSoundSetId": "ISS_Blocks_Stone"
+  "ItemSoundSetId": "ISS_Blocks_Wood"
 }

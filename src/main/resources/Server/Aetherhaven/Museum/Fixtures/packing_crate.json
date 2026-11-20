@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "packing_crate",
+  "block": "Aetherhaven_Museum_Packing_Crate",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        0.0,
+        0.5156,
+        0.0
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 0,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Straw"
+}

@@ -1,32 +1,375 @@
 package com.hexvane.aetherhaven.museum.show;
 
+import com.hexvane.aetherhaven.museum.MuseumCatalog;
+import com.hexvane.aetherhaven.museum.MuseumHabitat;
+import com.hexvane.aetherhaven.museum.MuseumSeat;
+import com.hexvane.aetherhaven.museum.MuseumSetPiece;
 import com.hexvane.aetherhaven.museum.MuseumShows;
+import com.hexvane.aetherhaven.museum.MuseumWing;
+import com.hypixel.hytale.component.AddReason;
+import com.hypixel.hytale.component.ArchetypeChunk;
+import com.hypixel.hytale.component.CommandBuffer;
+import com.hypixel.hytale.component.Holder;
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.RemoveReason;
+import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.component.query.Query;
+import com.hypixel.hytale.logger.HytaleLogger;
+import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.protocol.MovementStates;
+import com.hypixel.hytale.server.core.asset.type.model.config.Model;
+import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
+import com.hypixel.hytale.server.core.entity.Frozen;
+import com.hypixel.hytale.server.core.entity.UUIDComponent;
+import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
+import com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationComponent;
+import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
+import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
+import com.hypixel.hytale.server.core.modules.entity.component.Invulnerable;
+import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
+import com.hypixel.hytale.server.core.modules.entity.component.PersistentModel;
+import com.hypixel.hytale.server.core.modules.entity.component.PropComponent;
+import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
+import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Set;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import org.joml.Vector3d;
 
 /**
- * The {@code specimen} way of DESIGN 3.1: a static prop with a real ModelAsset and PersistentModel (proof P5 for creature models).
- * OWNER: m2-habitats. Empty until that role fills it; the registry entry in {@link MuseumShows} already points here.
+ * The {@code specimen} way of DESIGN 3.1: a still prop with a real ModelAsset kept by {@link PersistentModel} (scale
+ * saved, animation sets kept so it holds its Idle pose), frozen, no AI, restored whole by the engine after a reload
+ * (proof P5). OWNER: m2-habitats.
+ *
+ * <p>Shows two kinds of seat: a seat whose way is {@code specimen} (the Catch Board's Snapjaw, the Hoist Winch's whale
+ * and shark; the model is the exhibit's {@code specimenModel}), and every living exhibit past the cap of DESIGN 4.6
+ * ({@link ShowHabitat#overCap}), as a still model of its own creature at its home point. A specimen is recognised by
+ * its model id and its point (within {@link #NEAR}), nothing stored. The sweep removes only still props whose model is
+ * one this way could have put there, never a set piece's specimen model, a figure or a posed display.
  */
 public final class ShowSpecimen implements MuseumShow {
+    private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
+    static final double NEAR = 0.6;
+
     @Nonnull
     @Override
     public String word() {
         return MuseumShows.SPECIMEN;
     }
 
+    /** One still model the plan and record ask for. */
+    public record Wanted(@Nonnull String seatKey, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale) {}
+
+    /** A still prop in memory. */
+    record Still(@Nonnull Ref<EntityStore> ref, @Nonnull String model, double x, double y, double z) {}
+
+    private static float scaleOf(@Nonnull MuseumSeat seat, @Nullable MuseumWing.Exhibit exhibit) {
+        if (seat.scale() > 0) {
+            return (float) seat.scale();
+        }
+        if (exhibit != null && exhibit.scale() > 0) {
+            return (float) exhibit.scale();
+        }
+        return 1f;
+    }
+
+    /** Every still model this way should show now, in plan order. */
+    @Nonnull
+    public static List<Wanted> wanted(@Nonnull Context context) {
+        List<Wanted> out = new ArrayList<>();
+        Set<String> over = ShowHabitat.overCap(context.plan(), context.record(), ShowHabitat.cap());
+        for (MuseumSeat seat : context.plan().seats()) {
+            if (!context.shown(seat)) {
+                continue;
+            }
+            MuseumWing.Exhibit exhibit = ShowHabitat.exhibit(seat);
+            if (MuseumShows.SPECIMEN.equals(seat.show())) {
+                // The wing's specimenModel, else the fish's own creature model (the wings do not name it yet).
+                Wanted want = specimenOf(seat);
+                if (want != null) {
+                    out.add(want);
+                }
+            } else if (MuseumShows.CREATURE.equals(seat.show()) && over.contains(seat.key())) {
+                String model = ShowCreature.modelOf(ShowCreature.roleFor(seat));
+                if (model != null) {
+                    out.add(new Wanted(seat.key(), model, seat.x(), seat.y(), seat.z(), seat.yawDegrees(), scaleOf(seat, exhibit)));
+                }
+            }
+        }
+        for (MuseumHabitat habitat : context.plan().habitats()) {
+            for (MuseumSeat seat : habitat.residents()) {
+                if (!context.shown(seat) || !over.contains(seat.key())) {
+                    continue;
+                }
+                String model = ShowHabitat.modelOfRole(ShowHabitat.roleFor(seat, habitat));
+                if (model != null) {
+                    Vector3d home = ShowHabitat.home(habitat, seat);
+                    // Past the cap a fish rests on its tank floor rather than hanging in the water.
+                    int[] box = ShowHabitat.boxAt(habitat, home.x, home.y, home.z);
+                    double y = box == null ? home.y : box[1] + 0.02;
+                    out.add(new Wanted(seat.key(), model, home.x, y, home.z, seat.yawDegrees(), scaleOf(seat, ShowHabitat.exhibit(seat))));
+                }
+            }
+        }
+        return out;
+    }
+
+    /** World thread. Every non-NPC entity with a {@link PersistentModel} and a place. */
+    @Nonnull
+    static List<Still> list(@Nonnull World world) {
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        List<Still> out = new ArrayList<>();
+        store.forEachChunk(Query.and(PersistentModel.getComponentType(), TransformComponent.getComponentType()),
+            (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
+                for (int index = 0; index < chunk.size(); index++) {
+                    if (chunk.getComponent(index, NPCEntity.getComponentType()) != null) {
+                        continue;
+                    }
+                    PersistentModel persistent = chunk.getComponent(index, PersistentModel.getComponentType());
+                    TransformComponent transform = chunk.getComponent(index, TransformComponent.getComponentType());
+                    if (persistent == null || transform == null || persistent.getModelReference() == null) {
+                        continue;
+                    }
+                    String model = persistent.getModelReference().getModelAssetId();
+                    if (model == null) {
+                        continue;
+                    }
+                    Vector3d at = transform.getPosition();
+                    out.add(new Still(chunk.getReferenceTo(index), model, at.x, at.y, at.z));
+                }
+            });
+        return out;
+    }
+
+    private static boolean near(@Nonnull Wanted wanted, @Nonnull Still still) {
+        return still.model().equals(wanted.model()) && Math.abs(still.x() - wanted.x()) <= NEAR && Math.abs(still.z() - wanted.z()) <= NEAR
+            && Math.abs(still.y() - wanted.y()) <= NEAR;
+    }
+
+    /**
+     * World thread. Spawns a still model: a prop with the asset's model at {@code scale}, static, frozen, invulnerable,
+     * with no AI and no item, saved by {@link PersistentModel}. Public so a set piece (the Beast Stand's bear) can use
+     * the same recipe. Returns the entity, or null when the model is not loaded here.
+     */
+    @Nullable
+    public static Ref<EntityStore> spawnStill(@Nonnull World world, @Nonnull String modelId, double x, double y, double z, float yawDegrees, float scale) {
+        ModelAsset asset = ModelAsset.getAssetMap().getAsset(modelId);
+        if (asset == null) {
+            return null;
+        }
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        // Not a static model: a creature's bind pose is broken (the whale's flipper hangs straight down, see
+        // pictures/museum2/m2-habitats/whale_static_bindpose.png); with its animation sets the client holds it in its
+        // Idle pose. The figure spike: `false` keeps the animation sets through a reload.
+        Model model = Model.createScaledModel(asset, scale);
+        Rotation3f rotation = new Rotation3f(0f, (float) Math.toRadians(yawDegrees), 0f);
+        Holder<EntityStore> holder = EntityStore.REGISTRY.newHolder();
+        holder.addComponent(TransformComponent.getComponentType(), new TransformComponent(new Vector3d(x, y, z), rotation));
+        holder.addComponent(HeadRotation.getComponentType(), new HeadRotation(rotation));
+        holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(model));
+        holder.addComponent(PersistentModel.getComponentType(), new PersistentModel(new Model.ModelReference(modelId, scale, null, false)));
+        holder.addComponent(ActiveAnimationComponent.getComponentType(), new ActiveAnimationComponent());
+        if (model.getBoundingBox() != null) {
+            holder.addComponent(BoundingBox.getComponentType(), new BoundingBox(model.getBoundingBox()));
+        }
+        holder.addComponent(NetworkId.getComponentType(), new NetworkId(store.getExternalData().takeNextNetworkId()));
+        holder.putComponent(PropComponent.getComponentType(), PropComponent.get());
+        holder.ensureComponent(Frozen.getComponentType());
+        holder.putComponent(Invulnerable.getComponentType(), Invulnerable.INSTANCE);
+        holder.ensureComponent(UUIDComponent.getComponentType());
+        MovementStates states = new MovementStates();
+        states.idle = true;
+        states.horizontalIdle = true;
+        states.onGround = true;
+        MovementStatesComponent movement = new MovementStatesComponent();
+        movement.setMovementStates(states);
+        holder.putComponent(MovementStatesComponent.getComponentType(), movement);
+        try {
+            Ref<EntityStore> ref = store.addEntity(holder, AddReason.SPAWN);
+            return ref == null || !ref.isValid() ? null : ref;
+        } catch (RuntimeException e) {
+            LOG.atWarning().withCause(e).log("Museum: the still model %s could not be spawned", modelId);
+            return null;
+        }
+    }
+
+    private record Matching(List<Still> kept, List<Still> twins, List<Wanted> missing) {}
+
+    @Nonnull
+    private static Matching match(@Nonnull List<Wanted> wanted, @Nonnull List<Still> all) {
+        Set<Ref<EntityStore>> claimed = Collections.newSetFromMap(new IdentityHashMap<>());
+        List<Still> kept = new ArrayList<>();
+        List<Still> twins = new ArrayList<>();
+        List<Wanted> missing = new ArrayList<>();
+        // Pass 1: one still per wanted point; pass 2: what is left near a wanted point of its model is a twin. Two
+        // wanted stills of one model at one point (two residents past the cap sharing a home) must not churn.
+        for (Wanted want : wanted) {
+            Still first = null;
+            for (Still still : all) {
+                if (!claimed.contains(still.ref()) && near(want, still)) {
+                    first = still;
+                    break;
+                }
+            }
+            if (first != null) {
+                claimed.add(first.ref());
+                kept.add(first);
+            } else {
+                missing.add(want);
+            }
+        }
+        for (Wanted want : wanted) {
+            for (Still still : all) {
+                if (!claimed.contains(still.ref()) && near(want, still)) {
+                    claimed.add(still.ref());
+                    twins.add(still);
+                }
+            }
+        }
+        return new Matching(kept, twins, missing);
+    }
+
+    /**
+     * Review fix, for a take-back: removes one still prop of {@code model} near the point that no wanted seat keeps.
+     * World thread. Returns how many were removed (0 or 1).
+     */
+    static int removeUnclaimed(@Nonnull Context context, @Nonnull String model, double x, double y, double z) {
+        List<Still> all = list(context.interior());
+        Matching matching = match(wanted(context), all);
+        Set<Ref<EntityStore>> claimed = Collections.newSetFromMap(new IdentityHashMap<>());
+        matching.kept().forEach(still -> claimed.add(still.ref()));
+        matching.twins().forEach(still -> claimed.add(still.ref()));
+        Wanted at = new Wanted("", model, x, y, z, 0f, 1f);
+        for (Still still : all) {
+            if (!claimed.contains(still.ref()) && still.ref().isValid() && near(at, still)) {
+                context.interior().getEntityStore().getStore().removeEntity(still.ref(), RemoveReason.REMOVE);
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+    /** The still model and point a specimen seat would show, whether or not it is given; null when none can be named. */
+    @Nullable
+    private static Wanted specimenOf(@Nonnull MuseumSeat seat) {
+        MuseumWing.Exhibit exhibit = ShowHabitat.exhibit(seat);
+        String model = exhibit == null ? null : exhibit.specimenModel();
+        if (model == null && seat.itemId() != null) {
+            String fish = ShowHabitat.fishModel(seat.itemId());
+            model = fish != null && ModelAsset.getAssetMap().getAsset(fish) != null ? fish : null;
+        }
+        return model == null ? null : new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), seat.yawDegrees(), scaleOf(seat, exhibit));
+    }
+
     @Nonnull
     @Override
     public Result reconcile(@Nonnull Context context) {
-        return Result.NONE;
+        if (context.plan().isEmpty()) {
+            return Result.NONE;
+        }
+        World world = context.interior();
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        Matching matching = match(wanted(context), list(world));
+        int removed = 0;
+        for (Still twin : matching.twins()) {
+            if (twin.ref().isValid()) {
+                store.removeEntity(twin.ref(), RemoveReason.REMOVE);
+                removed++;
+            }
+        }
+        int spawned = 0;
+        for (Wanted want : matching.missing()) {
+            spawned += spawnStill(world, want.model(), want.x(), want.y(), want.z(), want.yawDegrees(), want.scale()) != null ? 1 : 0;
+        }
+        // Review fix: a take-back of a specimen seat (no sweep follows a placing) removes its still at once.
+        MuseumSeat placed = context.placed();
+        if (placed != null && MuseumShows.SPECIMEN.equals(placed.show()) && !context.shown(placed)) {
+            Wanted gone = specimenOf(placed);
+            if (gone != null) {
+                removed += removeUnclaimed(context, gone.model(), gone.x(), gone.y(), gone.z());
+            }
+        }
+        return new Result(spawned, removed, matching.kept().size());
+    }
+
+    /** Models this way could have put into the world: every exhibit's specimen model and every living exhibit's own. */
+    @Nonnull
+    private static Set<String> ourModels(@Nonnull Context context) {
+        Set<String> models = new HashSet<>();
+        for (MuseumWing wing : MuseumCatalog.current().wings()) {
+            for (MuseumWing.Exhibit exhibit : wing.exhibits()) {
+                if (exhibit.specimenModel() != null) {
+                    models.add(exhibit.specimenModel());
+                }
+            }
+        }
+        for (MuseumHabitat habitat : context.plan().habitats()) {
+            for (MuseumSeat seat : habitat.residents()) {
+                String model = ShowHabitat.modelOfRole(ShowHabitat.roleFor(seat, habitat));
+                if (model != null) {
+                    models.add(model);
+                }
+            }
+        }
+        for (MuseumSeat seat : context.plan().seats()) {
+            if (MuseumShows.CREATURE.equals(seat.show())) {
+                String model = ShowCreature.modelOf(ShowCreature.roleFor(seat));
+                if (model != null) {
+                    models.add(model);
+                }
+            }
+        }
+        for (MuseumSetPiece piece : context.plan().setPieces()) {
+            if (piece.specimen() != null) {
+                models.remove(piece.specimen().model());
+            }
+        }
+        return models;
     }
 
     @Override
     public int sweep(@Nonnull Context context) {
-        return 0;
+        if (context.plan().isEmpty() || context.boxes().isEmpty()) {
+            return 0;
+        }
+        World world = context.interior();
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        List<Still> all = list(world);
+        Set<Ref<EntityStore>> keep = Collections.newSetFromMap(new IdentityHashMap<>());
+        match(wanted(context), all).kept().forEach(still -> keep.add(still.ref()));
+        Set<String> ours = ourModels(context);
+        int removed = 0;
+        for (Still still : all) {
+            if (keep.contains(still.ref()) || !ours.contains(still.model()) || !still.ref().isValid()
+                || !ShowHabitat.inBoxes(context.boxes(), still.x(), still.y(), still.z())) {
+                continue;
+            }
+            store.removeEntity(still.ref(), RemoveReason.REMOVE);
+            removed++;
+        }
+        return removed;
     }
 
     @Override
     public int count(@Nonnull Context context) {
-        return 0;
+        return context.plan().isEmpty() ? 0 : match(wanted(context), list(context.interior())).kept().size();
+    }
+
+    /** For the checks: every still prop in memory as "model@x,y,z". */
+    @Nonnull
+    public static List<String> allStills(@Nonnull World world) {
+        List<String> out = new ArrayList<>();
+        for (Still still : list(world)) {
+            out.add(String.format(java.util.Locale.ROOT, "%s@%.2f,%.2f,%.2f", still.model(), still.x(), still.y(), still.z()));
+        }
+        return out;
     }
 }

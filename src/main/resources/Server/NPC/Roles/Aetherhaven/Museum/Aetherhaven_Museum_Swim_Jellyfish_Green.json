@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Swim",
+  "Modify": {
+    "Appearance": "Jellyfish_Green",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Jellyfish_Green.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

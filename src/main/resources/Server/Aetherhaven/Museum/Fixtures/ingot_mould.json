@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "ingot_mould",
+  "block": "Aetherhaven_Museum_Ingot_Mould",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        0,
+        0.5625,
+        0
+      ]
+    }
+  ],
+  "accepts": [
+    "Ingredient_Bar_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Hiss"
+}

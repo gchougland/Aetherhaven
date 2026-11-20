@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "great_rest",
+  "block": "Aetherhaven_Museum_Great_Rest",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0.0,
+        0.4375,
+        -0.2969
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        0.55,
+        -0.12
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 90,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Weapon_Longsword_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Steel"
+}

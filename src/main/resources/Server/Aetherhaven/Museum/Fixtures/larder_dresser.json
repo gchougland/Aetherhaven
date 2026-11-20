@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "larder_dresser",
+  "block": "Aetherhaven_Museum_Larder_Dresser",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        0.0625,
+        0.797,
+        -0.219
+      ]
+    },
+    {
+      "point": [
+        0.9375,
+        0.797,
+        -0.219
+      ]
+    },
+    {
+      "point": [
+        0.0625,
+        1.453,
+        -0.297
+      ]
+    },
+    {
+      "point": [
+        0.9375,
+        1.453,
+        -0.297
+      ]
+    }
+  ],
+  "accepts": [
+    "Food_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Jar"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "bow_pegs",
+  "block": "Aetherhaven_Museum_Bow_Pegs",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        -0.0469,
+        0.2188,
+        -0.3438
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        -0.15,
+        0.22,
+        -0.2
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 90,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Weapon_Shortbow_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_String"
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "kind": "series_shelf",
+  "block": "Aetherhaven_Museum_Series_Shelf",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "show": "stage",
+  "seats": [
+    {
+      "point": [
+        -0.2812,
+        0.1875,
+        -0.3125
+      ]
+    },
+    {
+      "point": [
+        -0.0625,
+        0.1875,
+        -0.3125
+      ]
+    },
+    {
+      "point": [
+        0.1562,
+        0.1875,
+        -0.3125
+      ]
+    },
+    {
+      "point": [
+        0.3594,
+        0.1875,
+        -0.3125
+      ]
+    },
+    {
+      "point": [
+        0.5625,
+        0.1875,
+        -0.3125
+      ]
+    },
+    {
+      "point": [
+        0.7812,
+        0.1875,
+        -0.3125
+      ]
+    }
+  ],
+  "states": {
+    "empty": "Aetherhaven_Museum_Series_Shelf",
+    "1": "Aetherhaven_Museum_Series_Shelf_1",
+    "2": "Aetherhaven_Museum_Series_Shelf_2",
+    "3": "Aetherhaven_Museum_Series_Shelf_3",
+    "4": "Aetherhaven_Museum_Series_Shelf_4",
+    "5": "Aetherhaven_Museum_Series_Shelf_5",
+    "6": "Aetherhaven_Museum_Series_Shelf_6"
+  },
+  "accepts": [
+    "Lore_Note_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Book_Slide"
+}

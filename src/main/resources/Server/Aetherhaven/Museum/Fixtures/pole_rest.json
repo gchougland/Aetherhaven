@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "pole_rest",
+  "block": "Aetherhaven_Museum_Pole_Rest",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0,
+        0.375,
+        0.0625
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        0.5,
+        0.0625
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": -90,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Weapon_Spear_*",
+    "Weapon_Staff_*",
+    "Weapon_Blowgun_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Wood_Knock"
+}

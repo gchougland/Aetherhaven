@@ -1,0 +1,84 @@
+{
+  "Type": "Abstract",
+  "StartState": "Idle",
+  "Parameters": {
+    "Appearance": {
+      "Value": "Bluegill",
+      "Description": "Model of the donated fish swimming in its aquarium habitat."
+    },
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Bluegill.name",
+      "Description": "Translation key for NPC name display"
+    }
+  },
+  "Appearance": {
+    "Compute": "Appearance"
+  },
+  "MaxHealth": 100,
+  "Invulnerable": true,
+  "KnockbackScale": 0.0,
+  "ApplySeparation": false,
+  "IsMemory": false,
+  "BreathesInWater": true,
+  "DefaultNPCAttitude": "Neutral",
+  "DefaultPlayerAttitude": "Neutral",
+  "MotionControllerList": [
+    {
+      "Type": "Dive",
+      "MaxSwimSpeed": 2,
+      "Acceleration": 4,
+      "MaxDiveSpeed": 2,
+      "SwimDepth": 0.3,
+      "SinkRatio": 0.5,
+      "MinDiveDepth": 0,
+      "MaxDiveDepth": 100,
+      "MinDepthAboveGround": 0.2,
+      "MinDepthBelowSurface": 0.2,
+      "Gravity": 10,
+      "MaxRotationSpeed": 180,
+      "MaxSwimTurnAngle": 180
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "Idle"
+      },
+      "Instructions": [
+        {
+          "Sensor": {
+            "Type": "Eval",
+            "Expression": "blocked"
+          },
+          "BodyMotion": {
+            "Type": "Timer",
+            "Time": [
+              1,
+              2
+            ],
+            "Motion": {
+              "Type": "Wander",
+              "MaxHeadingChange": 90,
+              "RelativeSpeed": 0.15
+            }
+          }
+        },
+        {
+          "Sensor": {
+            "Type": "Any"
+          },
+          "BodyMotion": {
+            "Type": "WanderInCircle",
+            "Radius": 0.8,
+            "MaxHeadingChange": 60,
+            "RelativeSpeed": 0.15
+          }
+        }
+      ]
+    }
+  ],
+  "NameTranslationKey": {
+    "Compute": "NameTranslationKey"
+  }
+}

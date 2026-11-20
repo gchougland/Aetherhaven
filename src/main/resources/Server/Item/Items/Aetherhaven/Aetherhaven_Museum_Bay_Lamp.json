@@ -3,7 +3,7 @@
     "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Bay_Lamp.name",
     "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Bay_Lamp.description"
   },
-  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Plinth.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Bay_Lamp.png",
   "Categories": [
     "Furniture.Signs",
     "Aetherhaven.All"
@@ -14,14 +14,14 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Museum/Plinth.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Bay_Lamp.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Museum/Plinth.png",
+        "Texture": "Blocks/Aetherhaven/Museum/Bay_Lamp.png",
         "Weight": 1
       }
     ],
-    "Group": "Stone",
+    "Group": "Wood",
     "HitboxType": "Full",
     "Gathering": {
       "Breaking": {
@@ -29,8 +29,8 @@
       }
     },
     "BlockParticleSetId": "Stone",
-    "ParticleColor": "#d3cbba",
-    "BlockSoundSetId": "Stone",
+    "ParticleColor": "#4a4b55",
+    "BlockSoundSetId": "Wood",
     "VariantRotation": "NESW"
   },
   "Tags": {
@@ -42,5 +42,5 @@
     ]
   },
   "MaxStack": 16,
-  "ItemSoundSetId": "ISS_Blocks_Stone"
+  "ItemSoundSetId": "ISS_Blocks_Wood"
 }

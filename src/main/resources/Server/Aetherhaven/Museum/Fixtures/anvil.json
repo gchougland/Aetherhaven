@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "anvil",
+  "block": "Aetherhaven_Museum_Anvil",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        -0.328,
+        0.1875,
+        -0.3125
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0.0625,
+        0.79,
+        0.125
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 90,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Weapon_Sword_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Hammer"
+}

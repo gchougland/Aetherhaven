@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Leashed",
+  "Modify": {
+    "Appearance": "Rabbit",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Rabbit.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

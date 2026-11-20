@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "picture_frame",
+  "block": "Aetherhaven_Museum_Picture_Frame",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "show": "block",
+  "seats": [
+    {
+      "point": [
+        0,
+        0.5,
+        1.0
+      ]
+    }
+  ],
+  "states": {
+    "empty": "Aetherhaven_Museum_Picture_Frame",
+    "full": "Aetherhaven_Museum_Picture_Frame_Lit"
+  },
+  "accepts": [
+    "Goblin_Painting_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Lamp"
+}

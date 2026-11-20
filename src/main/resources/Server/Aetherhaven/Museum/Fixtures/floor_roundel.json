@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "floor_roundel",
+  "block": "Aetherhaven_Museum_Floor_Roundel",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "block",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0.0,
+        1.0469,
+        0.0
+      ]
+    }
+  ],
+  "accepts": [
+    "Aetherhaven_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Thud"
+}

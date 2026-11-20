@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "feast_setting",
+  "block": "Aetherhaven_Museum_Feast_Setting",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        0,
+        0.8125,
+        0.094
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 0,
+    "roll": 0,
+    "scale": 0.5
+  },
+  "states": {
+    "empty": "Aetherhaven_Museum_Feast_Setting",
+    "full": "Aetherhaven_Museum_Feast_Setting_Served"
+  },
+  "accepts": [
+    "Food_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Plate"
+}
