@@ -78,6 +78,19 @@ class TestResolveReal(unittest.TestCase):
         self.assertEqual(r["block"]["faces"]["top"], "Common/BlockTextures/Rock_Stone.png")
         self.assertPng(r["block"]["faces"]["north"])
 
+    def test_ore_block_has_its_stone_cube_and_its_model(self):
+        """CubeWithModel (an ore): the stone cube's faces AND the ore model, so the page draws both."""
+        r = self.a.resolve_item("Ore_Copper_Stone")
+        b = r["block"]
+        self.assertEqual(b["drawType"], "CubeWithModel")
+        self.assertEqual(b["model"], "Common/Resources/Ores/Ore_Large.blockymodel")
+        self.assertEqual(b["faces"]["top"], "Common/BlockTextures/Rock_Stone.png")
+        self.assertPng(b["faces"]["west"])
+        a = self.a.resolve_item("Ore_Adamantite_Magma")["block"]["faces"]  # Sides + UpDown
+        self.assertNotEqual(a["top"], a["north"])
+        self.assertPng(a["top"])
+        self.assertPng(a["north"])
+
     def test_specimen_snapjaw_inherits_idle(self):
         r = self.a.resolve_model("Snapjaw")
         self.assertEqual(r["parents"], ["Bluegill"])

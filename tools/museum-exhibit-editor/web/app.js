@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import * as M from './museum_math.js';
 import { View } from './scene.js';
-import { loadModel, fetchJson, cubeObject, toObject, buildSurfaces, loadTexture, assetUrl } from './model.js';
+import { loadModel, fetchJson, cubeObject, setOpacity } from './model.js';
 import { renderList, renderInspector, renderStatus, wayGlyph } from './panels.js';
 
 const Q = new URLSearchParams(location.search);
@@ -94,9 +94,14 @@ function ctxOf(ex, which = 'work', withEntry = true) {
   return M.fixtureCtx({ kind, seat: ex.way === 'figure' ? 0 : ex.seat, slot: s0.slot || {}, exhibit: s0.exhibit || {},
     entry: withEntry ? entries.get(ex.kind + '|' + s0.itemId) || null : null, itemId: s0.itemId });
 }
-export function transformFor(ex, which = 'work', withEntry = true) {
+/** seeded: for a block seat with no Level 2 entry, the transform it WOULD have as a posed block (drag start). */
+export function transformFor(ex, which = 'work', withEntry = true, seeded = false) {
   if (!['item', 'posed', 'specimen', 'figure', 'block', 'stage'].includes(ex.effWay)) return null;
-  try { return M.transformOf(ex.effWay, ctxOf(ex, which, withEntry), factsOf(ex.itemId)); } catch { return null; }
+  try {
+    const ctx = ctxOf(ex, which, withEntry);
+    if (seeded && ex.effWay === 'block' && !ctx.entry) ctx.entry = entrySeed(ex);
+    return M.transformOf(ex.effWay, ctx, factsOf(ex.itemId));
+  } catch { return null; }
 }
 function seatIndex(ex) {
   const pts = M.seatPoints(kindData(ex.kind));
@@ -104,6 +109,7 @@ function seatIndex(ex) {
 }
 /** The store keys an exhibit reads (for unsaved marks and "also moves"). */
 function keysRead(ex) {
+  if (ex.effWay === 'habitat') return [];
   const k = kindData(ex.kind) || {};
   const keys = ['seat|' + ex.kind + '|' + seatIndex(ex)];
   const fam = ex.way === 'specimen' ? null : M.familyOf(ex.itemId);
@@ -126,15 +132,17 @@ export function targetFor(ex, level = S.level) {
   } else {
     t.entryKey = 'entry|' + ex.kind + '|' + seat0Of(ex).itemId;
   }
-  if (ex.slot && ex.slot.scale > 0 && t.fields.scale) { t.fields.scale = false; t.reasons.scale = 'set by the room file ' + ex.room + '.json, slot line ' + ex.mount + '; the room file wins over both levels'; t.scaleLocked = true; }
+  // a posed block reads only its entry's scale, so a slot scale does not lock it
+  if (ex.slot && ex.slot.scale > 0 && t.fields.scale && ex.effWay !== 'block') { t.fields.scale = false; t.reasons.scale = 'set by the room file ' + ex.room + '.json, slot line ' + ex.mount + '; the room file wins over both levels'; t.scaleLocked = true; }
   return t;
 }
 /** Seeds of a new Level 2 entry (4.8). */
 function entrySeed(ex) {
   const k = kindData(ex.kind) || {};
   let p = { pitch: 0, yaw: 0, roll: 0 };
+  // the entry replaces the pose whole, so it is seeded with what the way reads today (item and block: 0)
   if (ex.effWay === 'posed') { const f = M.poseFor(k, M.familyOf(ex.itemId)); p = { pitch: f.pitch, yaw: f.yaw, roll: f.roll }; }
-  else if (ex.effWay === 'specimen') { const f = M.poseFor(k, null); p = { pitch: 0, yaw: f.yaw, roll: 0 }; }
+  else if (ex.effWay === 'specimen') { const f = M.poseFor(k, null); p = { pitch: f.pitch, yaw: f.yaw, roll: f.roll }; }
   return { offset: [0, 0, 0], pitch: p.pitch, yaw: p.yaw, roll: p.roll, scale: 0 };
 }
 /** The target's stored numbers in the server's order: {point:[r,u,f], pose:{pitch,yaw,roll,scale}} (null where absent). */
@@ -195,31 +203,58 @@ async function loadAll() {
   if (S.config.snapMove !== undefined) S.snap.move = S.config.snapMove || 0;
   if (S.config.snapTurn !== undefined) S.snap.turn = S.config.snapTurn || 0;
   if (S.config.snapScale !== undefined) S.snap.scale = S.config.snapScale || 0;
-  const roomOrder = new Map(S.cat.rooms.map((r, i) => [r.id, i]));
-  S.exhibits = S.cat.exhibits.map((e, i) => ({ ...e, order: i, effWay: e.dump?.way || e.way })).sort((a, b) => (a.room < b.room ? -1 : a.room > b.room ? 1 : a.order - b.order));
-  void roomOrder;
+  // Habitat residents are rows too (no handle; the game places them): one per resident, with the dump's id form
+  // `<room>/habitat:<id>#<n>`. Drawn as the habitat's hatch or gate, its boxes and the creature at a home point.
+  const habRows = [];
+  for (const h of S.cat.habitats || []) {
+    const use = h.use || {};
+    (h.residentInfo || (h.residents || []).map(i => ({ itemId: i }))).forEach((r, n) => {
+      habRows.push({ id: `${h.room}/habitat:${h.id}#${n}`, room: h.room, mount: 'habitat:' + h.id, seat: n,
+        kind: use.kind || 'keepers_hatch', facing: use.facing || 'south', cell: Array.isArray(use.cell) ? use.cell.map(Math.floor) : [0, 0, 0],
+        itemId: r.itemId, name: r.name || r.itemId, icon: r.icon || null, family: null, way: 'habitat',
+        slot: { scale: 0, turn: 0, lift: 0 }, exhibit: { scale: 0, seatOffset: null, yawOffset: 0 }, dump: null,
+        habitat: h, resident: r });
+    });
+  }
+  // A dump line with way `item` on a block seat (or a posed seat that falls back to its block) that has a Level 2
+  // entry is a posed block (m2-game2 point 2): the page keeps it a block seat, decided from the files (wayOf below),
+  // so it is drawn as the block's display, scaled by the entry alone. Every other dump way wins (design 5.4).
+  const entryKeys = new Set(S.entriesWork.keys());
+  const converted = e => e.dump?.way === 'item' && ['block', 'posed'].includes(e.kindWay) && entryKeys.has(e.kind + '|' + e.itemId);
+  const all = S.cat.exhibits.map((e, i) => ({ ...e, order: i, effWay: converted(e) ? e.kindWay : (e.dump?.way || e.way), useRule: !e.dump?.way || converted(e) }))
+    .concat(habRows.map((e, i) => ({ ...e, order: 1e6 + i, effWay: 'habitat' })));
+  S.exhibits = all.sort((a, b) => (a.room < b.room ? -1 : a.room > b.room ? 1 : a.order - b.order));
   S.byId = new Map(S.exhibits.map(e => [e.id, e]));
   S.roomFloor = new Map();
   for (const r of S.cat.rooms) { let f = Infinity; for (const l of r.slots || []) if (Array.isArray(l.cell)) f = Math.min(f, Math.floor(l.cell[1])); S.roomFloor.set(r.id, Number.isFinite(f) ? f : 0); }
   S.roomName = new Map(S.cat.rooms.map(r => [r.id, r.wingName || r.wing]));
+  // annex copies (`core_receiving_room#1`, spare seats from a dump) share their base room's floor and name
+  for (const e of S.exhibits) { const base = e.room.split('#')[0]; if (base !== e.room) { S.roomFloor.set(e.room, S.roomFloor.get(base) ?? 0); S.roomName.set(e.room, (S.roomName.get(base) || '') + ' (annex, spare seats)'); } }
   S.mountPose = new Map();
   for (const r of S.cat.rooms) for (const l of r.slots || []) if (l.mount && l.pose && !S.mountPose.has(r.id + '/' + l.mount)) S.mountPose.set(r.id + '/' + l.mount, l.pose);
   await applyWayRule();
+}
+/** A sensible first exhibit: the first posed weapon or tool in list order (one item on its own fixture, every handle). */
+function firstExhibit() {
+  return (S.exhibits.find(e => e.effWay === 'posed' && M.familyOf(e.itemId)) || S.exhibits.find(e => e.effWay === 'posed') ||
+    S.exhibits.find(e => e.effWay !== 'habitat') || S.exhibits[0])?.id;
 }
 // MuseumDisplayService.wayOf (java:427-440), applied when no seat dump gives the way: a posed seat whose item has no
 // Model+Texture of its own stands as its block (the exhibit's showBlock, else the item's block) when one exists, else
 // as its item; a block seat with no block is shown as its item. The 9 festival trophies are posed block items.
 async function applyWayRule() {
-  const need = S.exhibits.filter(e => !e.dump?.way && e.itemId && (e.way === 'posed' || e.way === 'block'));
+  const planned = e => e.kindWay || e.way; // the kind's own `show` (the catalogue's `way` is the dump's when loaded)
+  const need = S.exhibits.filter(e => e.useRule && e.itemId && (planned(e) === 'posed' || planned(e) === 'block'));
   const ids = new Set();
   for (const e of need) { ids.add(e.itemId); if (e.showBlock) ids.add(e.showBlock); }
   await Promise.all([...ids].map(id => resolveItem(id).catch(() => null)));
   for (const e of need) {
     const it = S.facts.get(e.itemId);
-    if (e.way === 'posed' && it && it.model && it.texture) continue;
+    if (planned(e) === 'posed' && it && it.model && it.texture) { e.effWay = 'posed'; continue; }
     const b = e.showBlock ? S.facts.get(e.showBlock) : it;
     const way = b && b.block ? 'block' : 'item';
-    if (way !== e.effWay) { e.effWay = way; e.wayFrom = e.way; }
+    if (way !== planned(e)) e.wayFrom = planned(e);
+    e.effWay = way;
   }
 }
 async function resolveItem(id) {
@@ -252,10 +287,26 @@ async function buildDrawable(ex) {
     return { object: placeholder(), unit: 'model' };
   }
   if (way === 'figure') {
+    // One figure per mount, wearing every seat's armour piece (render.md 1.8 / 2.4: the armour model's roots are
+    // pieces named after the figure's rig nodes, so they hang on the posed figure's frames).
     const pose = S.mountPose.get(ex.room + '/' + ex.mount);
     let r = pose ? await fetchJson('/api/resolve?model=' + encodeURIComponent('Aetherhaven_Museum_Figure_' + pose)) : null;
     if (!r || !r.model) r = await fetchJson('/api/resolve?model=Aetherhaven_Museum_Figure_Rest');
-    if (r && r.model) { const m = await loadModel(r.model, r.texture, r.animations?.Idle); if (m) return { object: m.object, unit: 'model' }; }
+    if (r && r.model) {
+      const m = await loadModel(r.model, r.texture, r.animations?.Idle);
+      if (m) {
+        const g = new THREE.Group(); g.add(m.object);
+        const pieces = [];
+        for (const e of mountOf(ex)) {
+          const a = await resolveItem(e.itemId);
+          let drawn = 0;
+          if (a && a.model) { const am = await loadModel(a.model, a.texture, null, { base: m.built.frames }); if (am) { g.add(am.object); drawn = am.built.surfaces.length; } }
+          pieces.push({ itemId: e.itemId, drawn });
+        }
+        for (const e of mountOf(ex)) e.armour = pieces;
+        return { object: g, unit: 'model', figureId: ex.room + '/' + ex.mount };
+      }
+    }
     return { object: placeholder(), unit: 'model' };
   }
   if (way === 'block') {
@@ -266,26 +317,65 @@ async function buildDrawable(ex) {
     const pb = (placed && placed.block) ? placed : it;
     ex.blockCubeMissing = !!(pb && pb.block && pb.block.drawType === 'CubeWithModel' && !pb.block.faces);
     if (pb && pb.block) {
-      if (pb.block.model) { const m = await loadModel(pb.block.model, pb.block.texture); if (m) return { object: m.object, unit: 'block', blockScale: pb.block.modelScale || 1 }; }
-      return { object: await cubeObject(pb.block.faces, 32), unit: 'block', blockScale: 1 };
+      // CubeWithModel (the ores): the stone cube AND the ore model, both in block units (32 a block)
+      const cube = pb.block.faces && (!pb.block.model || pb.block.drawType === 'CubeWithModel') ? await cubeObject(pb.block.faces, 32) : null;
+      if (pb.block.model) {
+        const m = await loadModel(pb.block.model, pb.block.texture);
+        if (m) {
+          const s = pb.block.modelScale || 1;
+          if (!cube) return { object: m.object, unit: 'block', blockScale: s };
+          const g = new THREE.Group(); cube.scale.setScalar(1 / s); g.add(cube); g.add(m.object); // cube stays one block
+          return { object: g, unit: 'block', blockScale: s };
+        }
+      }
+      return { object: cube || await cubeObject(pb.block.faces, 32), unit: 'block', blockScale: 1 };
     }
     // no block model from the resolver: draw the item's own model at block size, and say so
     if (it && it.model) { const m = await loadModel(it.model, it.texture); if (m) { ex.blockFromItem = true; return { object: m.object, unit: 'block', blockScale: 1 }; } }
     return { object: placeholder(), unit: 'block' };
   }
+  if (way === 'habitat') {
+    const id = ex.resident?.specimenModel || ex.resident?.model;
+    const r = id ? await fetchJson('/api/resolve?model=' + encodeURIComponent(id)) : null;
+    if (r && r.model) { const m = await loadModel(r.model, r.texture, r.animations?.Idle); if (m) return { object: m.object, unit: 'model', modelId: id }; }
+    ex.noModel = true;
+    return { object: placeholder(), unit: 'model' };
+  }
   return null;
+}
+/** The habitat's boxes and home point in the fixture frame of its hatch or gate (room cells -> 4.1). */
+function habitatGeometry(ex) {
+  const h = ex.habitat || {};
+  const cell = ex.cell, facing = ex.facing;
+  const boxes = (h.boxes || []).filter(b => Array.isArray(b) && b.length === 2).map(([lo, hi]) => {
+    const a = M.roomToFixture([lo[0], lo[1], lo[2]], cell, facing), b = M.roomToFixture([hi[0] + 1, hi[1] + 1, hi[2] + 1], cell, facing);
+    return { min: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.min(a[2], b[2])], max: [Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.max(a[2], b[2])], cells: [lo, hi] };
+  });
+  // ShowHabitat.home: the resident's own home point (leash habitats), else the middle of the first box's floor
+  // (the game uses the planned seat instead when that lies inside the habitat; the planner's choice is Java-only)
+  let home = h.homes && Array.isArray(h.homes[ex.itemId]) ? h.homes[ex.itemId] : null, homeFrom = 'its home point in the room file';
+  if (!home && boxes.length) { const [lo, hi] = boxes[0].cells; home = [(lo[0] + hi[0] + 1) / 2, lo[1], (lo[2] + hi[2] + 1) / 2]; homeFrom = 'the middle of the first box\'s floor'; }
+  return { boxes, home: home ? M.roomToFixture(home, cell, facing) : [0, 0, 1], homeFrom };
 }
 function placeholder() {
   const g = new THREE.Group();
   const m = new THREE.Mesh(new THREE.BoxGeometry(16, 16, 16), new THREE.MeshBasicMaterial({ color: 0x777b82, wireframe: true }));
   m.position.y = 8; g.add(m); return g;
 }
-function stageBlockOf(ex) {
+/**
+ * The block a mount's anchor holds, by ShowStage.wanted, with every exhibit of the mount treated as placed. That
+ * rule owns every kind's `states` and `statesByItem`, whatever its way (the Series Shelf's spines, the Hide Frame's
+ * hide, the lit seam lamp, the served feast setting). null when the kind has no states.
+ */
+function anchorStateOf(ex) {
+  if (ex.effWay === 'habitat') return null;
   const k = kindData(ex.kind) || {};
-  return (k.statesByItem && k.statesByItem[ex.itemId]) || (k.states && (k.states.full || k.states.filled || k.states.complete || Object.values(k.states).find(v => v !== k.block))) || null;
+  const seats = mountOf(ex).filter(e => e.effWay !== 'habitat').sort((a, b) => a.seat - b.seat).map(e => ({ itemId: e.itemId, shown: true }));
+  const st = M.stageBlockOf(k, seats);
+  return st && st.block && st.block !== k.block ? { ...st, count: seats.length } : (st ? { ...st, base: true, count: seats.length } : null);
 }
 async function drawMount(ex) {
-  const key = ex.room + '/' + ex.mount;
+  const key = ex.effWay === 'habitat' ? ex.id : ex.room + '/' + ex.mount; // a habitat draws only the selected resident
   if (S.mountKey === key) { placeAll(); return; }
   S.mountKey = key;
   const gen = ++S.drawGen; // a newer selection abandons this build after any await
@@ -294,34 +384,84 @@ async function drawMount(ex) {
   S.nodes.clear();
   const kd = S.cat.kinds[ex.kind];
   const k = kindData(ex.kind) || {};
-  view.addGrid(k.cells || [[0, 0, 0]]);
-  // the fixture model (a stage exhibit swaps in its state block)
+  const hg = ex.effWay === 'habitat' ? habitatGeometry(ex) : null;
+  const gridCells = (k.cells || [[0, 0, 0]]).concat(hg ? hg.boxes.flatMap(b => [[Math.floor(b.min[0] + 0.5), 0, Math.floor(b.min[2] + 0.5)], [Math.ceil(b.max[0] - 0.5) - 1, 0, Math.ceil(b.max[2] - 0.5) - 1]]) : []);
+  // a habitat's grid lies on its lowest box floor, so the creature standing there is not under it
+  view.addGrid(gridCells, hg && hg.boxes.length ? Math.min(0, ...hg.boxes.map(b => b.min[1])) : 0);
+  // the fixture model; when the kind has states, the state block the game would put on the anchor
   let fx = kd?.fixture;
-  if (ex.effWay === 'stage') { const b = stageBlockOf(ex); if (b) { const r = await fetchJson('/api/resolve?block=' + encodeURIComponent(b)); if (stale()) return; if (r && r.model) fx = { model: r.model, texture: r.texture, modelScale: r.modelScale }; } }
+  const st = anchorStateOf(ex);
+  ex.anchorState = st;
+  for (const e of mountOf(ex)) e.anchorState = st;
+  if (st && !st.base) {
+    const r = await fetchJson('/api/resolve?block=' + encodeURIComponent(st.block)); if (stale()) return;
+    if (r && r.model) fx = { model: r.model, texture: r.texture, modelScale: r.modelScale }; else st.missing = true;
+  }
   if (fx && fx.model) {
     const m = await loadModel(fx.model, fx.texture);
     if (stale()) return;
     if (m) { m.object.scale.setScalar((fx.modelScale || 1) / 32); view.fixture.add(m.object); }
   }
+  if (ex.effWay === 'habitat') {
+    const g = hg;
+    ex.habGeo = g;
+    view.addBoxes(g.boxes);
+    const d = await buildDrawable(ex);
+    if (stale()) return;
+    const node = view.makeExhibitNode(d.object);
+    S.nodes.set(ex.id, { ...node, d });
+    placeAll();
+    return;
+  }
+  const figures = new Map();
   for (const e of mountOf(ex)) {
-    if (e.effWay === 'stage') continue;
+    if (e.effWay === 'stage' || e.effWay === 'habitat') continue;
+    if (e.effWay === 'figure' && figures.has(e.room + '/' + e.mount)) { S.nodes.set(e.id, figures.get(e.room + '/' + e.mount)); continue; }
     const d = await buildDrawable(e);
     if (stale()) return;
     if (!d) continue;
-    const node = view.makeExhibitNode(d.object);
-    S.nodes.set(e.id, { ...node, d });
+    const node = { ...view.makeExhibitNode(d.object), d };
+    if (d.figureId) { node.members = mountOf(e).filter(o => o.effWay === 'figure').map(o => o.id); figures.set(d.figureId, node); }
+    S.nodes.set(e.id, node);
   }
+  // a stage row has no node of its own: mark its seat point so the selected row shows where it sits
+  if (ex.effWay === 'stage') { const t = transformFor(ex); const p = M.seat(ctxOf(ex)); if (t) view.addMarker([p.x, p.y, p.z]); }
   placeAll();
 }
-function setOpacity(obj, o) {
-  obj.traverse(n => { if (n.material) for (const m of [].concat(n.material)) { m.opacity = o; m.transparent = o < 1; m.depthWrite = o >= 1; m.needsUpdate = true; } });
-}
 function placeAll() {
+  const done = new Set();
   for (const [id, n] of S.nodes) {
+    if (done.has(n)) continue; // a figure's one node is shared by its four seats
+    done.add(n);
     const ex = S.byId.get(id);
+    if (ex.effWay === 'habitat') {
+      const g = ex.habGeo || habitatGeometry(ex);
+      n.outer.position.set(g.home[0], g.home[1], g.home[2]);
+      // facing the visitor (yaw 180 in the fixture frame, like a south seat); the game turns it as it swims or walks
+      n.outer.rotation.set(0, Math.PI, 0); n.inner.rotation.set(0, Math.PI, 0);
+      // ShowHabitat.fitScale: min(1, fit in the home box less 0.15), at least 0.15; the page fits the model's mesh
+      // bounds, the game its hitbox (approximate)
+      let s = 1;
+      const b = g.boxes[0];
+      if (b) {
+        n.inner.scale.setScalar(1 / 64); n.outer.updateMatrixWorld(true);
+        const size = new THREE.Box3().setFromObject(n.inner).getSize(new THREE.Vector3());
+        const w = Math.min(b.max[0] - b.min[0], b.max[2] - b.min[2]), h = b.max[1] - b.min[1];
+        if (size.x > 0 && size.y > 0) s = Math.max(0.15, Math.min(1, (w - 0.15) / Math.max(size.x, size.z), (h - 0.15) / size.y));
+      }
+      ex.fitScale = s;
+      n.inner.scale.setScalar(s / 64);
+      setOpacity(n.outer, 1);
+      continue;
+    }
     const t = transformFor(ex);
     if (!t) continue;
-    if (ex.effWay === 'block') {
+    if (ex.effWay === 'block' && t.posedBlock) {
+      // a posed block: an item-way display of the block, drawn at the placed block's size times the scale
+      View.placeOuter(n.outer, t.pos, t.rotDeg);
+      n.inner.rotation.set(0, Math.PI, 0);
+      n.inner.scale.setScalar((n.d.blockScale || 1) / 32 * t.scale);
+    } else if (ex.effWay === 'block') {
       const st = M.seat(ctxOf(ex));
       // fixture frame: the anchor cell spans [-0.5, 0.5] in x and z, so the cell of a point is floor(p + 0.5)
       n.outer.position.set(Math.floor(st.x + 0.5), Math.floor(st.y), Math.floor(st.z + 0.5));
@@ -337,7 +477,7 @@ function placeAll() {
       if (ex.effWay === 'posed' && n.d.unit === 'model') s = t.scaleSent / 64;
       n.inner.scale.setScalar(s);
     }
-    setOpacity(n.outer, id === S.sel ? 1 : 0.6);
+    setOpacity(n.outer, id === S.sel || (n.members && n.members.includes(S.sel)) ? 1 : 0.6);
   }
   attachGizmo();
   view.render();
@@ -356,7 +496,7 @@ function attachGizmo() {
   const ex = S.byId.get(S.sel);
   const n = ex && S.nodes.get(ex.id);
   const t = ex && targetFor(ex);
-  if (!n || !t || t.none || !modeAllowed(ex, t, S.mode) || ex.effWay === 'block') { view.gizmo.detach(); return; }
+  if (!n || !t || t.none || !modeAllowed(ex, t, S.mode)) { view.gizmo.detach(); return; }
   if (view.gizmo.object !== n.outer) view.gizmo.attach(n.outer);
   view.setGizmoMode(S.mode, ringsFor(ex, t));
 }
@@ -364,8 +504,13 @@ function snapOn(ev) { return S.snap.on && !(ev && ev.shiftKey) && !S.shiftHeld; 
 function onDragStart() {
   const ex = S.byId.get(S.sel); if (!ex) return;
   const t = targetFor(ex); const n = S.nodes.get(ex.id); if (!n || t.none) return;
-  const tf = transformFor(ex);
-  S.drag = { exId: ex.id, t, stored: clone(storedOf(ex, t)), pos0: n.outer.position.clone(), seatYaw: tf.seatYaw, scale0: tf.scale, changes: null, mode: S.mode };
+  // a block with no entry yet: the drag starts from the numbers it will have as a posed block
+  const tf = transformFor(ex, 'work', true, ex.effWay === 'block');
+  // the turn is applied as a delta onto the transform's own rotation (equal to the node's, except for a block that
+  // is still drawn as a placed block until its first change)
+  const qs = tf && tf.rotDeg ? M.quatFromEulerYXZ(tf.rotDeg) : null;
+  S.drag = { exId: ex.id, t, stored: clone(storedOf(ex, t)), pos0: n.outer.position.clone(), seatYaw: tf.seatYaw, scale0: tf.scale, changes: null, mode: S.mode,
+    q0inv: n.outer.quaternion.clone().invert(), qSeed: qs ? new THREE.Quaternion(qs[0], qs[1], qs[2], qs[3]) : n.outer.quaternion.clone() };
 }
 function onObjectChange() {
   const D = S.drag; if (!D) return;
@@ -379,7 +524,7 @@ function onObjectChange() {
     changes = writeTarget(ex, t, 'point', p);
   } else if (D.mode === 'rotate') {
     const cur = storedOf(ex, t).pose;
-    const q = n.outer.quaternion;
+    const q = n.outer.quaternion.clone().multiply(D.q0inv).multiply(D.qSeed);
     const tot = M.nearestEuler([q.x, q.y, q.z, q.w], { pitch: cur.pitch, yaw: D.seatYaw + cur.yaw, roll: cur.roll });
     const step = snap && S.snap.turn ? S.snap.turn : 0;
     const fix = v => (step ? r2(snapTo(v, step)) : r2(v));
@@ -436,6 +581,7 @@ async function select(id, opts = {}) {
 }
 function selectedSeatPoint() {
   const ex = S.byId.get(S.sel); const t = ex && transformFor(ex);
+  if (ex && ex.effWay === 'habitat' && ex.habGeo) return [ex.habGeo.home[0], ex.habGeo.home[1] + 0.4, ex.habGeo.home[2]];
   if (!t) return [0, 0.5, 0];
   return t.pos || [t.cell[0], t.cell[1] + 0.5, t.cell[2]];
 }
@@ -479,8 +625,19 @@ function renderBadges() {
   const ex = S.byId.get(S.sel); if (!ex) return;
   const f = S.facts.get(ex.itemId) || {};
   const add = s => { const d = document.createElement('div'); d.className = 'badge'; d.textContent = s; el.appendChild(d); };
+  const tfb = transformFor(ex);
   if (ex.effWay === 'posed' && !ex.unconfirmed) add('Posed: drawn as the item\'s model (the client may draw the dropped item instead; not yet seen)');
-  if (ex.effWay === 'posed') add('Pitch and roll: sent, not yet seen in the client');
+  if (ex.effWay === 'posed' || (tfb && tfb.rotDeg && (tfb.rotDeg.pitch || tfb.rotDeg.roll))) add('Pitch and roll: sent, not yet seen in the client');
+  if (tfb && tfb.posedBlock) add(M.POSED_BLOCK_NOTE + ' (This item entry); an entry set back to all 0 is removed on save and the real block returns');
+  if (ex.effWay === 'habitat') {
+    const g = ex.habGeo;
+    add(`${ex.habitat?.mode || 'swim'} habitat ${ex.habitat?.id}: ${ex.habitat?.use?.kind || 'hatch'} at ${JSON.stringify(ex.cell)}, ${g ? g.boxes.length : 0} box${g && g.boxes.length === 1 ? '' : 'es'} drawn; shown at ${g ? g.homeFrom : 'its home'}`);
+    if (ex.fitScale) add(`size ${ex.fitScale.toFixed(2)}: the game fits it to its box (from its hitbox; the page fits the mesh)`);
+    if (ex.noModel) add('no model resolved for ' + ex.itemId + ': a grey box stands in');
+  }
+  if (ex.spare) add('spare seat from the seat dump: the planner put it here (Java only); its kind numbers are shared as usual');
+  if (ex.anchorState && !ex.anchorState.base) add(`anchor block: ${ex.anchorState.block} (${ex.anchorState.why}, every exhibit of this mount placed)${ex.anchorState.missing ? ' — not found, base drawn' : ''}`);
+  if (ex.effWay === 'stage' && ex.anchorState && ex.anchorState.base) add('this item has no state of its own on this fixture: the game shows the empty fixture');
   if (ex.wayFrom) add(`planned ${ex.wayFrom}, shown as its ${ex.effWay}: ${ex.effWay === 'block' ? 'no model of its own' : 'no block to place'} (the server's rule)`);
   if (ex.unconfirmed) add('way unconfirmed: no model and texture found, drawn as the item way');
   if ((ex.effWay === 'item' || ex.unconfirmed) && f.droppedAnimation) add('moves in game (dropped-item animation); drawn still');
@@ -488,7 +645,11 @@ function renderBadges() {
   if (ex.blockFromItem) add('no block model resolved: drawn from the item\'s own model at 32 units a block (inferred)');
   if (ex.effWay === 'block' && ex.showBlock && ex.showBlock !== ex.itemId) add('placed block: ' + ex.showBlock);
   if (ex.blockCubeMissing) add('the block\'s stone cube is not drawn, only its model (cube faces not resolved)');
-  if (ex.effWay === 'figure') add('Idle (pose clip) frame 0; armour not drawn: ' + mountOf(ex).map(e => e.itemId).join(', '));
+  if (ex.effWay === 'figure') {
+    const a = ex.armour || [];
+    const on = a.filter(p => p.drawn).map(p => p.itemId), off = a.filter(p => !p.drawn).map(p => p.itemId);
+    add('Idle (pose clip) frame 0; armour on its rig nodes (the piece rule, inferred): ' + (on.join(', ') || 'none') + (off.length ? ' · not drawn (no model): ' + off.join(', ') : ''));
+  }
   if (ex.kind === 'shield_boss' && ex.effWay === 'posed') add('check in game: by these rules its face is toward the wall');
   if ((S.level === 2 || hasEntry(ex)) && !S.cat.posesRead) add('Poses/core.json: not read by the game yet');
   const t = targetFor(ex);
@@ -501,7 +662,9 @@ function renderViewbar() {
   const ex = S.byId.get(S.sel), t = ex && targetFor(ex);
   const modes = document.getElementById('modes');
   const MM = [['translate', 'Move', 'W'], ['rotate', 'Turn', 'E'], ['scale', 'Scale', 'R']];
-  modes.innerHTML = MM.map(([k, n, key]) => `<button data-mode="${k}" class="${S.mode === k && t && modeAllowed(ex, t, k) ? 'on' : ''}" ${t && modeAllowed(ex, t, k) ? '' : 'disabled'}>${n}<kbd>${key}</kbd></button>`).join('');
+  const whyNot = k => (!t ? '' : t.none ? t.none : k === 'rotate' ? (t.reasons?.yaw || t.reasons?.pitch || '') : k === 'scale' ? (t.reasons?.scale || '') : '');
+  const escA = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  modes.innerHTML = MM.map(([k, n, key]) => `<button data-mode="${k}" class="${S.mode === k && t && modeAllowed(ex, t, k) ? 'on' : ''}" ${t && modeAllowed(ex, t, k) ? '' : `disabled title="${escA(whyNot(k))}"`}>${n}<kbd>${key}</kbd></button>`).join('');
   const fm = v => (v ? (Math.abs(v * 64 - Math.round(v * 64)) < 1e-9 ? '1/' + Math.round(1 / v) : v) : 'off');
   document.getElementById('snapbtn').innerHTML = `Snap ${S.snap.on ? fm(S.snap.move) + ' · ' + (S.snap.turn ? S.snap.turn + '°' : 'off') + ' · ' + (S.snap.scale || 'off') : 'off'}<kbd>X</kbd>`;
 }
@@ -701,6 +864,7 @@ async function selftest(name) {
     const t = targetFor(ex);
     if (t.none || t.level !== 2) fail('no Level 2 target');
     const seed = storedOf(ex, t);
+    const inherited = transformFor(ex, 'work', true, true)?.scale || 1; // what the scale handle starts from
     api_.commitField('pose', 'roll', 12.5);
     S.mode = 'scale';
     drive('scale', o => { o.scale.setScalar(1.2); });
@@ -708,7 +872,7 @@ async function selftest(name) {
     if (!res.ok) fail('save: ' + JSON.stringify(res.response || res));
     const e = getStore(t.entryKey, 'saved');
     // the drag multiplies what is shown (the inherited scale), then the 0.05 snap applies: 0.28 x 1.2 -> 0.35
-    const inh = seed.pose.scale || M.poseFor(kindData(ex.kind) || {}, M.familyOf(ex.itemId))?.scale || 1, expScale = r2(snapTo(inh * 1.2, 0.05));
+    const inh = seed.pose.scale || inherited, expScale = r2(snapTo(inh * 1.2, 0.05));
     lines.push(`turn: Poses/core.json ${ex.kind}/${seat0Of(ex).itemId} roll 0 -> ${e?.roll} (expected 12.5)`);
     lines.push(`scale: Poses/core.json ${ex.kind}/${seat0Of(ex).itemId} scale 0 -> ${e?.scale} (expected ${expScale}, inherited ${inh} x 1.2, snapped 0.05)`);
     lines.push(`entry: ${JSON.stringify(e)} (seeded yaw ${seed.pose.yaw}, pitch ${seed.pose.pitch}, offset [0,0,0])`);
@@ -724,6 +888,45 @@ async function selftest(name) {
     const sha1 = S.cat.kinds[ex.kind].sha256;
     lines.push(`undo: pending ${p1} -> ${p2} after Ctrl+Z; save ${res.nothing ? 'had nothing to write' : 'wrote ' + JSON.stringify(res.response?.files)}; ${S.cat.kinds[ex.kind].file} sha256 ${sha0 === sha1 ? 'unchanged' : 'CHANGED'}`);
     if (!(p1 === 1 && p2 === 0 && res.nothing && sha0 === sha1)) fail(lines[0]);
+  } else if (name === 'block-drag') {
+    // the first thing done to a flower: drag a still-real block at This item (no entry yet), move then turn
+    S.level = 2; refresh();
+    const t = targetFor(ex);
+    if (ex.effWay !== 'block' || t.none || t.level !== 2) fail('not a block seat with a This item target: ' + ex.effWay);
+    if (hasEntry(ex)) fail('the block already has an entry');
+    // turn first: that drag starts from the real block (node unturned) and must add the turn to the seeded numbers
+    drive('rotate', o => { o.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 15 * Math.PI / 180)); });
+    drive('translate', o => { o.position.z += 1 / 32; });
+    const tf = transformFor(ex);
+    const res = await save({ confirm: false });
+    if (!res.ok) fail('save: ' + JSON.stringify(res.response || res));
+    const e = getStore(t.entryKey, 'saved');
+    lines.push(`entry ${ex.kind}/${ex.itemId}: ${JSON.stringify(e)} (expected offset [0,0,0.0313], yaw 15, pitch 0, roll 0, scale 0)`);
+    lines.push(`drawn as a posed block: ${!!tf?.posedBlock}, yaw ${tf?.rotDeg?.yaw} (seat 180 + 15)`);
+    if (!e || Math.abs(e.offset[2] - 0.0313) > 1e-9 || e.offset[0] || e.offset[1] || e.yaw !== 15 || e.pitch || e.roll || e.scale || !tf?.posedBlock || tf.rotDeg.yaw !== 195) fail(lines.join(' | '));
+  } else if (name === 'draw-all') {
+    // every row draws something: its fixture (or state block) and, unless the way has none, its exhibit; no grey
+    // placeholder box. Counts per way, and the rows that fail.
+    const tri = o => { let n = 0; o.traverse(m => { if (m.isMesh && m.geometry) { const g = m.geometry; n += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return n; };
+    const isPh = o => { let p = false; o.traverse(m => { if (m.isMesh && m.material && m.material.wireframe) p = true; }); return p; };
+    const per = {}, bad = [];
+    let glassRows = 0;
+    for (const e of S.exhibits) {
+      await select(e.id, { noScroll: true });
+      const fx = tri(view.fixture), exT = tri(view.exhibits);
+      let glass = false; view.fixture.traverse(m => { if (m.userData && m.userData.glass) glass = true; });
+      if (glass) glassRows++;
+      const w = e.effWay + (e.effWay === 'block' && transformFor(e)?.posedBlock ? '(posed)' : '');
+      per[w] = (per[w] || 0) + 1;
+      const needsExhibit = e.effWay !== 'stage';
+      if (!fx) bad.push(e.id + ': no fixture');
+      if (needsExhibit && !exT) bad.push(e.id + ': no exhibit drawn');
+      if (isPh(view.exhibits) || isPh(view.fixture)) bad.push(e.id + ': placeholder');
+      if (e.effWay === 'stage' && e.anchorState && e.anchorState.missing) bad.push(e.id + ': state block ' + e.anchorState.block + ' not found');
+      if (e.effWay === 'figure' && (e.armour || []).some(p => !p.drawn)) bad.push(e.id + ': armour piece not drawn');
+    }
+    lines.push('rows ' + S.exhibits.length + ' ' + JSON.stringify(per) + '; rows whose fixture has glass: ' + glassRows);
+    if (bad.length) fail(lines[0] + ' | ' + bad.slice(0, 30).join(' | ') + (bad.length > 30 ? ' | ...' + bad.length : ''));
   } else fail('unknown self-test ' + name);
   stateEl.dataset.selftest = name + ' pass: ' + lines.join(' | ');
   console.log('selftest ' + stateEl.dataset.selftest);
@@ -745,7 +948,7 @@ async function main() {
   // icons and facts for the list are fetched as rows are drawn; facts for the selected mount are fetched on draw
   if (Q.get('level') === 'item') S.level = 2;
   const want = Q.get('exhibit') || S.config.lastExhibit;
-  const first = (want && S.byId.get(want)) ? want : S.exhibits[0]?.id;
+  const first = (want && S.byId.get(want)) ? want : firstExhibit();
   S.view = Q.get('view') || 'visitor';
   const qm = { move: 'translate', turn: 'rotate', scale: 'scale' }[Q.get('mode')];
   if (qm) S.mode = qm;

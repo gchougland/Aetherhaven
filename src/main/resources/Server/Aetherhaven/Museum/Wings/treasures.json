@@ -10,7 +10,6 @@
     {"itemId": "Aetherhaven_Gold_Coin", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Gold_Coin.name", "hintLangKey": "aetherhaven_museum.hint.treasures.goldCoin", "fixture": "founders_desk"},
     {"itemId": "Aetherhaven_Calendar", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Calendar.name", "hintLangKey": "aetherhaven_museum.hint.treasures.calendar", "fixture": "founders_desk"},
     {"itemId": "Aetherhaven_Scarecrow", "nameLangKey": "aetherhaven_fields.items.scarecrow.name", "hintLangKey": "aetherhaven_museum.hint.treasures.scarecrow", "fixture": "floor_roundel"},
-    {"itemId": "Aetherhaven_Hunt_Beacon", "nameLangKey": "aetherhaven_monster_hunter.item.Beacon.name", "hintLangKey": "aetherhaven_museum.hint.treasures.huntBeacon", "fixture": "floor_roundel"},
     {"itemId": "Aetherhaven_Rootstone", "nameLangKey": "aetherhaven_grove.items.rootstone.name", "hintLangKey": "aetherhaven_museum.hint.treasures.rootstone", "fixture": "floor_roundel"},
     {"itemId": "Aetherhaven_Festival_Firework", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Festival_Firework.name", "hintLangKey": "aetherhaven_museum.hint.treasures.firework", "fixture": "keepsake_mantel"},
     {"itemId": "Aetherhaven_Festival_Ticket_Spring", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Festival_Ticket_Spring.name", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketSpring", "fixture": "keepsake_mantel"},
@@ -24,6 +23,6 @@
   "rewards": [
     {"atCount": 4, "goldCoins": 20, "curatorReputation": 2},
     {"atCount": 8, "goldCoins": 40, "curatorReputation": 3, "items": [{"itemId": "Aetherhaven_Festival_Firework", "count": 5}]},
-    {"atCount": 13, "goldCoins": 100, "curatorReputation": 5, "items": [{"itemId": "Aetherhaven_Festival_Firework", "count": 10}]}
+    {"atCount": 12, "goldCoins": 100, "curatorReputation": 5, "items": [{"itemId": "Aetherhaven_Festival_Firework", "count": 10}]}
   ]
 }

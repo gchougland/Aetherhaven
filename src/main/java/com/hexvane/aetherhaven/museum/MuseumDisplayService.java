@@ -105,8 +105,37 @@ public final class MuseumDisplayService {
         if (item == null) {
             return null;
         }
+        return spawnSized(world, itemId, at, 0f, yawRadians, 0f, sizeFor(item, scale <= 0f ? 1f : scale));
+    }
+
+    /**
+     * m2-game2: how much larger a dropped block item must be drawn to stand as large as the same block placed. The
+     * client draws an item entity at 1/64 block per model unit times {@code Item.Scale x ModelScale x EntityScale}, and a
+     * placed block's model at 1/32 times its {@code ModelScale}; a cube block's item look is a 32-unit box (read from
+     * the client, research {@code client-blocks.md} sections 4 and 11). So the entity scale is 2 / {@code Item.Scale}.
+     */
+    public static final float BLOCK_ENTITY_FACTOR = 2f;
+
+    /** m2-game2: the entity scale at which a block item drawn as an item display is as large as its placed block, at {@code scale} 1. */
+    public static float blockSize(@Nonnull Item item, float scale) {
+        float own = item.getScale() > 0f ? item.getScale() : 1f;
+        return (scale > 0f ? scale : 1f) * BLOCK_ENTITY_FACTOR / own;
+    }
+
+    /**
+     * World thread. Spawns one display at an attitude (radians) and with the size the client is sent, already worked
+     * out ({@link #sizeFor} or {@link #blockSize}). Returns its id, or null when the item is not in this game.
+     */
+    @Nullable
+    public static UUID spawnSized(
+        @Nonnull World world, @Nonnull String itemId, @Nonnull Vector3d at, float pitchRadians, float yawRadians, float rollRadians, float size
+    ) {
+        Item item = Item.getAssetMap().getAsset(itemId);
+        if (item == null) {
+            return null;
+        }
         Store<EntityStore> store = world.getEntityStore().getStore();
-        Rotation3f rotation = new Rotation3f(0f, yawRadians, 0f);
+        Rotation3f rotation = new Rotation3f(pitchRadians, yawRadians, rollRadians);
         Holder<EntityStore> holder = store.getRegistry().newHolder();
         holder.addComponent(NetworkId.getComponentType(), new NetworkId(store.getExternalData().takeNextNetworkId()));
         holder.addComponent(TransformComponent.getComponentType(), new TransformComponent(new Vector3d(at), rotation));
@@ -125,7 +154,6 @@ public final class MuseumDisplayService {
             }
         }
         ModelAsset asset = modelId == null ? null : ModelAsset.getAssetMap().getAsset(modelId);
-        float size = sizeFor(item, scale <= 0f ? 1f : scale);
         if (asset != null) {
             // As the shop counters do: the model itself carries the size, and its saved reference too.
             holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(Model.createStaticScaledModel(asset, size)));
@@ -437,6 +465,21 @@ public final class MuseumDisplayService {
      */
     @Nonnull
     public static String wayOf(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull MuseumSeat seat) {
+        String way = blockOrOwnWayOf(context, seat);
+        // m2-game2: a placed block fills its cell and cannot be moved, turned or sized; a seat that would stand as a
+        // block but has a Level 2 entry (the exhibit editor's pose for this item on this kind) is shown as an item
+        // display instead, at the entry's offset, attitude and size (blockSize). Without an entry it stays a block.
+        return MuseumShows.BLOCK.equals(way) && level2Of(context.plan(), seat) != null ? MuseumShows.ITEM : way;
+    }
+
+    /** m2-game2: whether a seat that would stand as a real block is shown as an item display (it has a Level 2 entry). */
+    public static boolean blockAsItem(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull MuseumSeat seat) {
+        return seat.itemId() != null && level2Of(context.plan(), seat) != null && MuseumShows.BLOCK.equals(blockOrOwnWayOf(context, seat));
+    }
+
+    /** {@link #wayOf} before a Level 2 entry turns a block into an item display. */
+    @Nonnull
+    private static String blockOrOwnWayOf(@Nonnull com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, @Nonnull MuseumSeat seat) {
         String show = seat.show();
         if (seat.itemId() == null || !(MuseumShows.POSED.equals(show) || MuseumShows.BLOCK.equals(show))) {
             return show;
@@ -515,6 +558,48 @@ public final class MuseumDisplayService {
         MuseumPoses.Entry entry = posed ? null : level2Of(plan, seat);
         double yaw = seat.yawDegrees() + (posed ? anglesOf(plan, seat, itemId).yaw() : entry != null ? entry.yaw() : 0);
         return (float) (((yaw % 360.0) + 360.0) % 360.0);
+    }
+
+    /**
+     * m2-game2: the pitch and roll (degrees) of an item-way display: its Level 2 entry's, else 0 and 0 (the kind's
+     * pose is not read by this way, so every exhibit without an entry stands as before).
+     */
+    @Nonnull
+    public static float[] itemTiltOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
+        MuseumPoses.Entry entry = level2Of(plan, seat);
+        return entry == null ? new float[] {0f, 0f} : new float[] {(float) entry.pitch(), (float) entry.roll()};
+    }
+
+    /**
+     * m2-game2: the DATA scale of an item display (before the 0.6 of a plain block and the block factor): for a block
+     * seat shown as an item, the entry's scale when set, else 1; otherwise {@link #scaleOf}.
+     */
+    public static float itemScaleOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat, @Nonnull String itemId, boolean fromBlock) {
+        if (fromBlock) {
+            MuseumPoses.Entry entry = level2Of(plan, seat);
+            return entry != null && entry.scale() > 0 ? (float) entry.scale() : 1f;
+        }
+        return scaleOf(plan, seat, itemId);
+    }
+
+    /**
+     * m2-game2: the item a block seat shown as an item display carries: the block that would stand there (the
+     * exhibit's {@code showBlock}, e.g. {@code Ore_Iron_Stone} or {@code Rock_Crystal_Red_Medium}, else the item's own
+     * block) when that block is also an item, so the display looks like the placed block; else the exhibit's item.
+     */
+    @Nullable
+    public static String displayItemOf(@Nonnull MuseumSeat seat, @Nullable String itemId) {
+        if (itemId == null || seat.itemId() == null) {
+            return itemId;
+        }
+        String block = blockOf(seat.wingId(), seat.itemId(), itemId);
+        return block != null && Item.getAssetMap().getAsset(block) != null ? block : itemId;
+    }
+
+    /** m2-game2: the size an item display is sent with: a block seat's at the placed block's size times its scale, else {@link #sizeFor}. */
+    public static float itemSizeOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat, @Nonnull Item item, boolean fromBlock) {
+        float scale = itemScaleOf(plan, seat, item.getId(), fromBlock);
+        return fromBlock ? blockSize(item, scale) : sizeFor(item, scale <= 0f ? 1f : scale);
     }
 
     /**
@@ -644,13 +729,13 @@ public final class MuseumDisplayService {
         return off < 1.0;
     }
 
-    private static boolean right(MuseumPlanGenerator.Plan plan, MuseumSeat seat, Display display, String itemId, boolean posed) {
+    private static boolean right(MuseumPlanGenerator.Plan plan, MuseumSeat seat, Display display, String itemId, boolean posed, boolean fromBlock) {
         // A posed display that came back from disk has lost its model (the engine saves the item, not a code-built
         // model): it is not right, and is stood up again. So is one whose room was turned under it.
         if (!display.itemId().equals(itemId) || (posed && !(display.model() && sameYaw(display.yawDegrees(), yawOf(plan, seat, itemId, true))))) {
             return false;
         }
-        return exact(plan, seat, display, itemId, posed);
+        return exact(plan, seat, display, itemId, posed, fromBlock);
     }
 
     /** Below the exhibit editor's rounding (1e-4 block, 0.01 degree, 1e-4 scale) with room for float storage. */
@@ -667,7 +752,7 @@ public final class MuseumDisplayService {
      * and the scale the client is sent), so a pose changed by a Poses file or a kind file, after a reload or a restart,
      * stands the display up again instead of leaving the old one. An unknown scale (-1) is not compared.
      */
-    private static boolean exact(MuseumPlanGenerator.Plan plan, MuseumSeat seat, Display display, String itemId, boolean posed) {
+    private static boolean exact(MuseumPlanGenerator.Plan plan, MuseumSeat seat, Display display, String itemId, boolean posed, boolean fromBlock) {
         if (Math.abs(display.x() - seat.x()) > EXACT_BLOCKS || Math.abs(display.y() - seat.y()) > EXACT_BLOCKS
             || Math.abs(display.z() - seat.z()) > EXACT_BLOCKS) {
             return false;
@@ -685,11 +770,16 @@ public final class MuseumDisplayService {
             float own = item != null && item.getScale() > 0f ? item.getScale() : 1f;
             return display.scale() < 0f || Math.abs(display.scale() - wanted * own) <= EXACT_SCALE;
         }
+        // m2-game2: the item way's tilt is its Level 2 entry's (0 and 0 without one).
+        float[] tilt = itemTiltOf(plan, seat);
+        if (degreesOff(display.pitchDegrees(), tilt[0]) > EXACT_DEGREES || degreesOff(display.rollDegrees(), tilt[1]) > EXACT_DEGREES) {
+            return false;
+        }
         // An item drawn through a ModelAsset carries the size inside its model; only a dropped-item drawing is compared.
         if (display.model() || item == null || display.scale() < 0f) {
             return true;
         }
-        return Math.abs(display.scale() - sizeFor(item, wanted <= 0f ? 1f : wanted)) <= EXACT_SCALE;
+        return Math.abs(display.scale() - itemSizeOf(plan, seat, item, fromBlock)) <= EXACT_SCALE;
     }
 
     /**
@@ -725,13 +815,14 @@ public final class MuseumDisplayService {
                 continue;
             }
             boolean wanted = context.shown(seat);
-            String itemId = shownItemId(context, seat);
+            boolean fromBlock = !posed && blockAsItem(context, seat);
+            String itemId = fromBlock ? displayItemOf(seat, shownItemId(context, seat)) : shownItemId(context, seat);
             boolean have = false;
             for (Display display : found) {
                 if (!on(seat, display, all)) {
                     continue;
                 }
-                if (wanted && !have && itemId != null && right(context.plan(), seat, display, itemId, posed)) {
+                if (wanted && !have && itemId != null && right(context.plan(), seat, display, itemId, posed, fromBlock)) {
                     have = true;
                 } else if (remove(world, display.id())) {
                     removed++;
@@ -751,7 +842,13 @@ public final class MuseumDisplayService {
                 MuseumFixtureKind.Pose pose = anglesOf(context.plan(), seat, itemId);
                 made = spawnPosed(world, itemId, at, (float) pose.pitch(), yawOf(context.plan(), seat, itemId, true), (float) pose.roll(), scale);
             } else {
-                made = spawn(world, itemId, at, (float) Math.toRadians(yawOf(context.plan(), seat, itemId, false)), scale);
+                // m2-game2: the item way also sends its Level 2 entry's pitch and roll, and a block seat shown as an
+                // item is sized to its placed block.
+                Item item = Item.getAssetMap().getAsset(itemId);
+                float[] tilt = itemTiltOf(context.plan(), seat);
+                made = item == null ? null : spawnSized(world, itemId, at, (float) Math.toRadians(tilt[0]),
+                    (float) Math.toRadians(yawOf(context.plan(), seat, itemId, false)), (float) Math.toRadians(tilt[1]),
+                    itemSizeOf(context.plan(), seat, item, fromBlock));
             }
             if (made != null) {
                 spawned++;
@@ -789,9 +886,10 @@ public final class MuseumDisplayService {
             if (!way.equals(wayOf(context, seat))) {
                 continue;
             }
-            String itemId = shownItemId(context, seat);
+            boolean fromBlock = !posed && blockAsItem(context, seat);
+            String itemId = fromBlock ? displayItemOf(seat, shownItemId(context, seat)) : shownItemId(context, seat);
             for (Display display : found) {
-                if (itemId != null && on(seat, display, all) && right(context.plan(), seat, display, itemId, posed)) {
+                if (itemId != null && on(seat, display, all) && right(context.plan(), seat, display, itemId, posed, fromBlock)) {
                     count++;
                     break;
                 }

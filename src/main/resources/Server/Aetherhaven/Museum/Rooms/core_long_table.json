@@ -174,7 +174,7 @@
     {
       "mount": "larder",
       "seat": 1,
-      "itemId": "Food_Cheese"
+      "itemId": "Food_Candy_Cane"
     },
     {
       "mount": "larder",
@@ -184,7 +184,7 @@
     {
       "mount": "larder",
       "seat": 3,
-      "itemId": "Food_Candy_Cane"
+      "itemId": "Food_Cheese"
     }
   ],
   "habitats": [],

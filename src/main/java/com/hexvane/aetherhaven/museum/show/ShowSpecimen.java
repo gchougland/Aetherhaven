@@ -66,10 +66,17 @@ public final class ShowSpecimen implements MuseumShow {
     }
 
     /** One still model the plan and record ask for. */
-    public record Wanted(@Nonnull String seatKey, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale) {}
+    public record Wanted(@Nonnull String seatKey, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale,
+                         float pitchDegrees, float rollDegrees) {
+        /** m2-game2: the shape every caller had before the specimen way sent pitch and roll (both 0). */
+        public Wanted(@Nonnull String seatKey, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale) {
+            this(seatKey, model, x, y, z, yawDegrees, scale, 0f, 0f);
+        }
+    }
 
     /** A still prop in memory. */
-    record Still(@Nonnull Ref<EntityStore> ref, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale) {}
+    record Still(@Nonnull Ref<EntityStore> ref, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale,
+                 float pitchDegrees, float rollDegrees) {}
 
     /** m2-poses: below the exhibit editor's rounding, with room for float storage. */
     static final double EXACT_BLOCKS = 1e-3;
@@ -82,8 +89,12 @@ public final class ShowSpecimen implements MuseumShow {
      */
     private static boolean exact(@Nonnull Wanted wanted, @Nonnull Still still) {
         double off = Math.abs((((still.yawDegrees() - wanted.yawDegrees()) % 360.0) + 540.0) % 360.0 - 180.0);
+        // m2-game2: the tilt too, so a changed Level 2 pitch or roll stands the still up again.
+        double pitchOff = Math.abs((((still.pitchDegrees() - wanted.pitchDegrees()) % 360.0) + 540.0) % 360.0 - 180.0);
+        double rollOff = Math.abs((((still.rollDegrees() - wanted.rollDegrees()) % 360.0) + 540.0) % 360.0 - 180.0);
         return still.model().equals(wanted.model()) && Math.abs(still.x() - wanted.x()) <= EXACT_BLOCKS && Math.abs(still.y() - wanted.y()) <= EXACT_BLOCKS
-            && Math.abs(still.z() - wanted.z()) <= EXACT_BLOCKS && off <= EXACT_DEGREES && Math.abs(still.scale() - wanted.scale()) <= EXACT_SCALE;
+            && Math.abs(still.z() - wanted.z()) <= EXACT_BLOCKS && off <= EXACT_DEGREES && Math.abs(still.scale() - wanted.scale()) <= EXACT_SCALE
+            && pitchOff <= EXACT_DEGREES && rollOff <= EXACT_DEGREES;
     }
 
     private static float scaleOf(@Nonnull MuseumSeat seat, @Nullable MuseumWing.Exhibit exhibit) {
@@ -159,7 +170,8 @@ public final class ShowSpecimen implements MuseumShow {
                     }
                     Vector3d at = transform.getPosition();
                     out.add(new Still(chunk.getReferenceTo(index), model, at.x, at.y, at.z, (float) Math.toDegrees(transform.getRotation().yaw()),
-                        persistent.getModelReference().getScale()));
+                        persistent.getModelReference().getScale(), (float) Math.toDegrees(transform.getRotation().pitch()),
+                        (float) Math.toDegrees(transform.getRotation().roll())));
                 }
             });
         return out;
@@ -177,6 +189,14 @@ public final class ShowSpecimen implements MuseumShow {
      */
     @Nullable
     public static Ref<EntityStore> spawnStill(@Nonnull World world, @Nonnull String modelId, double x, double y, double z, float yawDegrees, float scale) {
+        return spawnStill(world, modelId, x, y, z, 0f, yawDegrees, 0f, scale);
+    }
+
+    /** m2-game2: {@link #spawnStill} at an attitude (degrees): the specimen way sends its pose's pitch and roll too. */
+    @Nullable
+    public static Ref<EntityStore> spawnStill(
+        @Nonnull World world, @Nonnull String modelId, double x, double y, double z, float pitchDegrees, float yawDegrees, float rollDegrees, float scale
+    ) {
         ModelAsset asset = ModelAsset.getAssetMap().getAsset(modelId);
         if (asset == null) {
             return null;
@@ -186,7 +206,7 @@ public final class ShowSpecimen implements MuseumShow {
         // pictures/museum2/m2-habitats/whale_static_bindpose.png); with its animation sets the client holds it in its
         // Idle pose. The figure spike: `false` keeps the animation sets through a reload.
         Model model = Model.createScaledModel(asset, scale);
-        Rotation3f rotation = new Rotation3f(0f, (float) Math.toRadians(yawDegrees), 0f);
+        Rotation3f rotation = new Rotation3f((float) Math.toRadians(pitchDegrees), (float) Math.toRadians(yawDegrees), (float) Math.toRadians(rollDegrees));
         Holder<EntityStore> holder = EntityStore.REGISTRY.newHolder();
         holder.addComponent(TransformComponent.getComponentType(), new TransformComponent(new Vector3d(x, y, z), rotation));
         holder.addComponent(HeadRotation.getComponentType(), new HeadRotation(rotation));
@@ -288,7 +308,8 @@ public final class ShowSpecimen implements MuseumShow {
             return null;
         }
         float[] yawScale = yawScaleOf(plan, seat);
-        return new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), yawScale[0], yawScale[1]);
+        float[] tilt = tiltOf(plan, seat);
+        return new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), yawScale[0], yawScale[1], tilt[0], tilt[1]);
     }
 
     /**
@@ -297,6 +318,21 @@ public final class ShowSpecimen implements MuseumShow {
      * room slot's, else the exhibit's, else pose.scale). m2-poses: a Level 2 entry stands in for the kind's pose
      * (yaw), and its scale comes after the slot's (editor DESIGN 4.4).
      */
+    /**
+     * m2-game2: the pitch and roll (degrees) of a specimen seat's still, from the same pose as its yaw: P = the Level 2
+     * entry, else the kind's pose; P.pitch and P.roll (0 when the kind has no pose).
+     */
+    @Nonnull
+    public static float[] tiltOf(@Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
+        com.hexvane.aetherhaven.museum.MuseumPoses.Entry entry = com.hexvane.aetherhaven.museum.MuseumDisplayService.level2Of(plan, seat);
+        if (entry != null) {
+            return new float[] {(float) entry.pitch(), (float) entry.roll()};
+        }
+        com.hexvane.aetherhaven.museum.MuseumFixtureKind kind = com.hexvane.aetherhaven.museum.MuseumDisplayService.kindOf(plan, seat);
+        com.hexvane.aetherhaven.museum.MuseumFixtureKind.Pose pose = kind == null ? null : kind.pose();
+        return pose == null ? new float[] {0f, 0f} : new float[] {(float) pose.pitch(), (float) pose.roll()};
+    }
+
     @Nonnull
     public static float[] yawScaleOf(@Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
         MuseumWing.Exhibit exhibit = ShowHabitat.exhibit(seat);
@@ -352,7 +388,7 @@ public final class ShowSpecimen implements MuseumShow {
             if (!com.hexvane.aetherhaven.museum.MuseumDisplayService.entitiesAwake(world, want.x(), want.y(), want.z())) {
                 continue;
             }
-            spawned += spawnStill(world, want.model(), want.x(), want.y(), want.z(), want.yawDegrees(), want.scale()) != null ? 1 : 0;
+            spawned += spawnStill(world, want.model(), want.x(), want.y(), want.z(), want.pitchDegrees(), want.yawDegrees(), want.rollDegrees(), want.scale()) != null ? 1 : 0;
         }
         // Review fix: a take-back of a specimen seat (no sweep follows a placing) removes its still at once.
         if (placed != null && MuseumShows.SPECIMEN.equals(placed.show()) && !context.shown(placed)) {

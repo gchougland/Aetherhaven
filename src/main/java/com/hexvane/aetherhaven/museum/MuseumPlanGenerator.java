@@ -1565,7 +1565,7 @@ public final class MuseumPlanGenerator {
                         // m2-glue: the exhibit's own offset, in the fixture's {right, up, front}, turned with it.
                         p = new double[] {p[0] + off[0], p[1] + off[1], p[2] + off[2]};
                     }
-                    MuseumPoses.Entry level2 = who == null || !MuseumPoses.movesSeat(show) ? null : MuseumPoses.entry(spec.kind(), who[1]);
+                    MuseumPoses.Entry level2 = who == null || !MuseumPoses.offsetsSeat(show) ? null : MuseumPoses.entry(spec.kind(), who[1]);
                     if (level2 != null) {
                         // m2-poses: the exhibit editor's Level 2 offset for this item on this kind, ADDED like the
                         // exhibit's own (editor DESIGN 4.4). Its yaw is applied once, by the way, never here.
@@ -1702,6 +1702,23 @@ public final class MuseumPlanGenerator {
             case 3 -> new double[] {1 - z, x};
             default -> new double[] {x, z};
         };
+    }
+
+    /**
+     * m2-game2: the world shift {dx, dy, dz} the seat loop added to a seat's point for its Level 2 entry (the entry's
+     * offset in the fixture's {right, up, front}, turned with the mount), or zeros when it added none.
+     */
+    @Nonnull
+    public static double[] level2Shift(@Nonnull Plan plan, @Nonnull MuseumSeat seat) {
+        MuseumMount mount = seat.mountId() == null ? null : plan.mount(seat.roomId(), seat.mountId());
+        MuseumPoses.Entry entry = mount == null || !MuseumPoses.offsetsSeat(seat.show()) ? null : MuseumPoses.entry(mount.kind(), seat.itemId());
+        if (entry == null) {
+            return new double[] {0, 0, 0};
+        }
+        double[] e = entry.offset();
+        int[] right = rightOf(mount.facing());
+        int[] front = frontOf(mount.facing());
+        return new double[] {e[0] * right[0] + e[2] * front[0], e[1], e[0] * right[1] + e[2] * front[1]};
     }
 
     /** The way a fixture's front looks, as {dx, dz}: south +Z, north -Z, east +X, west -X. */

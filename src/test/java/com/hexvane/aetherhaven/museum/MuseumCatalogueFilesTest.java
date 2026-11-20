@@ -36,9 +36,12 @@ class MuseumCatalogueFilesTest {
         Map.entry("bestiary", new int[] {19, 1}), Map.entry("minerals", new int[] {23, 0}), Map.entry("armoury", new int[] {56, 7}),
         Map.entry("arms", new int[] {35, 0}), Map.entry("wardrobe", new int[] {5, 40}), Map.entry("relics", new int[] {12, 0}),
         Map.entry("smithing", new int[] {20, 0}), Map.entry("culinary", new int[] {17, 0}), Map.entry("trophies", new int[] {10, 0}),
-        Map.entry("treasures", new int[] {13, 0}), Map.entry("library", new int[] {6, 11}), Map.entry("gallery", new int[] {0, 6}));
+        Map.entry("treasures", new int[] {12, 0}), Map.entry("library", new int[] {6, 11}), Map.entry("gallery", new int[] {0, 6}));
 
-    /** Today's 124 exhibits before Museum 2. Saved donations name them by wing, so none may move or go. */
+    /**
+     * Today's 124 exhibits before Museum 2, less the Hunt Beacon (m2-game2: removed on Gibson's word, it cannot be
+     * obtained). Saved donations name them by wing, so none may move or go.
+     */
     private static final Map<String, String> BEFORE = Map.of(
         "angler", "Fish_Minnow_Item Fish_Bluegill_Item Fish_Pike_Item Fish_Catfish_Item Fish_Salmon_Item Fish_Trout_Rainbow_Item Fish_Crab_Item "
             + "Fish_Lobster_Item Fish_Eel_Moray_Item Fish_Pufferfish_Item Fish_Clownfish_Item Fish_Jellyfish_Blue_Item Deco_Starfish Deco_Coral_Shell_Sanddollar",
@@ -54,7 +57,7 @@ class MuseumCatalogueFilesTest {
             + "Aetherhaven_Artifact_Founders_Chart Aetherhaven_Artifact_Petrified_Heartberry Aetherhaven_Artifact_Outlander_Hoard Aetherhaven_Artifact_Sunstone_Idol",
         "smithing", "Ingredient_Bar_Copper Tool_Pickaxe_Copper Ingredient_Bar_Iron Tool_Pickaxe_Iron Ingredient_Bar_Silver Ingredient_Bar_Gold Ingredient_Bar_Thorium "
             + "Tool_Hatchet_Thorium Ingredient_Bar_Cobalt Weapon_Sword_Cobalt Ingredient_Bar_Adamantite Tool_Pickaxe_Adamantite Ingredient_Bar_Mithril Tool_Pickaxe_Mithril",
-        "treasures", "Aetherhaven_Gold_Coin Aetherhaven_Calendar Aetherhaven_Scarecrow Aetherhaven_Hunt_Beacon Aetherhaven_Rootstone Aetherhaven_Festival_Firework "
+        "treasures", "Aetherhaven_Gold_Coin Aetherhaven_Calendar Aetherhaven_Scarecrow Aetherhaven_Rootstone Aetherhaven_Festival_Firework "
             + "Aetherhaven_Festival_Ticket_Spring Aetherhaven_Festival_Ticket_Summer Aetherhaven_Festival_Ticket_Autumn Aetherhaven_Festival_Ticket_Winter "
             + "Aetherhaven_Snowball Aetherhaven_Spooky_Candy Aetherhaven_Corin_Plushie",
         "trophies", "Aetherhaven_Trophy_Carnival Aetherhaven_Trophy_Hallows_Eve Aetherhaven_Trophy_Market Aetherhaven_Trophy_New_Life Aetherhaven_Trophy_Pig_Race "
@@ -152,7 +155,7 @@ class MuseumCatalogueFilesTest {
             totalFirm += entry.getValue()[0];
             totalPending += entry.getValue()[1];
         }
-        assertEquals(285, totalFirm);
+        assertEquals(284, totalFirm);
         assertEquals(65, totalPending);
     }
 
@@ -165,7 +168,7 @@ class MuseumCatalogueFilesTest {
             for (JsonElement e : wings.get(entry.getKey()).getAsJsonArray("exhibits")) now.add(e.getAsJsonObject().get("itemId").getAsString());
             assertEquals(before, now.subList(0, before.size()), entry.getKey());
         }
-        assertEquals(124, BEFORE.values().stream().mapToInt(ids -> ids.split(" ").length).sum());
+        assertEquals(123, BEFORE.values().stream().mapToInt(ids -> ids.split(" ").length).sum());
     }
 
     @Test

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { formatSeatLine } from '../museum_math.js';
+import { loadMuseum, findMuseum } from '../seatlines.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const cli = path.join(here, '..', 'seatlines.mjs');
@@ -22,10 +23,14 @@ test('the mithril sword line has the exact form of 5.3', () => {
     '{"id":"a/b#0","way":"posed","kind":"k","item":"i","origin":[0,0,0],"turn":0,"pos":[0.0000,0.0000,0.0000],"rotDeg":[0.000,0.000,0.000],"scale":1.0000,"level2":false}');
 });
 
-test('the command prints 240 valid, sorted lines', () => {
+test('the command prints one valid, sorted line per explicit item line of the room files', () => {
   const lines = run([]).split('\n').filter(Boolean);
-  console.log('seat lines printed: ' + lines.length);
-  assert.equal(lines.length, 240);
+  // the expected count comes from the data (exhibits are added and removed as the museum grows; 240 on 2026-11-20)
+  const { rooms } = loadMuseum(findMuseum());
+  const expected = rooms.reduce((n, r) => n + (r.slots || []).filter(l => l && typeof l.itemId === 'string' && l.itemId.trim()).length, 0);
+  console.log('seat lines printed: ' + lines.length + ' (item lines in the room files: ' + expected + ')');
+  assert.ok(expected > 0);
+  assert.equal(lines.length, expected);
   for (const l of lines) assert.match(l, LINE);
   const ids = lines.map(l => JSON.parse(l).id);
   const sorted = [...ids].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));

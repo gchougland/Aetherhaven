@@ -56,10 +56,14 @@ How a save behaves:
 ## What is exact and what is inferred
 
 Exact, read from the files and the server's code:
-- which handles each way of showing has: a posed item can be moved, turned, tilted and scaled; an item-way piece
-  can be moved and scaled at Kind (turning it is per item only); a specimen moved, turned and scaled; a figure moved
-  (at Kind through its first seat's point, or per item) and turned per item only, never scaled; blocks, stages and
-  habitats have no handle, and the editor says why;
+- which handles each way of showing has: a posed item and a specimen can be moved, turned, tilted and scaled at both
+  levels; an item-way piece can be moved and scaled at Kind, and turned and tilted per item ("This item"); a figure
+  is moved (at Kind through its first seat's point, or per item) and turned per item only, never tilted or scaled; a
+  block (a flower in a planter bed, an ore, a crystal) has no handle at Kind, but per item it can be moved, turned,
+  tilted and scaled, and is then shown as a model instead of a real block; stages and habitat residents have no
+  handle. Wherever a handle is missing, a line beside it says why;
+- what a stage shows: the fixture's state block for the number of exhibits on it (the Series Shelf's spines), or
+  for the item given (the Hide Frame's hide), as the server's rule picks it, with every exhibit of the mount placed;
 - the order in which the numbers are combined (room file, per-item pose, exhibit, family pose, kind pose), checked
   against 15 seats whose numbers were read from a real server's saves.
 
@@ -71,6 +75,12 @@ Inferred, and labelled in the editor:
 - The picture itself is a reconstruction of the client from its files: model units (32 a block for fixtures, 64 for
   entities), the half turn of entities, and that a posed item is drawn as its model are inferred, not read from the
   client.
+- Glass (partly transparent texels: the bell jar, the tank, the pen, display cases) is drawn see-through, so what
+  stands inside shows. Whether the game blends it the same way was not checked in the client.
+- Armour on a figure hangs on the figure's rig by the armour model's own node names; the client's armour path was
+  not read.
+- Habitat residents are drawn at their home point (or the middle of the first box's floor) and fitted to the box;
+  in game they swim or walk, and the planner may seat them elsewhere in the box.
 
 Compare these four in game first (type the name in the search box):
 
@@ -84,7 +94,7 @@ Compare these four in game first (type the name in the search box):
    the wall. If the game shows its face to the room, the half-turn rule is wrong, not your data.
 
 Shown differently from the plan, by the server's own rule: a posed seat whose item has no model of its own (the
-festival trophies) stands as its block, and the editor offers no handle for it.
+festival trophies) stands as its block, and the editor offers no handle for it at Kind.
 
 ## For developers
 
@@ -93,6 +103,11 @@ cd tools\museum-exhibit-editor
 $env:PYTHONPATH = "src"; python -m unittest discover -s tests -v      # standard library only
 node --test "web/tests/*.test.mjs"                                      # the page's math against the server
 ```
+
+Page self-tests (run the server with `--no-browser --port N --resources <a copy>`, because some save): open
+`?exhibit=<id>&selftest=kind-move-turn`, `item-tilt-scale`, `undo` or `block-drag` (a block seat with no entry yet); `?selftest=draw-all` selects every row and
+fails on any row that draws no fixture, no exhibit, a grey placeholder or an armour piece without a model. The page
+title becomes `selftest pass` or `selftest fail: ...`.
 
 `py -m pytest` also works where pytest is installed (`pytest.ini`). The Python tests never write inside the repo:
 they work on temporary copies of real kind files.

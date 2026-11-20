@@ -81,18 +81,6 @@
       "itemId": "Aetherhaven_Corin_Plushie"
     },
     {
-      "mount": "beacon",
-      "seat": 0,
-      "itemId": "Aetherhaven_Hunt_Beacon",
-      "cell": [
-        4,
-        0,
-        2
-      ],
-      "kind": "floor_roundel",
-      "facing": "south"
-    },
-    {
       "mount": "scarecrow",
       "seat": 0,
       "itemId": "Aetherhaven_Scarecrow",

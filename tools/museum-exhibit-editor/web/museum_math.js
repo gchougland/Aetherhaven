@@ -125,10 +125,22 @@ export function transformOf(way, ctx, facts = {}) {
   const slot = ctx.slot || {};
   const ex = ctx.exhibit || {};
   const fam = familyOf(ctx.itemId);
+  if (way === 'block' && E) {
+    // A block seat with a Level 2 entry is shown by the game as an item-way display of that block (m2-game2 point 2):
+    // at the seat point plus the entry's offset, turned and tilted by the entry. Its scale is the entry's alone
+    // (s = E.scale > 0 ? E.scale : 1; slot, exhibit and kind scales are not used); s 1 = the placed block's size. The
+    // game sends s x 2 / Item.Scale (an item entity draws at 1/64, a placed block at 1/32); the page draws the block
+    // model at 32 units a block times s.
+    const st = seat(ctx);
+    const scale = num(E.scale) > 0 ? num(E.scale) : 1;
+    const is = num(facts.itemScale, 1);
+    return { pos: [st.x, st.y, st.z], ...rotPack(num(E.pitch), st.seatYaw + num(E.yaw), num(E.roll)), scale,
+             scaleSent: scale * 2 / (is > 0 ? is : 1), seatYaw: st.seatYaw, posedBlock: true };
+  }
   if (way === 'block' || way === 'stage') {
     const st = seat(ctx);
     const cell = way === 'stage' ? st.anchor.slice() : [Math.floor(st.x), Math.floor(st.y), Math.floor(st.z)];
-    return { cell, pos: cell.slice(), rotDeg: null, rotRad: null, scale: null, scaleSent: null };
+    return { cell, pos: cell.slice(), rotDeg: null, rotRad: null, scale: null, scaleSent: null, seatYaw: st.seatYaw };
   }
   if (way === 'figure') {
     const st = seat({ ...ctx, seat: 0 });
@@ -139,9 +151,10 @@ export function transformOf(way, ctx, facts = {}) {
   const pos = [st.x, st.y, st.z];
   const famPose = poseFor(k, fam);
   if (way === 'item') {
+    // item way: turning AND tilting come only from the Level 2 entry (the kind's pose angles are not used by this way)
     const scale = pick(num(slot.scale), E ? num(E.scale) : 0, num(ex.scale), famPose.scale);
     const yaw = st.seatYaw + (E ? num(E.yaw) : 0);
-    return { pos, ...rotPack(0, yaw, 0), scale, scaleSent: scale * (facts.plainBlock ? 0.6 : 1), seatYaw: st.seatYaw };
+    return { pos, ...rotPack(E ? num(E.pitch) : 0, yaw, E ? num(E.roll) : 0), scale, scaleSent: scale * (facts.plainBlock ? 0.6 : 1), seatYaw: st.seatYaw };
   }
   if (way === 'posed') {
     const P = E ? poseObject(E) : famPose;
@@ -153,7 +166,7 @@ export function transformOf(way, ctx, facts = {}) {
     const P = E ? poseObject(E) : (k.pose && typeof k.pose === 'object' ? poseObject(k.pose) : null);
     const kindScale = k.pose && typeof k.pose === 'object' ? num(k.pose.scale) : 0;
     const scale = pick(num(slot.scale), E ? num(E.scale) : 0, num(ex.scale), kindScale);
-    return { pos, ...rotPack(0, st.seatYaw + (P ? P.yaw : 0), 0), scale, scaleSent: scale, seatYaw: st.seatYaw };
+    return { pos, ...rotPack(P ? P.pitch : 0, st.seatYaw + (P ? P.yaw : 0), P ? P.roll : 0), scale, scaleSent: scale, seatYaw: st.seatYaw };
   }
   throw new Error('transformOf: unknown way ' + way);
 }
@@ -248,15 +261,26 @@ export const kindFile = kind => 'Server/Aetherhaven/Museum/Fixtures/' + kind + '
  * fields = {position, pitch, yaw, roll, scale}: true where the way sends the number AND this level stores it.
  * reasons gives, per missing field the way could otherwise have, the one-line reason shown in its place.
  */
+export const POSED_BLOCK_NOTE = 'a posed block is shown as a model, not a real block';
+/** Kind target of a block seat: no handle, and why (the reason names the way out). */
+export const BLOCK_AT_KIND = 'a placed block fills its whole cell, so the kind has nothing to pose; choose This item to pose this one as a model';
 export function targetOf(level, way, kind, family, seatIndex = 0) {
-  if (NO_HANDLE[way]) return { none: NO_HANDLE[way] };
   const L = level === 2 || level === 'item' ? 2 : 1;
+  if (way === 'block' && L === 1) return { none: BLOCK_AT_KIND };
+  if (way !== 'block' && NO_HANDLE[way]) return { none: NO_HANDLE[way] };
   const kindId = kind && (kind.kind || kind.id);
   if (L === 2) {
-    const fields = { position: true, yaw: true, pitch: way === 'posed', roll: way === 'posed', scale: way !== 'figure' };
+    // Level 2: every way but the figure is moved, turned, tilted and scaled per item (m2-game2 points 1 and 2).
+    const fig = way === 'figure';
+    const fields = { position: true, yaw: true, pitch: !fig, roll: !fig, scale: !fig };
     const reasons = {};
-    if (way === 'figure') reasons.scale = 'figure: the game shows it at scale 1';
-    return { level: 2, file: POSES_FILE, path: 'poses[' + kindId + ']', pointPath: 'offset', fields, reasons };
+    if (fig) {
+      reasons.pitch = reasons.roll = 'figure: the game turns a figure only about the vertical; it is never tilted';
+      reasons.scale = 'figure: the game shows it at scale 1';
+    }
+    const t = { level: 2, file: POSES_FILE, path: 'poses[' + kindId + ']', pointPath: 'offset', fields, reasons };
+    if (way === 'block') t.note = POSED_BLOCK_NOTE;
+    return t;
   }
   const s = way === 'figure' ? 0 : seatIndex;
   const bare = kind && Array.isArray(kind.seats) && Array.isArray(kind.seats[Math.min(s, kind.seats.length - 1)]);
@@ -268,14 +292,49 @@ export function targetOf(level, way, kind, family, seatIndex = 0) {
   if (way === 'posed') fields = { position: true, pitch: true, yaw: true, roll: true, scale: true };
   else if (way === 'item') {
     fields = { position: true, pitch: false, yaw: false, roll: false, scale: true };
-    reasons.yaw = 'item way: turning is stored only per item (This item)';
-  } else if (way === 'specimen') fields = { position: true, pitch: false, yaw: true, roll: false, scale: true };
+    reasons.yaw = reasons.pitch = reasons.roll = 'item way: the game ignores the kind pose angles; turning and tilting are stored per item (This item)';
+  } else if (way === 'specimen') fields = { position: true, pitch: true, yaw: true, roll: true, scale: true };
   else if (way === 'figure') {
     fields = { position: true, pitch: false, yaw: false, roll: false, scale: false };
     reasons.yaw = 'figure: turning is stored only per item (This item)';
+    reasons.pitch = reasons.roll = 'figure: the game turns a figure only about the vertical; it is never tilted';
     reasons.scale = 'figure: the game shows it at scale 1';
   } else return { none: 'unknown way ' + way };
   return { level: 1, file: kindFile(kindId), path: posePath, pointPath, fields, reasons };
+}
+
+// ---- the block a mount's anchor holds (ShowStage.wanted, java:60-94) --------------------------------------------
+/**
+ * kind: kind data; seats: [{itemId, shown}] for the mount's bound seats (itemId set), in seat order.
+ * statesByItem (the given item's state) first; then the highest numbered state at or under the count shown; then
+ * `full` when every bound seat is shown; else the base (`states.empty`, else `block`). null when the kind has no states.
+ */
+export function stageBlockOf(kind, seats) {
+  if (!kind) return null;
+  const states = kind.states && typeof kind.states === 'object' ? kind.states : {};
+  const byItem = kind.statesByItem && typeof kind.statesByItem === 'object' ? kind.statesByItem : {};
+  if (!Object.keys(states).length && !Object.keys(byItem).length) return null;
+  const base = states.empty || kind.block || null;
+  let bound = 0, shown = 0, item = null;
+  for (const s of seats || []) {
+    if (!s || !s.itemId) continue;
+    bound++;
+    if (s.shown === false) continue;
+    shown++;
+    if (item == null && byItem[s.itemId]) item = byItem[s.itemId];
+  }
+  if (item) return { block: item, why: 'statesByItem' };
+  for (let c = shown; c >= 1; c--) if (states[String(c)]) return { block: states[String(c)], why: 'count ' + c + ' of ' + bound };
+  if (bound > 0 && shown === bound && states.full) return { block: states.full, why: 'full' };
+  return { block: base, why: 'empty' };
+}
+
+// ---- room cells -> a mount's fixture frame (for habitat boxes and home points) -----------------------------------
+/** A room-local point [x,y,z] (blocks) in the fixture frame of a mount at `cell` facing `facing` (4.1). */
+export function roomToFixture(p, cell, facing) {
+  const R = RIGHT[facing] || RIGHT.south, F = FRONT[facing] || FRONT.south;
+  const dx = p[0] - (cell[0] + 0.5), dz = p[2] - (cell[2] + 0.5);
+  return [dx * R[0] + dz * R[1], p[1] - cell[1], dx * F[0] + dz * F[1]];
 }
 
 // ---- rooms -> mounts -> seat records -----------------------------------------------------------------------------
@@ -325,7 +384,10 @@ export function seatRecords(room, kinds, exhibitsByItem = {}, entries = null, fa
       const id = room.id + '/' + m.mount + '#' + line.seat;
       // A seat dump's way wins (design 5.4): the server's Java-only fallback shows a posed exhibit with no item model
       // as a block (the prize-table trophies), which the files alone cannot tell.
-      const lineWay = (waysById && typeof waysById[id] === 'string' && waysById[id]) || way;
+      // ...except a block seat the dump prints as `item` because it has a Level 2 entry (a posed block): it stays a
+      // block seat here, so transformOf gives the posed block's own numbers (scale from the entry alone)
+      const dumpWay = waysById && typeof waysById[id] === 'string' ? waysById[id] : null;
+      const lineWay = dumpWay === 'item' && way === 'block' && getEntry(m.kind, line.itemId) ? 'block' : (dumpWay || way);
       const forFigure = lineWay === 'figure' ? seat0 : line;
       const E = getEntry(m.kind, forFigure.itemId);
       const ctx = { origin, turn, cell: m.cell, facing: m.facing, kind: k, seat: lineWay === 'figure' ? 0 : line.seat,
@@ -333,7 +395,8 @@ export function seatRecords(room, kinds, exhibitsByItem = {}, entries = null, fa
       const f = facts[line.itemId] || {};
       let t;
       try { t = transformOf(lineWay, ctx, f); } catch { t = null; }
-      out.push({ id, way: lineWay, kind: m.kind, item: line.itemId, origin, turn,
+      // a posed block (block seat with a Level 2 entry) is shown as an item-way display, so it prints as the item way
+      out.push({ id, way: t && t.posedBlock ? 'item' : lineWay, kind: m.kind, item: line.itemId, origin, turn,
                  pos: t ? t.pos : null, rotDeg: t ? t.rotDeg : null, scale: t ? t.scale : null, level2: !!E, t,
                  room: room.id, mount: m.mount, seat: line.seat });
     }
@@ -348,7 +411,7 @@ function fixed(v, d) {
   return s;
 }
 export function formatSeatLine(rec) {
-  const blockish = rec.way === 'block' || rec.way === 'stage';
+  const blockish = (rec.way === 'block' || rec.way === 'stage') && !(rec.t && rec.t.posedBlock);
   const pos = rec.pos ? '[' + rec.pos.map(v => fixed(v, 4)).join(',') + ']' : 'null';
   let rot = 'null';
   if (!blockish && rec.rotDeg) {

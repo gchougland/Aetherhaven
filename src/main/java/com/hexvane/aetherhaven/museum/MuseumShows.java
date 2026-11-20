@@ -125,8 +125,11 @@ public final class MuseumShows {
                 total = total.plus(SHOWS.get(word).reconcile(context));
             }
             setPieceStep.accept(context);
-            MuseumShow show = of(placed.show());
-            if (show != null && ENTITY_ORDER.contains(placed.show())) {
+            // m2-game2: the way the seat is REALLY shown (a block seat with a Level 2 entry, or whose item is no block,
+            // stands as an item display; a posed seat with a block item stands as its block, done above).
+            String way = placed.itemId() == null ? placed.show() : MuseumDisplayService.wayOf(context, placed);
+            MuseumShow show = of(way);
+            if (show != null && ENTITY_ORDER.contains(way)) {
                 total = total.plus(show.reconcile(context));
             }
             return total;

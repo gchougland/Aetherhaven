@@ -7,7 +7,7 @@ import { ENTITY_HALF_TURN_DEG } from './museum_math.js';
 // Colours are taken as bytes, no sRGB conversion: the shading factor multiplies texture bytes like the reference
 // rasteriser (model_render) does. So colour management is off and the output is linear (= bytes in, bytes out).
 THREE.ColorManagement.enabled = false;
-const VIEW_BG = 0x2b2d31, GRID = 0x3a3d42, ANCHOR = 0x5a5e66;
+const VIEW_BG = 0x2b2d31, GRID = 0x3a3d42, ANCHOR = 0x5a5e66, HABITAT_BOX = 0xc0606a, MARKER = 0xf4ecdc;
 const DEG = Math.PI / 180;
 
 export class View {
@@ -82,7 +82,7 @@ export class View {
     if (this.frozen) return;
     // The grid lies on the anchor cell's floor. A wall fixture hangs above the visitor's eye, so seen from below the
     // grid would be drawn across the exhibit like a ceiling: hide it while the camera is under it.
-    for (const g of this.gridLines || []) g.visible = this.camera.position.y >= 0;
+    for (const g of this.gridLines || []) g.visible = this.camera.position.y >= (this.gridY || 0);
     this.renderer.render(this.scene, this.camera);
   }
 
@@ -94,7 +94,8 @@ export class View {
   }
 
   /** Grid at 1/32 block over the fixture's cells, the anchor cell outlined. cells = [[r,u,f]...] */
-  addGrid(cells) {
+  addGrid(cells, y = 0) {
+    this.gridY = y;
     let x0 = 0, x1 = 0, z0 = 0, z1 = 0;
     for (const c of cells || [[0, 0, 0]]) { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); z0 = Math.min(z0, c[2]); z1 = Math.max(z1, c[2]); }
     x0 -= 1; x1 += 1; z0 -= 1; z1 += 2; // room in front for the visitor's side
@@ -105,17 +106,37 @@ export class View {
     const minor = new THREE.BufferGeometry(); minor.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     const mm = new THREE.LineBasicMaterial({ color: GRID, transparent: true, opacity: 0.9, depthWrite: false });
     const minorLines = new THREE.LineSegments(minor, mm);
+    minorLines.position.y = y;
     this.helpers.add(minorLines);
     const maj = [];
     for (let x = x0 - 0.5; x <= x1 + 0.5 + 1e-9; x += 1) maj.push(x, 0, z0 - 0.5, x, 0, z1 + 0.5);
     for (let z = z0 - 0.5; z <= z1 + 0.5 + 1e-9; z += 1) maj.push(x0 - 0.5, 0, z, x1 + 0.5, 0, z);
     const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.Float32BufferAttribute(maj, 3));
     const majorLines = new THREE.LineSegments(mg, new THREE.LineBasicMaterial({ color: 0x55595f }));
+    majorLines.position.y = y;
     this.helpers.add(majorLines);
     this.gridLines = [minorLines, majorLines];
     const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: ANCHOR }));
     box.position.set(0, 0.5, 0);
     this.helpers.add(box);
+  }
+
+  /** A habitat's boxes as outlines, in the fixture frame: [{min:[x,y,z], max:[x,y,z]}]. Part of the framed bounds. */
+  addBoxes(boxes) {
+    for (const b of boxes || []) {
+      const size = [b.max[0] - b.min[0], b.max[1] - b.min[1], b.max[2] - b.min[2]];
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...size)), new THREE.LineBasicMaterial({ color: HABITAT_BOX }));
+      e.position.set((b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2);
+      this.fixture.add(e);
+    }
+  }
+  /** A small cross at a point (a stage row's seat point, which has no exhibit of its own). */
+  addMarker(p) {
+    const s = 0.06, pts = [p[0] - s, p[1], p[2], p[0] + s, p[1], p[2], p[0], p[1] - s, p[2], p[0], p[1] + s, p[2], p[0], p[1], p[2] - s, p[0], p[1], p[2] + s];
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: MARKER, depthTest: false }));
+    m.renderOrder = 3;
+    this.helpers.add(m);
   }
 
   /** The two-node exhibit of 4.2. Returns {outer, inner}. */

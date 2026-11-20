@@ -168,14 +168,68 @@ function shade(s, n) {
   if (s.shading !== 'lit') return 1;
   return 0.6 + Math.max(0.4 * Math.min(1, Math.max(0, n[1])), 0.2 * Math.abs(n[2]));
 }
-/** Meshes for built quads, in model units. texture may be null (then a flat grey). opts.opacity for ghosts/dimming. */
+// Alpha of every texel of a texture, read once from its image (same-origin /asset/ URL, so the canvas is readable).
+function alphaOf(texture) {
+  if (!texture || !texture.image) return null;
+  if (texture.userData.alpha !== undefined) return texture.userData.alpha;
+  let a = null;
+  try {
+    const img = texture.image, w = img.width, h = img.height;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, w, h).data;
+    a = { w, h, data: new Uint8Array(w * h) };
+    for (let i = 0; i < w * h; i++) a.data[i] = d[i * 4 + 3];
+  } catch { a = null; }
+  texture.userData.alpha = a;
+  return a;
+}
+// Alpha bands: at or below CUT a texel is cut out (the hide frames carry stray alpha 1-6 texels, meant as clear);
+// from OPAQUE up it is drawn solid (the Keepers Hatch's 225-235 rim); in between it is glass (bell jar 52-60,
+// tank 52-61, pen 92-152, display case 69-72).
+const CUT = 8, OPAQUE = 224;
+const ALPHA_TEST = (CUT + 0.5) / 255;
+/** Does the quad's texel rectangle hold a glass texel (CUT < alpha < OPAQUE)? */
+function quadTranslucent(alpha, uvs) {
+  if (!alpha) return false;
+  const xs = uvs.map(u => u[0]), ys = uvs.map(u => u[1]);
+  const x0 = Math.max(0, Math.floor(Math.min(...xs))), x1 = Math.min(alpha.w, Math.ceil(Math.max(...xs)));
+  const y0 = Math.max(0, Math.floor(Math.min(...ys))), y1 = Math.min(alpha.h, Math.ceil(Math.max(...ys)));
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const v = alpha.data[y * alpha.w + x]; if (v > CUT && v < OPAQUE) return true; }
+  return false;
+}
+/** Remember a material's own transparency so dimming can be applied and removed without losing glass. */
+function keepBase(m) { m.userData.base = { transparent: m.transparent, depthWrite: m.depthWrite, opacity: m.opacity }; return m; }
+/** Dim (o < 1) or restore (o = 1) every material under obj, keeping glass translucent. */
+export function setOpacity(obj, o) {
+  obj.traverse(n => {
+    if (!n.material) return;
+    for (const m of [].concat(n.material)) {
+      const b = m.userData.base || keepBase(m).userData.base;
+      m.opacity = b.opacity * o; m.transparent = b.transparent || o < 1; m.depthWrite = b.depthWrite && o >= 1; m.needsUpdate = true;
+    }
+  });
+}
+
+/**
+ * Meshes for built quads, in model units. texture may be null (then a flat grey). opts.opacity for ghosts/dimming.
+ * Quads whose texels are partly transparent (glass: the bell jar, the tank, the pen, the display case) go into a
+ * separate blended mesh drawn after the opaque ones without writing depth, so what stands inside shows through;
+ * texels with alpha 0 are cut out everywhere (render.md 1.6).
+ */
 export function toObject(built, texture, opts = {}) {
   const group = new THREE.Group();
   const tw = texture?.image?.width || 1, th = texture?.image?.height || 1;
-  for (const doubleSided of [false, true]) {
+  const alpha = alphaOf(texture);
+  let translucentQuads = 0;
+  for (const [doubleSided, glass] of [[false, false], [true, false], [false, true], [true, true]]) {
     const pos = [], uv = [], col = [];
     for (const s of built.surfaces) {
       if (s.doubleSided !== doubleSided) continue;
+      if (s.glass === undefined) s.glass = quadTranslucent(alpha, s.uvs);
+      if (s.glass !== glass) continue;
+      if (glass) translucentQuads++;
       const c = s.corners;
       const e1 = [c[1][0] - c[0][0], c[1][1] - c[0][1], c[1][2] - c[0][2]], e2 = [c[2][0] - c[0][0], c[2][1] - c[0][1], c[2][2] - c[0][2]];
       let n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
@@ -194,13 +248,17 @@ export function toObject(built, texture, opts = {}) {
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    const m = new THREE.MeshBasicMaterial({
-      map: texture || null, color: texture ? 0xffffff : 0x8a8f98, vertexColors: true, alphaTest: 0.001,
+    const op = opts.opacity ?? 1;
+    const m = keepBase(new THREE.MeshBasicMaterial({
+      map: texture || null, color: texture ? 0xffffff : 0x8a8f98, vertexColors: true, alphaTest: ALPHA_TEST,
       side: doubleSided ? THREE.DoubleSide : THREE.FrontSide,
-      transparent: (opts.opacity ?? 1) < 1, opacity: opts.opacity ?? 1, depthWrite: (opts.opacity ?? 1) >= 1,
-    });
-    group.add(new THREE.Mesh(g, m));
+      transparent: glass || op < 1, opacity: op, depthWrite: !glass && op >= 1,
+    }));
+    const mesh = new THREE.Mesh(g, m);
+    if (glass) { mesh.renderOrder = 2; mesh.userData.glass = true; } // after the (possibly dimmed) exhibits
+    group.add(mesh);
   }
+  group.userData.translucentQuads = translucentQuads;
   return group;
 }
 
@@ -209,10 +267,12 @@ export async function cubeObject(faces, size) {
   const order = ['east', 'west', 'top', 'bottom', 'south', 'north']; // three.js BoxGeometry: +x -x +y -y +z -z
   const mats = [];
   for (const k of order) {
-    const t = faces ? await loadTexture(faces[k]) : null;
+    const shared = faces ? await loadTexture(faces[k]) : null;
+    // a clone: BoxGeometry wants flipY true, while blockymodels share the cached texture with flipY false
+    const t = shared ? shared.clone() : null;
     const f = k === 'top' ? 1 : k === 'south' || k === 'north' ? 0.8 : 0.6;
     if (t) { t.flipY = true; t.needsUpdate = true; }
-    mats.push(new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(f, f, f), alphaTest: 0.001 }));
+    mats.push(keepBase(new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(f, f, f), alphaTest: 0.001 })));
   }
   const m = new THREE.Mesh(new THREE.BoxGeometry(size, size, size), mats);
   m.position.y = size / 2;
@@ -224,7 +284,8 @@ export async function loadModel(modelPath, texturePath, animPath, opts = {}) {
   const model = await fetchJson(assetUrl(modelPath));
   if (!model) return null;
   const pose = animPath ? samplePose(await fetchJson(assetUrl(animPath)), 0) : {};
-  const built = buildSurfaces(model, pose);
+  // opts.base: node frames of a posed base model; pieces named after its nodes attach there (render.md 1.8, armour)
+  const built = buildSurfaces(model, pose, opts.base);
   const tex = await loadTexture(texturePath);
   return { object: toObject(built, tex, opts), built, texture: tex };
 }

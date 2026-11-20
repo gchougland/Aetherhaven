@@ -100,6 +100,15 @@ public final class MuseumPoses {
         return MuseumShows.ITEM.equals(show) || MuseumShows.POSED.equals(show) || MuseumShows.SPECIMEN.equals(show) || MuseumShows.FIGURE.equals(show);
     }
 
+    /**
+     * m2-game2: whether the plan adds a Level 2 offset to a seat of this kind's way: the four of {@link #movesSeat},
+     * and a block seat, which an entry turns into an item display (MuseumDisplayService.wayOf). The block's own cell is
+     * then worked out without the offset (ShowBlock.cellOf with the plan), so the real block is emptied where it stood.
+     */
+    public static boolean offsetsSeat(@Nullable String show) {
+        return movesSeat(show) || MuseumShows.BLOCK.equals(show);
+    }
+
     /** Every entry in force, in the order read. */
     @Nonnull
     public static List<Entry> entries() {

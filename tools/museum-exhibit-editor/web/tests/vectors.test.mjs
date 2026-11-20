@@ -86,6 +86,105 @@ test('targetOf offers only what the way sends', () => {
   assert.equal(M.targetOf(1, 'posed', { kind: 'x', seats: [[0, 1, 0]] }, null).pointPath, 'seats[0]');
 });
 
+test('pinned contract (feedback 1): item way tilts only by its entry; specimen by entry, else the kind pose', () => {
+  const gem = vectors.find(v => v.id === 'core_seam/lapidary#1');
+  const g0 = M.transformOf('item', M.fixtureCtx(ctxOf(gem)), {});
+  assert.deepEqual([g0.rotDeg.pitch, g0.rotDeg.roll], [0, 0], 'no entry: the item way is never tilted');
+  const g1 = M.transformOf('item', M.fixtureCtx({ ...ctxOf(gem), entry: { offset: [0, 0, 0], pitch: 20, yaw: 30, roll: -15, scale: 0 } }), {});
+  assert.deepEqual([g1.rotDeg.pitch, g1.rotDeg.yaw, g1.rotDeg.roll], [20, 210, -15]);
+  // a kind pose pitch/roll on an item-way kind is ignored
+  const tilted = { ...ctxOf(gem).kind, pose: { pitch: 33, yaw: 44, roll: 55, scale: 0.28 } };
+  const g2 = M.transformOf('item', M.fixtureCtx({ ...ctxOf(gem), kind: tilted }), {});
+  assert.deepEqual([g2.rotDeg.pitch, g2.rotDeg.yaw, g2.rotDeg.roll], [0, 180, 0]);
+  const fish = vectors.find(v => v.id === 'core_angler_rivers/catch_board#0');
+  const kindTilt = { ...ctxOf(fish).kind, pose: { pitch: 10, yaw: 270, roll: 5, scale: 0.48 } };
+  const s1 = M.transformOf('specimen', M.fixtureCtx({ ...ctxOf(fish), kind: kindTilt }), {});
+  assert.deepEqual([s1.rotDeg.pitch, s1.rotDeg.yaw, s1.rotDeg.roll], [10, 90, 5], 'specimen: P = kind.pose, yaw = seatYaw 180 + 270');
+  const s2 = M.transformOf('specimen', M.fixtureCtx({ ...ctxOf(fish), kind: kindTilt, entry: { pitch: -7, yaw: 0, roll: 3, scale: 0 } }), {});
+  assert.deepEqual([s2.rotDeg.pitch, s2.rotDeg.yaw, s2.rotDeg.roll], [-7, 180, 3], 'specimen: the entry replaces the kind pose whole');
+  // the figure stays yaw only
+  const f = M.transformOf('figure', M.fixtureCtx({ kind: { seats: [[0, 0.5, 0]] }, seat: 0, entry: { pitch: 20, yaw: 15, roll: 9 } }), {});
+  assert.deepEqual([f.rotDeg.pitch, f.rotDeg.yaw, f.rotDeg.roll], [0, 195, 0]);
+});
+
+test('handle table (feedback 1, 2): what each target offers, and a reason for every missing handle', () => {
+  const k = { kind: 'k', seats: [{ point: [0, 0, 0] }], pose: { yaw: 0 } };
+  const f = (lv, way) => M.targetOf(lv, way, k, null);
+  const on = t => ['position', 'pitch', 'yaw', 'roll', 'scale'].filter(x => t.fields[x]).join(' ');
+  assert.equal(on(f(1, 'posed')), 'position pitch yaw roll scale');
+  assert.equal(on(f(2, 'posed')), 'position pitch yaw roll scale');
+  assert.equal(on(f(1, 'item')), 'position scale');
+  assert.equal(on(f(2, 'item')), 'position pitch yaw roll scale');
+  assert.equal(on(f(1, 'specimen')), 'position pitch yaw roll scale');
+  assert.equal(on(f(2, 'specimen')), 'position pitch yaw roll scale');
+  assert.equal(on(f(1, 'figure')), 'position');
+  assert.equal(on(f(2, 'figure')), 'position yaw');
+  assert.ok(f(1, 'block').none.includes('This item'), 'block at Kind: none, and the line names the way out');
+  assert.equal(on(f(2, 'block')), 'position pitch yaw roll scale');
+  assert.equal(f(2, 'block').note, M.POSED_BLOCK_NOTE);
+  for (const w of ['stage', 'habitat', 'creature']) for (const lv of [1, 2]) assert.ok(f(lv, w).none, w + ' has no handle');
+  for (const lv of [1, 2]) for (const w of ['posed', 'item', 'specimen', 'figure', 'block']) {
+    const t = f(lv, w);
+    if (t.none) continue;
+    for (const x of ['pitch', 'yaw', 'roll', 'scale']) if (!t.fields[x]) assert.ok(t.reasons[x], `${w} L${lv} ${x}: missing handle without a reason`);
+  }
+});
+
+test('posed block (feedback 2): a block seat with an entry is shown at the seat point plus offset, turned and scaled', () => {
+  const kind = { kind: 'planter_bed', show: 'block', seats: [{ point: [0, 0.75, 0] }] };
+  const base = M.fixtureCtx({ kind, seat: 0, slot: {}, exhibit: {}, itemId: 'Plant_Flower_Common_Red' });
+  const b0 = M.transformOf('block', base, {});
+  assert.deepEqual(b0.cell, [0, 0, 0]);
+  assert.equal(b0.rotDeg, null);
+  const E = { offset: [0.1, 0, -0.2], pitch: 10, yaw: 45, roll: 0, scale: 0.5 };
+  const b1 = M.transformOf('block', { ...base, entry: E }, {});
+  assert.ok(b1.posedBlock);
+  assert.deepEqual(b1.pos.map(v => Math.round(v * 1e4) / 1e4), [0.1, 0.75, -0.2]);
+  assert.deepEqual([b1.rotDeg.pitch, b1.rotDeg.yaw, b1.rotDeg.roll], [10, 225, 0]);
+  assert.equal(b1.scale, 0.5);
+  assert.equal(M.transformOf('block', { ...base, entry: { ...E, scale: 0 } }, {}).scale, 1, 'scale 0: 1 = the placed block\'s size');
+  // m2-game2: only the entry's scale counts (the geode cradle's kind pose scale 0.6 and a slot scale do not)
+  const geode = { ...base, kind: { ...kind, pose: { scale: 0.6 } }, slot: { scale: 0.75 }, entry: { ...E, scale: 0 } };
+  assert.equal(M.transformOf('block', geode, {}).scale, 1);
+  assert.equal(M.transformOf('block', { ...base, entry: E }, { itemScale: 1 }).scaleSent, 1, 'sent: s x 2 / Item.Scale');
+  const rec = M.seatRecords({ id: 'r', slots: [{ mount: 'bed', cell: [0, 0, 0], kind: 'planter_bed', itemId: 'Plant_Flower_Common_Red' }] },
+    { planter_bed: kind }, {}, new Map([['planter_bed|Plant_Flower_Common_Red', E]]))[0];
+  assert.equal(rec.way, 'item', 'a posed block prints as the item way it is shown as');
+  assert.ok(rec.level2);
+  assert.match(M.formatSeatLine(rec), /"rotDeg":\[10\.000,225\.000,0\.000\],"scale":0\.5000,"level2":true/);
+  // a seat dump prints such a seat as `item`; it must still be computed as a posed block (entry scale only, not the
+  // kind pose scale 0.6 the item way would take)
+  const geodeKind = { kind: 'geode_cradle', show: 'block', seats: [{ point: [0, 1, 0] }], pose: { scale: 0.6 } };
+  const room = { id: 'r', slots: [{ mount: 'c', cell: [0, 0, 0], kind: 'geode_cradle', itemId: 'Ingredient_Crystal_Red' }] };
+  const fromDump = M.seatRecords(room, { geode_cradle: geodeKind }, {}, new Map([['geode_cradle|Ingredient_Crystal_Red', { offset: [0, 0, 0], pitch: 0, yaw: 0, roll: 0, scale: 0 }]]),
+    {}, {}, { 'r/c#0': 'item' })[0];
+  assert.equal(fromDump.way, 'item');
+  assert.equal(fromDump.scale, 1);
+});
+
+test('anchor state (ShowStage.wanted): count, full, statesByItem, base', () => {
+  const shelf = { block: 'S', states: { empty: 'S', 1: 'S1', 2: 'S2', 3: 'S3', 4: 'S4', 5: 'S5', 6: 'S6' } };
+  const seats = n => Array.from({ length: n }, (_, i) => ({ itemId: 'I' + i, shown: true }));
+  assert.equal(M.stageBlockOf(shelf, seats(4)).block, 'S4');
+  assert.equal(M.stageBlockOf(shelf, seats(2)).block, 'S2');
+  assert.equal(M.stageBlockOf(shelf, []).block, 'S');
+  assert.equal(M.stageBlockOf({ block: 'F', states: { empty: 'F', full: 'F_Lit' } }, seats(1)).block, 'F_Lit');
+  assert.equal(M.stageBlockOf({ block: 'F', states: { empty: 'F', full: 'F_Lit' } }, [{ itemId: 'a', shown: true }, { itemId: 'b', shown: false }]).block, 'F');
+  const hide = { block: 'H', states: { empty: 'H' }, statesByItem: { Light: 'H_L' } };
+  assert.equal(M.stageBlockOf(hide, [{ itemId: 'Light', shown: true }]).block, 'H_L');
+  assert.equal(M.stageBlockOf(hide, [{ itemId: 'Soft', shown: true }]).block, 'H', 'an item with no state of its own: the empty frame');
+  assert.equal(M.stageBlockOf({ block: 'X' }, seats(1)), null);
+});
+
+test('room cells into a mount\'s fixture frame invert the seat loop for every facing', () => {
+  for (const facing of M.FACINGS) {
+    const cell = [5, 2, 7], p = [0.3, 0.5, -0.4];
+    const st = M.seat({ origin: [0, 0, 0], turn: 0, cell, facing, kind: { seats: [p] }, seat: 0 });
+    const back = M.roomToFixture([st.x, st.y, st.z], cell, facing);
+    for (let i = 0; i < 3; i++) assert.ok(Math.abs(back[i] - p[i]) < 1e-9, facing + ' ' + back);
+  }
+});
+
 test('angle round trip (4.6): nearestEuler(quatFromEulerYXZ(e), e) == e for 10,000 seeded triples', () => {
   let s = 0x5eed1234;
   const rnd = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

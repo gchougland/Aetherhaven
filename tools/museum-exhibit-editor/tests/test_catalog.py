@@ -53,6 +53,15 @@ class TestRealCatalog(unittest.TestCase):
         self.assertNotIn("Fish_Minnow_Item", river["residents"])  # brook, not river
         jn = next(h for h in self.cat["habitats"] if h["id"] == "jelly_north")
         self.assertIn("jelly_south", jn["sharedWith"])
+        # what a habitat row needs to be drawn: the fixture, the boxes and each resident's model
+        pike = next(r for r in river["residentInfo"] if r["itemId"] == "Fish_Pike_Item")
+        self.assertEqual(pike["model"], "Pike")
+        self.assertEqual(river["use"]["kind"], "keepers_hatch")
+        self.assertTrue(river["boxes"])
+        oak = next(h for h in self.cat["habitats"] if h["id"] == "oak")
+        sq = next(r for r in oak["residentInfo"] if r["itemId"] == "Aetherhaven_Critter_Squirrel")
+        self.assertEqual(sq["model"], "Squirrel")
+        self.assertIn("Aetherhaven_Critter_Squirrel", oak["homes"])
 
     def test_exhibit_record_shape(self):
         e = next(x for x in self.cat["exhibits"] if x["id"] == "core_high_forge/mithril_sword#0")
@@ -77,6 +86,31 @@ class TestRealCatalog(unittest.TestCase):
         self.assertEqual(self.cat["posesRead"], marker.is_file())
         self.assertEqual(self.cat["poses"]["read"], marker.is_file())
         self.assertEqual(self.cat["poses"]["files"][0]["file"], "Server/Aetherhaven/Museum/Poses/core.json")
+
+
+class TestSpareSeatsFromDump(unittest.TestCase):
+    def test_spare_seat_lines_become_exhibits_on_the_base_rooms_mount(self):
+        import tempfile
+        from pathlib import Path
+        lines = [
+            {"header": "museum_seats", "schema": 1},
+            # a spare seat in the receiving room's annex copy (the line form of final.jar's dump)
+            {"id": "core_receiving_room#1/crate_01#0", "way": "item", "kind": "packing_crate", "item": "Ingredient_Bolt_Wool",
+             "origin": [56, 128, -10], "turn": 3, "pos": [50.5, 129.5156, -3.5], "rotDeg": [0, 180, 0], "scale": 1, "level2": False},
+            {"id": "core_angler_reef/habitat:abyss#0", "way": "habitat", "kind": "habitat:abyss", "item": "Fish_Eel_Moray_Item",
+             "origin": [-14, 128, -10], "turn": 3, "pos": [-18, 131, -8], "rotDeg": [0, 0, 0], "scale": None, "level2": False},
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "museum_seats.jsonl"
+            f.write_text("\n".join(json.dumps(x) for x in lines) + "\n", encoding="utf-8")
+            cat = Catalog(REAL_RESOURCES, Assets(REAL_RESOURCES, ZIP if HAVE_ZIP else None), seat_dump=f).build()
+        spare = [e for e in cat["exhibits"] if e.get("spare")]
+        self.assertEqual([e["id"] for e in spare], ["core_receiving_room#1/crate_01#0"])
+        e = spare[0]
+        self.assertEqual((e["room"], e["mount"], e["seat"], e["kind"], e["itemId"], e["way"]),
+                         ("core_receiving_room#1", "crate_01", 0, "packing_crate", "Ingredient_Bolt_Wool", "item"))
+        self.assertTrue(e["spareMountFound"])
+        self.assertFalse(any(x["id"].startswith("core_angler_reef/habitat:") for x in cat["exhibits"]))
 
 
 class TestPosesFlagAndFiles(unittest.TestCase):

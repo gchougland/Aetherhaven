@@ -36,7 +36,7 @@ export function renderList(S, A) {
   for (const ex of S.exhibits) {
     const wayKey = ['posed', 'item', 'specimen', 'figure'].includes(ex.effWay) ? ex.effWay : 'none';
     if (!S.filter.ways.has(wayKey)) continue;
-    if (q && ![ex.name, ex.itemId, ex.kind, ex.room].some(s => String(s).toLowerCase().includes(q))) continue;
+    if (q && ![ex.name, ex.itemId, ex.kind, ex.room, ex.mount].some(s => String(s).toLowerCase().includes(q))) continue;
     if (!groups.has(ex.room)) groups.set(ex.room, []);
     groups.get(ex.room).push(ex);
   }
@@ -47,15 +47,18 @@ export function renderList(S, A) {
     for (const ex of list) {
       vis.push(ex.id);
       const unsaved = A.isUnsaved(ex, pend), l2 = A.hasEntry(ex) && !S.cat.posesRead;
-      html += `<div class="row ${ex.id === S.sel ? 'sel' : ''}" data-id="${esc(ex.id)}">${iconHtml(ex)}<div class="nm">${esc(ex.name)}<small>${esc(ex.kind)}${ex.effWay === 'figure' || ex.seat ? ' · seat ' + ex.seat : ''}</small></div>` +
+      const sub = ex.effWay === 'habitat' ? `${esc(String(ex.habitat?.id || '').replace(/_/g, ' '))} habitat · ${esc(ex.kind)}` : `${esc(ex.kind)}${ex.effWay === 'figure' || ex.seat ? ' · seat ' + ex.seat : ''}${ex.spare ? ' · spare seat' : ''}`;
+      html += `<div class="row ${ex.id === S.sel ? 'sel' : ''}" data-id="${esc(ex.id)}">${iconHtml(ex)}<div class="nm">${esc(ex.name)}<small>${sub}</small></div>` +
         `<span class="way">${wayGlyph(ex.effWay)}${esc(ex.effWay)}</span><span class="dot ${unsaved ? 'unsaved' : l2 ? 'l2' : ''}" title="${unsaved ? 'unsaved' : l2 ? 'not read by the game yet' : ''}"></span></div>`;
     }
   }
-  const habitats = (S.cat.habitats || []);
-  for (const h of habitats) if (!q || h.room.includes(q) || String(h.id).includes(q)) if (S.filter.ways.has('none')) html += `<div class="row" style="cursor:default"><span class="ico ph">${wayGlyph('habitat')}</span><div class="nm">${esc(String(h.id).replace(/_/g, ' '))} habitat<small>${esc(h.room)} · ${h.residents?.length ? h.residents.length + ' residents' : 'capacity ' + (h.capacity ?? '?')}</small></div><span class="way">no handle</span><span></span></div>`;
   rows.innerHTML = html || '<div class="row">No exhibit matches.</div>';
   S.visibleIds = vis;
-  document.getElementById('list-foot').textContent = `${S.exhibits.length} slot lines · ${habitats.length} habitats (residents are placed by the game) · 5 exhibits sit on spare seats (crate bolts of the receiving room) and are not listed yet`;
+  const lines = S.exhibits.filter(e => e.effWay !== 'habitat' && !e.spare).length;
+  const residents = S.exhibits.filter(e => e.effWay === 'habitat').length;
+  const spare = S.exhibits.filter(e => e.spare).length;
+  document.getElementById('list-foot').textContent = `${lines} slot lines · ${residents} habitat residents in ${(S.cat.habitats || []).length} habitats (placed by the game) · ` +
+    (S.session?.seatDump ? `${spare} exhibits on spare seats, from the seat dump` : 'exhibits on spare seats appear when a seat dump is loaded (--seat-dump)');
 }
 
 // ---- inspector ---------------------------------------------------------------------------------------------------------------
@@ -91,12 +94,16 @@ export function renderInspector(S, A) {
       h += `<span class="lbl">${t.level === 1 ? 'Pose' : 'Pose'}</span>` + ['pitch', 'yaw', 'roll'].map(a => (t.fields[a] ? numField('pose', a, st.pose[a], 2, saved && ch(st.pose[a], saved.pose[a]) ? saved.pose[a] : null) : '<span></span>')).join('');
       if (t.fields.pitch) h += `<span class="why">pitch and roll: sent, not yet seen in the client</span>`;
     }
-    for (const [f, why] of Object.entries(t.reasons || {})) if (!t.fields[f]) h += `<span class="lbl">${f}</span><span class="why">${esc(why)}</span>`;
+    // every handle the way does not offer here says why, in one plain line beside its name
+    const byWhy = new Map();
+    for (const f of ['position', 'pitch', 'yaw', 'roll', 'scale']) { const why = t.reasons?.[f]; if (why && !t.fields[f]) byWhy.set(why, (byWhy.get(why) || []).concat(f)); }
+    for (const [why, fs] of byWhy) h += `<span class="lbl">${esc(fs.join(', '))}</span><span class="why">no handle: ${esc(why)}</span>`;
     if (t.fields.scale) {
       const inh = st.pose.scale > 0 ? '' : `<span class="hint">not set → inherits ${fixed(tf?.scale ?? 1, 2)}</span>`;
       h += `<span class="lbl">Scale</span>${numField('pose', 'scale', st.pose.scale, 4, saved && ch(st.pose.scale, saved.pose.scale) ? saved.pose.scale : null)}<span style="grid-column: 3 / 5">${inh}</span>`;
     }
     h += `</div>`;
+    if (t.note) h += `<div class="hint" style="margin-top:6px"><b>${esc(t.note)}</b>${A.hasEntry(ex) ? '' : '; until you change a number it stays the real block'}</div>`;
     if (t.level === 1 && (k.fallbackSeats) && ex.way === 'posed') h += `<div class="hint" style="margin-top:6px">fallback seats: not used by this version of the game</div>`;
     if (t.level === 2 && !S.cat.posesRead && st) h += `<div class="hint" style="margin-top:6px">game today: ${today(A, ex)}</div>`;
     h += `</div>`;
@@ -153,6 +160,7 @@ function meaning(S, A, ex, t) {
 function today(A, ex) {
   const t = A.transformFor(ex, 'work', false);
   if (!t || !t.pos) return '';
+  if (!t.rotDeg) return `the real block in cell [${t.pos.join(', ')}]`; // a block seat without a read entry
   return `pos [${t.pos.map(v => fixed(v, 4)).join(', ')}] yaw ${fixed(t.rotDeg.yaw, 2)} scale ${fixed(t.scale, 2)}`;
 }
 function comesFrom(S, A, ex, tf) {
@@ -164,12 +172,13 @@ function comesFrom(S, A, ex, tf) {
   const rows = [];
   const slot = s0.slot || {};
   rows.push(['room slot line', slot.scale > 0 || slot.turn || slot.lift ? `scale ${slot.scale || 0} turn ${slot.turn || 0} lift ${slot.lift || 0}` : 'none', slot.scale > 0]);
-  rows.push([`Poses entry${S.cat.posesRead ? '' : ' (not read by the game yet)'}`, E ? `yaw ${E.yaw} roll ${E.roll} scale ${E.scale}` : 'none', !!E]);
+  rows.push([`Poses entry${S.cat.posesRead ? '' : ' (not read by the game yet)'}`, E ? `offset [${(E.offset || [0, 0, 0]).join(', ')}] pitch ${E.pitch} yaw ${E.yaw} roll ${E.roll} scale ${E.scale}` : 'none', !!E]);
   rows.push(['exhibit (wing)', ex.exhibit && (ex.exhibit.scale || ex.exhibit.yawOffset || ex.exhibit.seatOffset) ? JSON.stringify(ex.exhibit) : 'none', false]);
   if (ex.effWay !== 'specimen' && ['posed', 'item'].includes(ex.effWay)) rows.push([`poseByFamily.${fam || '(no family)'}`, src && src.startsWith('poseByFamily') ? poseText(k.poseByFamily[fam]) : 'none', !E && src && src.startsWith('poseByFamily')]);
   if (['posed', 'item', 'specimen'].includes(ex.effWay)) rows.push([`pose · ${ex.kind}.json`, k.pose ? poseText(k.pose) : 'none (reads 0)', !E && src === 'pose']);
   if (tf && tf.seatYaw !== undefined) rows.push(['seat yaw in the fixture frame: south 180', '+' + fixed(tf.seatYaw - 180, 0), false]);
-  if (ex.effWay === 'item') rows.push(['item way: the kind pose yaw is not used by the game', '', false]);
+  if (ex.effWay === 'item') rows.push(['item way: the kind pose angles are not used by the game (only its scale)', '', false]);
+  if (ex.effWay === 'block') rows.push([E ? 'block way with an entry: shown as a model at the entry\'s numbers' : 'block way: the real block in its cell', '', false]);
   return rows.map(([a, b, win]) => `<div class="${win ? 'win' : ''}"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('');
 }
 const poseText = p => (p ? ['pitch', 'yaw', 'roll', 'scale'].filter(k => p[k]).map(k => `${k} ${p[k]}`).join(' ') || 'all 0' : 'none');

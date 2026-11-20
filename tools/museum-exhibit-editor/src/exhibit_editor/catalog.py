@@ -214,8 +214,24 @@ class Catalog:
                 shared = [o.get("id") for o in room.get("habitats") or []
                           if isinstance(o, dict) and o is not h and (o.get("tag") or o.get("id")) == tag]
                 # habitats sharing a tag share one resident list; which pool each fish lands in is Java-only
+                info = []
+                critters = self._critter_models()
+                for i in residents:
+                    if i not in item_cache:
+                        item_cache[i] = self.assets.resolve_item(i, lang, by_item[i].get("nameLangKey"))
+                    res = item_cache[i]
+                    info.append({"itemId": i, "name": self.assets.name_of(i, lang, by_item[i].get("nameLangKey")),
+                                 "icon": res["icon"] if res else None, "creature": by_item[i].get("creature"),
+                                 "specimenModel": by_item[i].get("specimenModel"),
+                                 # ShowHabitat.roleFor: Fish_<Model>_Item, else the critter catalogue's role (= model)
+                                 "model": (i[len("Fish_"):-len("_Item")] if i.startswith("Fish_") and i.endswith("_Item")
+                                           and len(i) > len("Fish__Item") else critters.get(i))})
                 habitats.append({"room": rid, "id": h.get("id"), "tag": tag, "capacity": h.get("capacity"),
-                                 "residents": residents, "sharedWith": shared})
+                                 "residents": residents, "sharedWith": shared, "residentInfo": info,
+                                 "mode": h.get("mode"), "boxes": h.get("boxes") or [], "use": h.get("use"),
+                                 "board": h.get("board"), "homes": h.get("homes") or {}})
+
+        exhibits.extend(self._spare_seats(dump_lines, exhibits, rooms, by_item, aliases, lang, item_cache))
 
         return {
             "posesRead": poses_read(self.resources),
@@ -227,6 +243,63 @@ class Catalog:
             "dump": None if dump is None else {k: v for k, v in dump.items() if k != "lines"} | {
                 "count": len(dump_lines)},
         }
+
+    def _critter_models(self) -> dict[str, str]:
+        """Critter item id -> its role id, which is the vanilla model id (Server/Aetherhaven/Critters/*.json)."""
+        out: dict[str, str] = {}
+        d = self.resources / "Server" / "Aetherhaven" / "Critters"
+        for p in sorted(d.glob("*.json")) if d.is_dir() else []:
+            try:
+                data, _ = _read_json(p)
+            except (OSError, ValueError):
+                continue
+            for c in (data.get("critters") or []) if isinstance(data, dict) else []:
+                if isinstance(c, dict) and isinstance(c.get("itemId"), str) and isinstance(c.get("roleId"), str):
+                    out.setdefault(c["itemId"], c["roleId"])
+        return out
+
+    def _spare_seats(self, dump_lines: dict, exhibits: list, rooms: list, by_item: dict, aliases: dict,
+                     lang: dict, item_cache: dict) -> list[dict]:
+        """Exhibits a seat dump places on seats no slot line names (design 5.4): the spare seats, which the planner
+        fills in Java only (an annex copy like `core_receiving_room#1/crate_01#0`). Their mount is the base room's
+        mount of that name; habitat lines are not exhibits of a mount and are left to the habitat rows."""
+        known = {e["id"] for e in exhibits}
+        by_room = {r["id"]: r for r in rooms}
+        out = []
+        for ex_id, d in sorted(dump_lines.items()):
+            if ex_id in known or d.get("way") == "habitat" or "/" not in ex_id or "#" not in ex_id:
+                continue
+            room_id, rest = ex_id.split("/", 1)
+            mname, _, seat_s = rest.rpartition("#")
+            base = by_room.get(room_id.split("#", 1)[0])
+            line = None
+            for n, s in enumerate((base or {}).get("slots") or []):
+                if isinstance(s, dict) and (s.get("mount") or f"slot{n}") == mname:
+                    line = s
+                    break
+            item = d.get("item")
+            if not isinstance(item, str) or not item:
+                continue
+            rec = by_item.get(item) or by_item.get(aliases.get(item, ""), None) or {}
+            if item not in item_cache:
+                item_cache[item] = self.assets.resolve_item(item, lang, rec.get("nameLangKey"))
+            res = item_cache[item]
+            cell = (line or {}).get("cell") if isinstance((line or {}).get("cell"), list) else [0, 0, 0]
+            out.append({
+                "id": ex_id, "room": room_id, "mount": mname, "seat": int(seat_s) if seat_s.isdigit() else 0,
+                "kind": (line or {}).get("kind") or d.get("kind") or "plinth",
+                "facing": (line or {}).get("facing") or "south", "cell": [int(_num(c) // 1) for c in cell[:3]],
+                "itemId": item,
+                "name": (self.assets.name_of(item, lang, rec.get("nameLangKey")) if rec else (res["name"] if res else item)),
+                "icon": res["icon"] if res else None, "family": family_of(item), "way": d.get("way") or "item",
+                "slot": {"scale": 0.0, "turn": 0.0, "lift": 0.0},
+                "exhibit": {"scale": _num(rec.get("scale")), "seatOffset": rec.get("seatOffset"),
+                            "yawOffset": _num(rec.get("yawOffset"))},
+                "dump": d, "showBlock": rec.get("showBlock"), "specimenModel": rec.get("specimenModel"),
+                "figurePose": None, "figurePoseComplete": None, "kindWay": d.get("way"), "known": bool(rec),
+                "spare": True, "spareMountFound": line is not None,
+            })
+        return out
 
     # ------------------------------------------------------------ Level 2 files
 

@@ -113,7 +113,19 @@ public final class MuseumPosesCheck {
 
     /** The way this server really shows a seat's own exhibit (DisplayService.wayOf without a record: no alias). */
     @Nonnull
-    static String trueWay(@Nonnull MuseumSeat seat) {
+    static String trueWay(@Nonnull MuseumSeat seat, @Nullable String kind) {
+        String way = blockOrOwnWay(seat);
+        // m2-game2: a block seat with a Level 2 entry stands as an item display (MuseumDisplayService.wayOf).
+        return MuseumShows.BLOCK.equals(way) && MuseumPoses.entry(kind, seat.itemId()) != null ? MuseumShows.ITEM : way;
+    }
+
+    /** m2-game2: whether a seat that would stand as a block is shown as an item display because of its Level 2 entry. */
+    static boolean fromBlock(@Nonnull MuseumSeat seat, @Nullable String kind) {
+        return seat.itemId() != null && MuseumPoses.entry(kind, seat.itemId()) != null && MuseumShows.BLOCK.equals(blockOrOwnWay(seat));
+    }
+
+    @Nonnull
+    private static String blockOrOwnWay(@Nonnull MuseumSeat seat) {
         String show = seat.show();
         if (seat.itemId() == null || !(MuseumShows.POSED.equals(show) || MuseumShows.BLOCK.equals(show))) {
             return show;
@@ -155,7 +167,8 @@ public final class MuseumPosesCheck {
 
     private static SeatLine line(MuseumPlanGenerator.Plan plan, String id, String kind, @Nullable MuseumMount mount, @Nullable MuseumSeat first,
                                  MuseumSeat seat) {
-        String way = trueWay(seat);
+        String way = trueWay(seat, mount == null ? null : mount.kind());
+        boolean fromBlock = mount != null && fromBlock(seat, mount.kind());
         MuseumPlanGenerator.Room room = plan.room(seat.roomId());
         int[] origin = room == null ? new int[] {0, 0, 0} : new int[] {room.originX(), room.originY(), room.originZ()};
         int turn = room == null ? 0 : room.rotation();
@@ -166,8 +179,11 @@ public final class MuseumPosesCheck {
         boolean level2 = false;
         switch (way) {
             case MuseumShows.ITEM -> {
-                rot = new double[] {0, MuseumDisplayService.yawOf(plan, seat, itemId, false), 0};
-                scale = (double) MuseumDisplayService.scaleOf(plan, seat, itemId);
+                // m2-game2: the item way sends the Level 2 entry's pitch and roll (0 without one); a block seat shown
+                // as an item prints its data scale (the entry's, else 1) before the block factor.
+                float[] tilt = MuseumDisplayService.itemTiltOf(plan, seat);
+                rot = new double[] {tilt[0], MuseumDisplayService.yawOf(plan, seat, itemId, false), tilt[1]};
+                scale = (double) MuseumDisplayService.itemScaleOf(plan, seat, itemId, fromBlock);
                 level2 = MuseumPoses.entry(kind, itemId) != null;
             }
             case MuseumShows.POSED -> {
@@ -178,7 +194,8 @@ public final class MuseumPosesCheck {
             }
             case MuseumShows.SPECIMEN -> {
                 float[] yawScale = ShowSpecimen.yawScaleOf(plan, seat);
-                rot = new double[] {0, yawScale[0], 0};
+                float[] tilt = ShowSpecimen.tiltOf(plan, seat);
+                rot = new double[] {tilt[0], yawScale[0], tilt[1]};
                 scale = (double) yawScale[1];
                 level2 = MuseumPoses.entry(kind, itemId) != null;
             }
@@ -190,7 +207,7 @@ public final class MuseumPosesCheck {
                 level2 = MuseumPoses.entry(kind, lead.itemId()) != null;
             }
             case MuseumShows.BLOCK -> {
-                int[] cell = ShowBlock.cellOf(seat);
+                int[] cell = ShowBlock.cellOf(plan, seat);
                 pos = new double[] {cell[0], cell[1], cell[2]};
             }
             case MuseumShows.STAGE -> {
@@ -336,9 +353,16 @@ public final class MuseumPosesCheck {
         double eScale = e == null ? 0 : e.scale();
         return switch (way) {
             case MuseumShows.ITEM -> {
+                if (fromBlock(seat, mount.kind())) {
+                    // m2-game2: a block seat with an entry, sized so that scale 1 is its placed block.
+                    double data = eScale > 0 ? eScale : 1;
+                    Item shownAs = Item.getAssetMap().getAsset(MuseumDisplayService.displayItemOf(seat, seat.itemId()));
+                    double sent = shownAs == null ? data : MuseumDisplayService.blockSize(shownAs, (float) data);
+                    yield new Expected(x, y, z, e.pitch(), seatYaw + e.yaw(), e.roll(), sent, true);
+                }
                 double data = pick(slot, eScale, exScale, fam.scale());
                 double sent = item == null ? data : MuseumDisplayService.sizeFor(item, (float) data);
-                yield new Expected(x, y, z, 0, seatYaw + (e == null ? 0 : e.yaw()), 0, sent, e != null);
+                yield new Expected(x, y, z, e == null ? 0 : e.pitch(), seatYaw + (e == null ? 0 : e.yaw()), e == null ? 0 : e.roll(), sent, e != null);
             }
             case MuseumShows.POSED -> {
                 MuseumFixtureKind.Pose a = e != null ? e.pose() : fam;
@@ -349,7 +373,9 @@ public final class MuseumPosesCheck {
             case MuseumShows.SPECIMEN -> {
                 MuseumFixtureKind.Pose own = kind.pose();
                 double yaw = seatYaw + (e != null ? e.yaw() : own == null ? 0 : own.yaw());
-                yield new Expected(x, y, z, 0, yaw, 0, pick(slot, eScale, exScale, own == null ? 0 : own.scale()), e != null);
+                double pitch = e != null ? e.pitch() : own == null ? 0 : own.pitch();
+                double roll = e != null ? e.roll() : own == null ? 0 : own.roll();
+                yield new Expected(x, y, z, pitch, yaw, roll, pick(slot, eScale, exScale, own == null ? 0 : own.scale()), e != null);
             }
             default -> null;
         };
@@ -521,14 +547,15 @@ public final class MuseumPosesCheck {
                 if (seat.itemId() == null || !shown.contains(seat.key())) {
                     continue;
                 }
-                String way = trueWay(seat);
+                String way = trueWay(seat, mount.kind());
                 Expected want = expected(mount, seat, way);
                 if (want == null) {
                     continue;
                 }
                 String id = seat.roomId() + "/" + mount.id() + "#" + seat.seat();
                 Seen seen = MuseumShows.SPECIMEN.equals(way) ? stillNear(interior, want.x(), want.y(), want.z())
-                    : displayNear(interior, seat.itemId(), want.x(), want.y(), want.z());
+                    : displayNear(interior, fromBlock(seat, mount.kind()) ? MuseumDisplayService.displayItemOf(seat, seat.itemId()) : seat.itemId(),
+                        want.x(), want.y(), want.z());
                 checked++;
                 String bad = differs(want, seen);
                 if (bad != null) {
@@ -623,7 +650,7 @@ public final class MuseumPosesCheck {
     static String[] shownOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull Set<String> shown, @Nonnull String way) {
         for (MuseumMount mount : plan.mounts()) {
             for (MuseumSeat seat : mount.seats()) {
-                if (seat.itemId() != null && shown.contains(seat.key()) && way.equals(trueWay(seat))) {
+                if (seat.itemId() != null && shown.contains(seat.key()) && way.equals(trueWay(seat, mount.kind()))) {
                     // A figure's entry is keyed on its first seat's item (DESIGN 4.4).
                     String keyItem = MuseumShows.FIGURE.equals(way) ? mount.seats().get(0).itemId() : seat.itemId();
                     return keyItem == null ? null : new String[] {mount.kind(), keyItem};
@@ -631,6 +658,23 @@ public final class MuseumPosesCheck {
             }
         }
         return null;
+    }
+
+    /**
+     * m2-game2: a shown block seat for the reload check, preferring one whose placed block is not its exhibit's own
+     * item (an ore shown as {@code Ore_Iron_Stone}), so the display is proved to carry the block's look.
+     */
+    @Nullable
+    static String[] shownBlockOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull Set<String> shown) {
+        for (MuseumMount mount : plan.mounts()) {
+            for (MuseumSeat seat : mount.seats()) {
+                if (seat.itemId() != null && shown.contains(seat.key()) && MuseumShows.BLOCK.equals(trueWay(seat, mount.kind()))
+                    && !seat.itemId().equals(MuseumDisplayService.displayItemOf(seat, seat.itemId()))) {
+                    return new String[] {mount.kind(), seat.itemId()};
+                }
+            }
+        }
+        return shownOf(plan, shown, MuseumShows.BLOCK);
     }
 
     private static String entryJson(String[] target, String offset, double pitch, double yaw, double roll, double scale) {
@@ -660,25 +704,73 @@ public final class MuseumPosesCheck {
                 String[] item = shownOf(plan, shown, MuseumShows.ITEM);
                 String[] specimen = shownOf(plan, shown, MuseumShows.SPECIMEN);
                 String[] figure = shownOf(plan, shown, MuseumShows.FIGURE);
-                if (posed == null || item == null || specimen == null || figure == null) {
-                    throw new IllegalStateException("setup: the slice town shows no posed, item, specimen or figure exhibit");
+                String[] block = shownBlockOf(plan, shown);
+                if (posed == null || item == null || specimen == null || figure == null || block == null) {
+                    throw new IllegalStateException("setup: the slice town shows no posed, item, specimen, figure or block exhibit");
                 }
-                return new String[][] {posed, item, specimen, figure};
+                return new String[][] {posed, item, specimen, figure, block};
             }, town.home()).thenCompose(targets -> {
+                // m2-game2: the item and specimen entries carry pitch and roll; a block seat gets an entry in A (a
+                // DOWNWARD offset, so its point falls below its block's cell) and B, and loses it in C: the real
+                // block must go and come back.
                 String a = "{\n  \"schema\": 1,\n  \"poses\": [\n" + entryJson(targets[0], "[0.0, 0.0625, 0.0]", 0, 30, 15, 0) + ",\n"
-                    + entryJson(targets[1], "[0.0, 0.0, 0.0]", 0, 45, 0, 1.5) + ",\n" + entryJson(targets[2], "[0.0, 0.0, 0.0]", 0, 60, 0, 0) + "\n  ]\n}\n";
+                    + entryJson(targets[1], "[0.0, 0.0, 0.0]", 12, 45, -8, 1.5) + ",\n" + entryJson(targets[2], "[0.0, 0.0, 0.0]", 20, 60, 5, 0) + ",\n"
+                    + entryJson(targets[4], "[0.0625, -0.25, 0.125]", 10, 30, -5, 0.5) + "\n  ]\n}\n";
                 String b = "{\n  \"schema\": 1,\n  \"poses\": [\n" + entryJson(targets[0], "[0.03125, 0.125, -0.03125]", 10, 120, -20, 1.25) + ",\n"
                     + entryJson(targets[1], "[0.0, 0.05, 0.0]", 0, 90, 0, 0.75) + ",\n"
-                    + entryJson(targets[3], "[0.0625, 0.0, -0.0625]", 0, 45, 0, 0) + "\n  ]\n}\n";
+                    + entryJson(targets[3], "[0.0625, 0.0, -0.0625]", 0, 45, 0, 0) + ",\n"
+                    + entryJson(targets[4], "[0.0, 0.0, 0.0]", 0, 0, 0, 0) + "\n  ]\n}\n";
                 String none = "{\n  \"schema\": 1,\n  \"poses\": []\n}\n";
-                return phase(town, file, a, "A (three entries)", 3, said)
-                    .thenCompose(x -> phase(town, file, b, "B (two changed entries, the specimen's removed, the figure's added)", 3, said))
-                    .thenCompose(x -> phase(town, file, none, "C (file emptied)", 0, said));
+                return phase(town, file, a, "A (four entries)", 4, said)
+                    .thenCompose(x -> blockPhase(town, targets[4], true, "A", said))
+                    .thenCompose(x -> phase(town, file, b, "B (three changed entries, the specimen's removed, the figure's added)", 4, said))
+                    .thenCompose(x -> blockPhase(town, targets[4], true, "B", said))
+                    .thenCompose(x -> phase(town, file, none, "C (file emptied)", 0, said))
+                    .thenCompose(x -> blockPhase(town, targets[4], false, "C", said));
             })).orTimeout(150, TimeUnit.SECONDS).handle((ignored, error) -> {
                 say(ctx, error == null ? RELOAD_LINE + "PASS. " + String.join(" | ", said) : RELOAD_LINE + "FAIL at " + root(error).getMessage() + " after "
                     + String.join(" | ", said));
                 return null;
             });
+        }
+
+        /**
+         * m2-game2: after a phase, the block seat {@code target}: with an entry its real block's cell (worked out
+         * without the offset) is empty and a display of the item stands at the moved point; without one the block
+         * stands in its cell and no display of the item is within a block of it.
+         */
+        private static CompletableFuture<Void> blockPhase(Town town, String[] target, boolean entry, String name, List<String> said) {
+            return CompletableFuture.supplyAsync(() -> {
+                MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.current();
+                for (MuseumMount mount : plan.mounts()) {
+                    if (!mount.kind().equals(target[0])) {
+                        continue;
+                    }
+                    for (MuseumSeat seat : mount.seats()) {
+                        if (!target[1].equals(seat.itemId())) {
+                            continue;
+                        }
+                        int[] cell = ShowBlock.cellOf(plan, seat);
+                        var type = com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.blockType(town.interior(), cell[0], cell[1], cell[2]);
+                        String held = type == null ? "unloaded" : type.getId();
+                        String block = MuseumDisplayService.blockOf(seat.wingId(), seat.itemId(), seat.itemId());
+                        String shownAs = MuseumDisplayService.displayItemOf(seat, seat.itemId());
+                        Seen display = displayNear(town.interior(), shownAs, seat.x(), seat.y(), seat.z());
+                        Seen nearCell = displayNear(town.interior(), shownAs, cell[0] + 0.5, cell[1], cell[2] + 0.5);
+                        String fact = String.format(Locale.ROOT, "block seat %s/%s#%d cell %d,%d,%d holds %s, display %s", seat.roomId(), mount.id(),
+                            seat.seat(), cell[0], cell[1], cell[2], held, display == null ? "none" : describe(seat.itemId(), display));
+                        boolean air = "Empty".equals(held) || com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType.EMPTY.getId().equals(held);
+                        if (entry && (!air || display == null)) {
+                            throw new IllegalStateException(name + " block: with an entry the cell must be empty and a display stand: " + fact);
+                        }
+                        if (!entry && (block == null || !block.equals(held) || nearCell != null)) {
+                            throw new IllegalStateException(name + " block: without an entry the block must stand and no display: " + fact);
+                        }
+                        return name + " " + fact;
+                    }
+                }
+                throw new IllegalStateException(name + " block: no seat of " + target[0] + " / " + target[1] + " in the plan");
+            }, town.interior()).thenAccept(said::add);
         }
 
         private static CompletableFuture<Void> phase(Town town, Path file, String text, String name, int entries, List<String> said) {

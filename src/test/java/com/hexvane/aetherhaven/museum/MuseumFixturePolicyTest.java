@@ -318,7 +318,7 @@ class MuseumFixturePolicyTest {
         }
         assertEquals(MuseumFixturePolicy.fossilBlock(1), fossil.piece().blocks().get(0));
         MuseumFixturePolicy.ReadPiece count = byId.get("core_count");
-        f.museumTotal = 285;
+        f.museumTotal = 284;
         f.museumShown = 100;
         assertEquals(3, stageOf(count, "rotunda", null, f), "0.35 is the Count's third step, as the letters expect");
         assertTrue(byId.get("core_banners").scans() && !byId.get("core_banners").piece().sticky());

@@ -286,7 +286,9 @@ class Assets:
         ms = bt.get("CustomModelScale")
         faces = None
         textures = bt.get("Textures")
-        if model is None and isinstance(textures, list) and textures and isinstance(textures[0], dict):
+        # A cube block has faces; so does a CubeWithModel block (an ore: the stone cube under the ore model).
+        cube_too = model is None or bt.get("DrawType") == "CubeWithModel"
+        if cube_too and isinstance(textures, list) and textures and isinstance(textures[0], dict):
             t = textures[0]
             f = {k: None for k in FACE_KEYS}
             spec = [("All", FACE_KEYS), ("Sides", ("north", "south", "east", "west")),
@@ -316,7 +318,8 @@ class Assets:
         bt = d.get("BlockType") if isinstance(d.get("BlockType"), dict) else {}
         b = self._block_of(bt)
         return {"id": block_item_id, "model": b["model"], "texture": b["texture"], "modelScale": b["modelScale"],
-                "variantRotation": b["variantRotation"], "cube": b["cube"], "faces": b["faces"], "parents": parents,
+                "variantRotation": b["variantRotation"], "cube": b["cube"], "faces": b["faces"],
+                "drawType": b["drawType"], "parents": parents,
                 "file": path}
 
     def resolve_model(self, model_id: str) -> dict | None:

@@ -42,6 +42,20 @@ public final class ShowBlock implements MuseumShow {
         return new int[] {(int) Math.floor(seat.x()), (int) Math.floor(seat.y()), (int) Math.floor(seat.z())};
     }
 
+    /**
+     * m2-game2: the cell a seat's real block stands in, without the Level 2 offset the plan may have added to its
+     * point (an entry shows the seat as an item display at the moved point; the block it replaces stood here).
+     */
+    @Nonnull
+    public static int[] cellOf(@Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
+        double[] shift = com.hexvane.aetherhaven.museum.MuseumPlanGenerator.level2Shift(plan, seat);
+        if (shift[0] == 0 && shift[1] == 0 && shift[2] == 0) {
+            return cellOf(seat);
+        }
+        // The un-shifted point is a whole number on most block seats (up = 1.0): a float residue must not drop it a cell.
+        return new int[] {(int) Math.floor(seat.x() - shift[0] + 1e-6), (int) Math.floor(seat.y() - shift[1] + 1e-6), (int) Math.floor(seat.z() - shift[2] + 1e-6)};
+    }
+
     @Nullable
     private static String blockAt(World world, int[] cell) {
         BlockType type = ChunkSectionBlockUtil.blockType(world, cell[0], cell[1], cell[2]);
@@ -121,7 +135,7 @@ public final class ShowBlock implements MuseumShow {
         Set<Long> wantedCells = new HashSet<>();
         for (MuseumSeat seat : context.plan().seats()) {
             if (mine(seat) && context.shown(seat) && MuseumShows.BLOCK.equals(MuseumDisplayService.wayOf(context, seat))) {
-                wantedCells.add(keyOf(cellOf(seat)));
+                wantedCells.add(keyOf(cellOf(context.plan(), seat)));
             }
         }
         for (MuseumSeat seat : context.plan().seats()) {
@@ -144,7 +158,7 @@ public final class ShowBlock implements MuseumShow {
             if (block == null && !blockSeat) {
                 continue;
             }
-            int[] cell = cellOf(seat);
+            int[] cell = cellOf(context.plan(), seat);
             String now = blockAt(world, cell);
             if (now == null) {
                 continue; // the section is not in memory: nothing can be read or written here now
@@ -210,7 +224,7 @@ public final class ShowBlock implements MuseumShow {
             }
             String itemId = MuseumDisplayService.shownItemId(context, seat);
             String block = itemId == null ? null : MuseumDisplayService.blockOf(seat.wingId(), seat.itemId(), itemId);
-            if (block != null && block.equals(blockAt(context.interior(), cellOf(seat)))) {
+            if (block != null && block.equals(blockAt(context.interior(), cellOf(context.plan(), seat)))) {
                 count++;
             }
         }

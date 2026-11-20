@@ -518,7 +518,7 @@ class MuseumPlanGeneratorTest {
         for (MuseumWing wing : wings) {
             total += wing.exhibits().size();
         }
-        assertEquals(285, total, all);
+        assertEquals(284, total, all);
         assertEquals(14, wings.size());
     }
 
@@ -566,9 +566,9 @@ class MuseumPlanGeneratorTest {
             assertFalse(line.contains("refused") || line.contains("dropped") || line.contains("left out"), line);
         }
         assertEquals(16, plan.rooms().size(), String.valueOf(plan.refusals()));
-        assertEquals(193, plan.mounts().size());
+        assertEquals(192, plan.mounts().size());
         long seated = plan.seats().stream().filter(seat -> seat.itemId() != null).count();
-        assertEquals(285, seated);
+        assertEquals(284, seated);
         assertEquals(List.of(), plan.inStorage());
     }
 
