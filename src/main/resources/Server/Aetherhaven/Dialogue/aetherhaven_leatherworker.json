@@ -108,6 +108,17 @@
           "whenFalse": "hide"
         },
         {
+          "text": "aetherhaven_tutors.ask.leatherworker",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_leatherworker"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_leatherworker.bye",
           "next": null
         }

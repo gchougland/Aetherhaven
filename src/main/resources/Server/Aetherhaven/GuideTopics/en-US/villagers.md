@@ -11,6 +11,7 @@ sub-topics:
   - villager_priestess
   - villager_farmer
   - villager_rancher
+  - villager_stablemaster
   - villager_miner
   - villager_logger
   - villager_guild_master
@@ -28,6 +29,7 @@ sub-topics:
   - villager_monster_hunter
   - villager_crafter
   - villager_leatherworker
+  - villager_curator
 ---
 
 ![Villagers hub art](wiki/villagers_hub.png)

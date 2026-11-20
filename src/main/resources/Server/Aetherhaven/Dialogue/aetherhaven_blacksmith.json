@@ -210,6 +210,17 @@
           "next": "garren_quest_shop"
         },
         {
+          "text": "aetherhaven_tutors.ask.blacksmith",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_blacksmith"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_blacksmith.aetherhaven.dialogue.aetherhaven_blacksmith.root.c9",
           "next": null
         }

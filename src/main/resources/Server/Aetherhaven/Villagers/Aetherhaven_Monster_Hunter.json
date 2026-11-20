@@ -96,6 +96,9 @@
     "Ingredient_Fabric_Scrap_Silk",
     "Ingredient_Bolt_Silk"
   ],
+  "wintertideGifts": [
+    { "itemId": "Weapon_Daggers_Fang_Doomed", "count": 1 }
+  ],
   "reputationMilestones": [
     {
       "rewardId": "rep_monster_hunter_25",

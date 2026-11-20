@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "q_stablemaster",
+  "category": "town",
+  "grantPlotTokenConstructionId": "plot_stables",
+  "title": "Room to Run",
+  "description": "Build Wren Hartwell a stable with a paddock.",
+  "prerequisites": {
+    "completedQuestIds": [],
+    "anyCompletedQuestIds": []
+  },
+  "objectives": [
+    {
+      "id": "token",
+      "kind": "plot_token_received",
+      "text": "Collect the stables plot token from Wren.",
+      "textLangKey": "aetherhaven_stablemaster.quest.objective.token"
+    },
+    {
+      "id": "build",
+      "kind": "construction_built",
+      "constructionId": "plot_stables",
+      "text": "Build the stables.",
+      "textLangKey": "aetherhaven_stablemaster.quest.objective.build"
+    },
+    {
+      "id": "talk",
+      "kind": "dialogue_turn_in",
+      "text": "Return to Wren.",
+      "textLangKey": "aetherhaven_stablemaster.quest.objective.talk"
+    }
+  ],
+  "rewards": [
+    {
+      "kind": "reputation",
+      "npcRoleId": "Aetherhaven_Stablemaster",
+      "amount": 14,
+      "grantTo": "quest_beneficiary_npc"
+    },
+    {
+      "kind": "item",
+      "itemId": "Aetherhaven_Gold_Coin",
+      "count": 14,
+      "grantTo": "player"
+    }
+  ],
+  "lifecycle": {
+    "onStart": [
+      {
+        "effect": "lock_inn_visitor_for_npc",
+        "params": {}
+      }
+    ],
+    "onComplete": [
+      {
+        "effect": "clear_inn_visitor_locks",
+        "params": {}
+      }
+    ],
+    "onAbandon": [
+      {
+        "effect": "clear_inn_visitor_locks",
+        "params": {}
+      }
+    ]
+  },
+  "repeat": {
+    "mode": "none"
+  },
+  "titleLangKey": "aetherhaven_stablemaster.quest.title",
+  "descriptionLangKey": "aetherhaven_stablemaster.quest.description"
+}

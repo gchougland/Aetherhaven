@@ -1,0 +1,158 @@
+{
+  "version": 8,
+  "blockIdVersion": 11,
+  "anchorX": 0,
+  "anchorY": 0,
+  "anchorZ": 0,
+  "blocks": [
+    {
+      "x": -1,
+      "y": 0,
+      "z": -1,
+      "name": "Wood_Softwood_Fence"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": -1,
+      "name": "Furniture_Village_Stool",
+      "support": 15
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": -1,
+      "name": "Wood_Softwood_Fence"
+    },
+    {
+      "x": -1,
+      "y": 0,
+      "z": 0,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": -1,
+      "y": 1,
+      "z": -1,
+      "name": "Wood_Softwood_Fence"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": -1,
+      "name": "Wood_Softwood_Fence"
+    },
+    {
+      "x": -1,
+      "y": 1,
+      "z": 0,
+      "name": "Halloween_Basket_Straw",
+      "support": 15
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "name": "Furniture_Village_Pot",
+      "support": 15
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 0,
+      "name": "Furniture_Village_Crate"
+    },
+    {
+      "x": -1,
+      "y": 2,
+      "z": -1,
+      "name": "Wood_Softwood_Fence"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": -1,
+      "name": "Wood_Softwood_Fence"
+    },
+    {
+      "x": -1,
+      "y": 2,
+      "z": 0,
+      "name": "Wood_Softwood_Fence"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 0,
+      "name": "Wood_Softwood_Fence"
+    },
+    {
+      "x": -1,
+      "y": 2,
+      "z": 1,
+      "name": "Cloth_Block_Wool_Red_Stairs"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 1,
+      "name": "Cloth_Block_Wool_White_Stairs"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 1,
+      "name": "Cloth_Block_Wool_Red_Stairs"
+    },
+    {
+      "x": -1,
+      "y": 3,
+      "z": -1,
+      "name": "Cloth_Block_Wool_Red_Half"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": -1,
+      "name": "Cloth_Block_Wool_White_Half"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": -1,
+      "name": "Cloth_Block_Wool_Red_Half"
+    },
+    {
+      "x": -1,
+      "y": 3,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red_Half"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "name": "Cloth_Block_Wool_White_Half"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "name": "Cloth_Block_Wool_Red_Half"
+    }
+  ],
+  "entities": [],
+  "fluids": []
+}

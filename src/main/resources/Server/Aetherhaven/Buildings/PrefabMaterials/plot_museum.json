@@ -1,0 +1,106 @@
+{
+  "constructionId": "plot_museum",
+  "prefabPath": "Museum.prefab.json",
+  "materials": [
+    {
+      "itemId": "Wood_Darkwood_Roof",
+      "count": 204
+    },
+    {
+      "itemId": "Wood_Beech_Trunk",
+      "count": 120
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 99
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 79
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 77
+    },
+    {
+      "itemId": "Furniture_Village_Window",
+      "count": 65
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 44
+    },
+    {
+      "itemId": "Wood_Darkwood_Planks",
+      "count": 39
+    },
+    {
+      "itemId": "Ingredient_Bone_Fragment",
+      "count": 32
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 30
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Smooth",
+      "count": 23
+    },
+    {
+      "itemId": "Wood_Darkwood_Roof_Flat",
+      "count": 17
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Smooth",
+      "count": 13
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 10
+    },
+    {
+      "itemId": "Rock_Marble_Brick",
+      "count": 10
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 8
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Mossy",
+      "count": 7
+    },
+    {
+      "itemId": "Cloth_Block_Wool_Red",
+      "count": 4
+    },
+    {
+      "itemId": "Soil_Clay",
+      "count": 2
+    },
+    {
+      "itemId": "Furniture_Crude_Candle",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 1
+    },
+    {
+      "itemId": "Rock_Crystal_Blue_Block",
+      "count": 1
+    },
+    {
+      "itemId": "Rock_Crystal_Green_Block",
+      "count": 1
+    },
+    {
+      "itemId": "Rock_Crystal_Pink_Block",
+      "count": 1
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Decorative",
+      "count": 1
+    }
+  ]
+}

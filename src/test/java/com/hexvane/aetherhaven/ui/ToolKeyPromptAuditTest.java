@@ -83,6 +83,15 @@ class ToolKeyPromptAuditTest {
         t.put("Aetherhaven_Rts_Select_Archer", new Tool(ToolKeyPrompts.RTS_SELECT, noSecondary));
         t.put("Aetherhaven_Rts_Select_Mage", new Tool(ToolKeyPrompts.RTS_SELECT, noSecondary));
         t.put("Aetherhaven_Rts_Exit", new Tool(ToolKeyPrompts.RTS_EXIT));
+        t.put("Aetherhaven_Critter_Net", new Tool(ToolKeyPrompts.CRITTER_NET));
+        for (String critter : ToolKeyPrompts.CRITTER_ITEMS) {
+            t.put(critter, new Tool(ToolKeyPrompts.CRITTER));
+        }
+        t.put("Aetherhaven_Charter_Ring", new Tool(ToolKeyPrompts.CHARTER_RING));
+        t.put("Aetherhaven_Strongbox_Wooden", new Tool(ToolKeyPrompts.STRONGBOX));
+        t.put("Aetherhaven_Strongbox_Iron", new Tool(ToolKeyPrompts.STRONGBOX));
+        t.put("Aetherhaven_Strongbox_Gilded", new Tool(ToolKeyPrompts.STRONGBOX));
+        t.put("Aetherhaven_Bridge_Builder", new Tool(ToolKeyPrompts.BRIDGE_BUILDER));
         return t;
     }
 

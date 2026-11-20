@@ -1,0 +1,17 @@
+{
+    "id":  "rep_farmer_25",
+    "sender":  "Aetherhaven_Farmer",
+    "subjectLangKey":  "aetherhaven_mail.letter.rep_farmer_25.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.rep_farmer_25.body",
+    "items":  [
+                  {
+                      "itemId":  "Plant_Seeds_Wheat",
+                      "count":  10
+                  }
+              ],
+    "trigger":  {
+                    "type":  "reputation",
+                    "villager":  "Aetherhaven_Farmer",
+                    "reputation":  25
+                }
+}

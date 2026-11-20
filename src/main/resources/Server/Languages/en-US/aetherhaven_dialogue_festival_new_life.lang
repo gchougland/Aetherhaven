@@ -27,6 +27,8 @@ aetherhaven.dialogue.festival.new_life.greeting.florist.1=Save me a few seeds, w
 aetherhaven.dialogue.festival.new_life.greeting.furniture_merchant.0=Spring growth looks fine next to a well placed prop.
 aetherhaven.dialogue.festival.new_life.greeting.furniture_merchant.1=Fresh season, fresh shelves. That is the idea.
 
+aetherhaven.dialogue.festival.new_life.greeting.stablemaster.0=New Life is foaling season to me. Best time of the year, and the least sleep.
+aetherhaven.dialogue.festival.new_life.greeting.stablemaster.1=Everything is green again and the horses can smell it. Try keeping them in today.
 aetherhaven.dialogue.festival.new_life.greeting.rancher.0=Animals are settled, so I get the afternoon. The herd can hear the cheering from here.
 aetherhaven.dialogue.festival.new_life.greeting.rancher.1=Fresh greens after today means happy pastures all spring.
 
@@ -56,3 +58,35 @@ aetherhaven.dialogue.festival.new_life.greeting.guard.1=Watch your footing in th
 
 aetherhaven.dialogue.festival.new_life.greeting.default.0=New Life today. Throw some life essence at the Springheart Lettuce and stay for the seeds.
 aetherhaven.dialogue.festival.new_life.greeting.default.1=The whole town is at the square. Come and see how big the Springheart Lettuce gets.
+
+# Newer townsfolk at the New Life festival
+
+aetherhaven.dialogue.festival.new_life.greeting.alchemist.0=Life essence and a giant lettuce. I have so many notes and no answers.
+aetherhaven.dialogue.festival.new_life.greeting.alchemist.1=When the seeds scatter, save me one. I want to study it under good light.
+
+aetherhaven.dialogue.festival.new_life.greeting.clown.0=We feed a lettuce until it explodes. And people say my act is strange.
+aetherhaven.dialogue.festival.new_life.greeting.clown.1=Spring is here, everyone is cheerful. I am cheerful too. On the inside.
+
+aetherhaven.dialogue.festival.new_life.greeting.crafter.0=Spring is the time to mend things. I will fix a few garden tools after the festival.
+aetherhaven.dialogue.festival.new_life.greeting.crafter.1=That lettuce grows faster than I can build a shed. I am impressed.
+
+aetherhaven.dialogue.festival.new_life.greeting.doctor.0=A new spring, a fresh start. It is a good day to take care of yourself.
+aetherhaven.dialogue.festival.new_life.greeting.doctor.1=Fresh greens are good for everyone, even when they are this big.
+
+aetherhaven.dialogue.festival.new_life.greeting.druid.0=New Life is the most important day of the year for a gardener. Plant those seeds well.
+aetherhaven.dialogue.festival.new_life.greeting.druid.1=Feed the Springheart Lettuce and listen. You can almost hear it growing.
+
+aetherhaven.dialogue.festival.new_life.greeting.halloween.0=Spring is not my season, but a giant lettuce is almost as good as a giant pumpkin.
+aetherhaven.dialogue.festival.new_life.greeting.halloween.1=I will plant my seeds in a shady corner. Old habits.
+
+aetherhaven.dialogue.festival.new_life.greeting.leatherworker.0=Spring means new hides and new orders. Today, I rest and watch the lettuce.
+aetherhaven.dialogue.festival.new_life.greeting.leatherworker.1=Save a seed for me. Nothing useful goes to waste.
+
+aetherhaven.dialogue.festival.new_life.greeting.monster_hunter.0=I have hunted many strange things. That lettuce might be the strangest.
+aetherhaven.dialogue.festival.new_life.greeting.monster_hunter.1=Spring wakes the wild creatures too. Enjoy today, and travel carefully tomorrow.
+
+aetherhaven.dialogue.festival.new_life.greeting.warehouse_manager.0=Seeds for everyone. I already made a list of who planted what.
+aetherhaven.dialogue.festival.new_life.greeting.warehouse_manager.1=A new year, a clean ledger. New Life always feels like a fresh page to me.
+
+aetherhaven.dialogue.festival.new_life.greeting.curator.0=I keep a leaf from every New Life. The collection is getting rather big.
+aetherhaven.dialogue.festival.new_life.greeting.curator.1=This festival is older than anyone remembers. I love days like that.

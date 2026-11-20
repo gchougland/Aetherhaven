@@ -1,0 +1,16 @@
+{
+  "id": "founders_bell",
+  "order": 20,
+  "nameLangKey": "aetherhaven_projects.projects.founders_bell.name",
+  "descriptionLangKey": "aetherhaven_projects.projects.founders_bell.description",
+  "perkLangKey": "aetherhaven_projects.projects.founders_bell.perk",
+  "iconItemId": "Ingredient_Bar_Copper",
+  "minimumTownLevel": 1,
+  "requirements": [
+    {"itemId": "Ingredient_Bar_Copper", "count": 20},
+    {"resourceTypeId": "Wood_All", "iconItemId": "Wood_Oak_Trunk", "labelLangKey": "aetherhaven_projects.need.anyLogs", "count":  20}
+  ],
+  "goldCoins": 50,
+  "perk": {"type": "tithe", "amount": 10},
+  "giftGoldCoins": 10
+}

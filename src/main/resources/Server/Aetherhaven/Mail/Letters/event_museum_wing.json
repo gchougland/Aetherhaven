@@ -1,0 +1,11 @@
+{
+    "id":  "event_museum_wing",
+    "sender":  "Aetherhaven_Elder_Lyren",
+    "subjectLangKey":  "aetherhaven_mail.letter.event_museum_wing.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.event_museum_wing.body",
+    "goldCoins":  15,
+    "trigger":  {
+                    "type":  "event",
+                    "event":  "museum.wingCompleted"
+                }
+}

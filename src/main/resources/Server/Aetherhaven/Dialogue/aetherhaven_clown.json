@@ -183,6 +183,17 @@
           "next": "pip_quest_tent"
         },
         {
+          "text": "aetherhaven_tutors.ask.clown",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_clown"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_clown.aetherhaven.dialogue.aetherhaven_clown.root.c_goodbye",
           "next": null
         }

@@ -108,6 +108,17 @@
           "whenFalse": "hide"
         },
         {
+          "text": "aetherhaven_tutors.ask.alchemist",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "mechanic_alchemy"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_alchemist.bye",
           "next": null
         }

@@ -58,6 +58,7 @@ public final class AetherhavenFeatureBootstrap {
         TICK_LISTENERS.clear();
         SHUTDOWN_HOOKS.clear();
         jewelryStarted = false;
+        CuriosityEvents.clear();
         // Host registries on the parent plugin (same classloader / lifecycle as core).
         JavaPlugin host = core;
 
@@ -117,6 +118,76 @@ public final class AetherhavenFeatureBootstrap {
             FestivalsBootstrap.register(core, host);
             registerTick(core, FestivalsBootstrap.createFestivalGameTimeListener(core));
         });
+        registerAlways(
+            core,
+            AetherhavenPluginIds.MUSEUM,
+            () -> com.hexvane.aetherhaven.museum.MuseumBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.museum.MuseumBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.ARCHAEOLOGY,
+            () -> com.hexvane.aetherhaven.archaeology.ArchaeologyBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.archaeology.ArchaeologyBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.CRITTERS,
+            () -> com.hexvane.aetherhaven.critters.CrittersBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.critters.CrittersBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.MAIL,
+            () -> com.hexvane.aetherhaven.mail.MailBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.mail.MailBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.LOCKPICKING,
+            () -> com.hexvane.aetherhaven.lockpick.LockpickBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.lockpick.LockpickBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.CHARTER_RING,
+            () -> com.hexvane.aetherhaven.charterring.CharterRingBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.charterring.CharterRingBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.DEEDED_LOTS,
+            () -> com.hexvane.aetherhaven.lots.LotsBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.lots.LotsBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.SAPLING_SHEARS,
+            () -> com.hexvane.aetherhaven.shears.ShearsBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.shears.ShearsBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.BRIDGE_BUILDER,
+            () -> com.hexvane.aetherhaven.bridge.BridgeBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.bridge.BridgeBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.NOTICE_BOARD,
+            () -> com.hexvane.aetherhaven.noticeboard.NoticeBoardBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.noticeboard.NoticeBoardBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.TOWN_PROJECTS,
+            () -> com.hexvane.aetherhaven.projects.TownProjectsBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.projects.TownProjectsBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.STABLES,
+            () -> com.hexvane.aetherhaven.stables.StablesBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.stables.StablesBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.FESTIVAL_TROPHIES,
+            () -> com.hexvane.aetherhaven.trophies.TrophiesBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.trophies.TrophiesBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.VILLAGER_TUTORS,
+            () -> com.hexvane.aetherhaven.tutors.TutorsBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.tutors.TutorsBootstrap.createGameTimeListener(core));
     }
 
     public static void startEnabled(@Nonnull AetherhavenPlugin core) {
@@ -155,6 +226,32 @@ public final class AetherhavenFeatureBootstrap {
         }
         SHUTDOWN_HOOKS.clear();
         jewelryStarted = false;
+    }
+
+    /**
+     * The 5.0 packs keep their items in the core asset pack, and an item that names an interaction type nobody
+     * registered fails to load. So these always register what their assets need. A pack switched off in the server's
+     * mod config gets no game-time listener and no data, and its own {@link AetherhavenFeatures#isLoaded} checks keep
+     * its pages and interactions idle.
+     */
+    private static void registerAlways(
+        @Nonnull AetherhavenPlugin core,
+        @Nonnull PluginIdentifier id,
+        @Nonnull Runnable enable,
+        @Nonnull java.util.function.Supplier<GameTimeTickListener> tick
+    ) {
+        try {
+            enable.run();
+            if (AetherhavenFeatures.isEnabledInServerConfig(id)) {
+                registerTick(core, tick.get());
+                LOGGER.atInfo().log("Registered feature pack %s", id);
+            } else {
+                LOGGER.atInfo().log("Feature pack %s is switched off: its items still load and it stays idle", id);
+            }
+        } catch (Exception | LinkageError e) {
+            // LinkageError too: a class of one pack that fails to initialise must not take the other packs down.
+            LOGGER.atSevere().withCause(e).log("Failed to register feature pack %s", id);
+        }
     }
 
     private static void register(@Nonnull PluginIdentifier id, @Nonnull Runnable enable) {

@@ -1,8 +1,15 @@
 package com.hexvane.aetherhaven.territory;
 
 import com.hexvane.aetherhaven.config.AetherhavenPluginConfig;
+import com.hexvane.aetherhaven.lots.LotAccessPolicy;
+import com.hexvane.aetherhaven.lots.LotsConstants;
+import com.hexvane.aetherhaven.lots.TownLots;
 import com.hexvane.aetherhaven.plotcreator.PlotCreatorSession;
 import com.hexvane.aetherhaven.plotcreator.PlotCreatorSessions;
+import com.hexvane.aetherhaven.plugin.AetherhavenFeatures;
+import com.hexvane.aetherhaven.plugin.AetherhavenPluginIds;
+import com.hexvane.aetherhaven.town.PlotFootprintRecord;
+import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.town.TownTerritoryBypassAccess;
@@ -143,6 +150,66 @@ public final class TownTerritoryGuard {
             case DOOR -> town.playerCanUseDoors(playerUuid);
             case OTHER -> town.playerCanBreakBlocks(playerUuid) || town.playerCanPlaceBlocks(playerUuid);
         };
+    }
+
+    /**
+     * Adds Deeded lots to a decision the town has already made: a refusal becomes a permission only for the holder of
+     * a lot, inside that lot's own box, outside every building plot. A permission is never taken away, and with the
+     * lots feature switched off the town's answer is returned untouched.
+     */
+    public static boolean allowsWithLots(
+        boolean townAllows, @Nonnull TownRecord town, @Nonnull UUID playerUuid, @Nonnull Vector3i pos
+    ) {
+        if (townAllows) {
+            return true;
+        }
+        if (town.peekLots() == null) {
+            return false;
+        }
+        return lotHolderMayEdit(
+            town, playerUuid, pos.x, pos.y, pos.z, AetherhavenFeatures.isLoaded(AetherhavenPluginIds.DEEDED_LOTS));
+    }
+
+    /**
+     * The lot half of {@link #allowsWithLots}, for a block the town itself has refused. Free of the running server so
+     * tests can call it on a real town record.
+     *
+     * @param lotsEnabled whether the Deeded lots feature is switched on; when it is off a lot opens nothing
+     */
+    public static boolean lotHolderMayEdit(
+        @Nonnull TownRecord town, @Nonnull UUID playerUuid, int x, int y, int z, boolean lotsEnabled
+    ) {
+        TownLots lots = town.peekLots();
+        if (!lotsEnabled || lots == null) {
+            return false;
+        }
+        return LotAccessPolicy.mayEdit(false, lots, playerUuid, x, y, z, columnInsideAnyPlot(town, x, z));
+    }
+
+    /**
+     * True when the column stands inside any building plot's footprint, whatever the plot's state or height, or next
+     * to the town's charter, which a lot never opens even if a manager drew one around it.
+     */
+    public static boolean columnInsideAnyPlot(@Nonnull TownRecord town, int x, int z) {
+        if (Math.abs(x - town.getCharterX()) <= 1 && Math.abs(z - town.getCharterZ()) <= 1) {
+            return true;
+        }
+        for (PlotInstance plot : town.getPlotInstances()) {
+            if (plot == null) {
+                continue;
+            }
+            PlotFootprintRecord fp = plot.toFootprint();
+            if (x >= fp.getMinX() && x <= fp.getMaxX() && z >= fp.getMinZ() && z <= fp.getMaxZ()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** True for the Lot Sign block, which anyone may use: its page decides what each player may do. */
+    public static boolean isLotSign(@Nonnull BlockType blockType) {
+        return LotsConstants.LOT_SIGN_ITEM_ID.equals(blockType.getId())
+            && AetherhavenFeatures.isLoaded(AetherhavenPluginIds.DEEDED_LOTS);
     }
 
     @Nullable

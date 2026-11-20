@@ -1,0 +1,26 @@
+{
+  "id": "minerals",
+  "order": 10,
+  "nameLangKey": "aetherhaven_museum.wing.minerals.name",
+  "descriptionLangKey": "aetherhaven_museum.wing.minerals.description",
+  "iconItemId": "Rock_Gem_Ruby",
+  "exhibits": [
+    { "itemId": "Ore_Copper", "hintLangKey": "aetherhaven_museum.hint.minerals.copper" },
+    { "itemId": "Ore_Iron", "hintLangKey": "aetherhaven_museum.hint.minerals.iron" },
+    { "itemId": "Ore_Silver", "hintLangKey": "aetherhaven_museum.hint.minerals.silver" },
+    { "itemId": "Ore_Gold", "hintLangKey": "aetherhaven_museum.hint.minerals.gold" },
+    { "itemId": "Ore_Cobalt", "hintLangKey": "aetherhaven_museum.hint.minerals.cobalt" },
+    { "itemId": "Ore_Thorium", "hintLangKey": "aetherhaven_museum.hint.minerals.thorium" },
+    { "itemId": "Ore_Adamantite", "hintLangKey": "aetherhaven_museum.hint.minerals.adamantite" },
+    { "itemId": "Rock_Gem_Emerald", "hintLangKey": "aetherhaven_museum.hint.minerals.emerald" },
+    { "itemId": "Rock_Gem_Ruby", "hintLangKey": "aetherhaven_museum.hint.minerals.ruby" },
+    { "itemId": "Rock_Gem_Sapphire", "hintLangKey": "aetherhaven_museum.hint.minerals.sapphire" },
+    { "itemId": "Rock_Gem_Topaz", "hintLangKey": "aetherhaven_museum.hint.minerals.topaz" },
+    { "itemId": "Rock_Gem_Diamond", "hintLangKey": "aetherhaven_museum.hint.minerals.diamond" }
+  ],
+  "rewards": [
+    { "atCount": 4, "goldCoins": 15, "curatorReputation": 2 },
+    { "atCount": 8, "goldCoins": 30, "curatorReputation": 3, "items": [ { "itemId": "Ingredient_Bar_Iron", "count": 5 } ] },
+    { "atCount": 12, "goldCoins": 75, "curatorReputation": 5, "items": [ { "itemId": "Ingredient_Bar_Gold", "count": 5 } ] }
+  ]
+}

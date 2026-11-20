@@ -1,0 +1,73 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Outlander_Hoard.name",
+    "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Outlander_Hoard.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Deco_Scrap_Treasure.png",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      358,
+      265,
+      341
+    ],
+    "Translation": [
+      -1,
+      -10
+    ]
+  },
+  "BlockType": {
+    "DrawType": "Model",
+    "CustomModel": "Blocks/Dungeons/Treasure_Object.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Dungeons/Treasure_Pile_Texture.png",
+        "Weight": 1
+      },
+      {
+        "Texture": "Blocks/Dungeons/Treasure_Pile_Texture2.png",
+        "Weight": 1
+      }
+    ],
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "SoftBlocks"
+      }
+    },
+    "BlockParticleSetId": "Coins",
+    "BlockSoundSetId": "Coins",
+    "PhysicalMaterialId": "Metal",
+    "VariantRotation": "NESW",
+    "Material": "Solid",
+    "Opacity": "Semitransparent",
+    "RandomRotation": "YawStep1",
+    "ParticleColor": "#ffd848",
+    "Particles": [
+      {
+        "SystemId": "Block_Gem_Sparks",
+        "Color": "#ffce76",
+        "TargetEntityPart": "Entity"
+      }
+    ],
+    "HitboxType": "Rubble",
+    "TextureComputedColor": "#CE8422"
+  },
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "Categories": [
+    "Blocks.Deco",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "Quality": "Epic",
+  "MaxStack": 10,
+  "Tags": {
+    "Type": [
+      "Relic"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  }
+}

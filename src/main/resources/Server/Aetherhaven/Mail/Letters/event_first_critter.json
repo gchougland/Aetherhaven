@@ -1,0 +1,16 @@
+{
+    "id":  "event_first_critter",
+    "sender":  "Aetherhaven_Druid",
+    "subjectLangKey":  "aetherhaven_mail.letter.event_first_critter.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.event_first_critter.body",
+    "items":  [
+                  {
+                      "itemId":  "Plant_Crop_Health1",
+                      "count":  2
+                  }
+              ],
+    "trigger":  {
+                    "type":  "event",
+                    "event":  "critters.caught"
+                }
+}

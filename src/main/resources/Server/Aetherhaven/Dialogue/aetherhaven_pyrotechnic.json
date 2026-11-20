@@ -183,6 +183,17 @@
           "next": "grubble_quest_shop"
         },
         {
+          "text": "aetherhaven_tutors.ask.pyrotechnic",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_pyrotechnic"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_pyrotechnic.aetherhaven.dialogue.aetherhaven_pyrotechnic.root.c_goodbye",
           "next": null
         }

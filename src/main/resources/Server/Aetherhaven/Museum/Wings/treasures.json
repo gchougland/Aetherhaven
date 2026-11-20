@@ -1,0 +1,27 @@
+{
+  "id": "treasures",
+  "order": 60,
+  "nameLangKey": "aetherhaven_museum.wing.treasures.name",
+  "descriptionLangKey": "aetherhaven_museum.wing.treasures.description",
+  "iconItemId": "Aetherhaven_Gold_Coin",
+  "exhibits": [
+    { "itemId": "Aetherhaven_Gold_Coin", "hintLangKey": "aetherhaven_museum.hint.treasures.goldCoin" },
+    { "itemId": "Aetherhaven_Calendar", "hintLangKey": "aetherhaven_museum.hint.treasures.calendar" },
+    { "itemId": "Aetherhaven_Scarecrow", "hintLangKey": "aetherhaven_museum.hint.treasures.scarecrow" },
+    { "itemId": "Aetherhaven_Hunt_Beacon", "hintLangKey": "aetherhaven_museum.hint.treasures.huntBeacon" },
+    { "itemId": "Aetherhaven_Rootstone", "hintLangKey": "aetherhaven_museum.hint.treasures.rootstone" },
+    { "itemId": "Aetherhaven_Festival_Firework", "hintLangKey": "aetherhaven_museum.hint.treasures.firework" },
+    { "itemId": "Aetherhaven_Festival_Ticket_Spring", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketSpring" },
+    { "itemId": "Aetherhaven_Festival_Ticket_Summer", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketSummer" },
+    { "itemId": "Aetherhaven_Festival_Ticket_Autumn", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketAutumn" },
+    { "itemId": "Aetherhaven_Festival_Ticket_Winter", "hintLangKey": "aetherhaven_museum.hint.treasures.ticketWinter" },
+    { "itemId": "Aetherhaven_Snowball", "hintLangKey": "aetherhaven_museum.hint.treasures.snowball" },
+    { "itemId": "Aetherhaven_Spooky_Candy", "hintLangKey": "aetherhaven_museum.hint.treasures.spookyCandy" },
+    { "itemId": "Aetherhaven_Corin_Plushie", "hintLangKey": "aetherhaven_museum.hint.treasures.corinPlushie" }
+  ],
+  "rewards": [
+    { "atCount": 4, "goldCoins": 20, "curatorReputation": 2 },
+    { "atCount": 8, "goldCoins": 40, "curatorReputation": 3, "items": [ { "itemId": "Aetherhaven_Festival_Firework", "count": 5 } ] },
+    { "atCount": 13, "goldCoins": 100, "curatorReputation": 5, "items": [ { "itemId": "Aetherhaven_Festival_Firework", "count": 10 } ] }
+  ]
+}

@@ -1,0 +1,14 @@
+items.Aetherhaven_Charter_Ring.name = Charter Ring
+items.Aetherhaven_Charter_Ring.description = A gold band that remembers your town. Hold still while it warms and it carries you home to your charter. Rests for five minutes after each trip.
+msg.noTown = The ring stays cold. You do not belong to a town yet.
+msg.wrongWorld = The ring cannot reach {town} from this world.
+msg.cooldown = The ring is still resting. Try again in {minutes}m {seconds}s.
+msg.damaged = You are too shaken to focus. Try again in {seconds}s.
+msg.busy = The ring is already warming.
+msg.dead = The ring has no power over the fallen.
+msg.pageOpen = Close the open window first.
+msg.windUp = The ring warms on your finger. Hold still...
+msg.cancelMoved = You moved, and the ring cools again.
+msg.cancelDamaged = The hit breaks your focus, and the ring cools again.
+msg.cancelGone = The ring cools again.
+toast.arrived = Welcome home to {town}

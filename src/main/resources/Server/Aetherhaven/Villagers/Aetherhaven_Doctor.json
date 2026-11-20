@@ -96,6 +96,10 @@
     "Furniture_Village_Tombstone",
     "Ingredient_Voidheart"
   ],
+  "wintertideGifts": [
+    { "itemId": "Potion_Health", "count": 5 },
+    { "itemId": "Bandage_Crude", "count": 10 }
+  ],
   "reputationMilestones": [
     {
       "rewardId": "rep_doctor_25",

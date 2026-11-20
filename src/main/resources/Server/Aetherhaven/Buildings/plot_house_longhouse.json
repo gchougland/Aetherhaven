@@ -1,0 +1,69 @@
+{
+  "id": "plot_house_longhouse",
+  "displayName": "Timber Longhouse",
+  "description": "One long log walled room with a hearth burning in the middle. Counts as a standard house for resident assignment and quests.",
+  "prefabPath": "House_Longhouse.prefab.json",
+  "countsAsConstructionId": "plot_house",
+  "selfBuildGameDays": 1,
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "plotAnchorOffset": [
+    4,
+    0,
+    4
+  ],
+  "managementBlockLocalPos": [
+    -5,
+    2,
+    2
+  ],
+  "rotationYaw": "None",
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 4,
+  "treasuryGoldCoinCost": 60,
+  "maxHomeResidents": 1,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 300
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 95
+    }
+  ],
+  "pois": [
+    {
+      "localX": 5,
+      "localY": 1,
+      "localZ": 2,
+      "blockTypeId": "Furniture_Village_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_houses.building.plot_house_longhouse.name",
+  "styleId": "homestead",
+  "tags": [
+    "home",
+    "house",
+    "rest"
+  ],
+  "frontFacing": "North",
+  "boundsLocal": {
+    "min": [
+      -6,
+      0,
+      -4
+    ],
+    "max": [
+      6,
+      7,
+      4
+    ]
+  }
+}

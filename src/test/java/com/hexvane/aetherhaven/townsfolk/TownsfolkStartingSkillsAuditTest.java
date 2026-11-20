@@ -34,7 +34,7 @@ class TownsfolkStartingSkillsAuditTest {
                 count++;
             }
         }
-        assertEquals(69, count);
+        assertEquals(75, count);
         assertTrue(incapableCount > 0 && incapableCount < count / 3, "Incapable professions are occasional");
     }
 

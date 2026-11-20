@@ -1,0 +1,62 @@
+{
+  "constructionId": "plot_park_rose_garden",
+  "prefabPath": "Park_Rose_Garden.prefab.json",
+  "materials": [
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 468
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 216
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Smooth",
+      "count": 67
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 41
+    },
+    {
+      "itemId": "Rock_Marble_Brick",
+      "count": 40
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Smooth_Half",
+      "count": 28
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 18
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Smooth",
+      "count": 13
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 8
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Wall",
+      "count": 8
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 8
+    },
+    {
+      "itemId": "Wood_Hardwood_Fence",
+      "count": 4
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Pillar_Base",
+      "count": 1
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Pillar_Middle",
+      "count": 1
+    }
+  ]
+}

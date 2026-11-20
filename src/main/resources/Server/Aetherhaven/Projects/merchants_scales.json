@@ -1,0 +1,17 @@
+{
+  "id": "merchants_scales",
+  "order": 70,
+  "nameLangKey": "aetherhaven_projects.projects.merchants_scales.name",
+  "descriptionLangKey": "aetherhaven_projects.projects.merchants_scales.description",
+  "perkLangKey": "aetherhaven_projects.projects.merchants_scales.perk",
+  "iconItemId": "Ingredient_Bar_Gold",
+  "minimumTownLevel": 4,
+  "requirements": [
+    {"itemId": "Ingredient_Bar_Gold", "count": 10},
+    {"itemId": "Ingredient_Bar_Iron", "count": 30},
+    {"itemId": "Ingredient_Bolt_Linen", "count": 10}
+  ],
+  "goldCoins": 150,
+  "perk": {"type": "tithe", "amount": 10},
+  "giftGoldCoins": 20
+}

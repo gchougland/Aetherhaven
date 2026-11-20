@@ -1,0 +1,17 @@
+{
+    "id":  "level5_lyren",
+    "sender":  "Aetherhaven_Elder_Lyren",
+    "subjectLangKey":  "aetherhaven_mail.letter.level5_lyren.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.level5_lyren.body",
+    "items":  [
+                  {
+                      "itemId":  "Tool_Map",
+                      "count":  1
+                  }
+              ],
+    "goldCoins":  25,
+    "trigger":  {
+                    "type":  "townLevel",
+                    "townLevel":  5
+                }
+}

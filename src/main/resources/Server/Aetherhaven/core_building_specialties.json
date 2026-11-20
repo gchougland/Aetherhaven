@@ -12,6 +12,7 @@
   "plot_crystal_keepers_shop": [],
   "plot_crafter": ["Bench_WorkBench"],
   "plot_doctor": [],
+  "plot_museum": [],
   "plot_flower_shop": [],
   "plot_halloween": [],
   "plot_inn": [],
@@ -23,5 +24,6 @@
   "plot_bomb_shop": [],
   "plot_gaia_altar": [],
   "plot_barn": ["Bench_Farming"],
+  "plot_stables": [],
   "plot_warehouse": ["Aetherhaven_Warehouse_Ledger_Desk"]
 }

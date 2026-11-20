@@ -1,0 +1,82 @@
+{
+  "constructionId": "plot_stables",
+  "prefabPath": "Stables.prefab.json",
+  "materials": [
+    {
+      "itemId": "Wood_Softwood_Roof",
+      "count": 136
+    },
+    {
+      "itemId": "Wood_Beech_Trunk",
+      "count": 106
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 98
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 94
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 76
+    },
+    {
+      "itemId": "Wood_Softwood_Planks",
+      "count": 29
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 28
+    },
+    {
+      "itemId": "Wood_Hardwood_Fence",
+      "count": 23
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 13
+    },
+    {
+      "itemId": "Furniture_Village_Window",
+      "count": 10
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 8
+    },
+    {
+      "itemId": "Ingredient_Hay",
+      "count": 8
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 8
+    },
+    {
+      "itemId": "Deco_Bucket",
+      "count": 5
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 4
+    },
+    {
+      "itemId": "Wood_Hardwood_Fence_Gate",
+      "count": 4
+    },
+    {
+      "itemId": "Wood_Softwood_Stairs",
+      "count": 2
+    },
+    {
+      "itemId": "Deco_Rope",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 1
+    }
+  ]
+}

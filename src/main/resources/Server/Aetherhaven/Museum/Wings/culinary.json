@@ -1,0 +1,28 @@
+{
+  "id": "culinary",
+  "order": 80,
+  "nameLangKey": "aetherhaven_wings.wing.culinary.name",
+  "descriptionLangKey": "aetherhaven_wings.wing.culinary.description",
+  "iconItemId": "Food_Pie_Apple",
+  "exhibits": [
+    { "itemId": "Food_Bread", "hintLangKey": "aetherhaven_wings.hint.culinary.bread" },
+    { "itemId": "Food_Cheese", "hintLangKey": "aetherhaven_wings.hint.culinary.cheese" },
+    { "itemId": "Food_Popcorn", "hintLangKey": "aetherhaven_wings.hint.culinary.popcorn" },
+    { "itemId": "Food_Vegetable_Cooked", "hintLangKey": "aetherhaven_wings.hint.culinary.roastVegetable" },
+    { "itemId": "Food_Wildmeat_Cooked", "hintLangKey": "aetherhaven_wings.hint.culinary.roastMeat" },
+    { "itemId": "Food_Kebab_Meat", "hintLangKey": "aetherhaven_wings.hint.culinary.kebabMeat" },
+    { "itemId": "Food_Kebab_Vegetable", "hintLangKey": "aetherhaven_wings.hint.culinary.kebabVegetable" },
+    { "itemId": "Food_Kebab_Mushroom", "hintLangKey": "aetherhaven_wings.hint.culinary.kebabMushroom" },
+    { "itemId": "Food_Salad_Berry", "hintLangKey": "aetherhaven_wings.hint.culinary.saladBerry" },
+    { "itemId": "Food_Salad_Mushroom", "hintLangKey": "aetherhaven_wings.hint.culinary.saladMushroom" },
+    { "itemId": "Food_Salad_Caesar", "hintLangKey": "aetherhaven_wings.hint.culinary.saladCaesar" },
+    { "itemId": "Food_Pie_Apple", "hintLangKey": "aetherhaven_wings.hint.culinary.pieApple" },
+    { "itemId": "Food_Pie_Pumpkin", "hintLangKey": "aetherhaven_wings.hint.culinary.piePumpkin" },
+    { "itemId": "Food_Pie_Meat", "hintLangKey": "aetherhaven_wings.hint.culinary.pieMeat" }
+  ],
+  "rewards": [
+    { "atCount": 4, "goldCoins": 10, "curatorReputation": 2 },
+    { "atCount": 8, "goldCoins": 25, "curatorReputation": 3, "items": [ { "itemId": "Ingredient_Spices", "count": 5 } ] },
+    { "atCount": 14, "goldCoins": 60, "curatorReputation": 5, "items": [ { "itemId": "Ingredient_Spices", "count": 10 } ] }
+  ]
+}

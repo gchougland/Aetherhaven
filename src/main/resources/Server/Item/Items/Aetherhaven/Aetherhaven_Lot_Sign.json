@@ -1,0 +1,105 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_lots.items.Aetherhaven_Lot_Sign.name",
+    "Description": "aetherhaven_lots.items.Aetherhaven_Lot_Sign.description"
+  },
+  "Recipe": {
+    "TimeSeconds": 3,
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_All",
+        "Quantity": 10
+      },
+      {
+        "ItemId": "Ingredient_Stick",
+        "Quantity": 5
+      },
+      {
+        "ItemId": "Aetherhaven_Gold_Coin",
+        "Quantity": 5
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Misc"
+        ]
+      }
+    ]
+  },
+  "Icon": "Icons/ItemsGenerated/Furniture_Lumberjack_Sign.png",
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Decorative_Sets/Lumberjack/Sign.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Decorative_Sets/Lumberjack/Sign_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Sign_Tall",
+    "Gathering": {
+      "Soft": {
+        "IsWeaponBreakable": false
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "ParticleColor": "#793e21",
+    "TextureComputedColor": "#4C2715",
+    "VariantRotation": "NESW",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "OpenCustomUI",
+            "Page": {
+              "Id": "AetherhavenLotsSign"
+            }
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_lots.sign.hint"
+  },
+  "PlayerAnimationsId": "Block",
+  "IconProperties": {
+    "Rotation": [
+      35,
+      179.44,
+      0
+    ],
+    "Scale": 0.32,
+    "Translation": [
+      -2.085,
+      -40.7
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 20,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

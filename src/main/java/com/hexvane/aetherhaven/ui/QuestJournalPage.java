@@ -166,6 +166,8 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
     /** Sections opened during this journal session. All dropdowns start collapsed. */
     @Nonnull
     private final Set<String> guideNavExpandedSectionIds = new HashSet<>();
+    /** Set by {@link #openGuide}: expand the section holding the selected topic on the first guide build. */
+    private boolean expandGuideSectionOfSelection;
     private boolean journalSettingsPlotModalOpen;
     private boolean journalSettingsVillagerModalOpen;
     private boolean journalSettingsResetConfirmOpen;
@@ -206,6 +208,28 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
         state.setActiveTownId(townId);state.setLastTab(PlayerTownJournalState.JournalTab.WORK);
         store.putComponent(ref,PlayerTownJournalState.getComponentType(),state);
         player.getPageManager().openCustomPage(ref,store,new QuestJournalPage(playerRef));
+    }
+
+    /**
+     * Opens the journal on its Guide tab at {@code topicId}, with that topic's section expanded in the list. An unknown
+     * topic falls back to the welcome page, the same way a stale selection does.
+     */
+    public static void openGuide(
+        @Nonnull Ref<EntityStore> ref,
+        @Nonnull Store<EntityStore> store,
+        @Nonnull PlayerRef playerRef,
+        @Nonnull String topicId
+    ) {
+        var player = store.getComponent(ref, Player.getComponentType());
+        if (player == null) return;
+        var state = store.getComponent(ref, PlayerTownJournalState.getComponentType());
+        if (state == null) state = new PlayerTownJournalState();
+        state.setLastTab(PlayerTownJournalState.JournalTab.GUIDE);
+        store.putComponent(ref, PlayerTownJournalState.getComponentType(), state);
+        QuestJournalPage page = new QuestJournalPage(playerRef);
+        page.selectedGuideTopicId = topicId;
+        page.expandGuideSectionOfSelection = true;
+        player.getPageManager().openCustomPage(ref, store, page);
     }
 
     @Nullable
@@ -1876,6 +1900,21 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
         }
         if (!idOk) {
             selectedGuideTopicId = "welcome";
+        }
+        if (expandGuideSectionOfSelection) {
+            expandGuideSectionOfSelection = false;
+            String depth1Parent = null;
+            for (GuideTopicRepository.GuideNavEntry e : repo.navEntries()) {
+                if (e.depth() <= 1) {
+                    depth1Parent = e.depth() == 1 ? e.topicId() : null;
+                }
+                if (e.topicId().equals(selectedGuideTopicId)) {
+                    if (depth1Parent != null) {
+                        guideNavExpandedSectionIds.add(depth1Parent);
+                    }
+                    break;
+                }
+            }
         }
         GuideTopicFile topic = repo.byId(selectedGuideTopicId);
         if (topic == null) {

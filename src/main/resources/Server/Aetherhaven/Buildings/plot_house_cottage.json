@@ -1,0 +1,69 @@
+{
+  "id": "plot_house_cottage",
+  "displayName": "Thatched Cottage",
+  "description": "A snug one room cottage under a low straw roof, with a flower box by the door. Counts as a standard house for resident assignment and quests.",
+  "prefabPath": "House_Cottage.prefab.json",
+  "countsAsConstructionId": "plot_house",
+  "selfBuildGameDays": 0.5,
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "plotAnchorOffset": [
+    4,
+    0,
+    4
+  ],
+  "managementBlockLocalPos": [
+    1,
+    2,
+    2
+  ],
+  "rotationYaw": "None",
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 4,
+  "treasuryGoldCoinCost": 50,
+  "maxHomeResidents": 1,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 200
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 75
+    }
+  ],
+  "pois": [
+    {
+      "localX": -1,
+      "localY": 1,
+      "localZ": 2,
+      "blockTypeId": "Furniture_Village_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_houses.building.plot_house_cottage.name",
+  "styleId": "homestead",
+  "tags": [
+    "home",
+    "house",
+    "rest"
+  ],
+  "frontFacing": "North",
+  "boundsLocal": {
+    "min": [
+      -4,
+      0,
+      -4
+    ],
+    "max": [
+      4,
+      7,
+      4
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Petrified_Heartberry.name",
+    "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Petrified_Heartberry.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Rock_Crystal_Red_Small.png",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Resources/Crystals/Crystal_Small.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Resources/Crystals/Crystal_Big_Textures/Red.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Plant_Medium",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Rocks"
+      }
+    },
+    "VariantRotation": "DoublePipe",
+    "RandomRotation": "YawStep1",
+    "BlockParticleSetId": "Crystal",
+    "ParticleColor": "#f36342",
+    "BlockSoundSetId": "Crystal",
+    "PhysicalMaterialId": "Stone",
+    "Light": {
+      "Color": "#c86"
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "TextureComputedColor": "#8B2F1B"
+  },
+  "PlayerAnimationsId": "Block",
+  "Categories": [
+    "Blocks.Deco",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "Quality": "Epic",
+  "MaxStack": 10,
+  "Tags": {
+    "Type": [
+      "Relic"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  }
+}

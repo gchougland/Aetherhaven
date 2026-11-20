@@ -1,0 +1,10 @@
+{
+    "id":  "event_first_bridge",
+    "sender":  "Aetherhaven_Builder",
+    "subjectLangKey":  "aetherhaven_mail.letter.event_first_bridge.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.event_first_bridge.body",
+    "trigger":  {
+                    "type":  "event",
+                    "event":  "bridge.built"
+                }
+}

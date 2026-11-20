@@ -108,6 +108,17 @@
           "whenFalse": "hide"
         },
         {
+          "text": "aetherhaven_tutors.ask.warehouse_manager",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "mechanic_warehouse"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_warehouse_manager.bye",
           "next": null
         }

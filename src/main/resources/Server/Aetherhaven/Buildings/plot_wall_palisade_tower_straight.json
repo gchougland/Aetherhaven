@@ -1,0 +1,61 @@
+{
+  "id": "plot_wall_palisade_tower_straight",
+  "displayName": "Palisade tower",
+  "description": "A timber lookout with a palisade run on two sides.",
+  "prefabPath": "Wall_Palisade_Tower_Straight.prefab.json",
+  "plotTokenItemId": "Aetherhaven_Token_Wall_Tower",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "rotationYaw": "None",
+  "selfBuildGameDays": 0.3,
+  "treasuryGoldCoinCost": 15,
+  "consumesPlotToken": false,
+  "excludeFromTownJournal": true,
+  "wallSegment": true,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 300
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 40
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_walls.buildings.plot_wall_palisade_tower_straight.displayName",
+  "styleId": "timber_palisade",
+  "wallPiece": {
+    "role": "tower_straight",
+    "boundsLocal": {
+      "min": [
+        -4,
+        0,
+        -4
+      ],
+      "max": [
+        4,
+        16,
+        4
+      ]
+    },
+    "connections": [
+      {
+        "face": "north",
+        "local": [
+          0,
+          -4
+        ]
+      },
+      {
+        "face": "south",
+        "local": [
+          0,
+          4
+        ]
+      }
+    ]
+  }
+}

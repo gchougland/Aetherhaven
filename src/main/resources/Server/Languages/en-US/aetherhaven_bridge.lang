@@ -1,0 +1,29 @@
+# Bridge Builder (Aetherhaven 5.0). Never name a key here: the game lists the player's own keys while the tool is held.
+
+items.Aetherhaven_Bridge_Builder.name=Bridge Builder
+items.Aetherhaven_Bridge_Builder.description=Spans rivers and ravines. Mark a block on each bank, read the plan, then build. The bridge is paid for in blocks from your pack, then from your town's stores. While you hold the tool, your keys for its actions are shown at the bottom right of the screen.
+
+style.wood=Softwood
+style.stone=Stone Brick
+style.darkTimber=Dark Timber
+
+msg.lookAtBlock=Look at a solid block on the bank to mark an end.
+msg.firstEnd=First end marked. Now mark a block on the far bank, straight across.
+msg.notStraight=The two ends must be straight across from each other, along one line of blocks.
+msg.tooShort=That gap is too small. A bridge needs at least {min} open blocks between its ends.
+msg.tooLong=That gap is too wide. A bridge can span at most {max} blocks.
+msg.tooSteep=One bank is too high. The ends may differ by at most {max} blocks in height.
+msg.planned=Bridge planned: {length} blocks long in {style}. It needs {materials}.
+msg.plannedHint=Use Build to raise it, Next style to change its look, or Cancel to start over.
+msg.style=Bridge style: {style}.
+msg.cancelled=Bridge plan cleared.
+msg.nothingMarked=Nothing is marked yet. Use Mark end on a block on the bank.
+msg.needBothEnds=Mark a block on each bank first.
+msg.blocked=Something is in the way at {x}, {y}, {z}. Clear it or pick other ends.
+msg.tooFar=Part of that bridge is too far away. Move closer to the middle and try again.
+msg.noPermission=You need permission to place plots in this town to build a bridge here.
+msg.missing=You still need {materials}.
+msg.payFailed=The materials could not be taken. Nothing was built and nothing was spent.
+msg.noStyles=No bridge style is available right now.
+msg.busy=Your bridge is still going up. Give it a moment.
+msg.built=Your bridge is finished, {length} blocks from bank to bank.

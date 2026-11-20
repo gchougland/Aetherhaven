@@ -293,6 +293,7 @@ public final class TownTaxService {
         if (!Double.isNaN(taxMult) && taxMult > 0.0 && Math.abs(taxMult - 1.0) >= 0.0001) {
             finalTotal = Math.max(0L, Math.round(finalTotal * taxMult));
         }
+        finalTotal = com.hexvane.aetherhaven.projects.TownPerks.tithe(town.peekProjects(), finalTotal); // Unchanged without projects.
 
         return new TaxMorningBreakdown(
             hall,

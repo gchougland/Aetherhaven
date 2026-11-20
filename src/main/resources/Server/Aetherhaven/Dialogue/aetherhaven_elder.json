@@ -518,6 +518,17 @@
           "icon": "UI/Custom/cog.png"
         },
         {
+          "text": "aetherhaven_tutors.ask.elder_lyren",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_elder"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.root.c10",
           "next": null
         }

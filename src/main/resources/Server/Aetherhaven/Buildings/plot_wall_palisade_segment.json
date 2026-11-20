@@ -1,0 +1,61 @@
+{
+  "id": "plot_wall_palisade_segment",
+  "displayName": "Timber Palisade",
+  "description": "A run of sharpened upright logs lashed to a rail.",
+  "prefabPath": "Wall_Palisade_Segment.prefab.json",
+  "plotTokenItemId": "Aetherhaven_Token_Wall",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "rotationYaw": "None",
+  "selfBuildGameDays": 0.2,
+  "treasuryGoldCoinCost": 15,
+  "consumesPlotToken": false,
+  "excludeFromTownJournal": true,
+  "wallSegment": true,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 150
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 20
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_walls.buildings.plot_wall_palisade_segment.displayName",
+  "styleId": "timber_palisade",
+  "wallPiece": {
+    "role": "segment",
+    "boundsLocal": {
+      "min": [
+        -2,
+        0,
+        -7
+      ],
+      "max": [
+        2,
+        10,
+        8
+      ]
+    },
+    "connections": [
+      {
+        "face": "north",
+        "local": [
+          0,
+          -7
+        ]
+      },
+      {
+        "face": "south",
+        "local": [
+          0,
+          8
+        ]
+      }
+    ]
+  }
+}

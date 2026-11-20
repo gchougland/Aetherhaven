@@ -1,0 +1,99 @@
+# The Museum: wings, exhibit hints, page notes, chat lines and the town log line.
+commands.museum.desc=Open your town's Museum
+
+wing.minerals.name=Minerals and Gems
+wing.minerals.description=Ores and cut stones from under the ground.
+wing.flora.name=Flora
+wing.flora.description=Flowers, mushrooms and fruit from every corner of the land.
+wing.bestiary.name=Bestiary
+wing.bestiary.description=Keepsakes left behind by the creatures of the wild.
+wing.treasures.name=Town Treasures
+wing.treasures.description=Things made, grown and won in your own town.
+
+hint.minerals.copper=A soft orange ore. Most miners find it first.
+hint.minerals.iron=A grey ore that every smith asks for.
+hint.minerals.silver=A pale ore with a cold shine.
+hint.minerals.gold=A bright yellow ore that never rusts.
+hint.minerals.cobalt=A deep blue ore from far below.
+hint.minerals.thorium=A green ore that seems to glow.
+hint.minerals.adamantite=A red ore, harder than any other.
+hint.minerals.emerald=A green gem.
+hint.minerals.ruby=A red gem.
+hint.minerals.sapphire=A blue gem.
+hint.minerals.topaz=A golden gem.
+hint.minerals.diamond=The clearest gem of all.
+
+hint.flora.redFlower=A small red flower.
+hint.flora.blueFlower=A small blue flower.
+hint.flora.yellowFlower=A small yellow flower.
+hint.flora.tallPink=A tall pink flower.
+hint.flora.orchid=A purple orchid.
+hint.flora.flax=A blue flax flower.
+hint.flora.cactusFlower=A flower that blooms on a cactus.
+hint.flora.redCap=A mushroom with a red cap.
+hint.flora.waterFlower=A white flower that floats on still water.
+hint.flora.windwillow=A fruit that grows on the windwillow tree.
+hint.flora.apple=A fruit picked from an apple tree.
+hint.flora.berries=Red berries picked from a bush.
+
+hint.bestiary.hideLight=A light hide from a small animal.
+hint.bestiary.hideMedium=A hide from a larger animal.
+hint.bestiary.hideHeavy=A thick hide from a great beast.
+hint.bestiary.hideSoft=A soft hide, gentle to the touch.
+hint.bestiary.hideScaled=A hide covered in scales.
+hint.bestiary.feathersLight=Pale feathers from a bird.
+hint.bestiary.feathersDark=Dark feathers from a bird.
+hint.bestiary.feathersRed=Red feathers from a bird.
+hint.bestiary.bone=A piece of old bone.
+hint.bestiary.venom=A venom sac from something that bites.
+hint.bestiary.chitin=A plate of sturdy shell from a giant insect.
+hint.bestiary.egg=An egg from a nesting bird.
+
+hint.treasures.goldCoin=The coin your town trades in.
+hint.treasures.calendar=It hangs on a wall and shows the seasons.
+hint.treasures.scarecrow=It stands in a field and keeps the Farmer's plan.
+hint.treasures.huntBeacon=It is set into the floor of a hunting arena.
+hint.treasures.rootstone=A stone that makes a tree grow again and again.
+hint.treasures.firework=It goes up with a bang on festival nights.
+hint.treasures.ticketSpring=A ticket won at a spring festival.
+hint.treasures.ticketSummer=A ticket won at a summer festival.
+hint.treasures.ticketAutumn=A ticket won at an autumn festival.
+hint.treasures.ticketWinter=A ticket won at a winter festival.
+hint.treasures.snowball=Packed by hand when the snow festival comes.
+hint.treasures.spookyCandy=A sweet from the spookiest night of the year.
+hint.treasures.corinPlushie=A soft prize from the Market Festival.
+
+log.wingCompleted={donor} completed the {location} wing of the Museum.
+
+chat.noTown=You need to belong to a town to visit its Museum.
+chat.needBuilding=A Museum must be built first.
+chat.unavailable=The Museum is not available on this server.
+chat.wingCompleted=The {wing} wing is complete. The whole town can be proud.
+
+page.summary=EXHIBITS {donated} / {total}
+page.tooltip.donated={item}. Donated by {donor}.
+page.tooltip.donatedUnknown={item}. On show.
+page.tooltip.held={item}. You carry one. Select to donate it.
+page.tooltip.missing=Not found yet. {hint}
+page.tooltip.missingNoHint=Not found yet.
+page.tooltip.rewardPaid=Reward at {count} exhibits. Already given.
+page.tooltip.rewardReady=Reward at {count} exhibits. Select to collect it.
+page.tooltip.rewardLocked=Reward at {count} exhibits.
+page.step.at=AT {count}
+page.step.given=GIVEN
+page.step.collect=COLLECT
+page.note.rewardGiven=That reward was already given.
+page.note.intro=Bring your finds here. One of each goes on show for the whole town.
+page.note.hint=Still missing: {hint}
+page.note.noHint=That exhibit is still missing.
+page.note.donated={item} is now on show. Thank you.
+page.note.donatedReward={item} is now on show, and you received a reward. Thank you.
+page.note.donatedRewardWaits={item} is now on show. A reward is waiting. Make room in your pack, then select it.
+page.note.donatedMany={count} new exhibits are now on show. Thank you.
+page.note.nothing=You carry nothing the Museum still lacks.
+page.note.alreadyShown=The town already shows one of those.
+page.note.notHeld=You do not carry that one.
+page.note.reward=You received your reward. Thank you.
+page.note.rewardFull=Your pack is full. Make room, then select the reward again.
+page.note.rewardNotYet=That reward is not reached yet.
+page.note.onShow={item}. Donated by {donor}.

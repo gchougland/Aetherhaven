@@ -1,0 +1,18 @@
+{
+  "id": "clocktower",
+  "order": 80,
+  "nameLangKey": "aetherhaven_projects.projects.clocktower.name",
+  "descriptionLangKey": "aetherhaven_projects.projects.clocktower.description",
+  "perkLangKey": "aetherhaven_projects.projects.clocktower.perk",
+  "iconItemId": "Rock_Stone_Brick",
+  "minimumTownLevel": 5,
+  "requirements": [
+    {"itemId": "Rock_Stone_Brick", "count": 150},
+    {"resourceTypeId": "Wood_All", "iconItemId": "Wood_Oak_Trunk", "labelLangKey": "aetherhaven_projects.need.anyLogs", "count":  100},
+    {"itemId": "Ingredient_Bar_Iron", "count": 40},
+    {"itemId": "Ingredient_Bar_Copper", "count": 20}
+  ],
+  "goldCoins": 200,
+  "perk": {"type": "production", "amount": 5},
+  "giftGoldCoins": 25
+}

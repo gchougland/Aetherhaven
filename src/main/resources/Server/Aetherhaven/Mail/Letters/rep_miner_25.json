@@ -1,0 +1,17 @@
+{
+    "id":  "rep_miner_25",
+    "sender":  "Aetherhaven_Miner",
+    "subjectLangKey":  "aetherhaven_mail.letter.rep_miner_25.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.rep_miner_25.body",
+    "items":  [
+                  {
+                      "itemId":  "Rock_Gem_Topaz",
+                      "count":  1
+                  }
+              ],
+    "trigger":  {
+                    "type":  "reputation",
+                    "villager":  "Aetherhaven_Miner",
+                    "reputation":  25
+                }
+}

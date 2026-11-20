@@ -28,6 +28,20 @@ public final class AetherhavenPluginIds {
     public static final PluginIdentifier ADMIN_TOOLS = id("AdminTools");
     public static final PluginIdentifier WORLD_NPCS = id("WorldNpcs");
     public static final PluginIdentifier FESTIVALS = id("Festivals");
+    public static final PluginIdentifier MUSEUM = id("Museum");
+    public static final PluginIdentifier ARCHAEOLOGY = id("Archaeology");
+    public static final PluginIdentifier CRITTERS = id("Critters");
+    public static final PluginIdentifier MAIL = id("Mail");
+    public static final PluginIdentifier LOCKPICKING = id("Lockpicking");
+    public static final PluginIdentifier CHARTER_RING = id("CharterRing");
+    public static final PluginIdentifier DEEDED_LOTS = id("DeededLots");
+    public static final PluginIdentifier SAPLING_SHEARS = id("SaplingShears");
+    public static final PluginIdentifier BRIDGE_BUILDER = id("BridgeBuilder");
+    public static final PluginIdentifier NOTICE_BOARD = id("NoticeBoard");
+    public static final PluginIdentifier TOWN_PROJECTS = id("TownProjects");
+    public static final PluginIdentifier STABLES = id("Stables");
+    public static final PluginIdentifier FESTIVAL_TROPHIES = id("FestivalTrophies");
+    public static final PluginIdentifier VILLAGER_TUTORS = id("VillagerTutors");
 
     private AetherhavenPluginIds() {}
 

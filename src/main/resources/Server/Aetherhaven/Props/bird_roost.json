@@ -1,0 +1,7 @@
+{
+  "id": "bird_roost",
+  "displayName": "Bird Roost",
+  "prefabPath": "Props/Bird_Roost.prefab.json",
+  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Bird_Roost.png",
+  "goldPrice": 25
+}

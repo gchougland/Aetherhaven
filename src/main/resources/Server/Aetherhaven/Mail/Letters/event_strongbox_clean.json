@@ -1,0 +1,14 @@
+{
+    "id":  "event_strongbox_clean",
+    "sender":  "Aetherhaven_Monster_Hunter",
+    "subjectLangKey":  "aetherhaven_mail.letter.event_strongbox_clean.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.event_strongbox_clean.body",
+    "goldCoins":  10,
+    "trigger":  {
+                    "type":  "event",
+                    "event":  "lockpick.opened",
+                    "match":  {
+                                  "clean":  "true"
+                              }
+                }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "flora",
+  "order": 20,
+  "nameLangKey": "aetherhaven_museum.wing.flora.name",
+  "descriptionLangKey": "aetherhaven_museum.wing.flora.description",
+  "iconItemId": "Plant_Flower_Common_Red",
+  "exhibits": [
+    { "itemId": "Plant_Flower_Common_Red", "hintLangKey": "aetherhaven_museum.hint.flora.redFlower" },
+    { "itemId": "Plant_Flower_Common_Blue", "hintLangKey": "aetherhaven_museum.hint.flora.blueFlower" },
+    { "itemId": "Plant_Flower_Common_Yellow", "hintLangKey": "aetherhaven_museum.hint.flora.yellowFlower" },
+    { "itemId": "Plant_Flower_Tall_Pink", "hintLangKey": "aetherhaven_museum.hint.flora.tallPink" },
+    { "itemId": "Plant_Flower_Orchid_Purple", "hintLangKey": "aetherhaven_museum.hint.flora.orchid" },
+    { "itemId": "Plant_Flower_Flax_Blue", "hintLangKey": "aetherhaven_museum.hint.flora.flax" },
+    { "itemId": "Plant_Cactus_Flower", "hintLangKey": "aetherhaven_museum.hint.flora.cactusFlower" },
+    { "itemId": "Plant_Crop_Mushroom_Cap_Red", "hintLangKey": "aetherhaven_museum.hint.flora.redCap" },
+    { "itemId": "Plant_Flower_Water_White", "hintLangKey": "aetherhaven_museum.hint.flora.waterFlower" },
+    { "itemId": "Plant_Fruit_Windwillow", "hintLangKey": "aetherhaven_museum.hint.flora.windwillow" },
+    { "itemId": "Plant_Fruit_Apple", "hintLangKey": "aetherhaven_museum.hint.flora.apple" },
+    { "itemId": "Plant_Fruit_Berries_Red", "hintLangKey": "aetherhaven_museum.hint.flora.berries" }
+  ],
+  "rewards": [
+    { "atCount": 4, "goldCoins": 10, "curatorReputation": 2 },
+    { "atCount": 8, "goldCoins": 25, "curatorReputation": 3, "items": [ { "itemId": "Ingredient_Life_Essence", "count": 10 } ] },
+    { "atCount": 12, "goldCoins": 60, "curatorReputation": 5, "items": [ { "itemId": "Ingredient_Life_Essence", "count": 25 } ] }
+  ]
+}

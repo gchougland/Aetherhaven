@@ -1,0 +1,10 @@
+{
+  "id": "birthday_innkeeper",
+  "sender": "Aetherhaven_Chef",
+  "subjectLangKey": "aetherhaven_mail.letter.birthday_innkeeper.subject",
+  "bodyLangKey": "aetherhaven_mail.letter.birthday_innkeeper.body",
+  "trigger": {
+    "type": "villagerBirthday",
+    "villager": "Aetherhaven_Innkeeper"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "angler",
+  "order": 90,
+  "nameLangKey": "aetherhaven_wings.wing.angler.name",
+  "descriptionLangKey": "aetherhaven_wings.wing.angler.description",
+  "iconItemId": "Fish_Salmon_Item",
+  "exhibits": [
+    { "itemId": "Fish_Minnow_Item", "hintLangKey": "aetherhaven_wings.hint.angler.minnow" },
+    { "itemId": "Fish_Bluegill_Item", "hintLangKey": "aetherhaven_wings.hint.angler.bluegill" },
+    { "itemId": "Fish_Pike_Item", "hintLangKey": "aetherhaven_wings.hint.angler.pike" },
+    { "itemId": "Fish_Catfish_Item", "hintLangKey": "aetherhaven_wings.hint.angler.catfish" },
+    { "itemId": "Fish_Salmon_Item", "hintLangKey": "aetherhaven_wings.hint.angler.salmon" },
+    { "itemId": "Fish_Trout_Rainbow_Item", "hintLangKey": "aetherhaven_wings.hint.angler.trout" },
+    { "itemId": "Fish_Crab_Item", "hintLangKey": "aetherhaven_wings.hint.angler.crab" },
+    { "itemId": "Fish_Lobster_Item", "hintLangKey": "aetherhaven_wings.hint.angler.lobster" },
+    { "itemId": "Fish_Eel_Moray_Item", "hintLangKey": "aetherhaven_wings.hint.angler.eel" },
+    { "itemId": "Fish_Pufferfish_Item", "hintLangKey": "aetherhaven_wings.hint.angler.pufferfish" },
+    { "itemId": "Fish_Clownfish_Item", "hintLangKey": "aetherhaven_wings.hint.angler.clownfish" },
+    { "itemId": "Fish_Jellyfish_Blue_Item", "hintLangKey": "aetherhaven_wings.hint.angler.jellyfish" },
+    { "itemId": "Deco_Starfish", "hintLangKey": "aetherhaven_wings.hint.angler.starfish" },
+    { "itemId": "Deco_Coral_Shell_Sanddollar", "hintLangKey": "aetherhaven_wings.hint.angler.sanddollar" }
+  ],
+  "rewards": [
+    { "atCount": 4, "goldCoins": 15, "curatorReputation": 2 },
+    { "atCount": 8, "goldCoins": 30, "curatorReputation": 3, "items": [ { "itemId": "Food_Fish_Grilled", "count": 5 } ] },
+    { "atCount": 14, "goldCoins": 75, "curatorReputation": 5, "items": [ { "itemId": "Food_Fish_Grilled", "count": 10 } ] }
+  ]
+}

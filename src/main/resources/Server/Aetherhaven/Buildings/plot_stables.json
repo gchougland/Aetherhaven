@@ -1,0 +1,68 @@
+{
+  "id": "plot_stables",
+  "displayName": "Stables",
+  "description": "Build Wren Hartwell a stable with three stalls and a paddock.",
+  "touristDestination": true,
+  "prefabPath": "Stables.prefab.json",
+  "selfBuildGameDays": 1.0,
+  "plotTokenItemId": "Aetherhaven_Plot_Token_Stables",
+  "plotAnchorOffset": [
+    0,
+    1,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -6,
+    1,
+    -4
+  ],
+  "rotationYaw": "None",
+  "autonomyNavFloorYAboveMinY": 1.0,
+  "autonomyNavMaxStandYSpanAboveMinY": 2.0,
+  "autonomyNavRoofExclusionYBelowMaxY": 3.0,
+  "treasuryGoldCoinCost": 60,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 380
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 130
+    }
+  ],
+  "pois": [
+    {
+      "localX": -5,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "workActivity:leisure",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Wood_Softwood_Planks",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "stablemaster",
+      "interactionTargetYawDegrees": 180.0
+    }
+  ],
+  "styleId": "core",
+  "tags": [
+    "work"
+  ],
+  "displayNameLangKey": "aetherhaven_stablemaster.building.name",
+  "frontFacing": "South",
+  "boundsLocal": {
+    "min": [
+      -8,
+      -1,
+      -6
+    ],
+    "max": [
+      8,
+      8,
+      6
+    ]
+  }
+}

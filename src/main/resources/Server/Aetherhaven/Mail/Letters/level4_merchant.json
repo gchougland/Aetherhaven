@@ -1,0 +1,11 @@
+{
+    "id":  "level4_merchant",
+    "sender":  "Aetherhaven_Merchant",
+    "subjectLangKey":  "aetherhaven_mail.letter.level4_merchant.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.level4_merchant.body",
+    "goldCoins":  15,
+    "trigger":  {
+                    "type":  "townLevel",
+                    "townLevel":  4
+                }
+}

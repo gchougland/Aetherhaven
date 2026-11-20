@@ -164,6 +164,17 @@
           "next": "lyra_house_remind"
         },
         {
+          "text": "aetherhaven_tutors.ask.guild_master",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "mechanic_guild_hall_and_guards"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_guild_master.aetherhaven.dialogue.aetherhaven_guild_master.main_hub.leave",
           "next": null,
           "actions": [

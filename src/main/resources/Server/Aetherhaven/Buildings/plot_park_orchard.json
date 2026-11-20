@@ -1,0 +1,96 @@
+{
+  "id": "plot_park_orchard",
+  "scheduleSharedUtilityPick": true,
+  "touristDestination": true,
+  "displayName": "Orchard Corner",
+  "description": "Apple trees, a picnic table and an old stone well behind a garden fence.",
+  "prefabPath": "Park_Orchard.prefab.json",
+  "selfBuildGameDays": 1,
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "plotAnchorOffset": [
+    10,
+    0,
+    10
+  ],
+  "managementBlockLocalPos": [
+    -3,
+    1,
+    -8
+  ],
+  "rotationYaw": "None",
+  "autonomyNavFloorYAboveMinY": 3,
+  "autonomyNavMaxStandYSpanAboveMinY": 4,
+  "autonomyNavRoofExclusionYBelowMaxY": 5,
+  "treasuryGoldCoinCost": 40,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 90
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 40
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 30
+    }
+  ],
+  "pois": [
+    {
+      "localX": 4,
+      "localY": 1,
+      "localZ": 4,
+      "blockTypeId": "Furniture_Village_Bench",
+      "interactionKind": "SIT",
+      "tags": [
+        "FUN",
+        "SIT",
+        "workActivity:read"
+      ],
+      "capacity": 2
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": 7,
+      "blockTypeId": "Furniture_Village_Bench",
+      "interactionKind": "SIT",
+      "tags": [
+        "FUN",
+        "SIT",
+        "workActivity:read"
+      ],
+      "capacity": 2
+    },
+    {
+      "localX": -2,
+      "localY": 1,
+      "localZ": 6,
+      "blockTypeId": "Furniture_Village_Bench",
+      "interactionKind": "SIT",
+      "tags": [
+        "FUN",
+        "SIT",
+        "workActivity:read"
+      ],
+      "capacity": 2
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_parks.buildings.plot_park_orchard.name",
+  "countsAsConstructionId": "plot_park",
+  "styleId": "core",
+  "frontFacing": "North",
+  "boundsLocal": {
+    "min": [
+      -9,
+      -2,
+      -9
+    ],
+    "max": [
+      9,
+      9,
+      9
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "supply_stack",
+  "displayName": "Supply Stack",
+  "prefabPath": "Props/Supply_Stack.prefab.json",
+  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Supply_Stack.png",
+  "goldPrice": 30
+}

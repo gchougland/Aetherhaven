@@ -1,0 +1,56 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_lockpick.items.Aetherhaven_Lockpick.name",
+    "Description": "aetherhaven_lockpick.items.Aetherhaven_Lockpick.description"
+  },
+  "Model": "Items/Events/Coffer_Key.blockymodel",
+  "Texture": "Items/Events/Coffer_Key_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Coffer_Key.png",
+  "PlayerAnimationsId": "Item",
+  "MaxStack": 100,
+  "Quality": "Common",
+  "Categories": [
+    "Items.Utility",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 5
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Tools"
+        ]
+      }
+    ],
+    "OutputQuantity": 5
+  },
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -15
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Lockpick"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Items_Ingots"
+}

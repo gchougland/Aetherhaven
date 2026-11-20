@@ -91,6 +91,9 @@
     "Deco_Scarak_Spit",
     "Tool_Pickaxe_Scrap"
   ],
+  "wintertideGifts": [
+    { "itemId": "Furniture_Village_Chest_Large", "count": 2 }
+  ],
   "reputationMilestones": [
     {
       "rewardId": "rep_warehouse_25",

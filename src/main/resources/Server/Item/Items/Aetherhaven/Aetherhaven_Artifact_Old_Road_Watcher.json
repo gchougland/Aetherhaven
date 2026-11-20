@@ -1,0 +1,69 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Old_Road_Watcher.name",
+    "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Old_Road_Watcher.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Furniture_Ancient_Statue.png",
+  "IconProperties": {
+    "Scale": 0.264,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -45.07
+    ]
+  },
+  "Scale": 0.6,
+  "BlockType": {
+    "BlockParticleSetId": "Stone",
+    "BlockSoundSetId": "Stone",
+    "PhysicalMaterialId": "Stone",
+    "CustomModel": "Blocks/Decorative_Sets/Ancient/Statue.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Decorative_Sets/Ancient/Statue_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "DrawType": "Model",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    },
+    "HitboxType": "Statue_Large",
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "VariantRotation": "NESW",
+    "ParticleColor": "#9f9e81",
+    "TextureComputedColor": "#5C5C3F"
+  },
+  "PlayerAnimationsId": "Block",
+  "ItemSoundSetId": "ISS_Blocks_Stone",
+  "Categories": [
+    "Blocks.Deco",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "Quality": "Rare",
+  "MaxStack": 10,
+  "Tags": {
+    "Type": [
+      "Relic"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  }
+}

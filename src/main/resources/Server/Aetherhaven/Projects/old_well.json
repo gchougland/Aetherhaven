@@ -1,0 +1,16 @@
+{
+  "id": "old_well",
+  "order": 10,
+  "nameLangKey": "aetherhaven_projects.projects.old_well.name",
+  "descriptionLangKey": "aetherhaven_projects.projects.old_well.description",
+  "perkLangKey": "aetherhaven_projects.projects.old_well.perk",
+  "iconItemId": "Container_Bucket",
+  "minimumTownLevel": 1,
+  "requirements": [
+    {"resourceTypeId": "Wood_All", "iconItemId": "Wood_Oak_Trunk", "labelLangKey": "aetherhaven_projects.need.anyLogs", "count":  20},
+    {"itemId": "Rock_Stone_Cobble", "count": 40}
+  ],
+  "goldCoins": 25,
+  "perk": {"type": "food", "amount": 5},
+  "giftGoldCoins": 10
+}

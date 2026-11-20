@@ -1,0 +1,32 @@
+{
+  "topics": {
+    "alchemist": "mechanic_alchemy",
+    "bard": "villager_bard",
+    "blacksmith": "villager_blacksmith",
+    "builder": "villager_builder",
+    "chef": "villager_chef",
+    "clown": "villager_clown",
+    "crafter": "villager_crafter",
+    "crystal_keeper": "villager_crystal_keeper",
+    "curator": "curiosity_museum",
+    "doctor": "mechanic_clinic",
+    "druid": "villager_druid",
+    "elder_lyren": "villager_elder",
+    "farmer": "mechanic_farm",
+    "florist": "villager_florist",
+    "furniture_merchant": "villager_furniture_merchant",
+    "guild_master": "mechanic_guild_hall_and_guards",
+    "halloween": "mechanic_festivals",
+    "innkeeper": "mechanic_inn_pool_visitors",
+    "leatherworker": "villager_leatherworker",
+    "logger": "mechanic_lumbermill",
+    "merchant": "villager_merchant",
+    "miner": "villager_miner",
+    "monster_hunter": "mechanic_hunting",
+    "priestess": "villager_priestess",
+    "pyrotechnic": "villager_pyrotechnic",
+    "rancher": "mechanic_barn",
+    "stablemaster": "curiosity_stables",
+    "warehouse_manager": "mechanic_warehouse"
+  }
+}

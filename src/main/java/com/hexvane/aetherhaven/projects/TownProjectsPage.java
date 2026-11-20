@@ -1,0 +1,228 @@
+package com.hexvane.aetherhaven.projects;
+
+import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
+import com.hexvane.aetherhaven.town.TownManager;
+import com.hexvane.aetherhaven.town.TownPopulation;
+import com.hexvane.aetherhaven.town.TownRecord;
+import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hypixel.hytale.codec.Codec;
+import com.hypixel.hytale.codec.KeyedCodec;
+import com.hypixel.hytale.codec.builder.BuilderCodec;
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
+import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
+import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.item.config.Item;
+import com.hypixel.hytale.server.core.inventory.InventoryComponent;
+import com.hypixel.hytale.server.core.inventory.container.CombinedItemContainer;
+import com.hypixel.hytale.server.core.ui.builder.EventData;
+import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
+import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+
+/** The town's projects: a card per project and a detail panel to contribute from the player's pack. */
+public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<TownProjectsPage.Data> {
+    private static final int COLUMNS = 2;
+    static final String PAGE = "Aetherhaven/ProjectsPage.ui";
+    static final String CARD = "Aetherhaven/ProjectsCard.ui";
+    static final String CARD_ROW = "Aetherhaven/ProjectsCardRow.ui";
+    static final String NEED = "Aetherhaven/ProjectsNeed.ui";
+
+    private record Context(TownManager manager, TownRecord town, CombinedItemContainer inventory, int level) {}
+
+    private final UUID townId;
+    private String selected;
+    private String note;
+    private boolean appended;
+
+    public TownProjectsPage(@Nonnull PlayerRef player, @Nonnull UUID townId) {
+        super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
+        this.townId = townId;
+    }
+
+    @Nullable
+    private Context current(Ref<EntityStore> ref, Store<EntityStore> store) {
+        var plugin = AetherhavenPlugin.get();
+        if (plugin == null || ref == null || !ref.isValid()) return null;
+        var manager = AetherhavenWorldRegistries.getOrCreateTownManager(store.getExternalData().getWorld(), plugin);
+        var town = manager.getTown(townId);
+        var inventory = InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING);
+        if (town == null || inventory == null || !town.hasMemberOrOwner(playerRef.getUuid())) return null;
+        return new Context(manager, town, inventory, TownPopulation.levelFor(TownPopulation.count(town)));
+    }
+
+    @Override
+    public void build(Ref<EntityStore> ref, UICommandBuilder b, UIEventBuilder e, Store<EntityStore> store) {
+        var c = current(ref, store);
+        if (c != null) {
+            int gift = TownProjectsService.deliverGifts(c.manager(), c.town(), playerRef.getUuid(), c.inventory());
+            if (gift > 0) note = "The town thanks you for your help with " + gift + " gold coins.";
+        }
+        fill(ref, b, e, store);
+    }
+
+    private boolean fill(Ref<EntityStore> ref, UICommandBuilder b, UIEventBuilder e, Store<EntityStore> store) {
+        var c = current(ref, store);
+        if (c == null) { close(); return false; }
+        if (!appended) {
+            b.append(PAGE);
+            appended = true;
+        }
+        List<ProjectDefinition> projects = TownProjectCatalog.get().all();
+        @Nullable TownProjects state = c.town().peekProjects();
+        if (selected == null || TownProjectCatalog.get().byId(selected) == null) selected = projects.isEmpty() ? null : projects.getFirst().id;
+
+        int done = 0;
+        for (ProjectDefinition def : projects) if (state != null && state.isCompleted(def.id)) done++;
+        b.set("#Summary.Text", "FINISHED " + done + " / " + projects.size());
+        b.set("#Perks.Text", perkSummary(state));
+
+        b.clear("#Grid");
+        for (int index = 0; index < projects.size(); index++) {
+            ProjectDefinition def = projects.get(index);
+            if (index % COLUMNS == 0) b.append("#Grid", CARD_ROW);
+            String row = "#Grid[" + index / COLUMNS + "]";
+            b.append(row, CARD);
+            String card = row + "[" + index % COLUMNS + "] #Card";
+            boolean finished = state != null && state.isCompleted(def.id);
+            String locked = TownProjectRules.lockedReason(def, c.level());
+            float fraction = TownProjectRules.fraction(state, def);
+            b.set(card + " #Icon.ItemId", def.iconItemId == null ? "" : def.iconItemId);
+            b.set(card + " #Name.TextSpans", Message.translation(def.nameLangKey));
+            b.set(card + " #Perk.TextSpans", perkMessage(def));
+            b.set(card + " #Bar.Value", fraction);
+            b.set(card + " #State.Text", finished ? "Finished" : locked != null ? locked : Math.round(fraction * 100) + "% gathered");
+            b.set(card + " #Stamp.Visible", finished);
+            b.set(card + " #Chosen.Visible", def.id.equals(selected));
+            e.addEventBinding(CustomUIEventBindingType.Activating, card, EventData.of("Action", "Select").append("Key", def.id), false);
+        }
+        drawDetail(b, e, c, state);
+        b.set("#Note.Text", note != null ? note
+            : projects.isEmpty() ? "No projects are available in this world." : "Pick a project, then give what you carry. Every bit counts.");
+        return true;
+    }
+
+    private void drawDetail(UICommandBuilder b, UIEventBuilder e, Context c, @Nullable TownProjects state) {
+        ProjectDefinition def = TownProjectCatalog.get().byId(selected);
+        b.clear("#Needs");
+        if (def == null) {
+            b.set("#DetailName.Text", "No project chosen");
+            b.set("#DetailDesc.Text", "");
+            b.set("#DetailPerk.Text", "");
+            b.set("#Helpers.Text", "");
+            return;
+        }
+        boolean finished = state != null && state.isCompleted(def.id);
+        String locked = TownProjectRules.lockedReason(def, c.level());
+        b.set("#DetailIcon.ItemId", def.iconItemId == null ? "" : def.iconItemId);
+        b.set("#DetailName.TextSpans", Message.translation(def.nameLangKey));
+        b.set("#DetailDesc.TextSpans", def.descriptionLangKey == null ? Message.raw("") : Message.translation(def.descriptionLangKey));
+        b.set("#DetailPerk.TextSpans", perkMessage(def));
+        b.set("#DetailState.Text", finished ? "FINISHED" : locked != null ? locked.toUpperCase(java.util.Locale.ROOT) : "WHAT IT NEEDS");
+        TownProjects.Progress progress = state == null ? null : state.peek(def.id);
+        int line = 0;
+        for (Map.Entry<String, Integer> need : def.needs().entrySet()) {
+            String key = need.getKey();
+            int delivered = progress == null ? 0 : Math.min(need.getValue(), progress.delivered().getOrDefault(key, 0));
+            if (finished) delivered = need.getValue();
+            int have = TownProjectsService.carried(c.inventory(), def, key);
+            int remaining = finished ? 0 : TownProjectRules.remaining(state, def, key);
+            b.append("#Needs", NEED);
+            String path = "#Needs[" + line++ + "]";
+            ProjectDefinition.Requirement req = requirement(def, key);
+            String icon = req == null ? com.hexvane.aetherhaven.economy.GoldCoinPayment.coinItemId() : req.icon();
+            b.set(path + " #NeedIcon.ItemId", icon);
+            b.set(path + " #NeedName.TextSpans", rowName(req, icon));
+            b.set(path + " #NeedCount.Text", delivered + " / " + need.getValue());
+            b.set(path + " #NeedCarried.Text", remaining > 0 ? "You carry " + have : "Covered");
+            b.set(path + " #Give.Disabled", remaining <= 0 || have <= 0 || locked != null);
+            e.addEventBinding(CustomUIEventBindingType.Activating, path + " #Give",
+                EventData.of("Action", "Give").append("Key", def.id + "|" + key), false);
+        }
+        b.set("#Helpers.Text", helpers(progress));
+    }
+
+    @Nullable
+    private static ProjectDefinition.Requirement requirement(ProjectDefinition def, String key) {
+        for (ProjectDefinition.Requirement r : def.requirements()) if (r.key().equals(key)) return r;
+        return null;
+    }
+
+    @Nonnull
+    private static Message rowName(@Nullable ProjectDefinition.Requirement req, @Nonnull String icon) {
+        if (req == null) return Message.translation("aetherhaven_projects.need.gold");
+        if (req.labelLangKey != null && !req.labelLangKey.isBlank()) return Message.translation(req.labelLangKey);
+        Item asset = icon.isBlank() ? null : Item.getAssetMap().getAsset(icon);
+        if (asset != null && asset.getTranslationKey() != null && !asset.getTranslationKey().isBlank()) {
+            return Message.translation(asset.getTranslationKey());
+        }
+        return Message.raw(icon);
+    }
+
+    @Nonnull
+    private static Message perkMessage(@Nonnull ProjectDefinition def) {
+        return def.perkLangKey == null || def.perkLangKey.isBlank() ? Message.raw("") : Message.translation(def.perkLangKey);
+    }
+
+    @Nonnull
+    static String perkSummary(@Nullable TownProjects state) {
+        List<String> parts = new ArrayList<>();
+        if (TownPerks.foodBonus(state) > 0) parts.add("+" + TownPerks.foodBonus(state) + " food");
+        if (TownPerks.tithePercent(state) > 0) parts.add("+" + TownPerks.tithePercent(state) + "% morning tithe");
+        if (TownPerks.productionPercent(state) > 0) parts.add(TownPerks.productionPercent(state) + "% faster mine, farm and barn");
+        return parts.isEmpty() ? "No town perks yet" : "Town perks: " + String.join(", ", parts);
+    }
+
+    @Nonnull
+    static String helpers(@Nullable TownProjects.Progress progress) {
+        if (progress == null || progress.contributors().isEmpty()) return "Nobody has helped yet. Be the first!";
+        List<String> parts = new ArrayList<>();
+        progress.contributors().entrySet().stream()
+            .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+            .limit(8)
+            .forEach(entry -> parts.add(progress.names().getOrDefault(entry.getKey(), "A neighbour") + " (" + entry.getValue() + ")"));
+        String more = progress.contributors().size() > 8 ? " and " + (progress.contributors().size() - 8) + " more" : "";
+        return "Helped so far: " + String.join(", ", parts) + more;
+    }
+
+    @Override
+    public void handleDataEvent(Ref<EntityStore> ref, Store<EntityStore> store, Data data) {
+        var c = current(ref, store);
+        if (c == null || data.action == null) { close(); return; }
+        note = null;
+        switch (data.action) {
+            case "Select" -> { if (TownProjectCatalog.get().byId(data.key) != null) selected = data.key; }
+            case "Give" -> {
+                int bar = data.key == null ? -1 : data.key.indexOf('|');
+                ProjectDefinition def = bar < 0 ? null : TownProjectCatalog.get().byId(data.key.substring(0, bar));
+                if (def != null) {
+                    note = TownProjectsService.contribute(store.getExternalData().getWorld(), store, c.manager(), c.town(),
+                        playerRef.getUuid(), playerRef.getUsername() == null ? "" : playerRef.getUsername(), c.inventory(), def,
+                        data.key.substring(bar + 1));
+                    int gift = TownProjectsService.deliverGifts(c.manager(), c.town(), playerRef.getUuid(), c.inventory());
+                    if (gift > 0) note = note + " The town thanks you with " + gift + " gold coins.";
+                }
+            }
+            default -> {}
+        }
+        var b = new UICommandBuilder();
+        var e = new UIEventBuilder();
+        if (fill(ref, b, e, store)) sendUpdate(b, e, false);
+    }
+
+    public static final class Data {
+        public static final BuilderCodec<Data> CODEC = BuilderCodec.builder(Data.class, Data::new)
+            .append(new KeyedCodec<>("Action", Codec.STRING), (d, v) -> d.action = v, d -> d.action).add()
+            .append(new KeyedCodec<>("Key", Codec.STRING), (d, v) -> d.key = v, d -> d.key).add().build();
+        String action, key;
+    }
+}

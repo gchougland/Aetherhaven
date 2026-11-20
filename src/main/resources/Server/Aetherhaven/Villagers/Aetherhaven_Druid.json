@@ -102,6 +102,10 @@
     "Ingredient_Void_Essence",
     "Ingredient_Voidheart"
   ],
+  "wintertideGifts": [
+    { "pickOne": ["Plant_Seeds_Health3", "Plant_Seeds_Mana3", "Plant_Seeds_Stamina3"], "count": 10 },
+    { "itemId": "Tool_Fertilizer_Crystal", "count": 5 }
+  ],
   "reputationMilestones": [
     {
       "rewardId": "rep_druid_25",

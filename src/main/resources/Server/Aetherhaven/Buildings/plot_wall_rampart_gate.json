@@ -1,0 +1,65 @@
+{
+  "id": "plot_wall_rampart_gate",
+  "displayName": "Rampart gatehouse",
+  "description": "A way through the rampart between two brazier lit piers.",
+  "prefabPath": "Wall_Rampart_Gate.prefab.json",
+  "plotTokenItemId": "Aetherhaven_Token_Wall_Gate",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "rotationYaw": "None",
+  "selfBuildGameDays": 0.3,
+  "treasuryGoldCoinCost": 25,
+  "consumesPlotToken": false,
+  "excludeFromTownJournal": true,
+  "wallSegment": true,
+  "materials": [
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 300
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 150
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 10
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_walls.buildings.plot_wall_rampart_gate.displayName",
+  "styleId": "mossy_rampart",
+  "wallPiece": {
+    "role": "gate",
+    "boundsLocal": {
+      "min": [
+        -2,
+        0,
+        -7
+      ],
+      "max": [
+        2,
+        13,
+        8
+      ]
+    },
+    "connections": [
+      {
+        "face": "north",
+        "local": [
+          0,
+          -7
+        ]
+      },
+      {
+        "face": "south",
+        "local": [
+          0,
+          8
+        ]
+      }
+    ]
+  }
+}

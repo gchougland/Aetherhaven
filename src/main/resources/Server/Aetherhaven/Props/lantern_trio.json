@@ -1,0 +1,7 @@
+{
+  "id": "lantern_trio",
+  "displayName": "Lantern Trio",
+  "prefabPath": "Props/Lantern_Trio.prefab.json",
+  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Lantern_Trio.png",
+  "goldPrice": 50
+}

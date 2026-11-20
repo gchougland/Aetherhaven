@@ -1,0 +1,9 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+Group { Anchor: (Width: 62, Height: 58);
+ Group #Slot { Anchor: (Width: 54, Height: 54); Background: $T.@Slot;
+  ItemIcon #TileIcon { Anchor: (Left: 5, Top: 3, Width: 44, Height: 44); }
+  Label #TileCount { Anchor: (Right: 4, Bottom: 2, Width: 48, Height: 16); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: End); }
+  Group #TileTaken { Anchor: (Full: 0); Background: #000000(0.55); Visible: false; HitTestVisible: false; }
+ }
+}

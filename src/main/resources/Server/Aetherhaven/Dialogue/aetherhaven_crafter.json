@@ -108,6 +108,17 @@
           "whenFalse": "hide"
         },
         {
+          "text": "aetherhaven_tutors.ask.crafter",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_crafter"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_crafter.bye",
           "next": null
         }

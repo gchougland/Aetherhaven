@@ -122,6 +122,7 @@ aetherhaven.profession.kind.priestess=Priestess
 aetherhaven.profession.kind.miner=Miner
 aetherhaven.profession.kind.logger=Logger
 aetherhaven.profession.kind.rancher=Rancher
+aetherhaven.profession.kind.stablemaster=Stablemaster
 aetherhaven.profession.kind.guild_master=Guild Master
 aetherhaven.profession.kind.crystal_keeper=Crystal Keeper
 aetherhaven.profession.kind.pyrotechnic=Pyrotechnic
@@ -147,3 +148,4 @@ aetherhaven.profession.kind.monster_hunter=Monster Hunter
 aetherhaven.profession.kind.crafter=Crafter
 
 aetherhaven.profession.kind.leatherworker=Leatherworker
+aetherhaven.profession.kind.curator=Curator

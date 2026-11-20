@@ -215,6 +215,7 @@ public final class AetherhavenCoreBootstrap {
         com.hexvane.aetherhaven.ui.ToolKeyPromptOverrides.register(plugin);
         // After shared components and the /ah command tree — feature packs register systems and subcommands.
         AetherhavenFeatureBootstrap.registerEnabled(plugin);
+        plugin.attachAetherhavenTestCommand();
         com.hexvane.aetherhaven.leveling.LevelingIntegration.register(plugin);
         LOGGER.atInfo().log("Aetherhaven core v%s setup complete", plugin.getManifest().getVersion().toString());
     }

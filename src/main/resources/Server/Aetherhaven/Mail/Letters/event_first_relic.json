@@ -1,0 +1,10 @@
+{
+    "id":  "event_first_relic",
+    "sender":  "Aetherhaven_Alchemist",
+    "subjectLangKey":  "aetherhaven_mail.letter.event_first_relic.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.event_first_relic.body",
+    "trigger":  {
+                    "type":  "event",
+                    "event":  "archaeology.unearthed"
+                }
+}

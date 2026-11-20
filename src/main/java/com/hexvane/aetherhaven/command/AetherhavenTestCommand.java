@@ -30,9 +30,20 @@ import org.joml.Vector3d;
 
 /** Operator tools for repeatable local gameplay checks. Never advances simulation off screen. */
 public final class AetherhavenTestCommand extends AbstractCommandCollection {
+    private static AetherhavenTestCommand instance;
+
+    /** Lets a feature pack add its own in-server check under /ah test while the plugin is setting up. */
+    public static void addFeatureCheck(@Nonnull com.hypixel.hytale.server.core.command.system.AbstractCommand check) {
+        AetherhavenTestCommand current = instance;
+        if (current != null && !current.hasBeenRegistered()) {
+            current.addSubCommand(check);
+        }
+    }
+
     public AetherhavenTestCommand() {
         super("test", "aetherhaven_test.commands.root");
         setPermissionGroups("hytale:WorldEditor");
+        instance = this;
         addSubCommand(new Escort());
         addSubCommand(new Residents());
         addSubCommand(new Workplaces());

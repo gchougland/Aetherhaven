@@ -20,7 +20,19 @@ public final class AetherhavenCommand extends AbstractCommandCollection {
         this.addSubCommand(new CreateTownsfolkCommand());
         this.addSubCommand(new AetherhavenPlotsCommand());
         this.addSubCommand(new AetherhavenPlotTokenCommand());
-        this.addSubCommand(new AetherhavenTestCommand());
+        this.testCommand = new AetherhavenTestCommand();
         this.addSubCommand(new AetherhavenHalloweenCommand());
+    }
+
+    /** Held back from the tree until the feature packs have added their checks: an attached command takes no more. */
+    private final AetherhavenTestCommand testCommand;
+    private boolean testCommandAttached;
+
+    /** Attaches /ah test. Call once, after every feature pack has registered. */
+    public void attachTestCommand() {
+        if (!this.testCommandAttached) {
+            this.testCommandAttached = true;
+            this.addSubCommand(this.testCommand);
+        }
     }
 }

@@ -1,0 +1,36 @@
+{
+    "TranslationProperties":  {
+                                  "Name":  "aetherhaven_critters.items.Aetherhaven_Critter_Crab.name",
+                                  "Description":  "aetherhaven_critters.items.Aetherhaven_Critter_Crab.description"
+                              },
+    "Icon":  "Icons/ItemsGenerated/Aetherhaven_Critter_Crab.png",
+    "Model":  "NPC/Swimming_Beast/Crab/Models/Model.blockymodel",
+    "Texture":  "NPC/Swimming_Beast/Crab/Models/Texture.png",
+    "PlayerAnimationsId":  "Item",
+    "Scale":  0.3,
+    "MaxStack":  10,
+    "Categories":  [
+                       "Items.Utility",
+                       "Aetherhaven.All"
+                   ],
+    "Set":  "Aetherhaven",
+    "Quality":  "Uncommon",
+    "Interactions":  {
+                         "Secondary":  {
+                                           "Interactions":  [
+                                                                {
+                                                                    "Type":  "AetherhavenCrittersRelease"
+                                                                }
+                                                            ],
+                                           "HudInputBindingEntry":  "aetherhaven_tool_keys.aetherhaven.toolKeys.critter.secondary"
+                                       }
+                     },
+    "Tags":  {
+                 "Type":  [
+                              "Critter"
+                          ],
+                 "Family":  [
+                                "Aetherhaven"
+                            ]
+             }
+}

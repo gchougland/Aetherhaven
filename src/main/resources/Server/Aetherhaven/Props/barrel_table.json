@@ -1,0 +1,7 @@
+{
+  "id": "barrel_table",
+  "displayName": "Barrel Table",
+  "prefabPath": "Props/Barrel_Table.prefab.json",
+  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Barrel_Table.png",
+  "goldPrice": 30
+}

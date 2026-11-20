@@ -5,6 +5,10 @@
       "labelLang": "aetherhaven_plot_creator.aetherhaven.plotcreator.mainType.plot_barn"
     },
     {
+      "id": "plot_stables",
+      "labelLang": "aetherhaven_stablemaster.building.name"
+    },
+    {
       "id": "plot_blacksmith_shop",
       "labelLang": "aetherhaven_plot_creator.aetherhaven.plotcreator.mainType.plot_blacksmith_shop"
     },
@@ -107,6 +111,10 @@
     {
       "id": "plot_leatherworker",
       "labelLang": "aetherhaven_leatherworker.building.name"
+    },
+    {
+      "id": "plot_museum",
+      "labelLang": "aetherhaven_curator.building.name"
     }
   ]
 }

@@ -68,7 +68,10 @@ public final class TownTerritoryUseBlockSystem extends EntityEventSystem<EntityS
             && FestivalOpenAccess.isInsideRunningFestivalSquare(plugin, town, pos.x, pos.y, pos.z)) {
             return;
         }
-        if (!TownTerritoryGuard.playerMayUse(town, playerUuid, kind)) {
+        if (TownTerritoryGuard.isLotSign(event.getBlockType())) {
+            return;
+        }
+        if (!TownTerritoryGuard.allowsWithLots(TownTerritoryGuard.playerMayUse(town, playerUuid, kind), town, playerUuid, pos)) {
             event.setCancelled(true);
         }
     }

@@ -183,6 +183,17 @@
           "next": "ivy_quest_shop"
         },
         {
+          "text": "aetherhaven_tutors.ask.florist",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_florist"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_florist.aetherhaven.dialogue.aetherhaven_florist.root.c_goodbye",
           "next": null
         }

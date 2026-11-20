@@ -124,6 +124,17 @@
           "whenFalse": "hide"
         },
         {
+          "text": "aetherhaven_tutors.ask.doctor",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "mechanic_clinic"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_doctor.bye",
           "next": null
         }

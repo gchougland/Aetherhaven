@@ -1,0 +1,68 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_trophies.items.Aetherhaven_Trophy_Snowball.name",
+    "Description": "aetherhaven_trophies.items.Aetherhaven_Trophy_Snowball.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Deco_Target.png",
+  "Categories": [
+    "Blocks.Deco",
+    "Aetherhaven.All"
+  ],
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Miscellaneous/HayTarget.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Miscellaneous/HayTarget_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "Flags": {
+      "IsStackable": false
+    },
+    "RandomRotation": "None",
+    "Gathering": {
+      "Soft": {}
+    },
+    "BlockParticleSetId": "Grass",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "VariantRotation": "NESW",
+    "ParticleColor": "#e7bf74",
+    "TextureComputedColor": "#A9773D"
+  },
+  "PlayerAnimationsId": "Block",
+  "IconProperties": {
+    "Scale": 0.51,
+    "Translation": [
+      0,
+      -13.5
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Trophy"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "Set": "Aetherhaven",
+  "Quality": "Rare",
+  "MaxStack": 10
+}

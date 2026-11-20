@@ -1,0 +1,17 @@
+{
+    "id":  "rep_doctor_25",
+    "sender":  "Aetherhaven_Doctor",
+    "subjectLangKey":  "aetherhaven_mail.letter.rep_doctor_25.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.rep_doctor_25.body",
+    "items":  [
+                  {
+                      "itemId":  "Potion_Health_Lesser",
+                      "count":  2
+                  }
+              ],
+    "trigger":  {
+                    "type":  "reputation",
+                    "villager":  "Aetherhaven_Doctor",
+                    "reputation":  25
+                }
+}

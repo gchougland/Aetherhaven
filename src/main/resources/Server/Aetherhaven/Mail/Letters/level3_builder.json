@@ -1,0 +1,16 @@
+{
+    "id":  "level3_builder",
+    "sender":  "Aetherhaven_Builder",
+    "subjectLangKey":  "aetherhaven_mail.letter.level3_builder.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.level3_builder.body",
+    "items":  [
+                  {
+                      "itemId":  "Wood_Hardwood_Planks",
+                      "count":  20
+                  }
+              ],
+    "trigger":  {
+                    "type":  "townLevel",
+                    "townLevel":  3
+                }
+}

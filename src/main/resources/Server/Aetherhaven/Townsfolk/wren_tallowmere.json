@@ -1,0 +1,37 @@
+{
+  "id": "wren_tallowmere",
+  "displayName": "Wren Tallowmere",
+  "gender": "female",
+  "race": "human",
+  "modelAssetId": "Wren_Tallowmere",
+  "personalityIds": [
+    "cheerful",
+    "crafty",
+    "gossipy"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "BrightFemaleHigher",
+  "moveInRequirements": [
+    {
+      "itemId": "Ingredient_Tree_Sap",
+      "count": 5
+    },
+    {
+      "itemId": "Ingredient_Fabric_Scrap_Wool",
+      "count": 3
+    }
+  ],
+  "startingSkills": {
+    "crafting": 5,
+    "alchemy": 4,
+    "commerce": 2
+  },
+  "startingAttributes": {
+    "dexterity": 7,
+    "intelligence": 6
+  }
+}

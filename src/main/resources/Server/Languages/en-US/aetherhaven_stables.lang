@@ -1,0 +1,7 @@
+buy.done=Wren leads a horse out to the paddock. It is a town horse, tamed and ready to ride.
+buy.doneBeside=The paddock is not clear, so Wren hands you the reins right here. It is a town horse, tamed and ready to ride.
+buy.noStables=This town has no finished Stables yet. Build one and the horse will have a paddock to stand in.
+buy.limit=You have already bought two horses here. Wren keeps the rest for other riders.
+buy.notLoaded=The paddock is too far away right now. Ask again beside the Stables.
+buy.noGold=A horse costs 60 gold. You do not have enough.
+buy.failed=The horse could not be brought out. You were not charged.

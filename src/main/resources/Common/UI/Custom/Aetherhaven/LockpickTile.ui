@@ -1,0 +1,21 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+Group { Anchor: (Width: 100, Height: 50);
+  Button #Tile { Anchor: (Width: 94, Height: 46); TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+    Style: (Default: (Background: $T.@Slot), Hovered: (Background: $T.@CardHovered), Pressed: (Background: $T.@CardPressed), Disabled: (Background: $T.@Inset));
+    Group #TileLow { Anchor: (Full: 4); Background: #1f3550(0.92); Visible: false; HitTestVisible: false;
+      Label { Text: "TOO LOW"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #8fb8e6); }
+    }
+    Group #TileHigh { Anchor: (Full: 4); Background: #4f2622(0.92); Visible: false; HitTestVisible: false;
+      Label { Text: "TOO HIGH"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #e8a094); }
+    }
+    Group #TileSet { Anchor: (Full: 4); Background: #2c7a43(0.95); Visible: false; HitTestVisible: false;
+      Label { Text: "SET"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #eaffea); }
+    }
+    Group #TileSlipped { Anchor: (Full: 4); Background: #8a671c(0.95); Visible: false; HitTestVisible: false;
+      Label { Text: "SLIPPED"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #fff1c4); }
+    }
+    Group #TileOff { Anchor: (Full: 3); Background: #0b1118(0.72); Visible: false; HitTestVisible: false; }
+    Label #TileHeight { Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 20, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); HitTestVisible: false; }
+  }
+}

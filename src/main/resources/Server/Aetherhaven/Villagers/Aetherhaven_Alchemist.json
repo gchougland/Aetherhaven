@@ -98,6 +98,9 @@
     "Potion_Morph_Frog",
     "Potion_Morph_Mouse"
   ],
+  "wintertideGifts": [
+    { "pickOne": ["Potion_Health_Greater", "Potion_Stamina_Greater", "Potion_Signature_Greater"], "count": 3, "repeats": 2 }
+  ],
   "reputationMilestones": [
     {
       "rewardId": "rep_alchemist_25",

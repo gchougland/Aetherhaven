@@ -40,7 +40,7 @@ public final class ProductionAccrualEngine {
         }
         state.migrateIfNeeded();
         double timeMul = cfg.getProductionTimeMultiplier();
-        double speedMul = WorkplaceProductionUpgrades.speedMultiplier(state);
+        double speedMul = WorkplaceProductionUpgrades.speedMultiplier(state) * com.hexvane.aetherhaven.projects.TownPerks.productionSpeed(town.peekProjects());
         double mismatchMul = cfg.getProductionZoneMismatchTimeMultiplier();
         Integer adventureZone =
             ProductionResourceZoneAffinity.resolveAdventureZoneOrSkip(world, plotBlockX, plotBlockZ);

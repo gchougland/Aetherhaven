@@ -199,6 +199,17 @@
           "next": "thalen_quest_barn"
         },
         {
+          "text": "aetherhaven_tutors.ask.rancher",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "mechanic_barn"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_rancher.aetherhaven.dialogue.aetherhaven_rancher.root.c4",
           "next": null
         }

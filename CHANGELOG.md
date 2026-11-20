@@ -1,5 +1,30 @@
 # Changelog
 
+## [5.0.0] - Unreleased
+
+### Added
+
+- **Museum** Recruit Professor Hobart Quillfeather, build the Museum and donate your finds to fill its wings for gold and gifts.
+- **Dig spots and relics** Dig spots appear around your town each morning. Craft a Trowel to unearth clay, gems and twelve relics of old Orbis.
+- **Critter catching** Craft a Critter Net to catch frogs, birds, crabs and other small creatures, then set them free in your garden or show them in the Museum.
+- **Festival trophies** Be in your town during a festival to take home its keepsake, eight in all.
+- **Mail** Craft a mailbox to receive letters and small gifts from your villagers, with birthday reminders and seasonal greetings.
+- **Strongboxes and lockpicking** Buy locked strongboxes from the Merchant and pick them pin by pin for gold and gems.
+- **Town Notice Board** See the day, festivals, birthdays and town news at a glance, and help three villagers with small requests each morning.
+- **Town projects** Work together on eight town projects, each giving your town a lasting perk such as more food or a bigger morning tithe.
+- **Deeded lots** Mark out pieces of your town with a Lot Sign and sell or rent them to other players, who can build only inside their own lot.
+- **Stables** Recruit Wren Hartwell the Stablemaster, build her Stables and buy a town horse to ride.
+- **Charter Ring** Craft a ring that carries you home to your town charter.
+- **Sapling Shears** Snip leaves with these shears to collect saplings of any tree.
+- **Bridge Builder** Mark a block on each bank and raise a bridge between them, in three styles.
+- **New house designs** Build a Thatched Cottage, a Stone Townhouse or a Timber Longhouse in place of the standard house.
+- **Garden plots** Build a Rose Garden, a Koi Pond or an Orchard Corner as new looks for your town park.
+- **Wall styles** The Wall Wand can now build a Timber Palisade or a Mossy Rampart.
+- **Street and garden props** Ten new props, from a stone well and a fountain to a market stall, sold by the Furniture Merchant.
+- **New townsfolk** Meet six new townsfolk, including Mortimer Graves, a kindly skeleton gravedigger.
+- **Villagers who teach** Ask a villager about their work and your Town Journal opens at the guide page that explains it.
+- **Festival chatter** The newer villagers have their own lines at every festival, and their own Wintertide gifts and thanks.
+
 ## [4.0.4] - 10/31/2026
 
 ### Added

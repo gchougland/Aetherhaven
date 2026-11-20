@@ -1,0 +1,38 @@
+{
+  "id": "tobias_quill",
+  "displayName": "Tobias Quill",
+  "gender": "male",
+  "race": "human",
+  "modelAssetId": "Tobias_Quill",
+  "personalityIds": [
+    "curious",
+    "silly",
+    "bookworm"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "BrightMaleHigher",
+  "moveInRequirements": [
+    {
+      "itemId": "Ingredient_Bar_Copper",
+      "count": 5
+    },
+    {
+      "itemId": "Ingredient_Charcoal",
+      "count": 5
+    }
+  ],
+  "startingSkills": {
+    "crafting": 5,
+    "blacksmithing": 4,
+    "jewelry": 2,
+    "ranching": 0
+  },
+  "startingAttributes": {
+    "intelligence": 9,
+    "dexterity": 4
+  }
+}

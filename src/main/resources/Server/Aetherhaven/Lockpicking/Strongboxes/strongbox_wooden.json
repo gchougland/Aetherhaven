@@ -1,0 +1,29 @@
+{
+  "id": "wooden",
+  "order": 1,
+  "itemId": "Aetherhaven_Strongbox_Wooden",
+  "name": "Wooden Strongbox",
+  "pins": 3,
+  "heights": 4,
+  "tension": 3,
+  "pickBudget": 3,
+  "experience": 10,
+  "cleanExperience": 5,
+  "loot": {
+    "goldMin": 10,
+    "goldMax": 30,
+    "cleanGold": 10,
+    "rolls": 2,
+    "entries": [
+      { "itemId": "Ingredient_Bar_Copper", "min": 2, "max": 4, "weight": 30 },
+      { "itemId": "Ingredient_Bar_Iron", "min": 1, "max": 3, "weight": 25 },
+      { "itemId": "Ingredient_Leather_Light", "min": 2, "max": 4, "weight": 20 },
+      { "itemId": "Ingredient_Fabric_Scrap_Linen", "min": 3, "max": 6, "weight": 20 },
+      { "itemId": "Rock_Gem_Topaz", "min": 1, "max": 1, "weight": 5 }
+    ],
+    "cleanBonus": [
+      { "itemId": "Aetherhaven_Lockpick", "min": 1, "max": 2, "weight": 3 },
+      { "itemId": "Ingredient_Bar_Iron", "min": 2, "max": 3, "weight": 2 }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "dark_timber",
+  "order": 30,
+  "nameLangKey": "aetherhaven_bridge.style.darkTimber",
+  "deckBlockId": "Wood_Darkwood_Planks",
+  "railBlockId": "Wood_Darkwood_Fence",
+  "postBlockId": "Wood_Darkwood_Planks"
+}

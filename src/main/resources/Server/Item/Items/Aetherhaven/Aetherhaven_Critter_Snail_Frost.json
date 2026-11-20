@@ -1,0 +1,36 @@
+{
+    "TranslationProperties":  {
+                                  "Name":  "aetherhaven_critters.items.Aetherhaven_Critter_Snail_Frost.name",
+                                  "Description":  "aetherhaven_critters.items.Aetherhaven_Critter_Snail_Frost.description"
+                              },
+    "Icon":  "Icons/ItemsGenerated/Aetherhaven_Critter_Snail_Frost.png",
+    "Model":  "NPC/Beast/Snail/Models/Model.blockymodel",
+    "Texture":  "NPC/Beast/Snail/Models/Model_Frost.png",
+    "PlayerAnimationsId":  "Item",
+    "Scale":  0.5,
+    "MaxStack":  10,
+    "Categories":  [
+                       "Items.Utility",
+                       "Aetherhaven.All"
+                   ],
+    "Set":  "Aetherhaven",
+    "Quality":  "Uncommon",
+    "Interactions":  {
+                         "Secondary":  {
+                                           "Interactions":  [
+                                                                {
+                                                                    "Type":  "AetherhavenCrittersRelease"
+                                                                }
+                                                            ],
+                                           "HudInputBindingEntry":  "aetherhaven_tool_keys.aetherhaven.toolKeys.critter.secondary"
+                                       }
+                     },
+    "Tags":  {
+                 "Type":  [
+                              "Critter"
+                          ],
+                 "Family":  [
+                                "Aetherhaven"
+                            ]
+             }
+}

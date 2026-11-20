@@ -30,6 +30,7 @@ public final class TownPopulation {
         }
         // A restaurant's Provisions upgrades cook from the farms and ranches, so they are counted against them.
         food += com.hexvane.aetherhaven.restaurant.RestaurantBenefitService.provisionsFoodPoints(town, catalog, farmAndRanchFood);
+        food += com.hexvane.aetherhaven.projects.TownPerks.foodBonus(town.peekProjects()); // Town projects; 0 without any.
         int level = levelFor(residents);
         int next = level < LEVEL_STARTS.length ? LEVEL_STARTS[level] : 0;
         int start = LEVEL_STARTS[level - 1];

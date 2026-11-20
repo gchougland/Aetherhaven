@@ -1,0 +1,9 @@
+{
+    "id":  "welcome_lyren",
+    "sender":  "Aetherhaven_Elder_Lyren",
+    "subjectLangKey":  "aetherhaven_mail.letter.welcome_lyren.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.welcome_lyren.body",
+    "trigger":  {
+                    "type":  "welcome"
+                }
+}

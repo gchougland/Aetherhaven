@@ -607,6 +607,69 @@ public final class TownRecord {
         return hunts;
     }
 
+    // 5.0 feature states. Older saves have none of these: the get methods create one on first use and the peek
+    // methods never do.
+    private com.hexvane.aetherhaven.museum.TownMuseum museum;
+    public com.hexvane.aetherhaven.museum.TownMuseum getMuseum() {
+        if (museum == null) museum = new com.hexvane.aetherhaven.museum.TownMuseum();
+        return museum;
+    }
+    public com.hexvane.aetherhaven.museum.TownMuseum peekMuseum() { return museum; }
+    private com.hexvane.aetherhaven.archaeology.TownArchaeology archaeology;
+    public com.hexvane.aetherhaven.archaeology.TownArchaeology getArchaeology() {
+        if (archaeology == null) archaeology = new com.hexvane.aetherhaven.archaeology.TownArchaeology();
+        return archaeology;
+    }
+    public com.hexvane.aetherhaven.archaeology.TownArchaeology peekArchaeology() { return archaeology; }
+    private com.hexvane.aetherhaven.critters.TownCritters critters;
+    public com.hexvane.aetherhaven.critters.TownCritters getCritters() {
+        if (critters == null) critters = new com.hexvane.aetherhaven.critters.TownCritters();
+        return critters;
+    }
+    public com.hexvane.aetherhaven.critters.TownCritters peekCritters() { return critters; }
+    private com.hexvane.aetherhaven.mail.TownMail mail;
+    public com.hexvane.aetherhaven.mail.TownMail getMail() {
+        if (mail == null) mail = new com.hexvane.aetherhaven.mail.TownMail();
+        return mail;
+    }
+    public com.hexvane.aetherhaven.mail.TownMail peekMail() { return mail; }
+    private com.hexvane.aetherhaven.lockpick.TownLockpicking lockpicking;
+    public com.hexvane.aetherhaven.lockpick.TownLockpicking getLockpicking() {
+        if (lockpicking == null) lockpicking = new com.hexvane.aetherhaven.lockpick.TownLockpicking();
+        return lockpicking;
+    }
+    public com.hexvane.aetherhaven.lockpick.TownLockpicking peekLockpicking() { return lockpicking; }
+    private com.hexvane.aetherhaven.lots.TownLots lots;
+    public com.hexvane.aetherhaven.lots.TownLots getLots() {
+        if (lots == null) lots = new com.hexvane.aetherhaven.lots.TownLots();
+        return lots;
+    }
+    public com.hexvane.aetherhaven.lots.TownLots peekLots() { return lots; }
+    private com.hexvane.aetherhaven.noticeboard.TownNoticeBoard noticeBoard;
+    public com.hexvane.aetherhaven.noticeboard.TownNoticeBoard getNoticeBoard() {
+        if (noticeBoard == null) noticeBoard = new com.hexvane.aetherhaven.noticeboard.TownNoticeBoard();
+        return noticeBoard;
+    }
+    public com.hexvane.aetherhaven.noticeboard.TownNoticeBoard peekNoticeBoard() { return noticeBoard; }
+    private com.hexvane.aetherhaven.projects.TownProjects projects;
+    public com.hexvane.aetherhaven.projects.TownProjects getProjects() {
+        if (projects == null) projects = new com.hexvane.aetherhaven.projects.TownProjects();
+        return projects;
+    }
+    public com.hexvane.aetherhaven.projects.TownProjects peekProjects() { return projects; }
+    private com.hexvane.aetherhaven.stables.TownStables stables;
+    public com.hexvane.aetherhaven.stables.TownStables getStables() {
+        if (stables == null) stables = new com.hexvane.aetherhaven.stables.TownStables();
+        return stables;
+    }
+    public com.hexvane.aetherhaven.stables.TownStables peekStables() { return stables; }
+    private com.hexvane.aetherhaven.trophies.TownTrophies trophies;
+    public com.hexvane.aetherhaven.trophies.TownTrophies getTrophies() {
+        if (trophies == null) trophies = new com.hexvane.aetherhaven.trophies.TownTrophies();
+        return trophies;
+    }
+    public com.hexvane.aetherhaven.trophies.TownTrophies peekTrophies() { return trophies; }
+
     public com.hexvane.aetherhaven.clinic.TownClinic getClinic() {
         if (clinic == null) clinic = new com.hexvane.aetherhaven.clinic.TownClinic();
         return clinic;

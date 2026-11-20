@@ -1,0 +1,61 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Trork_War_Tally.name",
+    "Description": "aetherhaven_archaeology.items.Aetherhaven_Artifact_Trork_War_Tally.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Bone_Skulls.png",
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Translation": [
+      1.8,
+      -9
+    ],
+    "Rotation": [
+      0,
+      293.625,
+      336.375
+    ]
+  },
+  "BlockType": {
+    "DrawType": "Model",
+    "CustomModel": "Blocks/Dungeons/Bone_Skulls.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Dungeons/Bone_Skulls_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "Flags": {},
+    "RandomRotation": "YawStep1",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Rocks"
+      }
+    },
+    "BlockParticleSetId": "Stone",
+    "BlockSoundSetId": "Bone",
+    "PhysicalMaterialId": "Stone",
+    "HitboxType": "Plant_Medium",
+    "Material": "Solid",
+    "Opacity": "Semitransparent",
+    "ParticleColor": "#dccd97",
+    "TextureComputedColor": "#8E845E"
+  },
+  "PlayerAnimationsId": "Item",
+  "ItemSoundSetId": "ISS_Items_Bones",
+  "Categories": [
+    "Blocks.Deco",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "Quality": "Rare",
+  "MaxStack": 10,
+  "Tags": {
+    "Type": [
+      "Relic"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  }
+}

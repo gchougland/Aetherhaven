@@ -1,0 +1,6 @@
+items.Aetherhaven_Notice_Board.name=Town Notice Board
+items.Aetherhaven_Notice_Board.description=The town's daily bulletin. See the date, upcoming festivals and birthdays, the latest news, and help neighbours with their daily requests.
+hint=Press [{key}] to read the notice board
+noTown=This notice board is not inside a town yet. Join or found one first.
+posted={count} new requests are pinned to the notice board in {town}.
+log.helped={player} brought {villager} {count} {item} from the notice board.

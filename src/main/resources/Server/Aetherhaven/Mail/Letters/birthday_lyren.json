@@ -1,0 +1,10 @@
+{
+    "id":  "birthday_lyren",
+    "sender":  "Aetherhaven_Warehouse_Manager",
+    "subjectLangKey":  "aetherhaven_mail.letter.birthday_lyren.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.birthday_lyren.body",
+    "trigger":  {
+                    "type":  "villagerBirthday",
+                    "villager":  "Aetherhaven_Elder_Lyren"
+                }
+}

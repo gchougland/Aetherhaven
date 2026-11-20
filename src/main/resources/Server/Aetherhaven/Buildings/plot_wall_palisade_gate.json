@@ -1,0 +1,61 @@
+{
+  "id": "plot_wall_palisade_gate",
+  "displayName": "Palisade lookout gate",
+  "description": "A way through the palisade with a roofed lookout above it.",
+  "prefabPath": "Wall_Palisade_Gate.prefab.json",
+  "plotTokenItemId": "Aetherhaven_Token_Wall_Gate",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "rotationYaw": "None",
+  "selfBuildGameDays": 0.2,
+  "treasuryGoldCoinCost": 15,
+  "consumesPlotToken": false,
+  "excludeFromTownJournal": true,
+  "wallSegment": true,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 200
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 30
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_walls.buildings.plot_wall_palisade_gate.displayName",
+  "styleId": "timber_palisade",
+  "wallPiece": {
+    "role": "gate",
+    "boundsLocal": {
+      "min": [
+        -2,
+        0,
+        -7
+      ],
+      "max": [
+        2,
+        14,
+        8
+      ]
+    },
+    "connections": [
+      {
+        "face": "north",
+        "local": [
+          0,
+          -7
+        ]
+      },
+      {
+        "face": "south",
+        "local": [
+          0,
+          8
+        ]
+      }
+    ]
+  }
+}

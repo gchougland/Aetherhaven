@@ -1,0 +1,37 @@
+{
+  "id": "marisol_brinewell",
+  "displayName": "Marisol Brinewell",
+  "gender": "female",
+  "race": "human",
+  "modelAssetId": "Marisol_Brinewell",
+  "personalityIds": [
+    "foodie",
+    "fisher",
+    "dramatic"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "WarmFemaleLower",
+  "moveInRequirements": [
+    {
+      "itemId": "Food_Fish_Grilled",
+      "count": 3
+    },
+    {
+      "itemId": "Ingredient_Salt",
+      "count": 2
+    }
+  ],
+  "startingSkills": {
+    "cooking": 6,
+    "commerce": 4,
+    "logistics": 3
+  },
+  "startingAttributes": {
+    "vitality": 7,
+    "strength": 6
+  }
+}

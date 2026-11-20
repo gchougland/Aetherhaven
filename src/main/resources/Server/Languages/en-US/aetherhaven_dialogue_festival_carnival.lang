@@ -27,6 +27,8 @@ aetherhaven.dialogue.festival.carnival.greeting.florist.1=Cheer loud when someon
 aetherhaven.dialogue.festival.carnival.greeting.furniture_merchant.0=Bright banners and loud crowds. Reminds me of a busy quay.
 aetherhaven.dialogue.festival.carnival.greeting.furniture_merchant.1=If you win a prize, put it somewhere folk can see it.
 
+aetherhaven.dialogue.festival.carnival.greeting.stablemaster.0=The horses hate the fireworks and love the leftovers. I am keeping them well away from both.
+aetherhaven.dialogue.festival.carnival.greeting.stablemaster.1=I plaited ribbons into every mane this morning. Go and tell them they look handsome.
 aetherhaven.dialogue.festival.carnival.greeting.rancher.0=Animals rest today. People get the games for once.
 aetherhaven.dialogue.festival.carnival.greeting.rancher.1=I put a few coins on the wheel. Red looks lucky.
 
@@ -56,3 +58,35 @@ aetherhaven.dialogue.festival.carnival.greeting.guard.1=No trouble today. Just g
 
 aetherhaven.dialogue.festival.carnival.greeting.default.0=The carnival is on! Try the balloons or the spinning wheel.
 aetherhaven.dialogue.festival.carnival.greeting.default.1=Summer festival tickets are the prize of the day. Have fun!
+
+# Newer townsfolk at the Carnival festival
+
+aetherhaven.dialogue.festival.carnival.greeting.alchemist.0=I am testing which balloons pop the loudest. For science, and a little for fun.
+aetherhaven.dialogue.festival.carnival.greeting.alchemist.1=Carnival snacks are a mystery mixture. I am not asking for the recipe.
+
+aetherhaven.dialogue.festival.carnival.greeting.clown.0=A carnival. Bright colors, loud music, forced smiles. I feel right at home.
+aetherhaven.dialogue.festival.carnival.greeting.clown.1=Someone asked me to juggle. I told them the wheel is the real performer today.
+
+aetherhaven.dialogue.festival.carnival.greeting.crafter.0=I keep looking at how the wheel is built. Good bearings. Somebody took care with it.
+aetherhaven.dialogue.festival.carnival.greeting.crafter.1=If a booth wobbles, tell me. I brought a few spare pegs in my pocket.
+
+aetherhaven.dialogue.festival.carnival.greeting.doctor.0=Have fun at the booths, and drink some water between rounds. The sun is strong today.
+aetherhaven.dialogue.festival.carnival.greeting.doctor.1=If anyone bumps a knee at the goblin game, send them my way. I packed bandages.
+
+aetherhaven.dialogue.festival.carnival.greeting.druid.0=The balloons drift like seeds on the wind. I could watch them all afternoon.
+aetherhaven.dialogue.festival.carnival.greeting.druid.1=I came for the crowd, but I keep wandering back to the shade by the planters.
+
+aetherhaven.dialogue.festival.carnival.greeting.halloween.0=A summer carnival! I prefer pumpkins, but I will not say no to a prize.
+aetherhaven.dialogue.festival.carnival.greeting.halloween.1=I tried the goblin game. The goblins and I have an understanding now.
+
+aetherhaven.dialogue.festival.carnival.greeting.leatherworker.0=I stitched a few ticket pouches for the day. Nothing useful goes to waste.
+aetherhaven.dialogue.festival.carnival.greeting.leatherworker.1=That plushie at the merchant has neat seams. I checked twice.
+
+aetherhaven.dialogue.festival.carnival.greeting.monster_hunter.0=Whacking goblins for tickets. Easier than the real thing, and they never bite back.
+aetherhaven.dialogue.festival.carnival.greeting.monster_hunter.1=Good practice for the eye. A balloon holds still better than a wolf does.
+
+aetherhaven.dialogue.festival.carnival.greeting.warehouse_manager.0=I counted the tickets twice before the gates opened. Today I just get to enjoy them.
+aetherhaven.dialogue.festival.carnival.greeting.warehouse_manager.1=A day off from the ledger. I am trying very hard not to tidy the prize shelf.
+
+aetherhaven.dialogue.festival.carnival.greeting.curator.0=Oh, a carnival ticket! I must have one for the collection. I will write the label tonight.
+aetherhaven.dialogue.festival.carnival.greeting.curator.1=Every booth tells a story about the town. I am taking notes between games.

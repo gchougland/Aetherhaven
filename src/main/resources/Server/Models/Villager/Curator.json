@@ -1,0 +1,104 @@
+{
+  "Parent": "Aetherhaven_Human",
+  "Model": "Characters/Player.blockymodel",
+  "Texture": "Characters/Player_Textures/Player_Greyscale.png",
+  "GradientSet": "Skin",
+  "GradientId": "11",
+  "DefaultAttachments": [
+    {
+      "Model": "Cosmetics/Underwears/Underwear.blockymodel",
+      "Texture": "Cosmetics/Underwears/Underwear_Textures/Underwear_Suit_Texture.png",
+      "GradientSet": "Colored_Cotton",
+      "GradientId": "Cream"
+    },
+    {
+      "Model": "Characters/Body_Attachments/Faces/Player_Face_Detached.blockymodel",
+      "Texture": "Characters/Body_Attachments/Faces/Faces_Detached_Textures/Tired_Eyes.png",
+      "GradientSet": "Skin",
+      "GradientId": "11"
+    },
+    {
+      "Model": "Characters/Aetherhaven/Resident_Ears.blockymodel",
+      "Texture": "Characters/Body_Attachments/Ears/Ears1_Textures/Ears1_Greyscale_Texture.png",
+      "GradientSet": "Skin",
+      "GradientId": "11"
+    },
+    {
+      "Model": "Characters/Body_Attachments/Mouths/Mouth1.blockymodel",
+      "Texture": "Characters/Body_Attachments/Mouths/Mouth_Large.png",
+      "GradientSet": "Skin",
+      "GradientId": "11"
+    },
+    {
+      "Model": "Characters/Body_Attachments/Eyes/Eyes_HalfPixel.blockymodel",
+      "Texture": "Characters/Body_Attachments/Eyes/Eyes_Textures/Plain_Square.png",
+      "GradientSet": "Eyes_Gradient",
+      "GradientId": "BrownLight"
+    },
+    {
+      "Model": "Characters/Body_Attachments/Eyebrows/Eyebrows_Medium.blockymodel",
+      "Texture": "Characters/Body_Attachments/Eyebrows/Feral.png",
+      "GradientSet": "Hair",
+      "GradientId": "Grey"
+    },
+    {
+      "Model": "Characters/Body_Attachments/Beards/Full.blockymodel",
+      "Texture": "Characters/Body_Attachments/Beards/Medium_Greyscale.png",
+      "GradientSet": "Hair",
+      "GradientId": "Grey"
+    },
+    {
+      "Model": "Characters/Haircuts/Balding.blockymodel",
+      "Texture": "Characters/Haircuts/Balding_Greyscale.png",
+      "GradientSet": "Hair",
+      "GradientId": "Grey"
+    },
+    {
+      "Model": "Cosmetics/Pants/Pants_Straight.blockymodel",
+      "Texture": "Cosmetics/Pants/Pants_Straight_Textures/Pants_Brown.png"
+    },
+    {
+      "Model": "Cosmetics/Undertops/LongSleeveShirt.blockymodel",
+      "Texture": "Cosmetics/Undertops/LongSleeveShirt_Textures/ButtonUp_Greyscale.png",
+      "GradientSet": "Colored_Cotton",
+      "GradientId": "Cream"
+    },
+    {
+      "Model": "Cosmetics/Overtops/Coat.blockymodel",
+      "Texture": "Cosmetics/Overtops/Coat_Textures/Coat_Greyscale.png",
+      "GradientSet": "Colored_Cotton",
+      "GradientId": "Green"
+    },
+    {
+      "Model": "Cosmetics/Shoes/BootsBasic.blockymodel",
+      "Texture": "Cosmetics/Shoes/BootsBasic_Textures/Black.png"
+    },
+    {
+      "Model": "Cosmetics/Face_Accessories/Glasses.blockymodel",
+      "Texture": "Cosmetics/Face_Accessories/Glasses_Textures/Glasses_Brown.png"
+    }
+  ],
+  "Icon": "Icons/ModelsGenerated/Aetherhaven_Curator.png",
+  "IconProperties": {
+    "Scale": 0.4,
+    "Rotation": [
+      0,
+      33,
+      0
+    ],
+    "Translation": [
+      0,
+      -107
+    ]
+  },
+  "AnimationSets": {
+    "GlideIdle": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Glide/Glide_Idle.blockyanim",
+          "Speed": 1
+        }
+      ]
+    }
+  }
+}

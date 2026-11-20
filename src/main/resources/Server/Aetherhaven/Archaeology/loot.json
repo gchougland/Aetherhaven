@@ -1,0 +1,56 @@
+{
+  "id": "aetherhaven_dig_spots",
+  "pityDigs": 6,
+  "tiers": [
+    {
+      "id": "common",
+      "rarity": "Common",
+      "weight": 60,
+      "relic": false,
+      "entries": [
+        { "itemId": "Soil_Clay", "weight": 30, "min": 2, "max": 4 },
+        { "itemId": "Ingredient_Bone_Fragment", "weight": 25, "min": 2, "max": 5 },
+        { "itemId": "Rubble_Stone", "weight": 25, "min": 2, "max": 4 },
+        { "itemId": "Aetherhaven_Gold_Coin", "weight": 20, "min": 5, "max": 10 }
+      ]
+    },
+    {
+      "id": "uncommon",
+      "rarity": "Uncommon",
+      "weight": 28,
+      "relic": false,
+      "entries": [
+        { "itemId": "Rock_Gem_Topaz", "weight": 14, "min": 1, "max": 1 },
+        { "itemId": "Rock_Gem_Sapphire", "weight": 12, "min": 1, "max": 1 },
+        { "itemId": "Rock_Gem_Emerald", "weight": 12, "min": 1, "max": 1 },
+        { "itemId": "Rock_Gem_Ruby", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Tool_Pickaxe_Crude", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Tool_Hatchet_Crude", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Tool_Sickle_Steel_Rusty", "weight": 8, "min": 1, "max": 1 },
+        { "itemId": "Deco_Pot_Clay_Broken", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Strongbox_Wooden", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Strongbox_Iron", "weight": 4, "min": 1, "max": 1 }
+      ]
+    },
+    {
+      "id": "rare",
+      "rarity": "Rare",
+      "weight": 12,
+      "relic": true,
+      "entries": [
+        { "itemId": "Aetherhaven_Artifact_Kweebec_Seed_Urn", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Kweebec_Elder_Carving", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Trork_War_Tally", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Feran_Moon_Mask", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Tidecaller_Shell", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Scribes_Inkwell", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Lost_Charter", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Old_Road_Watcher", "weight": 10, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Founders_Chart", "weight": 5, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Petrified_Heartberry", "weight": 5, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Outlander_Hoard", "weight": 5, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Artifact_Sunstone_Idol", "weight": 5, "min": 1, "max": 1 }
+      ]
+    }
+  ]
+}

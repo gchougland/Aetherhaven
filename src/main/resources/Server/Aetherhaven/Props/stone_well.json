@@ -1,0 +1,7 @@
+{
+  "id": "stone_well",
+  "displayName": "Stone Well",
+  "prefabPath": "Props/Stone_Well.prefab.json",
+  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Stone_Well.png",
+  "goldPrice": 60
+}

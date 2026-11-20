@@ -1,0 +1,47 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_trophies.items.Aetherhaven_Trophy_New_Life.name",
+    "Description": "aetherhaven_trophies.items.Aetherhaven_Trophy_New_Life.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Deco_Nest.png",
+  "Categories": [
+    "Blocks.Deco",
+    "Aetherhaven.All"
+  ],
+  "BlockType": {
+    "DrawType": "Model",
+    "Opacity": "Semitransparent",
+    "CustomModel": "Blocks/Miscellaneous/Nest.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Miscellaneous/Nest_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "Flags": {
+      "IsStackable": false
+    },
+    "RandomRotation": "YawStep1",
+    "Gathering": {
+      "Soft": {}
+    },
+    "BlockParticleSetId": "Dust",
+    "BlockSoundSetId": "Branch",
+    "PhysicalMaterialId": "Wood",
+    "ParticleColor": "#6e694d",
+    "TextureComputedColor": "#5F6149"
+  },
+  "PlayerAnimationsId": "Block",
+  "Tags": {
+    "Type": [
+      "Trophy"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "Set": "Aetherhaven",
+  "Quality": "Rare",
+  "MaxStack": 10
+}

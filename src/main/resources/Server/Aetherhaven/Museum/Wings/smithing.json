@@ -1,0 +1,28 @@
+{
+  "id": "smithing",
+  "order": 100,
+  "nameLangKey": "aetherhaven_wings.wing.smithing.name",
+  "descriptionLangKey": "aetherhaven_wings.wing.smithing.description",
+  "iconItemId": "Ingredient_Bar_Cobalt",
+  "exhibits": [
+    { "itemId": "Ingredient_Bar_Copper", "hintLangKey": "aetherhaven_wings.hint.smithing.barCopper" },
+    { "itemId": "Tool_Pickaxe_Copper", "hintLangKey": "aetherhaven_wings.hint.smithing.pickaxeCopper" },
+    { "itemId": "Ingredient_Bar_Iron", "hintLangKey": "aetherhaven_wings.hint.smithing.barIron" },
+    { "itemId": "Tool_Pickaxe_Iron", "hintLangKey": "aetherhaven_wings.hint.smithing.pickaxeIron" },
+    { "itemId": "Ingredient_Bar_Silver", "hintLangKey": "aetherhaven_wings.hint.smithing.barSilver" },
+    { "itemId": "Ingredient_Bar_Gold", "hintLangKey": "aetherhaven_wings.hint.smithing.barGold" },
+    { "itemId": "Ingredient_Bar_Thorium", "hintLangKey": "aetherhaven_wings.hint.smithing.barThorium" },
+    { "itemId": "Tool_Hatchet_Thorium", "hintLangKey": "aetherhaven_wings.hint.smithing.hatchetThorium" },
+    { "itemId": "Ingredient_Bar_Cobalt", "hintLangKey": "aetherhaven_wings.hint.smithing.barCobalt" },
+    { "itemId": "Weapon_Sword_Cobalt", "hintLangKey": "aetherhaven_wings.hint.smithing.swordCobalt" },
+    { "itemId": "Ingredient_Bar_Adamantite", "hintLangKey": "aetherhaven_wings.hint.smithing.barAdamantite" },
+    { "itemId": "Tool_Pickaxe_Adamantite", "hintLangKey": "aetherhaven_wings.hint.smithing.pickaxeAdamantite" },
+    { "itemId": "Ingredient_Bar_Mithril", "hintLangKey": "aetherhaven_wings.hint.smithing.barMithril" },
+    { "itemId": "Tool_Pickaxe_Mithril", "hintLangKey": "aetherhaven_wings.hint.smithing.pickaxeMithril" }
+  ],
+  "rewards": [
+    { "atCount": 4, "goldCoins": 15, "curatorReputation": 2 },
+    { "atCount": 8, "goldCoins": 35, "curatorReputation": 3, "items": [ { "itemId": "Ingredient_Charcoal", "count": 10 } ] },
+    { "atCount": 14, "goldCoins": 90, "curatorReputation": 5, "items": [ { "itemId": "Tool_Repair_Kit_Iron", "count": 5 } ] }
+  ]
+}

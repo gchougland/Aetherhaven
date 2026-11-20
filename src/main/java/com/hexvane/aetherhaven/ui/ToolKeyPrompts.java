@@ -39,7 +39,24 @@ public enum ToolKeyPrompts {
     RTS_STANCE("rtsStance"),
     RTS_FREE("rtsFree"),
     RTS_SELECT("rtsSelect"),
-    RTS_EXIT("rtsExit");
+    RTS_EXIT("rtsExit"),
+    /** Critter Net (5.0 critters). */
+    CRITTER_NET("critterNet"),
+    /** Every caught critter item (5.0 critters). */
+    CRITTER("critter"),
+    /** Charter Ring: one input, the trip home. */
+    CHARTER_RING("charterRing"),
+    /** The three strongboxes: the one input opens the lock. */
+    STRONGBOX("strongbox"),
+    BRIDGE_BUILDER("bridgeBuilder");
+
+    /** Every critter item that sets its creature free on the secondary input (5.0 critters). */
+    public static final java.util.List<String> CRITTER_ITEMS = java.util.List.of(
+        "Aetherhaven_Critter_Frog_Blue", "Aetherhaven_Critter_Frog_Green", "Aetherhaven_Critter_Frog_Orange",
+        "Aetherhaven_Critter_Gecko", "Aetherhaven_Critter_Meerkat", "Aetherhaven_Critter_Mouse",
+        "Aetherhaven_Critter_Squirrel", "Aetherhaven_Critter_Sparrow", "Aetherhaven_Critter_Finch_Green",
+        "Aetherhaven_Critter_Bluebird", "Aetherhaven_Critter_Crab", "Aetherhaven_Critter_Rabbit",
+        "Aetherhaven_Critter_Snail_Frost");
 
     /** Lang file (without extension) that holds every action name. */
     public static final String LANG_FILE = "aetherhaven_tool_keys";
@@ -85,6 +102,15 @@ public enum ToolKeyPrompts {
         items.put("Aetherhaven_Rts_Select_Archer", RTS_SELECT);
         items.put("Aetherhaven_Rts_Select_Mage", RTS_SELECT);
         items.put("Aetherhaven_Rts_Exit", RTS_EXIT);
+        items.put("Aetherhaven_Critter_Net", CRITTER_NET);
+        for (String critter : CRITTER_ITEMS) {
+            items.put(critter, CRITTER);
+        }
+        items.put("Aetherhaven_Charter_Ring", CHARTER_RING);
+        items.put("Aetherhaven_Strongbox_Wooden", STRONGBOX);
+        items.put("Aetherhaven_Strongbox_Iron", STRONGBOX);
+        items.put("Aetherhaven_Strongbox_Gilded", STRONGBOX);
+        items.put("Aetherhaven_Bridge_Builder", BRIDGE_BUILDER);
         return Collections.unmodifiableMap(items);
     }
 

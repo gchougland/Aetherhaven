@@ -1,0 +1,16 @@
+items.Aetherhaven_Lot_Sign.name=Lot Sign
+items.Aetherhaven_Lot_Sign.description=Marks a piece of town land that can be kept, sold or rented to another player.
+sign.hint=Press [{key}] to read the lot sign
+sign.notInTown=A lot sign only works inside a town's land.
+sign.breakHeld=Someone holds this lot. Evict them from the sign before breaking it.
+sign.breakDenied=Only someone who manages this town's constructions can break a lot sign.
+rent.paid=You paid {gold} gold in rent for your lot in {town}.
+rent.missed=You could not pay {gold} gold in rent for your lot in {town}. It is owed with next week's rent. Miss that too and the lot returns to the town.
+rent.returned=Your rented lot in {town} went back to the town after two missed weeks. What you built is still there.
+evicted=You no longer hold your lot in {town}. What you built is still there.
+log.sold={player} bought a lot for {gold} gold.
+log.rented={player} rented a lot for {gold} gold a week.
+log.rentPaid={player} paid {gold} gold in rent for a lot.
+log.returned={player} gave a lot back to the town.
+log.lapsed={player} missed two weeks of rent and the lot returned to the town.
+log.evicted={player} was evicted from a lot.

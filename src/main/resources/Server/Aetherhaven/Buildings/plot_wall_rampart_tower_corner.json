@@ -1,0 +1,65 @@
+{
+  "id": "plot_wall_rampart_tower_corner",
+  "displayName": "Rampart corner tower",
+  "description": "A mossy stone tower where the rampart turns.",
+  "prefabPath": "Wall_Rampart_Tower_Corner.prefab.json",
+  "plotTokenItemId": "Aetherhaven_Token_Wall_Tower",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "rotationYaw": "None",
+  "selfBuildGameDays": 0.4,
+  "treasuryGoldCoinCost": 25,
+  "consumesPlotToken": false,
+  "excludeFromTownJournal": true,
+  "wallSegment": true,
+  "materials": [
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 400
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 150
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 30
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_walls.buildings.plot_wall_rampart_tower_corner.displayName",
+  "styleId": "mossy_rampart",
+  "wallPiece": {
+    "role": "tower_corner",
+    "boundsLocal": {
+      "min": [
+        -4,
+        0,
+        -4
+      ],
+      "max": [
+        4,
+        15,
+        4
+      ]
+    },
+    "connections": [
+      {
+        "face": "south",
+        "local": [
+          0,
+          4
+        ]
+      },
+      {
+        "face": "east",
+        "local": [
+          4,
+          0
+        ]
+      }
+    ]
+  }
+}

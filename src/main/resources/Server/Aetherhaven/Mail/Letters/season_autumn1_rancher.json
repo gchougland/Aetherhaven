@@ -1,0 +1,17 @@
+{
+    "id":  "season_autumn1_rancher",
+    "sender":  "Aetherhaven_Rancher",
+    "subjectLangKey":  "aetherhaven_mail.letter.season_autumn1_rancher.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.season_autumn1_rancher.body",
+    "items":  [
+                  {
+                      "itemId":  "Food_Cheese",
+                      "count":  2
+                  }
+              ],
+    "trigger":  {
+                    "type":  "seasonDay",
+                    "season":  "autumn",
+                    "day":  1
+                }
+}

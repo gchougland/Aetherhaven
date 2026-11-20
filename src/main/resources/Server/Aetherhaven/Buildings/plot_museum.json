@@ -1,0 +1,68 @@
+{
+  "id": "plot_museum",
+  "displayName": "Museum",
+  "description": "Build Professor Quillfeather a hall to show the town's finds.",
+  "touristDestination": true,
+  "prefabPath": "Museum.prefab.json",
+  "selfBuildGameDays": 1.0,
+  "plotTokenItemId": "Aetherhaven_Plot_Token_Museum",
+  "plotAnchorOffset": [
+    0,
+    1,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -6,
+    1,
+    -2
+  ],
+  "rotationYaw": "None",
+  "autonomyNavFloorYAboveMinY": 1.0,
+  "autonomyNavMaxStandYSpanAboveMinY": 2.0,
+  "autonomyNavRoofExclusionYBelowMaxY": 3.0,
+  "treasuryGoldCoinCost": 80,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 520
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 180
+    }
+  ],
+  "pois": [
+    {
+      "localX": -6,
+      "localY": 0,
+      "localZ": 0,
+      "tags": [
+        "workActivity:leisure",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Wood_Hardwood_Planks",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "curator",
+      "interactionTargetYawDegrees": -90.0
+    }
+  ],
+  "styleId": "core",
+  "tags": [
+    "work"
+  ],
+  "displayNameLangKey": "aetherhaven_curator.building.name",
+  "frontFacing": "South",
+  "boundsLocal": {
+    "min": [
+      -8,
+      -1,
+      -6
+    ],
+    "max": [
+      8,
+      10,
+      6
+    ]
+  }
+}

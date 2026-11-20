@@ -59,7 +59,7 @@ public final class TownTerritoryPlaceBlockSystem extends EntityEventSystem<Entit
         if (TownTerritoryGuard.shouldBypassPlayer(player, playerUuid, pos, store, ref)) {
             return;
         }
-        if (!TownTerritoryGuard.playerMayPlace(town, playerUuid)) {
+        if (!TownTerritoryGuard.allowsWithLots(TownTerritoryGuard.playerMayPlace(town, playerUuid), town, playerUuid, pos)) {
             event.setCancelled(true);
         }
     }

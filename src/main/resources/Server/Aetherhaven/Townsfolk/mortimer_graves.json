@@ -1,0 +1,34 @@
+{
+  "id": "mortimer_graves",
+  "displayName": "Mortimer Graves",
+  "gender": "male",
+  "race": "skeleton",
+  "modelAssetId": "Mortimer_Graves",
+  "personalityIds": [
+    "skeleton_bonedry",
+    "cheerful",
+    "homebody"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "WarmMaleLower",
+  "moveInRequirements": [
+    {
+      "itemId": "Ingredient_Bone_Fragment",
+      "count": 10
+    }
+  ],
+  "startingSkills": {
+    "mining": 6,
+    "building": 3,
+    "cooking": 0
+  },
+  "startingAttributes": {
+    "strength": 6,
+    "vitality": 8,
+    "speed": 3
+  }
+}

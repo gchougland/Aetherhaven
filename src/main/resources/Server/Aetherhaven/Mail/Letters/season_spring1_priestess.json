@@ -1,0 +1,17 @@
+{
+    "id":  "season_spring1_priestess",
+    "sender":  "Aetherhaven_Priestess",
+    "subjectLangKey":  "aetherhaven_mail.letter.season_spring1_priestess.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.season_spring1_priestess.body",
+    "items":  [
+                  {
+                      "itemId":  "Ingredient_Motes_Light",
+                      "count":  3
+                  }
+              ],
+    "trigger":  {
+                    "type":  "seasonDay",
+                    "season":  "spring",
+                    "day":  1
+                }
+}

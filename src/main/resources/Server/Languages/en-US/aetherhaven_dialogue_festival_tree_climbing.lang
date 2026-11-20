@@ -26,6 +26,8 @@ aetherhaven.dialogue.festival.tree_climbing.greeting.florist.1=Cheer them on. So
 aetherhaven.dialogue.festival.tree_climbing.greeting.furniture_merchant.0=Climbing trees beats climbing a mast in a storm.
 aetherhaven.dialogue.festival.tree_climbing.greeting.furniture_merchant.1=Steady hands and a clear head. Same as on a yardarm.
 
+aetherhaven.dialogue.festival.tree_climbing.greeting.stablemaster.0=I climb hay stacks all year. A tree cannot be much harder. Wish me luck.
+aetherhaven.dialogue.festival.tree_climbing.greeting.stablemaster.1=The horses think we have all gone mad, up in the branches. They may be right.
 aetherhaven.dialogue.festival.tree_climbing.greeting.rancher.0=Animals climb trees for food. People climb this one for glory. Both make sense today.
 aetherhaven.dialogue.festival.tree_climbing.greeting.rancher.1=I bet the first climber takes less than twenty seconds. Maybe.
 
@@ -55,3 +57,35 @@ aetherhaven.dialogue.festival.tree_climbing.greeting.guard.1=If you fall, stand 
 
 aetherhaven.dialogue.festival.tree_climbing.greeting.default.0=Race to the pink crystal at the top. The attendant will start you.
 aetherhaven.dialogue.festival.tree_climbing.greeting.default.1=Summer festival tickets wait for fast climbs. Have fun.
+
+# Newer townsfolk at the Tree Climbing festival
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.alchemist.0=Climbing makes the heart race. Breathe steady and you will reach the crystal.
+aetherhaven.dialogue.festival.tree_climbing.greeting.alchemist.1=I would love a sample of that pink crystal. Just a tiny chip, for study.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.clown.0=Climbing a tree to touch a crystal. Sure. I will watch from the ground, where I belong.
+aetherhaven.dialogue.festival.tree_climbing.greeting.clown.1=If you fall, land with style. People remember the landing.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.crafter.0=I checked the branches this morning. Good handholds all the way up.
+aetherhaven.dialogue.festival.tree_climbing.greeting.crafter.1=Careful hands make a careful climb. It is the same at the workbench.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.doctor.0=Climb safely. A careful climb is still a good climb, and it keeps me less busy.
+aetherhaven.dialogue.festival.tree_climbing.greeting.doctor.1=Stretch before you start. Tired arms slip on branches.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.druid.0=Climb gently, this old tree has given so much shade. It deserves a little care.
+aetherhaven.dialogue.festival.tree_climbing.greeting.druid.1=From the top you can see every garden in town. It is a lovely view.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.halloween.0=I like a tall tree. It is a perfect hiding place, if nobody is racing up it.
+aetherhaven.dialogue.festival.tree_climbing.greeting.halloween.1=Keep your head on your shoulders up there. I speak from experience.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.leatherworker.0=Wear good boots for the climb. Soft soles grip bark best.
+aetherhaven.dialogue.festival.tree_climbing.greeting.leatherworker.1=Grip matters on bark. Good leather helps, and so does patience.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.monster_hunter.0=I climb trees to look out for danger. Today I climb them for fun.
+aetherhaven.dialogue.festival.tree_climbing.greeting.monster_hunter.1=Pick your route before you start. A good hunt and a good climb begin the same way.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.warehouse_manager.0=I timed every climber so far. Yours could be the best of the day.
+aetherhaven.dialogue.festival.tree_climbing.greeting.warehouse_manager.1=From the top you can see every warehouse route. I find that very relaxing.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.curator.0=This tree is older than the town hall. That makes it part of our history.
+aetherhaven.dialogue.festival.tree_climbing.greeting.curator.1=The pink crystal at the top would make a fine exhibit. I suppose it stays there.

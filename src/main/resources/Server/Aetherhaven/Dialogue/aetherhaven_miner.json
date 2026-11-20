@@ -184,6 +184,17 @@
           "next": "gorruk_quest_hut"
         },
         {
+          "text": "aetherhaven_tutors.ask.miner",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_miner"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_miner.aetherhaven.dialogue.aetherhaven_miner.root.c4",
           "next": null
         }

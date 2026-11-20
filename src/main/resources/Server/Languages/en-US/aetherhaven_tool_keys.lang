@@ -66,3 +66,16 @@ aetherhaven.toolKeys.rtsFree.secondary = Release guards
 aetherhaven.toolKeys.rtsSelect.primary = Select group
 
 aetherhaven.toolKeys.rtsExit.primary = Leave command mode
+
+aetherhaven.toolKeys.critterNet.primary = Catch critter
+
+aetherhaven.toolKeys.critter.secondary = Set free
+
+aetherhaven.toolKeys.charterRing.secondary = Return to charter
+
+aetherhaven.toolKeys.strongbox.secondary = Pick the lock
+
+aetherhaven.toolKeys.bridgeBuilder.primary = Mark end
+aetherhaven.toolKeys.bridgeBuilder.secondary = Cancel
+aetherhaven.toolKeys.bridgeBuilder.use = Build
+aetherhaven.toolKeys.bridgeBuilder.ability1 = Next style

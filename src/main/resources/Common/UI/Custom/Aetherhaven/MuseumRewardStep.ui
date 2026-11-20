@@ -1,0 +1,14 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+Group { Anchor: (Width: 150, Height: 92);
+  Button #Step { Anchor: (Width: 142, Height: 88); TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+    Style: (Default: (Background: $T.@Card), Hovered: (Background: $T.@CardHovered), Pressed: (Background: $T.@CardPressed), Disabled: (Background: $T.@Inset));
+    Group #StepReady { Anchor: (Full: 0); Background: $T.@CardPressed; Visible: false; HitTestVisible: false; }
+    Label #StepAt { Anchor: (Left: 10, Top: 6, Width: 70, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); HitTestVisible: false; }
+    Label #StepState { Anchor: (Right: 10, Top: 6, Width: 64, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: End, TextColor: #8fd18a); HitTestVisible: false; }
+    ItemIcon #StepCoin { Anchor: (Left: 14, Top: 26, Width: 36, Height: 36); }
+    Label #StepCoinCount { Anchor: (Left: 6, Top: 64, Width: 52, Height: 16); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center); HitTestVisible: false; }
+    ItemIcon #StepItem { Anchor: (Left: 78, Top: 26, Width: 36, Height: 36); }
+    Label #StepItemCount { Anchor: (Left: 70, Top: 64, Width: 52, Height: 16); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center); HitTestVisible: false; }
+  }
+}

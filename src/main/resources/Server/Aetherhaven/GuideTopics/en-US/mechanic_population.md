@@ -30,7 +30,9 @@ Miner, Logger, Builder, Priestess, Guild Master, Chef and Warehouse Manager beco
 
 ### Town Level 3 · 7 to 10 residents
 
-Blacksmith and Crafter become available.
+Blacksmith, Crafter and Curator become available.
+
+The Stablemaster also arrives at this level.
 
 ### Town Level 4 · 11 to 15 residents
 

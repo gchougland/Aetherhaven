@@ -1,0 +1,10 @@
+# Strongboxes and lockpicking (Aetherhaven 5.0)
+items.Aetherhaven_Strongbox_Wooden.name=Wooden Strongbox
+items.Aetherhaven_Strongbox_Wooden.description=A small locked box with three pins. Hold it and use it to pick the lock with a lockpick.
+items.Aetherhaven_Strongbox_Iron.name=Iron Strongbox
+items.Aetherhaven_Strongbox_Iron.description=A sturdy locked box with four pins. Hold it and use it to pick the lock with a lockpick.
+items.Aetherhaven_Strongbox_Gilded.name=Gilded Strongbox
+items.Aetherhaven_Strongbox_Gilded.description=A rich locked box with five pins. Hold it and use it to pick the lock with a lockpick.
+items.Aetherhaven_Lockpick.name=Lockpick
+items.Aetherhaven_Lockpick.description=A thin pick for strongbox locks. It breaks when the tension in a lock gets too high.
+shop.title=Strongboxes and Lockpicks

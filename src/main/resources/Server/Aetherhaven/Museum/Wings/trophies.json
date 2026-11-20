@@ -1,0 +1,22 @@
+{
+  "id": "trophies",
+  "order": 70,
+  "nameLangKey": "aetherhaven_trophies.museum.wing.name",
+  "descriptionLangKey": "aetherhaven_trophies.museum.wing.description",
+  "iconItemId": "Aetherhaven_Trophy_Market",
+  "exhibits": [
+    { "itemId": "Aetherhaven_Trophy_Carnival", "hintLangKey": "aetherhaven_trophies.museum.hint.carnival" },
+    { "itemId": "Aetherhaven_Trophy_Hallows_Eve", "hintLangKey": "aetherhaven_trophies.museum.hint.hallowsEve" },
+    { "itemId": "Aetherhaven_Trophy_Market", "hintLangKey": "aetherhaven_trophies.museum.hint.market" },
+    { "itemId": "Aetherhaven_Trophy_New_Life", "hintLangKey": "aetherhaven_trophies.museum.hint.newLife" },
+    { "itemId": "Aetherhaven_Trophy_Pig_Race", "hintLangKey": "aetherhaven_trophies.museum.hint.pigRace" },
+    { "itemId": "Aetherhaven_Trophy_Snowball", "hintLangKey": "aetherhaven_trophies.museum.hint.snowball" },
+    { "itemId": "Aetherhaven_Trophy_Tree_Climbing", "hintLangKey": "aetherhaven_trophies.museum.hint.treeClimbing" },
+    { "itemId": "Aetherhaven_Trophy_Wintertide", "hintLangKey": "aetherhaven_trophies.museum.hint.wintertide" }
+  ],
+  "rewards": [
+    { "atCount": 2, "goldCoins": 25, "curatorReputation": 5 },
+    { "atCount": 4, "goldCoins": 50, "curatorReputation": 5, "items": [ { "itemId": "Rock_Gem_Topaz", "count": 5 } ] },
+    { "atCount": 8, "goldCoins": 250, "curatorReputation": 15, "items": [ { "itemId": "Rock_Gem_Diamond", "count": 5 } ] }
+  ]
+}

@@ -26,6 +26,8 @@ aetherhaven.dialogue.festival.wintertide.greeting.florist.1=Wrap a gift with som
 aetherhaven.dialogue.festival.wintertide.greeting.furniture_merchant.0=Cold nights make warm gifts matter more.
 aetherhaven.dialogue.festival.wintertide.greeting.furniture_merchant.1=If you bring me something from the sea, I will remember it.
 
+aetherhaven.dialogue.festival.wintertide.greeting.stablemaster.0=Warm Wintertide! Every horse gets an apple and an extra blanket tonight.
+aetherhaven.dialogue.festival.wintertide.greeting.stablemaster.1=I hung bells on the stable door. The horses pretend not to like them.
 aetherhaven.dialogue.festival.wintertide.greeting.rancher.0=The animals are bedded down. People get the gifts tonight.
 aetherhaven.dialogue.festival.wintertide.greeting.rancher.1=I am watching from the square. If you need a warm hide, you know where I work.
 
@@ -179,3 +181,100 @@ aetherhaven.dialogue.festival.wintertide.player.c_love=I love it!
 aetherhaven.dialogue.festival.wintertide.player.c_like=I like it.
 aetherhaven.dialogue.festival.wintertide.player.c_neutral=It is fine.
 aetherhaven.dialogue.festival.wintertide.player.c_dislike=Not for me.
+
+# Newer townsfolk at the Wintertide festival
+
+aetherhaven.dialogue.festival.wintertide.greeting.alchemist.0=I made warming tonics for Wintertide gifts. Gentle on the tongue, warm in the belly.
+aetherhaven.dialogue.festival.wintertide.greeting.alchemist.1=Gifts are like recipes. The care you put in matters more than the cost.
+
+aetherhaven.dialogue.festival.wintertide.greeting.crafter.0=I made my gift by hand this year. It is a little wooden toy that really spins.
+aetherhaven.dialogue.festival.wintertide.greeting.crafter.1=A handmade gift lasts longer. And if it breaks, I can mend it.
+
+aetherhaven.dialogue.festival.wintertide.greeting.doctor.0=Wintertide is about care. Look after each other, especially on cold nights.
+aetherhaven.dialogue.festival.wintertide.greeting.doctor.1=A warm scarf is a perfect gift. Healthy and kind.
+
+aetherhaven.dialogue.festival.wintertide.greeting.druid.0=Even in winter the conservatory keeps growing. I brought a little sprout as a gift.
+aetherhaven.dialogue.festival.wintertide.greeting.druid.1=Winter is the garden resting. Wintertide is the town resting together.
+
+aetherhaven.dialogue.festival.wintertide.greeting.halloween.0=Wintertide! I wrapped my gift in a pumpkin. Old habits.
+aetherhaven.dialogue.festival.wintertide.greeting.halloween.1=Gifts are a little like hide and seek. The fun is in the finding.
+
+aetherhaven.dialogue.festival.wintertide.greeting.leatherworker.0=I stitched little pouches for gifts this year. Strong enough to last many winters.
+aetherhaven.dialogue.festival.wintertide.greeting.leatherworker.1=A good gift is like a good stitch. Take your time over it.
+
+aetherhaven.dialogue.festival.wintertide.greeting.monster_hunter.0=Wintertide is a night to rest. Even hunters hang up their gear tonight.
+aetherhaven.dialogue.festival.wintertide.greeting.monster_hunter.1=I brought a carved fang for my gift. It is lucky, I promise.
+
+aetherhaven.dialogue.festival.wintertide.greeting.warehouse_manager.0=I kept every gift safe in the warehouse until tonight. All delivered, none lost.
+aetherhaven.dialogue.festival.wintertide.greeting.warehouse_manager.1=Wintertide is the one night I let the shelves get messy. Gifts first.
+
+aetherhaven.dialogue.festival.wintertide.greeting.curator.0=Every Wintertide gift tells a little story. I wish I could keep them all.
+aetherhaven.dialogue.festival.wintertide.greeting.curator.1=My favorite gift is a memory. Tonight is full of them.
+
+# Wintertide gift replies and gifts from the newer townsfolk
+
+aetherhaven.dialogue.festival.wintertide.gift.doctor.love=This is exactly what a winter clinic needs. You have looked after me tonight.
+aetherhaven.dialogue.festival.wintertide.gift.doctor.like=A thoughtful Wintertide gift. I will put it to good use.
+aetherhaven.dialogue.festival.wintertide.gift.doctor.neutral=Thank you. Every gift helps somebody get through the cold.
+aetherhaven.dialogue.festival.wintertide.gift.doctor.dislike=I will take it gladly, though I would rather it stayed far from my patients.
+aetherhaven.dialogue.festival.wintertide.incoming.doctor=For the long winter nights. Keep these close, and come see me if you feel poorly.
+
+aetherhaven.dialogue.festival.wintertide.gift.druid.love=Oh, this will wake the planters come spring. A wonderful Wintertide gift.
+aetherhaven.dialogue.festival.wintertide.gift.druid.like=Lovely. The garden and I both thank you.
+aetherhaven.dialogue.festival.wintertide.gift.druid.neutral=Thank you. Even a resting garden finds a use for things.
+aetherhaven.dialogue.festival.wintertide.gift.druid.dislike=Not much for the soil, I am afraid. I will keep it all the same.
+aetherhaven.dialogue.festival.wintertide.incoming.druid=Seeds and a little crystal feed for your garden. Plant them when the snow lifts.
+
+aetherhaven.dialogue.festival.wintertide.gift.alchemist.love=Now this belongs on my bench. A perfect Wintertide gift.
+aetherhaven.dialogue.festival.wintertide.gift.alchemist.like=A fine ingredient. I can already think of three remedies for it.
+aetherhaven.dialogue.festival.wintertide.gift.alchemist.neutral=Thank you. I will label it and find it a shelf.
+aetherhaven.dialogue.festival.wintertide.gift.alchemist.dislike=I will keep it, though it will stay well away from my measures.
+aetherhaven.dialogue.festival.wintertide.incoming.alchemist=A few strong remedies for Wintertide. Gentle on the tongue, warm in the belly.
+
+aetherhaven.dialogue.festival.wintertide.gift.crafter.love=This is a gift a workshop dreams of. I will treasure it.
+aetherhaven.dialogue.festival.wintertide.gift.crafter.like=Useful and kind. That is the best sort of Wintertide gift.
+aetherhaven.dialogue.festival.wintertide.gift.crafter.neutral=Thank you. It will find a place at the bench.
+aetherhaven.dialogue.festival.wintertide.gift.crafter.dislike=Not much I can mend or make with this. Still, thank you.
+aetherhaven.dialogue.festival.wintertide.incoming.crafter=Repair kits, so your tools last the whole winter. A good tool should be easy to mend.
+
+aetherhaven.dialogue.festival.wintertide.gift.leatherworker.love=Fine stuff. I will stitch something lovely from this, and think of you.
+aetherhaven.dialogue.festival.wintertide.gift.leatherworker.like=A good, honest gift. Nothing useful goes to waste here.
+aetherhaven.dialogue.festival.wintertide.gift.leatherworker.neutral=Thank you. I will find a use for it before spring.
+aetherhaven.dialogue.festival.wintertide.gift.leatherworker.dislike=Not much for the tannery, but a gift is a gift.
+aetherhaven.dialogue.festival.wintertide.incoming.leatherworker=Storm leather, my best. Make something that lasts many winters.
+
+aetherhaven.dialogue.festival.wintertide.gift.monster_hunter.love=Now that is a trophy worth hanging up. You know your hunter.
+aetherhaven.dialogue.festival.wintertide.gift.monster_hunter.like=A sensible gift. I will pack it for the next hunt.
+aetherhaven.dialogue.festival.wintertide.gift.monster_hunter.neutral=Thank you. Even on a night of rest, I am glad of it.
+aetherhaven.dialogue.festival.wintertide.gift.monster_hunter.dislike=Not something I would take on a hunt. I will still keep it.
+aetherhaven.dialogue.festival.wintertide.incoming.monster_hunter=A fang blade for Wintertide. It is lucky, I promise.
+
+aetherhaven.dialogue.festival.wintertide.gift.warehouse_manager.love=Oh, this is going straight into the ledger as a treasure. Thank you.
+aetherhaven.dialogue.festival.wintertide.gift.warehouse_manager.like=Very thoughtful. I already know which shelf it goes on.
+aetherhaven.dialogue.festival.wintertide.gift.warehouse_manager.neutral=Received and recorded. Thank you kindly.
+aetherhaven.dialogue.festival.wintertide.gift.warehouse_manager.dislike=I will find a corner for it. Perhaps a far corner.
+aetherhaven.dialogue.festival.wintertide.incoming.warehouse_manager=A place for everything, so here are two good chests. Delivered on time, as promised.
+
+aetherhaven.dialogue.festival.wintertide.gift.furniture_merchant.love=A treasure from the sea, or close to it. I will not forget this Wintertide.
+aetherhaven.dialogue.festival.wintertide.gift.furniture_merchant.like=Lovely. This will look fine in my shop window.
+aetherhaven.dialogue.festival.wintertide.gift.furniture_merchant.neutral=Thank you. Cold nights make every gift feel warmer.
+aetherhaven.dialogue.festival.wintertide.gift.furniture_merchant.dislike=Not quite to my taste, but I will find it a home.
+aetherhaven.dialogue.festival.wintertide.incoming.furniture_merchant=A little treasure and a warm supper from the coast. Happy Wintertide.
+
+aetherhaven.dialogue.festival.wintertide.gift.halloween.love=For me? You have warmed these old bones on a winter night.
+aetherhaven.dialogue.festival.wintertide.gift.halloween.like=How kind. A Wintertide treat for my hollow heart.
+aetherhaven.dialogue.festival.wintertide.gift.halloween.neutral=Thank you. I will tuck it beside my pumpkins.
+aetherhaven.dialogue.festival.wintertide.gift.halloween.dislike=An odd gift, even for me. I will keep it anyway.
+aetherhaven.dialogue.festival.wintertide.incoming.halloween=Something from my hollow, wrapped for Wintertide. Do not be frightened. It is only kindness.
+
+aetherhaven.dialogue.festival.wintertide.gift.curator.love=Magnificent. This goes on my own shelf, and the label will say you gave it.
+aetherhaven.dialogue.festival.wintertide.gift.curator.like=A fine specimen for Wintertide. Thank you.
+aetherhaven.dialogue.festival.wintertide.gift.curator.neutral=Thank you. I shall find a drawer for it.
+aetherhaven.dialogue.festival.wintertide.gift.curator.dislike=I will keep it, though perhaps not on display.
+aetherhaven.dialogue.festival.wintertide.incoming.curator=A small curiosity from my collection. Every Wintertide gift tells a story. This one is yours.
+
+aetherhaven.dialogue.festival.wintertide.gift.stablemaster.love=Oh, the horses and I both love this. Thank you.
+aetherhaven.dialogue.festival.wintertide.gift.stablemaster.like=A good, warm gift. The stable will be cozier for it.
+aetherhaven.dialogue.festival.wintertide.gift.stablemaster.neutral=Thank you. Winter at the stable always needs a little extra.
+aetherhaven.dialogue.festival.wintertide.gift.stablemaster.dislike=Not much use in the stalls, but I will not turn a gift away.
+aetherhaven.dialogue.festival.wintertide.incoming.stablemaster=From the stable to you. Stay warm, and give your horse a pat from me.

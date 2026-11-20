@@ -1,0 +1,17 @@
+{
+  "id": "town_granary",
+  "order": 40,
+  "nameLangKey": "aetherhaven_projects.projects.town_granary.name",
+  "descriptionLangKey": "aetherhaven_projects.projects.town_granary.description",
+  "perkLangKey": "aetherhaven_projects.projects.town_granary.perk",
+  "iconItemId": "Plant_Crop_Wheat_Item",
+  "minimumTownLevel": 2,
+  "requirements": [
+    {"itemId": "Plant_Crop_Wheat_Item", "count": 60},
+    {"resourceTypeId": "Wood_All", "iconItemId": "Wood_Oak_Trunk", "labelLangKey": "aetherhaven_projects.need.anyLogs", "count":  60},
+    {"itemId": "Rock_Stone_Cobble", "count": 40}
+  ],
+  "goldCoins": 50,
+  "perk": {"type": "food", "amount": 10},
+  "giftGoldCoins": 15
+}

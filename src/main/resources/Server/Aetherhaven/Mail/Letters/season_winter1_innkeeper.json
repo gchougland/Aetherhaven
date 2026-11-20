@@ -1,0 +1,17 @@
+{
+    "id":  "season_winter1_innkeeper",
+    "sender":  "Aetherhaven_Innkeeper",
+    "subjectLangKey":  "aetherhaven_mail.letter.season_winter1_innkeeper.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.season_winter1_innkeeper.body",
+    "items":  [
+                  {
+                      "itemId":  "Food_Bread",
+                      "count":  3
+                  }
+              ],
+    "trigger":  {
+                    "type":  "seasonDay",
+                    "season":  "winter",
+                    "day":  1
+                }
+}

@@ -208,6 +208,17 @@
           "next": "clive_quest_shop"
         },
         {
+          "text": "aetherhaven_tutors.ask.furniture_merchant",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_furniture_merchant"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_furniture_merchant.aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_goodbye",
           "next": null
         }

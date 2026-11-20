@@ -188,6 +188,17 @@
           "next": "pepper_quest_restaurant"
         },
         {
+          "text": "aetherhaven_tutors.ask.chef",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_chef"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_chef.aetherhaven.dialogue.aetherhaven_chef.root.c9",
           "actions": [
             {

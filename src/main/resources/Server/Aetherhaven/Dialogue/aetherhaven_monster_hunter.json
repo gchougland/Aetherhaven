@@ -124,6 +124,17 @@
           "whenFalse": "hide"
         },
         {
+          "text": "aetherhaven_tutors.ask.monster_hunter",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "mechanic_hunting"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_monster_hunter.bye",
           "next": null
         }

@@ -1,0 +1,62 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_lockpick.items.Aetherhaven_Strongbox_Wooden.name",
+    "Description": "aetherhaven_lockpick.items.Aetherhaven_Strongbox_Wooden.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Furniture_Crude_Chest_Small.png",
+  "PlayerAnimationsId": "Block",
+  "MaxStack": 16,
+  "Quality": "Common",
+  "Categories": [
+    "Items.Utility",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "Interactions": {
+    "Secondary": "Aetherhaven_Strongbox_Secondary_Root"
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Decorative_Sets/Crude/Chest_Small.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Decorative_Sets/Crude/Chest_Small_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Full",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#6b4a2b",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW"
+  },
+  "IconProperties": {
+    "Scale": 0.55,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -15
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Strongbox"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

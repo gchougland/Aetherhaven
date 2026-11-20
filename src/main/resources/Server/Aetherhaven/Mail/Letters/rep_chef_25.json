@@ -1,0 +1,17 @@
+{
+    "id":  "rep_chef_25",
+    "sender":  "Aetherhaven_Chef",
+    "subjectLangKey":  "aetherhaven_mail.letter.rep_chef_25.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.rep_chef_25.body",
+    "items":  [
+                  {
+                      "itemId":  "Food_Pie_Apple",
+                      "count":  2
+                  }
+              ],
+    "trigger":  {
+                    "type":  "reputation",
+                    "villager":  "Aetherhaven_Chef",
+                    "reputation":  25
+                }
+}

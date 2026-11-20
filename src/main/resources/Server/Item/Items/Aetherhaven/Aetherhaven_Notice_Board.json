@@ -1,0 +1,48 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_noticeboard.items.Aetherhaven_Notice_Board.name",
+    "Description": "aetherhaven_noticeboard.items.Aetherhaven_Notice_Board.description"
+  },
+  "Recipe": {
+    "TimeSeconds": 0,
+    "KnowledgeRequired": false,
+    "Input": [
+      { "ResourceTypeId": "Wood_All", "Quantity": 10 },
+      { "ItemId": "Ingredient_Stick", "Quantity": 5 }
+    ],
+    "BenchRequirement": [
+      { "Id": "Aetherhaven_TownPlanningDesk", "Type": "Crafting", "Categories": ["Aetherhaven_TownPlanning_Misc"] }
+    ]
+  },
+  "Icon": "Icons/ItemsGenerated/Furniture_Village_Sign.png",
+  "IconProperties": { "Scale": 0.8, "Translation": [0, -13.5], "Rotation": [22.5, 45, 22.5] },
+  "Categories": ["Furniture.Signs", "Aetherhaven.All"],
+  "Set": "Aetherhaven",
+  "Quality": "Common",
+  "PlayerAnimationsId": "Block",
+  "MaxStack": 1,
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Decorative_Sets/Village/Sign.blockymodel",
+    "CustomModelTexture": [{ "Texture": "Blocks/Decorative_Sets/Village/Sign_Texture.png", "Weight": 1 }],
+    "Group": "Wood",
+    "HitboxType": "Sign_Side",
+    "VariantRotation": "NESW",
+    "Gathering": { "Breaking": { "GatherType": "Woods" } },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "ParticleColor": "#5b3222",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          { "Type": "OpenCustomUI", "Page": { "Id": "AetherhavenNoticeBoard" } }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_noticeboard.hint"
+  },
+  "Tags": { "Type": ["Furniture"], "Family": ["Aetherhaven"] },
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

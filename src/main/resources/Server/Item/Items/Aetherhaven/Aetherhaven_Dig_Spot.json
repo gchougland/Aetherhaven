@@ -1,0 +1,81 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_archaeology.items.Aetherhaven_Dig_Spot.name",
+    "Description": "aetherhaven_archaeology.items.Aetherhaven_Dig_Spot.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Rubble_Sandstone_Red_Medium.png",
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -13.5
+    ]
+  },
+  "Categories": [
+    "Blocks.Deco",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Stone/Rubble_Medium.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "BlockTextures/Soil_Dirt.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Soil",
+    "HitboxType": "Rubble",
+    "Flags": {},
+    "RandomRotation": "YawStep1",
+    "BlockParticleSetId": "Dirt",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "ParticleColor": "#8a5a3c",
+    "BlockSoundSetId": "Dirt",
+    "PhysicalMaterialId": "Dirt",
+    "TextureComputedColor": "#8a5a3c",
+    "Particles": [
+      {
+        "SystemId": "Block_Gem_Sparks",
+        "Color": "#ffe9a8",
+        "TargetEntityPart": "Entity"
+      }
+    ],
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenArchaeologyDig"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_archaeology.digSpot.hint"
+  },
+  "Tags": {
+    "Type": [
+      "Rubble"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 10,
+  "Quality": "Uncommon",
+  "ItemSoundSetId": "ISS_Blocks_Stone"
+}

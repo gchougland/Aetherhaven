@@ -1,0 +1,17 @@
+{
+  "critters": [
+    { "roleId": "Frog_Blue", "itemId": "Aetherhaven_Critter_Frog_Blue", "catchChance": 0.75 },
+    { "roleId": "Frog_Green", "itemId": "Aetherhaven_Critter_Frog_Green", "catchChance": 0.8 },
+    { "roleId": "Frog_Orange", "itemId": "Aetherhaven_Critter_Frog_Orange", "catchChance": 0.7 },
+    { "roleId": "Gecko", "itemId": "Aetherhaven_Critter_Gecko", "catchChance": 0.6 },
+    { "roleId": "Meerkat", "itemId": "Aetherhaven_Critter_Meerkat", "catchChance": 0.55 },
+    { "roleId": "Mouse", "itemId": "Aetherhaven_Critter_Mouse", "catchChance": 0.65 },
+    { "roleId": "Squirrel", "itemId": "Aetherhaven_Critter_Squirrel", "catchChance": 0.5 },
+    { "roleId": "Sparrow", "itemId": "Aetherhaven_Critter_Sparrow", "catchChance": 0.45 },
+    { "roleId": "Finch_Green", "itemId": "Aetherhaven_Critter_Finch_Green", "catchChance": 0.45 },
+    { "roleId": "Bluebird", "itemId": "Aetherhaven_Critter_Bluebird", "catchChance": 0.4 },
+    { "roleId": "Crab", "itemId": "Aetherhaven_Critter_Crab", "catchChance": 0.7 },
+    { "roleId": "Rabbit", "itemId": "Aetherhaven_Critter_Rabbit", "catchChance": 0.5 },
+    { "roleId": "Snail_Frost", "itemId": "Aetherhaven_Critter_Snail_Frost", "catchChance": 0.9 }
+  ]
+}

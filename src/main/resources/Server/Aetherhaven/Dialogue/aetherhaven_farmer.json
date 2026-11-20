@@ -269,6 +269,17 @@
           "next": "irienne_quest_farm"
         },
         {
+          "text": "aetherhaven_tutors.ask.farmer",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "mechanic_farm"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_farmer.aetherhaven.dialogue.aetherhaven_farmer.root.c7",
           "next": null
         }

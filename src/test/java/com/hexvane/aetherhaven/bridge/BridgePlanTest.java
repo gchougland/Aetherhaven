@@ -1,0 +1,176 @@
+package com.hexvane.aetherhaven.bridge;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.hexvane.aetherhaven.bridge.BridgePlan.Cell;
+import com.hexvane.aetherhaven.bridge.BridgePlan.Part;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+
+@Tag("curiosities")
+class BridgePlanTest {
+    /** Banks at height 64 with the ground four blocks lower. */
+    private static final BridgePlan.Terrain RIVER = (x, y, z) -> y > 60;
+    private static final BridgePlan.Terrain VOID = (x, y, z) -> true;
+
+    @Test
+    void theSpanIsTheGapBetweenTheEndsAndHasLimits() {
+        assertEquals(12, BridgeSpanRules.length(0, 0, 13, 0));
+        assertEquals(BridgeSpanRules.Verdict.OK, BridgeSpanRules.check(0, 64, 0, 4, 64, 0));
+        assertEquals(BridgeSpanRules.Verdict.OK, BridgeSpanRules.check(5, 64, 9, 5, 67, -40));
+        assertEquals(BridgeSpanRules.Verdict.TOO_SHORT, BridgeSpanRules.check(0, 64, 0, 3, 64, 0));
+        assertEquals(BridgeSpanRules.Verdict.OK, BridgeSpanRules.check(0, 64, 0, 49, 64, 0));
+        assertEquals(BridgeSpanRules.Verdict.TOO_LONG, BridgeSpanRules.check(0, 64, 0, 50, 64, 0));
+        assertEquals(BridgeSpanRules.Verdict.TOO_STEEP, BridgeSpanRules.check(0, 64, 0, 10, 68, 0));
+        assertEquals(BridgeSpanRules.Verdict.NOT_STRAIGHT, BridgeSpanRules.check(0, 64, 0, 10, 64, 1));
+        assertEquals(BridgeSpanRules.Verdict.NOT_STRAIGHT, BridgeSpanRules.check(0, 64, 0, 0, 70, 0));
+        assertThrows(IllegalArgumentException.class, () -> BridgePlan.plan(0, 64, 0, 10, 64, 1, VOID));
+    }
+
+    @Test
+    void aTwelveBlockSpanHasADeckARailingOneRowOfPostsAndAnArch() {
+        BridgePlan plan = BridgePlan.plan(0, 64, 0, 13, 64, 0, RIVER);
+        assertEquals(12, plan.length());
+        assertEquals(36, plan.count(Part.DECK));
+        assertEquals(24, plan.count(Part.RAIL));
+        // One posted row (the sixth deck block), two posts, each from under the lifted deck down to the river bed.
+        assertEquals(8, plan.count(Part.POST));
+        assertEquals(68, plan.cells().size());
+        for (Cell cell : plan.cells()) {
+            int index = cell.x() - 1;
+            boolean lifted = index >= 3 && index <= 8;
+            if (cell.part() == Part.DECK) {
+                assertEquals(lifted ? 65 : 64, cell.y(), "deck at " + cell.x());
+                assertTrue(cell.z() >= -1 && cell.z() <= 1);
+            } else if (cell.part() == Part.RAIL) {
+                assertEquals(lifted ? 66 : 65, cell.y(), "rail at " + cell.x());
+                assertEquals(1, Math.abs(cell.z()), "the railing stands on the outer rows");
+            } else {
+                assertEquals(6, cell.x());
+                assertEquals(1, Math.abs(cell.z()));
+                assertTrue(cell.y() >= 61 && cell.y() <= 64, "post at height " + cell.y());
+            }
+        }
+    }
+
+    @Test
+    void theBanksThePlayerPressedOnAreNeverPartOfTheBridgeAndNoCellIsUsedTwice() {
+        BridgePlan plan = BridgePlan.plan(0, 64, 0, 13, 64, 0, RIVER);
+        Set<String> seen = new HashSet<>();
+        for (Cell cell : plan.cells()) {
+            assertTrue(cell.x() >= 1 && cell.x() <= 12, "cell outside the gap at x " + cell.x());
+            assertTrue(seen.add(cell.x() + "," + cell.y() + "," + cell.z()), "cell planned twice: " + cell);
+        }
+    }
+
+    @Test
+    void whatHoldsABlockUpIsPlacedBeforeIt() {
+        List<Cell> cells = BridgePlan.plan(0, 64, 0, 13, 64, 0, RIVER).cells();
+        int lastPost = -1;
+        int firstDeck = Integer.MAX_VALUE;
+        int lastDeck = -1;
+        int firstRail = Integer.MAX_VALUE;
+        int previousPostY = Integer.MIN_VALUE;
+        for (int i = 0; i < cells.size(); i++) {
+            Cell cell = cells.get(i);
+            switch (cell.part()) {
+                case POST -> {
+                    lastPost = i;
+                    assertTrue(cell.y() >= previousPostY, "posts go up from the ground");
+                    previousPostY = cell.y();
+                }
+                case DECK -> {
+                    firstDeck = Math.min(firstDeck, i);
+                    lastDeck = i;
+                }
+                case RAIL -> firstRail = Math.min(firstRail, i);
+            }
+        }
+        assertTrue(lastPost < firstDeck && lastDeck < firstRail);
+    }
+
+    @Test
+    void aShortSpanIsFlatAndASpanBesideTheBankNeedsNoPosts() {
+        BridgePlan eleven = BridgePlan.plan(0, 64, 0, 12, 64, 0, RIVER);
+        assertEquals(11, eleven.length());
+        for (Cell cell : eleven.cells()) {
+            if (cell.part() == Part.DECK) {
+                assertEquals(64, cell.y());
+            }
+        }
+        assertEquals(0, BridgePlan.plan(0, 64, 0, 6, 64, 0, VOID).count(Part.POST), "five blocks need no post");
+        assertEquals(0, BridgePlan.plan(0, 64, 0, 7, 64, 0, VOID).count(Part.POST), "the sixth block rests on the bank");
+        assertFalse(BridgePlan.posted(11, 12));
+        assertTrue(BridgePlan.posted(5, 12));
+    }
+
+    @Test
+    void postsStopAtTheGroundAndNeverGoDeeperThanTwelveBlocks() {
+        assertEquals(2 * BridgePlan.MAX_POST_DEPTH, BridgePlan.plan(0, 64, 0, 8, 64, 0, VOID).count(Part.POST));
+        // Solid ground right under the deck: nothing to hold up.
+        assertEquals(0, BridgePlan.plan(0, 64, 0, 8, 64, 0, (x, y, z) -> y >= 64).count(Part.POST));
+        // Forty eight blocks: posted rows at the 6th, 12th ... 42nd deck block, two posts each, two blocks to the bed.
+        assertEquals(7 * 2 * 2, BridgePlan.plan(0, 64, 0, 49, 64, 0, (x, y, z) -> y > 61).count(Part.POST)
+            - countArchExtra());
+    }
+
+    /** On a 48 block span the lifted middle makes each post under it one block longer. */
+    private static int countArchExtra() {
+        int extra = 0;
+        for (int i = 0; i < 48; i++) {
+            if (BridgePlan.posted(i, 48) && BridgePlan.arched(i, 48)) {
+                extra += 2;
+            }
+        }
+        return extra;
+    }
+
+    @Test
+    void aBridgeAlongTheOtherAxisWidensAcrossItAndClimbsSteadilyBetweenUnevenBanks() {
+        BridgePlan plan = BridgePlan.plan(10, 70, 20, 10, 73, 10, VOID);
+        assertEquals(9, plan.length());
+        int previous = 70;
+        for (Cell cell : plan.cells()) {
+            if (cell.part() != Part.DECK) {
+                continue;
+            }
+            assertTrue(cell.x() >= 9 && cell.x() <= 11, "widens along x");
+            assertTrue(cell.z() >= 11 && cell.z() <= 19, "stays in the gap");
+            assertTrue(cell.y() >= 70 && cell.y() <= 73);
+            assertTrue(cell.y() - previous >= 0 && cell.y() - previous <= 1, "never more than one block up at a time");
+            previous = cell.y();
+        }
+        assertEquals(70, BridgePlan.deckY(0, 9, 70, 73));
+        assertEquals(73, BridgePlan.deckY(8, 9, 70, 73));
+    }
+
+    @Test
+    void materialsAreOneItemPerBlockAndPartsSharingABlockAreAddedUp() {
+        BridgePlan plan = BridgePlan.plan(0, 64, 0, 13, 64, 0, RIVER);
+        BridgeStyle wood = new BridgeStyle("wood", 10, "k", "Planks", "Fence", "Trunk");
+        assertEquals(Map.of("Planks", 36, "Fence", 24, "Trunk", 8), plan.materials(wood));
+        assertEquals(List.of("Planks", "Fence", "Trunk"), List.copyOf(plan.materials(wood).keySet()));
+        BridgeStyle dark = new BridgeStyle("dark", 30, "k", "Planks", "Fence", "Planks");
+        assertEquals(Map.of("Planks", 44, "Fence", 24), plan.materials(dark));
+    }
+
+    @Test
+    void onlyAirAndSoftWildPlantsMakeWayForABridge() {
+        assertTrue(BridgeObstacles.replaceable(null, false));
+        assertTrue(BridgeObstacles.replaceable("Empty", false));
+        assertTrue(BridgeObstacles.replaceable("Plant_Grass_Lush_Short", false));
+        assertTrue(BridgeObstacles.replaceable("Plant_Flower_Common_Red", false));
+        assertFalse(BridgeObstacles.replaceable("Plant_Crop_Wheat_Block", false));
+        assertFalse(BridgeObstacles.replaceable("Plant_Sapling_Oak", false));
+        assertFalse(BridgeObstacles.replaceable("Soil_Grass", true));
+        assertFalse(BridgeObstacles.replaceable("Plant_Cactus_1", true));
+        assertFalse(BridgeObstacles.replaceable("Furniture_Crude_Torch", false));
+    }
+}

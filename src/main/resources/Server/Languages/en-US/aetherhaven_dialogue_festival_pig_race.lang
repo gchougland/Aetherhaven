@@ -27,6 +27,8 @@ aetherhaven.dialogue.festival.pig_race.greeting.florist.1=Cheer loud. Soft voice
 aetherhaven.dialogue.festival.pig_race.greeting.furniture_merchant.0=I would not bet a ship on a pig, but I will cheer loud enough.
 aetherhaven.dialogue.festival.pig_race.greeting.furniture_merchant.1=Pick a runner and hold your nerve when the dust kicks up.
 
+aetherhaven.dialogue.festival.pig_race.greeting.stablemaster.0=Pigs are quick off the mark, I will give them that. A horse would still win by a field.
+aetherhaven.dialogue.festival.pig_race.greeting.stablemaster.1=I offered to train the pigs. Nobody took me up on it. Their loss.
 aetherhaven.dialogue.festival.pig_race.greeting.rancher.0=These are good animals. Treat them kindly and they will give you a show.
 aetherhaven.dialogue.festival.pig_race.greeting.rancher.1=I know that pink one. Steady runner. Not always first, never last for long.
 
@@ -56,3 +58,35 @@ aetherhaven.dialogue.festival.pig_race.greeting.guard.1=Mind the fence when the 
 
 aetherhaven.dialogue.festival.pig_race.greeting.default.0=Pig Racing today. Talk to the race merchant, pick a pig, and cheer it home.
 aetherhaven.dialogue.festival.pig_race.greeting.default.1=The whole town is at the square for the races. Come put a little gold on a favorite.
+
+# Newer townsfolk at the Pig Racing festival
+
+aetherhaven.dialogue.festival.pig_race.greeting.alchemist.0=I calculated the odds for every pig. Then I picked the cutest one anyway.
+aetherhaven.dialogue.festival.pig_race.greeting.alchemist.1=No tonics for the pigs. A fair race is a clean race.
+
+aetherhaven.dialogue.festival.pig_race.greeting.clown.0=Pigs running in circles while people shout. Finally, an act I respect.
+aetherhaven.dialogue.festival.pig_race.greeting.clown.1=I bet on the slowest pig. Someone has to believe in it.
+
+aetherhaven.dialogue.festival.pig_race.greeting.crafter.0=Those race lanes are solid work. I checked the rails before anyone arrived.
+aetherhaven.dialogue.festival.pig_race.greeting.crafter.1=I am cheering for the pig with the neat little stride. Good form matters.
+
+aetherhaven.dialogue.festival.pig_race.greeting.doctor.0=Cheer as loud as you like, but please do not climb the fences.
+aetherhaven.dialogue.festival.pig_race.greeting.doctor.1=The pigs look healthy and happy. That is the real win for me.
+
+aetherhaven.dialogue.festival.pig_race.greeting.druid.0=The pigs are happy today. You can tell by the way their ears bounce.
+aetherhaven.dialogue.festival.pig_race.greeting.druid.1=I brought the racers a few treats from the conservatory. Fresh roots, nothing fancy.
+
+aetherhaven.dialogue.festival.pig_race.greeting.halloween.0=I picked the pig with the spookiest snort. It has a good chance.
+aetherhaven.dialogue.festival.pig_race.greeting.halloween.1=If my pig loses, I will hide behind the pumpkin stand until next race.
+
+aetherhaven.dialogue.festival.pig_race.greeting.leatherworker.0=I made new harness straps for the racers. Light and soft, so the pigs run free.
+aetherhaven.dialogue.festival.pig_race.greeting.leatherworker.1=Small bets, loud cheers. That is how a race day should be.
+
+aetherhaven.dialogue.festival.pig_race.greeting.monster_hunter.0=I know how to track a fast creature. Today I just pick one and cheer.
+aetherhaven.dialogue.festival.pig_race.greeting.monster_hunter.1=Watching a pig race is calmer than chasing a boar. Mostly.
+
+aetherhaven.dialogue.festival.pig_race.greeting.warehouse_manager.0=I keep a tally of every race. The numbers never agree with my favorite.
+aetherhaven.dialogue.festival.pig_race.greeting.warehouse_manager.1=Bet a little, keep the rest. A tidy purse is a happy purse.
+
+aetherhaven.dialogue.festival.pig_race.greeting.curator.0=I keep a list of every winning pig. One day it will hang in the museum.
+aetherhaven.dialogue.festival.pig_race.greeting.curator.1=Race day is a town tradition. I want to remember every finish.

@@ -1,0 +1,58 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$C.@PageOverlay { LayoutMode: Middle;
+ $C.@DecoratedContainer #LockWindow { Anchor: (Width: 960, Height: 694);
+  #Title { Label { Text: "STRONGBOX"; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
+  #Content { LayoutMode: Top; Padding: (Full: 24);
+   Group { LayoutMode: Left; Anchor: (Height: 478, Bottom: 12);
+    Group { Anchor: (Width: 290, Right: 16); LayoutMode: Top; Background: $T.@Panel; Padding: (Full: 16);
+     Group { LayoutMode: Left; Anchor: (Height: 80, Bottom: 10);
+      Group { Anchor: (Width: 76, Height: 76, Right: 12); Background: $T.@Slot;
+       ItemIcon #BoxIcon { Anchor: (Left: 6, Top: 6, Width: 64, Height: 64); }
+      }
+      Group { FlexWeight: 1; LayoutMode: Top;
+       Label #BoxTier { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
+       Label #BoxName { Anchor: (Height: 52); Style: (...$C.@DefaultLabelStyle, FontSize: 18, RenderBold: true, Wrap: true); }
+      }
+     }
+     Label { Text: "TENSION"; Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
+     $C.@ProgressBar #Tension { Anchor: (Height: 14, Bottom: 6); Value: 0.0; }
+     Label #TensionText { Anchor: (Height: 42, Bottom: 8); Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #b7c9bb); }
+     Label { Text: "LOCKPICKS"; Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
+     Group { LayoutMode: Left; Anchor: (Height: 56, Bottom: 12);
+      Group { Anchor: (Width: 54, Height: 54, Right: 12); Background: $T.@Slot;
+       ItemIcon #PickIcon { Anchor: (Left: 5, Top: 5, Width: 44, Height: 44); }
+      }
+      Group { FlexWeight: 1; LayoutMode: Top;
+       Label #PickCount { Anchor: (Height: 28); Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true); }
+       Label #PickBroken { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7c9bb); }
+      }
+     }
+     Label { Text: "LOCKPICKING SKILL"; Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
+     Label #SkillLevel { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true); }
+     $C.@ProgressBar #SkillBar { Anchor: (Height: 14, Bottom: 6); Value: 0.0; }
+     Label #SkillText { Anchor: (Height: 44); Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #b7c9bb); }
+    }
+    Group { FlexWeight: 1; LayoutMode: Top; Background: $T.@Panel; Padding: (Full: 16);
+     Label #LockHint { Text: "Press a tile to try a pin at that height. The pin tells you whether it sits higher or lower. A wrong try adds tension."; Anchor: (Height: 40, Bottom: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #b7c9bb); }
+     Group #PinLabels { LayoutMode: Center; Anchor: (Height: 42); }
+     Group #Pins { LayoutMode: Center; Anchor: (Height: 300, Bottom: 8); }
+     Label #Status { Anchor: (Height: 44); Style: (...$C.@DefaultLabelStyle, FontSize: 15, Wrap: true, HorizontalAlignment: Center, TextColor: #dec68d); }
+    }
+   }
+   Group { LayoutMode: Left; Anchor: (Height: 112); Background: $T.@Panel; Padding: (Full: 12);
+    Group { FlexWeight: 1; LayoutMode: Top;
+     Label #LootTitle { Text: "INSIDE THE BOX"; Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
+     Group { Anchor: (Height: 64);
+      Label #LootHint { Text: "Set every pin and the box opens. Its loot goes straight to your pack. Open it without breaking a lockpick for a bonus. If you close this page the box keeps its lock."; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #b7c9bb); }
+      Group #Loot { LayoutMode: Left; Anchor: (Full: 0); Visible: false; }
+     }
+    }
+    Group { LayoutMode: Middle; Anchor: (Width: 170);
+     $C.@TextButton #Done { Text: "Close"; Anchor: (Width: 160, Height: 40); }
+    }
+   }
+  }
+ }
+}
+$C.@BackButton {}

@@ -30,6 +30,8 @@ aetherhaven.dialogue.festival.market.greeting.florist.1=Even a simple bloom help
 aetherhaven.dialogue.festival.market.greeting.furniture_merchant.0=A market day always finds something worth hauling home.
 aetherhaven.dialogue.festival.market.greeting.furniture_merchant.1=Keep an eye on the stalls. Good trade waits for no one.
 
+aetherhaven.dialogue.festival.market.greeting.stablemaster.0=Market day! I am here for oats, rope and gossip, in that order.
+aetherhaven.dialogue.festival.market.greeting.stablemaster.1=Buy your carrots early. I plan to clear the stall for the horses.
 aetherhaven.dialogue.festival.market.greeting.rancher.0=Wool and eggs travel well. I left a basket by the stall.
 aetherhaven.dialogue.festival.market.greeting.rancher.1=The animals are resting. People get the square today.
 
@@ -66,3 +68,35 @@ aetherhaven.dialogue.festival.market.choice.shop=See my stall
 aetherhaven.dialogue.festival.market.choice.how=How the contest works
 aetherhaven.dialogue.festival.market.how.body=Fill the town stall with up to nine goods. I walk four stands and score what your town set out. Mixing kinds scores higher. I look for gemstones, fish, fruit, vegetables, cooked food, weapons, armor, tools, flowers, and ores. Anything else still counts a little. After I finish, talk to me again to collect your prize and take your goods back.
 
+
+# Newer townsfolk at the Market festival
+
+aetherhaven.dialogue.festival.market.greeting.alchemist.0=I set out a few tonics to show. Clear labels, careful measures, nothing surprising.
+aetherhaven.dialogue.festival.market.greeting.alchemist.1=Market day is the best day to find rare ingredients. My bag is already full.
+
+aetherhaven.dialogue.festival.market.greeting.clown.0=I tried to sell jokes at the market. Nobody bought one. Their loss.
+aetherhaven.dialogue.festival.market.greeting.clown.1=So many stalls. Somewhere in this square is a pie I deserve.
+
+aetherhaven.dialogue.festival.market.greeting.crafter.0=I brought my best tools to show. A good tool should be easy to mend, and pretty to look at.
+aetherhaven.dialogue.festival.market.greeting.crafter.1=Fill the town stall with your best work. Care always shows.
+
+aetherhaven.dialogue.festival.market.greeting.doctor.0=I am here for honey and herbs. Good food keeps the clinic quiet.
+aetherhaven.dialogue.festival.market.greeting.doctor.1=Walk the stands slowly. A market day is easier on the feet that way.
+
+aetherhaven.dialogue.festival.market.greeting.druid.0=I brought cuttings from the conservatory. Every plant here was raised with patience.
+aetherhaven.dialogue.festival.market.greeting.druid.1=The flower stall is lovely today. Gardeners always share their secrets on market day.
+
+aetherhaven.dialogue.festival.market.greeting.halloween.0=I came looking for the biggest pumpkin at the market. The search continues.
+aetherhaven.dialogue.festival.market.greeting.halloween.1=A whole square of goods, and not one good hiding spot. Still, I like the bustle.
+
+aetherhaven.dialogue.festival.market.greeting.leatherworker.0=I set out belts and satchels for the town stall. Strong stitches, fair work.
+aetherhaven.dialogue.festival.market.greeting.leatherworker.1=Market day is when good hides find good hands. I love a fair trade.
+
+aetherhaven.dialogue.festival.market.greeting.monster_hunter.0=I brought a few trophies from the wild to show. They make the children gasp.
+aetherhaven.dialogue.festival.market.greeting.monster_hunter.1=Not much to hunt at a market, except a fair price.
+
+aetherhaven.dialogue.festival.market.greeting.warehouse_manager.0=Market day is my favorite. Every crate in town gets a moment to shine.
+aetherhaven.dialogue.festival.market.greeting.warehouse_manager.1=Bring your finest goods to the town stall. I will help stack them neatly.
+
+aetherhaven.dialogue.festival.market.greeting.curator.0=Market stalls are full of hidden treasures. I am checking every shelf twice.
+aetherhaven.dialogue.festival.market.greeting.curator.1=The town stall shows what we make here. That is history in the making.

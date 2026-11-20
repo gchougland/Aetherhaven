@@ -1,0 +1,11 @@
+{
+    "id":  "level2_lyren",
+    "sender":  "Aetherhaven_Elder_Lyren",
+    "subjectLangKey":  "aetherhaven_mail.letter.level2_lyren.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.level2_lyren.body",
+    "goldCoins":  20,
+    "trigger":  {
+                    "type":  "townLevel",
+                    "townLevel":  2
+                }
+}

@@ -1,0 +1,59 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$C.@PageOverlay { LayoutMode: Middle;
+ $C.@DecoratedContainer #NoticeWindow { Anchor: (Width: 1000, Height: 790);
+  #Title { Label { Text: "TOWN NOTICE BOARD"; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
+  #Content { LayoutMode: Top; Padding: (Full: 20);
+   Label #TownName { Anchor: (Height: 24, Bottom: 8); Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, TextColor: #dec68d); }
+   Group { LayoutMode: Left; Anchor: (Height: 318, Bottom: 10);
+    Group { Anchor: (Width: 310, Right: 12); LayoutMode: Top; Background: $T.@Panel; Padding: (Full: 14);
+     Group { LayoutMode: Left; Anchor: (Height: 48, Bottom: 4);
+      ItemIcon #TodayIcon { Anchor: (Width: 44, Height: 44, Right: 10); }
+      Group { FlexWeight: 1; LayoutMode: Top;
+       Label { Text: "TODAY"; Anchor: (Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
+       Label #TodayDate { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true); }
+      }
+     }
+     Label #TodayWeekday { Anchor: (Height: 22, Bottom: 4); Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #b7c9bb); }
+     Group { LayoutMode: Left; Anchor: (Height: 44, Bottom: 8);
+      ItemIcon #FestivalIcon { Anchor: (Width: 36, Height: 36, Right: 10); }
+      Label #FestivalText { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true); }
+     }
+     Label { Text: "BIRTHDAYS THIS WEEK"; Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
+     Group #Birthdays { LayoutMode: Top; FlexWeight: 1; }
+    }
+    Group { Anchor: (Width: 290, Right: 12); LayoutMode: Top; Background: $T.@Panel; Padding: (Full: 14);
+     Label { Text: "TOWN AT A GLANCE"; Anchor: (Height: 20, Bottom: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
+     Group { LayoutMode: Left; Anchor: (Height: 44, Bottom: 2);
+      ItemIcon #LevelIcon { Anchor: (Width: 36, Height: 36, Right: 10); }
+      Label #LevelText { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, Wrap: true); }
+     }
+     $C.@ProgressBar #LevelBar { Anchor: (Height: 12, Bottom: 12); Value: 0.0; }
+     Group { LayoutMode: Left; Anchor: (Height: 44, Bottom: 6);
+      ItemIcon #ResidentsIcon { Anchor: (Width: 36, Height: 36, Right: 10); }
+      Label #ResidentsText { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true); }
+     }
+     Group { LayoutMode: Left; Anchor: (Height: 44, Bottom: 6);
+      ItemIcon #FoodIcon { Anchor: (Width: 36, Height: 36, Right: 10); }
+      Label #FoodText { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true); }
+     }
+     Group { LayoutMode: Left; Anchor: (Height: 44);
+      ItemIcon #TreasuryIcon { Anchor: (Width: 36, Height: 36, Right: 10); }
+      Label #TreasuryText { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true); }
+     }
+    }
+    Group { FlexWeight: 1; LayoutMode: Top; Background: $T.@Panel; Padding: (Full: 14);
+     Label { Text: "LATEST NEWS"; Anchor: (Height: 20, Bottom: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
+     Group #News { LayoutMode: Top; FlexWeight: 1; }
+    }
+   }
+   Group { LayoutMode: Left; Anchor: (Height: 24, Bottom: 4);
+    Label { Text: "DAILY REQUESTS"; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #dec68d); }
+    Label #BonusText { Anchor: (Width: 560); Style: (...$C.@DefaultLabelStyle, FontSize: 13, HorizontalAlignment: End, TextColor: #b7c9bb); }
+   }
+   Group #Requests { LayoutMode: Left; Anchor: (Height: 262, Bottom: 8); }
+   Label #Note { Anchor: (Height: 40); Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #dec68d, Wrap: true); }
+  }
+ }
+}
+$C.@BackButton {}

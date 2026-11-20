@@ -7,6 +7,7 @@ sub-topics:
   - mechanics
   - mechanic_apprentice_workplaces
   - villagers
+  - curiosities
   - faq
   - roadmap
 ---

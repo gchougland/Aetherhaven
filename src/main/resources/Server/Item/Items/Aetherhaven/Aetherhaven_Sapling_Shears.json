@@ -1,0 +1,42 @@
+{
+  "Parent": "Tool_Shears_Basic",
+  "TranslationProperties": {
+    "Name": "aetherhaven_shears.items.Aetherhaven_Sapling_Shears.name",
+    "Description": "aetherhaven_shears.items.Aetherhaven_Sapling_Shears.description"
+  },
+  "Categories": ["Items.Tools", "Aetherhaven.All"],
+  "Set": "Aetherhaven",
+  "Quality": "Uncommon",
+  "ItemLevel": 16,
+  "Icon": "Icons/ItemsGenerated/Tool_Shears_Basic.png",
+  "Model": "Items/Tools/Shears/Basic.blockymodel",
+  "Texture": "Items/Tools/Shears/Basic_Texture.png",
+  "MaxStack": 1,
+  "MaxDurability": 250,
+  "Recipe": {
+    "TimeSeconds": 0,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 5
+      },
+      {
+        "ItemId": "Ingredient_Stick",
+        "Quantity": 5
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Tools"
+        ]
+      }
+    ]
+  },
+  "Tags": {
+    "Family": ["Aetherhaven"],
+    "Type": ["Tool"]
+  }
+}

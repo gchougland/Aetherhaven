@@ -51,6 +51,9 @@
       "id": "plot_barn"
     },
     {
+      "id": "plot_stables"
+    },
+    {
       "id": "plot_restaurant"
     },
     {
@@ -88,6 +91,9 @@
     },
     {
       "id": "plot_doctor"
+    },
+    {
+      "id": "plot_museum"
     },
     {
       "id": "plot_druid"

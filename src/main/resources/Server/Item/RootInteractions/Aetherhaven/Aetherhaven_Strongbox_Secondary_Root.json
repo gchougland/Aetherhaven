@@ -1,0 +1,26 @@
+{
+  "Settings": {
+    "Adventure": {
+      "Cooldown": {
+        "Id": "BlockInteraction",
+        "Cooldown": 0.35
+      }
+    },
+    "Creative": {
+      "Cooldown": {
+        "Id": "BlockInteraction_Creative",
+        "Cooldown": 0.35,
+        "ClickBypass": true
+      }
+    }
+  },
+  "Interactions": [
+    {
+      "Type": "OpenCustomUI",
+      "Page": {
+        "Id": "AetherhavenLockpick"
+      }
+    }
+  ],
+  "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.strongbox.secondary"
+}

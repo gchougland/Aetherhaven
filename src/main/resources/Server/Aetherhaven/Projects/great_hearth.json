@@ -1,0 +1,17 @@
+{
+  "id": "great_hearth",
+  "order": 60,
+  "nameLangKey": "aetherhaven_projects.projects.great_hearth.name",
+  "descriptionLangKey": "aetherhaven_projects.projects.great_hearth.description",
+  "perkLangKey": "aetherhaven_projects.projects.great_hearth.perk",
+  "iconItemId": "Food_Bread",
+  "minimumTownLevel": 3,
+  "requirements": [
+    {"itemId": "Rock_Stone_Brick", "count": 80},
+    {"itemId": "Food_Bread", "count": 30},
+    {"itemId": "Plant_Crop_Carrot_Item", "count": 40}
+  ],
+  "goldCoins": 75,
+  "perk": {"type": "food", "amount": 10},
+  "giftGoldCoins": 15
+}

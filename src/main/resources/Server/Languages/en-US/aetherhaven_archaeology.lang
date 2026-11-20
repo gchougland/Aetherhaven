@@ -1,0 +1,56 @@
+# Archaeology: dig spots, the trowel and the twelve relics.
+items.Aetherhaven_Dig_Spot.name=Dig Spot
+items.Aetherhaven_Dig_Spot.description=A mound of freshly turned earth. Something is buried under it.
+items.Aetherhaven_Trowel.name=Trowel
+items.Aetherhaven_Trowel.description=Keep it anywhere in your pack to dig up the dig spots around your town.
+
+digSpot.hint=Press [{key}] to dig here
+
+dig.needTrowel=You need a {item} in your pack to dig here. Craft one at the Town Planning Desk.
+dig.notMember=Only the people of {town} may dig here.
+dig.nothing=Nothing but loose earth here.
+dig.packFull=Your pack is full. Make some room and dig again for the rest.
+dig.found=You dug up {count} {item}.
+dig.relic=A relic! You unearthed the {item}.
+
+townLog.firstRelic={player} unearthed the town's first relic: {item}.
+
+items.Aetherhaven_Artifact_Kweebec_Seed_Urn.name=Kweebec Seed Urn
+items.Aetherhaven_Artifact_Kweebec_Seed_Urn.description=A clay urn the Kweebecs buried with a handful of seeds, one for every sapling they hoped to see grown.
+items.Aetherhaven_Artifact_Kweebec_Elder_Carving.name=Kweebec Elder Carving
+items.Aetherhaven_Artifact_Kweebec_Elder_Carving.description=A likeness of a grove elder, carved so the young would remember a face older than the trees.
+items.Aetherhaven_Artifact_Trork_War_Tally.name=Trork War Tally
+items.Aetherhaven_Artifact_Trork_War_Tally.description=A Trork chieftain's count of a long campaign. Every skull is one won fight, and there are a great many.
+items.Aetherhaven_Artifact_Feran_Moon_Mask.name=Feran Moon Mask
+items.Aetherhaven_Artifact_Feran_Moon_Mask.description=Worn by Feran hunters on moonless nights, so the desert spirits would take them for kin.
+items.Aetherhaven_Artifact_Tidecaller_Shell.name=Tidecaller Shell
+items.Aetherhaven_Artifact_Tidecaller_Shell.description=A great shell found far from any shore. Hold it close and you can hear a sea that is no longer there.
+items.Aetherhaven_Artifact_Scribes_Inkwell.name=Scribe's Inkwell
+items.Aetherhaven_Artifact_Scribes_Inkwell.description=The ink dried up long ago, but the quill marks on the rim are as sharp as the day they were made.
+items.Aetherhaven_Artifact_Lost_Charter.name=Lost Charter
+items.Aetherhaven_Artifact_Lost_Charter.description=The founding papers of a town nobody remembers. The seal is unbroken and the names have faded away.
+items.Aetherhaven_Artifact_Old_Road_Watcher.name=Old Road Watcher
+items.Aetherhaven_Artifact_Old_Road_Watcher.description=Stone guardians like this once stood along every road of Orbis. Travellers left a coin at their feet for luck.
+items.Aetherhaven_Artifact_Founders_Chart.name=Founder's Chart
+items.Aetherhaven_Artifact_Founders_Chart.description=A map drawn by the first settlers of these lands. Your own town sits right where someone marked a small cross.
+items.Aetherhaven_Artifact_Petrified_Heartberry.name=Petrified Heartberry
+items.Aetherhaven_Artifact_Petrified_Heartberry.description=A heartberry turned to red crystal by the slow work of ages. It is still faintly warm to the touch.
+items.Aetherhaven_Artifact_Outlander_Hoard.name=Outlander Hoard
+items.Aetherhaven_Artifact_Outlander_Hoard.description=Coin and plunder an Outlander raider buried in a hurry and never came back for.
+items.Aetherhaven_Artifact_Sunstone_Idol.name=Sunstone Idol
+items.Aetherhaven_Artifact_Sunstone_Idol.description=A small figure of Gaia cut from pale sunstone. It seems to hold on to the daylight a little longer than it should.
+
+museum.wing.name=Relics of Orbis
+museum.wing.description=Twelve relics of the peoples who lived here before your town, unearthed at the dig spots around it.
+museum.hint.kweebecSeedUrn=Kweebecs plant wherever they settle. Dig near old trees and soft earth.
+museum.hint.kweebecElderCarving=The forest folk bury what they honour. A dig spot may hold one.
+museum.hint.trorkWarTally=Trorks leave their trophies where they camped. Keep digging around town.
+museum.hint.feranMoonMask=A Feran keepsake, carried far from the desert. Dig spots give up such things now and then.
+museum.hint.tidecallerShell=The sea once reached further than it does today. Try the dig spots after a few mornings.
+museum.hint.scribesInkwell=Someone kept records here long before you did. The earth around town still holds their tools.
+museum.hint.lostCharter=Other towns stood here before yours. Their papers turn up in dig spots.
+museum.hint.oldRoadWatcher=Old roads ran through these lands. Their guardians lie under the dig spots.
+museum.hint.foundersChart=A rare find. Keep a trowel in your pack and dig every spot you see.
+museum.hint.petrifiedHeartberry=A rare find, red as a ruby. Patient diggers are sure to see a relic every few digs.
+museum.hint.outlanderHoard=A rare find. Raiders bury their loot in a hurry, often just outside a town.
+museum.hint.sunstoneIdol=A rare find, and the pride of any collection. The ground gives it up only now and then.

@@ -1,0 +1,40 @@
+{
+  "id": "bram_oakenshield",
+  "displayName": "Bram Oakenshield",
+  "gender": "male",
+  "race": "human",
+  "modelAssetId": "Bram_Oakenshield",
+  "personalityIds": [
+    "stoic",
+    "blunt",
+    "homebody"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist",
+    "guard"
+  ],
+  "befriendable": false,
+  "equipmentProfileId": "guard_knight",
+  "speechVoiceId": "GravelyMaleLower",
+  "moveInRequirements": [
+    {
+      "itemId": "Food_Kebab_Meat",
+      "count": 2
+    },
+    {
+      "itemId": "Ingredient_Leather_Light",
+      "count": 3
+    }
+  ],
+  "startingSkills": {
+    "building": 5,
+    "logistics": 3,
+    "leatherworking": 2
+  },
+  "startingAttributes": {
+    "strength": 9,
+    "vitality": 8,
+    "speed": 4
+  }
+}

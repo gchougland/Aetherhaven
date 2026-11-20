@@ -23,6 +23,21 @@
           "next": null
         },
         {
+          "id": "strongboxes",
+          "text": "aetherhaven_dialogue_merchant.aetherhaven.dialogue.aetherhaven_merchant.main_hub.c_strongboxes",
+          "condition": {
+            "type": "subplugin_enabled",
+            "subplugin": "Lockpicking"
+          },
+          "actions": [
+            {
+              "type": "open_barter_shop",
+              "shop": "Aetherhaven_Strongboxes"
+            }
+          ],
+          "next": null
+        },
+        {
           "text": "aetherhaven_dialogue_gift.aetherhaven.dialogue.gift.offer",
           "condition": {
             "type": "and",

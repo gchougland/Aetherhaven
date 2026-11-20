@@ -1,0 +1,37 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$C.@PageOverlay { LayoutMode: Middle;
+ $C.@DecoratedContainer #MailWindow { Anchor: (Width: 1000, Height: 720);
+  #Title { Label #MailTitle { Text: "MAILBOX"; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
+  #Content { LayoutMode: Top; Padding: (Full: 24);
+   Group { LayoutMode: Left; Anchor: (Height: 26, Bottom: 8);
+    Label #Summary { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, TextColor: #dec68d); }
+    Label #TownName { Anchor: (Width: 420); Style: (...$C.@DefaultLabelStyle, FontSize: 13, HorizontalAlignment: End, TextColor: #b7c9bb); }
+   }
+   Group { LayoutMode: Left; FlexWeight: 1;
+    Group { Anchor: (Width: 380, Right: 16); Background: $T.@Panel; Padding: (Full: 10);
+     Group #LetterScroll { LayoutMode: TopScrolling; Anchor: (Full: 0); ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Group #Letters { LayoutMode: Top; }
+     }
+     Label #Empty { Anchor: (Full: 20); Visible: false; Style: (...$C.@DefaultLabelStyle, FontSize: 15, Wrap: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #b7c9bb); }
+    }
+    Group #Paper { FlexWeight: 1; LayoutMode: Top; Background: #e9dcb8; Padding: (Full: 22);
+     Label #Subject { Anchor: (Height: 30); Style: (...$C.@DefaultLabelStyle, FontSize: 20, RenderBold: true, TextColor: #3b2a1a); }
+     Group { LayoutMode: Left; Anchor: (Height: 22, Bottom: 10);
+      Label #From { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #6b4a2a); }
+      Label #Day { Anchor: (Width: 220); Style: (...$C.@DefaultLabelStyle, FontSize: 13, HorizontalAlignment: End, TextColor: #6b4a2a); }
+     }
+     Group { Anchor: (Height: 2, Bottom: 12); Background: #b89c6a; }
+     Label #Body { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 15, Wrap: true, TextColor: #2e2014); }
+     Label #EnclosedTitle { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, TextColor: #6b4a2a); }
+     Group #Tiles { LayoutMode: Left; Anchor: (Height: 62, Bottom: 12); }
+     Group #Actions { LayoutMode: Left; Anchor: (Height: 40);
+      $C.@TextButton #TakeAll { Text: "Take all"; FlexWeight: 1; Anchor: (Right: 10); }
+      $C.@SecondaryTextButton #Delete { Text: "Delete"; Anchor: (Width: 180); }
+     }
+    }
+   }
+  }
+ }
+}
+$C.@BackButton {}

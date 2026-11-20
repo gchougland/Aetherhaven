@@ -1,0 +1,11 @@
+{
+    "id":  "season_summer1_bard",
+    "sender":  "Aetherhaven_Bard",
+    "subjectLangKey":  "aetherhaven_mail.letter.season_summer1_bard.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.season_summer1_bard.body",
+    "trigger":  {
+                    "type":  "seasonDay",
+                    "season":  "summer",
+                    "day":  1
+                }
+}

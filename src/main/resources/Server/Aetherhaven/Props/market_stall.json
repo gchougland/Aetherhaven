@@ -1,0 +1,8 @@
+{
+  "id": "market_stall",
+  "displayName": "Market Stall",
+  "prefabPath": "Props/Market_Stall.prefab.json",
+  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Market_Stall.png",
+  "frontFacing": "South",
+  "goldPrice": 55
+}

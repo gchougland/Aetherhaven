@@ -1,0 +1,109 @@
+{
+  "id": "plot_park_rose_garden",
+  "scheduleSharedUtilityPick": true,
+  "touristDestination": true,
+  "displayName": "Rose Garden",
+  "description": "Clipped hedges, rose beds and a marble fountain, with benches for a quiet sit.",
+  "prefabPath": "Park_Rose_Garden.prefab.json",
+  "selfBuildGameDays": 1,
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "plotAnchorOffset": [
+    10,
+    0,
+    10
+  ],
+  "managementBlockLocalPos": [
+    -3,
+    1,
+    -8
+  ],
+  "rotationYaw": "None",
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 5,
+  "treasuryGoldCoinCost": 45,
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 120
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 60
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 20
+    }
+  ],
+  "pois": [
+    {
+      "localX": -3,
+      "localY": 1,
+      "localZ": -5,
+      "blockTypeId": "Furniture_Village_Bench",
+      "interactionKind": "SIT",
+      "tags": [
+        "FUN",
+        "SIT",
+        "workActivity:read"
+      ],
+      "capacity": 2
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": -5,
+      "blockTypeId": "Furniture_Village_Bench",
+      "interactionKind": "SIT",
+      "tags": [
+        "FUN",
+        "SIT",
+        "workActivity:read"
+      ],
+      "capacity": 2
+    },
+    {
+      "localX": -3,
+      "localY": 1,
+      "localZ": 5,
+      "blockTypeId": "Furniture_Village_Bench",
+      "interactionKind": "SIT",
+      "tags": [
+        "FUN",
+        "SIT",
+        "workActivity:read"
+      ],
+      "capacity": 2
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": 5,
+      "blockTypeId": "Furniture_Village_Bench",
+      "interactionKind": "SIT",
+      "tags": [
+        "FUN",
+        "SIT",
+        "workActivity:read"
+      ],
+      "capacity": 2
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_parks.buildings.plot_park_rose_garden.name",
+  "countsAsConstructionId": "plot_park",
+  "styleId": "core",
+  "frontFacing": "North",
+  "boundsLocal": {
+    "min": [
+      -9,
+      0,
+      -9
+    ],
+    "max": [
+      9,
+      9,
+      9
+    ]
+  }
+}

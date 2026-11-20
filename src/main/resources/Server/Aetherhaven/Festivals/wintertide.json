@@ -202,6 +202,10 @@
     "wintertide"
   ],
   "greetings": {
+    "stablemaster": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.stablemaster.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.stablemaster.1"
+    ],
     "rancher": [
       "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.rancher.0",
       "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.rancher.1"
@@ -277,6 +281,42 @@
     "blacksmith": [
       "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.blacksmith.0",
       "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.blacksmith.1"
+    ],
+    "alchemist": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.alchemist.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.alchemist.1"
+    ],
+    "crafter": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.crafter.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.crafter.1"
+    ],
+    "doctor": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.doctor.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.doctor.1"
+    ],
+    "druid": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.druid.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.druid.1"
+    ],
+    "halloween": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.halloween.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.halloween.1"
+    ],
+    "leatherworker": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.leatherworker.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.leatherworker.1"
+    ],
+    "monster_hunter": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.monster_hunter.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.monster_hunter.1"
+    ],
+    "warehouse_manager": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.warehouse_manager.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.warehouse_manager.1"
+    ],
+    "curator": [
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.curator.0",
+      "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.curator.1"
     ],
     "default": [
       "aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.greeting.default.0",

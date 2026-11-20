@@ -342,6 +342,17 @@
           "next": "corin_house_remind"
         },
         {
+          "text": "aetherhaven_tutors.ask.innkeeper",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "mechanic_inn_pool_visitors"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_inn_welcome.aetherhaven.dialogue.aetherhaven_inn_welcome.root.c4",
           "next": null
         }

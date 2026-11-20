@@ -184,6 +184,17 @@
           "next": "seren_quest_mill"
         },
         {
+          "text": "aetherhaven_tutors.ask.logger",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "mechanic_lumbermill"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_logger.aetherhaven.dialogue.aetherhaven_logger.root.c4",
           "next": null
         }

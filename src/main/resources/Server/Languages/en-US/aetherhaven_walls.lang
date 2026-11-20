@@ -1,0 +1,11 @@
+# Wall styles added in 5.0. Full key = aetherhaven_walls.<key>
+buildings.plot_wall_palisade_segment.displayName=Timber Palisade
+buildings.plot_wall_palisade_gate.displayName=Palisade lookout gate
+buildings.plot_wall_palisade_tower_end.displayName=Palisade end tower
+buildings.plot_wall_palisade_tower_straight.displayName=Palisade tower
+buildings.plot_wall_palisade_tower_corner.displayName=Palisade corner tower
+buildings.plot_wall_rampart_segment.displayName=Mossy Rampart
+buildings.plot_wall_rampart_gate.displayName=Rampart gatehouse
+buildings.plot_wall_rampart_tower_end.displayName=Rampart end tower
+buildings.plot_wall_rampart_tower_straight.displayName=Rampart tower
+buildings.plot_wall_rampart_tower_corner.displayName=Rampart corner tower

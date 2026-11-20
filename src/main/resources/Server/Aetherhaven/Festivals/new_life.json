@@ -98,6 +98,10 @@
       "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.furniture_merchant.0",
       "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.furniture_merchant.1"
     ],
+    "stablemaster": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.stablemaster.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.stablemaster.1"
+    ],
     "rancher": [
       "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.rancher.0",
       "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.rancher.1"
@@ -133,6 +137,46 @@
     "guard": [
       "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.guard.0",
       "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.guard.1"
+    ],
+    "alchemist": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.alchemist.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.alchemist.1"
+    ],
+    "clown": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.clown.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.clown.1"
+    ],
+    "crafter": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.crafter.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.crafter.1"
+    ],
+    "doctor": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.doctor.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.doctor.1"
+    ],
+    "druid": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.druid.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.druid.1"
+    ],
+    "halloween": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.halloween.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.halloween.1"
+    ],
+    "leatherworker": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.leatherworker.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.leatherworker.1"
+    ],
+    "monster_hunter": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.monster_hunter.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.monster_hunter.1"
+    ],
+    "warehouse_manager": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.warehouse_manager.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.warehouse_manager.1"
+    ],
+    "curator": [
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.curator.0",
+      "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.curator.1"
     ],
     "default": [
       "aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.greeting.default.0",

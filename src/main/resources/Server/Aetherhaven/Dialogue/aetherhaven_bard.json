@@ -295,6 +295,17 @@
           "next": "elias_house_remind"
         },
         {
+          "text": "aetherhaven_tutors.ask.bard",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_bard"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_bard.aetherhaven.dialogue.aetherhaven_bard.main_hub.c_goodbye",
           "next": null
         }

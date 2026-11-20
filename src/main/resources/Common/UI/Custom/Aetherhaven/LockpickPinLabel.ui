@@ -1,0 +1,5 @@
+$C = "../Common.ui";
+Group { Anchor: (Width: 100, Height: 42); LayoutMode: Top;
+  Label #PinName { Anchor: (Width: 94, Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 13, RenderBold: true, HorizontalAlignment: Center, TextColor: #dec68d); }
+  Label #PinState { Anchor: (Width: 94, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, HorizontalAlignment: Center, TextColor: #b7c9bb); }
+}

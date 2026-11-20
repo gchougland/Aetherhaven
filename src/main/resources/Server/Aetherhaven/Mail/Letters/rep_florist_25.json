@@ -1,0 +1,17 @@
+{
+    "id":  "rep_florist_25",
+    "sender":  "Aetherhaven_Florist",
+    "subjectLangKey":  "aetherhaven_mail.letter.rep_florist_25.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.rep_florist_25.body",
+    "items":  [
+                  {
+                      "itemId":  "Plant_Flower_Bushy_Cyan",
+                      "count":  3
+                  }
+              ],
+    "trigger":  {
+                    "type":  "reputation",
+                    "villager":  "Aetherhaven_Florist",
+                    "reputation":  25
+                }
+}

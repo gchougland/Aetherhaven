@@ -231,6 +231,13 @@ public final class AetherhavenPlugin extends JavaPlugin {
         this.aetherhavenCommand = command;
     }
 
+    /** Attaches /ah test once the feature packs have added their checks to it. */
+    public void attachAetherhavenTestCommand() {
+        if (this.aetherhavenCommand != null) {
+            this.aetherhavenCommand.attachTestCommand();
+        }
+    }
+
     public void registerAetherhavenSubcommand(@Nonnull AbstractCommand command) {
         if (this.aetherhavenCommand == null) {
             throw new IllegalStateException("Aetherhaven command tree not initialized");
@@ -633,6 +640,7 @@ public final class AetherhavenPlugin extends JavaPlugin {
         com.hexvane.aetherhaven.production.FarmFieldRules.reload(cl);
         this.bardSongCatalog = BardSongCatalog.loadFromAssetPacksOrClasspath(cl);
         GuideTopicRepository.clearCache();
+        com.hexvane.aetherhaven.plugin.CuriosityFeatures.reloadCatalogs(cl);
         loaded.accept("Production and guides loaded");
         LOGGER.atInfo().log(
             "Aetherhaven asset catalogs reloaded (constructions=%s, dialogue=%s, quests=%s, villagerDefs=%s, villagerSchedules=loaded)",

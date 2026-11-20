@@ -1,0 +1,13 @@
+{
+  "itemId": "Aetherhaven_Charter_Ring",
+  "cooldownSeconds": 300,
+  "windUpSeconds": 3,
+  "damageLockoutSeconds": 10,
+  "cancelMoveDistance": 1.5,
+  "arrivalEffectDelaySeconds": 1,
+  "standSearchRadius": 3,
+  "departureParticle": "Teleport",
+  "arrivalParticle": "Teleport",
+  "departureSound": "SFX_Portal_Neutral_Teleport_Local",
+  "arrivalSound": "SFX_Portal_Neutral_Teleport_Local"
+}

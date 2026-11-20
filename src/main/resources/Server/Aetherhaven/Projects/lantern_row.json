@@ -1,0 +1,17 @@
+{
+  "id": "lantern_row",
+  "order": 30,
+  "nameLangKey": "aetherhaven_projects.projects.lantern_row.name",
+  "descriptionLangKey": "aetherhaven_projects.projects.lantern_row.description",
+  "perkLangKey": "aetherhaven_projects.projects.lantern_row.perk",
+  "iconItemId": "Deco_Lantern",
+  "minimumTownLevel": 2,
+  "requirements": [
+    {"itemId": "Ingredient_Bar_Iron", "count": 10},
+    {"itemId": "Ingredient_Stick", "count": 40},
+    {"itemId": "Ingredient_Fabric_Scrap_Linen", "count": 20}
+  ],
+  "goldCoins": 25,
+  "perk": {"type": "reputation", "amount": 5},
+  "giftGoldCoins": 10
+}

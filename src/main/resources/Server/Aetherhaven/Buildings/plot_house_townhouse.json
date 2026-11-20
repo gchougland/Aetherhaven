@@ -1,0 +1,69 @@
+{
+  "id": "plot_house_townhouse",
+  "displayName": "Stone Townhouse",
+  "description": "A narrow stone house with a living room below and a bedroom up the stairs. Counts as a standard house for resident assignment and quests.",
+  "prefabPath": "House_Townhouse.prefab.json",
+  "countsAsConstructionId": "plot_house",
+  "selfBuildGameDays": 1,
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "plotAnchorOffset": [
+    4,
+    0,
+    4
+  ],
+  "managementBlockLocalPos": [
+    2,
+    2,
+    3
+  ],
+  "rotationYaw": "None",
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 6,
+  "autonomyNavRoofExclusionYBelowMaxY": 6,
+  "treasuryGoldCoinCost": 75,
+  "maxHomeResidents": 1,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 100
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 320
+    }
+  ],
+  "pois": [
+    {
+      "localX": 2,
+      "localY": 5,
+      "localZ": 0,
+      "blockTypeId": "Furniture_Village_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_houses.building.plot_house_townhouse.name",
+  "styleId": "homestead",
+  "tags": [
+    "home",
+    "house",
+    "rest"
+  ],
+  "frontFacing": "North",
+  "boundsLocal": {
+    "min": [
+      -4,
+      0,
+      -4
+    ],
+    "max": [
+      4,
+      12,
+      4
+    ]
+  }
+}

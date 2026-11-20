@@ -1,0 +1,73 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_trophies.items.Aetherhaven_Trophy_Market.name",
+    "Description": "aetherhaven_trophies.items.Aetherhaven_Trophy_Market.description"
+  },
+  "Categories": [
+    "Blocks.Deco",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "BlockType": {
+    "DrawType": "Model",
+    "CustomModel": "Blocks/Dungeons/Treasure_Pile_Small.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Dungeons/Treasure_Pile_Texture.png",
+        "Weight": 1
+      },
+      {
+        "Texture": "Blocks/Dungeons/Treasure_Pile_Texture2.png",
+        "Weight": 1
+      }
+    ],
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Soils"
+      }
+    },
+    "BlockParticleSetId": "Coins",
+    "BlockSoundSetId": "Coins",
+    "PhysicalMaterialId": "Metal",
+    "VariantRotation": "NESW",
+    "Material": "Solid",
+    "Opacity": "Semitransparent",
+    "RandomRotation": "YawStep1",
+    "ParticleColor": "#ffb932",
+    "Particles": [
+      {
+        "SystemId": "Block_Gem_Sparks",
+        "Color": "#ffce76",
+        "TargetEntityPart": "Entity"
+      }
+    ],
+    "HitboxType": "Block_Half",
+    "TextureComputedColor": "#CE8422"
+  },
+  "PlayerAnimationsId": "Block",
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [
+      7,
+      43,
+      10
+    ],
+    "Translation": [
+      0.352,
+      -17
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Trophy"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "Icon": "Icons/ItemsGenerated/Deco_Scrap_Treasure_Pile_Small.png",
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "Quality": "Epic",
+  "MaxStack": 10
+}

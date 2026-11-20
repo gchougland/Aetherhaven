@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "q_curator",
+  "category": "town",
+  "grantPlotTokenConstructionId": "plot_museum",
+  "title": "A Hall of Curiosities",
+  "description": "Build Professor Quillfeather a museum for the town's finds.",
+  "prerequisites": {
+    "completedQuestIds": [],
+    "anyCompletedQuestIds": []
+  },
+  "objectives": [
+    {
+      "id": "token",
+      "kind": "plot_token_received",
+      "text": "Collect the museum plot token from Hobart.",
+      "textLangKey": "aetherhaven_curator.quest.objective.token"
+    },
+    {
+      "id": "build",
+      "kind": "construction_built",
+      "constructionId": "plot_museum",
+      "text": "Build the museum.",
+      "textLangKey": "aetherhaven_curator.quest.objective.build"
+    },
+    {
+      "id": "talk",
+      "kind": "dialogue_turn_in",
+      "text": "Return to Hobart.",
+      "textLangKey": "aetherhaven_curator.quest.objective.talk"
+    }
+  ],
+  "rewards": [
+    {
+      "kind": "reputation",
+      "npcRoleId": "Aetherhaven_Curator",
+      "amount": 14,
+      "grantTo": "quest_beneficiary_npc"
+    },
+    {
+      "kind": "item",
+      "itemId": "Aetherhaven_Gold_Coin",
+      "count": 14,
+      "grantTo": "player"
+    }
+  ],
+  "lifecycle": {
+    "onStart": [
+      {
+        "effect": "lock_inn_visitor_for_npc",
+        "params": {}
+      }
+    ],
+    "onComplete": [
+      {
+        "effect": "clear_inn_visitor_locks",
+        "params": {}
+      }
+    ],
+    "onAbandon": [
+      {
+        "effect": "clear_inn_visitor_locks",
+        "params": {}
+      }
+    ]
+  },
+  "repeat": {
+    "mode": "none"
+  },
+  "titleLangKey": "aetherhaven_curator.quest.title",
+  "descriptionLangKey": "aetherhaven_curator.quest.description"
+}

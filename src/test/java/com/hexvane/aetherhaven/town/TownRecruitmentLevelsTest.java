@@ -35,7 +35,8 @@ class TownRecruitmentLevelsTest {
     @Test void theDoctorArrivesAtTownLevelFourAndEveryNewerVillagerHasOneAgreedLevel() throws Exception {
         var expected = new java.util.LinkedHashMap<String, Integer>();
         expected.put("Warehouse_Manager", 2);
-        expected.put("Crafter", 3);
+        expected.put("Stablemaster", 3);
+        expected.put("Crafter", 3); expected.put("Curator", 3);
         expected.put("Doctor", 4); expected.put("Druid", 4); expected.put("Leatherworker", 4); expected.put("Monster_Hunter", 4);
         expected.put("Alchemist", 5);
         for (var entry : expected.entrySet()) {

@@ -1,0 +1,10 @@
+{
+    "id":  "event_lot_sold",
+    "sender":  "Aetherhaven_Merchant",
+    "subjectLangKey":  "aetherhaven_mail.letter.event_lot_sold.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.event_lot_sold.body",
+    "trigger":  {
+                    "type":  "event",
+                    "event":  "lots.sold"
+                }
+}

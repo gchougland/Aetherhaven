@@ -1,0 +1,90 @@
+{
+    "id":  "vivarium",
+    "order":  50,
+    "nameLangKey":  "aetherhaven_critters.museum.wing.name",
+    "descriptionLangKey":  "aetherhaven_critters.museum.wing.description",
+    "iconItemId":  "Aetherhaven_Critter_Frog_Green",
+    "exhibits":  [
+                     {
+                         "itemId":  "Aetherhaven_Critter_Frog_Blue",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.frogBlue"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Frog_Green",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.frogGreen"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Frog_Orange",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.frogOrange"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Gecko",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.gecko"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Meerkat",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.meerkat"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Mouse",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.mouse"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Squirrel",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.squirrel"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Sparrow",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.sparrow"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Finch_Green",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.finchGreen"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Bluebird",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.bluebird"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Crab",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.crab"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Rabbit",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.rabbit"
+                     },
+                     {
+                         "itemId":  "Aetherhaven_Critter_Snail_Frost",
+                         "hintLangKey":  "aetherhaven_critters.museum.hint.snailFrost"
+                     }
+                 ],
+    "rewards":  [
+                    {
+                        "atCount":  4,
+                        "goldCoins":  25,
+                        "curatorReputation":  5
+                    },
+                    {
+                        "atCount":  8,
+                        "goldCoins":  50,
+                        "curatorReputation":  10,
+                        "items":  [
+                                      {
+                                          "itemId":  "Ingredient_Fabric_Scrap_Linen",
+                                          "count":  10
+                                      }
+                                  ]
+                    },
+                    {
+                        "atCount":  13,
+                        "goldCoins":  100,
+                        "curatorReputation":  15,
+                        "items":  [
+                                      {
+                                          "itemId":  "Ingredient_Life_Essence",
+                                          "count":  10
+                                      }
+                                  ]
+                    }
+                ]
+}

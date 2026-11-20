@@ -183,6 +183,17 @@
           "next": "rowan_quest_hut"
         },
         {
+          "text": "aetherhaven_tutors.ask.builder",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_builder"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_builder.aetherhaven.dialogue.aetherhaven_builder.root.c4",
           "next": null
         }

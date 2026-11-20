@@ -1,0 +1,37 @@
+{
+  "id": "sunniva_larkspur",
+  "displayName": "Sunniva Larkspur",
+  "gender": "female",
+  "race": "sylvian",
+  "modelAssetId": "Sunniva_Larkspur",
+  "personalityIds": [
+    "gardener",
+    "curious",
+    "adventurer"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "MellowFemaleHigher",
+  "moveInRequirements": [
+    {
+      "itemId": "Plant_Seeds_Sunflower",
+      "count": 3
+    },
+    {
+      "itemId": "Plant_Flower_Orchid_Purple",
+      "count": 2
+    }
+  ],
+  "startingSkills": {
+    "farming": 5,
+    "alchemy": 4,
+    "cooking": 2
+  },
+  "startingAttributes": {
+    "speed": 7,
+    "intelligence": 7
+  }
+}

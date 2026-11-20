@@ -1,0 +1,133 @@
+{
+  "default": [
+    { "itemId": "Wood_Oak_Trunk", "count": 10, "gold": 10 },
+    { "itemId": "Rock_Stone_Cobble", "count": 20, "gold": 10 },
+    { "itemId": "Plant_Crop_Wheat_Item", "count": 10, "gold": 10 },
+    { "itemId": "Ingredient_Fibre", "count": 10, "gold": 10 }
+  ],
+  "kinds": {
+    "alchemist": [
+      { "itemId": "Ingredient_Life_Essence", "count": 5, "gold": 15 },
+      { "itemId": "Ingredient_Crystal_Blue", "count": 5, "gold": 20 },
+      { "itemId": "Plant_Flower_Common_Blue", "count": 5, "gold": 10 }
+    ],
+    "bard": [
+      { "itemId": "Ingredient_Feathers_Light", "count": 5, "gold": 10 },
+      { "itemId": "Plant_Fruit_Apple", "count": 5, "gold": 10 },
+      { "itemId": "Food_Bread", "count": 5, "gold": 15 }
+    ],
+    "blacksmith": [
+      { "itemId": "Ore_Copper", "count": 10, "gold": 15 },
+      { "itemId": "Ore_Iron", "count": 10, "gold": 20 },
+      { "itemId": "Ingredient_Charcoal", "count": 10, "gold": 10 }
+    ],
+    "builder": [
+      { "itemId": "Rock_Stone_Cobble", "count": 25, "gold": 10 },
+      { "itemId": "Wood_Beech_Trunk", "count": 10, "gold": 10 },
+      { "itemId": "Soil_Clay", "count": 10, "gold": 10 }
+    ],
+    "chef": [
+      { "itemId": "Plant_Crop_Tomato_Item", "count": 10, "gold": 15 },
+      { "itemId": "Food_Egg", "count": 5, "gold": 10 },
+      { "itemId": "Ingredient_Salt", "count": 5, "gold": 10 },
+      { "itemId": "Plant_Crop_Onion_Item", "count": 10, "gold": 15 }
+    ],
+    "crafter": [
+      { "itemId": "Ingredient_Stick", "count": 20, "gold": 10 },
+      { "itemId": "Ingredient_Fabric_Scrap_Linen", "count": 5, "gold": 15 },
+      { "itemId": "Wood_Oak_Trunk", "count": 10, "gold": 10 }
+    ],
+    "crystal_keeper": [
+      { "itemId": "Ingredient_Crystal_Blue", "count": 5, "gold": 20 },
+      { "itemId": "Rock_Gem_Topaz", "count": 5, "gold": 25 }
+    ],
+    "doctor": [
+      { "itemId": "Ingredient_Life_Essence", "count": 5, "gold": 15 },
+      { "itemId": "Ingredient_Fabric_Scrap_Linen", "count": 5, "gold": 15 },
+      { "itemId": "Plant_Fruit_Apple", "count": 5, "gold": 10 }
+    ],
+    "druid": [
+      { "itemId": "Plant_Flower_Common_White", "count": 5, "gold": 10 },
+      { "itemId": "Plant_Flower_Common_Purple", "count": 5, "gold": 10 },
+      { "itemId": "Ingredient_Life_Essence", "count": 5, "gold": 15 }
+    ],
+    "elder_lyren": [
+      { "itemId": "Food_Bread", "count": 5, "gold": 15 },
+      { "itemId": "Plant_Flower_Common_Yellow", "count": 5, "gold": 10 },
+      { "itemId": "Ingredient_Fabric_Scrap_Linen", "count": 5, "gold": 15 }
+    ],
+    "farmer": [
+      { "itemId": "Plant_Crop_Wheat_Item", "count": 15, "gold": 10 },
+      { "itemId": "Plant_Crop_Carrot_Item", "count": 10, "gold": 10 },
+      { "itemId": "Plant_Crop_Potato_Item", "count": 10, "gold": 10 },
+      { "itemId": "Plant_Crop_Corn_Item", "count": 10, "gold": 15 }
+    ],
+    "florist": [
+      { "itemId": "Plant_Flower_Common_Red", "count": 5, "gold": 10 },
+      { "itemId": "Plant_Flower_Common_Pink", "count": 5, "gold": 10 },
+      { "itemId": "Plant_Flower_Common_Orange", "count": 5, "gold": 10 }
+    ],
+    "furniture_merchant": [
+      { "itemId": "Wood_Oak_Trunk", "count": 15, "gold": 15 },
+      { "itemId": "Ingredient_Fabric_Scrap_Linen", "count": 5, "gold": 15 },
+      { "itemId": "Ingredient_Stick", "count": 20, "gold": 10 }
+    ],
+    "guild_master": [
+      { "itemId": "Ingredient_Bone_Fragment", "count": 10, "gold": 15 },
+      { "itemId": "Ingredient_Hide_Light", "count": 5, "gold": 15 },
+      { "itemId": "Ingredient_Bar_Iron", "count": 5, "gold": 25 }
+    ],
+    "innkeeper": [
+      { "itemId": "Food_Bread", "count": 5, "gold": 15 },
+      { "itemId": "Plant_Crop_Lettuce_Item", "count": 10, "gold": 10 },
+      { "itemId": "Food_Cheese", "count": 5, "gold": 15 }
+    ],
+    "leatherworker": [
+      { "itemId": "Ingredient_Hide_Light", "count": 10, "gold": 15 },
+      { "itemId": "Ingredient_Leather_Light", "count": 5, "gold": 20 }
+    ],
+    "logger": [
+      { "itemId": "Wood_Oak_Trunk", "count": 20, "gold": 15 },
+      { "itemId": "Wood_Beech_Trunk", "count": 20, "gold": 15 },
+      { "itemId": "Ingredient_Stick", "count": 25, "gold": 10 }
+    ],
+    "merchant": [
+      { "itemId": "Plant_Crop_Pumpkin_Item", "count": 5, "gold": 15 },
+      { "itemId": "Ingredient_Salt", "count": 10, "gold": 15 },
+      { "itemId": "Rock_Gem_Topaz", "count": 5, "gold": 25 }
+    ],
+    "miner": [
+      { "itemId": "Ore_Copper", "count": 15, "gold": 15 },
+      { "itemId": "Ingredient_Charcoal", "count": 10, "gold": 10 },
+      { "itemId": "Rock_Stone_Cobble", "count": 25, "gold": 10 }
+    ],
+    "monster_hunter": [
+      { "itemId": "Ingredient_Bone_Fragment", "count": 10, "gold": 15 },
+      { "itemId": "Ingredient_Hide_Light", "count": 5, "gold": 15 },
+      { "itemId": "Ingredient_Feathers_Light", "count": 5, "gold": 10 }
+    ],
+    "priestess": [
+      { "itemId": "Plant_Flower_Common_White", "count": 5, "gold": 10 },
+      { "itemId": "Ingredient_Life_Essence", "count": 5, "gold": 15 },
+      { "itemId": "Food_Bread", "count": 5, "gold": 15 }
+    ],
+    "pyrotechnic": [
+      { "itemId": "Ingredient_Charcoal", "count": 15, "gold": 15 },
+      { "itemId": "Ingredient_Crystal_Red", "count": 5, "gold": 20 }
+    ],
+    "rancher": [
+      { "itemId": "Plant_Crop_Wheat_Item", "count": 20, "gold": 15 },
+      { "itemId": "Plant_Crop_Carrot_Item", "count": 10, "gold": 10 },
+      { "itemId": "Ingredient_Feathers_Light", "count": 5, "gold": 10 }
+    ],
+    "warehouse_manager": [
+      { "itemId": "Wood_Beech_Trunk", "count": 10, "gold": 10 },
+      { "itemId": "Ingredient_Stick", "count": 20, "gold": 10 },
+      { "itemId": "Ingredient_Fibre", "count": 15, "gold": 10 }
+    ],
+    "curator": [
+      { "itemId": "Rock_Gem_Ruby", "count": 5, "gold": 25 },
+      { "itemId": "Ingredient_Fabric_Scrap_Linen", "count": 5, "gold": 15 }
+    ]
+  }
+}

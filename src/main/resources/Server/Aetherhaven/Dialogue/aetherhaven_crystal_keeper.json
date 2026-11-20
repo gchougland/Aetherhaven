@@ -183,6 +183,17 @@
           "next": "vaelith_quest_shop"
         },
         {
+          "text": "aetherhaven_tutors.ask.crystal_keeper",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_crystal_keeper"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_crystal_keeper.aetherhaven.dialogue.aetherhaven_crystal_keeper.root.c_goodbye",
           "next": null
         }

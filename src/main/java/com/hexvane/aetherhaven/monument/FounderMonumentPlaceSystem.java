@@ -81,7 +81,10 @@ public final class FounderMonumentPlaceSystem extends EntityEventSystem<EntitySt
             pr.sendMessage(Message.translation("aetherhaven_world_debug.aetherhaven.founder.inTerritory"));
             return;
         }
-        if (!town.isOwner(uuidComp.getUuid()) && !town.playerCanManageConstructions(uuidComp.getUuid())) {
+        // Membership is checked by name: the permission lookup answers yes for a player the town has never heard of,
+        // and a lot holder who is not a member can now place blocks inside their lot.
+        UUID placer = uuidComp.getUuid();
+        if (!town.isOwner(placer) && !(town.hasMemberOrOwner(placer) && town.playerCanManageConstructions(placer))) {
             event.setCancelled(true);
             pr.sendMessage(Message.translation("aetherhaven_world_debug.aetherhaven.founder.cannotPlace"));
             return;

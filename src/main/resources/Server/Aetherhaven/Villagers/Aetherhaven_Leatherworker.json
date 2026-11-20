@@ -91,6 +91,9 @@
     "Plant_Fruit_Poison",
     "Ingredient_Void_Essence"
   ],
+  "wintertideGifts": [
+    { "itemId": "Ingredient_Leather_Storm", "count": 10 }
+  ],
   "reputationMilestones": [
     {
       "rewardId": "rep_leatherworker_25",

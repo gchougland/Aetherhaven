@@ -1,0 +1,9 @@
+{
+    "id":  "birthday_reminder",
+    "sender":  "Aetherhaven_Innkeeper",
+    "subjectLangKey":  "aetherhaven_mail.letter.birthday_reminder.subject",
+    "bodyLangKey":  "aetherhaven_mail.letter.birthday_reminder.body",
+    "trigger":  {
+                    "type":  "villagerBirthday"
+                }
+}

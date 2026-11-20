@@ -27,6 +27,8 @@ aetherhaven.dialogue.festival.hallows_eve.greeting.florist.1=Cheer when someone 
 aetherhaven.dialogue.festival.hallows_eve.greeting.furniture_merchant.0=Spooky night or not, a good lantern still sells.
 aetherhaven.dialogue.festival.hallows_eve.greeting.furniture_merchant.1=Watch the maze. Dark corners hide more than props.
 
+aetherhaven.dialogue.festival.hallows_eve.greeting.stablemaster.0=A pumpkin on a gatepost spooked my best mare. I have had words with the pumpkin.
+aetherhaven.dialogue.festival.hallows_eve.greeting.stablemaster.1=If you hear hooves at midnight tonight, it is only me doing the late feed.
 aetherhaven.dialogue.festival.hallows_eve.greeting.rancher.0=Animals rest tonight. People get the maze for once.
 aetherhaven.dialogue.festival.hallows_eve.greeting.rancher.1=I am watching from the stands. Those hedges are too tight for me.
 
@@ -56,3 +58,35 @@ aetherhaven.dialogue.festival.hallows_eve.greeting.guard.1=No trouble tonight. J
 
 aetherhaven.dialogue.festival.hallows_eve.greeting.default.0=Hallow's Eve is on! Talk to the merchant to try the maze.
 aetherhaven.dialogue.festival.hallows_eve.greeting.default.1=Autumn festival tickets are the prize of the night. Have fun!
+
+# Newer townsfolk at the Hallow's Eve festival
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.alchemist.0=Glowing orbs in the maze. I would love to know what makes them shine like that.
+aetherhaven.dialogue.festival.hallows_eve.greeting.alchemist.1=Spooky night, steady hands. I left the bubbling bottles safely at home.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.clown.0=Hallow's Eve. Finally a night when my face fits right in.
+aetherhaven.dialogue.festival.hallows_eve.greeting.clown.1=People keep jumping when they see me. I have not even started the act.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.crafter.0=Those maze walls are well made. Whoever built them knew how to fool a traveler.
+aetherhaven.dialogue.festival.hallows_eve.greeting.crafter.1=I carved a little lantern for tonight. The handle came out better than the face.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.doctor.0=A good fright is healthy now and then. Just breathe slowly when the maze gets dark.
+aetherhaven.dialogue.festival.hallows_eve.greeting.doctor.1=If you eat too much candy tonight, I will have tea ready tomorrow.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.druid.0=The autumn leaves are turning just in time. Even the maze feels alive tonight.
+aetherhaven.dialogue.festival.hallows_eve.greeting.druid.1=Pumpkins are my favorite harvest. Each one has its own little face before we carve it.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.halloween.0=My favorite night of the year! Run the maze, and keep your head on your shoulders.
+aetherhaven.dialogue.festival.hallows_eve.greeting.halloween.1=Hide and seek is best in the dark. Tonight the whole town feels like my game.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.leatherworker.0=I stitched myself a little mask for tonight. Strong seams, spooky face.
+aetherhaven.dialogue.festival.hallows_eve.greeting.leatherworker.1=The maze is a good walk. Wear sturdy boots, you will turn a lot of corners.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.monster_hunter.0=Real monsters do not wear costumes. Tonight I can relax and enjoy the fake ones.
+aetherhaven.dialogue.festival.hallows_eve.greeting.monster_hunter.1=I walked the maze first to make sure it is safe. Mostly. Go have fun.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.warehouse_manager.0=I sorted the candy by color before the night began. Do not tell anyone.
+aetherhaven.dialogue.festival.hallows_eve.greeting.warehouse_manager.1=The maze is the one place in town I cannot put in order. That is fine for tonight.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.curator.0=Hallow's Eve has old stories behind it. I collect them whenever someone will tell one.
+aetherhaven.dialogue.festival.hallows_eve.greeting.curator.1=If you find something strange in the maze, bring it to me. I will give it a proper label.

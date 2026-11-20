@@ -1,0 +1,58 @@
+{
+  "id": "plot_wall_rampart_tower_end",
+  "displayName": "Rampart end tower",
+  "description": "A mossy stone tower that ends a rampart.",
+  "prefabPath": "Wall_Rampart_Tower_End.prefab.json",
+  "plotTokenItemId": "Aetherhaven_Token_Wall_Tower",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "rotationYaw": "None",
+  "selfBuildGameDays": 0.4,
+  "treasuryGoldCoinCost": 25,
+  "consumesPlotToken": false,
+  "excludeFromTownJournal": true,
+  "wallSegment": true,
+  "materials": [
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 400
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 150
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 30
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_walls.buildings.plot_wall_rampart_tower_end.displayName",
+  "styleId": "mossy_rampart",
+  "wallPiece": {
+    "role": "tower_end",
+    "boundsLocal": {
+      "min": [
+        -4,
+        0,
+        -4
+      ],
+      "max": [
+        4,
+        15,
+        4
+      ]
+    },
+    "connections": [
+      {
+        "face": "south",
+        "local": [
+          0,
+          4
+        ]
+      }
+    ]
+  }
+}

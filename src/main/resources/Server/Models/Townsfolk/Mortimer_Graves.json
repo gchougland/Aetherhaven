@@ -1,0 +1,503 @@
+{
+  "Parent": "Skeleton",
+  "Texture": "NPC/Undead/Skeleton/Models/Model_Textures/White.png",
+  "DefaultAttachments": [
+    {
+      "Model": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Head/Eyes/Eyes.blockymodel",
+      "Texture": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Head/Eyes/Eyes_Blue.png"
+    },
+    {
+      "Model": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Head/Haircuts/Old_Long.blockymodel",
+      "Texture": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Head/Haircuts/Old_Long_Texture.png"
+    },
+    {
+      "Model": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Head/Beards/Dry_Undead.blockymodel",
+      "Texture": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Head/Beards/Dry_Undead_White.png"
+    },
+    {
+      "Model": "Cosmetics/Head/TopHat.blockymodel",
+      "Texture": "Cosmetics/Head/TopHat_Greyscale.png",
+      "GradientSet": "Colored_Cotton",
+      "GradientId": "Black"
+    },
+    {
+      "Model": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Chest/Tunic_Torn_Long.blockymodel",
+      "Texture": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Chest/Tunic_Torn_Long_Textures/Tunic_Torn_Long_Violet.png"
+    },
+    {
+      "Model": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Legs/Pants_Large.blockymodel",
+      "Texture": "NPC/Undead/Skeleton/Models/Attachments/Cosmetics/Legs/Pants_Large_Textures/GreyBlue_Torn.png"
+    }
+  ],
+  "Icon": "Icons/ModelsGenerated/Mortimer_Graves.png",
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [
+      0,
+      19,
+      0
+    ],
+    "Translation": [
+      0,
+      -110
+    ]
+  },
+  "AnimationSets": {
+    "DanceBoogie": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Emote/Dance_Boogie.blockyanim",
+          "Looping": true
+        }
+      ]
+    },
+    "DancePop": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Emote/Dance_Pop.blockyanim",
+          "Looping": true
+        }
+      ]
+    },
+    "Talk": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Vanilla/Talk.blockyanim",
+          "Looping": true
+        }
+      ]
+    },
+    "Talk2": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Vanilla/Talk2.blockyanim",
+          "Looping": true
+        }
+      ]
+    },
+    "Talk3": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Vanilla/Talk3.blockyanim",
+          "Looping": true
+        }
+      ]
+    },
+    "Talk4": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Vanilla/Talk4.blockyanim",
+          "Looping": true
+        }
+      ]
+    },
+    "Talk5": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Vanilla/Talk5.blockyanim",
+          "Looping": true
+        }
+      ]
+    },
+    "Frown": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Slothian/Vanilla/Frown.blockyanim",
+          "Looping": true
+        }
+      ]
+    },
+    "Grin": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Vanilla/Grin.blockyanim",
+          "Looping": true
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Greet": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Greet.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Talking_Greet": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Talking_Greet.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Explain": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Explain.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Talking_Explain": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Talking_Explain.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Story": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Story.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Talking_Story": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Talking_Story.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Question": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Question.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Talking_Question": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Talking_Question.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Agree": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Agree.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Talking_Agree": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Talking_Agree.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Laugh": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Laugh.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Talking_Laugh": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Talking_Laugh.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Surprise": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Surprise.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Talking_Surprise": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Talking_Surprise.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Disagree": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Disagree.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Talking_Disagree": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Talking_Disagree.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Hungry": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Hungry.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Sleepy": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Sleepy.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Bored": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Bored.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_LookAround": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/LookAround.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Stretch": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Stretch.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Fidget": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Fidget.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Read": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Read.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Craft": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Hungry.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Sweep": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Sweep.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Inspect": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Inspect.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Tend": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Tend.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Search": {
+      "Animations": [
+        {
+          "Animation": "NPC/Undead/Skeleton/Animations/Flavor/Search.blockyanim"
+        }
+      ]
+    },
+    "GlideIdle": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Glide/Glide_Idle.blockyanim",
+          "Speed": 1
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_ShowItem": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/ShowItem.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Talking_ShowItem": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Talking_ShowItem.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Mix": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Mix.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Mouth_A": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Trork/Mouth/A.blockyanim",
+          "Looping": true,
+          "BlendingDuration": 0.035
+        }
+      ]
+    },
+    "Aetherhaven_Life_Mouth_B": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Mouth/B.blockyanim",
+          "Looping": true,
+          "BlendingDuration": 0.035
+        }
+      ]
+    },
+    "Aetherhaven_Life_Mouth_C": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Mouth/C.blockyanim",
+          "Looping": true,
+          "BlendingDuration": 0.035
+        }
+      ]
+    },
+    "Aetherhaven_Life_Mouth_D": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Mouth/D.blockyanim",
+          "Looping": true,
+          "BlendingDuration": 0.035
+        }
+      ]
+    },
+    "Aetherhaven_Life_Mouth_E": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Mouth/E.blockyanim",
+          "Looping": true,
+          "BlendingDuration": 0.035
+        }
+      ]
+    },
+    "Aetherhaven_Life_Mouth_F": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Mouth/F.blockyanim",
+          "Looping": true,
+          "BlendingDuration": 0.035
+        }
+      ]
+    },
+    "Aetherhaven_Life_Mouth_Smile_B": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Mouth/Smile_B.blockyanim",
+          "Looping": true,
+          "BlendingDuration": 0.035
+        }
+      ]
+    },
+    "Aetherhaven_Life_Mouth_Smile_C": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Mouth/E.blockyanim",
+          "Looping": true,
+          "BlendingDuration": 0.035
+        }
+      ]
+    },
+    "Aetherhaven_Life_Mouth_Smile_D": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Mouth/D.blockyanim",
+          "Looping": true,
+          "BlendingDuration": 0.035
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_ReadLoop": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Read.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    },
+    "Aetherhaven_Life_Face_Ponder": {
+      "Animations": [
+        {
+          "Animation": "Characters/Animations/Aetherhaven/CreatureFaces/Skeleton/Faces/Inspect.blockyanim",
+          "Looping": false,
+          "BlendingDuration": 0.15
+        }
+      ]
+    }
+  }
+}

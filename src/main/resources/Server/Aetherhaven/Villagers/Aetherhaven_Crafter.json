@@ -94,6 +94,9 @@
     "Ingredient_Voidheart",
     "Deco_Scarak_Spit"
   ],
+  "wintertideGifts": [
+    { "itemId": "Tool_Repair_Kit_Iron", "count": 3 }
+  ],
   "reputationMilestones": [
     {
       "rewardId": "rep_crafter_25",

@@ -66,7 +66,8 @@ public final class TownTerritoryBreakBlockSystem extends EntityEventSystem<Entit
         if (!TownTerritoryGuard.isBreakProtectionActive(plugin.getConfig().get(), town)) {
             return;
         }
-        if (!TownTerritoryGuard.playerMayBreak(town, playerUuid, event.getBlockType())) {
+        if (!TownTerritoryGuard.allowsWithLots(
+            TownTerritoryGuard.playerMayBreak(town, playerUuid, event.getBlockType()), town, playerUuid, pos)) {
             event.setCancelled(true);
         }
     }

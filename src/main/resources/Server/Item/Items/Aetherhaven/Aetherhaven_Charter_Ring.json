@@ -1,0 +1,70 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_charterring.items.Aetherhaven_Charter_Ring.name",
+    "Description": "aetherhaven_charterring.items.Aetherhaven_Charter_Ring.description"
+  },
+  "Recipe": {
+    "TimeSeconds": 3,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Gold",
+        "Quantity": 5
+      },
+      {
+        "ItemId": "Rock_Gem_Topaz",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Tools"
+        ],
+        "RequiredTierLevel": 1
+      }
+    ]
+  },
+  "Categories": [
+    "Items.Tools",
+    "Aetherhaven.All"
+  ],
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Charter_Ring.png",
+  "Model": "Items/Aetherhaven/Charter_Ring/Charter_Ring.blockymodel",
+  "Texture": "Items/Aetherhaven/Charter_Ring/Charter_Ring.png",
+  "MaxStack": 1,
+  "PlayerAnimationsId": "Item",
+  "Quality": "Rare",
+  "IconProperties": {
+    "Scale": 1.2,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -5
+    ]
+  },
+  "Interactions": {
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "AetherhavenCharterRingUse"
+        }
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.charterRing.secondary"
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Tool"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

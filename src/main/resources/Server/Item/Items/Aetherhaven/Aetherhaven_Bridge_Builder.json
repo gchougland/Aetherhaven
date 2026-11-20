@@ -1,0 +1,101 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_bridge.items.Aetherhaven_Bridge_Builder.name",
+    "Description": "aetherhaven_bridge.items.Aetherhaven_Bridge_Builder.description"
+  },
+  "Recipe": {
+    "TimeSeconds": 0,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Stick",
+        "Quantity": 5
+      },
+      {
+        "ResourceTypeId": "Wood_All",
+        "Quantity": 10
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Tools"
+        ]
+      }
+    ]
+  },
+  "Categories": [
+    "Items.Tools",
+    "Aetherhaven.All"
+  ],
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Bridge_Builder.png",
+  "Quality": "Uncommon",
+  "Model": "Items/Aetherhaven/Bridge_Builder/Bridge_Builder.blockymodel",
+  "Texture": "Items/Aetherhaven/Bridge_Builder/Bridge_Builder.png",
+  "PlayerAnimationsId": "Staff",
+  "MaxStack": 1,
+  "Set": "Aetherhaven",
+  "IconProperties": {
+    "Scale": 0.28,
+    "Rotation": [
+      39,
+      171,
+      39
+    ],
+    "Translation": [
+      -47,
+      -41
+    ]
+  },
+  "Interactions": {
+    "Primary": {
+      "Interactions": [
+        {
+          "Type": "AetherhavenBridgeBuilder"
+        }
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.bridgeBuilder.primary"
+    },
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "AetherhavenBridgeBuilder"
+        }
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.bridgeBuilder.secondary"
+    },
+    "Use": {
+      "Interactions": [
+        {
+          "Type": "AetherhavenBridgeBuilder"
+        }
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.bridgeBuilder.use"
+    },
+    "Ability1": {
+      "Interactions": [
+        {
+          "Type": "AetherhavenBridgeBuilder"
+        }
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.bridgeBuilder.ability1"
+    }
+  },
+  "InteractionConfig": {
+    "UseDistance": {
+      "Adventure": 56,
+      "Creative": 64
+    },
+    "AllEntities": false
+  },
+  "Tags": {
+    "Family": [
+      "Aetherhaven"
+    ],
+    "Type": [
+      "Tool"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Wood"
+}
