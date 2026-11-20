@@ -1565,6 +1565,13 @@ public final class MuseumPlanGenerator {
                         // m2-glue: the exhibit's own offset, in the fixture's {right, up, front}, turned with it.
                         p = new double[] {p[0] + off[0], p[1] + off[1], p[2] + off[2]};
                     }
+                    MuseumPoses.Entry level2 = who == null || !MuseumPoses.movesSeat(show) ? null : MuseumPoses.entry(spec.kind(), who[1]);
+                    if (level2 != null) {
+                        // m2-poses: the exhibit editor's Level 2 offset for this item on this kind, ADDED like the
+                        // exhibit's own (editor DESIGN 4.4). Its yaw is applied once, by the way, never here.
+                        double[] e = level2.offset();
+                        p = new double[] {p[0] + e[0], p[1] + e[1], p[2] + e[2]};
+                    }
                     double sx = mx + 0.5 + p[0] * right[0] + p[2] * front[0];
                     double sz = mz + 0.5 + p[0] * right[1] + p[2] * front[1];
                     seats.add(new MuseumSeat(room.id(), spec.id(), null, line.seat(), who == null ? room.wing() : who[0], who == null ? null : who[1],

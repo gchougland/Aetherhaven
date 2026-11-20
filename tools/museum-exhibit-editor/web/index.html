@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="exhibit-token" content="{{TOKEN}}">
+<title>loading</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+<header id="titlebar"><span id="dirty-star"></span><b>Aetherhaven Museum Exhibit Editor</b><span id="title-exhibit"></span><span id="title-host"></span></header>
+<main id="app">
+  <aside id="list">
+    <div class="list-head">
+      <input id="search" type="search" placeholder="Search name, item id, kind or room" autocomplete="off" spellcheck="false">
+      <div id="chips"></div>
+    </div>
+    <div id="rows" tabindex="0"></div>
+    <div id="list-foot"></div>
+  </aside>
+  <section id="viewwrap">
+    <div id="viewbar">
+      <div class="seg" id="cams"></div>
+      <div class="spacer"></div>
+      <div class="seg" id="modes"></div>
+      <button id="snapbtn" class="seg-btn" title="X toggles snapping"></button>
+    </div>
+    <div id="view"><div id="badges"></div></div>
+    <div id="viewnote">fixture frame · origin = bottom centre of the anchor cell · grid 1/32 block</div>
+    <div id="dialog" hidden></div>
+  </section>
+  <aside id="inspector"></aside>
+</main>
+<footer id="status"></footer>
+<div id="state" hidden data-exhibit="" data-numbers="" data-selftest="" data-status="loading"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

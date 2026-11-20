@@ -1,0 +1,8 @@
+﻿three.js r170 (package version 0.170.0, REVISION '170'), MIT licence (see LICENSE).
+Copied byte for byte on 2026-11-20 from C:\Users\gchou\OneDrive\Documents\Hytale-Modding\HytaleMCP\node_modules\three\ (nothing downloaded).
+Identity check: the string REVISION = '170' inside three.module.min.js (git autocrlf may change line endings of the working copy, so do not compare byte hashes after checkout).
+
+08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7  three.module.min.js  (691648 bytes, as copied)
+4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454  LICENSE  (1081 bytes, as copied)
+80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e  addons/OrbitControls.js  (32134 bytes, as copied)
+9848ad589dfcf5f3769d0836472cb37cc46e6e0b36eb42ebcf7c898d0072e8ec  addons/TransformControls.js  (41663 bytes, as copied)

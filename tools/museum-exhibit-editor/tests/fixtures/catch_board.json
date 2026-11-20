@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "kind": "catch_board",
+  "block": "Aetherhaven_Museum_Catch_Board",
+  "cells": [[0, 0, 0], [1, 0, 0], [2, 0, 0]],
+  "show": "specimen",
+  "fallbackShow": "item",
+  "seats": [{"point": [0.95, 0.35, -0.12]}],
+  "fallbackSeats": [{"point": [1.0, 0.55, -0.2]}],
+  "pose": {"pitch": 0, "yaw": 270, "roll": 0, "scale": 0.48},
+  "sound": "Aetherhaven_Museum_Place_Thump"
+}

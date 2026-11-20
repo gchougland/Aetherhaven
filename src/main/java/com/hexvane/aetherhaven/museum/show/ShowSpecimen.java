@@ -69,7 +69,22 @@ public final class ShowSpecimen implements MuseumShow {
     public record Wanted(@Nonnull String seatKey, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale) {}
 
     /** A still prop in memory. */
-    record Still(@Nonnull Ref<EntityStore> ref, @Nonnull String model, double x, double y, double z) {}
+    record Still(@Nonnull Ref<EntityStore> ref, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale) {}
+
+    /** m2-poses: below the exhibit editor's rounding, with room for float storage. */
+    static final double EXACT_BLOCKS = 1e-3;
+    static final double EXACT_DEGREES = 0.01;
+    static final double EXACT_SCALE = 1e-3;
+
+    /**
+     * m2-poses: a still that stands exactly as wanted (place, yaw and scale), so a pose changed by a Poses file or a
+     * kind file, after a reload or a restart, replaces the old still instead of keeping it.
+     */
+    private static boolean exact(@Nonnull Wanted wanted, @Nonnull Still still) {
+        double off = Math.abs((((still.yawDegrees() - wanted.yawDegrees()) % 360.0) + 540.0) % 360.0 - 180.0);
+        return still.model().equals(wanted.model()) && Math.abs(still.x() - wanted.x()) <= EXACT_BLOCKS && Math.abs(still.y() - wanted.y()) <= EXACT_BLOCKS
+            && Math.abs(still.z() - wanted.z()) <= EXACT_BLOCKS && off <= EXACT_DEGREES && Math.abs(still.scale() - wanted.scale()) <= EXACT_SCALE;
+    }
 
     private static float scaleOf(@Nonnull MuseumSeat seat, @Nullable MuseumWing.Exhibit exhibit) {
         if (seat.scale() > 0) {
@@ -143,7 +158,8 @@ public final class ShowSpecimen implements MuseumShow {
                         continue;
                     }
                     Vector3d at = transform.getPosition();
-                    out.add(new Still(chunk.getReferenceTo(index), model, at.x, at.y, at.z));
+                    out.add(new Still(chunk.getReferenceTo(index), model, at.x, at.y, at.z, (float) Math.toDegrees(transform.getRotation().yaw()),
+                        persistent.getModelReference().getScale()));
                 }
             });
         return out;
@@ -211,10 +227,12 @@ public final class ShowSpecimen implements MuseumShow {
         List<Wanted> missing = new ArrayList<>();
         // Pass 1: one still per wanted point; pass 2: what is left near a wanted point of its model is a twin. Two
         // wanted stills of one model at one point (two residents past the cap sharing a home) must not churn.
+        // m2-poses: pass 1 keeps only a still that stands EXACTLY as wanted; one near it but turned, sized or moved
+        // otherwise is then a twin, removed, and the wanted still is stood up afresh.
         for (Wanted want : wanted) {
             Still first = null;
             for (Still still : all) {
-                if (!claimed.contains(still.ref()) && near(want, still)) {
+                if (!claimed.contains(still.ref()) && exact(want, still)) {
                     first = still;
                     break;
                 }
@@ -269,15 +287,29 @@ public final class ShowSpecimen implements MuseumShow {
         if (model == null) {
             return null;
         }
-        // m2-glue: the mount's kind turns and sizes its specimen, as the Catch Board and the Hoist Winch were fitted
-        // (yaw = the mount's facing plus pose.yaw; size = the room slot's, else the exhibit's, else pose.scale).
+        float[] yawScale = yawScaleOf(plan, seat);
+        return new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), yawScale[0], yawScale[1]);
+    }
+
+    /**
+     * The yaw (degrees, 0 to 360) and the scale of a specimen seat's still. m2-glue: the mount's kind turns and sizes
+     * its specimen, as the Catch Board and the Hoist Winch were fitted (yaw = the seat's plus pose.yaw; size = the
+     * room slot's, else the exhibit's, else pose.scale). m2-poses: a Level 2 entry stands in for the kind's pose
+     * (yaw), and its scale comes after the slot's (editor DESIGN 4.4).
+     */
+    @Nonnull
+    public static float[] yawScaleOf(@Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
+        MuseumWing.Exhibit exhibit = ShowHabitat.exhibit(seat);
         com.hexvane.aetherhaven.museum.MuseumFixtureKind kind = com.hexvane.aetherhaven.museum.MuseumDisplayService.kindOf(plan, seat);
         com.hexvane.aetherhaven.museum.MuseumFixtureKind.Pose pose = kind == null || kind.pose() == null ? null : kind.pose();
-        float yaw = (float) ((((seat.yawDegrees() + (pose == null ? 0 : pose.yaw())) % 360.0) + 360.0) % 360.0);
+        com.hexvane.aetherhaven.museum.MuseumPoses.Entry entry = com.hexvane.aetherhaven.museum.MuseumDisplayService.level2Of(plan, seat);
+        double turn = entry != null ? entry.yaw() : pose == null ? 0 : pose.yaw();
+        float yaw = (float) ((((seat.yawDegrees() + turn) % 360.0) + 360.0) % 360.0);
         float scale = seat.scale() > 0 ? (float) seat.scale()
+            : entry != null && entry.scale() > 0 ? (float) entry.scale()
             : exhibit != null && exhibit.scale() > 0 ? (float) exhibit.scale()
             : pose != null && pose.scale() > 0 ? (float) pose.scale() : 1f;
-        return new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), yaw, scale);
+        return new float[] {yaw, scale};
     }
 
     @Nonnull

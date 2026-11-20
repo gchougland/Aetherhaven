@@ -112,6 +112,7 @@ public final class MuseumBootstrap {
         MuseumSleepCheck.register(); // m2-fix-sleep
         MuseumPackRulesCheck.register(); // m2-fix-packs
         MuseumLettersCheck.register(); // m2-fix-letters
+        MuseumPosesCheck.register(); // m2-poses: /ah test museumseats, museumposes, museumposesreload (the exhibit editor)
     }
 
     /** This feature's game-time listener, or null when it needs none. */
@@ -127,6 +128,7 @@ public final class MuseumBootstrap {
         // Museum 2 (B0 seams): fixture kinds first, then the plan that is generated from everything above.
         MuseumFixtureKinds.reload(loader); // m2-mounts
         MuseumFixtures.reload(loader); // m2-setpieces: SetPieces/*.json, read before the plan that holds them
+        MuseumPoses.reload(loader); // m2-poses: Poses/*.json (exhibit editor Level 2), after the kinds it checks, before the plan's seat loop
         MuseumPlanGenerator.reload(loader); // m2-plan
     }
 }

@@ -1,0 +1,2101 @@
+{
+ "schema": {
+  "about": "Test vectors for the museum exhibit editor's transform module, written by scout-transforms on 2026-11-20. One object per seat in 'vectors'.",
+  "units": "positions in world blocks (interior world of a town's museum); angles in serverOutput are RADIANS, angles in inputs and in *Degrees fields are DEGREES; scale is a plain factor",
+  "fields": {
+   "id": "roomId/mountName#seat",
+   "why": "what the vector covers",
+   "way": "item | posed | figure | specimen: the way the server really showed this seat",
+   "inputs.kindFile": "the fixture kind file's transform fields, verbatim (seats[].point = {right, up, front} in blocks from the anchor cell's FLOOR CENTRE)",
+   "inputs.roomFile": "the room file under Server/Aetherhaven/Museum/Rooms",
+   "inputs.slotLines": "every slots[] line of that mount, verbatim; the first line carries cell, kind, facing",
+   "inputs.seat": "the seat number (a slot line's 'seat'; default = the line's index among that mount's item lines)",
+   "inputs.roomOrigin": "the room module's world origin [x, y, z]: MODULES line of 'Museum plan check' in _runs/v5/merged-w3a-all-2/server.log, plan signature b64106b7939aad24 (the same plan in every town of that jar)",
+   "inputs.roomTurn": "quarter turns r (0..3) of the room, same MODULES line (missing ' rN' = 0)",
+   "inputs.item": "the exhibit item id; itemFamily = the word after Weapon_ or Tool_ (MuseumDisplayService.familyOf)",
+   "inputs.itemScaleFromAssets": "Scale found in the item's Parent chain in Assets.zip, null = none (the server then uses 1)",
+   "inputs.exhibit*": "the exhibit's own scale/seatOffset/yawOffset: no wing or Exhibits file sets any today",
+   "intermediate_from_my_port": "what my Python port of MuseumPlanGenerator computes. NOT server output. The truth is serverOutput.",
+   "serverOutput.position": "TransformComponent position as saved by the server",
+   "serverOutput.rotationRadians": "TransformComponent rotation {pitch, yaw, roll}, radians, as saved (HeadRotation holds the same)",
+   "serverOutput.yawDegrees": "the saved yaw in degrees mod 360",
+   "serverOutput.scale": "what the client is sent (scaleSentAs); scaleSource says read or computed and why",
+   "serverOutput.model": "the ModelAsset id (figure, specimen)",
+   "serverOutput.armor": "figure armour slots as saved (0 head, 1 chest, 2 hands, 3 legs)"
+  },
+  "agreement": "my port matched the saved position (to 1e-4 blocks) and yaw (to 0.01 degrees) of all 134 saved item and posed displays and all 13 figures and specimens of the 1bda438d world; no saved display has a non-zero pitch or roll (none is in the data)"
+ },
+ "vectors": [
+  {
+   "id": "core_high_forge/mithril_sword#0",
+   "why": "a sword on its hanger, room turned r2",
+   "way": "posed",
+   "inputs": {
+    "kindFile": {
+     "kind": "sword_hanger",
+     "show": "posed",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0.0,
+        0.1875,
+        -0.2812
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        0,
+        0.36,
+        -0.22
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 90,
+      "roll": 0,
+      "scale": 0
+     }
+    },
+    "roomFile": "core_high_forge.json",
+    "slotLines": [
+     {
+      "mount": "mithril_sword",
+      "cell": [
+       9,
+       2,
+       5
+      ],
+      "kind": "sword_hanger",
+      "facing": "east",
+      "itemId": "Weapon_Sword_Mithril"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     27,
+     128,
+     -14
+    ],
+    "roomTurn": 2,
+    "item": "Weapon_Sword_Mithril",
+    "itemFamily": "Sword",
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "west",
+    "anchorCell": [
+     18,
+     130,
+     -19
+    ],
+    "seatPoint": [
+     0.0,
+     0.1875,
+     -0.2812
+    ],
+    "seatYawDegrees": 90.0,
+    "predictedPosition": [
+     18.7812,
+     130.1875,
+     -18.5
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     18.7812,
+     130.1875,
+     -18.5
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 3.1415927410125732,
+     "roll": 0.0
+    },
+    "yawDegrees": 180.0,
+    "scale": 1.0,
+    "scaleSource": "computed, not read: a posed model is code-built and not saved by the engine (no PersistentModel), so its Model.scale is not in the save and no existing command prints it; value = (slot scale>0 ? slot : exhibit scale>0 ? exhibit : poseFor(family).scale>0 ? that : 1) * (item Scale>0 ? item Scale : 1)",
+    "scaleSentAs": "ModelUpdate.model.scale"
+   }
+  },
+  {
+   "id": "core_forge_line/wood_sword#0",
+   "why": "a sword on its hanger, unturned room",
+   "way": "posed",
+   "inputs": {
+    "kindFile": {
+     "kind": "sword_hanger",
+     "show": "posed",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0.0,
+        0.1875,
+        -0.2812
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        0,
+        0.36,
+        -0.22
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 90,
+      "roll": 0,
+      "scale": 0
+     }
+    },
+    "roomFile": "core_forge_line.json",
+    "slotLines": [
+     {
+      "mount": "wood_sword",
+      "cell": [
+       5,
+       2,
+       1
+      ],
+      "kind": "sword_hanger",
+      "facing": "south",
+      "itemId": "Weapon_Sword_Crude"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     -10,
+     128,
+     -26
+    ],
+    "roomTurn": 0,
+    "item": "Weapon_Sword_Crude",
+    "itemFamily": "Sword",
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "south",
+    "anchorCell": [
+     -5,
+     130,
+     -25
+    ],
+    "seatPoint": [
+     0.0,
+     0.1875,
+     -0.2812
+    ],
+    "seatYawDegrees": 180.0,
+    "predictedPosition": [
+     -4.5,
+     130.1875,
+     -24.7812
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     -4.5,
+     130.1875,
+     -24.7812
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 4.71238899230957,
+     "roll": 0.0
+    },
+    "yawDegrees": 270.0,
+    "scale": 1.0,
+    "scaleSource": "computed, not read: a posed model is code-built and not saved by the engine (no PersistentModel), so its Model.scale is not in the save and no existing command prints it; value = (slot scale>0 ? slot : exhibit scale>0 ? exhibit : poseFor(family).scale>0 ? that : 1) * (item Scale>0 ? item Scale : 1)",
+    "scaleSentAs": "ModelUpdate.model.scale"
+   }
+  },
+  {
+   "id": "core_forge_line/iron_shield#0",
+   "why": "a shield on its boss, facing north",
+   "way": "posed",
+   "inputs": {
+    "kindFile": {
+     "kind": "shield_boss",
+     "show": "posed",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0.0,
+        0.0625,
+        -0.1328
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        0,
+        0.62,
+        -0.22
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 90,
+      "roll": 0,
+      "scale": 0
+     }
+    },
+    "roomFile": "core_forge_line.json",
+    "slotLines": [
+     {
+      "mount": "iron_shield",
+      "cell": [
+       5,
+       3,
+       11
+      ],
+      "kind": "shield_boss",
+      "facing": "north",
+      "itemId": "Weapon_Shield_Iron"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     -10,
+     128,
+     -26
+    ],
+    "roomTurn": 0,
+    "item": "Weapon_Shield_Iron",
+    "itemFamily": "Shield",
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "north",
+    "anchorCell": [
+     -5,
+     131,
+     -15
+    ],
+    "seatPoint": [
+     0.0,
+     0.0625,
+     -0.1328
+    ],
+    "seatYawDegrees": 0.0,
+    "predictedPosition": [
+     -4.5,
+     131.0625,
+     -14.3672
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     -4.5,
+     131.0625,
+     -14.3672
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 1.5707963705062866,
+     "roll": 0.0
+    },
+    "yawDegrees": 90.0,
+    "scale": 1.0,
+    "scaleSource": "computed, not read: a posed model is code-built and not saved by the engine (no PersistentModel), so its Model.scale is not in the save and no existing command prints it; value = (slot scale>0 ? slot : exhibit scale>0 ? exhibit : poseFor(family).scale>0 ? that : 1) * (item Scale>0 ? item Scale : 1)",
+    "scaleSentAs": "ModelUpdate.model.scale"
+   }
+  },
+  {
+   "id": "core_high_forge/mithril_bow#0",
+   "why": "a bow on its pegs, facing west, room turned r2",
+   "way": "posed",
+   "inputs": {
+    "kindFile": {
+     "kind": "bow_pegs",
+     "show": "posed",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        -0.0469,
+        0.2188,
+        -0.3438
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        -0.15,
+        0.22,
+        -0.2
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 90,
+      "roll": 0,
+      "scale": 0
+     }
+    },
+    "roomFile": "core_high_forge.json",
+    "slotLines": [
+     {
+      "mount": "mithril_bow",
+      "cell": [
+       5,
+       2,
+       7
+      ],
+      "kind": "bow_pegs",
+      "facing": "west",
+      "itemId": "Weapon_Shortbow_Mithril"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     27,
+     128,
+     -14
+    ],
+    "roomTurn": 2,
+    "item": "Weapon_Shortbow_Mithril",
+    "itemFamily": "Shortbow",
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "east",
+    "anchorCell": [
+     22,
+     130,
+     -21
+    ],
+    "seatPoint": [
+     -0.0469,
+     0.2188,
+     -0.3438
+    ],
+    "seatYawDegrees": 270.0,
+    "predictedPosition": [
+     22.1562,
+     130.2188,
+     -20.4531
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     22.1562,
+     130.2188,
+     -20.4531
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "yawDegrees": 0.0,
+    "scale": 1.0,
+    "scaleSource": "computed, not read: a posed model is code-built and not saved by the engine (no PersistentModel), so its Model.scale is not in the save and no existing command prints it; value = (slot scale>0 ? slot : exhibit scale>0 ? exhibit : poseFor(family).scale>0 ? that : 1) * (item Scale>0 ? item Scale : 1)",
+    "scaleSentAs": "ModelUpdate.model.scale"
+   }
+  },
+  {
+   "id": "core_high_forge/mithril_daggers#0",
+   "why": "a dagger pair on its brackets, room turned r2",
+   "way": "posed",
+   "inputs": {
+    "kindFile": {
+     "kind": "dagger_brackets",
+     "show": "posed",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0.0,
+        0.6875,
+        -0.375
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        0,
+        0.6,
+        -0.22
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 90,
+      "roll": 0,
+      "scale": 0
+     }
+    },
+    "roomFile": "core_high_forge.json",
+    "slotLines": [
+     {
+      "mount": "mithril_daggers",
+      "cell": [
+       5,
+       2,
+       5
+      ],
+      "kind": "dagger_brackets",
+      "facing": "west",
+      "itemId": "Weapon_Daggers_Mithril"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     27,
+     128,
+     -14
+    ],
+    "roomTurn": 2,
+    "item": "Weapon_Daggers_Mithril",
+    "itemFamily": "Daggers",
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "east",
+    "anchorCell": [
+     22,
+     130,
+     -19
+    ],
+    "seatPoint": [
+     0.0,
+     0.6875,
+     -0.375
+    ],
+    "seatYawDegrees": 270.0,
+    "predictedPosition": [
+     22.125,
+     130.6875,
+     -18.5
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     22.125,
+     130.6875,
+     -18.5
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "yawDegrees": 0.0,
+    "scale": 1.0,
+    "scaleSource": "computed, not read: a posed model is code-built and not saved by the engine (no PersistentModel), so its Model.scale is not in the save and no existing command prints it; value = (slot scale>0 ? slot : exhibit scale>0 ? exhibit : poseFor(family).scale>0 ? that : 1) * (item Scale>0 ? item Scale : 1)",
+    "scaleSentAs": "ModelUpdate.model.scale"
+   }
+  },
+  {
+   "id": "core_forge/board_iron#0",
+   "why": "tool board, tool 1 of 2 (pickaxe)",
+   "way": "posed",
+   "inputs": {
+    "kindFile": {
+     "kind": "tool_board",
+     "show": "posed",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0,
+        0.3125,
+        -0.31
+       ]
+      },
+      {
+       "point": [
+        1,
+        0.3125,
+        -0.31
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        0,
+        0.34,
+        -0.31
+       ]
+      },
+      {
+       "point": [
+        1,
+        0.34,
+        -0.31
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 90,
+      "roll": 0,
+      "scale": 0
+     },
+     "poseByFamily": {
+      "Shovel": {
+       "pitch": 0,
+       "yaw": 0,
+       "roll": 0,
+       "scale": 0
+      }
+     }
+    },
+    "roomFile": "core_forge.json",
+    "slotLines": [
+     {
+      "mount": "board_iron",
+      "seat": 0,
+      "itemId": "Tool_Pickaxe_Iron",
+      "cell": [
+       10,
+       2,
+       1
+      ],
+      "kind": "tool_board",
+      "facing": "south"
+     },
+     {
+      "mount": "board_iron",
+      "seat": 1,
+      "itemId": "Tool_Sickle_Iron"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     -10,
+     128,
+     -52
+    ],
+    "roomTurn": 0,
+    "item": "Tool_Pickaxe_Iron",
+    "itemFamily": "Pickaxe",
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "south",
+    "anchorCell": [
+     0,
+     130,
+     -51
+    ],
+    "seatPoint": [
+     0,
+     0.3125,
+     -0.31
+    ],
+    "seatYawDegrees": 180.0,
+    "predictedPosition": [
+     0.5,
+     130.3125,
+     -50.81
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     0.5,
+     130.3125,
+     -50.81
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 4.71238899230957,
+     "roll": 0.0
+    },
+    "yawDegrees": 270.0,
+    "scale": 1.0,
+    "scaleSource": "computed, not read: a posed model is code-built and not saved by the engine (no PersistentModel), so its Model.scale is not in the save and no existing command prints it; value = (slot scale>0 ? slot : exhibit scale>0 ? exhibit : poseFor(family).scale>0 ? that : 1) * (item Scale>0 ? item Scale : 1)",
+    "scaleSentAs": "ModelUpdate.model.scale"
+   }
+  },
+  {
+   "id": "core_forge/board_iron#1",
+   "why": "tool board, tool 2 of 2 (sickle)",
+   "way": "posed",
+   "inputs": {
+    "kindFile": {
+     "kind": "tool_board",
+     "show": "posed",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0,
+        0.3125,
+        -0.31
+       ]
+      },
+      {
+       "point": [
+        1,
+        0.3125,
+        -0.31
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        0,
+        0.34,
+        -0.31
+       ]
+      },
+      {
+       "point": [
+        1,
+        0.34,
+        -0.31
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 90,
+      "roll": 0,
+      "scale": 0
+     },
+     "poseByFamily": {
+      "Shovel": {
+       "pitch": 0,
+       "yaw": 0,
+       "roll": 0,
+       "scale": 0
+      }
+     }
+    },
+    "roomFile": "core_forge.json",
+    "slotLines": [
+     {
+      "mount": "board_iron",
+      "seat": 0,
+      "itemId": "Tool_Pickaxe_Iron",
+      "cell": [
+       10,
+       2,
+       1
+      ],
+      "kind": "tool_board",
+      "facing": "south"
+     },
+     {
+      "mount": "board_iron",
+      "seat": 1,
+      "itemId": "Tool_Sickle_Iron"
+     }
+    ],
+    "seat": 1,
+    "roomOrigin": [
+     -10,
+     128,
+     -52
+    ],
+    "roomTurn": 0,
+    "item": "Tool_Sickle_Iron",
+    "itemFamily": "Sickle",
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "south",
+    "anchorCell": [
+     0,
+     130,
+     -51
+    ],
+    "seatPoint": [
+     1,
+     0.3125,
+     -0.31
+    ],
+    "seatYawDegrees": 180.0,
+    "predictedPosition": [
+     1.5,
+     130.3125,
+     -50.81
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     1.5,
+     130.3125,
+     -50.81
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 4.71238899230957,
+     "roll": 0.0
+    },
+    "yawDegrees": 270.0,
+    "scale": 1.0,
+    "scaleSource": "computed, not read: a posed model is code-built and not saved by the engine (no PersistentModel), so its Model.scale is not in the save and no existing command prints it; value = (slot scale>0 ? slot : exhibit scale>0 ? exhibit : poseFor(family).scale>0 ? that : 1) * (item Scale>0 ? item Scale : 1)",
+    "scaleSentAs": "ModelUpdate.model.scale"
+   }
+  },
+  {
+   "id": "core_salle/pell_axe#0",
+   "why": "poseByFamily Axe on a pell",
+   "way": "posed",
+   "inputs": {
+    "kindFile": {
+     "kind": "pell",
+     "show": "posed",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0,
+        0.25,
+        0.33
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        0,
+        0.36,
+        0.33
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": -90,
+      "roll": 0,
+      "scale": 0
+     },
+     "poseByFamily": {
+      "Battleaxe": {
+       "pitch": 0,
+       "yaw": 0,
+       "roll": 0,
+       "scale": 0
+      },
+      "Axe": {
+       "pitch": 0,
+       "yaw": 180,
+       "roll": 0,
+       "scale": 0
+      }
+     }
+    },
+    "roomFile": "core_salle.json",
+    "slotLines": [
+     {
+      "mount": "pell_axe",
+      "itemId": "Weapon_Axe_Tribal",
+      "cell": [
+       12,
+       1,
+       3
+      ],
+      "kind": "pell",
+      "facing": "south"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     -10,
+     128,
+     -39
+    ],
+    "roomTurn": 0,
+    "item": "Weapon_Axe_Tribal",
+    "itemFamily": "Axe",
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "south",
+    "anchorCell": [
+     2,
+     129,
+     -36
+    ],
+    "seatPoint": [
+     0,
+     0.25,
+     0.33
+    ],
+    "seatYawDegrees": 180.0,
+    "predictedPosition": [
+     2.5,
+     129.25,
+     -35.17
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     2.5,
+     129.25,
+     -35.17
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 0.0,
+     "roll": 0.0
+    },
+    "yawDegrees": 0.0,
+    "scale": 1.0,
+    "scaleSource": "computed, not read: a posed model is code-built and not saved by the engine (no PersistentModel), so its Model.scale is not in the save and no existing command prints it; value = (slot scale>0 ? slot : exhibit scale>0 ? exhibit : poseFor(family).scale>0 ? that : 1) * (item Scale>0 ? item Scale : 1)",
+    "scaleSentAs": "ModelUpdate.model.scale"
+   }
+  },
+  {
+   "id": "core_salle/trophy_outlander#1",
+   "why": "posed with an item Scale (Doomed shield 1.2) on an arms trophy",
+   "way": "posed",
+   "inputs": {
+    "kindFile": {
+     "kind": "arms_trophy",
+     "show": "posed",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       0
+      ],
+      [
+       2,
+       1,
+       0
+      ],
+      [
+       0,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       0
+      ],
+      [
+       2,
+       2,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0,
+        0.3125,
+        -0.04
+       ]
+      },
+      {
+       "point": [
+        1,
+        0.3125,
+        -0.04
+       ]
+      },
+      {
+       "point": [
+        2,
+        0.3125,
+        -0.04
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        0,
+        0.36,
+        -0.04
+       ]
+      },
+      {
+       "point": [
+        1,
+        0.36,
+        -0.04
+       ]
+      },
+      {
+       "point": [
+        2,
+        0.36,
+        -0.04
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": -90,
+      "roll": 0,
+      "scale": 0
+     },
+     "poseByFamily": {
+      "Crossbow": {
+       "pitch": 0,
+       "yaw": 0,
+       "roll": 0,
+       "scale": 0
+      }
+     }
+    },
+    "roomFile": "core_salle.json",
+    "slotLines": [
+     {
+      "mount": "trophy_outlander",
+      "seat": 0,
+      "itemId": "Weapon_Sword_Doomed",
+      "cell": [
+       1,
+       1,
+       7
+      ],
+      "kind": "arms_trophy",
+      "facing": "east"
+     },
+     {
+      "mount": "trophy_outlander",
+      "seat": 1,
+      "itemId": "Weapon_Shield_Doomed"
+     },
+     {
+      "mount": "trophy_outlander",
+      "seat": 2,
+      "itemId": "Weapon_Shortbow_Doomed"
+     }
+    ],
+    "seat": 1,
+    "roomOrigin": [
+     -10,
+     128,
+     -39
+    ],
+    "roomTurn": 0,
+    "item": "Weapon_Shield_Doomed",
+    "itemFamily": "Shield",
+    "itemScaleFromAssets": 1.2,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "east",
+    "anchorCell": [
+     -9,
+     129,
+     -32
+    ],
+    "seatPoint": [
+     1,
+     0.3125,
+     -0.04
+    ],
+    "seatYawDegrees": 270.0,
+    "predictedPosition": [
+     -8.54,
+     129.3125,
+     -32.5
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     -8.54,
+     129.3125,
+     -32.5
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 3.1415927410125732,
+     "roll": 0.0
+    },
+    "yawDegrees": 180.0,
+    "scale": 1.2,
+    "scaleSource": "computed, not read: a posed model is code-built and not saved by the engine (no PersistentModel), so its Model.scale is not in the save and no existing command prints it; value = (slot scale>0 ? slot : exhibit scale>0 ? exhibit : poseFor(family).scale>0 ? that : 1) * (item Scale>0 ? item Scale : 1)",
+    "scaleSentAs": "ModelUpdate.model.scale"
+   }
+  },
+  {
+   "id": "core_seam/lapidary#1",
+   "why": "item-way gem on the lapidary tray, room turned r3",
+   "way": "item",
+   "inputs": {
+    "kindFile": {
+     "kind": "lapidary_tray",
+     "show": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        -0.156,
+        0.19,
+        -0.172
+       ]
+      },
+      {
+       "point": [
+        0.281,
+        0.19,
+        -0.172
+       ]
+      },
+      {
+       "point": [
+        0.719,
+        0.19,
+        -0.172
+       ]
+      },
+      {
+       "point": [
+        1.156,
+        0.19,
+        -0.172
+       ]
+      },
+      {
+       "point": [
+        0.047,
+        0.19,
+        0.172
+       ]
+      },
+      {
+       "point": [
+        0.5,
+        0.19,
+        0.172
+       ]
+      },
+      {
+       "point": [
+        0.953,
+        0.19,
+        0.172
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0,
+      "scale": 0.28
+     }
+    },
+    "roomFile": "core_seam.json",
+    "slotLines": [
+     {
+      "mount": "lapidary",
+      "cell": [
+       10,
+       2,
+       1
+      ],
+      "kind": "lapidary_tray",
+      "facing": "south",
+      "itemId": "Rock_Gem_Emerald",
+      "seat": 0
+     },
+     {
+      "mount": "lapidary",
+      "seat": 1,
+      "itemId": "Rock_Gem_Ruby"
+     },
+     {
+      "mount": "lapidary",
+      "seat": 2,
+      "itemId": "Rock_Gem_Sapphire"
+     },
+     {
+      "mount": "lapidary",
+      "seat": 3,
+      "itemId": "Rock_Gem_Topaz"
+     },
+     {
+      "mount": "lapidary",
+      "seat": 4,
+      "itemId": "Rock_Gem_Diamond"
+     },
+     {
+      "mount": "lapidary",
+      "seat": 5,
+      "itemId": "Rock_Gem_Voidstone"
+     },
+     {
+      "mount": "lapidary",
+      "seat": 6,
+      "itemId": "Rock_Gem_Zephyr"
+     }
+    ],
+    "seat": 1,
+    "roomOrigin": [
+     -27,
+     128,
+     -10
+    ],
+    "roomTurn": 3,
+    "item": "Rock_Gem_Ruby",
+    "itemFamily": null,
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "west",
+    "anchorCell": [
+     -28,
+     130,
+     0
+    ],
+    "seatPoint": [
+     0.281,
+     0.19,
+     -0.172
+    ],
+    "seatYawDegrees": 90.0,
+    "predictedPosition": [
+     -27.328,
+     130.19,
+     0.781
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     -27.328,
+     130.19,
+     0.781
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 1.5707963705062866,
+     "roll": 0.0
+    },
+    "yawDegrees": 90.0,
+    "scale": 0.2800000011920929,
+    "scaleSource": "read: EntityScale component",
+    "scaleSentAs": "ModelUpdate.entityScale"
+   }
+  },
+  {
+   "id": "core_founders_study/mantel#0",
+   "why": "item-way keepsake on the mantel, room turned r3",
+   "way": "item",
+   "inputs": {
+    "kindFile": {
+     "kind": "keepsake_mantel",
+     "show": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       1,
+       1,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0.1406,
+        1.3438,
+        -0.4453
+       ]
+      },
+      {
+       "point": [
+        1.0156,
+        1.3438,
+        -0.4453
+       ]
+      },
+      {
+       "point": [
+        0.1406,
+        0.8438,
+        -0.4453
+       ]
+      },
+      {
+       "point": [
+        1.0156,
+        0.8438,
+        -0.4453
+       ]
+      },
+      {
+       "point": [
+        -0.125,
+        0.6562,
+        -0.2812
+       ]
+      },
+      {
+       "point": [
+        0.5,
+        0.4688,
+        -0.2812
+       ]
+      },
+      {
+       "point": [
+        1.125,
+        0.4844,
+        -0.2812
+       ]
+      }
+     ]
+    },
+    "roomFile": "core_founders_study.json",
+    "slotLines": [
+     {
+      "mount": "mantel",
+      "seat": 0,
+      "itemId": "Aetherhaven_Festival_Ticket_Spring",
+      "cell": [
+       3,
+       3,
+       7
+      ],
+      "kind": "keepsake_mantel",
+      "facing": "east"
+     },
+     {
+      "mount": "mantel",
+      "seat": 1,
+      "itemId": "Aetherhaven_Festival_Ticket_Summer"
+     },
+     {
+      "mount": "mantel",
+      "seat": 2,
+      "itemId": "Aetherhaven_Festival_Ticket_Autumn"
+     },
+     {
+      "mount": "mantel",
+      "seat": 3,
+      "itemId": "Aetherhaven_Festival_Ticket_Winter"
+     },
+     {
+      "mount": "mantel",
+      "seat": 4,
+      "itemId": "Aetherhaven_Festival_Firework"
+     },
+     {
+      "mount": "mantel",
+      "seat": 5,
+      "itemId": "Aetherhaven_Snowball"
+     },
+     {
+      "mount": "mantel",
+      "seat": 6,
+      "itemId": "Aetherhaven_Spooky_Candy"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     43,
+     128,
+     -8
+    ],
+    "roomTurn": 3,
+    "item": "Aetherhaven_Festival_Ticket_Spring",
+    "itemFamily": null,
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "south",
+    "anchorCell": [
+     36,
+     131,
+     -5
+    ],
+    "seatPoint": [
+     0.1406,
+     1.3438,
+     -0.4453
+    ],
+    "seatYawDegrees": 180.0,
+    "predictedPosition": [
+     36.6406,
+     132.3438,
+     -4.9453
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, HeadRotation, EntityScale",
+    "position": [
+     36.6406,
+     132.3438,
+     -4.9453
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 3.1415927410125732,
+     "roll": 0.0
+    },
+    "yawDegrees": 180.0,
+    "scale": 1.0,
+    "scaleSource": "read: no EntityScale component saved (the code adds one only when the size is not 1)",
+    "scaleSentAs": "ModelUpdate.entityScale"
+   }
+  },
+  {
+   "id": "core_angler_rivers/catch_board#0",
+   "why": "specimen: fish on a catch board, room turned r3",
+   "way": "specimen",
+   "inputs": {
+    "kindFile": {
+     "kind": "catch_board",
+     "show": "specimen",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       2,
+       0,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0.95,
+        0.35,
+        -0.12
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        1.0,
+        0.55,
+        -0.2
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 270,
+      "roll": 0,
+      "scale": 0.48
+     }
+    },
+    "roomFile": "core_angler_rivers.json",
+    "slotLines": [
+     {
+      "mount": "catch_board",
+      "itemId": "Fish_Snapjaw_Item",
+      "cell": [
+       13,
+       4,
+       1
+      ],
+      "kind": "catch_board",
+      "facing": "west"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     -1,
+     128,
+     -10
+    ],
+    "roomTurn": 3,
+    "item": "Fish_Snapjaw_Item",
+    "itemFamily": null,
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "north",
+    "anchorCell": [
+     -2,
+     132,
+     3
+    ],
+    "seatPoint": [
+     0.95,
+     0.35,
+     -0.12
+    ],
+    "seatYawDegrees": 0.0,
+    "predictedPosition": [
+     -2.45,
+     132.35,
+     3.62
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, Model (PersistentModel)",
+    "position": [
+     -2.45,
+     132.35,
+     3.62
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 4.71238899230957,
+     "roll": 0.0
+    },
+    "yawDegrees": 270.0,
+    "model": "Snapjaw",
+    "scale": 0.47999998927116394,
+    "scaleSource": "read: PersistentModel scale",
+    "scaleSentAs": "ModelUpdate.model.scale",
+    "armor": null
+   }
+  },
+  {
+   "id": "core_angler_reef/whale#0",
+   "why": "specimen: the whale on its hoist, room turned r3, slot-line scale",
+   "way": "specimen",
+   "inputs": {
+    "kindFile": {
+     "kind": "hoist_winch",
+     "show": "specimen",
+     "fallbackShow": "item",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0,
+        4.0,
+        2.0
+       ]
+      }
+     ],
+     "fallbackSeats": [
+      {
+       "point": [
+        0,
+        0.2,
+        0.3
+       ]
+      }
+     ],
+     "pose": {
+      "pitch": 0,
+      "yaw": 90,
+      "roll": 0,
+      "scale": 0.75
+     }
+    },
+    "roomFile": "core_angler_reef.json",
+    "slotLines": [
+     {
+      "mount": "whale",
+      "itemId": "Fish_Whale_Humpback_Item",
+      "cell": [
+       7,
+       1,
+       4
+      ],
+      "kind": "hoist_winch",
+      "facing": "west",
+      "scale": 0.75
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     -14,
+     128,
+     -10
+    ],
+    "roomTurn": 3,
+    "item": "Fish_Whale_Humpback_Item",
+    "itemFamily": null,
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "north",
+    "anchorCell": [
+     -18,
+     129,
+     -3
+    ],
+    "seatPoint": [
+     0,
+     4.0,
+     2.0
+    ],
+    "seatYawDegrees": 0.0,
+    "predictedPosition": [
+     -17.5,
+     133.0,
+     -4.5
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, Model (PersistentModel)",
+    "position": [
+     -17.5,
+     133.0,
+     -4.5
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 1.5707963705062866,
+     "roll": 0.0
+    },
+    "yawDegrees": 90.0,
+    "model": "Whale_Humpback",
+    "scale": 0.75,
+    "scaleSource": "read: PersistentModel scale",
+    "scaleSentAs": "ModelUpdate.model.scale",
+    "armor": null
+   }
+  },
+  {
+   "id": "core_high_forge/cobalt_figure#0",
+   "why": "figure, full set (pose model Proud), room turned r2",
+   "way": "figure",
+   "inputs": {
+    "kindFile": {
+     "kind": "figure_dais",
+     "show": "figure",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0,
+        0.5,
+        0
+       ]
+      },
+      {
+       "point": [
+        0,
+        0.5,
+        0
+       ]
+      },
+      {
+       "point": [
+        0,
+        0.5,
+        0
+       ]
+      },
+      {
+       "point": [
+        0,
+        0.5,
+        0
+       ]
+      }
+     ]
+    },
+    "roomFile": "core_high_forge.json",
+    "slotLines": [
+     {
+      "mount": "cobalt_figure",
+      "cell": [
+       2,
+       1,
+       6
+      ],
+      "kind": "figure_dais",
+      "facing": "east",
+      "use": [
+       [
+        3,
+        1,
+        6
+       ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud",
+      "seat": 0,
+      "itemId": "Armor_Cobalt_Head"
+     },
+     {
+      "mount": "cobalt_figure",
+      "seat": 1,
+      "itemId": "Armor_Cobalt_Chest"
+     },
+     {
+      "mount": "cobalt_figure",
+      "seat": 2,
+      "itemId": "Armor_Cobalt_Hands"
+     },
+     {
+      "mount": "cobalt_figure",
+      "seat": 3,
+      "itemId": "Armor_Cobalt_Legs"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     27,
+     128,
+     -14
+    ],
+    "roomTurn": 2,
+    "item": "Armor_Cobalt_Head",
+    "itemFamily": null,
+    "itemScaleFromAssets": null,
+    "exhibitScale": 0,
+    "exhibitSeatOffset": null,
+    "exhibitYawOffset": 0,
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "west",
+    "anchorCell": [
+     25,
+     129,
+     -20
+    ],
+    "seatPoint": [
+     0,
+     0.5,
+     0
+    ],
+    "seatYawDegrees": 90.0,
+    "predictedPosition": [
+     25.5,
+     129.5,
+     -19.5
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-1bda438d-7970-47f9-aa1e-2e0268e316a0 (the museumfixtures town, 284 of 285 given), jar merged-w3a.jar; components Transform, Model (PersistentModel)",
+    "position": [
+     25.5,
+     129.5,
+     -19.5
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 1.5707963705062866,
+     "roll": 0.0
+    },
+    "yawDegrees": 90.0,
+    "model": "Aetherhaven_Museum_Figure_Proud",
+    "scale": 1.0,
+    "scaleSource": "read: PersistentModel scale",
+    "scaleSentAs": "ModelUpdate.model.scale",
+    "armor": {
+     "0": {
+      "Id": "Armor_Cobalt_Head",
+      "Quantity": 1,
+      "Durability": 120.0,
+      "MaxDurability": 120.0,
+      "OverrideDroppedItemAnimation": false
+     },
+     "2": {
+      "Id": "Armor_Cobalt_Hands",
+      "Quantity": 1,
+      "Durability": 120.0,
+      "MaxDurability": 120.0,
+      "OverrideDroppedItemAnimation": false
+     },
+     "1": {
+      "Id": "Armor_Cobalt_Chest",
+      "Quantity": 1,
+      "Durability": 120.0,
+      "MaxDurability": 120.0,
+      "OverrideDroppedItemAnimation": false
+     },
+     "3": {
+      "Id": "Armor_Cobalt_Legs",
+      "Quantity": 1,
+      "Durability": 120.0,
+      "MaxDurability": 120.0,
+      "OverrideDroppedItemAnimation": false
+     }
+    }
+   }
+  },
+  {
+   "id": "core_forge_line/wood_figure#0",
+   "why": "figure with ONE armour piece (head), pose model Rest (incomplete)",
+   "way": "figure",
+   "inputs": {
+    "kindFile": {
+     "kind": "figure_dais",
+     "show": "figure",
+     "cells": [
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     "seats": [
+      {
+       "point": [
+        0,
+        0.5,
+        0
+       ]
+      },
+      {
+       "point": [
+        0,
+        0.5,
+        0
+       ]
+      },
+      {
+       "point": [
+        0,
+        0.5,
+        0
+       ]
+      },
+      {
+       "point": [
+        0,
+        0.5,
+        0
+       ]
+      }
+     ]
+    },
+    "roomFile": "core_forge_line.json",
+    "slotLines": [
+     {
+      "mount": "wood_figure",
+      "cell": [
+       7,
+       1,
+       2
+      ],
+      "kind": "figure_dais",
+      "facing": "south",
+      "use": [
+       [
+        7,
+        1,
+        3
+       ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud",
+      "seat": 0,
+      "itemId": "Armor_Wood_Head"
+     },
+     {
+      "mount": "wood_figure",
+      "seat": 1,
+      "itemId": "Armor_Wood_Chest"
+     },
+     {
+      "mount": "wood_figure",
+      "seat": 2,
+      "itemId": "Armor_Wood_Hands"
+     },
+     {
+      "mount": "wood_figure",
+      "seat": 3,
+      "itemId": "Armor_Wood_Legs"
+     }
+    ],
+    "seat": 0,
+    "roomOrigin": [
+     -10,
+     128,
+     -26
+    ],
+    "roomTurn": 0,
+    "item": "Armor_Wood_Head",
+    "given": [
+     "Armor_Wood_Head"
+    ],
+    "posedFixturesSetting": true
+   },
+   "intermediate_from_my_port": {
+    "facingWorld": "south",
+    "anchorCell": [
+     -3,
+     129,
+     -24
+    ],
+    "seatPoint": [
+     0,
+     0.5,
+     0
+    ],
+    "seatYawDegrees": 180.0,
+    "predictedPosition": [
+     -2.5,
+     129.5,
+     -23.5
+    ]
+   },
+   "serverOutput": {
+    "source": "read: the server's own save, _runs/v5/merged-w3a-all-1/universe/worlds/instance-aetherhaven_museum-ea3a4f2d-a08b-4127-a236-e2b791fbe7cf (the museumslice town, 28 given), jar merged-w3a.jar; components Transform, Model (PersistentModel), ArmorInventory",
+    "position": [
+     -2.5,
+     129.5,
+     -23.5
+    ],
+    "rotationRadians": {
+     "pitch": 0.0,
+     "yaw": 3.1415927410125732,
+     "roll": 0.0
+    },
+    "yawDegrees": 180.0,
+    "model": "Aetherhaven_Museum_Figure_Rest",
+    "scale": 1.0,
+    "scaleSource": "read: PersistentModel scale",
+    "scaleSentAs": "ModelUpdate.model.scale",
+    "armor": {
+     "0": {
+      "Id": "Armor_Wood_Head",
+      "Quantity": 1,
+      "Durability": 60.0,
+      "MaxDurability": 60.0,
+      "OverrideDroppedItemAnimation": false
+     }
+    }
+   }
+  }
+ ]
+}

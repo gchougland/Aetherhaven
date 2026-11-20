@@ -82,8 +82,10 @@ public final class ShowFigure implements MuseumShow {
     public static final int SLOTS = 4;
     private static final double MATCH_RADIUS = 0.5;
     private static final double MATCH_HEIGHT = 1.0;
-    private static final float YAW_TOLERANCE = 0.02f;
-    private static final double POSITION_TOLERANCE = 0.05;
+    // m2-poses: below the exhibit editor's rounding (0.01 degree, 1e-4 block) with room for float storage, so a figure
+    // moved or turned by a Poses entry or a kind's seat point is stood up again; it was 0.02 rad and 0.05 block.
+    private static final float YAW_TOLERANCE = (float) Math.toRadians(0.01);
+    private static final double POSITION_TOLERANCE = 1e-3;
 
     @Nonnull
     @Override
@@ -191,8 +193,17 @@ public final class ShowFigure implements MuseumShow {
         double x = first != null ? first.x() : mount.x() + 0.5;
         double y = first != null ? first.y() : mount.y() + 1.0;
         double z = first != null ? first.z() : mount.z() + 0.5;
-        float yaw = first != null ? (float) Math.toRadians(first.yawDegrees()) : 0f;
+        float yaw = first != null ? (float) Math.toRadians(yawDegreesOf(mount, first)) : 0f;
         return new Wanted(mount, modelFor(mount, complete), armor, x, y, z, yaw, pieces, complete);
+    }
+
+    /**
+     * The yaw of a figure in degrees: its mount's first seat's. m2-poses: plus the yaw of the Level 2 entry of that
+     * seat's exhibit on the mount's kind (editor DESIGN 4.4, figure; the offset is already in the seat point).
+     */
+    public static double yawDegreesOf(@Nonnull MuseumMount mount, @Nonnull MuseumSeat first) {
+        com.hexvane.aetherhaven.museum.MuseumPoses.Entry entry = com.hexvane.aetherhaven.museum.MuseumPoses.entry(mount.kind(), first.itemId());
+        return entry == null ? first.yawDegrees() : first.yawDegrees() + entry.yaw();
     }
 
     @Nonnull

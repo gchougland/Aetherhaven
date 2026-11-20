@@ -350,7 +350,13 @@ public final class MuseumDisplayService {
     public static final String PLACE_SPARKLE = "Aetherhaven_Museum_Place_Sparkle";
 
     /** A display entity as the Museum 2 shows see it: its item, its place, its yaw and whether it carries a model. */
-    public record Display(@Nonnull UUID id, @Nonnull String itemId, double x, double y, double z, float yawDegrees, boolean model) {}
+    public record Display(@Nonnull UUID id, @Nonnull String itemId, double x, double y, double z, float yawDegrees, boolean model,
+                          float pitchDegrees, float rollDegrees, float scale) {
+        /** m2-poses: the shape every caller had before the attitude and the scale were read too (those read as unknown). */
+        public Display(@Nonnull UUID id, @Nonnull String itemId, double x, double y, double z, float yawDegrees, boolean model) {
+            this(id, itemId, x, y, z, yawDegrees, model, 0f, 0f, -1f);
+        }
+    }
 
     /** World thread. Every display entity in memory now, with its yaw and whether a model is on it. */
     @Nonnull
@@ -370,18 +376,24 @@ public final class MuseumDisplayService {
                         continue;
                     }
                     Vector3d at = transform.getPosition();
-                    float yaw = (float) Math.toDegrees(transform.getRotation().yaw());
-                    plain.add(new Display(id.getUuid(), item.getItemStack().getItemId(), at.x, at.y, at.z, yaw, false));
+                    Rotation3f rotation = transform.getRotation();
+                    float yaw = (float) Math.toDegrees(rotation.yaw());
+                    plain.add(new Display(id.getUuid(), item.getItemStack().getItemId(), at.x, at.y, at.z, yaw, false,
+                        (float) Math.toDegrees(rotation.pitch()), (float) Math.toDegrees(rotation.roll()), -1f));
                 }
             });
-        // Whether a model is on it is read after the walk: a component that is not part of the query is asked by ref.
+        // Whether a model is on it, and the scale the client is sent, are read after the walk: a component that is not
+        // part of the query is asked by ref.
         List<Display> found = new ArrayList<>(plain.size());
         for (Display display : plain) {
             Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(display.id());
-            ModelComponent model = ref == null || !ref.isValid() ? null : store.getComponent(ref, ModelComponent.getComponentType());
-            found.add(model != null && model.getModel() != null
-                ? new Display(display.id(), display.itemId(), display.x(), display.y(), display.z(), display.yawDegrees(), true)
-                : display);
+            boolean valid = ref != null && ref.isValid();
+            ModelComponent model = !valid ? null : store.getComponent(ref, ModelComponent.getComponentType());
+            boolean hasModel = model != null && model.getModel() != null;
+            EntityScaleComponent entityScale = !valid || hasModel ? null : store.getComponent(ref, EntityScaleComponent.getComponentType());
+            float scale = !valid ? -1f : hasModel ? model.getModel().getScale() : entityScale == null ? 1f : entityScale.getScale();
+            found.add(new Display(display.id(), display.itemId(), display.x(), display.y(), display.z(), display.yawDegrees(), hasModel,
+                display.pitchDegrees(), display.rollDegrees(), scale));
         }
         return found;
     }
@@ -476,9 +488,32 @@ public final class MuseumDisplayService {
         return kind == null ? MuseumFixtureKind.Pose.NONE : kind.poseFor(familyOf(itemId));
     }
 
-    /** The yaw a seat's display must have in the world, in degrees from 0 to 360: the seat's own plus its kind's pose. */
+    /**
+     * The attitude (pitch, yaw, roll) of a posed seat: its Level 2 entry ({@link MuseumPoses}, keyed on the kind and
+     * the exhibit's own item id) in place of the kind's pose for the family, whole. Its scale is NOT the scale shown:
+     * that is {@link #scaleOf}.
+     */
+    @Nonnull
+    public static MuseumFixtureKind.Pose anglesOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat, @Nonnull String itemId) {
+        MuseumPoses.Entry entry = level2Of(plan, seat);
+        return entry != null ? entry.pose() : poseOf(plan, seat, itemId);
+    }
+
+    /** The Level 2 entry of a seat's own exhibit on its mount's kind, or null (editor DESIGN 4.8). */
+    @Nullable
+    public static MuseumPoses.Entry level2Of(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
+        MuseumMount mount = seat.mountId() == null ? null : plan.mount(seat.roomId(), seat.mountId());
+        return mount == null ? null : MuseumPoses.entry(mount.kind(), seat.itemId());
+    }
+
+    /**
+     * The yaw a seat's display must have in the world, in degrees from 0 to 360: the seat's own plus, posed, the
+     * attitude's yaw ({@link #anglesOf}); for the item way, plus its Level 2 entry's yaw only (the kind's pose yaw is
+     * not used by this way).
+     */
     public static float yawOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat, @Nonnull String itemId, boolean posed) {
-        double yaw = seat.yawDegrees() + (posed ? poseOf(plan, seat, itemId).yaw() : 0);
+        MuseumPoses.Entry entry = posed ? null : level2Of(plan, seat);
+        double yaw = seat.yawDegrees() + (posed ? anglesOf(plan, seat, itemId).yaw() : entry != null ? entry.yaw() : 0);
         return (float) (((yaw % 360.0) + 360.0) % 360.0);
     }
 
@@ -489,6 +524,11 @@ public final class MuseumDisplayService {
     public static float scaleOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat, @Nonnull String itemId) {
         if (seat.scale() > 0) {
             return (float) seat.scale();
+        }
+        MuseumPoses.Entry entry = level2Of(plan, seat);
+        if (entry != null && entry.scale() > 0) {
+            // m2-poses: the Level 2 scale comes after the room slot's and before the exhibit's (editor DESIGN 4.4).
+            return (float) entry.scale();
         }
         MuseumWing wing = MuseumCatalog.current().wing(seat.wingId());
         MuseumWing.Exhibit exhibit = wing == null || seat.itemId() == null ? null : wing.exhibit(seat.itemId());
@@ -607,7 +647,49 @@ public final class MuseumDisplayService {
     private static boolean right(MuseumPlanGenerator.Plan plan, MuseumSeat seat, Display display, String itemId, boolean posed) {
         // A posed display that came back from disk has lost its model (the engine saves the item, not a code-built
         // model): it is not right, and is stood up again. So is one whose room was turned under it.
-        return display.itemId().equals(itemId) && (!posed || (display.model() && sameYaw(display.yawDegrees(), yawOf(plan, seat, itemId, true))));
+        if (!display.itemId().equals(itemId) || (posed && !(display.model() && sameYaw(display.yawDegrees(), yawOf(plan, seat, itemId, true))))) {
+            return false;
+        }
+        return exact(plan, seat, display, itemId, posed);
+    }
+
+    /** Below the exhibit editor's rounding (1e-4 block, 0.01 degree, 1e-4 scale) with room for float storage. */
+    static final double EXACT_BLOCKS = 1e-3;
+    static final double EXACT_DEGREES = 0.01;
+    static final double EXACT_SCALE = 1e-3;
+
+    private static double degreesOff(double a, double b) {
+        return Math.abs((((a - b) % 360.0) + 540.0) % 360.0 - 180.0);
+    }
+
+    /**
+     * m2-poses: whether a display carries exactly the transform its seat asks for now (place, yaw, for posed the tilt,
+     * and the scale the client is sent), so a pose changed by a Poses file or a kind file, after a reload or a restart,
+     * stands the display up again instead of leaving the old one. An unknown scale (-1) is not compared.
+     */
+    private static boolean exact(MuseumPlanGenerator.Plan plan, MuseumSeat seat, Display display, String itemId, boolean posed) {
+        if (Math.abs(display.x() - seat.x()) > EXACT_BLOCKS || Math.abs(display.y() - seat.y()) > EXACT_BLOCKS
+            || Math.abs(display.z() - seat.z()) > EXACT_BLOCKS) {
+            return false;
+        }
+        if (degreesOff(display.yawDegrees(), yawOf(plan, seat, itemId, posed)) > EXACT_DEGREES) {
+            return false;
+        }
+        float wanted = scaleOf(plan, seat, itemId);
+        Item item = Item.getAssetMap().getAsset(itemId);
+        if (posed) {
+            MuseumFixtureKind.Pose angles = anglesOf(plan, seat, itemId);
+            if (degreesOff(display.pitchDegrees(), angles.pitch()) > EXACT_DEGREES || degreesOff(display.rollDegrees(), angles.roll()) > EXACT_DEGREES) {
+                return false;
+            }
+            float own = item != null && item.getScale() > 0f ? item.getScale() : 1f;
+            return display.scale() < 0f || Math.abs(display.scale() - wanted * own) <= EXACT_SCALE;
+        }
+        // An item drawn through a ModelAsset carries the size inside its model; only a dropped-item drawing is compared.
+        if (display.model() || item == null || display.scale() < 0f) {
+            return true;
+        }
+        return Math.abs(display.scale() - sizeFor(item, wanted <= 0f ? 1f : wanted)) <= EXACT_SCALE;
     }
 
     /**
@@ -666,7 +748,7 @@ public final class MuseumDisplayService {
             float scale = scaleOf(context.plan(), seat, itemId);
             UUID made;
             if (posed) {
-                MuseumFixtureKind.Pose pose = poseOf(context.plan(), seat, itemId);
+                MuseumFixtureKind.Pose pose = anglesOf(context.plan(), seat, itemId);
                 made = spawnPosed(world, itemId, at, (float) pose.pitch(), yawOf(context.plan(), seat, itemId, true), (float) pose.roll(), scale);
             } else {
                 made = spawn(world, itemId, at, (float) Math.toRadians(yawOf(context.plan(), seat, itemId, false)), scale);
