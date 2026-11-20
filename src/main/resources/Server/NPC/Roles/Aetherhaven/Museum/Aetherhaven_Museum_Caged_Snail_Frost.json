@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Caged",
+  "Modify": {
+    "Appearance": "Snail_Frost",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Snail_Frost.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

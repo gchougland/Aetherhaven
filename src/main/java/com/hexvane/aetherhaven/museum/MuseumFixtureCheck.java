@@ -231,6 +231,8 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
             return CompletableFuture.completedFuture(null);
         }
         MuseumInteriorLayout.Slot slot = r.relics.get(index);
+        // A display takes its exhibit from the hand only, so the check's donor holds each relic as it uses the plinth.
+        r.donor.hold(slot.itemId());
         return CompletableFuture.supplyAsync(() -> MuseumDonations.useDisplay(r.interior, r.donor, slot.x(), slot.y(), slot.z()), r.interior)
             .thenCompose(future -> future)
             .thenCompose(result -> {

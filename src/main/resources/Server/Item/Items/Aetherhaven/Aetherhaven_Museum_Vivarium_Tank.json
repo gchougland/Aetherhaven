@@ -22,7 +22,7 @@
       }
     ],
     "Group": "Wood",
-    "HitboxType": "Full",
+    "HitboxType": "Aetherhaven_Museum_Vivarium_Tank",
     "Gathering": {
       "Breaking": {
         "GatherType": "Unbreakable"

@@ -15,6 +15,7 @@ import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
+import com.hypixel.hytale.server.core.modules.entity.component.EntityScaleComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.Intangible;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
@@ -53,6 +54,8 @@ import org.joml.Vector3d;
  * and let it {@link #settle} before counting or spawning, or a display still in storage gets a twin.
  */
 public final class MuseumDisplayService {
+    private static final com.hypixel.hytale.logger.HytaleLogger LOG = com.hypixel.hytale.logger.HytaleLogger.forEnclosingClass();
+
     private MuseumDisplayService() {}
 
     /** What one reconcile did. */
@@ -61,6 +64,43 @@ public final class MuseumDisplayService {
     /** World thread. Spawns one display. Returns its id, or null when the item is not in this game. */
     @Nullable
     public static UUID spawn(@Nonnull World world, @Nonnull String itemId, @Nonnull Vector3d at, float yawRadians) {
+        return spawn(world, itemId, at, yawRadians, 1f);
+    }
+
+    /** A plain block (an ore, a bar of soil) is drawn as a cube: this much smaller again, so it never fills a case. */
+    static final float BLOCK_ITEM_FACTOR = 0.6f;
+
+    /**
+     * The size a display of this item is given for a wanted scale. A plain block item is shrunk further. The result
+     * is what the client is told: as the model's scale when the item has a model, else as the entity's scale.
+     */
+    public static float sizeFor(@Nonnull Item item, float scale) {
+        boolean plainBlock = item.getModel() == null && item.hasBlockType();
+        if (plainBlock) {
+            BlockType blockType = BlockType.getAssetMap().getAsset(item.getId());
+            plainBlock = blockType == null || blockType.getCustomModel() == null;
+        }
+        return plainBlock ? scale * BLOCK_ITEM_FACTOR : scale;
+    }
+
+    /** World thread. The scale a display entity carries now: its model's, else its entity scale, else 1. */
+    public static float scaleOf(@Nonnull World world, @Nonnull UUID id) {
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(id);
+        if (ref == null || !ref.isValid()) {
+            return -1f;
+        }
+        ModelComponent model = store.getComponent(ref, ModelComponent.getComponentType());
+        if (model != null && model.getModel() != null) {
+            return model.getModel().getScale();
+        }
+        EntityScaleComponent scale = store.getComponent(ref, EntityScaleComponent.getComponentType());
+        return scale == null ? 1f : scale.getScale();
+    }
+
+    /** World thread. Spawns one display at a scale. Returns its id, or null when the item is not in this game. */
+    @Nullable
+    public static UUID spawn(@Nonnull World world, @Nonnull String itemId, @Nonnull Vector3d at, float yawRadians, float scale) {
         Item item = Item.getAssetMap().getAsset(itemId);
         if (item == null) {
             return null;
@@ -85,9 +125,14 @@ public final class MuseumDisplayService {
             }
         }
         ModelAsset asset = modelId == null ? null : ModelAsset.getAssetMap().getAsset(modelId);
+        float size = sizeFor(item, scale <= 0f ? 1f : scale);
         if (asset != null) {
-            holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(Model.createStaticScaledModel(asset, 1f)));
-            holder.addComponent(PersistentModel.getComponentType(), new PersistentModel(new Model.ModelReference(modelId, 1f, null, true)));
+            // As the shop counters do: the model itself carries the size, and its saved reference too.
+            holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(Model.createStaticScaledModel(asset, size)));
+            holder.addComponent(PersistentModel.getComponentType(), new PersistentModel(new Model.ModelReference(modelId, size, null, true)));
+        } else if (Math.abs(size - 1f) > 0.001f) {
+            // No model: the item is drawn as a dropped item, and the entity's own scale is what the client is sent.
+            holder.addComponent(EntityScaleComponent.getComponentType(), new EntityScaleComponent(size));
         }
         Ref<EntityStore> ref = store.addEntity(holder, AddReason.SPAWN);
         if (ref == null || !ref.isValid()) {
@@ -102,6 +147,13 @@ public final class MuseumDisplayService {
     public static List<MuseumDisplayPlan.Found> list(@Nonnull World world) {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<MuseumDisplayPlan.Found> found = new ArrayList<>();
+        // The live creatures of the Vivarium come first: where a tank holds both a creature and an older item
+        // display of the same critter, the creature is the one that is kept.
+        try {
+            found.addAll(MuseumExhibitCritters.list(world));
+        } catch (RuntimeException e) {
+            LOG.atWarning().withCause(e).log("Museum: the caged creatures of %s could not be listed", world.getName());
+        }
         store.forEachChunk(
             Query.and(
                 ItemComponent.getComponentType(), PreventPickup.getComponentType(), PreventItemMerging.getComponentType(),
@@ -143,7 +195,12 @@ public final class MuseumDisplayService {
         @Nonnull Predicate<MuseumInteriorLayout.Slot> shown,
         boolean removeStrays
     ) {
-        MuseumDisplayPlan.Plan plan = MuseumDisplayPlan.plan(slots, shown, list(world), removeStrays);
+        // A reconcile may come with a picture of the town record taken before the room was woken and settled. An
+        // exhibit placed since then is in the record too: never take it for one "the record does not have".
+        UUID townId = MuseumInteriorService.townIdOf(world);
+        Predicate<MuseumInteriorLayout.Slot> known = townId == null
+            ? shown : slot -> shown.test(slot) || MuseumDonations.placedSinceStart(townId, slot.key());
+        MuseumDisplayPlan.Plan plan = MuseumDisplayPlan.plan(slots, known, list(world), removeStrays);
         int removed = 0;
         for (UUID id : plan.remove()) {
             if (remove(world, id)) {
@@ -152,7 +209,17 @@ public final class MuseumDisplayService {
         }
         int spawned = 0;
         for (MuseumInteriorLayout.Slot slot : plan.spawn()) {
-            if (spawn(world, slot.itemId(), new Vector3d(slot.pointX(), slot.pointY(), slot.pointZ()), slot.yawRadians()) != null) {
+            Vector3d at = new Vector3d(slot.pointX(), slot.pointY(), slot.pointZ());
+            // A critter lives in its tank when this server has its caged role; else its item stands in the glass.
+            UUID creature = null;
+            if ("tank".equals(slot.kind())) {
+                try {
+                    creature = MuseumExhibitCritters.spawn(world, slot.itemId(), at, slot.yawRadians());
+                } catch (RuntimeException e) {
+                    LOG.atWarning().withCause(e).log("Museum: no live creature for %s, its item is shown instead", slot.itemId());
+                }
+            }
+            if (creature != null || spawn(world, slot.itemId(), at, slot.yawRadians(), slot.displayScale()) != null) {
                 spawned++;
             }
         }
@@ -167,6 +234,18 @@ public final class MuseumDisplayService {
         @Nonnull Predicate<MuseumInteriorLayout.Slot> shown,
         boolean removeStrays
     ) {
+        // The stand-in layout (no gallery files could be read) must never be laid over galleries that were really
+        // built: it would sweep every exhibit off its display and stand the relics in the rotunda floor.
+        UUID townId = MuseumInteriorService.townIdOf(world);
+        if (townId != null && removeStrays && MuseumInteriorLayout.current().standIn()) {
+            var town = com.hexvane.aetherhaven.town.AetherhavenWorldRegistries.getTownAcrossWorlds(townId, null);
+            TownMuseum museum = town == null ? null : town.peekMuseum();
+            if (museum != null && museum.builtInteriorLayout() > 0) {
+                LOG.atWarning().log("Museum: the gallery files are missing or unreadable; the displays of town %s (built from layout %s) are left as they are",
+                    townId, museum.builtInteriorLayout());
+                return CompletableFuture.completedFuture(new Result(0, 0, 0));
+            }
+        }
         return wake(world, cellsOf(slots))
             .thenCompose(ignored -> settle(world, -1, 6000))
             .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> reconcileNow(world, slots, shown, removeStrays), world));
@@ -176,7 +255,7 @@ public final class MuseumDisplayService {
     public static List<int[]> cellsOf(@Nonnull Collection<MuseumInteriorLayout.Slot> slots) {
         List<int[]> cells = new ArrayList<>();
         for (MuseumInteriorLayout.Slot slot : slots) {
-            cells.add(new int[] {slot.x(), slot.y(), slot.z()});
+            cells.addAll(slot.cells());
             cells.add(new int[] {slot.x(), slot.y() + 1, slot.z()});
         }
         return cells;

@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Caged",
+  "Modify": {
+    "Appearance": "Gecko",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Gecko.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

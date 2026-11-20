@@ -48,11 +48,6 @@ public final class MuseumService {
     /** The Curator's role. The Museum works without that villager; only the reputation reward needs them. */
     public static final String CURATOR_ROLE = "Aetherhaven_Curator";
     public static final String LANG = "aetherhaven_museum.";
-    /**
-     * Off: nothing is donated from a page (the Museum contract). Exhibits go on show only through the walk-in
-     * galleries ({@link MuseumDonations}), so the town record and the displays never disagree.
-     */
-    static final boolean PAGE_DONATIONS = false;
     public static final String KEY_WING_LOG = LANG + "log.wingCompleted";
     private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
 
@@ -136,107 +131,6 @@ public final class MuseumService {
     }
 
     /**
-     * Takes one of the item from the player and puts it on show. Nothing changes when the rules refuse it. Saves the
-     * town, pays every reward step now reached, then posts the events.
-     */
-    @Nonnull
-    public static Outcome donate(
-        @Nonnull World world,
-        @Nonnull Store<EntityStore> store,
-        @Nonnull Ref<EntityStore> ref,
-        @Nonnull PlayerRef playerRef,
-        @Nonnull TownManager tm,
-        @Nonnull TownRecord town,
-        @Nonnull MuseumWing wing,
-        @Nonnull String itemId
-    ) {
-        if (!PAGE_DONATIONS) {
-            // Exhibits are donated only in the walk-in galleries, at their display or the donation crate.
-            playerRef.sendMessage(Message.translation(LANG + "chat.donateInGalleries"));
-            return new Outcome(MuseumPolicy.Refusal.NOT_HELD, 0, false, false);
-        }
-        ItemContainer inventory = InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING);
-        int held = inventory == null ? 0 : InventoryMaterials.count(inventory, itemId);
-        TownMuseum museum = town.getMuseum();
-        MuseumPolicy.Refusal refusal = MuseumPolicy.check(museum, wing, itemId, held);
-        if (refusal != MuseumPolicy.Refusal.NONE) {
-            return new Outcome(refusal, 0, false, false);
-        }
-        if (inventory == null || !takeOne(inventory, itemId)) {
-            return new Outcome(MuseumPolicy.Refusal.NOT_HELD, 0, false, false);
-        }
-        long day = VillagerReputationService.currentGameEpochDay(store);
-        String donor = playerRef.getUsername() == null ? "" : playerRef.getUsername();
-        MuseumPolicy.record(museum, wing, itemId, donor, playerRef.getUuid().toString(), day);
-
-        TownMuseum.WingState state = museum.wing(wing.id());
-        boolean completedNow = MuseumPolicy.complete(museum, wing) && !state.completed();
-        if (completedNow) {
-            state.markCompleted();
-            Map<String, String> params = new LinkedHashMap<>();
-            params.put("donor", donor);
-            // The town log translates only this parameter, so the wing's name travels as {location}.
-            params.put("_locationKey", wing.nameLangKey());
-            TownLogService.appendEntry(town, new TownLogEntry(day, KEY_WING_LOG, params));
-        }
-        Payout payout = payDue(world, store, ref, playerRef, tm, town, wing, false);
-        tm.updateTown(town);
-
-        int donated = MuseumPolicy.donatedCount(museum, wing);
-        CuriosityEvents.post(
-            CuriosityEvents.MUSEUM_DONATED,
-            town.getTownId(),
-            playerRef.getUuid(),
-            Map.of(
-                "wingId", wing.id(),
-                "itemId", itemId,
-                "donated", Integer.toString(donated),
-                "total", Integer.toString(wing.exhibits().size())
-            )
-        );
-        if (completedNow) {
-            CuriosityEvents.post(
-                CuriosityEvents.MUSEUM_WING_COMPLETED, town.getTownId(), playerRef.getUuid(), Map.of("wingId", wing.id())
-            );
-            playerRef.sendMessage(
-                Message.translation(LANG + "chat.wingCompleted").param("wing", Message.translation(wing.nameLangKey()))
-            );
-        }
-        return new Outcome(MuseumPolicy.Refusal.NONE, payout.paid(), payout.waiting(), completedNow);
-    }
-
-    /** Donates everything the player carries that the Museum still lacks, in every wing. Returns the item ids given. */
-    @Nonnull
-    public static List<String> donateAll(
-        @Nonnull World world,
-        @Nonnull Store<EntityStore> store,
-        @Nonnull Ref<EntityStore> ref,
-        @Nonnull PlayerRef playerRef,
-        @Nonnull TownManager tm,
-        @Nonnull TownRecord town
-    ) {
-        List<String> given = new ArrayList<>();
-        if (!PAGE_DONATIONS) {
-            playerRef.sendMessage(Message.translation(LANG + "chat.donateInGalleries"));
-            return given;
-        }
-        ItemContainer inventory = InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING);
-        if (inventory == null) {
-            return given;
-        }
-        for (MuseumWing wing : MuseumCatalog.current().wings()) {
-            List<MuseumWing.Exhibit> wanted =
-                MuseumPolicy.donatable(town.peekMuseum(), wing, id -> InventoryMaterials.count(inventory, id));
-            for (MuseumWing.Exhibit exhibit : wanted) {
-                if (donate(world, store, ref, playerRef, tm, town, wing, exhibit.itemId()).donated()) {
-                    given.add(exhibit.itemId());
-                }
-            }
-        }
-        return given;
-    }
-
-    /**
      * Hands over every reward step of the wing that is reached and not paid yet. A step whose items do not fit in the
      * pack stays unpaid and waits; it is never paid twice. With {@code save} the town is saved here.
      */
@@ -296,6 +190,16 @@ public final class MuseumService {
         return new Payout(paid, waiting);
     }
 
+    /** Whether every item of a reward step exists on this server. A step that lacks one is not paid. */
+    static boolean rewardItemsExist(@Nonnull MuseumWing.Reward reward) {
+        for (MuseumWing.RewardItem item : reward.items()) {
+            if (Item.getAssetMap().getAsset(item.itemId()) == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /** The stacks a reward step gives: gold coins first, then its items. An item this server does not have is left out. */
     @Nonnull
     static List<ItemStack> stacksFor(@Nonnull MuseumWing.Reward reward) {
@@ -311,19 +215,6 @@ public final class MuseumService {
             }
         }
         return stacks;
-    }
-
-    private static boolean takeOne(@Nonnull ItemContainer inventory, @Nonnull String itemId) {
-        for (short slot = 0; slot < inventory.getCapacity(); slot++) {
-            ItemStack stack = inventory.getItemStack(slot);
-            if (ItemStack.isEmpty(stack) || !itemId.equals(stack.getItemId())) {
-                continue;
-            }
-            if (inventory.removeItemStackFromSlot(slot, 1).succeeded()) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /** Friendship with the Curator, when the town has one. A town without a Curator simply skips this. */

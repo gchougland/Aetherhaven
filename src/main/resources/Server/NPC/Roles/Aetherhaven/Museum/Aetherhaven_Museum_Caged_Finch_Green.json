@@ -1,0 +1,16 @@
+{
+  "Type": "Variant",
+  "Reference": "Template_Aetherhaven_Museum_Caged",
+  "Modify": {
+    "Appearance": "Finch_Green",
+    "NameTranslationKey": {
+      "Compute": "NameTranslationKey"
+    }
+  },
+  "Parameters": {
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Finch_Green.name",
+      "Description": "Translation key for NPC name display"
+    }
+  }
+}

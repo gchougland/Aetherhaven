@@ -17,6 +17,7 @@ import com.hypixel.hytale.protocol.InteractionType;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.InteractionContext;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
+import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHandler;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
@@ -47,17 +48,38 @@ public final class MuseumBlockUse {
 
     /** World thread. A player used a display block (plinth, case, wall mount, tank, shelf) at this cell. */
     public static void display(@Nonnull World world, @Nonnull Ref<EntityStore> player, int x, int y, int z) {
-        MuseumDonations.Donor donor = donor(player);
-        if (donor != null) {
-            MuseumDonations.useDisplay(world, donor, x, y, z);
+        display(world, player, x, y, z, null, (short) -2);
+    }
+
+    /**
+     * World thread. The same, with where the item in the player's hand is. A display takes its exhibit from the
+     * hand only; with no hand given, nothing is taken at all.
+     */
+    public static void display(
+        @Nonnull World world, @Nonnull Ref<EntityStore> player, int x, int y, int z, @Nullable ItemContainer handContainer, short handSlot
+    ) {
+        if (!player.isValid()) {
+            return;
         }
+        PlayerRef playerRef = player.getStore().getComponent(player, PlayerRef.getComponentType());
+        if (playerRef == null) {
+            return;
+        }
+        MuseumDonations.Donor donor = new MuseumDonations.PlayerDonor(player, playerRef, handContainer, handSlot);
+        MuseumDonations.useDisplay(world, donor, x, y, z).exceptionally(error -> {
+            LOG.atWarning().withCause(error).log("Museum: a display Use by %s failed", playerRef.getUsername());
+            return null;
+        });
     }
 
     /** World thread. A player used the donation crate. */
     public static void crate(@Nonnull World world, @Nonnull Ref<EntityStore> player) {
         MuseumDonations.Donor donor = donor(player);
         if (donor != null) {
-            MuseumDonations.useCrate(world, donor);
+            MuseumDonations.useCrate(world, donor).exceptionally(error -> {
+                LOG.atWarning().withCause(error).log("Museum: a donation crate Use by %s failed", donor.name());
+                return null;
+            });
         }
     }
 
@@ -131,6 +153,11 @@ public final class MuseumBlockUse {
     private abstract static class Base extends SimpleBlockInteraction {
         abstract void use(World world, Ref<EntityStore> player, Vector3i block);
 
+        /** The same, knowing where the item in the player's hand is. Only the display cares. */
+        void use(World world, Ref<EntityStore> player, Vector3i block, @Nullable ItemContainer handContainer, short handSlot) {
+            use(world, player, block);
+        }
+
         @Override
         protected void interactWithBlock(
             @Nonnull World world,
@@ -141,7 +168,9 @@ public final class MuseumBlockUse {
             @Nonnull Vector3i targetBlock,
             @Nonnull CooldownHandler cooldownHandler
         ) {
-            if (SubpluginInteractionGuard.failIfDisabled(context, AetherhavenPluginIds.MUSEUM)) {
+            // The Door inside the galleries is the way out: it works even while the Museum pack is switched off.
+            boolean wayOut = this instanceof Door && MuseumInteriorService.isInterior(world);
+            if (!wayOut && SubpluginInteractionGuard.failIfDisabled(context, AetherhavenPluginIds.MUSEUM)) {
                 return;
             }
             Ref<EntityStore> player = context.getEntity();
@@ -150,10 +179,13 @@ public final class MuseumBlockUse {
                 return;
             }
             Vector3i block = new Vector3i(targetBlock);
+            // Where the item in the hand is, read now; the stack itself is read again when the work runs.
+            ItemContainer handContainer = context.getHeldItemContainer();
+            short handSlot = context.getHeldItemSlot();
             // Never inside the interaction's own tick: packs, entities and worlds are changed in a task afterwards.
             world.execute(() -> {
                 if (player.isValid()) {
-                    use(world, player, block);
+                    use(world, player, block, handContainer, handContainer == null ? (short) -2 : handSlot);
                 }
             });
         }
@@ -179,6 +211,11 @@ public final class MuseumBlockUse {
         void use(World world, Ref<EntityStore> player, Vector3i block) {
             display(world, player, block.x, block.y, block.z);
         }
+
+        @Override
+        void use(World world, Ref<EntityStore> player, Vector3i block, @Nullable ItemContainer handContainer, short handSlot) {
+            display(world, player, block.x, block.y, block.z, handContainer, handSlot);
+        }
     }
 
     /** Use on the Door: into the town's galleries, or back out. */
@@ -190,7 +227,8 @@ public final class MuseumBlockUse {
 
         @Override
         void use(World world, Ref<EntityStore> player, Vector3i block) {
-            door(world, player, block.x, block.z, false);
+            // The Museum building is the gate: a Door standing anywhere else does not open a town's galleries.
+            door(world, player, block.x, block.z, true);
         }
     }
 

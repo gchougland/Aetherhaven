@@ -39,28 +39,136 @@ public final class MuseumInteriorLayout {
     public record Module(@Nonnull String id, @Nonnull String prefab, int x, int y, int z, @Nullable String wingId) {}
 
     /** One exhibit's place. {@code x, y, z} is the cell of the display block itself. */
-    public record Slot(@Nonnull String wingId, @Nonnull String itemId, int x, int y, int z, @Nonnull String kind, @Nonnull String facing) {
-        /** Where the exhibit stands: the block's floor centre plus the height of that kind of furniture. */
+    public record Slot(
+        @Nonnull String wingId, @Nonnull String itemId, int x, int y, int z, @Nonnull String kind, @Nonnull String facing,
+        double scale, double turnDegrees, double lift
+    ) {
+        /** A slot with the defaults of its kind: no own scale, turn or lift. */
+        public Slot(@Nonnull String wingId, @Nonnull String itemId, int x, int y, int z, @Nonnull String kind, @Nonnull String facing) {
+            this(wingId, itemId, x, y, z, kind, facing, 0, 0, 0);
+        }
+
+        /** The way the furniture's front looks, as {dx, dz}: south +Z, north -Z, east +X, west -X. */
+        @Nonnull
+        int[] front() {
+            return switch (facing) {
+                case "north" -> new int[] {0, -1};
+                case "east" -> new int[] {1, 0};
+                case "west" -> new int[] {-1, 0};
+                default -> new int[] {0, 1};
+            };
+        }
+
+        /** The right-hand side of someone looking at the furniture's front, as {dx, dz}: the model's +X turned with it. */
+        @Nonnull
+        int[] right() {
+            return switch (facing) {
+                case "north" -> new int[] {-1, 0};
+                case "east" -> new int[] {0, -1};
+                case "west" -> new int[] {0, 1};
+                default -> new int[] {1, 0};
+            };
+        }
+
+        /**
+         * Where the exhibit sits in the furniture's own model space, in blocks from the floor centre of the main
+         * cell: {right, up, front}. From the art notes: plinth top, the case's velvet deck, the wall mount's pegs
+         * (pushed back between the felt and the peg tips), the tank's sand, the shelf's middle tier.
+         */
+        @Nonnull
+        static double[] localPoint(@Nonnull String kind) {
+            return switch (kind) {
+                case "plinth" -> new double[] {0, 0.875, 0};
+                case "case" -> new double[] {0, 1.0, 0};
+                case "wall" -> new double[] {0, 0.65, -0.33};
+                case "tank" -> new double[] {0, 0.28, 0};
+                case "shelf" -> new double[] {0.5, 0.844, -0.31};
+                default -> new double[] {0, 1.0, 0};
+            };
+        }
+
+        /** Where the exhibit stands: the main cell's floor centre plus the furniture's own exhibit point, turned with it. */
         public double pointX() {
-            return x + 0.5;
+            double[] local = localPoint(kind);
+            return x + 0.5 + local[0] * right()[0] + local[2] * front()[0];
         }
 
         public double pointY() {
-            return y + heightOf(kind);
+            return y + localPoint(kind)[1] + lift;
         }
 
         public double pointZ() {
-            return z + 0.5;
+            double[] local = localPoint(kind);
+            return z + 0.5 + local[0] * right()[1] + local[2] * front()[1];
         }
 
-        /** Yaw of the exhibit in radians, so it faces the way the furniture does. */
+        /**
+         * Yaw of the exhibit in radians, so its front looks the way the furniture's does (out into the room), plus the
+         * slot's own turn. The same rule as the goods on a shop counter: the block's yaw plus half a turn, because an
+         * entity at yaw 0 looks north.
+         */
         public float yawRadians() {
-            return switch (facing) {
-                case "west" -> (float) (Math.PI / 2);
-                case "north" -> (float) Math.PI;
-                case "east" -> (float) (Math.PI * 1.5);
-                default -> 0f;
+            double base = switch (facing) {
+                case "west" -> Math.PI / 2;
+                case "south" -> Math.PI;
+                case "east" -> Math.PI * 1.5;
+                default -> 0;
             };
+            return (float) (base + Math.toRadians(turnDegrees));
+        }
+
+        /** How large the exhibit is drawn: the slot's own scale, else the default of its kind of furniture. */
+        public float displayScale() {
+            if (scale > 0) {
+                return (float) scale;
+            }
+            return switch (kind) {
+                case "case" -> 0.75f;
+                case "wall" -> 0.9f;
+                case "tank" -> 0.6f;
+                case "shelf" -> 0.7f;
+                default -> 1f;
+            };
+        }
+
+        /** Every cell the furniture fills, the main cell first: a case is two tall, a shelf two wide and two tall. */
+        @Nonnull
+        public List<int[]> cells() {
+            List<int[]> cells = new ArrayList<>();
+            cells.add(new int[] {x, y, z});
+            if ("case".equals(kind)) {
+                cells.add(new int[] {x, y + 1, z});
+            } else if ("shelf".equals(kind)) {
+                int[] right = right();
+                cells.add(new int[] {x + right[0], y, z + right[1]});
+                cells.add(new int[] {x, y + 1, z});
+                cells.add(new int[] {x + right[0], y + 1, z + right[1]});
+            }
+            return cells;
+        }
+
+        /** Whether this cell is one the furniture fills. */
+        public boolean fills(int cx, int cy, int cz) {
+            for (int[] cell : cells()) {
+                if (cell[0] == cx && cell[1] == cy && cell[2] == cz) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /** Whether a point lies inside the box of the furniture's own cells (edges included). */
+        public boolean holds(double px, double py, double pz) {
+            int minX = x, minY = y, minZ = z, maxX = x, maxY = y, maxZ = z;
+            for (int[] cell : cells()) {
+                minX = Math.min(minX, cell[0]);
+                minY = Math.min(minY, cell[1]);
+                minZ = Math.min(minZ, cell[2]);
+                maxX = Math.max(maxX, cell[0]);
+                maxY = Math.max(maxY, cell[1]);
+                maxZ = Math.max(maxZ, cell[2]);
+            }
+            return px >= minX && px <= maxX + 1 && py >= minY && py <= maxY + 1 && pz >= minZ && pz <= maxZ + 1;
         }
 
         @Nonnull
@@ -104,13 +212,7 @@ public final class MuseumInteriorLayout {
 
     /** Exhibit heights above the display block's floor, from the art notes (art_m-art-display.md, art_m-art-life.md). */
     static double heightOf(@Nonnull String kind) {
-        return switch (kind) {
-            case "plinth" -> 0.875;
-            case "case" -> 1.0;
-            case "wall" -> 0.60;
-            case "tank" -> 0.28;
-            default -> 1.0;
-        };
+        return Slot.localPoint(kind)[1];
     }
 
     public int layoutVersion() {
@@ -174,6 +276,12 @@ public final class MuseumInteriorLayout {
     @Nullable
     public Slot slotAt(int x, int y, int z) {
         Slot below = null;
+        // Any cell the furniture fills means that furniture: the top of a case, any of a shelf's four cells.
+        for (Slot slot : slots) {
+            if (slot.fills(x, y, z)) {
+                return slot;
+            }
+        }
         for (Slot slot : slots) {
             if (slot.x() != x || slot.z() != z) {
                 continue;
@@ -234,21 +342,52 @@ public final class MuseumInteriorLayout {
                 }
             }
         }
+        // Slot files other packs ship for their own wings, by file name. This jar's own files win.
+        java.util.Map<String, java.nio.file.Path> packFiles = new java.util.HashMap<>();
+        try {
+            for (var file : com.hexvane.aetherhaven.asset.AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(PATH)) {
+                packFiles.putIfAbsent(file.absolutePath().getFileName().toString(), file.absolutePath());
+            }
+        } catch (RuntimeException e) {
+            LOG.atInfo().log("Museum interior: the packs could not be listed for slot files (%s)", e.toString());
+        }
         try (Reader interior = open(loader, PATH + "/interior.json")) {
             if (interior == null) {
                 layout = standIn(relics);
                 LOG.atInfo().log("Museum interior: no interior.json in the pack, using the stand-in layout with %s slots", layout.slots().size());
             } else {
-                layout = parse(interior, wingIds, wingId -> open(loader, PATH + "/slots_" + wingId + ".json"));
+                layout = parse(interior, wingIds, wingId -> {
+                    Reader own = open(loader, PATH + "/slots_" + wingId + ".json");
+                    java.nio.file.Path other = own == null ? packFiles.get("slots_" + wingId + ".json") : null;
+                    try {
+                        return own != null || other == null ? own : java.nio.file.Files.newBufferedReader(other, StandardCharsets.UTF_8);
+                    } catch (java.io.IOException e) {
+                        LOG.atWarning().withCause(e).log("Museum interior: could not open %s", other);
+                        return null;
+                    }
+                });
                 LOG.atInfo().log("Museum interior: layout version %s, %s modules, %s slots", layout.layoutVersion(), layout.modules().size(), layout.slots().size());
             }
         } catch (Exception e) {
-            LOG.atWarning().withCause(e).log("Museum interior: the layout files could not be read, using the stand-in");
-            layout = standIn(relics);
+            // A broken interior.json must never swap a town's real galleries for the stand-in: keep the last layout
+            // that was read on this server when there is one.
+            MuseumInteriorLayout kept = lastGood;
+            if (kept != null) {
+                LOG.atWarning().withCause(e).log("Museum interior: interior.json could not be read, keeping layout version %s read earlier", kept.layoutVersion());
+                layout = kept;
+            } else {
+                LOG.atWarning().withCause(e).log("Museum interior: interior.json could not be read and no layout was read before, using the stand-in");
+                layout = standIn(relics);
+            }
+        }
+        if (!layout.standIn()) {
+            lastGood = layout;
         }
         current = layout;
         return layout;
     }
+
+    private static volatile MuseumInteriorLayout lastGood;
 
     @Nullable
     private static Reader open(@Nonnull ClassLoader loader, @Nonnull String path) {
@@ -283,25 +422,47 @@ public final class MuseumInteriorLayout {
         List<Slot> slots = new ArrayList<>();
         // An exhibit has one place. A second slot for the same exhibit is left out, so nothing is ever shown twice.
         Set<String> seen = new LinkedHashSet<>();
+        Set<String> usedCells = new LinkedHashSet<>();
         for (String wingId : wingIds) {
+            // One bad file or one bad line costs that file or that line, never the whole Museum.
             try (Reader reader = slotsFor.apply(wingId)) {
                 if (reader == null) {
                     continue;
                 }
                 JsonObject file = JsonParser.parseReader(reader).getAsJsonObject();
                 String id = text(file, "wingId", wingId);
-                if (!file.has("slots")) {
+                if (!file.has("slots") || !file.get("slots").isJsonArray()) {
                     continue;
                 }
                 for (JsonElement element : file.getAsJsonArray("slots")) {
-                    JsonObject slot = element.getAsJsonObject();
-                    String itemId = text(slot, "itemId", "");
-                    if (itemId.isBlank() || !slot.has("cell") || !seen.add(id + ":" + itemId)) {
-                        continue;
+                    try {
+                        JsonObject slot = element.getAsJsonObject();
+                        String itemId = text(slot, "itemId", "");
+                        if (itemId.isBlank() || !slot.has("cell") || seen.contains(id + ":" + itemId)) {
+                            continue;
+                        }
+                        int[] at = add(origin, cell(slot.get("cell"), new int[] {0, 0, 0}));
+                        Slot read = new Slot(id, itemId, at[0], at[1], at[2], text(slot, "kind", "plinth"), text(slot, "facing", "south"),
+                            number(slot, "scale"), number(slot, "turn"), number(slot, "lift"));
+                        // Every cell the furniture fills, not only its main cell: a case's top or a shelf's side
+                        // shared with another display would send a Use on it to the wrong exhibit.
+                        List<String> cellKeys = new ArrayList<>();
+                        for (int[] c : read.cells()) {
+                            cellKeys.add(c[0] + "," + c[1] + "," + c[2]);
+                        }
+                        if (cellKeys.stream().anyMatch(usedCells::contains)) {
+                            LOG.atWarning().log("Museum interior: slot %s:%s shares a cell with another slot and is left out", id, itemId);
+                            continue;
+                        }
+                        usedCells.addAll(cellKeys);
+                        seen.add(id + ":" + itemId);
+                        slots.add(read);
+                    } catch (RuntimeException badSlot) {
+                        LOG.atWarning().log("Museum interior: a slot of wing %s could not be read and is left out (%s)", id, badSlot.toString());
                     }
-                    int[] at = add(origin, cell(slot.get("cell"), new int[] {0, 0, 0}));
-                    slots.add(new Slot(id, itemId, at[0], at[1], at[2], text(slot, "kind", "plinth"), text(slot, "facing", "south")));
                 }
+            } catch (RuntimeException | java.io.IOException badFile) {
+                LOG.atWarning().log("Museum interior: the slot file of wing %s could not be read and is left out (%s)", wingId, badFile.toString());
             }
         }
         int[] arrival = add(origin, new int[] {0, 0, 0});
@@ -351,6 +512,15 @@ public final class MuseumInteriorLayout {
     @Nonnull
     private static int[] add(@Nonnull int[] a, @Nonnull int[] b) {
         return new int[] {a[0] + b[0], a[1] + b[1], a[2] + b[2]};
+    }
+
+    /** An optional number of a slot (scale, turn in degrees, lift in blocks); 0 when absent or not a number. */
+    private static double number(@Nonnull JsonObject object, @Nonnull String name) {
+        try {
+            return object.has(name) && object.get(name).isJsonPrimitive() ? object.get(name).getAsDouble() : 0;
+        } catch (RuntimeException notANumber) {
+            return 0;
+        }
     }
 
     @Nonnull
