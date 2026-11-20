@@ -1,0 +1,89 @@
+{
+  "wingId": "angler",
+  "slots": [
+    {
+      "itemId": "Fish_Minnow_Item",
+      "cell": [23, 1, -48],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Fish_Bluegill_Item",
+      "cell": [20, 1, -48],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Fish_Pike_Item",
+      "cell": [22, 2, -51],
+      "kind": "wall",
+      "facing": "south"
+    },
+    {
+      "itemId": "Fish_Catfish_Item",
+      "cell": [18, 2, -51],
+      "kind": "wall",
+      "facing": "south"
+    },
+    {
+      "itemId": "Fish_Salmon_Item",
+      "cell": [22, 2, -41],
+      "kind": "wall",
+      "facing": "north"
+    },
+    {
+      "itemId": "Fish_Trout_Rainbow_Item",
+      "cell": [18, 2, -41],
+      "kind": "wall",
+      "facing": "north"
+    },
+    {
+      "itemId": "Fish_Crab_Item",
+      "cell": [17, 1, -48],
+      "kind": "plinth",
+      "facing": "west"
+    },
+    {
+      "itemId": "Fish_Lobster_Item",
+      "cell": [17, 1, -44],
+      "kind": "plinth",
+      "facing": "west"
+    },
+    {
+      "itemId": "Fish_Eel_Moray_Item",
+      "cell": [26, 2, -46],
+      "kind": "wall",
+      "facing": "west"
+    },
+    {
+      "itemId": "Fish_Pufferfish_Item",
+      "cell": [23, 1, -46],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Fish_Clownfish_Item",
+      "cell": [20, 1, -46],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Fish_Jellyfish_Blue_Item",
+      "cell": [17, 1, -46],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Deco_Starfish",
+      "cell": [23, 1, -44],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Deco_Coral_Shell_Sanddollar",
+      "cell": [20, 1, -44],
+      "kind": "case",
+      "facing": "west"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "wingId": "bestiary",
+  "slots": [
+    {
+      "itemId": "Ingredient_Hide_Light",
+      "cell": [-6, 2, -51],
+      "kind": "wall",
+      "facing": "south"
+    },
+    {
+      "itemId": "Ingredient_Hide_Medium",
+      "cell": [-3, 2, -51],
+      "kind": "wall",
+      "facing": "south"
+    },
+    {
+      "itemId": "Ingredient_Hide_Heavy",
+      "cell": [0, 2, -51],
+      "kind": "wall",
+      "facing": "south"
+    },
+    {
+      "itemId": "Ingredient_Hide_Soft",
+      "cell": [-6, 2, -41],
+      "kind": "wall",
+      "facing": "north"
+    },
+    {
+      "itemId": "Ingredient_Hide_Scaled",
+      "cell": [0, 2, -41],
+      "kind": "wall",
+      "facing": "north"
+    },
+    {
+      "itemId": "Ingredient_Feathers_Light",
+      "cell": [-5, 1, -46],
+      "kind": "case",
+      "facing": "east"
+    },
+    {
+      "itemId": "Ingredient_Feathers_Dark",
+      "cell": [-3, 1, -46],
+      "kind": "case",
+      "facing": "east"
+    },
+    {
+      "itemId": "Ingredient_Feathers_Red",
+      "cell": [-1, 1, -46],
+      "kind": "case",
+      "facing": "east"
+    },
+    {
+      "itemId": "Ingredient_Bone_Fragment",
+      "cell": [2, 1, -50],
+      "kind": "plinth",
+      "facing": "south"
+    },
+    {
+      "itemId": "Ingredient_Sac_Venom",
+      "cell": [2, 1, -42],
+      "kind": "case",
+      "facing": "north"
+    },
+    {
+      "itemId": "Ingredient_Chitin_Sturdy",
+      "cell": [-8, 1, -50],
+      "kind": "plinth",
+      "facing": "south"
+    },
+    {
+      "itemId": "Food_Egg",
+      "cell": [-8, 1, -42],
+      "kind": "case",
+      "facing": "north"
+    }
+  ]
+}

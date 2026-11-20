@@ -8,6 +8,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -18,11 +19,13 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The gallery prefabs and the layout data that names their cells are written by one build script. This reads what
- * shipped and checks they still agree: every relic has one plinth, and the door, ledger and crate are where the
- * layout says.
+ * shipped and checks they still agree, for every wing: each exhibit has exactly one display of the stated kind, no two
+ * displays share a cell, every room can be walked into from the arrival cell and none leaks to the outside.
  */
 class MuseumGalleryLayoutTest {
     private static final String INTERIOR = "Server/Aetherhaven/Museum/Interior/";
+    private static final List<String> WINGS = List.of(
+        "relics", "minerals", "flora", "bestiary", "treasures", "vivarium", "trophies", "culinary", "angler", "smithing");
     private static final Map<String, String> KIND_BLOCK = Map.of(
         "plinth", "Aetherhaven_Museum_Plinth",
         "case", "Aetherhaven_Museum_Display_Case",
@@ -30,36 +33,83 @@ class MuseumGalleryLayoutTest {
         "tank", "Aetherhaven_Museum_Vivarium_Tank",
         "shelf", "Aetherhaven_Museum_Trophy_Shelf");
     private static final Map<String, Integer> FACING_YAW = Map.of("south", 0, "east", 1, "north", 2, "west", 3);
+    /** The floor of every room is at y 0, so a visitor stands in y 1 with their head in y 2. */
+    private static final int FEET_Y = 1;
 
     @Test
-    void everyRelicHasExactlyOneSlotInWingOrderAndItsCellHoldsThatDisplay() throws Exception {
-        JsonObject wing = json("Server/Aetherhaven/Museum/Wings/relics.json");
-        JsonObject slots = json(INTERIOR + "slots_relics.json");
-        assertEquals("relics", slots.get("wingId").getAsString());
-        List<String> exhibits = new ArrayList<>();
-        for (JsonElement e : wing.getAsJsonArray("exhibits")) exhibits.add(e.getAsJsonObject().get("itemId").getAsString());
-        List<String> slotItems = new ArrayList<>();
-        Set<String> cells = new HashSet<>();
+    void everyExhibitOfEveryWingHasExactlyOneSlotInWingOrderAndItsCellHoldsThatDisplay() throws Exception {
         Map<String, JsonObject> world = interiorBlocks();
-        for (JsonElement e : slots.getAsJsonArray("slots")) {
-            JsonObject slot = e.getAsJsonObject();
-            String item = slot.get("itemId").getAsString();
-            slotItems.add(item);
-            String cell = key(slot.getAsJsonArray("cell"));
-            assertTrue(cells.add(cell), "two slots share cell " + cell);
-            String kind = slot.get("kind").getAsString();
-            assertTrue(KIND_BLOCK.containsKey(kind), "unknown kind " + kind);
-            JsonObject block = world.get(cell);
-            assertNotNull(block, item + ": no block at " + cell);
-            assertEquals(KIND_BLOCK.get(kind), block.get("name").getAsString(), item + " at " + cell);
-            int yaw = block.has("rotation") ? block.get("rotation").getAsInt() : 0;
-            assertEquals(FACING_YAW.get(slot.get("facing").getAsString()), yaw, item + " facing");
-            assertFalse(world.containsKey(above(slot.getAsJsonArray("cell"))), item + ": the cell above the plinth must be free");
+        Set<String> cells = new HashSet<>();
+        Map<String, Integer> slotsOfKind = new HashMap<>();
+        for (String wingId : WINGS) {
+            JsonObject wing = json("Server/Aetherhaven/Museum/Wings/" + wingId + ".json");
+            JsonObject slots = json(INTERIOR + "slots_" + wingId + ".json");
+            assertEquals(wingId, slots.get("wingId").getAsString());
+            List<String> exhibits = new ArrayList<>();
+            for (JsonElement e : wing.getAsJsonArray("exhibits")) exhibits.add(e.getAsJsonObject().get("itemId").getAsString());
+            List<String> slotItems = new ArrayList<>();
+            for (JsonElement e : slots.getAsJsonArray("slots")) {
+                JsonObject slot = e.getAsJsonObject();
+                String item = wingId + " " + slot.get("itemId").getAsString();
+                slotItems.add(slot.get("itemId").getAsString());
+                JsonArray at = slot.getAsJsonArray("cell");
+                String cell = key(at);
+                assertTrue(cells.add(cell), item + ": two slots share cell " + cell);
+                String kind = slot.get("kind").getAsString();
+                assertTrue(KIND_BLOCK.containsKey(kind), item + ": unknown kind " + kind);
+                slotsOfKind.merge(kind, 1, Integer::sum);
+                JsonObject block = world.get(cell);
+                assertNotNull(block, item + ": no block at " + cell);
+                assertEquals(KIND_BLOCK.get(kind), block.get("name").getAsString(), item + " at " + cell);
+                int yaw = block.has("rotation") ? block.get("rotation").getAsInt() : 0;
+                assertEquals(FACING_YAW.get(slot.get("facing").getAsString()), yaw, item + " facing");
+                // the exhibit goes on or in the display: the cell above is free, or is the display's own upper cell
+                JsonObject above = world.get(above(at));
+                if (kind.equals("case") || kind.equals("shelf")) {
+                    assertNotNull(above, item + ": a " + kind + " is two cells tall");
+                    assertEquals("filler:" + KIND_BLOCK.get(kind), above.get("name").getAsString(), item + ": cell above");
+                } else {
+                    assertNull(above, item + ": the cell above a " + kind + " must be free");
+                }
+                // wall pieces hang on a wall: the cell behind them is a full cube
+                if (kind.equals("wall") || kind.equals("shelf")) {
+                    int[] back = BACK[yaw];
+                    String behind = (at.get(0).getAsInt() + back[0]) + "," + at.get(1).getAsInt() + "," + (at.get(2).getAsInt() + back[1]);
+                    assertTrue(fullCube(world.get(behind)), item + ": no wall behind it at " + behind);
+                }
+            }
+            assertEquals(exhibits, slotItems, wingId + ": one slot per exhibit, in the order of the wing file");
+            assertEquals(new HashSet<>(exhibits).size(), exhibits.size(), wingId + ": an exhibit is listed twice");
         }
-        assertEquals(exhibits, slotItems, "one slot per relic, in the order of relics.json");
-        assertEquals(12, slotItems.size());
-        long plinths = world.values().stream().filter(b -> "Aetherhaven_Museum_Plinth".equals(b.get("name").getAsString())).count();
-        assertEquals(slotItems.size(), plinths, "no plinth without a slot");
+        // no display block stands anywhere without a slot
+        for (Map.Entry<String, String> kind : KIND_BLOCK.entrySet()) {
+            long placed = world.values().stream().filter(b -> kind.getValue().equals(b.get("name").getAsString())).count();
+            assertEquals(slotsOfKind.getOrDefault(kind.getKey(), 0).longValue(), placed, "a " + kind.getKey() + " without a slot");
+        }
+    }
+
+    @Test
+    void everyWingFileHasARoomAndEveryRoomHasABannerByItsDoorway() throws Exception {
+        JsonObject interior = json(INTERIOR + "interior.json");
+        assertEquals(2, interior.get("layoutVersion").getAsInt());
+        Map<String, JsonObject> world = interiorBlocks();
+        Set<String> wings = new HashSet<>();
+        for (JsonElement m : interior.getAsJsonArray("modules")) {
+            JsonObject module = m.getAsJsonObject();
+            if (!module.has("wingId")) continue;
+            assertTrue(wings.add(module.get("wingId").getAsString()), "two rooms for one wing");
+            JsonArray at = module.getAsJsonArray("at");
+            long banners = 0;
+            for (JsonElement b : json("Server/Prefabs/" + module.get("prefab").getAsString()).getAsJsonArray("blocks")) {
+                JsonObject block = b.getAsJsonObject();
+                boolean filler = block.has("filler") && block.get("filler").getAsInt() != 0;
+                if (!filler && "Aetherhaven_Museum_Banner_Furled".equals(block.get("name").getAsString())) banners++;
+            }
+            assertEquals(2, banners, module.get("wingId").getAsString() + ": a furled banner either side of the doorway at " + at);
+        }
+        assertEquals(new HashSet<>(WINGS), wings);
+        assertEquals(10, wings.size());
+        assertNotNull(world);
     }
 
     @Test
@@ -77,21 +127,18 @@ class MuseumGalleryLayoutTest {
         JsonArray dais = interior.getAsJsonArray("fossilDais");
         assertFalse(world.containsKey(key(dais)), "the dais top must be empty");
         assertTrue(world.containsKey(below(dais)), "the dais must be under its cell");
-        Set<String> wings = new HashSet<>();
-        for (JsonElement m : interior.getAsJsonArray("modules")) {
-            JsonObject module = m.getAsJsonObject();
-            if (module.has("wingId")) wings.add(module.get("wingId").getAsString());
-        }
-        assertEquals(Set.of("relics"), wings);
     }
 
     /**
-     * The interior stands in an empty world. Walking (and seeing) from the arrival cell through everything that is
-     * not a full cube must never leave the build, and must reach a cell beside every plinth, the door, the ledger
-     * and the crate. Pillars, beams, slabs, lanterns and museum fittings count as open, so a thin block set in a wall fails.
+     * The interior stands in an empty world. Seeing from the arrival cell through everything that is not a full cube
+     * must never leave the build (so every room is closed to the outside; pillars, beams, slabs, plants, lanterns and
+     * museum fittings count as open, so a thin block set in a wall fails). Walking from the arrival cell, two cells of
+     * free height over a floor, one step at a time, must reach a place to stand beside every display of every wing
+     * (so every doorway is open), and the door, the ledger and the crate. A display behind a rope line is reached
+     * from the far side of the rope.
      */
     @Test
-    void theInteriorIsSealedAndEveryFittingCanBeReachedFromTheArrivalCell() throws Exception {
+    void theInteriorIsSealedAndEveryDisplayCanBeWalkedToFromTheArrivalCell() throws Exception {
         JsonObject interior = json(INTERIOR + "interior.json");
         Map<String, JsonObject> world = interiorBlocks();
         int[] min = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
@@ -104,9 +151,12 @@ class MuseumGalleryLayoutTest {
             }
         }
         JsonArray arrival = interior.getAsJsonObject("arrival").getAsJsonArray("cell");
-        java.util.ArrayDeque<int[]> queue = new java.util.ArrayDeque<>();
+        int[] start = {arrival.get(0).getAsInt(), arrival.get(1).getAsInt(), arrival.get(2).getAsInt()};
+        assertEquals(FEET_Y, start[1]);
+        // seeing: the flood through everything that is not a full cube stays inside the build
+        ArrayDeque<int[]> queue = new ArrayDeque<>();
         Set<String> seen = new HashSet<>();
-        queue.add(new int[] {arrival.get(0).getAsInt(), arrival.get(1).getAsInt(), arrival.get(2).getAsInt()});
+        queue.add(start);
         seen.add(key(arrival));
         int[][] steps = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
         while (!queue.isEmpty()) {
@@ -122,30 +172,62 @@ class MuseumGalleryLayoutTest {
                 queue.add(n);
             }
         }
-        List<JsonArray> fittings = new ArrayList<>();
-        fittings.add(interior.getAsJsonArray("exitDoor"));
-        fittings.add(interior.getAsJsonArray("ledger"));
-        fittings.add(interior.getAsJsonArray("donationCrate"));
-        for (JsonElement e : json(INTERIOR + "slots_relics.json").getAsJsonArray("slots")) {
-            fittings.add(e.getAsJsonObject().getAsJsonArray("cell"));
-        }
-        for (JsonArray f : fittings) {
-            int x = f.get(0).getAsInt(), y = f.get(1).getAsInt(), z = f.get(2).getAsInt();
-            boolean standable = false;
+        // walking: floor level only, feet and head free, a full cube underfoot
+        Set<String> walked = new HashSet<>();
+        ArrayDeque<int[]> walk = new ArrayDeque<>();
+        walk.add(new int[] {start[0], start[2]});
+        walked.add(start[0] + "," + start[2]);
+        while (!walk.isEmpty()) {
+            int[] c = walk.poll();
             for (int[] s : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
-                String feet = (x + s[0]) + "," + y + "," + (z + s[1]);
-                String head = (x + s[0]) + "," + (y + 1) + "," + (z + s[1]);
-                standable |= seen.contains(feet) && !world.containsKey(feet) && !world.containsKey(head);
+                int x = c[0] + s[0], z = c[1] + s[1];
+                if (walked.contains(x + "," + z) || !standable(world, x, z)) continue;
+                walked.add(x + "," + z);
+                walk.add(new int[] {x, z});
             }
-            assertTrue(standable, "nowhere to stand beside " + key(f));
         }
+        Map<String, JsonArray> fittings = new HashMap<>();
+        fittings.put("exitDoor", interior.getAsJsonArray("exitDoor"));
+        fittings.put("ledger", interior.getAsJsonArray("ledger"));
+        fittings.put("donationCrate", interior.getAsJsonArray("donationCrate"));
+        for (String wingId : WINGS) {
+            int reached = 0;
+            for (JsonElement e : json(INTERIOR + "slots_" + wingId + ".json").getAsJsonArray("slots")) {
+                JsonObject slot = e.getAsJsonObject();
+                fittings.put(wingId + " " + slot.get("itemId").getAsString(), slot.getAsJsonArray("cell"));
+                reached++;
+            }
+            assertTrue(reached > 0, wingId + " has no slots");
+        }
+        for (Map.Entry<String, JsonArray> f : fittings.entrySet()) {
+            int x = f.getValue().get(0).getAsInt(), z = f.getValue().get(2).getAsInt();
+            boolean beside = false;
+            for (int[] s : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                beside |= walked.contains((x + s[0]) + "," + (z + s[1]));
+                // the Relics wing ropes off its centre row: standing at the rope, one cell further, still counts
+                JsonObject between = world.get((x + s[0]) + "," + FEET_Y + "," + (z + s[1]));
+                boolean rope = between != null && "Aetherhaven_Museum_Rope_Post".equals(between.get("name").getAsString());
+                beside |= rope && walked.contains((x + 2 * s[0]) + "," + (z + 2 * s[1]));
+            }
+            assertTrue(beside, "nowhere to stand beside " + f.getKey() + " at " + key(f.getValue()));
+        }
+    }
+
+    /** The cell behind a wall piece, by its yaw: a piece facing south (yaw 0) has its back to the north. */
+    private static final int[][] BACK = {{0, -1}, {-1, 0}, {0, 1}, {1, 0}};
+
+    private static boolean standable(Map<String, JsonObject> world, int x, int z) {
+        return !world.containsKey(x + "," + FEET_Y + "," + z) && !world.containsKey(x + "," + (FEET_Y + 1) + "," + z)
+            && fullCube(world.get(x + "," + (FEET_Y - 1) + "," + z));
     }
 
     private static boolean fullCube(JsonObject block) {
         if (block == null) return false;
         String name = block.get("name").getAsString();
-        boolean material = name.startsWith("Rock_") || name.startsWith("Wood_") || name.startsWith("Cloth_");
-        return material && !name.contains("Pillar") && !name.contains("_Beam") && !name.endsWith("_Half") && !name.contains("Stairs");
+        boolean material = name.startsWith("Rock_") || name.startsWith("Wood_") || name.startsWith("Cloth_") || name.equals("Soil_Clay_Brick");
+        boolean shaped = name.contains("Pillar") || name.contains("_Beam") || name.endsWith("_Half") || name.contains("Stairs")
+            || name.endsWith("_Large") || name.endsWith("_Medium") || name.endsWith("_Small");
+        return material && !shaped;
     }
 
     private static int[] parse(String cell) {

@@ -1,0 +1,53 @@
+{
+  "wingId": "trophies",
+  "slots": [
+    {
+      "itemId": "Aetherhaven_Trophy_Carnival",
+      "cell": [24, 2, -64],
+      "kind": "shelf",
+      "facing": "south"
+    },
+    {
+      "itemId": "Aetherhaven_Trophy_Hallows_Eve",
+      "cell": [21, 2, -64],
+      "kind": "shelf",
+      "facing": "south"
+    },
+    {
+      "itemId": "Aetherhaven_Trophy_Market",
+      "cell": [18, 2, -64],
+      "kind": "shelf",
+      "facing": "south"
+    },
+    {
+      "itemId": "Aetherhaven_Trophy_New_Life",
+      "cell": [15, 2, -64],
+      "kind": "shelf",
+      "facing": "south"
+    },
+    {
+      "itemId": "Aetherhaven_Trophy_Pig_Race",
+      "cell": [25, 2, -54],
+      "kind": "shelf",
+      "facing": "north"
+    },
+    {
+      "itemId": "Aetherhaven_Trophy_Snowball",
+      "cell": [22, 2, -54],
+      "kind": "shelf",
+      "facing": "north"
+    },
+    {
+      "itemId": "Aetherhaven_Trophy_Tree_Climbing",
+      "cell": [19, 2, -54],
+      "kind": "shelf",
+      "facing": "north"
+    },
+    {
+      "itemId": "Aetherhaven_Trophy_Wintertide",
+      "cell": [16, 2, -54],
+      "kind": "shelf",
+      "facing": "north"
+    }
+  ]
+}

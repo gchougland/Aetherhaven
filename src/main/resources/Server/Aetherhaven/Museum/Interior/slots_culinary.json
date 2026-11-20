@@ -1,0 +1,89 @@
+{
+  "wingId": "culinary",
+  "slots": [
+    {
+      "itemId": "Food_Bread",
+      "cell": [-7, 1, -63],
+      "kind": "case",
+      "facing": "south"
+    },
+    {
+      "itemId": "Food_Cheese",
+      "cell": [-4, 1, -63],
+      "kind": "case",
+      "facing": "south"
+    },
+    {
+      "itemId": "Food_Popcorn",
+      "cell": [-1, 1, -63],
+      "kind": "case",
+      "facing": "south"
+    },
+    {
+      "itemId": "Food_Vegetable_Cooked",
+      "cell": [2, 1, -63],
+      "kind": "plinth",
+      "facing": "south"
+    },
+    {
+      "itemId": "Food_Wildmeat_Cooked",
+      "cell": [2, 1, -55],
+      "kind": "plinth",
+      "facing": "north"
+    },
+    {
+      "itemId": "Food_Kebab_Meat",
+      "cell": [-9, 2, -61],
+      "kind": "wall",
+      "facing": "east"
+    },
+    {
+      "itemId": "Food_Kebab_Vegetable",
+      "cell": [-9, 2, -59],
+      "kind": "wall",
+      "facing": "east"
+    },
+    {
+      "itemId": "Food_Kebab_Mushroom",
+      "cell": [-9, 2, -57],
+      "kind": "wall",
+      "facing": "east"
+    },
+    {
+      "itemId": "Food_Salad_Berry",
+      "cell": [-7, 1, -55],
+      "kind": "case",
+      "facing": "north"
+    },
+    {
+      "itemId": "Food_Salad_Mushroom",
+      "cell": [-4, 1, -55],
+      "kind": "case",
+      "facing": "north"
+    },
+    {
+      "itemId": "Food_Salad_Caesar",
+      "cell": [-1, 1, -55],
+      "kind": "case",
+      "facing": "north"
+    },
+    {
+      "itemId": "Food_Pie_Apple",
+      "cell": [-5, 1, -59],
+      "kind": "plinth",
+      "facing": "east"
+    },
+    {
+      "itemId": "Food_Pie_Pumpkin",
+      "cell": [-3, 1, -59],
+      "kind": "plinth",
+      "facing": "east"
+    },
+    {
+      "itemId": "Food_Pie_Meat",
+      "cell": [-1, 1, -59],
+      "kind": "plinth",
+      "facing": "east"
+    }
+  ]
+}

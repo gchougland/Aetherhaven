@@ -1,0 +1,89 @@
+{
+  "wingId": "smithing",
+  "slots": [
+    {
+      "itemId": "Ingredient_Bar_Copper",
+      "cell": [22, 1, -24],
+      "kind": "case",
+      "facing": "south"
+    },
+    {
+      "itemId": "Tool_Pickaxe_Copper",
+      "cell": [24, 2, -25],
+      "kind": "wall",
+      "facing": "south"
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "cell": [18, 1, -24],
+      "kind": "case",
+      "facing": "south"
+    },
+    {
+      "itemId": "Tool_Pickaxe_Iron",
+      "cell": [20, 2, -25],
+      "kind": "wall",
+      "facing": "south"
+    },
+    {
+      "itemId": "Ingredient_Bar_Silver",
+      "cell": [23, 1, -20],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Ingredient_Bar_Gold",
+      "cell": [21, 1, -20],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Ingredient_Bar_Thorium",
+      "cell": [22, 1, -16],
+      "kind": "case",
+      "facing": "north"
+    },
+    {
+      "itemId": "Tool_Hatchet_Thorium",
+      "cell": [24, 2, -15],
+      "kind": "wall",
+      "facing": "north"
+    },
+    {
+      "itemId": "Ingredient_Bar_Cobalt",
+      "cell": [18, 1, -16],
+      "kind": "case",
+      "facing": "north"
+    },
+    {
+      "itemId": "Weapon_Sword_Cobalt",
+      "cell": [20, 2, -15],
+      "kind": "wall",
+      "facing": "north"
+    },
+    {
+      "itemId": "Ingredient_Bar_Adamantite",
+      "cell": [19, 1, -20],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Tool_Pickaxe_Adamantite",
+      "cell": [16, 2, -15],
+      "kind": "wall",
+      "facing": "north"
+    },
+    {
+      "itemId": "Ingredient_Bar_Mithril",
+      "cell": [17, 1, -20],
+      "kind": "case",
+      "facing": "west"
+    },
+    {
+      "itemId": "Tool_Pickaxe_Mithril",
+      "cell": [16, 2, -25],
+      "kind": "wall",
+      "facing": "south"
+    }
+  ]
+}
