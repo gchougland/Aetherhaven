@@ -252,12 +252,27 @@
           "next": "how_grow"
         },
         {
+          "text": "aetherhaven_curator.how.box",
+          "next": "how_box"
+        },
+        {
           "text": "aetherhaven_curator.how.back",
           "next": "how_back"
         },
         {
           "text": "aetherhaven_curator.back",
           "next": "main_hub"
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "how_box": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_curator.how.box.body",
+      "choices": [
+        {
+          "text": "aetherhaven_curator.back",
+          "next": "how"
         }
       ],
       "speechClip": "Talk"

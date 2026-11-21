@@ -170,6 +170,12 @@ public final class TownMuseum {
         return null;
     }
 
+    /** Every piece whose Wanted bounty a placing claimed, in claim order (m2-box6, for the checks). */
+    @Nonnull
+    public List<String> wantedClaimKeys() {
+        return wantedWeeks == null ? new ArrayList<>() : new ArrayList<>(wantedWeeks.keySet());
+    }
+
     /** Remembers the week a placing claimed this piece's bounty. */
     public void noteWantedClaim(@Nonnull String slotKey, long week) {
         if (wantedWeeks == null) {
@@ -188,6 +194,32 @@ public final class TownMuseum {
         }
         wantedPaid.add(slotKey);
         return true;
+    }
+
+    // ------------------------------------------------------------------ the Patrons' Box (m2-box6), null on older saves
+
+    /** Gold coins the patrons left in the box and nobody has collected yet. */
+    private Integer patronsCoins;
+    /** The last HOME world day the box was brought up to date; null until the box is first read (no back pay). */
+    private Long patronsDay;
+
+    /** Coins waiting in the Patrons' Box. */
+    public int patronsCoins() {
+        return patronsCoins == null ? 0 : Math.max(0, patronsCoins);
+    }
+
+    public void setPatronsCoins(int coins) {
+        patronsCoins = Math.max(0, coins);
+    }
+
+    /** The last home day the box was brought up to date, or null when it never was. */
+    @Nullable
+    public Long patronsDay() {
+        return patronsDay;
+    }
+
+    public void setPatronsDay(long day) {
+        patronsDay = day;
     }
 
     /** Who gave an exhibit and when. The day is a game epoch day, which is negative in year one. */

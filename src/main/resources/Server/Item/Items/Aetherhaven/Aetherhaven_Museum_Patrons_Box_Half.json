@@ -1,0 +1,56 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_box.items.Aetherhaven_Museum_Patrons_Box.name",
+    "Description": "aetherhaven_museum_box.items.Aetherhaven_Museum_Patrons_Box.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Patrons_Box.png",
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Patrons_Box_Half.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Museum/Patrons_Box_Half.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Aetherhaven_Museum_Patrons_Box",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Unbreakable"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#4f2f20",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenMuseumPatronsBoxUse"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_museum_box.hint.half"
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 16,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

@@ -25,6 +25,7 @@ You arrive in the rotunda, the round hall at the heart of the museum. Here you w
 - The **Collector's Ledger** on its lectern.
 - The **Directory Stand**, with a floor plan of every room.
 - The **Count Plaque**, which shows how much of the collection is on show.
+- The **Patrons' Box**, where visitors leave gold coins.
 - The great fossil on its dais. It grows as the collection grows.
 
 A line at the top of your screen shows how much of the museum is on show, and inside a room, how much of that room.
@@ -120,6 +121,10 @@ The rooms grow too. Tanks dress themselves as residents arrive, lamps come on as
 - Each reward is given once per town, and rewards also improve your friendship with the Curator.
 
 When a wing is complete its banners unfurl, and the town log records who completed it.
+
+## The Patrons' Box
+
+Visitors come to see your collection, and every morning they drop gold coins in the **Patrons' Box** beside the runner in the rotunda. The more pieces on show, the more they give, and every finished wing and every step of the Count adds a little more. You can see the box fill from across the room. Any member of the town can use it to take the coins. It holds about a week of gifts, so look in now and then. The Ledger shows how much the patrons give each day.
 
 ## Visitors
 

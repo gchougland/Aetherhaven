@@ -73,6 +73,12 @@ public final class MuseumInteriorLayout {
         return generated == null ? null : generated.plan().signature();
     }
 
+    /** m2-box6: the spine's origin in the interior world (the cells of spine.json are relative to it), or null for a fixed layout. */
+    @Nullable
+    public int[] origin() {
+        return generated == null ? null : generated.spine().origin().clone();
+    }
+
     /** The plan this layout was made from ({@code Plan.EMPTY} for a fixed layout). */
     @Nonnull
     public MuseumPlanGenerator.Plan plan() {

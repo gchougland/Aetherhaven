@@ -196,6 +196,35 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         return total;
     }
 
+    /**
+     * m2-box6: the fixture town's id. The week's Wanted piece follows the town id, and a Wanted piece the check places
+     * pays a bounty into the donor's pack. {@code AH_SLICE_WANTED=placed} picks a town whose Wanted piece is the first
+     * relic placed by hand, {@code other} one whose Wanted piece is none of the relics, unset any town at all.
+     */
+    private static UUID chooseTown(World home, List<Pick> slots, List<String> facts) {
+        String mode = System.getenv("AH_SLICE_WANTED");
+        if (mode == null || mode.isBlank() || slots.isEmpty()) {
+            return UUID.randomUUID();
+        }
+        long day = CompletableFuture.supplyAsync(
+            () -> com.hexvane.aetherhaven.reputation.VillagerReputationService.currentGameEpochDay(home.getEntityStore().getStore()), home).join();
+        Set<String> relics = new java.util.HashSet<>();
+        for (Pick pick : slots) {
+            relics.add(pick.key());
+        }
+        for (int tries = 0; tries < 20000; tries++) {
+            UUID id = UUID.randomUUID();
+            String wanted = MuseumWanted.pick(id, null, day);
+            boolean ok = "placed".equals(mode) ? slots.get(0).key().equals(wanted) : wanted != null && !relics.contains(wanted);
+            if (ok) {
+                facts.add("Asked for a town whose Wanted piece is " + ("placed".equals(mode) ? "the first relic placed by hand" : "no relic") + ": " + wanted + " (" + tries + " ids drawn).");
+                return id;
+            }
+        }
+        facts.add("No town id in 20000 gave the asked Wanted piece; a random one is used.");
+        return UUID.randomUUID();
+    }
+
     private static CompletableFuture<Void> headless(List<String> facts) {
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
         World home = Universe.get().getDefaultWorld();
@@ -205,7 +234,7 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         MuseumInteriorLayout layout = MuseumInteriorLayout.current();
         MuseumPlanGenerator.Plan plan = layout.plan();
         List<Pick> slots = picksOf(plan, "relics");
-        UUID townId = UUID.randomUUID();
+        UUID townId = chooseTown(home, slots, facts);
         UUID owner = UUID.randomUUID();
         SimpleItemContainer pack = new SimpleItemContainer((short) 54);
         SimpleItemContainer strangerPack = new SimpleItemContainer((short) 4);
@@ -219,6 +248,8 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         MuseumDonations.PackDonor racerB = new MuseumDonations.PackDonor(owner, "RacerB", racePackB);
         World[] interiorBox = new World[1];
         int[] rewardGold = new int[1];
+        int[] bounty = new int[1];
+        List<String> bountyKeys = new java.util.concurrent.CopyOnWriteArrayList<>();
         int[] total = new int[1];
         List<Pick> ways = new ArrayList<>();
         MuseumSeat[] spareItem = new MuseumSeat[2];
@@ -449,19 +480,32 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                             gold += paidSet && set.reward() != null ? set.reward().goldCoins() : 0;
                         }
                     }
-                    return gold;
+                    // m2-box6: the week's Wanted piece, when the donor placed it, paid its bounty into the same pack.
+                    // Read the claim from the record and the bounty from the settings, never assume none was paid.
+                    bounty[0] = 0;
+                    for (String key : museum.wantedClaimKeys()) {
+                        int colon = key.indexOf(':');
+                        TownMuseum.Donation donation = colon < 0 ? null : museum.donation(key.substring(0, colon), key.substring(colon + 1));
+                        if (donation != null && member.name().equals(donation.donor())) {
+                            bounty[0] += MuseumSettings.wantedBountyGold();
+                            bountyKeys.add(key);
+                        }
+                    }
+                    return gold + bounty[0];
                 }, home);
             })
             .thenCompose(gold -> {
                 String coin = com.hexvane.aetherhaven.economy.GoldCoinPayment.coinItemId();
                 int paid = member.count(coin);
                 int onShow = crateExpected.contains(coin) ? 1 : 0;
-                require(gold > 0 && paid == gold - onShow, "rewards", "the donor holds " + paid + " gold coins, the reward steps paid give " + gold + " and " + onShow + " coin went on show");
+                require(gold > 0 && paid == gold - onShow, "rewards", "the donor holds " + paid + " gold coins, the reward steps paid and the Wanted bounty "
+                    + bountyKeys + " give " + gold + " (bounty " + bounty[0] + ") and " + onShow + " coin went on show");
                 rewardGold[0] = gold;
                 return count(home, interiorBox[0], townId, total[0], "after the Prep Desk");
             })
             .thenCompose(line -> {
-                facts.add("The Prep Desk took everything carried that the Museum lacked (" + crateExpected.size() + " finds: " + crateExpected + "), each to its own seat, and left the spare copy; a stranger's use changed nothing; every reward step reached is marked paid once (" + rewardGold[0] + " gold in all). " + line);
+                facts.add("The Prep Desk took everything carried that the Museum lacked (" + crateExpected.size() + " finds: " + crateExpected + "), each to its own seat, and left the spare copy; a stranger's use changed nothing; every reward step reached is marked paid once (" + rewardGold[0] + " gold in all, of which "
+                    + bounty[0] + " the Wanted bounty for " + (bountyKeys.isEmpty() ? "no piece placed here" : bountyKeys) + "). " + line);
                 // Two members use the same empty mount at the same moment, each carrying the relic.
                 String contested = slots.get(7).itemId();
                 racePackA.addItemStack(new ItemStack(contested, 1));

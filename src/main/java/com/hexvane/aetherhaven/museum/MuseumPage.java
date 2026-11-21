@@ -127,6 +127,14 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
         b.set("#LedgerTitle.TextSpans", Message.translation(L + "title"));
         b.set("#WingsHead.TextSpans", Message.translation(L + "wings"));
         b.set("#LedgerHowTo.TextSpans", Message.translation(L + "howTo"));
+        // m2-box6: today's rate of the Patrons' Box and what waits in it, in one line.
+        int patronsDaily = MuseumPatronsBox.daily(museum);
+        b.set("#LedgerPatrons.Visible", true);
+        b.set("#PatronsCoin.ItemId", GoldCoinPayment.coinItemId());
+        b.set("#PatronsText.TextSpans", patronsDaily > 0
+            ? Message.translation("aetherhaven_museum_box.ledger").param("daily", Integer.toString(patronsDaily))
+                .param("coins", Integer.toString(museum == null ? 0 : museum.patronsCoins()))
+            : Message.translation("aetherhaven_museum_box.ledgerNone"));
         b.set("#RewardsTitle.TextSpans", Message.translation(L + "rewards"));
         drawLeftFoot(b, store, museum);
         b.clear("#Wings");

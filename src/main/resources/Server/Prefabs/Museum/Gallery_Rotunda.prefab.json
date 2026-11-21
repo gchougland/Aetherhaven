@@ -2492,6 +2492,12 @@
       "name": "Aetherhaven_Museum_Directory_Stand"
     },
     {
+      "x": 10,
+      "y": 1,
+      "z": 13,
+      "name": "Aetherhaven_Museum_Patrons_Box"
+    },
+    {
       "x": 17,
       "y": 1,
       "z": 13,

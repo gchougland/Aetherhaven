@@ -113,12 +113,14 @@ public final class MuseumBootstrap {
         MuseumPackRulesCheck.register(); // m2-fix-packs
         MuseumLettersCheck.register(); // m2-fix-letters
         MuseumPosesCheck.register(); // m2-poses: /ah test museumseats, museumposes, museumposesreload (the exhibit editor)
+        // m2-box6: the Patrons' Box (its Use interaction, its room task listener and /ah test museumbox).
+        MuseumPatronsBox.register(core);
     }
 
-    /** This feature's game-time listener, or null when it needs none. */
+    /** This feature's game-time listener: the Patrons' Box fills at each home world's dawn (m2-box6). */
     @Nullable
     public static GameTimeTickListener createGameTimeListener(@Nonnull AetherhavenPlugin core) {
-        return null;
+        return new MuseumPatronsBox.Dawn();
     }
 
     /** Runs on every asset catalog reload: server start, /ah reload and a pack registering. Load this feature's JSON here. */
@@ -130,5 +132,6 @@ public final class MuseumBootstrap {
         MuseumFixtures.reload(loader); // m2-setpieces: SetPieces/*.json, read before the plan that holds them
         MuseumPoses.reload(loader); // m2-poses: Poses/*.json (exhibit editor Level 2), after the kinds it checks, before the plan's seat loop
         MuseumPlanGenerator.reload(loader); // m2-plan
+        MuseumPatronsBoxTuning.reload(loader); // m2-box6: Patrons/*.json
     }
 }
