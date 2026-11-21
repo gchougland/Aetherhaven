@@ -100,7 +100,7 @@
   "pose": {
     "pitch": 0,
     "yaw": -90,
-    "roll": 0,
+    "roll": -10,
     "scale": 0
   },
   "poseByFamily": {

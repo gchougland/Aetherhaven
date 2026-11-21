@@ -43,13 +43,13 @@
   "poseByFamily": {
     "Battleaxe": {
       "pitch": 0,
-      "yaw": 0,
+      "yaw": 90,
       "roll": 0,
       "scale": 0
     },
     "Axe": {
       "pitch": 0,
-      "yaw": 180,
+      "yaw": 270,
       "roll": 0,
       "scale": 0
     }

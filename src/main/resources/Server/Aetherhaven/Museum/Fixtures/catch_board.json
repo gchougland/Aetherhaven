@@ -5,8 +5,8 @@
   "cells": [[0, 0, 0], [1, 0, 0], [2, 0, 0]],
   "show": "specimen",
   "fallbackShow": "item",
-  "seats": [{"point": [0.95, 0.35, -0.12]}],
+  "seats": [{"point": [0.8438, 0.4688, -0.0625]}],
   "fallbackSeats": [{"point": [1.0, 0.55, -0.2]}],
-  "pose": {"pitch": 0, "yaw": 270, "roll": 0, "scale": 0.48},
+  "pose": {"pitch": 15, "yaw": 270, "roll": -90, "scale": 0.45},
   "sound": "Aetherhaven_Museum_Place_Thump"
 }

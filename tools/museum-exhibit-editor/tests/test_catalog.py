@@ -70,7 +70,8 @@ class TestRealCatalog(unittest.TestCase):
         for k in ("room", "mount", "seat", "facing", "cell", "icon", "slot", "exhibit", "dump"):
             self.assertIn(k, e)
         whale = next(x for x in self.cat["exhibits"] if x["id"] == "core_angler_reef/whale#0")
-        self.assertEqual(whale["slot"]["scale"], 0.75)
+        # the hoist size lives in the kind pose / Poses entry (which the editor writes), not in the room's slot line
+        self.assertEqual(whale["slot"]["scale"], 0.0)
 
     def test_kind_entries(self):
         k = self.cat["kinds"]["sword_hanger"]

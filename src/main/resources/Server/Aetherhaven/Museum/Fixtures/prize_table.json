@@ -20,8 +20,8 @@
     {
       "point": [
         0.0,
-        1.0,
-        0.0
+        1.0938,
+        -0.0312
       ]
     },
     {
@@ -49,10 +49,10 @@
     }
   ],
   "pose": {
-    "pitch": 0,
-    "yaw": 0,
-    "roll": 0,
-    "scale": 0
+    "pitch": 15,
+    "yaw": 105,
+    "roll": -60,
+    "scale": 1.55
   },
   "accepts": [
     "Aetherhaven_Trophy_*"

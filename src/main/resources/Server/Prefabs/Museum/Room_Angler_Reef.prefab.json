@@ -2152,7 +2152,7 @@
       "x": 7,
       "y": 2,
       "z": 4,
-      "name": "Deco_Iron_Chains_Vertical"
+      "name": "Deco_Iron_Chain_Small"
     },
     {
       "x": 8,
@@ -2252,7 +2252,7 @@
       "x": 7,
       "y": 2,
       "z": 8,
-      "name": "Deco_Iron_Chains_Vertical"
+      "name": "Deco_Iron_Chain_Small"
     },
     {
       "x": 8,
@@ -2789,7 +2789,7 @@
       "x": 7,
       "y": 3,
       "z": 4,
-      "name": "Deco_Iron_Chains_Vertical"
+      "name": "Deco_Iron_Chain_Small"
     },
     {
       "x": 8,
@@ -2891,7 +2891,7 @@
       "x": 7,
       "y": 3,
       "z": 8,
-      "name": "Deco_Iron_Chains_Vertical"
+      "name": "Deco_Iron_Chain_Small"
     },
     {
       "x": 8,
@@ -3425,7 +3425,7 @@
       "x": 7,
       "y": 4,
       "z": 4,
-      "name": "Deco_Iron_Chains_Vertical"
+      "name": "Deco_Iron_Chain_Small"
     },
     {
       "x": 8,
@@ -3656,7 +3656,7 @@
       "x": 7,
       "y": 4,
       "z": 8,
-      "name": "Deco_Iron_Chains_Vertical"
+      "name": "Deco_Iron_Chain_Small"
     },
     {
       "x": 8,
@@ -4286,10 +4286,24 @@
       "name": "Rock_Basalt_Brick"
     },
     {
+      "x": 5,
+      "y": 5,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Sling_Chain",
+      "rotation": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Sling_Chain",
+      "rotation": 3
+    },
+    {
       "x": 7,
       "y": 5,
       "z": 4,
-      "name": "Deco_Iron_Chains_Vertical"
+      "name": "Deco_Iron_Chain_Small"
     },
     {
       "x": 8,
@@ -4429,6 +4443,20 @@
       "name": "Rock_Basalt_Brick"
     },
     {
+      "x": 5,
+      "y": 5,
+      "z": 7,
+      "name": "Aetherhaven_Museum_Sling_Chain",
+      "rotation": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 7,
+      "name": "Aetherhaven_Museum_Sling_Chain",
+      "rotation": 3
+    },
+    {
       "x": 8,
       "y": 5,
       "z": 7,
@@ -4472,10 +4500,24 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
+      "x": 5,
+      "y": 5,
+      "z": 8,
+      "name": "Aetherhaven_Museum_Sling_Chain",
+      "rotation": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 8,
+      "name": "Aetherhaven_Museum_Sling_Chain",
+      "rotation": 3
+    },
+    {
       "x": 7,
       "y": 5,
       "z": 8,
-      "name": "Deco_Iron_Chains_Vertical"
+      "name": "Deco_Iron_Chain_Small"
     },
     {
       "x": 8,
@@ -4501,6 +4543,20 @@
       "y": 5,
       "z": 9,
       "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Sling_Chain",
+      "rotation": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Sling_Chain",
+      "rotation": 3
     },
     {
       "x": 8,
@@ -4964,18 +5020,6 @@
       "rotation": 4
     },
     {
-      "x": 5,
-      "y": 6,
-      "z": 3,
-      "name": "Deco_Iron_Chains"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 3,
-      "name": "Deco_Iron_Chains"
-    },
-    {
       "x": 7,
       "y": 6,
       "z": 3,
@@ -5011,8 +5055,7 @@
       "x": 4,
       "y": 6,
       "z": 4,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Metal_Iron_Decorative"
     },
     {
       "x": 7,
@@ -5091,18 +5134,6 @@
       "rotation": 4
     },
     {
-      "x": 5,
-      "y": 6,
-      "z": 6,
-      "name": "Deco_Iron_Chains"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 6,
-      "name": "Deco_Iron_Chains"
-    },
-    {
       "x": 7,
       "y": 6,
       "z": 6,
@@ -5138,15 +5169,13 @@
       "x": 4,
       "y": 6,
       "z": 7,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Metal_Iron_Decorative"
     },
     {
       "x": 7,
       "y": 6,
       "z": 7,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Metal_Iron_Decorative"
     },
     {
       "x": 8,
@@ -5177,20 +5206,7 @@
       "x": 4,
       "y": 6,
       "z": 8,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 8,
-      "name": "Deco_Iron_Chains"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 8,
-      "name": "Deco_Iron_Chains"
+      "name": "Metal_Iron_Decorative"
     },
     {
       "x": 7,
@@ -5227,27 +5243,13 @@
       "x": 4,
       "y": 6,
       "z": 9,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 9,
-      "name": "Deco_Iron_Chains"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 9,
-      "name": "Deco_Iron_Chains"
+      "name": "Metal_Iron_Decorative"
     },
     {
       "x": 7,
       "y": 6,
       "z": 9,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Metal_Iron_Decorative"
     },
     {
       "x": 8,

@@ -27,7 +27,8 @@ class TestRoomPrefab(unittest.TestCase):
         at = {(b["x"], b["y"], b["z"]): b for b in got["blocks"]}
         self.assertEqual(at[(7, 1, 4)]["name"], "Aetherhaven_Museum_Hoist_Winch")
         self.assertEqual(at[(7, 1, 4)]["rotation"], 3)
-        self.assertEqual(at[(7, 2, 4)]["name"], "Deco_Iron_Chains_Vertical")
+        self.assertEqual(at[(7, 2, 4)]["name"], "Deco_Iron_Chain_Small")
+        self.assertEqual(at[(5, 5, 4)]["name"], "Aetherhaven_Museum_Sling_Chain")
         self.assertTrue(any(b.get("filler") for b in got["blocks"]))
         self.assertEqual(got["fluids"], [])
         self.assertIn("Aetherhaven_Museum_Hoist_Winch", got["defs"])

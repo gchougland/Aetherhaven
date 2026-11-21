@@ -142,8 +142,23 @@ class MuseumPosesTest {
     }
 
     @Test
-    void theModShipsNoPosesFile() {
-        assertNull(getClass().getClassLoader().getResource("Server/Aetherhaven/Museum/Poses/core.json"),
-            "the editor creates core.json on its first save; the mod ships none");
+    void theShippedPosesFileReadsWithNoRefusal() throws Exception {
+        // the editor wrote core.json (its "This item" saves); every line must read under the loader's own rules
+        URL url = getClass().getClassLoader().getResource("Server/Aetherhaven/Museum/Poses/core.json");
+        assertNotNull(url, "the mod ships the editor's Poses file");
+        MuseumPoses.Reading r = new MuseumPoses.Reading(kind -> true, (kind, item) -> true);
+        try (var in = new java.io.InputStreamReader(url.openStream(), StandardCharsets.UTF_8)) {
+            r.read(in, "core.json", true);
+        }
+        MuseumPoses.Table t = r.table();
+        assertEquals(List.of(), t.refusals());
+        // the hoist animals are sized and seated in their slings here, where the editor can change them
+        MuseumPoses.Entry whale = t.entries().get(MuseumPoses.key("hoist_winch", "Fish_Whale_Humpback_Item"));
+        assertNotNull(whale);
+        assertEquals(0.67, whale.scale(), 1e-9);
+        assertEquals(15, whale.pitch(), 1e-9);
+        assertEquals(90, whale.yaw(), 1e-9);
+        assertEquals(-90, whale.roll(), 1e-9);
+        assertNotNull(t.entries().get(MuseumPoses.key("hoist_winch", "Fish_Shark_Hammerhead_Item")));
     }
 }

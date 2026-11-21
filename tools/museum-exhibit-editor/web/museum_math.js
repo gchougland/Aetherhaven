@@ -417,7 +417,8 @@ export function seatOutside(kind) {
  * the camera and the exhibit with a clip plane that follows the camera; see roomctx.js.)
  * o.hang (a kind whose seat hangs away from it, the Hoist Winch): blocks of the rig the exhibit hangs from are marked
  * `support`, so the cutaway never takes them: cells whose centre lies over the seats and the kind's cells (2 blocks
- * round them, seen from above, but not behind the kind's cells) and from 0.75 to 2 blocks above the highest seat.
+ * round them, seen from above, but not behind the kind's cells) and from 0.75 to 2 blocks above the highest seat, plus
+ * chain blocks over that plan from 1.5 blocks below the highest seat up (the slings that cradle the exhibit).
  * Returns {blocks:[{block, cellF, support, ...blockToFixture}], fluids:[...], box, supportBox, skipped:{filler, own}}.
  */
 export function contextBlocks(prefab, o) {
@@ -439,7 +440,12 @@ export function contextBlocks(prefab, o) {
     supportBox = { min: [Math.min(...sp.map(p => p[0])) - 2, top + 0.75, back],
                    max: [Math.max(...sp.map(p => p[0])) + 2, top + 2, Math.max(...sp.map(p => p[2])) + 2] };
   }
-  const inSupport = c => !!supportBox && [0, 1, 2].every(i => c[i] >= supportBox.min[i] - 1e-9 && c[i] <= supportBox.max[i] + 1e-9);
+  const inBox = c => !!supportBox && [0, 1, 2].every(i => c[i] >= supportBox.min[i] - 1e-9 && c[i] <= supportBox.max[i] + 1e-9);
+  // chain slings hang below the rig layer, round the exhibit: a chain block over the same plan, down to 1.5 blocks
+  // under the highest seat, is rig too
+  const slingBox = supportBox && { min: [supportBox.min[0], supportBox.min[1] - 2.25, supportBox.min[2]], max: supportBox.max };
+  const inSupport = (c, name) => inBox(c) || (!!slingBox && /Chain|Sling/i.test(name || '')
+    && [0, 1, 2].every(i => c[i] >= slingBox.min[i] - 1e-9 && c[i] <= slingBox.max[i] + 1e-9));
   const blocks = [];
   for (const b of prefab && Array.isArray(prefab.blocks) ? prefab.blocks : []) {
     if (!b || typeof b.name !== 'string') continue;
@@ -448,7 +454,7 @@ export function contextBlocks(prefab, o) {
     if (b.filler) { skipped.filler++; continue; }
     const fc = [Math.round(c[0]), Math.round(c[1] - 0.5), Math.round(c[2])];
     if (own.has(fc.join(','))) { skipped.own++; continue; }
-    blocks.push({ block: b, cellF: fc, support: inSupport(c), ...blockToFixture(b, o.cell, o.facing) });
+    blocks.push({ block: b, cellF: fc, support: inSupport(c, b.name), ...blockToFixture(b, o.cell, o.facing) });
   }
   const fluids = [];
   for (const f of prefab && Array.isArray(prefab.fluids) ? prefab.fluids : []) {
