@@ -1184,6 +1184,40 @@ public final class MuseumPlanGenerator {
         };
     }
 
+    /** m2-hall7: the box of a spine prefab's real blocks pasted unturned at {@code o}, or {@code fallback} when unread. */
+    @Nonnull
+    static int[] cellBox(@Nullable Prefabs prefabs, @Nonnull String prefab, @Nonnull int[] o, @Nonnull int[] fallback) {
+        List<PrefabCell> cells = prefabs == null ? null : prefabs.cells(prefab);
+        if (cells == null || cells.isEmpty()) {
+            return fallback;
+        }
+        int[] box = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
+        for (PrefabCell cell : cells) {
+            if (cell.block().isEmpty() && !cell.fluid()) {
+                continue;
+            }
+            int[] at = {o[0] + cell.x(), o[1] + cell.y(), o[2] + cell.z()};
+            for (int i = 0; i < 3; i++) {
+                box[i] = Math.min(box[i], at[i]);
+                box[i + 3] = Math.max(box[i + 3], at[i]);
+            }
+        }
+        return box[0] == Integer.MAX_VALUE ? fallback : box;
+    }
+
+    /** m2-hall7: how many cells tall a spine prefab is (from y 0), or {@code fallback} when it is not read. */
+    static int cellHeight(@Nullable Prefabs prefabs, @Nonnull String prefab, int fallback) {
+        List<PrefabCell> cells = prefabs == null ? null : prefabs.cells(prefab);
+        if (cells == null || cells.isEmpty()) {
+            return fallback;
+        }
+        int top = 0;
+        for (PrefabCell cell : cells) {
+            top = Math.max(top, cell.y());
+        }
+        return top + 1;
+    }
+
     /** The tight box of a prefab of this size pasted at {@code anchor} with {@code rotation}: {minX, minY, minZ, maxX, maxY, maxZ}. */
     @Nonnull
     static int[] boxOf(int anchorX, int anchorY, int anchorZ, int rotation, int sizeX, int sizeY, int sizeZ) {
@@ -1386,7 +1420,12 @@ public final class MuseumPlanGenerator {
         List<Placed> placed = new ArrayList<>();
         List<String> lines = new ArrayList<>();
         modules.add(new MuseumInteriorLayout.Module(ROTUNDA, spine.isHub() ? spine.hub() : spine.rotunda(), o[0], o[1], o[2], null, 0));
-        int[] rotundaBox = {o[0], o[1], o[2], o[0] + spine.pivot(), o[1] + 9, o[2] + spine.pivot() + 1};
+        // m2-hall7: the central hall's box is its prefab's own cells (it is 26 across and 25 high, with a pocket behind
+        // the Door); the old fixed size (pivot square, 10 high) is only the fallback when no prefab is read.
+        int[] rotundaBox = cellBox(prefabs, spine.isHub() ? spine.hub() : spine.rotunda(), o,
+            new int[] {o[0], o[1], o[2], o[0] + spine.pivot(), o[1] + 9, o[2] + spine.pivot() + 1});
+        int hallTall = cellHeight(prefabs, spine.bay(), 10);
+        int endTall = cellHeight(prefabs, spine.end(), 10);
         // The spine pieces as pasted, for set pieces that name "rotunda", "hall" or "end" (m2-glue).
         List<Room> spinePieces = new ArrayList<>();
         spinePieces.add(new Room(ROTUNDA, "*", "", null, 0, "", spine.isHub() ? spine.hub() : spine.rotunda(), 0, true, 0, o[0], o[1], o[2], rotundaBox, null, List.of()));
@@ -1475,9 +1514,9 @@ public final class MuseumPlanGenerator {
             int hallWide = spine.hallMaxX() - spine.hallMinX() + 1;
             int[] first = aboutPivot(q, spine.pivot(), spine.hallMinX(), -spine.bayLength());
             Room hallPiece = new Room(HALL + ":" + arm.id(), "*", "", null, 0, arm.id(), spine.bay(), 1, true, q, o[0] + first[0], o[1], o[2] + first[1],
-                boxOf(o[0] + first[0], o[1], o[2] + first[1], q, hallWide, 10, spine.bayLength()), null, List.of());
+                boxOf(o[0] + first[0], o[1], o[2] + first[1], q, hallWide, hallTall, spine.bayLength()), null, List.of());
             Room endPiece = new Room(END + ":" + arm.id(), "*", "", null, 0, arm.id(), spine.end(), bays, true, q, o[0] + end[0], o[1], o[2] + end[1],
-                boxOf(o[0] + end[0], o[1], o[2] + end[1], q, hallWide, 10, 1), null, List.of());
+                boxOf(o[0] + end[0], o[1], o[2] + end[1], q, hallWide, endTall, 1), null, List.of());
             if (spine.isHub()) {
                 spinePieces.add(hallPiece);
                 spinePieces.add(endPiece);

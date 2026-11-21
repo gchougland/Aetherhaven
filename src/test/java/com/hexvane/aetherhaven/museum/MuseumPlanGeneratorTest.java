@@ -235,11 +235,11 @@ class MuseumPlanGeneratorTest {
                 bayTurns.add(module.rotation());
             }
             if (module.id().equals("hall_life_bay_1")) {
-                // The north arm's first bay (anchor 5, -13) a quarter turn about the rotunda's centre.
-                assertEquals(List.of(-13, 12, 1), List.of(module.x(), module.z(), module.rotation()));
+                // The north arm's first bay (anchor 7, -13) a quarter turn about the central hall's pivot (25): (z, 25 - x).
+                assertEquals(List.of(-13, 18, 1), List.of(module.x(), module.z(), module.rotation()));
             }
             if (module.id().equals("hall_town_bay_1")) {
-                assertEquals(List.of(30, 5, 3), List.of(module.x(), module.z(), module.rotation()));
+                assertEquals(List.of(38, 7, 3), List.of(module.x(), module.z(), module.rotation()));
             }
         }
         assertEquals(Set.of(0, 1, 3), bayTurns);

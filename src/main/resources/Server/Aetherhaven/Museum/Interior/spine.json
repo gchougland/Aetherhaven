@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "layoutVersion": 5,
+  "layoutVersion": 6,
   "template": "Aetherhaven_Museum",
   "origin": [
     0,
@@ -15,9 +15,9 @@
   "plug": "Museum/Gallery_Hall_Plug.prefab.json",
   "bayLength": 13,
   "bayDoor": 6,
-  "hallMinX": 5,
-  "hallMaxX": 12,
-  "pivot": 17,
+  "hallMinX": 7,
+  "hallMaxX": 18,
+  "pivot": 25,
   "maxBaysPerArm": 6,
   "overflowCopies": 1,
   "arms": [
@@ -39,30 +39,30 @@
   ],
   "arrival": {
     "cell": [
-      8,
+      12,
       1,
-      15
+      23
     ],
     "yawDegrees": 0
   },
   "exitDoor": [
-    8,
+    12,
     1,
-    17
+    25
   ],
   "ledger": [
-    11,
+    9,
     1,
-    16
+    24
   ],
   "donationCrate": [
-    6,
+    17,
     1,
-    16
+    24
   ],
   "fossilDais": [
-    8,
+    12,
     2,
-    8
+    12
   ]
 }

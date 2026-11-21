@@ -18,7 +18,7 @@ To leave, use the Museum Door in the rotunda. You come back out right where you 
 
 ## The rotunda
 
-You arrive in the rotunda, the round hall at the heart of the museum. Here you will find:
+You arrive in the rotunda, the great domed hall at the heart of the museum. Here you will find:
 
 - The Museum Door back to town.
 - The **Prep Desk**, for a whole pack of finds at once.
@@ -30,7 +30,7 @@ You arrive in the rotunda, the round hall at the heart of the museum. Here you w
 
 A line at the top of your screen shows how much of the museum is on show, and inside a room, how much of that room.
 
-Three halls lead from the rotunda. The Directory marks them Life, Arms and Town.
+Three halls lead from the rotunda, each through a great archway with the emblems of its rooms above it. The Directory marks them Life, Arms and Town.
 
 ## Life rooms
 

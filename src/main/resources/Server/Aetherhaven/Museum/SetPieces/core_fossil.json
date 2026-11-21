@@ -4,7 +4,7 @@
   "room": "rotunda",
   "sticky": true,
   "when": { "museumFraction": [0.0, 0.08, 0.35, 0.65, 1.0] },
-  "cell": [8, 2, 8],
+  "cell": [12, 2, 12],
   "blocks": [
     "Aetherhaven_Museum_Fossil_Stage_1",
     "Aetherhaven_Museum_Fossil_Stage_2",

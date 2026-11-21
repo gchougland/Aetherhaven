@@ -785,7 +785,16 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
                         }
                     }
                     require(rotunda != null, "layout", "no rotunda module");
-                    require(rotunda.x() + 8 == s.dais[0] && rotunda.y() + 2 == s.dais[1] && rotunda.z() + 8 == s.dais[2], "layout", "core_fossil's cell 8 2 8 of the rotunda is not the dais");
+                    // m2-hall7: the cell comes from core_fossil itself (it moved with the new central hall), not a number here.
+                    int[] fossilCell = null;
+                    for (MuseumFixturePolicy.ReadPiece read : MuseumFixtures.readPieces()) {
+                        if ("core_fossil".equals(read.piece().id())) {
+                            fossilCell = read.piece().cell();
+                        }
+                    }
+                    require(fossilCell != null, "layout", "no core_fossil set piece with a cell");
+                    require(rotunda.x() + fossilCell[0] == s.dais[0] && rotunda.y() + fossilCell[1] == s.dais[1] && rotunda.z() + fossilCell[2] == s.dais[2], "layout",
+                        "core_fossil's cell " + fossilCell[0] + " " + fossilCell[1] + " " + fossilCell[2] + " of the rotunda is not the dais");
                     int ox = rotunda.x() - 60;
                     int oy = rotunda.y();
                     int oz = rotunda.z();

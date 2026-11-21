@@ -5,16 +5,16 @@
   "sticky": true,
   "when": {
     "museumFraction": [
-      1.0
+      1
     ]
   },
   "writes": [
     [
       [
-        9,
-        7,
-        9,
-        "Furniture_Tavern_Chandelier"
+        12,
+        13,
+        12,
+        "Furniture_Temple_Wind_Chandelier"
       ]
     ]
   ]

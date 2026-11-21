@@ -47,7 +47,7 @@ public record MuseumPatronsBoxTuning(
     public record State(@Nonnull String block, double atFraction) {}
 
     /** The numbers when no file can be read (the same as the core file). */
-    public static final MuseumPatronsBoxTuning DEFAULT = new MuseumPatronsBoxTuning(new int[] {10, 1, 13}, 1, 0.05, 1, 1,
+    public static final MuseumPatronsBoxTuning DEFAULT = new MuseumPatronsBoxTuning(new int[] {16, 1, 21}, 1, 0.05, 1, 1,
         new double[] {0.08, 0.2, 0.35, 0.5, 0.65, 1.0}, 7, 10, List.of(
             new State("Aetherhaven_Museum_Patrons_Box", 0), new State("Aetherhaven_Museum_Patrons_Box_Few", 0),
             new State("Aetherhaven_Museum_Patrons_Box_Half", 0.34), new State("Aetherhaven_Museum_Patrons_Box_Brimming", 0.67)),

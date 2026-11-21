@@ -1,1 +1,63 @@
-{"version": 8, "blockIdVersion": 11, "anchorX": 0, "anchorY": 0, "anchorZ": 0, "blocks": [{"x": 0, "y": 1, "z": 0, "name": "Rock_Marble_Brick_Smooth"}, {"x": 0, "y": 1, "z": 1, "name": "Rock_Marble_Brick_Smooth"}, {"x": 0, "y": 1, "z": 2, "name": "Rock_Marble_Brick_Smooth"}, {"x": 0, "y": 2, "z": 0, "name": "Rock_Marble_Brick_Smooth"}, {"x": 0, "y": 2, "z": 1, "name": "Rock_Marble_Brick_Smooth"}, {"x": 0, "y": 2, "z": 2, "name": "Rock_Marble_Brick_Smooth"}, {"x": 0, "y": 3, "z": 0, "name": "Rock_Marble_Brick_Smooth"}, {"x": 0, "y": 3, "z": 1, "name": "Rock_Marble_Brick_Smooth"}, {"x": 0, "y": 3, "z": 2, "name": "Rock_Marble_Brick_Smooth"}]}
+{
+  "version": 8,
+  "blockIdVersion": 11,
+  "anchorX": 0,
+  "anchorY": 0,
+  "anchorZ": 0,
+  "blocks": [
+    {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 1,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 2,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 1,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 2,
+      "name": "Wood_Darkwood_Decorative"
+    }
+  ]
+}

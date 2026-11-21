@@ -2,7 +2,7 @@
   "schema": 1,
   "priority": 0,
   "comment": "The Patrons' Box in the rotunda. Once a home-world day the patrons leave coins: base (with at least one piece on show) + perExhibit for every piece on show + perCompletedWing + perCountStep for every countSteps fraction reached, rounded down. The box holds capDays days at today's rate (never less than capMinimum). A pack adjusts any of these by shipping its own file in this folder with a higher priority: the fields it names replace these, the rest stay.",
-  "cell": [10, 1, 13],
+  "cell": [16, 1, 21],
   "base": 1,
   "perExhibit": 0.05,
   "perCompletedWing": 1,
