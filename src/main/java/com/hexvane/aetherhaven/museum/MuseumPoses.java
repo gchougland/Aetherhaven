@@ -39,6 +39,10 @@ import javax.annotation.Nullable;
  *       a known kind or exhibit item, or with a wrong type is refused with ONE named log line ({@link #refusals()}).</li>
  *   <li>Order: this mod's files sorted by name, then each pack's (sorted); the FIRST entry for a (kind, itemId) wins. A
  *       later one is skipped with a line, except the second sight of this mod's own file (the jar is also a pack).</li>
+ *   <li>m2-scale: a live creature reads only the {@code scale} of its entry (0: the fit of today). A habitat resident's
+ *       entry is keyed by its habitat's Keeper's Hatch or Release Gate kind ({@code ShowHabitat.kindOf}), a caged
+ *       creature's by its tank's kind. Their {@code offset} and angles are read and checked like any other but not
+ *       used: the game places and turns living things itself.</li>
  *   <li>No folder, no file: nothing is posed and nothing is logged. This mod ships no Poses file; the editor creates
  *       {@code core.json} on its first save.</li>
  * </ul>

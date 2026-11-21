@@ -76,8 +76,10 @@ Exact, read from the files and the server's code:
   levels; an item-way piece can be moved and scaled at Kind, and turned and tilted per item ("This item"); a figure
   is moved (at Kind through its first seat's point, or per item) and turned per item only, never tilted or scaled; a
   block (a flower in a planter bed, an ore, a crystal) has no handle at Kind, but per item it can be moved, turned,
-  tilted and scaled, and is then shown as a model instead of a real block; stages and habitat residents have no
-  handle. Wherever a handle is missing, a line beside it says why;
+  tilted and scaled, and is then shown as a model instead of a real block; a habitat resident (a fish in its tank, a
+  critter in its pen) has only a size, set per item ("This item", the scale handle or the Scale field; saved in
+  `Poses/core.json` under its habitat's Keeper's Hatch or Release Gate), never moved or turned, because the game
+  places it and it swims or walks; stages have no handle. Wherever a handle is missing, a line beside it says why;
 - what a stage shows: the fixture's state block for the number of exhibits on it (the Series Shelf's spines), or
   for the item given (the Hide Frame's hide), as the server's rule picks it, with every exhibit of the mount placed;
 - the order in which the numbers are combined (room file, per-item pose, exhibit, family pose, kind pose), checked
@@ -95,8 +97,10 @@ Inferred, and labelled in the editor:
   stands inside shows. Whether the game blends it the same way was not checked in the client.
 - Armour on a figure hangs on the figure's rig by the armour model's own node names; the client's armour path was
   not read.
-- Habitat residents are drawn at their home point (or the middle of the first box's floor) and fitted to the box;
-  in game they swim or walk, and the planner may seat them elsewhere in the box.
+- Habitat residents are drawn at their home point (or the middle of the first box's floor, spread along it when
+  several share it) at their set size, else fitted to the box; every resident of the habitat is drawn, the selected
+  one in full. In game they swim or walk, and the planner may seat them elsewhere in the box. An unset size is the
+  game's fit rule worked out from the model's hitbox (a model without one is fitted by its mesh, approximate).
 
 Compare these four in game first (type the name in the search box):
 

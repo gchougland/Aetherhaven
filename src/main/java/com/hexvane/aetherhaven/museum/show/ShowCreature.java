@@ -85,7 +85,28 @@ public final class ShowCreature implements MuseumShow {
             && found.y() <= seat.y() + NEAR_UP;
     }
 
-    private record Matching(Map<String, ShowHabitat.Found> kept, List<ShowHabitat.Found> twins, List<MuseumSeat> missing) {}
+    /** m2-scale: {@code stale} is a missing seat's creature at another size, removed once its replacement stands. */
+    private record Matching(Map<String, ShowHabitat.Found> kept, List<ShowHabitat.Found> twins, List<MuseumSeat> missing,
+                            Map<String, ShowHabitat.Found> stale) {}
+
+    /**
+     * m2-scale: the Level 2 scale for a caged creature, keyed by its mount's kind and the exhibit's item id, or 0 when
+     * no entry sets one. Only the scale is used; the offset and angles are not.
+     */
+    public static double entryScale(@Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
+        com.hexvane.aetherhaven.museum.MuseumMount mount = seat.mountId() == null ? null : plan.mount(seat.roomId(), seat.mountId());
+        com.hexvane.aetherhaven.museum.MuseumPoses.Entry entry = mount == null ? null : com.hexvane.aetherhaven.museum.MuseumPoses.entry(mount.kind(), seat.itemId());
+        return entry == null ? 0 : entry.scale();
+    }
+
+    /** m2-scale, the ONE size rule of a caged creature: the room slot's scale, else the Level 2 entry's, else the tank fit. */
+    public static float scaleFor(@Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat, @Nonnull ModelAsset asset) {
+        if (seat.scale() > 0) {
+            return (float) seat.scale();
+        }
+        double entry = entryScale(plan, seat);
+        return entry > 0 ? (float) entry : tankScale(asset);
+    }
 
     @Nonnull
     private static Matching match(@Nonnull Context context, @Nonnull List<ShowHabitat.Found> all) {
@@ -93,10 +114,13 @@ public final class ShowCreature implements MuseumShow {
         Map<String, ShowHabitat.Found> kept = new LinkedHashMap<>();
         List<ShowHabitat.Found> twins = new ArrayList<>();
         List<MuseumSeat> missing = new ArrayList<>();
+        Map<String, ShowHabitat.Found> stale = new LinkedHashMap<>();
         Set<Ref<EntityStore>> claimed = Collections.newSetFromMap(new IdentityHashMap<>());
         List<MuseumSeat> live = new ArrayList<>();
         List<String> liveRoles = new ArrayList<>();
-        // Pass 1: one creature per seat; pass 2: what is left of a live seat's role near it is a twin (review fix).
+        List<String> missingRoles = new ArrayList<>();
+        // Pass 1: one creature per seat at its size; 1b: a missing seat's creature at another size is its stale one;
+        // pass 2: what is left of a live seat's role near it is a twin (review fix).
         for (MuseumSeat seat : context.plan().seats()) {
             if (!MuseumShows.CREATURE.equals(seat.show()) || !context.shown(seat) || over.contains(seat.key())) {
                 continue;
@@ -107,9 +131,10 @@ public final class ShowCreature implements MuseumShow {
             }
             live.add(seat);
             liveRoles.add(role);
+            float wanted = scaleFor(context.plan(), seat, ModelAsset.getAssetMap().getAsset(modelOf(role)));
             ShowHabitat.Found first = null;
             for (ShowHabitat.Found found : all) {
-                if (found.role().equals(role) && !claimed.contains(found.ref()) && near(seat, found)) {
+                if (found.role().equals(role) && !claimed.contains(found.ref()) && ShowHabitat.sized(found, wanted) && near(seat, found)) {
                     first = found;
                     break;
                 }
@@ -119,6 +144,16 @@ public final class ShowCreature implements MuseumShow {
                 kept.put(seat.key(), first);
             } else {
                 missing.add(seat);
+                missingRoles.add(role);
+            }
+        }
+        for (int i = 0; i < missing.size(); i++) {
+            for (ShowHabitat.Found found : all) {
+                if (found.role().equals(missingRoles.get(i)) && !claimed.contains(found.ref()) && near(missing.get(i), found)) {
+                    claimed.add(found.ref());
+                    stale.put(missing.get(i).key(), found);
+                    break;
+                }
             }
         }
         for (int i = 0; i < live.size(); i++) {
@@ -129,7 +164,7 @@ public final class ShowCreature implements MuseumShow {
                 }
             }
         }
-        return new Matching(kept, twins, missing);
+        return new Matching(kept, twins, missing, stale);
     }
 
     /** Whether a caged role and the model it shows are both loaded here (a null model is never looked up). */
@@ -155,14 +190,14 @@ public final class ShowCreature implements MuseumShow {
     }
 
     @Nullable
-    private static Ref<EntityStore> spawn(@Nonnull World world, @Nonnull MuseumSeat seat) {
+    private static Ref<EntityStore> spawn(@Nonnull World world, @Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
         String role = roleFor(seat);
         if (!loaded(role)) {
             return null;
         }
         int roleIndex = NPCPlugin.get().getIndex(role);
         ModelAsset asset = ModelAsset.getAssetMap().getAsset(modelOf(role));
-        float scale = seat.scale() > 0 ? (float) seat.scale() : tankScale(asset);
+        float scale = scaleFor(plan, seat, asset);
         try {
             var spawned = NPCPlugin.get().spawnEntity(world.getEntityStore().getStore(), roleIndex,
                 new Vector3d(seat.x(), seat.y() + 0.02, seat.z()), new Rotation3f(0f, (float) Math.toRadians(seat.yawDegrees()), 0f),
@@ -197,7 +232,15 @@ public final class ShowCreature implements MuseumShow {
             if (placed != null && !samePlace(seat, placed)) {
                 continue;
             }
-            spawned += spawn(world, seat) != null ? 1 : 0;
+            if (spawn(world, context.plan(), seat) != null) {
+                spawned++;
+                // m2-scale: the same creature at its old size goes once the new one stands.
+                ShowHabitat.Found old = matching.stale().get(seat.key());
+                if (old != null && old.ref().isValid()) {
+                    store.removeEntity(old.ref(), RemoveReason.REMOVE);
+                    removed++;
+                }
+            }
         }
         Result result = new Result(spawned, removed, matching.kept().size());
         if (placed != null && MuseumShows.CREATURE.equals(placed.show())) {
@@ -206,6 +249,7 @@ public final class ShowCreature implements MuseumShow {
                 Set<Ref<EntityStore>> claimed = Collections.newSetFromMap(new IdentityHashMap<>());
                 matching.kept().values().forEach(found -> claimed.add(found.ref()));
                 matching.twins().forEach(found -> claimed.add(found.ref()));
+                matching.stale().values().forEach(found -> claimed.add(found.ref()));
                 String role = roleFor(placed);
                 int gone = 0;
                 for (ShowHabitat.Found found : all) {
@@ -243,7 +287,9 @@ public final class ShowCreature implements MuseumShow {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<ShowHabitat.Found> all = listAll(world);
         Set<Ref<EntityStore>> keep = Collections.newSetFromMap(new IdentityHashMap<>());
-        match(context, all).kept().values().forEach(found -> keep.add(found.ref()));
+        Matching matching = match(context, all);
+        matching.kept().values().forEach(found -> keep.add(found.ref()));
+        matching.stale().values().forEach(found -> keep.add(found.ref()));
         int removed = 0;
         for (ShowHabitat.Found found : all) {
             if (!keep.contains(found.ref()) && found.ref().isValid() && ShowHabitat.inBoxes(context.boxes(), found.x(), found.y(), found.z())) {
@@ -256,6 +302,10 @@ public final class ShowCreature implements MuseumShow {
 
     @Override
     public int count(@Nonnull Context context) {
-        return context.plan().isEmpty() ? 0 : match(context, listAll(context.interior())).kept().size();
+        if (context.plan().isEmpty()) {
+            return 0;
+        }
+        Matching matching = match(context, listAll(context.interior()));
+        return matching.kept().size() + matching.stale().size();
     }
 }

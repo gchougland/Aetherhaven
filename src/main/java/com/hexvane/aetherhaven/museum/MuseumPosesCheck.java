@@ -217,9 +217,15 @@ public final class MuseumPosesCheck {
             }
             default -> {
                 // habitat, creature: the home or seat point as the plan has it; the yaw as spawned; a size only when
-                // the room slot sets one (a fit scale is the show's own and is not printed).
+                // the room slot or (m2-scale) a Level 2 entry sets one (a fit scale is the show's own and is not
+                // printed). The habitat's entry is keyed by its hatch or gate (ShowHabitat.kindOf), a caged
+                // creature's by its mount's kind; only the entry's scale is used.
                 rot = new double[] {0, seat.yawDegrees(), 0};
-                scale = seat.scale() > 0 ? seat.scale() : null;
+                MuseumHabitat habitat = seat.habitatId() == null ? null : plan.habitat(seat.roomId(), seat.habitatId());
+                String entryKind = habitat != null ? com.hexvane.aetherhaven.museum.show.ShowHabitat.kindOf(habitat) : mount == null ? null : mount.kind();
+                MuseumPoses.Entry entry = MuseumPoses.entry(entryKind, itemId);
+                level2 = entry != null && entry.scale() > 0;
+                scale = seat.scale() > 0 ? Double.valueOf(seat.scale()) : level2 ? Double.valueOf(entry.scale()) : null;
             }
         }
         boolean blockish = MuseumShows.BLOCK.equals(way) || MuseumShows.STAGE.equals(way);

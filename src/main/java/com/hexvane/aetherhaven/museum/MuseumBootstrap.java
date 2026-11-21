@@ -116,6 +116,7 @@ public final class MuseumBootstrap {
         MuseumPackRulesCheck.register(); // m2-fix-packs
         MuseumLettersCheck.register(); // m2-fix-letters
         MuseumPosesCheck.register(); // m2-poses: /ah test museumseats, museumposes, museumposesreload (the exhibit editor)
+        MuseumScaleCheck.register(); // m2-scale: /ah test museumscale, museumscaleafter (live creatures at a Poses scale)
         // m2-box6: the Patrons' Box (its Use interaction, its room task listener and /ah test museumbox).
         MuseumPatronsBox.register(core);
     }

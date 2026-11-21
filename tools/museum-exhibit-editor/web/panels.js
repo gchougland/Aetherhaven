@@ -99,7 +99,9 @@ export function renderInspector(S, A) {
     for (const f of ['position', 'pitch', 'yaw', 'roll', 'scale']) { const why = t.reasons?.[f]; if (why && !t.fields[f]) byWhy.set(why, (byWhy.get(why) || []).concat(f)); }
     for (const [why, fs] of byWhy) h += `<span class="lbl">${esc(fs.join(', '))}</span><span class="why">no handle: ${esc(why)}</span>`;
     if (t.fields.scale) {
-      const inh = st.pose.scale > 0 ? '' : `<span class="hint">not set → inherits ${fixed(tf?.scale ?? 1, 2)}</span>`;
+      // m2-scale: a live creature inherits the fit of its box (no transform of its own here)
+      const inherited = tf?.scale ?? (ex.effWay === 'habitat' ? ex.fitScale : null) ?? 1;
+      const inh = st.pose.scale > 0 ? '' : `<span class="hint">not set → inherits ${fixed(inherited, 2)}${ex.effWay === 'habitat' ? ' (the fit of its box)' : ''}</span>`;
       h += `<span class="lbl">Scale</span>${numField('pose', 'scale', st.pose.scale, 4, saved && ch(st.pose.scale, saved.pose.scale) ? saved.pose.scale : null)}<span style="grid-column: 3 / 5">${inh}</span>`;
     }
     h += `</div>`;
@@ -179,6 +181,10 @@ function comesFrom(S, A, ex, tf) {
   if (tf && tf.seatYaw !== undefined) rows.push(['seat yaw in the fixture frame: south 180', '+' + fixed(tf.seatYaw - 180, 0), false]);
   if (ex.effWay === 'item') rows.push(['item way: the kind pose angles are not used by the game (only its scale)', '', false]);
   if (ex.effWay === 'block') rows.push([E ? 'block way with an entry: shown as a model at the entry\'s numbers' : 'block way: the real block in its cell', '', false]);
+  if (ex.effWay === 'habitat') {
+    rows.push([`box fit (the game's rule, from the model's ${ex.fitFrom === 'mesh' ? 'mesh: no hitbox found, approximate' : 'hitbox'})`, fixed(ex.fitScale ?? 1, 2), !(E && E.scale > 0)]);
+    rows.push(['live creature: only the entry\'s scale is used; the game places and turns it', '', false]);
+  }
   return rows.map(([a, b, win]) => `<div class="${win ? 'win' : ''}"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('');
 }
 const poseText = p => (p ? ['pitch', 'yaw', 'roll', 'scale'].filter(k => p[k]).map(k => `${k} ${p[k]}`).join(' ') || 'all 0' : 'none');

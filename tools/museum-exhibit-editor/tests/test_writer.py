@@ -422,6 +422,31 @@ class TestLevel2(WriterCase):
                     "value": {"offset": [0, 0, 0], "pitch": 0, "yaw": 0, "roll": 0, "scale": 0}}], poses=True)
         self.assertFalse(self.poses_file().exists())
 
+    def test_live_creature_size_entry_kept_then_removed_at_zero(self):
+        # m2-scale: a habitat resident's size is a scale-only entry keyed by its Keeper's Hatch; the hatch kind's own
+        # show is "habitat", so its seeds are all 0 and only a scale set keeps the entry
+        res = TempResources({k: fixture(k, self.eol) for k in self.kinds + ("keepers_hatch",)})
+        try:
+            w = Writer(res.resources, lambda: {"Fish_Crab_Item", "Fish_Lobster_Item"})
+            body = lambda ch: {"base": res.base(poses=True), "changes": ch}
+            w.save(body([{"level": 2, "kind": "keepers_hatch", "itemId": "Fish_Crab_Item",
+                          "value": {"offset": [0, 0, 0], "pitch": 0, "yaw": 0, "roll": 0, "scale": 0.5}},
+                         {"level": 2, "kind": "keepers_hatch", "itemId": "Fish_Lobster_Item",
+                          "value": {"offset": [0, 0, 0], "pitch": 0, "yaw": 0, "roll": 0, "scale": 0.5}}]))
+            poses = res.museum / "Poses" / "core.json"
+            self.assertEqual(poses.read_bytes(), b'{\r\n  "schema": 1,\r\n  "poses": [\r\n'
+                             b'    {"kind": "keepers_hatch", "itemId": "Fish_Crab_Item", "offset": [0, 0, 0], "pitch": 0, "yaw": 0, "roll": 0, "scale": 0.5},\r\n'
+                             b'    {"kind": "keepers_hatch", "itemId": "Fish_Lobster_Item", "offset": [0, 0, 0], "pitch": 0, "yaw": 0, "roll": 0, "scale": 0.5}\r\n'
+                             b'  ]\r\n}\r\n')
+            # the size typed back to 0: the entry equals its seeds and goes
+            w.save(body([{"level": 2, "kind": "keepers_hatch", "itemId": "Fish_Crab_Item",
+                          "value": {"offset": [0, 0, 0], "pitch": 0, "yaw": 0, "roll": 0, "scale": 0}}]))
+            text = poses.read_text(encoding="utf-8")
+            self.assertNotIn("Fish_Crab_Item", text)
+            self.assertIn('"itemId": "Fish_Lobster_Item"', text)
+        finally:
+            res.close()
+
     def test_dry_run_returns_diff_and_writes_nothing(self):
         before = self.res.snapshot()
         out = self.save([

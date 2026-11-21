@@ -122,12 +122,36 @@ test('handle table (feedback 1, 2): what each target offers, and a reason for ev
   assert.ok(f(1, 'block').none.includes('This item'), 'block at Kind: none, and the line names the way out');
   assert.equal(on(f(2, 'block')), 'position pitch yaw roll scale');
   assert.equal(f(2, 'block').note, M.POSED_BLOCK_NOTE);
-  for (const w of ['stage', 'habitat', 'creature']) for (const lv of [1, 2]) assert.ok(f(lv, w).none, w + ' has no handle');
-  for (const lv of [1, 2]) for (const w of ['posed', 'item', 'specimen', 'figure', 'block']) {
+  for (const lv of [1, 2]) assert.ok(f(lv, 'stage').none, 'stage has no handle');
+  // m2-scale: a live creature has no handle at Kind (the line names the way out) and only Scale under This item
+  for (const w of ['habitat', 'creature']) {
+    assert.ok(f(1, w).none.includes('This item'), w + ' at Kind: none, and the line names This item');
+    assert.equal(on(f(2, w)), 'scale', w + ' under This item: scale only');
+    assert.equal(f(2, w).file, M.POSES_FILE);
+    assert.equal(f(2, w).reasons.position, M.LIVE_SIZE_ONLY);
+    assert.equal(f(2, w).reasons.yaw, M.LIVE_SIZE_ONLY);
+  }
+  for (const lv of [1, 2]) for (const w of ['posed', 'item', 'specimen', 'figure', 'block', 'habitat', 'creature']) {
     const t = f(lv, w);
     if (t.none) continue;
     for (const x of ['pitch', 'yaw', 'roll', 'scale']) if (!t.fields[x]) assert.ok(t.reasons[x], `${w} L${lv} ${x}: missing handle without a reason`);
   }
+});
+
+test('live creatures (m2-scale): keyed by the hatch or gate, sized by the slot, then the entry, then the fit', () => {
+  assert.equal(M.habitatKindOf({ use: { kind: 'keepers_hatch' }, board: { cell: [0, 0, 0] } }), 'keepers_hatch');
+  assert.equal(M.habitatKindOf({ use: { kind: 'release_gate' }, mode: 'walk' }), 'release_gate');
+  assert.equal(M.habitatKindOf({ board: { cell: [0, 0, 0] }, mode: 'swim' }), 'resident_board');
+  assert.equal(M.habitatKindOf({ mode: 'swim' }), 'keepers_hatch');
+  assert.equal(M.habitatKindOf({ mode: 'leash' }), 'release_gate');
+  assert.equal(M.habitatKindOf({}), 'keepers_hatch');
+  // the crab and lobster at half size in the tide pool
+  const E = { offset: [0.25, 0.5, 0], pitch: 10, yaw: 45, roll: 0, scale: 0.5 };
+  assert.equal(M.livingScale(0, E, 1), 0.5, 'the entry replaces the fit');
+  assert.equal(M.livingScale(0, { ...E, scale: 0 }, 0.8), 0.8, 'scale 0 = not set: the fit of today');
+  assert.equal(M.livingScale(0, null, 0.8), 0.8, 'no entry: the fit of today');
+  assert.equal(M.livingScale(0.3, E, 0.8), 0.3, 'a room slot scale wins over both');
+  assert.equal(M.livingScale(0, null, 0), 1);
 });
 
 test('posed block (feedback 2): a block seat with an entry is shown at the seat point plus offset, turned and scaled', () => {

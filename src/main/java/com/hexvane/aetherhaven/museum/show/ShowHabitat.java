@@ -23,6 +23,7 @@ import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.asset.type.fluid.Fluid;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
+import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.FluidSection;
@@ -218,8 +219,12 @@ public final class ShowHabitat implements MuseumShow {
 
     // ------------------------------------------------------------------------------------------------ the world
 
-    /** A museum creature in memory. */
-    record Found(@Nonnull Ref<EntityStore> ref, @Nonnull NPCEntity npc, @Nonnull String role, double x, double y, double z) {}
+    /**
+     * A museum creature in memory. {@code scale} is its model's scale (the {@link ModelComponent}'s model, which the
+     * spawn sets with {@link Model#createScaledModel} and the engine saves in the entity's {@code PersistentModel}); 1
+     * when it has no model.
+     */
+    record Found(@Nonnull Ref<EntityStore> ref, @Nonnull NPCEntity npc, @Nonnull String role, double x, double y, double z, float scale) {}
 
     /** World thread. Every NPC in memory whose role passes the filter. */
     @Nonnull
@@ -235,11 +240,72 @@ public final class ShowHabitat implements MuseumShow {
                     if (transform == null || role == null || !roleFilter.test(role)) {
                         continue;
                     }
+                    ModelComponent model = chunk.getComponent(index, ModelComponent.getComponentType());
+                    float scale = model == null || model.getModel() == null ? 1f : model.getModel().getScale();
                     Vector3d at = transform.getPosition();
-                    found.add(new Found(chunk.getReferenceTo(index), npc, role, at.x, at.y, at.z));
+                    found.add(new Found(chunk.getReferenceTo(index), npc, role, at.x, at.y, at.z, scale));
                 }
             });
         return found;
+    }
+
+    // ------------------------------------------------------------------------------------------------ the size
+
+    /** m2-scale: a resident whose model scale is this close to the wanted one is the right size. */
+    static final double SCALE_TOLERANCE = 1e-3;
+
+    /** Whether a creature in memory is at the wanted size. */
+    static boolean sized(@Nonnull Found found, float wanted) {
+        return Math.abs(found.scale() - wanted) <= SCALE_TOLERANCE;
+    }
+
+    /**
+     * m2-scale: the fixture kind a habitat's Level 2 entries are keyed by: its Keeper's Hatch or Release Gate (where a
+     * resident is given; every core habitat has one), else {@code resident_board} when it has only a board, else the
+     * kind a habitat of its mode is given at ({@code keepers_hatch} for swim, {@code release_gate} for walk and leash),
+     * which the exhibit editor also uses.
+     */
+    @Nonnull
+    public static String kindOf(@Nonnull MuseumHabitat habitat) {
+        if (habitat.use() != null) {
+            return habitat.use().kind();
+        }
+        if (habitat.board() != null) {
+            return "resident_board";
+        }
+        return MuseumHabitat.SWIM.equals(habitat.mode()) ? "keepers_hatch" : "release_gate";
+    }
+
+    /**
+     * m2-scale: the Level 2 scale for a resident (the editor's "This item" scale, keyed by {@link #kindOf} and the
+     * exhibit's item id), or 0 when no entry sets one. Only the scale of an entry is used for a live creature; its
+     * offset and angles are not (the game places and turns living things itself).
+     */
+    public static double entryScale(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat) {
+        com.hexvane.aetherhaven.museum.MuseumPoses.Entry entry = com.hexvane.aetherhaven.museum.MuseumPoses.entry(kindOf(habitat), seat.itemId());
+        return entry == null ? 0 : entry.scale();
+    }
+
+    /**
+     * m2-scale, the ONE size rule of a habitat resident: the room slot's own scale, else the Level 2 entry's, else the
+     * fit of today ({@link #fitScale} in the box of its home point). Spawning and matching both use it.
+     */
+    public static float scaleFor(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat, @Nonnull ModelAsset asset) {
+        if (seat.scale() > 0) {
+            return (float) seat.scale();
+        }
+        double entry = entryScale(habitat, seat);
+        if (entry > 0) {
+            return (float) entry;
+        }
+        Vector3d home = home(habitat, seat);
+        return fitScale(asset, boxAt(habitat, home.x, home.y, home.z));
+    }
+
+    /** {@link #scaleFor} for a role's model; 1 when the model is not loaded. */
+    public static float scaleFor(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat, @Nullable String role) {
+        ModelAsset asset = role == null ? null : ModelAsset.getAssetMap().getAsset(modelOfRole(role));
+        return asset == null ? 1f : scaleFor(habitat, seat, asset);
     }
 
     static boolean inBoxes(@Nonnull List<int[]> boxes, double x, double y, double z) {
@@ -266,11 +332,16 @@ public final class ShowHabitat implements MuseumShow {
         return habitat.contains(cx, (int) Math.floor(y), cz) || habitat.contains(cx, (int) Math.floor(y + 0.5), cz) || habitat.contains(cx, (int) Math.floor(y - 0.5), cz);
     }
 
-    /** What the world holds against the plan: the resident kept for each live seat, twins, and seats with none. */
-    record Matching(Map<String, Found> kept, List<Found> twins, List<Seated> missing) {}
+    /**
+     * What the world holds against the plan: the resident kept for each live seat, twins, and seats with none. m2-scale:
+     * {@code stale} is the resident of a missing seat that has the right role and stands inside but is at another size
+     * (a Poses entry came, changed or went): it is removed only once its replacement at the wanted size is spawned, so
+     * a placing elsewhere (which spawns only its own seat) never leaves that seat empty.
+     */
+    record Matching(Map<String, Found> kept, List<Found> twins, List<Seated> missing, Map<String, Found> stale) {}
 
-    /** A live resident seat of a habitat, with its role. */
-    record Seated(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat, @Nonnull String role) {}
+    /** A live resident seat of a habitat, with its role and the size it is wanted at ({@link #scaleFor}). */
+    record Seated(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat, @Nonnull String role, float scale) {}
 
     @Nonnull
     private static Matching match(@Nonnull MuseumShow.Context context, @Nonnull List<Found> all) {
@@ -278,11 +349,12 @@ public final class ShowHabitat implements MuseumShow {
         Map<String, Found> kept = new LinkedHashMap<>();
         List<Found> twins = new ArrayList<>();
         List<Seated> missing = new ArrayList<>();
+        Map<String, Found> stale = new LinkedHashMap<>();
         Set<Ref<EntityStore>> claimed = new HashSet<>();
         List<Seated> live = new ArrayList<>();
         // Pass 1: each live seat claims ONE resident of its role inside its habitat. Two seats of one habitat may share
         // a role (a pack exhibit naming a core role); claiming all at the first seat would leave the second "missing"
-        // and churn one creature on every reconcile (review fix).
+        // and churn one creature on every reconcile (review fix). m2-scale: only a resident at the wanted size counts.
         for (MuseumHabitat habitat : context.plan().habitats()) {
             for (MuseumSeat seat : habitat.residents()) {
                 if (!context.shown(seat) || over.contains(seat.key())) {
@@ -293,10 +365,12 @@ public final class ShowHabitat implements MuseumShow {
                     LOG.atFine().log("Museum: %s in %s has no loaded creature role (%s); not shown", seat.itemId(), habitat.key(), role);
                     continue;
                 }
-                live.add(new Seated(habitat, seat, role));
+                Seated seated = new Seated(habitat, seat, role, scaleFor(habitat, seat, role));
+                live.add(seated);
                 Found first = null;
                 for (Found found : all) {
-                    if (found.role().equals(role) && !claimed.contains(found.ref()) && inside(habitat, found.x(), found.y(), found.z())) {
+                    if (found.role().equals(role) && !claimed.contains(found.ref()) && sized(found, seated.scale())
+                        && inside(habitat, found.x(), found.y(), found.z())) {
                         first = found;
                         break;
                     }
@@ -305,7 +379,17 @@ public final class ShowHabitat implements MuseumShow {
                     claimed.add(first.ref());
                     kept.put(seat.key(), first);
                 } else {
-                    missing.add(new Seated(habitat, seat, role));
+                    missing.add(seated);
+                }
+            }
+        }
+        // Pass 1b (m2-scale): a missing seat takes one resident of its role inside at another size as its stale one.
+        for (Seated seated : missing) {
+            for (Found found : all) {
+                if (found.role().equals(seated.role()) && !claimed.contains(found.ref()) && inside(seated.habitat(), found.x(), found.y(), found.z())) {
+                    claimed.add(found.ref());
+                    stale.put(seated.seat().key(), found);
+                    break;
                 }
             }
         }
@@ -318,7 +402,7 @@ public final class ShowHabitat implements MuseumShow {
                 }
             }
         }
-        return new Matching(kept, twins, missing);
+        return new Matching(kept, twins, missing, stale);
     }
 
     /** The habitat a resident seat belongs to in the plan, or null. */
@@ -362,7 +446,7 @@ public final class ShowHabitat implements MuseumShow {
 
     /** The resident's home point: the seat's point when it lies inside the habitat, else the middle of the first box's floor. */
     @Nonnull
-    static Vector3d home(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat) {
+    public static Vector3d home(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat) {
         if (inside(habitat, seat.x(), seat.y(), seat.z())) {
             return new Vector3d(seat.x(), seat.y(), seat.z());
         }
@@ -384,7 +468,7 @@ public final class ShowHabitat implements MuseumShow {
         MuseumHabitat habitat = seated.habitat();
         Vector3d home = home(habitat, seated.seat());
         int[] box = boxAt(habitat, home.x, home.y, home.z);
-        float scale = seated.seat().scale() > 0 ? (float) seated.seat().scale() : fitScale(asset, box);
+        float scale = seated.scale();
         Vector3d at = new Vector3d(home);
         if (box != null) {
             Box hit = Model.createUnitScaleModel(asset).getBoundingBox();
@@ -437,7 +521,15 @@ public final class ShowHabitat implements MuseumShow {
             if (context.placed() != null && !sameSeat(context.placed(), seated.seat())) {
                 continue;
             }
-            spawned += spawn(world, seated) != null ? 1 : 0;
+            if (spawn(world, seated) != null) {
+                spawned++;
+                // m2-scale: the same creature at its old size goes once the new one stands.
+                Found old = matching.stale().get(seated.seat().key());
+                if (old != null && old.ref().isValid()) {
+                    store.removeEntity(old.ref(), RemoveReason.REMOVE);
+                    removed++;
+                }
+            }
         }
         Result result = new Result(spawned, removed, matching.kept().size());
         MuseumSeat placed = context.placed();
@@ -463,6 +555,7 @@ public final class ShowHabitat implements MuseumShow {
             Set<Ref<EntityStore>> claimed = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
             matching.kept().values().forEach(found -> claimed.add(found.ref()));
             matching.twins().forEach(found -> claimed.add(found.ref()));
+            matching.stale().values().forEach(found -> claimed.add(found.ref()));
             for (Found found : all) {
                 if (role != null && found.role().equals(role) && !claimed.contains(found.ref()) && found.ref().isValid()
                     && inside(habitat, found.x(), found.y(), found.z())) {
@@ -497,6 +590,8 @@ public final class ShowHabitat implements MuseumShow {
         Matching matching = match(context, all);
         Set<Ref<EntityStore>> keep = java.util.Collections.newSetFromMap(new IdentityHashMap<>());
         matching.kept().values().forEach(found -> keep.add(found.ref()));
+        // m2-scale: a resident at its old size is replaced by the reconcile (which spawns first), never swept bare.
+        matching.stale().values().forEach(found -> keep.add(found.ref()));
         int removed = 0;
         for (Found found : all) {
             if (keep.contains(found.ref()) || !found.ref().isValid() || !inSweepArea(context, found)) {
@@ -532,7 +627,9 @@ public final class ShowHabitat implements MuseumShow {
         if (context.plan().isEmpty()) {
             return 0;
         }
-        return match(context, list(context.interior(), ShowHabitat::isHabitatRole)).kept().size();
+        Matching matching = match(context, list(context.interior(), ShowHabitat::isHabitatRole));
+        // m2-scale: a resident at its old size is still shown (until the next full reconcile resizes it).
+        return matching.kept().size() + matching.stale().size();
     }
 
     // ------------------------------------------------------------------------------------------------ water
@@ -644,7 +741,7 @@ public final class ShowHabitat implements MuseumShow {
                 continue;
             }
             for (MuseumSeat seat : habitat.residents()) {
-                Found found = seat.key() == null ? null : matching.kept().get(seat.key());
+                Found found = seat.key() == null ? null : matching.kept().getOrDefault(seat.key(), matching.stale().get(seat.key()));
                 if (found != null) {
                     found.npc().setLeashPoint(home(habitat, seat));
                     given++;
@@ -667,6 +764,41 @@ public final class ShowHabitat implements MuseumShow {
         Map<String, double[]> out = new LinkedHashMap<>();
         match(context, list(context.interior(), ShowHabitat::isHabitatRole)).kept()
             .forEach((key, found) -> out.put(key, new double[] {found.x(), found.y(), found.z()}));
+        return out;
+    }
+
+    /**
+     * For the checks (m2-scale): one habitat-role NPC as the engine holds it: its place, the scale of its model (what
+     * the client is sent), the scale saved in its {@code PersistentModel} (what a reload rebuilds it from), and its
+     * hitbox ({@code BoundingBox} component: size and its own scale factor, -1 when it has none).
+     */
+    public record Seen(@Nonnull String role, double x, double y, double z, float scale, float savedScale, double boxWidth, double boxHeight,
+                       double boxDepth, float boxScale) {}
+
+    /** World thread. Every habitat-role and caged NPC in memory as a {@link Seen}. */
+    @Nonnull
+    public static List<Seen> seen(@Nonnull World world) {
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        List<Seen> out = new ArrayList<>();
+        store.forEachChunk(Query.and(NPCEntity.getComponentType(), TransformComponent.getComponentType()),
+            (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
+                for (int index = 0; index < chunk.size(); index++) {
+                    NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+                    String role = npc == null ? null : npc.getRoleName();
+                    if (role == null || !(isHabitatRole(role) || role.contains("_Museum_Caged_"))) {
+                        continue;
+                    }
+                    Vector3d at = chunk.getComponent(index, TransformComponent.getComponentType()).getPosition();
+                    ModelComponent model = chunk.getComponent(index, ModelComponent.getComponentType());
+                    var persistent = chunk.getComponent(index, com.hypixel.hytale.server.core.modules.entity.component.PersistentModel.getComponentType());
+                    var bounds = chunk.getComponent(index, com.hypixel.hytale.server.core.modules.entity.component.BoundingBox.getComponentType());
+                    Box box = bounds == null ? null : bounds.getBoundingBox();
+                    out.add(new Seen(role, at.x, at.y, at.z, model == null || model.getModel() == null ? -1f : model.getModel().getScale(),
+                        persistent == null || persistent.getModelReference() == null ? -1f : persistent.getModelReference().getScale(),
+                        box == null ? -1 : box.width(), box == null ? -1 : box.height(), box == null ? -1 : box.depth(),
+                        bounds == null ? -1f : bounds.getScale()));
+                }
+            });
         return out;
     }
 

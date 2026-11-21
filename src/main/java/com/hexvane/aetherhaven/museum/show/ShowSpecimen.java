@@ -105,9 +105,13 @@ public final class ShowSpecimen implements MuseumShow {
             && still.staticModel() == wanted.staticModel();
     }
 
-    private static float scaleOf(@Nonnull MuseumSeat seat, @Nullable MuseumWing.Exhibit exhibit) {
+    /** A living exhibit past the cap: the slot's scale, else its Level 2 entry's (m2-scale), else the exhibit's, else 1. */
+    private static float scaleOf(@Nonnull MuseumSeat seat, double entryScale, @Nullable MuseumWing.Exhibit exhibit) {
         if (seat.scale() > 0) {
             return (float) seat.scale();
+        }
+        if (entryScale > 0) {
+            return (float) entryScale;
         }
         if (exhibit != null && exhibit.scale() > 0) {
             return (float) exhibit.scale();
@@ -134,7 +138,8 @@ public final class ShowSpecimen implements MuseumShow {
             } else if (MuseumShows.CREATURE.equals(seat.show()) && over.contains(seat.key())) {
                 String model = ShowCreature.modelOf(ShowCreature.roleFor(seat));
                 if (model != null) {
-                    out.add(new Wanted(seat.key(), model, seat.x(), seat.y(), seat.z(), seat.yawDegrees(), scaleOf(seat, exhibit)));
+                    out.add(new Wanted(seat.key(), model, seat.x(), seat.y(), seat.z(), seat.yawDegrees(),
+                        scaleOf(seat, ShowCreature.entryScale(context.plan(), seat), exhibit)));
                 }
             }
         }
@@ -149,7 +154,8 @@ public final class ShowSpecimen implements MuseumShow {
                     // Past the cap a fish rests on its tank floor rather than hanging in the water.
                     int[] box = ShowHabitat.boxAt(habitat, home.x, home.y, home.z);
                     double y = box == null ? home.y : box[1] + 0.02;
-                    out.add(new Wanted(seat.key(), model, home.x, y, home.z, seat.yawDegrees(), scaleOf(seat, ShowHabitat.exhibit(seat))));
+                    out.add(new Wanted(seat.key(), model, home.x, y, home.z, seat.yawDegrees(),
+                        scaleOf(seat, ShowHabitat.entryScale(habitat, seat), ShowHabitat.exhibit(seat))));
                 }
             }
         }

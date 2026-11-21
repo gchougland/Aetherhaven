@@ -100,6 +100,11 @@ class TestResolveReal(unittest.TestCase):
         self.assertPng(r["texture"])
         self.assertJsonFile(r["animations"]["Idle"], "nodeAnimations")
 
+    def test_live_crab_hitbox(self):
+        # m2-scale: the hitbox the game fits a habitat resident with (1.6 x 0.9 x 1.6 for the crab, read in game)
+        r = self.a.resolve_model("Crab")
+        self.assertEqual(r["hitBox"], {"min": [-0.8, 0.0, -0.8], "max": [0.8, 0.9, 0.8]})
+
     def test_specimen_whale(self):
         r = self.a.resolve_model("Whale_Humpback")
         self.assertJsonFile(r["model"], "nodes")

@@ -250,8 +250,9 @@ export function drawnAxes(rotDeg) {
 export const NO_HANDLE = {
   block: 'a placed block fills its whole cell; nothing to pose',
   stage: 'the fixture itself changes; nothing to pose',
-  habitat: 'live creatures that swim or walk; the game places them',
-  creature: 'a live caged creature; the game sizes it',
+  // m2-scale: live creatures are sized per item (This item, scale only); see LIVE_AT_KIND and LIVE_SIZE_ONLY
+  habitat: 'live creatures that swim or walk; the game places them; only their size is set, per item',
+  creature: 'a live caged creature; the game places it; only its size is set, per item',
 };
 export const POSES_FILE = 'Server/Aetherhaven/Museum/Poses/core.json';
 export const kindFile = kind => 'Server/Aetherhaven/Museum/Fixtures/' + kind + '.json';
@@ -264,11 +265,22 @@ export const kindFile = kind => 'Server/Aetherhaven/Museum/Fixtures/' + kind + '
 export const POSED_BLOCK_NOTE = 'a posed block is shown as a model, not a real block';
 /** Kind target of a block seat: no handle, and why (the reason names the way out). */
 export const BLOCK_AT_KIND = 'a placed block fills its whole cell, so the kind has nothing to pose; choose This item to pose this one as a model';
+/** m2-scale: the one line a live creature shows beside Move and Turn under This item (the game places and turns it). */
+export const LIVE_SIZE_ONLY = 'live creatures that swim or walk; the game places and turns them';
+/** m2-scale: why a live creature has no handle at Kind (its size is set per item). */
+export const LIVE_AT_KIND = 'live creatures that swim or walk; the game places them. Their size is set per item: choose This item';
 export function targetOf(level, way, kind, family, seatIndex = 0) {
   const L = level === 2 || level === 'item' ? 2 : 1;
   if (way === 'block' && L === 1) return { none: BLOCK_AT_KIND };
-  if (way !== 'block' && NO_HANDLE[way]) return { none: NO_HANDLE[way] };
   const kindId = kind && (kind.kind || kind.id);
+  if (way === 'habitat' || way === 'creature') {
+    // m2-scale: a live creature reads only the scale of its Level 2 entry (ShowHabitat.scaleFor, ShowCreature.scaleFor)
+    if (L === 1) return { none: LIVE_AT_KIND };
+    const reasons = { position: LIVE_SIZE_ONLY, pitch: LIVE_SIZE_ONLY, yaw: LIVE_SIZE_ONLY, roll: LIVE_SIZE_ONLY };
+    return { level: 2, file: POSES_FILE, path: 'poses[' + kindId + ']', pointPath: null,
+             fields: { position: false, pitch: false, yaw: false, roll: false, scale: true }, reasons, sizeOnly: true };
+  }
+  if (way !== 'block' && NO_HANDLE[way]) return { none: NO_HANDLE[way] };
   if (L === 2) {
     // Level 2: every way but the figure is moved, turned, tilted and scaled per item (m2-game2 points 1 and 2).
     const fig = way === 'figure';
@@ -327,6 +339,27 @@ export function stageBlockOf(kind, seats) {
   for (let c = shown; c >= 1; c--) if (states[String(c)]) return { block: states[String(c)], why: 'count ' + c + ' of ' + bound };
   if (bound > 0 && shown === bound && states.full) return { block: states.full, why: 'full' };
   return { block: base, why: 'empty' };
+}
+
+// ---- live creatures (m2-scale) ----------------------------------------------------------------------------------
+/**
+ * The fixture kind a habitat's Level 2 entries are keyed by (ShowHabitat.kindOf): its Keeper's Hatch or Release Gate,
+ * else `resident_board` when it has only a board, else the kind a habitat of its mode is given at.
+ */
+export function habitatKindOf(h) {
+  if (h && h.use && typeof h.use.kind === 'string' && h.use.kind) return h.use.kind;
+  if (h && h.board) return 'resident_board';
+  return !h || !h.mode || h.mode === 'swim' ? 'keepers_hatch' : 'release_gate';
+}
+/**
+ * The size a live creature is spawned at (ShowHabitat.scaleFor, ShowCreature.scaleFor): the room slot's scale, else
+ * the Level 2 entry's, else the fit of its box or tank (`fit`, the game's own; the page measures it from the mesh).
+ * Offset and angles of the entry are never used for a live creature.
+ */
+export function livingScale(slotScale, entry, fit) {
+  if (num(slotScale) > 0) return num(slotScale);
+  if (entry && num(entry.scale) > 0) return num(entry.scale);
+  return num(fit) > 0 ? num(fit) : 1;
 }
 
 // ---- room cells -> a mount's fixture frame (for habitat boxes and home points) -----------------------------------

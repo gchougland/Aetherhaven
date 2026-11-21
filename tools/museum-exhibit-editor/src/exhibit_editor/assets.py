@@ -341,8 +341,17 @@ class Assets:
         if isinstance(gs, str) and gid is not None:
             gradient = {"set": gs, "id": str(gid), "texture": self._gradient_texture(gs, str(gid))}
         scale = d.get("Scale")
+        # m2-scale: the model's HitBox, which the game fits a live creature to its box with (ShowHabitat.fitScale)
+        hit = None
+        hb = d.get("HitBox")
+        if isinstance(hb, dict) and isinstance(hb.get("Min"), dict) and isinstance(hb.get("Max"), dict):
+            try:
+                hit = {"min": [float(hb["Min"].get(a, 0)) for a in "XYZ"], "max": [float(hb["Max"].get(a, 0)) for a in "XYZ"]}
+            except (TypeError, ValueError):
+                hit = None
         return {
             "id": model_id,
+            "hitBox": hit,
             "model": _common(d.get("Model")),
             "texture": _common(_texture_of(d.get("Texture"))),
             "scale": float(scale) if isinstance(scale, (int, float)) and not isinstance(scale, bool) and scale > 0 else 1.0,

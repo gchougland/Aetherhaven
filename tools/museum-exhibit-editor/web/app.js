@@ -111,7 +111,8 @@ function seatIndex(ex) {
 }
 /** The store keys an exhibit reads (for unsaved marks and "also moves"). */
 function keysRead(ex) {
-  if (ex.effWay === 'habitat') return [];
+  if (ex.effWay === 'habitat') return ['entry|' + ex.kind + '|' + ex.itemId]; // m2-scale: its size, per item
+
   const k = kindData(ex.kind) || {};
   const keys = ['seat|' + ex.kind + '|' + seatIndex(ex)];
   const fam = ex.way === 'specimen' ? null : M.familyOf(ex.itemId);
@@ -208,14 +209,15 @@ async function loadAll() {
   if (S.config.roomByKind && typeof S.config.roomByKind === 'object') S.room.byKind = { ...S.config.roomByKind };
   if (S.config.roomRadius > 0) S.room.radius = S.config.roomRadius;
   if (+Q.get('radius') > 0) S.room.radius = +Q.get('radius'); // address overrides are never saved
-  // Habitat residents are rows too (no handle; the game places them): one per resident, with the dump's id form
-  // `<room>/habitat:<id>#<n>`. Drawn as the habitat's hatch or gate, its boxes and the creature at a home point.
+  // Habitat residents are rows too (the game places them; m2-scale: their size is set per item, This item, scale
+  // only): one per resident, with the dump's id form `<room>/habitat:<id>#<n>`. Drawn as the habitat's hatch or gate,
+  // its boxes and every resident at its home point. Their Level 2 entry is keyed by the hatch or gate's kind.
   const habRows = [];
   for (const h of S.cat.habitats || []) {
     const use = h.use || {};
     (h.residentInfo || (h.residents || []).map(i => ({ itemId: i }))).forEach((r, n) => {
       habRows.push({ id: `${h.room}/habitat:${h.id}#${n}`, room: h.room, mount: 'habitat:' + h.id, seat: n,
-        kind: use.kind || 'keepers_hatch', facing: use.facing || 'south', cell: Array.isArray(use.cell) ? use.cell.map(Math.floor) : [0, 0, 0],
+        kind: M.habitatKindOf(h), facing: use.facing || 'south', cell: Array.isArray(use.cell) ? use.cell.map(Math.floor) : [0, 0, 0],
         itemId: r.itemId, name: r.name || r.itemId, icon: r.icon || null, family: null, way: 'habitat',
         slot: { scale: 0, turn: 0, lift: 0 }, exhibit: { scale: 0, seatOffset: null, yawOffset: 0 }, dump: null,
         habitat: h, resident: r });
@@ -402,7 +404,7 @@ async function buildDrawable(ex) {
   if (way === 'habitat') {
     const id = ex.resident?.specimenModel || ex.resident?.model;
     const r = id ? await fetchJson('/api/resolve?model=' + encodeURIComponent(id)) : null;
-    if (r && r.model) { const m = await loadModel(r.model, r.texture, r.animations?.Idle); if (m) return { object: m.object, unit: 'model', modelId: id }; }
+    if (r && r.model) { const m = await loadModel(r.model, r.texture, r.animations?.Idle); if (m) return { object: m.object, unit: 'model', modelId: id, hitBox: r.hitBox || null }; }
     ex.noModel = true;
     return { object: placeholder(), unit: 'model' };
   }
@@ -419,7 +421,20 @@ function habitatGeometry(ex) {
   // ShowHabitat.home: the resident's own home point (leash habitats), else the middle of the first box's floor
   // (the game uses the planned seat instead when that lies inside the habitat; the planner's choice is Java-only)
   let home = h.homes && Array.isArray(h.homes[ex.itemId]) ? h.homes[ex.itemId] : null, homeFrom = 'its home point in the room file';
-  if (!home && boxes.length) { const [lo, hi] = boxes[0].cells; home = [(lo[0] + hi[0] + 1) / 2, lo[1], (lo[2] + hi[2] + 1) / 2]; homeFrom = 'the middle of the first box\'s floor'; }
+  if (!home && boxes.length) {
+    const [lo, hi] = boxes[0].cells;
+    home = [(lo[0] + hi[0] + 1) / 2, lo[1], (lo[2] + hi[2] + 1) / 2]; homeFrom = 'the middle of the first box\'s floor';
+    // m2-scale: residents with no home of their own all start at that point in game; the page spreads them along
+    // the box's long side so each one can be seen and sized (for the picture only)
+    const homeless = S.exhibits.filter(e => e.effWay === 'habitat' && e.room === ex.room && e.mount === ex.mount && !(h.homes && Array.isArray(h.homes[e.itemId])));
+    const i = homeless.findIndex(e => e.id === ex.id), n = homeless.length;
+    if (n > 1 && i >= 0) {
+      const alongX = hi[0] - lo[0] >= hi[2] - lo[2];
+      const a = alongX ? 0 : 2;
+      home[a] = lo[a] + (i + 0.5) * (hi[a] - lo[a] + 1) / n;
+      homeFrom += ', spread along it for the picture only (the game starts them all at the middle; they swim or walk from there)';
+    }
+  }
   return { boxes, home: home ? M.roomToFixture(home, cell, facing) : [0, 0, 1], homeFrom };
 }
 function placeholder() {
@@ -440,7 +455,7 @@ function anchorStateOf(ex) {
   return st && st.block && st.block !== k.block ? { ...st, count: seats.length } : (st ? { ...st, base: true, count: seats.length } : null);
 }
 async function drawMount(ex) {
-  const key = ex.effWay === 'habitat' ? ex.id : ex.room + '/' + ex.mount; // a habitat draws only the selected resident
+  const key = ex.room + '/' + ex.mount; // m2-scale: a habitat draws every resident (the selected one in full)
   if (S.mountKey === key) { placeAll(); return; }
   S.mountKey = key;
   const gen = ++S.drawGen; // a newer selection abandons this build after any await
@@ -468,13 +483,15 @@ async function drawMount(ex) {
     if (m) { m.object.scale.setScalar((fx.modelScale || 1) / 32); view.fixture.add(m.object); }
   }
   if (ex.effWay === 'habitat') {
-    const g = hg;
-    ex.habGeo = g;
-    view.addBoxes(g.boxes);
-    const d = await buildDrawable(ex);
-    if (stale()) return;
-    const node = view.makeExhibitNode(d.object);
-    S.nodes.set(ex.id, { ...node, d });
+    ex.habGeo = hg;
+    view.addBoxes(hg.boxes);
+    for (const e of mountOf(ex)) {
+      if (e.effWay !== 'habitat') continue;
+      e.habGeo = e === ex ? hg : habitatGeometry(e);
+      const d = await buildDrawable(e);
+      if (stale()) return;
+      S.nodes.set(e.id, { ...view.makeExhibitNode(d.object), d });
+    }
     placeAll();
     return;
   }
@@ -504,19 +521,30 @@ function placeAll() {
       n.outer.position.set(g.home[0], g.home[1], g.home[2]);
       // facing the visitor (yaw 180 in the fixture frame, like a south seat); the game turns it as it swims or walks
       n.outer.rotation.set(0, Math.PI, 0); n.inner.rotation.set(0, Math.PI, 0);
-      // ShowHabitat.fitScale: min(1, fit in the home box less 0.15), at least 0.15; the page fits the model's mesh
-      // bounds, the game its hitbox (approximate)
+      n.outer.scale.set(1, 1, 1); // the scale handle's factor is read during a drag, never kept (4.6)
+      // ShowHabitat.fitScale: min(1, fit in the home box less 0.15), at least 0.15, from the model's HitBox (the
+      // game's rule, m2-scale); a model with no HitBox is fitted by its mesh bounds instead (approximate)
       let s = 1;
       const b = g.boxes[0];
+      ex.fitFrom = null;
       if (b) {
-        n.inner.scale.setScalar(1 / 64); n.outer.updateMatrixWorld(true);
-        const size = new THREE.Box3().setFromObject(n.inner).getSize(new THREE.Vector3());
+        const hb = n.d.hitBox;
         const w = Math.min(b.max[0] - b.min[0], b.max[2] - b.min[2]), h = b.max[1] - b.min[1];
-        if (size.x > 0 && size.y > 0) s = Math.max(0.15, Math.min(1, (w - 0.15) / Math.max(size.x, size.z), (h - 0.15) / size.y));
+        if (hb) {
+          const hw = hb.max[0] - hb.min[0], hh = hb.max[1] - hb.min[1], hd = hb.max[2] - hb.min[2];
+          if (hw > 0 && hh > 0 && hd > 0) { s = Math.max(0.15, Math.min(1, (w - 0.15) / Math.max(hw, hd), (h - 0.15) / hh)); ex.fitFrom = 'hitbox'; }
+        }
+        if (!ex.fitFrom) {
+          n.inner.scale.setScalar(1 / 64); n.outer.updateMatrixWorld(true);
+          const size = new THREE.Box3().setFromObject(n.inner).getSize(new THREE.Vector3());
+          if (size.x > 0 && size.y > 0) { s = Math.max(0.15, Math.min(1, (w - 0.15) / Math.max(size.x, size.z), (h - 0.15) / size.y)); ex.fitFrom = 'mesh'; }
+        }
       }
       ex.fitScale = s;
-      n.inner.scale.setScalar(s / 64);
-      setOpacity(n.outer, 1);
+      // m2-scale: ShowHabitat.scaleFor: the slot's scale (0 for a resident), else the This item entry's, else the fit
+      ex.livingScale = M.livingScale(0, S.entriesWork.get(ex.kind + '|' + ex.itemId) || null, s);
+      n.inner.scale.setScalar(ex.livingScale / 64);
+      setOpacity(n.outer, id === S.sel ? 1 : 0.6);
       continue;
     }
     const t = transformFor(ex);
@@ -571,10 +599,12 @@ function onDragStart() {
   const t = targetFor(ex); const n = S.nodes.get(ex.id); if (!n || t.none) return;
   // a block with no entry yet: the drag starts from the numbers it will have as a posed block
   const tf = transformFor(ex, 'work', true, ex.effWay === 'block');
+  // m2-scale: a live creature has no transform here, only its size (the entry's, else the fit the page measured)
+  const scale0 = ex.effWay === 'habitat' ? (ex.livingScale || ex.fitScale || 1) : tf?.scale;
   // the turn is applied as a delta onto the transform's own rotation (equal to the node's, except for a block that
   // is still drawn as a placed block until its first change)
   const qs = tf && tf.rotDeg ? M.quatFromEulerYXZ(tf.rotDeg) : null;
-  S.drag = { exId: ex.id, t, stored: clone(storedOf(ex, t)), pos0: n.outer.position.clone(), seatYaw: tf.seatYaw, scale0: tf.scale, changes: null, mode: S.mode,
+  S.drag = { exId: ex.id, t, stored: clone(storedOf(ex, t)), pos0: n.outer.position.clone(), seatYaw: tf?.seatYaw ?? 0, scale0, changes: null, mode: S.mode,
     q0inv: n.outer.quaternion.clone().invert(), qSeed: qs ? new THREE.Quaternion(qs[0], qs[1], qs[2], qs[3]) : n.outer.quaternion.clone() };
 }
 function onObjectChange() {
@@ -687,8 +717,11 @@ function writeState() {
   const ex = S.byId.get(S.sel); if (!ex) return;
   const t = targetFor(ex), st = t.none ? null : storedOf(ex, t), tf = transformFor(ex);
   const axes = tf && tf.rotDeg ? M.drawnAxes(tf.rotDeg) : null;
+  // m2-scale: a habitat resident's drawn home and size, and every resident of its habitat as drawn
+  const living = ex.effWay === 'habitat' ? mountOf(ex).filter(e => e.effWay === 'habitat').map(e => ({ itemId: e.itemId, scale: e.livingScale ?? null, fit: e.fitScale ?? null,
+    home: e.habGeo?.home ?? null })) : null;
   stateEl.dataset.numbers = JSON.stringify({ target: t.none ? null : { level: t.level, file: t.file, path: t.path, point: t.pointKey || t.entryKey },
-    point: st?.point ?? null, pose: st?.pose ?? null, world: tf ? { pos: tf.pos, rotDeg: tf.rotDeg, scale: tf.scale, scaleSent: tf.scaleSent } : null,
+    point: st?.point ?? null, pose: st?.pose ?? null, world: tf ? { pos: tf.pos, rotDeg: tf.rotDeg, scale: tf.scale, scaleSent: tf.scaleSent } : null, living,
     axes, pending: pendingKeys().length, room: S.room.stats ? { on: true, radius: S.room.radius, ...S.room.stats } : { on: false },
     camera: view.persp.position.toArray().map(v => Math.round(v * 100) / 100) });
 }
@@ -706,7 +739,11 @@ function renderBadges() {
   if (ex.effWay === 'habitat') {
     const g = ex.habGeo;
     add(`${ex.habitat?.mode || 'swim'} habitat ${ex.habitat?.id}: ${ex.habitat?.use?.kind || 'hatch'} at ${JSON.stringify(ex.cell)}, ${g ? g.boxes.length : 0} box${g && g.boxes.length === 1 ? '' : 'es'} drawn; shown at ${g ? g.homeFrom : 'its home'}`);
-    if (ex.fitScale) add(`size ${ex.fitScale.toFixed(2)}: the game fits it to its box (from its hitbox; the page fits the mesh)`);
+    const own = S.entriesWork.get(ex.kind + '|' + ex.itemId);
+    if (own && own.scale > 0) add(`size ${(+own.scale).toFixed(2)}: set for this creature (This item); its box fit would be ${(ex.fitScale || 1).toFixed(2)}`);
+    else if (ex.fitScale) add(`size ${ex.fitScale.toFixed(2)}: the game fits it to its box by its hitbox${ex.fitFrom === 'mesh' ? ' (no hitbox found: the page fits the mesh, approximate)' : ''}; set a size under This item`);
+    const others = mountOf(ex).filter(e => e.effWay === 'habitat' && e.id !== ex.id).length;
+    if (others) add(`${others} other resident${others === 1 ? '' : 's'} of this habitat drawn faded, each at its own size`);
     if (ex.noModel) add('no model resolved for ' + ex.itemId + ': a grey box stands in');
   }
   if (ex.spare) add('spare seat from the seat dump: the planner put it here (Java only); its kind numbers are shared as usual');
@@ -742,7 +779,7 @@ function renderViewbar() {
   const ex = S.byId.get(S.sel), t = ex && targetFor(ex);
   const modes = document.getElementById('modes');
   const MM = [['translate', 'Move', 'W'], ['rotate', 'Turn', 'E'], ['scale', 'Scale', 'R']];
-  const whyNot = k => (!t ? '' : t.none ? t.none : k === 'rotate' ? (t.reasons?.yaw || t.reasons?.pitch || '') : k === 'scale' ? (t.reasons?.scale || '') : '');
+  const whyNot = k => (!t ? '' : t.none ? t.none : k === 'rotate' ? (t.reasons?.yaw || t.reasons?.pitch || '') : k === 'scale' ? (t.reasons?.scale || '') : (t.reasons?.position || ''));
   const escA = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   modes.innerHTML = MM.map(([k, n, key]) => `<button data-mode="${k}" class="${S.mode === k && t && modeAllowed(ex, t, k) ? 'on' : ''}" ${t && modeAllowed(ex, t, k) ? '' : `disabled title="${escA(whyNot(k))}"`}>${n}<kbd>${key}</kbd></button>`).join('');
   const fm = v => (v ? (Math.abs(v * 64 - Math.round(v * 64)) < 1e-9 ? '1/' + Math.round(1 / v) : v) : 'off');
@@ -808,6 +845,13 @@ export async function save({ confirm = true } = {}) {
     const real = await api('/api/save', buildSaveBody(false));
     if (!real.ok) { S.saveNote = { bad: true, text: 'save refused: ' + JSON.stringify(real.json?.errors || real.json?.conflicts || real.status) }; renderPanels(); return { ok: false, response: real.json }; }
     response = real.json; wrote = true;
+  }
+  // an entry sent back to its seeds was removed (4.8): it now reads as no entry, so the work copy drops it too
+  for (const k of pend) {
+    if (!k.startsWith('entry|')) continue;
+    const [, kind, item] = k.split('|');
+    const v = getStore(k), owner = S.exhibits.find(e => e.kind === kind && seat0Of(e).itemId === item);
+    if (v && owner && eq(v, entrySeed(owner))) setStore(k, null);
   }
   // reload: rebuild from what is on disk, and compare with what was sent
   const sent = new Map(pend.map(k => [k, getStore(k)]));
@@ -998,6 +1042,30 @@ async function selftest(name) {
     lines.push(`entry ${ex.kind}/${ex.itemId}: ${JSON.stringify(e)} (expected offset [0,0,0.0313], yaw 15, pitch 0, roll 0, scale 0)`);
     lines.push(`drawn as a posed block: ${!!tf?.posedBlock}, yaw ${tf?.rotDeg?.yaw} (seat 180 + 15)`);
     if (!e || Math.abs(e.offset[2] - 0.0313) > 1e-9 || e.offset[0] || e.offset[1] || e.yaw !== 15 || e.pitch || e.roll || e.scale || !tf?.posedBlock || tf.rotDeg.yaw !== 195) fail(lines.join(' | '));
+  } else if (name === 'living-scale') {
+    // m2-scale: a habitat resident at This item: Move and Turn are off, the scale handle halves it, the save writes a
+    // scale-only entry keyed by the hatch or gate, and a scale typed back to 0 removes the entry
+    S.level = 2; refresh();
+    const t = targetFor(ex);
+    if (ex.effWay !== 'habitat' || t.none || t.level !== 2) fail('not a habitat resident with a This item target: ' + ex.effWay);
+    if (modeAllowed(ex, t, 'translate') || modeAllowed(ex, t, 'rotate') || !modeAllowed(ex, t, 'scale')) fail('handles: move/turn must be off, scale on');
+    const btns = [...document.querySelectorAll('#modes button')].map(b => b.dataset.mode + (b.disabled ? ':off(' + b.title + ')' : ':on')).join(', ');
+    lines.push('mode buttons: ' + btns);
+    const inh = ex.livingScale || 1;
+    S.mode = 'scale';
+    drive('scale', o => { o.scale.setScalar(0.5); });
+    const res = await save({ confirm: false });
+    if (!res.ok) fail('save: ' + JSON.stringify(res.response || res));
+    const e = getStore(t.entryKey, 'saved');
+    const exp = r2(snapTo(inh * 0.5, 0.05));
+    lines.push(`scale: Poses/core.json ${ex.kind}/${ex.itemId} -> ${JSON.stringify(e)} (expected scale ${exp} = ${inh} x 0.5, offset [0,0,0], angles 0); drawn at ${ex.livingScale}`);
+    if (!e || Math.abs(e.scale - exp) > 1e-9 || e.offset.some(v => v) || e.yaw || e.pitch || e.roll || Math.abs(ex.livingScale - exp) > 1e-9) fail(lines.join(' | '));
+    api_.commitField('pose', 'scale', 0);
+    const res2 = await save({ confirm: false });
+    if (!res2.ok) fail('save back: ' + JSON.stringify(res2.response || res2));
+    const gone = getStore(t.entryKey, 'saved');
+    lines.push(`scale typed back to 0: entry ${gone ? 'KEPT ' + JSON.stringify(gone) : 'removed on save'}; drawn at ${ex.livingScale} (the fit ${ex.fitScale})`);
+    if (gone || Math.abs(ex.livingScale - ex.fitScale) > 1e-9) fail(lines.join(' | '));
   } else if (name === 'room-toggle') {
     // the person's route: the radius list, then G (toggleRoom); both remembered in the tool's config
     const until = async (ok, what) => { for (let i = 0; i < 200; i++) { if (await ok()) return; await new Promise(r => setTimeout(r, 25)); } fail('timed out: ' + what); };
