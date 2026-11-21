@@ -1,8 +1,11 @@
 {
   "Parent": "Aetherhaven",
   "World": {
-    "AllowBlockBreaking": true,
+    "AllowBlockBreaking": false,
     "AllowBlockGathering": false,
-    "AllowBlockPlacement": false
+    "AllowBlockPlacement": false,
+    "BlockedRootInteractionTags": [
+      "Aetherhaven=MuseumLocked"
+    ]
   }
 }

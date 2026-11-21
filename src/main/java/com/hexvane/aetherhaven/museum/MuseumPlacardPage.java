@@ -177,7 +177,9 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
             if (donation != null) {
                 shownHere++;
                 b.set(row + " #SeatName.TextSpans", UiMaterialLabels.itemNameMessage(itemId));
-                b.set(row + " #SeatNote.TextSpans", given(donation));
+                // m2-play-code: a note lodged from a member's reading says so (the Curator's copy; no Take back).
+                b.set(row + " #SeatNote.TextSpans", MuseumStacks.isCuratorCopy(donation.stack())
+                    ? Message.translation(U + "placard.copied").param("given", given(donation)) : given(donation));
                 boolean take = member && MuseumTakeBack.possible(museum, seat.wingId(), itemId);
                 b.set(row + " #SeatTake.Visible", take);
                 if (take) {

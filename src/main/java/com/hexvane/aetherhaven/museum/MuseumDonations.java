@@ -167,6 +167,12 @@ public final class MuseumDonations {
 
         /** A sound for the donor when an exhibit goes on show. */
         default void cheer() {}
+
+        /** m2-play-code: the lore notes this donor has read ({@link MuseumNotesRead}); empty for a pack. Room thread. */
+        @Nonnull
+        default Set<String> notesRead() {
+            return Set.of();
+        }
     }
 
     public enum Kind { DONATED, SHOWN, EMPTY, REFUSED, NOT_A_DISPLAY, NOTHING }
@@ -243,6 +249,14 @@ public final class MuseumDonations {
             return run(room, donor, plan, candidates, false, candidates.size() > 1);
         }
         UUID townId = MuseumInteriorService.townIdOf(room);
+        if (donor.heldItemId() == null && townId != null) {
+            // m2-play-code: an empty hand on a mount with a note this member has READ and the town does not show yet
+            // lodges it (one per Use, before the Placard): the Curator copies it out, nothing leaves the pack.
+            Spot lodge = lodgeable(townId, donor, seats);
+            if (lodge != null) {
+                return run(room, new CopyDonor(donor, lodge.itemId()), plan, List.of(lodge), false, false);
+            }
+        }
         boolean placard = townId != null && donor.placard(townId, roomId, mount == null ? null : mount.id(), habitat == null ? null : habitat.id());
         String inHand = donor.heldItemId();
         if (inHand != null) {
@@ -261,6 +275,36 @@ public final class MuseumDonations {
             spots.add(Spot.of(seat, seat.itemId()));
         }
         return run(room, donor, plan, spots, false, true);
+    }
+
+    /**
+     * m2-play-code. Room thread. The first seat of this mount whose exhibit is a lore note the donor has read, that
+     * the town does not show yet, when the donor is a member: a quick look at the live record (the town's own thread
+     * decides again, so a race only gives the usual "already on show" line). Null when there is none.
+     */
+    @Nullable
+    private static Spot lodgeable(@Nonnull UUID townId, @Nonnull Donor donor, @Nonnull List<MuseumSeat> seats) {
+        Set<String> read = donor.notesRead();
+        if (read.isEmpty()) {
+            return null;
+        }
+        TownRecord town = AetherhavenWorldRegistries.getTownAcrossWorlds(townId, null);
+        if (town == null || !town.hasMemberOrOwner(donor.uuid())) {
+            return null;
+        }
+        TownMuseum museum = town.peekMuseum();
+        for (MuseumSeat seat : seats) {
+            String itemId = seat.itemId();
+            MuseumWing wing = MuseumCatalog.current().wing(seat.wingId());
+            if (itemId == null || wing == null || !wing.has(itemId) || !read.contains(itemId)
+                || !MuseumNotesRead.isNote(com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(itemId))) {
+                continue;
+            }
+            if (!MuseumPolicy.shown(museum, wing, itemId)) {
+                return Spot.of(seat, itemId);
+            }
+        }
+        return null;
     }
 
     private static List<String> idsOf(MuseumSeat seat) {
@@ -899,7 +943,9 @@ public final class MuseumDonations {
      * Door hands them over at the player's next visit (m2-life). A stack the engine cannot write as text, or a town
      * whose world takes no work, keeps the old in-memory list for this server run.
      */
-    static CompletableFuture<Integer> owe(@Nonnull World home, @Nonnull UUID townId, @Nonnull UUID player, @Nonnull List<ItemStack> stacks) {
+    static CompletableFuture<Integer> owe(@Nonnull World home, @Nonnull UUID townId, @Nonnull UUID player, @Nonnull List<ItemStack> given) {
+        // m2-play-code: the Curator's copy of a read note is never owed (it would make a note out of nothing).
+        List<ItemStack> stacks = MuseumStacks.withoutCopies(given);
         List<String> saved = new ArrayList<>();
         List<ItemStack> savable = new ArrayList<>();
         List<ItemStack> unsaved = new ArrayList<>();
@@ -940,7 +986,11 @@ public final class MuseumDonations {
         }
     }
 
-    private static void oweInMemory(UUID player, List<ItemStack> stacks) {
+    private static void oweInMemory(UUID player, List<ItemStack> given) {
+        List<ItemStack> stacks = MuseumStacks.withoutCopies(given);
+        if (stacks.isEmpty()) {
+            return;
+        }
         OWED.merge(player, new ArrayList<>(stacks), (old, more) -> {
             old.addAll(more);
             return old;
@@ -1137,7 +1187,8 @@ public final class MuseumDonations {
                 donor.tell(Message.translation(LANG + "crate.summary" + suffix).param("count", Integer.toString(donated.size())));
             }
         } else {
-            donor.tell(Message.translation(LANG + "display.donated" + suffix).param("item", Message.translation(itemNameKey(donated.getFirst()))));
+            String line = donor instanceof CopyDonor ? "display.copied" : "display.donated";
+            donor.tell(Message.translation(LANG + line + suffix).param("item", Message.translation(itemNameKey(donated.getFirst()))));
         }
         for (String key : recorded.sets()) {
             int cut = key.indexOf(':');
@@ -1274,6 +1325,12 @@ public final class MuseumDonations {
         public ItemStack takeOneStack(@Nonnull String itemId) {
             ItemContainer pack = pack();
             return pack == null ? null : MuseumDonations.takeOneStack(pack, itemId);
+        }
+
+        @Nonnull
+        @Override
+        public Set<String> notesRead() {
+            return MuseumNotesRead.of(ref);
         }
 
         @Override
@@ -1414,6 +1471,70 @@ public final class MuseumDonations {
     }
 
     /** A pack with nobody attached: the in-server check donates through the same handler with this. */
+    /**
+     * m2-play-code. A member lodging a lore note they have READ (Gibson: the notes cannot be picked up where they lie,
+     * in instances where breaking is off). The note counts as held, once; taking it makes the Curator's copy
+     * ({@link MuseumStacks#curatorCopy}) and changes no inventory. Everything else is the member's own donor; a copy
+     * handed back on a refusal or owed is dropped silently, so no note is ever made out of nothing.
+     */
+    static final class CopyDonor implements Donor {
+        private final Donor inner;
+        private final String noteId;
+        private boolean taken;
+
+        CopyDonor(@Nonnull Donor inner, @Nonnull String noteId) {
+            this.inner = inner;
+            this.noteId = noteId;
+        }
+
+        @Nonnull @Override public UUID uuid() { return inner.uuid(); }
+        @Nonnull @Override public String name() { return inner.name(); }
+        @Override public boolean present() { return inner.present(); }
+        @Override public int count(@Nonnull String itemId) { return noteId.equals(itemId) && !taken ? 1 : 0; }
+        @Override public boolean takeOne(@Nonnull String itemId) { return takeHeldStack(itemId) != null; }
+        @Override public int held(@Nonnull String itemId) { return count(itemId); }
+        @Override public boolean takeHeld(@Nonnull String itemId) { return takeHeldStack(itemId) != null; }
+        @Nullable @Override public String heldItemId() { return null; }
+
+        @Nullable
+        @Override
+        public ItemStack takeHeldStack(@Nonnull String itemId) {
+            if (!noteId.equals(itemId) || taken) {
+                return null;
+            }
+            taken = true;
+            return MuseumStacks.curatorCopy(itemId);
+        }
+
+        @Nullable @Override public ItemStack takeOneStack(@Nonnull String itemId) { return null; }
+        @Override public int deskCount(@Nonnull String itemId) { return 0; }
+        @Nullable @Override public ItemStack takeDeskStack(@Nonnull String itemId) { return null; }
+        @Override public boolean placard(@Nonnull UUID townId, @Nonnull String roomId, @Nullable String mountId, @Nullable String habitatId) {
+            return inner.placard(townId, roomId, mountId, habitatId);
+        }
+        @Override public boolean fits(@Nonnull List<ItemStack> stacks) { return inner.fits(MuseumStacks.withoutCopies(stacks)); }
+
+        @Override
+        public void give(@Nonnull List<ItemStack> stacks, @Nonnull World room, @Nonnull Vector3d fallback) {
+            List<ItemStack> real = MuseumStacks.withoutCopies(stacks);
+            if (!real.isEmpty()) {
+                inner.give(real, room, fallback);
+            }
+        }
+
+        @Nonnull
+        @Override
+        public List<ItemStack> giveFitting(@Nonnull List<ItemStack> stacks) {
+            List<ItemStack> real = MuseumStacks.withoutCopies(stacks);
+            return real.isEmpty() ? new ArrayList<>() : inner.giveFitting(real);
+        }
+
+        @Override public void saveNow() { inner.saveNow(); }
+        @Override public void tell(@Nonnull Message message) { inner.tell(message); }
+        @Override public void cheer() { inner.cheer(); }
+        @Nonnull @Override public Set<String> notesRead() { return inner.notesRead(); }
+    }
+
     public static final class PackDonor implements Donor {
         private final UUID uuid;
         private final String name;

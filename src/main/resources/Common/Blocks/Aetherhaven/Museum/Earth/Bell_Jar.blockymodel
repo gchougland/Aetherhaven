@@ -1772,7 +1772,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -1825,7 +1826,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -1878,7 +1880,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -1931,7 +1934,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -1984,7 +1988,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2037,7 +2042,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2090,7 +2096,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2143,7 +2150,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2196,7 +2204,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2249,7 +2258,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2302,7 +2312,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2355,7 +2366,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2408,7 +2420,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2461,7 +2474,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2514,7 +2528,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",
@@ -2567,7 +2582,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",

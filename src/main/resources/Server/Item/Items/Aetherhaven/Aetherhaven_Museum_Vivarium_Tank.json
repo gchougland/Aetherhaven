@@ -32,7 +32,6 @@
     "ParticleColor": "#5e3e2a",
     "BlockSoundSetId": "Wood",
     "VariantRotation": "NESW",
-    "RequiresAlphaBlending": true,
     "Support": {
       "Down": [
         {

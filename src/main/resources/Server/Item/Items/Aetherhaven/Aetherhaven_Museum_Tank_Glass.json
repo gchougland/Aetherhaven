@@ -22,7 +22,7 @@
       }
     ],
     "Group": "Wood",
-    "HitboxType": "Full",
+    "HitboxType": "Aetherhaven_Museum_Tank_Glass",
     "Gathering": {
       "Breaking": {
         "GatherType": "Unbreakable"
@@ -31,8 +31,7 @@
     "BlockParticleSetId": "Wood",
     "ParticleColor": "#4f2f20",
     "BlockSoundSetId": "Wood",
-    "VariantRotation": "NESW",
-    "RequiresAlphaBlending": true
+    "VariantRotation": "NESW"
   },
   "Tags": {
     "Type": [

@@ -1,10 +1,10 @@
 # The Patrons' Box in the museum rotunda (m2-box6).
 items.Aetherhaven_Museum_Patrons_Box.name=Patrons' Box
 items.Aetherhaven_Museum_Patrons_Box.description=Visitors leave gold coins here once a day. The bigger the collection, the more they give.
-hint.empty=Press {key} to see when patrons come
-hint.few=Press {key} to collect the patrons' coins
-hint.half=Press {key} to collect the patrons' coins
-hint.brimming=Press {key} to collect the patrons' coins. The box is brimming
+hint.empty=Press [{key}] to see when patrons come
+hint.few=Press [{key}] to collect the patrons' coins
+hint.half=Press [{key}] to collect the patrons' coins
+hint.brimming=Press [{key}] to collect the patrons' coins. The box is brimming
 collected=You collect {coins} gold coins from the Patrons' Box. Patrons leave {daily} a day.
 owed={coins} coins did not fit in your pack. They wait for you at the Museum Door.
 empty=The box is empty. Patrons come again at dawn and leave {daily} coins.

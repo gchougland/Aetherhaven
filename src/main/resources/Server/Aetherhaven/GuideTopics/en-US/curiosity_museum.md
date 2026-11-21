@@ -68,6 +68,10 @@ Armour goes on the figure in its bay. Use the figure's dais or the plaque in fro
 
 If you hold something that belongs somewhere else, a line says so and it stays in your hand. The museum only ever takes one of each find.
 
+## Notes for the Reading Room
+
+Notes lie on desks in outposts, ruins and dungeons, and you do not need to carry them off. Read a note where it lies. Then use its shelf in the Reading Room with an empty hand, and the Curator copies it out for the shelf. Nothing leaves your pack. Any member of the town can bring in the notes they have read, one note each time they use the shelf. A copied note cannot be taken back.
+
 ## Fish and critters
 
 Living things share a home. Every tank has a **Keeper's Hatch** on its rim and every pen in the Glasshouse has a **Release Gate**. Hold a fish or critter that lives there and use the hatch or gate. In it goes with a splash or a scatter of leaves. The board beside it inks a card for each new resident.

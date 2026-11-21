@@ -1,6 +1,6 @@
 # Museum 2 fixture blocks: names and descriptions (B0 seams). One entry per base fixture; its state blocks
 # share it. The coordinator owns this bundle; an art role that wants other words writes a REQUEST.
-directory.hint=Press {key} to read the Directory
+directory.hint=Press [{key}] to read the Directory
 items.Aetherhaven_Museum_Figure_Dais.name=Figure Dais
 items.Aetherhaven_Museum_Figure_Dais.description=A marble disc for a walnut figure that wears a whole set of armour.
 items.Aetherhaven_Museum_Tailor_Form.name=Tailor's Form

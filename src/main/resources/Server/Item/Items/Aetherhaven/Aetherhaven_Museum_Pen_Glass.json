@@ -31,8 +31,7 @@
     "BlockParticleSetId": "Stone",
     "ParticleColor": "#c4cdd2",
     "BlockSoundSetId": "Stone",
-    "VariantRotation": "NESW",
-    "RequiresAlphaBlending": true
+    "VariantRotation": "NESW"
   },
   "Tags": {
     "Type": [

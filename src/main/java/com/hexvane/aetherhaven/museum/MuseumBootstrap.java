@@ -60,6 +60,9 @@ public final class MuseumBootstrap {
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Breaking());
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Damaging());
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Placing());
+        // m2-play-code: the lore notes each player has read, heard in every world (the Reading Room fills from them).
+        MuseumNotesRead.register(host.getEntityStoreRegistry());
+        MuseumNotesCheck.register(); // /ah test museumnotes
         AetherhavenTestCommand.addFeatureCheck(new MuseumProtectionCheck());
         // Each of these registers its own systems and checks, so this method need not change again.
         MuseumFixtures.register(core, host);

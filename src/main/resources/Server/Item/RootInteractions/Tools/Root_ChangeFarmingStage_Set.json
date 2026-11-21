@@ -1,0 +1,29 @@
+{
+  "Settings": {
+    "Adventure": {
+      "Cooldown": {
+        "Id": "BlockInteraction",
+        "Cooldown": 0.2
+      }
+    },
+    "Creative": {
+      "Cooldown": {
+        "Id": "BlockInteraction_Creative",
+        "Cooldown": 0.2,
+        "ClickBypass": true
+      }
+    }
+  },
+  "Interactions": [
+    {
+      "Type": "Replace",
+      "Var": "ChangeFarmingStage_Set",
+      "DefaultOk": false
+    }
+  ],
+  "Tags": {
+    "Aetherhaven": [
+      "MuseumLocked"
+    ]
+  }
+}

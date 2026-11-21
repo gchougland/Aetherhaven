@@ -590,7 +590,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      },
      "back": {
       "offset": {
@@ -601,7 +602,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      },
      "left": {
       "offset": {
@@ -612,7 +614,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      },
      "right": {
       "offset": {
@@ -623,7 +626,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      },
      "top": {
       "offset": {
@@ -634,7 +638,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      },
      "bottom": {
       "offset": {
@@ -645,7 +650,8 @@
        "x": false,
        "y": false
       },
-      "angle": 0
+      "angle": 0,
+      "transparent": true
      }
     },
     "unwrapMode": "custom",

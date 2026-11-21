@@ -1,0 +1,25 @@
+{
+  "Settings": {
+    "Adventure": {
+      "Cooldown": {
+        "Id": "BlockInteraction",
+        "Cooldown": 0.2
+      }
+    },
+    "Creative": {
+      "Cooldown": {
+        "Id": "BlockInteraction_Creative",
+        "Cooldown": 0.2,
+        "ClickBypass": true
+      }
+    }
+  },
+  "Interactions": [
+    "Fertilizer_Crystal_Use"
+  ],
+  "Tags": {
+    "Aetherhaven": [
+      "MuseumLocked"
+    ]
+  }
+}

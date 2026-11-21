@@ -2808,7 +2808,7 @@
       "x": 10,
       "y": 3,
       "z": 4,
-      "name": "Aetherhaven_Museum_Keepers_Hatch"
+      "name": "Aetherhaven_Museum_Tank_Glass"
     },
     {
       "x": 11,
@@ -3024,7 +3024,7 @@
       "x": 3,
       "y": 3,
       "z": 10,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 1
     },
     {
@@ -3381,7 +3381,7 @@
       "x": 6,
       "y": 4,
       "z": 3,
-      "name": "Aetherhaven_Museum_Keepers_Hatch"
+      "name": "Aetherhaven_Museum_Tank_Glass"
     },
     {
       "x": 7,
@@ -3479,7 +3479,7 @@
       "x": 3,
       "y": 4,
       "z": 5,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 1
     },
     {
@@ -3734,7 +3734,7 @@
       "x": 6,
       "y": 4,
       "z": 9,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 2
     },
     {
@@ -3776,16 +3776,12 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
-      "x": 2,
-      "y": 4,
-      "z": 10,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
       "x": 3,
       "y": 4,
       "z": 10,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 5,
@@ -4162,13 +4158,9 @@
       "x": 5,
       "y": 5,
       "z": 2,
-      "name": "Rock_Slate_Brick_Smooth_Half"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": 2,
-      "name": "Rock_Slate_Brick_Smooth_Half"
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "rotation": 3,
+      "support": 15
     },
     {
       "x": 7,
@@ -4387,16 +4379,12 @@
       "name": "Rock_Basalt_Brick_Smooth"
     },
     {
-      "x": 2,
-      "y": 5,
-      "z": 6,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
       "x": 3,
       "y": 5,
       "z": 6,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 8,
@@ -4587,13 +4575,9 @@
       "x": 5,
       "y": 5,
       "z": 10,
-      "name": "Rock_Slate_Brick_Smooth_Half"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": 10,
-      "name": "Rock_Slate_Brick_Smooth_Half"
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "rotation": 3,
+      "support": 15
     },
     {
       "x": 7,
@@ -5144,8 +5128,9 @@
       "x": 8,
       "y": 6,
       "z": 6,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "rotation": 3,
+      "support": 15
     },
     {
       "x": 13,
@@ -6643,6 +6628,12 @@
       "y": 7,
       "z": 12,
       "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 5,
+      "name": "Wood_Darkwood_Planks_Half"
     }
   ]
 }

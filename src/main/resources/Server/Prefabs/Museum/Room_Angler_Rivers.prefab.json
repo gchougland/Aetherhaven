@@ -2090,7 +2090,7 @@
       "x": 6,
       "y": 2,
       "z": 4,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 2
     },
     {
@@ -2326,7 +2326,7 @@
       "x": 11,
       "y": 2,
       "z": 10,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 3
     },
     {
@@ -2801,7 +2801,7 @@
       "x": 3,
       "y": 3,
       "z": 10,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 1
     },
     {
@@ -3079,7 +3079,7 @@
       "x": 3,
       "y": 4,
       "z": 2,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 1
     },
     {
@@ -5654,6 +5654,38 @@
       "y": 7,
       "z": 12,
       "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "rotation": 1,
+      "support": 15
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "rotation": 1,
+      "support": 15
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "rotation": 2,
+      "support": 15
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
+      "rotation": 3,
+      "support": 15
     }
   ]
 }

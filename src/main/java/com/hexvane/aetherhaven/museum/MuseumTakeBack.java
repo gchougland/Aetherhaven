@@ -64,7 +64,9 @@ public final class MuseumTakeBack {
             return false;
         }
         try {
-            return MuseumStacks.decode(donation.stack()) != null;
+            ItemStack stack = MuseumStacks.decode(donation.stack());
+            // m2-play-code: the Curator's copy of a read note stays in the Reading Room; there is nothing to give back.
+            return stack != null && !MuseumStacks.isCuratorCopy(stack);
         } catch (RuntimeException unreadable) {
             return false;
         }
@@ -230,6 +232,12 @@ public final class MuseumTakeBack {
                 MuseumDonations.release(key);
                 taker.tell(Message.translation(L + "takeBack.forGood"));
                 return new Removed(Outcome.refused("given for good: no stack this server can read"), null, null, key);
+            }
+            if (MuseumStacks.isCuratorCopy(stack)) {
+                // m2-play-code: a note lodged from a member's reading is the Curator's copy; it is not theirs to take.
+                MuseumDonations.release(key);
+                taker.tell(Message.translation(L + "takeBack.copied"));
+                return new Removed(Outcome.refused("the Curator's copy of a read note: take-back does not apply"), null, null, key);
             }
             return new Removed(null, stack, null, key);
         } catch (RuntimeException e) {

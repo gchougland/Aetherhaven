@@ -392,7 +392,11 @@ public final class MuseumInteriorService {
         guardFluids(interior);
     }
 
-    /** The interior's own gameplay config: the parent {@code Aetherhaven} with block placement off. */
+    /**
+     * The interior's own gameplay config: the parent {@code Aetherhaven} with block breaking, placement and gathering
+     * off, and the hoe's till root blocked (m2-play-code: no player action changes a block inside, Creative too; the
+     * museum's own writes use setBlock and are not gated).
+     */
     public static final String GAMEPLAY_CONFIG = "Aetherhaven_Museum";
 
     /**

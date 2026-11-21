@@ -67,16 +67,22 @@ public final class ShowSpecimen implements MuseumShow {
 
     /** One still model the plan and record ask for. */
     public record Wanted(@Nonnull String seatKey, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale,
-                         float pitchDegrees, float rollDegrees) {
+                         float pitchDegrees, float rollDegrees, boolean staticModel) {
         /** m2-game2: the shape every caller had before the specimen way sent pitch and roll (both 0). */
         public Wanted(@Nonnull String seatKey, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale) {
-            this(seatKey, model, x, y, z, yawDegrees, scale, 0f, 0f);
+            this(seatKey, model, x, y, z, yawDegrees, scale, 0f, 0f, false);
+        }
+
+        /** A still that keeps its creature's animation sets (a living exhibit past the cap). */
+        public Wanted(@Nonnull String seatKey, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale,
+                      float pitchDegrees, float rollDegrees) {
+            this(seatKey, model, x, y, z, yawDegrees, scale, pitchDegrees, rollDegrees, false);
         }
     }
 
     /** A still prop in memory. */
     record Still(@Nonnull Ref<EntityStore> ref, @Nonnull String model, double x, double y, double z, float yawDegrees, float scale,
-                 float pitchDegrees, float rollDegrees) {}
+                 float pitchDegrees, float rollDegrees, boolean staticModel) {}
 
     /** m2-poses: below the exhibit editor's rounding, with room for float storage. */
     static final double EXACT_BLOCKS = 1e-3;
@@ -94,7 +100,9 @@ public final class ShowSpecimen implements MuseumShow {
         double rollOff = Math.abs((((still.rollDegrees() - wanted.rollDegrees()) % 360.0) + 540.0) % 360.0 - 180.0);
         return still.model().equals(wanted.model()) && Math.abs(still.x() - wanted.x()) <= EXACT_BLOCKS && Math.abs(still.y() - wanted.y()) <= EXACT_BLOCKS
             && Math.abs(still.z() - wanted.z()) <= EXACT_BLOCKS && off <= EXACT_DEGREES && Math.abs(still.scale() - wanted.scale()) <= EXACT_SCALE
-            && pitchOff <= EXACT_DEGREES && rollOff <= EXACT_DEGREES;
+            && pitchOff <= EXACT_DEGREES && rollOff <= EXACT_DEGREES
+            // m2-play-code: a specimen saved by an older jar with its animation sets (it played Idle) is replaced.
+            && still.staticModel() == wanted.staticModel();
     }
 
     private static float scaleOf(@Nonnull MuseumSeat seat, @Nullable MuseumWing.Exhibit exhibit) {
@@ -171,7 +179,7 @@ public final class ShowSpecimen implements MuseumShow {
                     Vector3d at = transform.getPosition();
                     out.add(new Still(chunk.getReferenceTo(index), model, at.x, at.y, at.z, (float) Math.toDegrees(transform.getRotation().yaw()),
                         persistent.getModelReference().getScale(), (float) Math.toDegrees(transform.getRotation().pitch()),
-                        (float) Math.toDegrees(transform.getRotation().roll())));
+                        (float) Math.toDegrees(transform.getRotation().roll()), persistent.getModelReference().isStaticModel()));
                 }
             });
         return out;
@@ -197,22 +205,41 @@ public final class ShowSpecimen implements MuseumShow {
     public static Ref<EntityStore> spawnStill(
         @Nonnull World world, @Nonnull String modelId, double x, double y, double z, float pitchDegrees, float yawDegrees, float rollDegrees, float scale
     ) {
+        return spawnStill(world, modelId, x, y, z, pitchDegrees, yawDegrees, rollDegrees, scale, false);
+    }
+
+    /**
+     * m2-play-code: the same with the model's animation sets kept ({@code staticModel} false: a patron, a living exhibit
+     * past the cap, held in its Idle) or left out ({@code staticModel} true: a specimen on its board or hoist, or a set
+     * piece's mounted beast). A static model is what the creative Entity Tool's Model tab places
+     * ({@code EntitySpawnPage.spawnModel}: {@code Model.createStaticScaledModel} and a {@code ModelReference} with
+     * {@code staticModel} true): the server sends no animation sets, so the client has no animation to play and the
+     * model stands in its authored pose. Saved by {@link PersistentModel} with the same flag, so it stays static
+     * after a reload.
+     */
+    @Nullable
+    public static Ref<EntityStore> spawnStill(
+        @Nonnull World world, @Nonnull String modelId, double x, double y, double z, float pitchDegrees, float yawDegrees, float rollDegrees, float scale,
+        boolean staticModel
+    ) {
         ModelAsset asset = ModelAsset.getAssetMap().getAsset(modelId);
         if (asset == null) {
             return null;
         }
         Store<EntityStore> store = world.getEntityStore().getStore();
-        // Not a static model: a creature's bind pose is broken (the whale's flipper hangs straight down, see
+        // Animated: a creature's bind pose can be broken (the whale's flipper hangs straight down, see
         // pictures/museum2/m2-habitats/whale_static_bindpose.png); with its animation sets the client holds it in its
         // Idle pose. The figure spike: `false` keeps the animation sets through a reload.
-        Model model = Model.createScaledModel(asset, scale);
+        Model model = staticModel ? Model.createStaticScaledModel(asset, scale) : Model.createScaledModel(asset, scale);
         Rotation3f rotation = new Rotation3f((float) Math.toRadians(pitchDegrees), (float) Math.toRadians(yawDegrees), (float) Math.toRadians(rollDegrees));
         Holder<EntityStore> holder = EntityStore.REGISTRY.newHolder();
         holder.addComponent(TransformComponent.getComponentType(), new TransformComponent(new Vector3d(x, y, z), rotation));
         holder.addComponent(HeadRotation.getComponentType(), new HeadRotation(rotation));
         holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(model));
-        holder.addComponent(PersistentModel.getComponentType(), new PersistentModel(new Model.ModelReference(modelId, scale, null, false)));
-        holder.addComponent(ActiveAnimationComponent.getComponentType(), new ActiveAnimationComponent());
+        holder.addComponent(PersistentModel.getComponentType(), new PersistentModel(new Model.ModelReference(modelId, scale, null, staticModel)));
+        if (!staticModel) {
+            holder.addComponent(ActiveAnimationComponent.getComponentType(), new ActiveAnimationComponent());
+        }
         if (model.getBoundingBox() != null) {
             holder.addComponent(BoundingBox.getComponentType(), new BoundingBox(model.getBoundingBox()));
         }
@@ -221,13 +248,15 @@ public final class ShowSpecimen implements MuseumShow {
         holder.ensureComponent(Frozen.getComponentType());
         holder.putComponent(Invulnerable.getComponentType(), Invulnerable.INSTANCE);
         holder.ensureComponent(UUIDComponent.getComponentType());
-        MovementStates states = new MovementStates();
-        states.idle = true;
-        states.horizontalIdle = true;
-        states.onGround = true;
-        MovementStatesComponent movement = new MovementStatesComponent();
-        movement.setMovementStates(states);
-        holder.putComponent(MovementStatesComponent.getComponentType(), movement);
+        if (!staticModel) {
+            MovementStates states = new MovementStates();
+            states.idle = true;
+            states.horizontalIdle = true;
+            states.onGround = true;
+            MovementStatesComponent movement = new MovementStatesComponent();
+            movement.setMovementStates(states);
+            holder.putComponent(MovementStatesComponent.getComponentType(), movement);
+        }
         try {
             Ref<EntityStore> ref = store.addEntity(holder, AddReason.SPAWN);
             return ref == null || !ref.isValid() ? null : ref;
@@ -309,7 +338,9 @@ public final class ShowSpecimen implements MuseumShow {
         }
         float[] yawScale = yawScaleOf(plan, seat);
         float[] tilt = tiltOf(plan, seat);
-        return new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), yawScale[0], yawScale[1], tilt[0], tilt[1]);
+        // m2-play-code (Gibson: "the snapjaw on its plaque is animated, it should just be the static model"): a specimen
+        // is the model as authored, with no animation sets, so the client has no Idle to play.
+        return new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), yawScale[0], yawScale[1], tilt[0], tilt[1], true);
     }
 
     /**
@@ -388,7 +419,8 @@ public final class ShowSpecimen implements MuseumShow {
             if (!com.hexvane.aetherhaven.museum.MuseumDisplayService.entitiesAwake(world, want.x(), want.y(), want.z())) {
                 continue;
             }
-            spawned += spawnStill(world, want.model(), want.x(), want.y(), want.z(), want.pitchDegrees(), want.yawDegrees(), want.rollDegrees(), want.scale()) != null ? 1 : 0;
+            spawned += spawnStill(world, want.model(), want.x(), want.y(), want.z(), want.pitchDegrees(), want.yawDegrees(), want.rollDegrees(), want.scale(),
+                want.staticModel()) != null ? 1 : 0;
         }
         // Review fix: a take-back of a specimen seat (no sweep follows a placing) removes its still at once.
         if (placed != null && MuseumShows.SPECIMEN.equals(placed.show()) && !context.shown(placed)) {
@@ -461,6 +493,33 @@ public final class ShowSpecimen implements MuseumShow {
     @Override
     public int count(@Nonnull Context context) {
         return context.plan().isEmpty() ? 0 : match(wanted(context), list(context.interior())).kept().size();
+    }
+
+    /**
+     * m2-play-code. World thread. Removes every still prop of {@code model} within {@link #NEAR} of the point that
+     * still carries its animation sets (saved by an older jar), so a set piece's mounted beast is stood up again static.
+     */
+    public static int removeAnimatedNear(@Nonnull World world, @Nonnull String model, double x, double y, double z) {
+        Wanted at = new Wanted("", model, x, y, z, 0f, 1f);
+        int removed = 0;
+        for (Still still : list(world)) {
+            if (!still.staticModel() && still.ref().isValid() && near(at, still)) {
+                world.getEntityStore().getStore().removeEntity(still.ref(), RemoveReason.REMOVE);
+                removed++;
+            }
+        }
+        return removed;
+    }
+
+    /** m2-play-code. For the checks: every still prop in memory as "model@x,y,z static|animated". */
+    @Nonnull
+    public static List<String> allStillsWithKind(@Nonnull World world) {
+        List<String> out = new ArrayList<>();
+        for (Still still : list(world)) {
+            out.add(String.format(java.util.Locale.ROOT, "%s@%.2f,%.2f,%.2f %s", still.model(), still.x(), still.y(), still.z(),
+                still.staticModel() ? "static" : "animated"));
+        }
+        return out;
     }
 
     /** For the checks: every still prop in memory as "model@x,y,z". */

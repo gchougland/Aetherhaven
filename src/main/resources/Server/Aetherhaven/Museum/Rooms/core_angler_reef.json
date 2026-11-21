@@ -78,7 +78,7 @@
           ],
           [
             12,
-            6,
+            5,
             9
           ]
         ]
@@ -86,12 +86,12 @@
       "fillAt": 0,
       "use": {
         "cell": [
-          10,
-          3,
-          4
+          8,
+          6,
+          6
         ],
         "kind": "keepers_hatch",
-        "facing": "south"
+        "facing": "west"
       },
       "board": {
         "cell": [
@@ -124,12 +124,12 @@
       "fillAt": 0,
       "use": {
         "cell": [
-          6,
-          4,
-          3
+          5,
+          5,
+          2
         ],
         "kind": "keepers_hatch",
-        "facing": "south"
+        "facing": "west"
       },
       "board": {
         "cell": [
@@ -162,12 +162,12 @@
       "fillAt": 0,
       "use": {
         "cell": [
-          6,
-          4,
-          9
+          5,
+          5,
+          10
         ],
         "kind": "keepers_hatch",
-        "facing": "north"
+        "facing": "west"
       },
       "board": {
         "cell": [
@@ -201,8 +201,8 @@
       "use": {
         "cell": [
           3,
-          4,
-          5
+          5,
+          6
         ],
         "kind": "keepers_hatch",
         "facing": "east"
@@ -239,7 +239,7 @@
       "use": {
         "cell": [
           3,
-          3,
+          4,
           10
         ],
         "kind": "keepers_hatch",

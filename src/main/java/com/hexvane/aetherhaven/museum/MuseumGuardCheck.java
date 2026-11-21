@@ -208,12 +208,29 @@ public final class MuseumGuardCheck extends AbstractAsyncCommand {
         String loss = now.getDeathConfig() == null ? "none" : String.valueOf(now.getDeathConfig().getItemsLossMode());
         String lossParent = parent.getDeathConfig() == null ? "none" : String.valueOf(parent.getDeathConfig().getItemsLossMode());
         require(!place, "config " + when, "block placement is allowed");
-        require(gather == parentGather && breakNow == breakParent, "config " + when, "gathering " + gather + "/" + parentGather + ", breaking " + breakNow + "/" + breakParent);
+        // m2-play-code (Gibson: nothing breakable or placeable in the museum): breaking is off too, which also stops the
+        // Crude Hammer (CycleBlockGroup's only gate) and explosions; gathering stays off as in the parent.
+        require(!breakNow && !gather, "config " + when, "gathering " + gather + "/" + parentGather + ", breaking " + breakNow + "/" + breakParent);
         require(respawn.equals(respawnParent) && loss.equals(lossParent), "config " + when, "respawn " + respawn + "/" + respawnParent + ", items lost " + loss + "/" + lossParent);
+        // The roots that change a block with no allow flag of their own (the hoe's till, the fertilisers, the farming
+        // stage tools) carry the tag the museum config blocks.
+        List<String> locked = new ArrayList<>();
+        for (String rootId : LOCKED_ROOTS) {
+            var root = com.hypixel.hytale.server.core.modules.interaction.interaction.config.RootInteraction.getAssetMap().getAsset(rootId);
+            require(root != null, "config " + when, "no root interaction " + rootId);
+            require(!now.getWorldConfig().isRootInteractionAllowed(root), "config " + when, rootId + " may run inside");
+            require(parent.getWorldConfig().isRootInteractionAllowed(root), "config " + when, rootId + " is blocked in town too");
+            locked.add(rootId);
+        }
         facts.add("Gameplay config of the " + when + ": " + id + ", placement allowed=" + place + " (the parent Aetherhaven: "
-            + parent.getWorldConfig().isBlockPlacementAllowed() + "), breaking " + breakNow + ", gathering " + gather + ", respawn " + respawn
-            + ", items lost at death " + loss + " (all three as the parent).");
+            + parent.getWorldConfig().isBlockPlacementAllowed() + "), breaking " + breakNow + " (parent " + breakParent + "), gathering " + gather
+            + ", respawn " + respawn + ", items lost at death " + loss + " (both as the parent); roots refused inside and allowed in town "
+            + locked + ".");
     }
+
+    /** The block-changing roots with no allow flag that the museum config refuses by tag. */
+    static final List<String> LOCKED_ROOTS = List.of("Hoe_Till", "Fertilizer_Use", "Fertilizer_Crystal_Use",
+        "Root_ChangeFarmingStage_Decrease", "Root_ChangeFarmingStage_Increase", "Root_ChangeFarmingStage_Set");
 
     /** Any thread. Which roles the vanilla Capture Crate's group takes. */
     private static void crateFacts(List<String> facts) {

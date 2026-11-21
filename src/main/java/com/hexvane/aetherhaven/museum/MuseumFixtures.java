@@ -945,12 +945,21 @@ public final class MuseumFixtures {
         double[] point = specimenPoint(specimen, place);
         double x = point[0], y = point[1], z = point[2];
         if (!writes(piece, place, new int[] {(int) Math.floor(x), (int) Math.floor(y), (int) Math.floor(z)})
-            || !MuseumDisplayService.entitiesAwake(world, x, y, z) || stillsNear(world, specimen.model(), x, y, z) > 0) {
+            || !MuseumDisplayService.entitiesAwake(world, x, y, z)) {
+            return 0;
+        }
+        // m2-play-code: a mounted beast is a specimen, the static model with no Idle; one an older jar stood with its
+        // animation sets is taken away here and stood up again static.
+        int animated = com.hexvane.aetherhaven.museum.show.ShowSpecimen.removeAnimatedNear(world, specimen.model(), x, y, z);
+        if (animated > 0) {
+            LOG.atInfo().log("Museum: set piece %s: %s animated %s replaced by the static model", piece.id(), animated, specimen.model());
+        }
+        if (stillsNear(world, specimen.model(), x, y, z) > 0) {
             return 0;
         }
         float yaw = (float) ((((specimen.yawDegrees() + 90.0 * place.rotation()) % 360.0) + 360.0) % 360.0);
         float scale = specimen.scale() > 0 ? (float) specimen.scale() : 1f;
-        boolean spawned = com.hexvane.aetherhaven.museum.show.ShowSpecimen.spawnStill(world, specimen.model(), x, y, z, yaw, scale) != null;
+        boolean spawned = com.hexvane.aetherhaven.museum.show.ShowSpecimen.spawnStill(world, specimen.model(), x, y, z, 0f, yaw, 0f, scale, true) != null;
         if (spawned) {
             LOG.atInfo().log("Museum: set piece %s stood %s at %.2f,%.2f,%.2f yaw %.0f scale %.2f", piece.id(), specimen.model(), x, y, z, yaw, scale);
         }

@@ -67,6 +67,23 @@ public final class MuseumDisplayService {
         return spawn(world, itemId, at, yawRadians, 1f);
     }
 
+    /**
+     * m2-play-code (Gibson's first play: "you placed item pickups instead of entity tool item entities"). The stack an
+     * exhibit entity carries. The creative Entity Tool places an item as a still entity by setting
+     * {@code ItemStack.setOverrideDroppedItemAnimation(true)} on the stack of every item entity it spawns
+     * ({@code EntitySpawnPage.spawnItem}, all three branches, read with javap on the 0.7.7 jar; also
+     * {@code BuilderToolsPacketHandler} keeps it when the tool swaps an entity's item), as this mod's own shop
+     * counters do ({@code ShopSpotJewelrySupport.buildDisplayStack}). Without it the client draws the entity as a
+     * dropped item, with the drop animation. The flag is part of the stack's codec, so a saved display keeps it, and
+     * {@link #right} replaces a display saved without it.
+     */
+    @Nonnull
+    static ItemStack stillStack(@Nonnull String itemId) {
+        ItemStack stack = new ItemStack(itemId, 1);
+        stack.setOverrideDroppedItemAnimation(true);
+        return stack;
+    }
+
     /** A plain block (an ore, a bar of soil) is drawn as a cube: this much smaller again, so it never fills a case. */
     static final float BLOCK_ITEM_FACTOR = 0.6f;
 
@@ -140,7 +157,7 @@ public final class MuseumDisplayService {
         holder.addComponent(NetworkId.getComponentType(), new NetworkId(store.getExternalData().takeNextNetworkId()));
         holder.addComponent(TransformComponent.getComponentType(), new TransformComponent(new Vector3d(at), rotation));
         holder.addComponent(Intangible.getComponentType(), Intangible.INSTANCE);
-        holder.addComponent(ItemComponent.getComponentType(), new ItemComponent(new ItemStack(itemId, 1)));
+        holder.addComponent(ItemComponent.getComponentType(), new ItemComponent(stillStack(itemId)));
         holder.addComponent(PreventPickup.getComponentType(), PreventPickup.INSTANCE);
         holder.addComponent(PreventItemMerging.getComponentType(), PreventItemMerging.INSTANCE);
         holder.addComponent(HeadRotation.getComponentType(), new HeadRotation(rotation));
@@ -379,10 +396,16 @@ public final class MuseumDisplayService {
 
     /** A display entity as the Museum 2 shows see it: its item, its place, its yaw and whether it carries a model. */
     public record Display(@Nonnull UUID id, @Nonnull String itemId, double x, double y, double z, float yawDegrees, boolean model,
-                          float pitchDegrees, float rollDegrees, float scale) {
+                          float pitchDegrees, float rollDegrees, float scale, boolean still) {
         /** m2-poses: the shape every caller had before the attitude and the scale were read too (those read as unknown). */
         public Display(@Nonnull UUID id, @Nonnull String itemId, double x, double y, double z, float yawDegrees, boolean model) {
-            this(id, itemId, x, y, z, yawDegrees, model, 0f, 0f, -1f);
+            this(id, itemId, x, y, z, yawDegrees, model, 0f, 0f, -1f, true);
+        }
+
+        /** m2-play-code: the shape before {@code still} (the stack's override of the dropped-item animation) was read. */
+        public Display(@Nonnull UUID id, @Nonnull String itemId, double x, double y, double z, float yawDegrees, boolean model,
+                       float pitchDegrees, float rollDegrees, float scale) {
+            this(id, itemId, x, y, z, yawDegrees, model, pitchDegrees, rollDegrees, scale, true);
         }
     }
 
@@ -407,7 +430,8 @@ public final class MuseumDisplayService {
                     Rotation3f rotation = transform.getRotation();
                     float yaw = (float) Math.toDegrees(rotation.yaw());
                     plain.add(new Display(id.getUuid(), item.getItemStack().getItemId(), at.x, at.y, at.z, yaw, false,
-                        (float) Math.toDegrees(rotation.pitch()), (float) Math.toDegrees(rotation.roll()), -1f));
+                        (float) Math.toDegrees(rotation.pitch()), (float) Math.toDegrees(rotation.roll()), -1f,
+                        item.getItemStack().getOverrideDroppedItemAnimation()));
                 }
             });
         // Whether a model is on it, and the scale the client is sent, are read after the walk: a component that is not
@@ -421,7 +445,7 @@ public final class MuseumDisplayService {
             EntityScaleComponent entityScale = !valid || hasModel ? null : store.getComponent(ref, EntityScaleComponent.getComponentType());
             float scale = !valid ? -1f : hasModel ? model.getModel().getScale() : entityScale == null ? 1f : entityScale.getScale();
             found.add(new Display(display.id(), display.itemId(), display.x(), display.y(), display.z(), display.yawDegrees(), hasModel,
-                display.pitchDegrees(), display.rollDegrees(), scale));
+                display.pitchDegrees(), display.rollDegrees(), scale, display.still()));
         }
         return found;
     }
@@ -675,7 +699,7 @@ public final class MuseumDisplayService {
         holder.addComponent(Intangible.getComponentType(), Intangible.INSTANCE);
         holder.addComponent(PropComponent.getComponentType(), PropComponent.get());
         holder.ensureComponent(UUIDComponent.getComponentType());
-        holder.addComponent(ItemComponent.getComponentType(), new ItemComponent(new ItemStack(itemId, 1)));
+        holder.addComponent(ItemComponent.getComponentType(), new ItemComponent(stillStack(itemId)));
         holder.addComponent(PreventPickup.getComponentType(), PreventPickup.INSTANCE);
         holder.addComponent(PreventItemMerging.getComponentType(), PreventItemMerging.INSTANCE);
         holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(model));
@@ -733,6 +757,11 @@ public final class MuseumDisplayService {
         // A posed display that came back from disk has lost its model (the engine saves the item, not a code-built
         // model): it is not right, and is stood up again. So is one whose room was turned under it.
         if (!display.itemId().equals(itemId) || (posed && !(display.model() && sameYaw(display.yawDegrees(), yawOf(plan, seat, itemId, true))))) {
+            return false;
+        }
+        // m2-play-code: a display saved by an older jar was drawn as a dropped item (no animation override); it is not
+        // right, and is replaced by a still one in the same pass (removed, then spawned: never two on one seat).
+        if (!display.still()) {
             return false;
         }
         return exact(plan, seat, display, itemId, posed, fromBlock);

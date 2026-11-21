@@ -89,7 +89,7 @@
       "use": {
         "cell": [
           3,
-          4,
+          5,
           2
         ],
         "kind": "keepers_hatch",
@@ -127,7 +127,7 @@
       "use": {
         "cell": [
           3,
-          3,
+          4,
           10
         ],
         "kind": "keepers_hatch",
@@ -165,7 +165,7 @@
       "use": {
         "cell": [
           6,
-          2,
+          3,
           4
         ],
         "kind": "keepers_hatch",
@@ -203,7 +203,7 @@
       "use": {
         "cell": [
           11,
-          2,
+          3,
           10
         ],
         "kind": "keepers_hatch",

@@ -22,7 +22,7 @@
       }
     ],
     "Group": "Wood",
-    "HitboxType": "Full",
+    "HitboxType": "Aetherhaven_Museum_Keepers_Hatch",
     "Gathering": {
       "Breaking": {
         "GatherType": "Unbreakable"
@@ -41,8 +41,7 @@
         ]
       }
     },
-    "InteractionHint": "aetherhaven_museum.display.hint",
-    "RequiresAlphaBlending": true
+    "InteractionHint": "aetherhaven_museum.display.hint"
   },
   "Tags": {
     "Type": [

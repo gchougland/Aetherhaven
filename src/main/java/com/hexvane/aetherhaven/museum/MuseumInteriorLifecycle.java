@@ -321,6 +321,12 @@ public final class MuseumInteriorLifecycle {
                 if (townId == null || !MuseumInteriorService.isInterior(world) || DISSOLVED.contains(townId)) {
                     continue;
                 }
+                // m2-play-code (the guard reviewer's finding 4b): an older interior the boot loaded keeps the parent's
+                // config, which breaks, places and pours, until something reconciles it; a player who logged out
+                // inside comes back into it without any open. The sweep guards every loaded interior within 5 s.
+                if (!MuseumInteriorService.GAMEPLAY_CONFIG.equals(world.getWorldConfig().getGameplayConfig())) {
+                    world.execute(() -> MuseumInteriorService.guardFluids(world));
+                }
                 CompletableFuture<Void> sleep;
                 synchronized (LOCK) {
                     // Looked at again under the lock: a dissolve that began after the look above must not find no

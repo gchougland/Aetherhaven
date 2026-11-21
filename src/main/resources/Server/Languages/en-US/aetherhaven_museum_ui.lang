@@ -6,6 +6,7 @@ placard.given=Given by {donor} on {day}
 placard.givenNoDay=Given by {donor}
 placard.givenUnknown=On show
 placard.forGood=Given by {donor} for good
+placard.copied={given}. Copied out by the Curator from their reading.
 placard.tally.set={set}: {shown} of {total}
 placard.tally.mount={shown} of {total} on show here
 placard.reward=When the set is whole

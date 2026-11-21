@@ -43,6 +43,45 @@ public final class MuseumStacks {
         return Item.getAssetMap().getAsset(stack.getItemId()) == null ? null : stack;
     }
 
+    /**
+     * m2-play-code. The metadata key that marks the Curator's copy of a lore note a member READ and lodged in the
+     * Reading Room (no item left any pack). A copy is never handed to a player: not on a refusal, not owed, not taken
+     * back ({@link MuseumTakeBack} refuses it and says so).
+     */
+    public static final String CURATOR_COPY = "AetherhavenMuseumCuratorCopy";
+
+    /** The Curator's copy of a note: one of the note item, marked. */
+    @Nonnull
+    public static ItemStack curatorCopy(@Nonnull String itemId) {
+        return new ItemStack(itemId, 1).withMetadata(CURATOR_COPY, com.hypixel.hytale.codec.Codec.BOOLEAN, Boolean.TRUE);
+    }
+
+    /** Whether a stack is a Curator's copy. */
+    public static boolean isCuratorCopy(@Nullable ItemStack stack) {
+        if (stack == null || ItemStack.isEmpty(stack)) {
+            return false;
+        }
+        Boolean copy = stack.getFromMetadataOrNull(CURATOR_COPY, com.hypixel.hytale.codec.Codec.BOOLEAN);
+        return Boolean.TRUE.equals(copy);
+    }
+
+    /** Whether a saved stack text is a Curator's copy. */
+    public static boolean isCuratorCopy(@Nullable String saved) {
+        return isCuratorCopy(ItemStackData.fromText(saved));
+    }
+
+    /** The stacks without the Curator's copies (which are never handed to anyone). */
+    @Nonnull
+    public static java.util.List<ItemStack> withoutCopies(@Nonnull java.util.List<ItemStack> stacks) {
+        java.util.List<ItemStack> out = new java.util.ArrayList<>(stacks.size());
+        for (ItemStack stack : stacks) {
+            if (!isCuratorCopy(stack)) {
+                out.add(stack);
+            }
+        }
+        return out;
+    }
+
     /** The item id a saved text names, read without asking whether the item exists here; null when unreadable. */
     @Nullable
     public static String itemIdOf(@Nullable String saved) {
