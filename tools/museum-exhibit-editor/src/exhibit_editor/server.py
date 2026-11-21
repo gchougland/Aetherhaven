@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from .assets import Assets, safe_rel
 from .catalog import POSES_MARKER, Catalog, poses_read
 from .config import AppConfig
+from .roomprefab import RoomPrefabs
 from .writer import FIXTURES_REL, POSES_REL, SaveRefused, Writer
 
 APP_NAME = "Aetherhaven Museum Exhibit Editor"
@@ -87,6 +88,7 @@ class EditorServer(ThreadingHTTPServer):
         self.assets = Assets(self.resources, assets_zip, packs)
         self.catalog = Catalog(self.resources, self.assets, seat_dump, packs)
         self.writer = Writer(self.resources, self.catalog.item_ids)
+        self.room_prefabs = RoomPrefabs(self.resources, self.assets)
         self.config_file = config_file
         self.lifecycle = lifecycle or Lifecycle("none")
         self.save_lock = threading.Lock()
@@ -184,6 +186,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, self.server.catalog.build())
             if path == "/api/resolve":
                 return self._resolve(parse_qs(parts.query))
+            if path == "/api/roomprefab":
+                q = parse_qs(parts.query)
+                got = self.server.room_prefabs.get(q.get("room", [""])[0])
+                if got is None:
+                    return self._json(404, {"error": "unknown room"})
+                return self._json(200, got)
             if path == "/api/config":
                 return self._json(200, AppConfig.load(self.server.config_file).to_dict())
             if path.startswith("/api/"):

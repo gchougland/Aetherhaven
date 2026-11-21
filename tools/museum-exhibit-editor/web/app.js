@@ -4,6 +4,7 @@ import * as M from './museum_math.js';
 import { View } from './scene.js';
 import { loadModel, fetchJson, cubeObject, setOpacity } from './model.js';
 import { renderList, renderInspector, renderStatus, wayGlyph } from './panels.js';
+import { buildRoomContext } from './roomctx.js';
 
 const Q = new URLSearchParams(location.search);
 const TOKEN = document.querySelector('meta[name="exhibit-token"]')?.content || '';
@@ -21,6 +22,7 @@ export const S = {
   snap: { on: true, move: 1 / 32, turn: 15, scale: 0.05 }, undo: [], redo: [], touched: new Set(), lastSave: null,
   saveNote: null, filter: { q: '', ways: new Set(['posed', 'item', 'specimen', 'figure', 'none']) }, config: {},
   userActed: false, nodes: new Map(), drag: null, mountKey: null, status: 'loading', drawGen: 0,
+  room: { byKind: {}, radius: 6, cache: new Map(), key: null, gen: 0, stats: null, error: null },
 };
 let view;
 
@@ -203,6 +205,9 @@ async function loadAll() {
   if (S.config.snapMove !== undefined) S.snap.move = S.config.snapMove || 0;
   if (S.config.snapTurn !== undefined) S.snap.turn = S.config.snapTurn || 0;
   if (S.config.snapScale !== undefined) S.snap.scale = S.config.snapScale || 0;
+  if (S.config.roomByKind && typeof S.config.roomByKind === 'object') S.room.byKind = { ...S.config.roomByKind };
+  if (S.config.roomRadius > 0) S.room.radius = S.config.roomRadius;
+  if (+Q.get('radius') > 0) S.room.radius = +Q.get('radius'); // address overrides are never saved
   // Habitat residents are rows too (no handle; the game places them): one per resident, with the dump's id form
   // `<room>/habitat:<id>#<n>`. Drawn as the habitat's hatch or gate, its boxes and the creature at a home point.
   const habRows = [];
@@ -260,6 +265,66 @@ async function applyWayRule() {
 async function resolveItem(id) {
   if (!S.facts.has(id)) S.facts.set(id, await fetchJson('/api/resolve?item=' + encodeURIComponent(id)));
   return S.facts.get(id);
+}
+
+// ---- room context: the real room around the mount (roomctx.js, museum_math.contextBlocks) -------------------------
+/** On by default for a kind whose seat lies outside its own cells (hoist, keepers hatch, picture frame); else off.
+ *  A click remembers the choice per kind of fixture in the tool's config; ?room=1|0 overrides without saving. */
+function roomOn(ex) {
+  if (Q.get('room') === '1') return true;
+  if (Q.get('room') === '0') return false;
+  if (typeof S.room.byKind[ex.kind] === 'boolean') return S.room.byKind[ex.kind];
+  return M.seatOutside(kindData(ex.kind)) > 0.01;
+}
+/** A fixture whose exhibit hangs well away from it (the Hoist Winch: 4 up, 2 out): framed so both show. */
+function hangs(ex) { return ex.effWay !== 'habitat' && M.seatOutside(kindData(ex.kind)) >= 1.5; }
+function contextPoints(ex) {
+  const pts = M.seatPoints(kindData(ex.kind));
+  if (ex.effWay === 'habitat' && ex.habGeo) { for (const b of ex.habGeo.boxes) pts.push(b.min, b.max); pts.push(ex.habGeo.home); }
+  return pts;
+}
+async function updateRoomContext(ex) {
+  const R = S.room;
+  const on = roomOn(ex);
+  const key = ex.room.split('#')[0] + '/' + ex.mount + '|' + (ex.effWay === 'habitat' ? ex.id : '') + '|' + R.radius;
+  const want = on ? key : null;
+  setContextClipFor(ex);
+  if (R.key === want) return;
+  const gen = ++R.gen;
+  R.key = want; R.error = null;
+  if (!on) { R.stats = null; view.setContext(null); return; }
+  let hit = R.cache.get(key);
+  if (!hit) {
+    const data = await fetchJson('/api/roomprefab?room=' + encodeURIComponent(ex.room.split('#')[0]));
+    if (gen !== R.gen) return;
+    if (!data || !Array.isArray(data.blocks)) { R.stats = null; R.error = 'no room prefab' + (data && data.error ? ': ' + data.error : ''); view.setContext(null); return; }
+    const t0 = performance.now();
+    const k = kindData(ex.kind) || {};
+    const sel = M.contextBlocks(data, { cell: ex.cell, facing: ex.facing, kindCells: k.cells, points: contextPoints(ex), radius: R.radius,
+      hang: hangs(ex), seats: M.seatPoints(k) });
+    const built = await buildRoomContext(data, sel);
+    built.stats.ms = Math.round(performance.now() - t0);
+    built.stats.prefab = data.prefab;
+    hit = built;
+    R.cache.set(key, hit);
+    if (R.cache.size > 24) R.cache.delete(R.cache.keys().next().value);
+    if (gen !== R.gen) return;
+  }
+  R.stats = hit.stats;
+  view.setContext(hit.group);
+}
+/** The cutaway sits 0.75 beyond the selected exhibit, toward the camera; the room's floor always stays. */
+function setContextClipFor(ex) {
+  if (!ex || !view) return;
+  const feet = (S.roomFloor.get(ex.room) ?? ex.cell[1]) - ex.cell[1];
+  view.setContextClip({ focus: selectedSeatPoint(), margin: 0.75, floorY: Math.min(0, feet) });
+}
+async function toggleRoom() {
+  const ex = S.byId.get(S.sel); if (!ex) return;
+  S.room.byKind[ex.kind] = !roomOn(ex);
+  persistConfig();
+  await updateRoomContext(ex); // the camera stays where it is: the room is not part of the framed bounds
+  renderPanels();
 }
 
 // ---- drawing a mount ------------------------------------------------------------------------------------------------
@@ -574,6 +639,7 @@ async function select(id, opts = {}) {
   if (t.none && S.level === 2) S.level = 1;
   if (!modeAllowed(ex, targetFor(ex), S.mode)) S.mode = ['translate', 'rotate', 'scale'].find(m => modeAllowed(ex, targetFor(ex), m)) || S.mode;
   await drawMount(ex);
+  await updateRoomContext(ex);
   if (changedMount && !opts.keepView) setView(S.view === 'orbit' ? 'orbit' : S.view);
   else if (!opts.keepView) setView(S.view);
   refresh();
@@ -591,13 +657,20 @@ function setView(name) {
   const target = selectedSeatPoint();
   const objs = [view.fixture, view.exhibits];
   const b = view.boundsOf(objs);
-  if (name === 'visitor') view.setVisitor((S.roomFloor.get(ex.room) ?? ex.cell[1]) - ex.cell[1], target);
+  if (hangs(ex)) {
+    // what the exhibit hangs from (the hoist's beams, two blocks above its seat) belongs in every framed view
+    const p = M.seat(ctxOf(ex));
+    b.expandByPoint(new THREE.Vector3(p.x, p.y + 2, p.z)).expandByPoint(new THREE.Vector3(0, 0, 0));
+  }
+  if (name === 'visitor' && hangs(ex)) view.setFramed(b);
+  else if (name === 'visitor') view.setVisitor((S.roomFloor.get(ex.room) ?? ex.cell[1]) - ex.cell[1], target);
   else if (name === 'orbit') view.setOrbit(target, b);
   else view.setOrtho(name, b);
   renderViewbar();
 }
 function refresh() {
   placeAllCheap();
+  setContextClipFor(S.byId.get(S.sel)); // the cutaway follows the exhibit through drags, typed numbers and undo
   renderPanels();
   writeState();
   updateTitle();
@@ -616,7 +689,8 @@ function writeState() {
   const axes = tf && tf.rotDeg ? M.drawnAxes(tf.rotDeg) : null;
   stateEl.dataset.numbers = JSON.stringify({ target: t.none ? null : { level: t.level, file: t.file, path: t.path, point: t.pointKey || t.entryKey },
     point: st?.point ?? null, pose: st?.pose ?? null, world: tf ? { pos: tf.pos, rotDeg: tf.rotDeg, scale: tf.scale, scaleSent: tf.scaleSent } : null,
-    axes, pending: pendingKeys().length });
+    axes, pending: pendingKeys().length, room: S.room.stats ? { on: true, radius: S.room.radius, ...S.room.stats } : { on: false },
+    camera: view.persp.position.toArray().map(v => Math.round(v * 100) / 100) });
 }
 
 // ---- badges and view bar ----------------------------------------------------------------------------------------------
@@ -651,6 +725,12 @@ function renderBadges() {
     add('Idle (pose clip) frame 0; armour on its rig nodes (the piece rule, inferred): ' + (on.join(', ') || 'none') + (off.length ? ' · not drawn (no model): ' + off.join(', ') : ''));
   }
   if (ex.kind === 'shield_boss' && ex.effWay === 'posed') add('check in game: by these rules its face is toward the wall');
+  if (roomOn(ex)) {
+    const st = S.room.stats;
+    if (S.room.error) add('Room: ' + S.room.error);
+    else if (st) add(`Room: ${st.blocks} blocks of ${st.kinds} kinds within ${S.room.radius} of the fixture and its seats, from ${(st.prefab || '').split('/').pop()} (${st.ms} ms); dimmed, not selectable; the part in front of the exhibit is cut away` +
+      (st.fluids ? `; ${st.fluids} fluid cells` : '') + (st.unresolved.length ? '; not found: ' + st.unresolved.join(', ') : '') + '; set pieces and live water are not drawn');
+  }
   if ((S.level === 2 || hasEntry(ex)) && !S.cat.posesRead) add('Poses/core.json: not read by the game yet');
   const t = targetFor(ex);
   if (t.none) add(t.none);
@@ -666,6 +746,13 @@ function renderViewbar() {
   const escA = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   modes.innerHTML = MM.map(([k, n, key]) => `<button data-mode="${k}" class="${S.mode === k && t && modeAllowed(ex, t, k) ? 'on' : ''}" ${t && modeAllowed(ex, t, k) ? '' : `disabled title="${escA(whyNot(k))}"`}>${n}<kbd>${key}</kbd></button>`).join('');
   const fm = v => (v ? (Math.abs(v * 64 - Math.round(v * 64)) < 1e-9 ? '1/' + Math.round(1 / v) : v) : 'off');
+  const rb = document.getElementById('roombtn'), rr = document.getElementById('roomrad');
+  if (rb && ex) {
+    const on = roomOn(ex), st = S.room.stats;
+    rb.className = on ? 'on' : '';
+    rb.innerHTML = 'Room' + (on && st ? `<span class="count">${st.blocks}</span>` : '') + '<kbd>G</kbd>';
+    rr.value = String(S.room.radius); rr.disabled = !on;
+  }
   document.getElementById('snapbtn').innerHTML = `Snap ${S.snap.on ? fm(S.snap.move) + ' · ' + (S.snap.turn ? S.snap.turn + '°' : 'off') + ' · ' + (S.snap.scale || 'off') : 'off'}<kbd>X</kbd>`;
 }
 
@@ -757,7 +844,8 @@ const api_ = {
   seat0Of, entryFrom: k => S.entryFrom.get(k), wayGlyph,
 };
 async function persistConfig() {
-  const cfg = { ...S.config, snapMove: S.snap.move, snapTurn: S.snap.turn, snapScale: S.snap.scale, lastExhibit: S.sel, view: S.view };
+  const cfg = { ...S.config, snapMove: S.snap.move, snapTurn: S.snap.turn, snapScale: S.snap.scale, lastExhibit: S.sel, view: S.view,
+    roomByKind: { ...S.room.byKind }, roomRadius: S.room.radius };
   S.config = cfg;
   try { await api('/api/config', cfg); } catch { /* config is a convenience */ }
 }
@@ -782,6 +870,7 @@ function bindKeys() {
     const modeKeys = { w: 'translate', e: 'rotate', r: 'scale' };
     if (modeKeys[k]) { const ex = S.byId.get(S.sel); if (ex && modeAllowed(ex, targetFor(ex), modeKeys[k])) { S.mode = modeKeys[k]; attachGizmo(); renderViewbar(); } return; }
     if (k === 'x') { S.snap.on = !S.snap.on; renderViewbar(); return; }
+    if (k === 'g') { toggleRoom(); return; }
     if (k === 'f') return setView(S.view);
     if (e.key === '[' || e.key === ']' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       const vis = S.visibleIds || [];
@@ -795,6 +884,11 @@ function bindKeys() {
   document.getElementById('cams').addEventListener('click', e => { const b = e.target.closest('button[data-cam]'); if (b) setView(b.dataset.cam); });
   document.getElementById('modes').addEventListener('click', e => { const b = e.target.closest('button[data-mode]'); if (b && !b.disabled) { S.mode = b.dataset.mode; attachGizmo(); renderViewbar(); } });
   document.getElementById('snapbtn').addEventListener('click', () => { S.snap.on = !S.snap.on; renderViewbar(); });
+  document.getElementById('roombtn').addEventListener('click', () => toggleRoom());
+  document.getElementById('roomrad').addEventListener('change', async e => {
+    S.room.radius = +e.target.value || 6; persistConfig();
+    const ex = S.byId.get(S.sel); if (ex) { await updateRoomContext(ex); renderPanels(); }
+  });
 }
 
 // ---- solo sheet (G2) --------------------------------------------------------------------------------------------------
@@ -904,13 +998,28 @@ async function selftest(name) {
     lines.push(`entry ${ex.kind}/${ex.itemId}: ${JSON.stringify(e)} (expected offset [0,0,0.0313], yaw 15, pitch 0, roll 0, scale 0)`);
     lines.push(`drawn as a posed block: ${!!tf?.posedBlock}, yaw ${tf?.rotDeg?.yaw} (seat 180 + 15)`);
     if (!e || Math.abs(e.offset[2] - 0.0313) > 1e-9 || e.offset[0] || e.offset[1] || e.yaw !== 15 || e.pitch || e.roll || e.scale || !tf?.posedBlock || tf.rotDeg.yaw !== 195) fail(lines.join(' | '));
+  } else if (name === 'room-toggle') {
+    // the person's route: the radius list, then G (toggleRoom); both remembered in the tool's config
+    const until = async (ok, what) => { for (let i = 0; i < 200; i++) { if (await ok()) return; await new Promise(r => setTimeout(r, 25)); } fail('timed out: ' + what); };
+    if (!roomOn(ex) || !S.room.stats) fail('room not on for ' + ex.id);
+    const n6 = S.room.stats.blocks;
+    const rr = document.getElementById('roomrad');
+    rr.value = '3'; rr.dispatchEvent(new Event('change'));
+    await until(() => S.room.stats && S.room.radius === 3 && S.room.stats.blocks !== n6, 'radius 3 rebuild');
+    const n3 = S.room.stats.blocks;
+    const cam = view.persp.position.toArray().join(',');
+    await toggleRoom();
+    const kids = view.context.children.length, camAfter = view.persp.position.toArray().join(',');
+    await until(async () => { const c = (await api('/api/config')).json || {}; return c.roomByKind && c.roomByKind[ex.kind] === false && c.roomRadius === 3; }, 'config write');
+    lines.push(`radius 6 -> 3: ${n6} -> ${n3} blocks; G: context groups ${kids}, camera ${cam === camAfter ? 'kept' : 'MOVED'}; config roomByKind.${ex.kind} = false, roomRadius = 3`);
+    if (!(n3 < n6 && kids === 0 && cam === camAfter)) fail(lines.join(' | '));
   } else if (name === 'draw-all') {
     // every row draws something: its fixture (or state block) and, unless the way has none, its exhibit; no grey
     // placeholder box. Counts per way, and the rows that fail.
     const tri = o => { let n = 0; o.traverse(m => { if (m.isMesh && m.geometry) { const g = m.geometry; n += (g.index ? g.index.count : g.attributes.position.count) / 3; } }); return n; };
     const isPh = o => { let p = false; o.traverse(m => { if (m.isMesh && m.material && m.material.wireframe) p = true; }); return p; };
     const per = {}, bad = [];
-    let glassRows = 0;
+    let glassRows = 0, roomRows = 0, roomMax = 0;
     for (const e of S.exhibits) {
       await select(e.id, { noScroll: true });
       const fx = tri(view.fixture), exT = tri(view.exhibits);
@@ -924,8 +1033,13 @@ async function selftest(name) {
       if (isPh(view.exhibits) || isPh(view.fixture)) bad.push(e.id + ': placeholder');
       if (e.effWay === 'stage' && e.anchorState && e.anchorState.missing) bad.push(e.id + ': state block ' + e.anchorState.block + ' not found');
       if (e.effWay === 'figure' && (e.armour || []).some(p => !p.drawn)) bad.push(e.id + ': armour piece not drawn');
+      if (roomOn(e)) {
+        const st = S.room.stats;
+        if (!st || !st.blocks) bad.push(e.id + ': room context empty' + (S.room.error ? ' (' + S.room.error + ')' : ''));
+        else { roomRows++; roomMax = Math.max(roomMax, st.ms); if (st.unresolved.length) bad.push(e.id + ': room blocks not found ' + st.unresolved.join(',')); }
+      }
     }
-    lines.push('rows ' + S.exhibits.length + ' ' + JSON.stringify(per) + '; rows whose fixture has glass: ' + glassRows);
+    lines.push('rows ' + S.exhibits.length + ' ' + JSON.stringify(per) + '; rows whose fixture has glass: ' + glassRows + '; rows with the room drawn: ' + roomRows + ' (slowest build ' + roomMax + ' ms)');
     if (bad.length) fail(lines[0] + ' | ' + bad.slice(0, 30).join(' | ') + (bad.length > 30 ? ' | ...' + bad.length : ''));
   } else fail('unknown self-test ' + name);
   stateEl.dataset.selftest = name + ' pass: ' + lines.join(' | ');

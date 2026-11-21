@@ -66,6 +66,10 @@ body.noui #app { grid-template-columns: 1fr; }
 .seg button kbd, .seg-btn kbd { font: 10px var(--mono); color: #9a958c; margin-left: 4px; }
 .seg button.on kbd { color: var(--oxblood-soft); }
 .seg-btn { border: 1px solid #4a4d52; }
+#roomseg select { background: #33363b; color: #d8d4cc; border: 0; padding: 2px 4px; font: inherit; cursor: pointer; }
+#roomseg select:disabled { color: #6c6f75; cursor: default; }
+#roomseg .count { font: 10px var(--mono); color: #9a958c; margin-left: 5px; }
+#roomseg button.on .count { color: var(--oxblood-soft); }
 #badges { position: absolute; left: 10px; top: 6px; z-index: 2; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; pointer-events: none; }
 .badge { background: var(--parchment-100); border: 1px solid var(--walnut-500); color: var(--walnut-700); padding: 2px 7px; font-size: 12px; max-width: 520px; }
 #view { flex: 1; min-height: 0; position: relative; }

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { TransformControls } from 'three/addons/TransformControls.js';
 import { ENTITY_HALF_TURN_DEG } from './museum_math.js';
+import { updateContextClip } from './roomctx.js';
 
 // Colours are taken as bytes, no sRGB conversion: the shading factor multiplies texture bytes like the reference
 // rasteriser (model_render) does. So colour management is off and the output is linear (= bytes in, bytes out).
@@ -17,6 +18,7 @@ export class View {
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
     this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     this.renderer.setClearColor(VIEW_BG, 1);
+    this.renderer.localClippingEnabled = true; // the room context's cutaway planes
     host.appendChild(this.renderer.domElement);
     this.scene = new THREE.Scene();
     this.persp = new THREE.PerspectiveCamera(60, 1, 0.01, 200);
@@ -26,6 +28,8 @@ export class View {
     this.fixture = new THREE.Group(); this.root.add(this.fixture);
     this.exhibits = new THREE.Group(); this.root.add(this.exhibits);
     this.helpers = new THREE.Group(); this.root.add(this.helpers);
+    // the room around the mount (roomctx.js): its own group, outside the framed bounds and view.clear(), never picked
+    this.context = new THREE.Group(); this.context.name = 'context'; this.root.add(this.context);
     this.orbit = new OrbitControls(this.persp, this.renderer.domElement);
     this.orbit.enabled = false;
     this.orbit.addEventListener('change', () => this.render());
@@ -83,6 +87,8 @@ export class View {
     // The grid lies on the anchor cell's floor. A wall fixture hangs above the visitor's eye, so seen from below the
     // grid would be drawn across the exhibit like a ceiling: hide it while the camera is under it.
     for (const g of this.gridLines || []) g.visible = this.camera.position.y >= (this.gridY || 0);
+    const cc = this.contextClip;
+    if (cc) for (const g of this.context.children) updateContextClip(g, this.camera.position, cc.focus, cc.margin, cc.floorY);
     this.renderer.render(this.scene, this.camera);
   }
 
@@ -139,6 +145,15 @@ export class View {
     this.helpers.add(m);
   }
 
+  /** Show one room-context group (or none). Groups are cached by the page, so nothing is disposed here. */
+  /** clip = {focus:[x,y,z], margin, floorY}: where the room context's cutaway sits (see roomctx.js). */
+  setContextClip(clip) { this.contextClip = clip; this.render(); }
+  setContext(group) {
+    for (const c of [...this.context.children]) this.context.remove(c);
+    if (group) this.context.add(group);
+    this.render();
+  }
+
   /** The two-node exhibit of 4.2. Returns {outer, inner}. */
   makeExhibitNode(object) {
     const outer = new THREE.Object3D();
@@ -174,6 +189,29 @@ export class View {
     this.persp.lookAt(new THREE.Vector3(...target));
     const d = new THREE.Vector3(...target).sub(this.visitor.pos);
     this.visitor.yaw = Math.atan2(-d.x, -d.z); this.visitor.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z));
+    this.gizmo.camera = this.persp;
+    this.orthoFrame = null;
+    this.render();
+  }
+  /**
+   * A visitor who stands back: perspective from the front, to the right and above (looking down about 28 degrees), at the distance that
+   * fits `bounds` (used for fixtures whose seat hangs well outside them, so the fixture, the exhibit and what it
+   * hangs from are all in the picture). Right-drag still looks around from there.
+   */
+  setFramed(bounds, dir = [0.5, 0.6, 1]) {
+    this.viewName = 'visitor';
+    this.camera = this.persp; this.orbitOff();
+    this.persp.fov = 50; this.persp.updateProjectionMatrix();
+    const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+    const d = new THREE.Vector3(...dir).normalize();
+    const fit = Math.min(Math.sin(this.persp.fov / 2 * DEG), Math.sin(Math.atan(Math.tan(this.persp.fov / 2 * DEG) * (this.aspect || 1))));
+    const dist = sphere.radius / fit * 1.04;
+    this.visitor.pos.copy(sphere.center).addScaledVector(d, dist);
+    this.persp.position.copy(this.visitor.pos);
+    this.persp.up.set(0, 1, 0);
+    this.persp.lookAt(sphere.center);
+    const v = sphere.center.clone().sub(this.visitor.pos);
+    this.visitor.yaw = Math.atan2(-v.x, -v.z); this.visitor.pitch = Math.atan2(v.y, Math.hypot(v.x, v.z));
     this.gizmo.camera = this.persp;
     this.orthoFrame = null;
     this.render();

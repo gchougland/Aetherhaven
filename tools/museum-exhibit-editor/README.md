@@ -29,6 +29,22 @@ Options (all optional):
 
 The first console line is always `Museum Exhibit Editor on http://127.0.0.1:<port>/`.
 
+## The room around the fixture
+
+**Room** in the toolbar (key G) draws the real room around the selected fixture, read from the room's prefab
+(`Server/Prefabs/...`, named by the room file): every block within the chosen distance (3, 6, 9 or 12 blocks, 6 by
+default) of the fixture and its seats, with its own model or cube textures, slightly darker so the exhibit stands out.
+It is only for lining things up: it cannot be selected and is never written.
+
+- It is on by default for fixtures whose exhibit sits outside the fixture itself (the Hoist Winch, the Keepers Hatch,
+  the Picture Frame) and off for the rest. Turning it on or off is remembered for that kind of fixture, and the distance
+  is remembered too (in `exhibit_editor_config.json`).
+- Whatever stands between the camera and the exhibit (walls, tanks, lamps) is cut away as the camera moves; the floor
+  always stays. Walls are drawn from the inside only, so from outside the room you see in.
+- For the Hoist Winch the beams and chains the whale and the shark hang from stay at nearly full colour, are never cut
+  away, and the first camera stands back so the winch, the exhibit and the rig are all in view.
+- Not drawn: set pieces that the game adds later (the whale lamps, festival dressing) and live water in the tanks.
+
 ## What it writes
 
 Only two kinds of file, and nothing else ever:
@@ -106,7 +122,9 @@ node --test "web/tests/*.test.mjs"                                      # the pa
 
 Page self-tests (run the server with `--no-browser --port N --resources <a copy>`, because some save): open
 `?exhibit=<id>&selftest=kind-move-turn`, `item-tilt-scale`, `undo` or `block-drag` (a block seat with no entry yet); `?selftest=draw-all` selects every row and
-fails on any row that draws no fixture, no exhibit, a grey placeholder or an armour piece without a model. The page
+fails on any row that draws no fixture, no exhibit, a grey placeholder, an armour piece without a model, or an empty
+room (or a room block it cannot find) where the room is on. `?room=1` / `?room=0` and `?radius=N` set the room for one
+visit without saving the choice. The page
 title becomes `selftest pass` or `selftest fail: ...`.
 
 `py -m pytest` also works where pytest is installed (`pytest.ini`). The Python tests never write inside the repo:

@@ -286,8 +286,9 @@ class Assets:
         ms = bt.get("CustomModelScale")
         faces = None
         textures = bt.get("Textures")
-        # A cube block has faces; so does a CubeWithModel block (an ore: the stone cube under the ore model).
-        cube_too = model is None or bt.get("DrawType") == "CubeWithModel"
+        # A cube block has faces; so does a CubeWithModel block (an ore: the stone cube under the ore model) and a Cube
+        # block with an overlay model (Rock_Volcanic_Cracked_Lava: the rock cube under its lava cracks).
+        cube_too = model is None or bt.get("DrawType") in ("CubeWithModel", "Cube")
         if cube_too and isinstance(textures, list) and textures and isinstance(textures[0], dict):
             t = textures[0]
             f = {k: None for k in FACE_KEYS}
@@ -308,6 +309,7 @@ class Assets:
             "drawType": bt.get("DrawType"),
             "variantRotation": bt.get("VariantRotation"),
             "faces": faces,
+            "opacity": bt.get("Opacity") if isinstance(bt.get("Opacity"), str) else None,
         }
 
     def resolve_block(self, block_item_id: str) -> dict | None:
@@ -319,7 +321,7 @@ class Assets:
         b = self._block_of(bt)
         return {"id": block_item_id, "model": b["model"], "texture": b["texture"], "modelScale": b["modelScale"],
                 "variantRotation": b["variantRotation"], "cube": b["cube"], "faces": b["faces"],
-                "drawType": b["drawType"], "parents": parents,
+                "drawType": b["drawType"], "opacity": b["opacity"], "parents": parents,
                 "file": path}
 
     def resolve_model(self, model_id: str) -> dict | None:

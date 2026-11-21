@@ -337,6 +337,129 @@ export function roomToFixture(p, cell, facing) {
   return [dx * R[0] + dz * R[1], p[1] - cell[1], dx * F[0] + dz * F[1]];
 }
 
+// ---- room context: the room prefab's blocks in a mount's fixture frame --------------------------------------------
+// A room prefab's block coordinates ARE the room's cells (anchor 0,0,0; every mount's kind block sits at its slot cell
+// with rotation = its facing's quarter turns, checked for all 192 mounts). The rotation index the server stores is
+// roll x 16 + pitch x 4 + yaw, applied as R = Ry(yaw) Rx(pitch) Rz(roll), quarter turns (prefab-builder.mjs matrix()).
+
+/** 3x3 row-major matrix of a block rotation index (0..63). Yaw 1 turns a block's front (+Z) to east (+X). */
+export function blockRotation(index) {
+  const c = [1, 0, -1, 0], s = [0, 1, 0, -1];
+  const i = ((Math.floor(num(index)) % 64) + 64) % 64;
+  const y = i % 4, p = Math.floor(i / 4) % 4, r = Math.floor(i / 16) % 4;
+  const cy = c[y], sy = s[y], cp = c[p], sp = s[p], cr = c[r], sr = s[r];
+  return [cy * cr + sy * sp * sr, -cy * sr + sy * sp * cr, sy * cp, cp * sr, cp * cr, -sp, -sy * cr + cy * sp * sr, sy * sr + cy * sp * cr, cy * cp];
+}
+const mul3 = (a, b) => { const o = new Array(9).fill(0); for (let r = 0; r < 3; r++) for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++) o[r * 3 + j] += a[r * 3 + k] * b[k * 3 + j]; return o; };
+const ROT_INDEX = new Map();
+for (let i = 0; i < 64; i++) { const k = blockRotation(i).join(','); if (!ROT_INDEX.has(k)) ROT_INDEX.set(k, i); }
+/** A rotation index turned `turns` quarter turns about the vertical after its own rotation (a room placed turned). */
+export function turnRotation(index, turns) {
+  const t = ((Math.floor(num(turns)) % 4) + 4) % 4;
+  return t ? ROT_INDEX.get(mul3(blockRotation(t), blockRotation(index)).join(',')) : index;
+}
+
+/**
+ * The affine map room-local -> fixture frame of a mount at `cell` facing `facing`, as a 3x4 row-major matrix
+ * [a b c tx; d e f ty; g h i tz]. It is roomToFixture written as a matrix (same R and F rows), so a point and a block
+ * go through exactly the same rule.
+ */
+export function roomToFixtureMatrix(cell, facing) {
+  const R = RIGHT[facing] || RIGHT.south, F = FRONT[facing] || FRONT.south;
+  const cx = cell[0] + 0.5, cz = cell[2] + 0.5;
+  return [R[0], 0, R[1], -(cx * R[0] + cz * R[1]),
+          0, 1, 0, -cell[1],
+          F[0], 0, F[1], -(cx * F[0] + cz * F[1])];
+}
+/** Apply a 3x4 matrix to a point. */
+export function applyAffine(m, p) {
+  return [m[0] * p[0] + m[1] * p[1] + m[2] * p[2] + m[3], m[4] * p[0] + m[5] * p[1] + m[6] * p[2] + m[7], m[8] * p[0] + m[9] * p[1] + m[10] * p[2] + m[11]];
+}
+/**
+ * One prefab block -> where its model goes in the fixture frame. A block model is authored with its origin at the
+ * bottom centre of its cell and turns about the cell's centre (y + 0.5). Returns {matrix (3x4: block-model units in
+ * blocks -> fixture frame), base: the bottom centre in the fixture frame (unturned block), centre, rot (3x3 in the
+ * fixture frame)}. The page multiplies by the model scale (1/32 x CustomModelScale) itself.
+ */
+export function blockToFixture(block, cell, facing) {
+  const A = roomToFixtureMatrix(cell, facing);
+  const L = [A[0], A[1], A[2], A[4], A[5], A[6], A[8], A[9], A[10]];
+  const rot = mul3(L, blockRotation(block.rotation || 0));
+  const centre = applyAffine(A, [block.x + 0.5, block.y + 0.5, block.z + 0.5]);
+  // model point q (blocks, origin bottom centre) -> centre + rot (q - [0, 0.5, 0])
+  const t = [centre[0] - rot[1] * 0.5, centre[1] - rot[4] * 0.5, centre[2] - rot[7] * 0.5];
+  const matrix = [rot[0], rot[1], rot[2], t[0], rot[3], rot[4], rot[5], t[1], rot[6], rot[7], rot[8], t[2]].map(v => (Math.abs(v) < 1e-12 ? 0 : v));
+  return { matrix, rot: rot.map(v => v + 0), centre, base: applyAffine(A, [block.x + 0.5, block.y, block.z + 0.5]) };
+}
+
+/** How far (blocks) the kind's farthest seat lies outside its own cells; 0 when every seat is inside. */
+export function seatOutside(kind) {
+  const cells = kind && Array.isArray(kind.cells) && kind.cells.length ? kind.cells : [[0, 0, 0]];
+  let worst = 0;
+  for (const p of seatPoints(kind)) {
+    let best = Infinity;
+    for (const c of cells) {
+      const dx = Math.max(0, Math.abs(p[0] - c[0]) - 0.5), dz = Math.max(0, Math.abs(p[2] - c[2]) - 0.5);
+      const dy = Math.max(0, c[1] - p[1], p[1] - (c[1] + 1));
+      best = Math.min(best, Math.hypot(dx, dy, dz));
+    }
+    worst = Math.max(worst, best);
+  }
+  return worst;
+}
+
+/**
+ * The room blocks to draw around a mount, in its fixture frame.
+ * prefab = {blocks:[{x,y,z,name,rotation,filler}], fluids:[{x,y,z,name,level}]}; o = {cell, facing, kindCells,
+ * points: fixture-frame points of interest (seats, homes, box corners), radius (blocks, default 6), hang, seats}.
+ * Kept: non-filler blocks whose cell centre lies within `radius` of the box around the points and the kind's cells,
+ * and not one of the kind's own cells (the editor draws the fixture itself). (The page cuts away what stands between
+ * the camera and the exhibit with a clip plane that follows the camera; see roomctx.js.)
+ * o.hang (a kind whose seat hangs away from it, the Hoist Winch): blocks of the rig the exhibit hangs from are marked
+ * `support`, so the cutaway never takes them: cells whose centre lies over the seats and the kind's cells (2 blocks
+ * round them, seen from above, but not behind the kind's cells) and from 0.75 to 2 blocks above the highest seat.
+ * Returns {blocks:[{block, cellF, support, ...blockToFixture}], fluids:[...], box, supportBox, skipped:{filler, own}}.
+ */
+export function contextBlocks(prefab, o) {
+  const r = num(o.radius, 6);
+  const kc = Array.isArray(o.kindCells) && o.kindCells.length ? o.kindCells : [[0, 0, 0]];
+  const pts = kc.map(c => [c[0], c[1] + 0.5, c[2]]).concat((o.points || []).filter(isTriple));
+  const lo = [0, 1, 2].map(i => Math.min(...pts.map(p => p[i])) - r);
+  const hi = [0, 1, 2].map(i => Math.max(...pts.map(p => p[i])) + r);
+  const own = new Set(kc.map(c => c[0] + ',' + c[1] + ',' + c[2]));
+  const A = roomToFixtureMatrix(o.cell, o.facing);
+  const skipped = { filler: 0, own: 0 };
+  const inside = c => c[0] >= lo[0] && c[0] <= hi[0] && c[1] >= lo[1] && c[1] <= hi[1] && c[2] >= lo[2] && c[2] <= hi[2];
+  let supportBox = null;
+  if (o.hang) {
+    const seats = (o.seats || o.points || []).filter(isTriple), sp = kc.map(c => [c[0], c[1], c[2]]).concat(seats);
+    const top = Math.max(...seats.map(p => p[1]), ...kc.map(c => c[1] + 1));
+    // (it stops half a block behind the kind's cells: the tank glass behind a winch is room, not rig)
+    const back = Math.min(Math.min(...kc.map(c => c[2])) - 0.5, ...seats.map(p => p[2] - 2));
+    supportBox = { min: [Math.min(...sp.map(p => p[0])) - 2, top + 0.75, back],
+                   max: [Math.max(...sp.map(p => p[0])) + 2, top + 2, Math.max(...sp.map(p => p[2])) + 2] };
+  }
+  const inSupport = c => !!supportBox && [0, 1, 2].every(i => c[i] >= supportBox.min[i] - 1e-9 && c[i] <= supportBox.max[i] + 1e-9);
+  const blocks = [];
+  for (const b of prefab && Array.isArray(prefab.blocks) ? prefab.blocks : []) {
+    if (!b || typeof b.name !== 'string') continue;
+    const c = applyAffine(A, [b.x + 0.5, b.y + 0.5, b.z + 0.5]);
+    if (!inside(c)) continue;
+    if (b.filler) { skipped.filler++; continue; }
+    const fc = [Math.round(c[0]), Math.round(c[1] - 0.5), Math.round(c[2])];
+    if (own.has(fc.join(','))) { skipped.own++; continue; }
+    blocks.push({ block: b, cellF: fc, support: inSupport(c), ...blockToFixture(b, o.cell, o.facing) });
+  }
+  const fluids = [];
+  for (const f of prefab && Array.isArray(prefab.fluids) ? prefab.fluids : []) {
+    if (!f) continue;
+    const c = applyAffine(A, [f.x + 0.5, f.y + 0.5, f.z + 0.5]);
+    if (!inside(c)) continue;
+    fluids.push({ fluid: f, centre: c });
+  }
+  return { blocks, fluids, box: { min: lo, max: hi }, supportBox, skipped };
+}
+
 // ---- rooms -> mounts -> seat records -----------------------------------------------------------------------------
 const floor3 = c => (isTriple(c) ? [Math.floor(c[0]), Math.floor(c[1]), Math.floor(c[2])] : [0, 0, 0]);
 /** The first line with a given mount creates it; every line with a non-blank itemId adds a seat line. */

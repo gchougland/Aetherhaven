@@ -36,3 +36,13 @@ class TestConfig(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRoomChoice(unittest.TestCase):
+    def test_room_toggle_per_kind_and_radius_survive_a_save(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "cfg.json"
+            AppConfig.from_dict({"roomByKind": {"hoist_winch": False, "sword_hanger": True}, "roomRadius": 9}).save(p)
+            back = AppConfig.load(p).to_dict()
+            self.assertEqual(back["roomByKind"], {"hoist_winch": False, "sword_hanger": True})
+            self.assertEqual(back["roomRadius"], 9)
