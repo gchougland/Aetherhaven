@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "sword_hanger",
+  "block": "Aetherhaven_Museum_Sword_Hanger",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0.0,
+        0.1875,
+        -0.2812
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        0.36,
+        -0.22
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 90,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Weapon_Sword_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Steel"
+}

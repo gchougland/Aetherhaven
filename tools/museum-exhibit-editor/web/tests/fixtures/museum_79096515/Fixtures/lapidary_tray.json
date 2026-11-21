@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kind": "lapidary_tray",
+  "block": "Aetherhaven_Museum_Lapidary_Tray",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        -0.156,
+        0.19,
+        -0.172
+      ]
+    },
+    {
+      "point": [
+        0.281,
+        0.19,
+        -0.172
+      ]
+    },
+    {
+      "point": [
+        0.719,
+        0.19,
+        -0.172
+      ]
+    },
+    {
+      "point": [
+        1.156,
+        0.19,
+        -0.172
+      ]
+    },
+    {
+      "point": [
+        0.047,
+        0.19,
+        0.172
+      ]
+    },
+    {
+      "point": [
+        0.5,
+        0.19,
+        0.172
+      ]
+    },
+    {
+      "point": [
+        0.953,
+        0.19,
+        0.172
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 0,
+    "roll": 0,
+    "scale": 0.28
+  },
+  "accepts": [
+    "Rock_Gem_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Chime"
+}

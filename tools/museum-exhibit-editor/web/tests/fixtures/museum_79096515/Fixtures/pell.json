@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "kind": "pell",
+  "block": "Aetherhaven_Museum_Pell",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0,
+        0.25,
+        0.33
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        0.36,
+        0.33
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": -90,
+    "roll": 0,
+    "scale": 0
+  },
+  "poseByFamily": {
+    "Battleaxe": {
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0,
+      "scale": 0
+    },
+    "Axe": {
+      "pitch": 0,
+      "yaw": 180,
+      "roll": 0,
+      "scale": 0
+    }
+  },
+  "accepts": [
+    "Weapon_Axe_*",
+    "Weapon_Battleaxe_*",
+    "Weapon_Mace_*",
+    "Weapon_Club_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Thud"
+}

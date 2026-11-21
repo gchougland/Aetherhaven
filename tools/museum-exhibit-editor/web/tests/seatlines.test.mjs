@@ -38,13 +38,29 @@ test('the command prints one valid, sorted line per explicit item line of the ro
   assert.equal(new Set(ids).size, ids.length, 'ids are unique');
 });
 
+// The vectors were recorded from a server running the data of commit 79096515, before any pose was saved. The live
+// Fixtures, Rooms and Poses change whenever the owner poses an exhibit, so this test reads a frozen copy of exactly
+// the files the 15 vectors need, written byte for byte with `git show 79096515:<path>`: the 12 Fixtures kinds and the 8
+// Rooms files they name (no Wings or Exhibits file then set a seatOffset or yawOffset, and that commit had no Poses).
+const FROZEN = path.join(here, 'fixtures', 'museum_79096515');
+
+test('the frozen museum holds every kind and room file the vectors name, and no Poses', () => {
+  for (const v of vectors) {
+    assert.ok(fs.existsSync(path.join(FROZEN, 'Fixtures', v.inputs.kindFile.kind + '.json')), 'frozen kind ' + v.inputs.kindFile.kind);
+    assert.ok(fs.existsSync(path.join(FROZEN, 'Rooms', v.inputs.roomFile)), 'frozen room ' + v.inputs.roomFile);
+  }
+  assert.ok(!fs.existsSync(path.join(FROZEN, 'Poses')), 'the vectors predate every pose');
+  assert.equal(findMuseum(FROZEN), path.resolve(FROZEN));
+});
+
 test('with --modules from the vectors, the 15 vector ids give the server positions to the printed precision', () => {
   const modules = {};
   for (const v of vectors) modules[v.id.split('/')[0]] = { origin: v.inputs.roomOrigin, turn: v.inputs.roomTurn };
   const f = path.join(os.tmpdir(), 'museum_modules_' + process.pid + '.json');
   fs.writeFileSync(f, JSON.stringify(modules));
   try {
-    const byId = new Map(run(['--modules', f]).split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.id, o]; }));
+    // --level2 off: the server that printed the vectors read no Poses file (nor does the frozen copy hold one).
+    const byId = new Map(run(['--resources', FROZEN, '--modules', f, '--level2', 'off']).split('\n').filter(Boolean).map(l => { const o = JSON.parse(l); return [o.id, o]; }));
     let checked = 0;
     for (const v of vectors) {
       const o = byId.get(v.id);

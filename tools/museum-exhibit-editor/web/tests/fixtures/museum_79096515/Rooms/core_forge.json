@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "id": "core_forge",
+  "wing": "smithing",
+  "order": 120,
+  "arm": "arms",
+  "nameLangKey": "aetherhaven_wings.wing.smithing.name",
+  "prefab": "Museum/Room_Forge.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "mould_copper",
+      "itemId": "Ingredient_Bar_Copper",
+      "cell": [
+        5,
+        1,
+        4
+      ],
+      "kind": "ingot_mould",
+      "facing": "north"
+    },
+    {
+      "mount": "mould_bronze",
+      "itemId": "Ingredient_Bar_Bronze",
+      "cell": [
+        6,
+        1,
+        4
+      ],
+      "kind": "ingot_mould",
+      "facing": "north"
+    },
+    {
+      "mount": "mould_iron",
+      "itemId": "Ingredient_Bar_Iron",
+      "cell": [
+        7,
+        1,
+        4
+      ],
+      "kind": "ingot_mould",
+      "facing": "north"
+    },
+    {
+      "mount": "mould_silver",
+      "itemId": "Ingredient_Bar_Silver",
+      "cell": [
+        4,
+        1,
+        5
+      ],
+      "kind": "ingot_mould",
+      "facing": "west"
+    },
+    {
+      "mount": "mould_gold",
+      "itemId": "Ingredient_Bar_Gold",
+      "cell": [
+        4,
+        1,
+        6
+      ],
+      "kind": "ingot_mould",
+      "facing": "west"
+    },
+    {
+      "mount": "mould_thorium",
+      "itemId": "Ingredient_Bar_Thorium",
+      "cell": [
+        4,
+        1,
+        7
+      ],
+      "kind": "ingot_mould",
+      "facing": "west"
+    },
+    {
+      "mount": "mould_cobalt",
+      "itemId": "Ingredient_Bar_Cobalt",
+      "cell": [
+        5,
+        1,
+        8
+      ],
+      "kind": "ingot_mould",
+      "facing": "south"
+    },
+    {
+      "mount": "mould_adamantite",
+      "itemId": "Ingredient_Bar_Adamantite",
+      "cell": [
+        6,
+        1,
+        8
+      ],
+      "kind": "ingot_mould",
+      "facing": "south"
+    },
+    {
+      "mount": "mould_mithril",
+      "itemId": "Ingredient_Bar_Mithril",
+      "cell": [
+        7,
+        1,
+        8
+      ],
+      "kind": "ingot_mould",
+      "facing": "south"
+    },
+    {
+      "mount": "anvil",
+      "itemId": "Weapon_Sword_Cobalt",
+      "cell": [
+        9,
+        1,
+        6
+      ],
+      "kind": "anvil",
+      "facing": "east"
+    },
+    {
+      "mount": "board_crude",
+      "seat": 0,
+      "itemId": "Tool_Pickaxe_Crude",
+      "cell": [
+        2,
+        2,
+        1
+      ],
+      "kind": "tool_board",
+      "facing": "south"
+    },
+    {
+      "mount": "board_crude",
+      "seat": 1,
+      "itemId": "Tool_Hammer_Iron"
+    },
+    {
+      "mount": "board_copper",
+      "seat": 0,
+      "itemId": "Tool_Pickaxe_Copper",
+      "cell": [
+        6,
+        2,
+        1
+      ],
+      "kind": "tool_board",
+      "facing": "south"
+    },
+    {
+      "mount": "board_copper",
+      "seat": 1,
+      "itemId": "Tool_Shears_Basic"
+    },
+    {
+      "mount": "board_iron",
+      "seat": 0,
+      "itemId": "Tool_Pickaxe_Iron",
+      "cell": [
+        10,
+        2,
+        1
+      ],
+      "kind": "tool_board",
+      "facing": "south"
+    },
+    {
+      "mount": "board_iron",
+      "seat": 1,
+      "itemId": "Tool_Sickle_Iron"
+    },
+    {
+      "mount": "board_adamantite",
+      "seat": 0,
+      "itemId": "Tool_Pickaxe_Adamantite",
+      "cell": [
+        11,
+        2,
+        11
+      ],
+      "kind": "tool_board",
+      "facing": "north"
+    },
+    {
+      "mount": "board_adamantite",
+      "seat": 1,
+      "itemId": "Tool_Hatchet_Thorium"
+    },
+    {
+      "mount": "board_mithril",
+      "seat": 0,
+      "itemId": "Tool_Pickaxe_Mithril",
+      "cell": [
+        7,
+        2,
+        11
+      ],
+      "kind": "tool_board",
+      "facing": "north"
+    },
+    {
+      "mount": "board_mithril",
+      "seat": 1,
+      "itemId": "Tool_Hoe_Iron"
+    },
+    {
+      "mount": "board_spare",
+      "cell": [
+        3,
+        2,
+        11
+      ],
+      "kind": "tool_board",
+      "facing": "north",
+      "seats": 2
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_forge__fire"
+  ]
+}

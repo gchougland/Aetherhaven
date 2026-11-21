@@ -172,6 +172,22 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         return first;
     }
 
+    /**
+     * m2-tests5, interior thread. How many free exhibits outside the given wings (the candidates of
+     * {@link #firstOfEveryWay}) would stand as a real block but are shown as item displays by a pose entry.
+     */
+    static int posedBlockSeats(com.hexvane.aetherhaven.museum.show.MuseumShow.Context context, Set<String> notWings) {
+        int posed = 0;
+        for (MuseumSeat seat : context.plan().seats()) {
+            if (seat.itemId() == null || notWings.contains(seat.wingId()) || context.shown(seat) || useCell(context.plan(), seat) == null
+                || com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(seat.itemId()) == null) {
+                continue;
+            }
+            posed += MuseumDisplayService.blockAsItem(context, seat) ? 1 : 0;
+        }
+        return posed;
+    }
+
     private static int sum(java.util.Map<String, Integer> counts) {
         int total = 0;
         for (int value : counts.values()) {
@@ -195,6 +211,7 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         SimpleItemContainer strangerPack = new SimpleItemContainer((short) 4);
         MuseumDonations.PackDonor member = new MuseumDonations.PackDonor(owner, "SliceCheck", pack);
         MuseumDonations.PackDonor stranger = new MuseumDonations.PackDonor(UUID.randomUUID(), "Stranger", strangerPack);
+        int[] blockOnlyPosed = new int[1];
         // Two more members' packs for the race. They share the owner's id: what matters is two packs acting at once.
         SimpleItemContainer racePackA = new SimpleItemContainer((short) 18);
         SimpleItemContainer racePackB = new SimpleItemContainer((short) 18);
@@ -288,7 +305,10 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                 require(result.spawned() == 0 && result.removed() == 0, "make it match", "a museum that was right got " + result);
                 return MuseumInteriorService.checkContext(home, interiorBox[0], townId);
             })
-            .thenCompose(context -> CompletableFuture.supplyAsync(() -> firstOfEveryWay(context, Set.of("relics")), interiorBox[0]))
+            .thenCompose(context -> CompletableFuture.supplyAsync(() -> {
+                blockOnlyPosed[0] = posedBlockSeats(context, Set.of("relics"));
+                return firstOfEveryWay(context, Set.of("relics"));
+            }, interiorBox[0]))
             .thenCompose(first -> {
                 // One exhibit of every way of showing the real rooms have, each pressed on its own mount, hatch or gate.
                 for (java.util.Map.Entry<String, MuseumSeat> entry : first.entrySet()) {
@@ -305,6 +325,11 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                     have.add(pick.way());
                 }
                 for (String needed : List.of(MuseumShows.ITEM, MuseumShows.POSED, MuseumShows.BLOCK, MuseumShows.STAGE, MuseumShows.FIGURE, "swimmer", "walker", MuseumShows.SPECIMEN)) {
+                    if (MuseumShows.BLOCK.equals(needed) && !have.contains(needed) && blockOnlyPosed[0] > 0) {
+                        // m2-tests5: every free exhibit that would stand as a real block has a pose entry and is an item display.
+                        facts.add("No free exhibit stands as a real block: all " + blockOnlyPosed[0] + " that would are shown as item displays by their pose entries, so the block way was not placed here.");
+                        continue;
+                    }
                     require(have.contains(needed), "ways", "no room of this museum has a free exhibit shown as " + needed + " (found " + have + ")");
                 }
                 require(spareItem[0] != null && spareItem[1] != null, "ways", "the plan has fewer than three exhibits shown as items");
@@ -735,11 +760,50 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
     // placing rules, on two stub rooms this check builds itself far from the galleries (m2-plan's generator and the
     // real rooms are other roles' work). The plan it publishes for the run is taken back at the end.
 
-    /** The yaw a posed sword must have on a hanger whose facing gives {@code facingYaw}: plus the kind's own pose.yaw. */
-    static float posedYaw(double facingYaw) {
+    /**
+     * The yaw a posed sword must have on a hanger whose facing gives {@code facingYaw}: plus the yaw of the exhibit
+     * editor's Level 2 entry for that sword on the hanger when there is one (it replaces the kind's pose whole), else
+     * plus the kind's own pose.yaw for the Sword family.
+     */
+    static float posedYaw(double facingYaw, String itemId) {
+        MuseumPoses.Entry entry = MuseumPoses.entry("sword_hanger", itemId);
         MuseumFixtureKind kind = MuseumFixtureKinds.of("sword_hanger");
-        double pose = kind == null ? 0 : kind.poseFor("Sword").yaw();
+        double pose = entry != null ? entry.yaw() : kind == null ? 0 : kind.poseFor("Sword").yaw();
         return (float) ((((facingYaw + pose) % 360.0) + 360.0) % 360.0);
+    }
+
+    /**
+     * m2-tests5: whether a stub seat that would stand as a real block is shown as an item display instead, read from
+     * the Poses data and not from the engine: it has a Level 2 entry for (its mount's kind, its exhibit's item id).
+     */
+    private static boolean posedBlockSeat(MuseumMount mount, MuseumSeat seat) {
+        return MuseumPoses.entry(mount.kind(), seat.itemId()) != null;
+    }
+
+    /**
+     * m2-tests5, interior thread. A seat of the block way as it must stand: with no Level 2 entry, its real block
+     * {@code block} in its cell and no display on it; with one, an item display without a model carrying the block's
+     * item (the exhibit's when the block is no item) over an EMPTY cell. Returns whether it stood as an item display.
+     */
+    private static boolean blockSeatStands(World interior, Stub stub, String name, String block, String what) {
+        MuseumMount mount = stub.mount(name);
+        MuseumSeat seat = mount.seats().get(0);
+        int[] cell = com.hexvane.aetherhaven.museum.show.ShowBlock.cellOf(stub.plan(), seat);
+        String now = blockIdAt(interior, cell);
+        MuseumDisplayService.Display display = displayOn(interior, seat);
+        require(block != null, what, "no block stands for " + seat.itemId() + " on this server");
+        if (!posedBlockSeat(mount, seat)) {
+            require(block.equals(now), what, "the cell over the " + what + " holds " + now + ", wanted the real block " + block
+                + " (no pose entry for " + mount.kind() + " / " + seat.itemId() + ")");
+            require(display == null, what, "a display stands on the " + what + " beside its real block: " + display);
+            return false;
+        }
+        String carried = com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(block) != null ? block : seat.itemId();
+        require("Empty".equals(now) || com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType.EMPTY.getId().equals(now), what,
+            "the pose entry for " + mount.kind() + " / " + seat.itemId() + " shows it as an item display, but the cell over the " + what + " holds " + now);
+        require(display != null && !display.model() && carried.equals(display.itemId()), what,
+            "the pose entry for " + mount.kind() + " / " + seat.itemId() + " wants an item display of " + carried + " without a model on the seat, found " + display);
+        return true;
     }
 
     static final String MOUNTS_PREFIX = "Museum mounts check: ";
@@ -808,7 +872,15 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         List<MuseumSeat> seats = new ArrayList<>();
         for (int index = 0; index < items.size(); index++) {
             double[] point = points != null ? points[index] : kind.seats().get(Math.min(index, kind.seats().size() - 1)).point();
-            seats.add(stubSeat(room, id, index, items.get(index), show != null ? show : kind.show(), anchor, facing, point[0], point[1], point[2]));
+            String way = show != null ? show : kind.show();
+            // m2-tests5: the plan's seat loop adds a Level 2 offset (fixture frame, turned with the mount); the stub
+            // does the same, so ShowBlock.cellOf(plan, seat) finds the cell a real plan would have.
+            MuseumPoses.Entry level2 = MuseumPoses.offsetsSeat(way) ? MuseumPoses.entry(kindId, items.get(index)) : null;
+            if (level2 != null) {
+                double[] e = level2.offset();
+                point = new double[] {point[0] + e[0], point[1] + e[1], point[2] + e[2]};
+            }
+            seats.add(stubSeat(room, id, index, items.get(index), way, anchor, facing, point[0], point[1], point[2]));
         }
         return new MuseumMount(room.id(), id, room.wing(), anchor[0], anchor[1], anchor[2], kindId, facing, cells, List.of(), 0, null, null, seats);
     }
@@ -868,6 +940,22 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
         }
         MuseumPlanGenerator.Plan plan = new MuseumPlanGenerator.Plan(rooms, new ArrayList<>(mounts.values()), List.of(), List.of(), List.of(), List.of(), "stub-of-m2-mounts");
         return new Stub(plan, boxes, mounts, relics);
+    }
+
+    /** m2-tests5: the up part of the first seat point in a kind file of this jar (a resource path), or NaN. */
+    private static double seatUpIn(String source) {
+        if (source == null) {
+            return Double.NaN;
+        }
+        try (java.io.InputStream in = MuseumSliceCheck.class.getClassLoader().getResourceAsStream(source)) {
+            if (in == null) {
+                return Double.NaN;
+            }
+            com.google.gson.JsonObject json = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            return json.getAsJsonArray("seats").get(0).getAsJsonObject().getAsJsonArray("point").get(1).getAsDouble();
+        } catch (Exception unreadable) {
+            return Double.NaN;
+        }
     }
 
     /** A fixture kind that came from a pack and not from this mod's jar (proof P4), or null when no pack ships one. */
@@ -1009,13 +1097,17 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                     }
                 }
                 MuseumFixtureKind plinth = MuseumFixtureKinds.of("plinth");
-                require(plinth != null && MuseumFixtureKinds.sourceOf("plinth") != null && Math.abs(plinth.seats().get(0).point()[1] - 0.875) < 1e-9 && "item".equals(plinth.show()),
-                    "P4", "the legacy kind plinth was not read from its file (source " + MuseumFixtureKinds.sourceOf("plinth") + ")");
+                // m2-tests5: the seat height is read from the very file sourceOf names (the exhibit editor saves
+                // seat points there), not written here, so a retuned plinth still proves the file wins.
+                double plinthUp = seatUpIn(MuseumFixtureKinds.sourceOf("plinth"));
+                require(plinth != null && MuseumFixtureKinds.sourceOf("plinth") != null && !Double.isNaN(plinthUp) && Math.abs(plinth.seats().get(0).point()[1] - plinthUp) < 1e-9 && "item".equals(plinth.show()),
+                    "P4", "the legacy kind plinth was not read from its file (source " + MuseumFixtureKinds.sourceOf("plinth") + ", seat up there " + plinthUp
+                        + ", loaded " + (plinth == null ? null : plinth.seats().get(0).point()[1]) + ")");
                 MuseumFixtureKind hanger = MuseumFixtureKinds.of("sword_hanger");
                 require(hanger != null && hanger.cells().size() == 2, "P4", "the core kind sword_hanger lost its cells");
                 MuseumFixtureKind pack0 = packKind();
                 facts.add("P4: " + MuseumFixtureKinds.all().size() + " fixture kinds, " + fromFiles.size() + " read from Fixtures files " + fromFiles
-                    + " (plinth's seat point 0.875 comes from its file " + MuseumFixtureKinds.sourceOf("plinth") + ")"
+                    + " (plinth's seat point " + plinthUp + " comes from its file " + MuseumFixtureKinds.sourceOf("plinth") + ")"
                     + (pack0 == null ? "; no pack kind is installed in this run." : "; pack kind " + pack0.kind() + " read from " + MuseumFixtureKinds.sourceOf(pack0.kind()) + "."));
                 return town;
             }, home)
@@ -1135,39 +1227,45 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                             require(straight != null && straight.model() && turnedOne != null && turnedOne.model(), "posed", "a posed sword has no entity or no model: " + straight + " / " + turnedOne);
                             // The yaw is the mount's facing in its room plus the kind's own pose.yaw for the item's family
                             // (the art role's number, read from Fixtures/sword_hanger.json), never a number written here.
-                            MuseumFixtureKind hangerKind = MuseumFixtureKinds.of("sword_hanger");
-                            double poseYaw = hangerKind == null ? 0 : hangerKind.poseFor("Sword").yaw();
-                            float wantStraight = (float) ((((180.0 + poseYaw) % 360.0) + 360.0) % 360.0);
-                            float wantTurned = (float) ((((270.0 + poseYaw) % 360.0) + 360.0) % 360.0);
+                            // m2-tests5: a Level 2 entry for the sword on the hanger replaces that pose (posedYaw).
+                            float wantStraight = posedYaw(180.0, "Weapon_Sword_Crude");
+                            float wantTurned = posedYaw(270.0, "Weapon_Sword_Copper");
                             require(Math.abs(straight.yawDegrees() - wantStraight) < 0.5f && Math.abs(turnedOne.yawDegrees() - wantTurned) < 0.5f, "posed yaw",
                                 "unturned " + straight.yawDegrees() + " (wanted " + wantStraight + "), turned " + turnedOne.yawDegrees() + " (wanted " + wantTurned + ")");
                             MuseumDisplayService.Display shield = displayOn(interior, stub.seat("boss_fallback", 0));
                             require(shield != null && !shield.model(), "fallback way", "the shield of the fallback seat is " + shield);
                             facts.add("Posed: the crude sword in the unturned room stands at yaw " + straight.yawDegrees() + ", the copper sword in the room a quarter turn on at yaw "
                                 + turnedOne.yawDegrees() + ", both carrying a model built from the item's own model file. museum.posedFixtures off is the plan giving the seat as 'item': the shield on such a seat is a plain item display with no model.");
+                            // m2-tests5: each of the three block-way seats (the relic, a block item on the posed Find Square;
+                            // the ore; the flower) stands as its real block with no pose entry for its (kind, item), and as an
+                            // item display over an empty cell with one (MuseumDisplayService.wayOf, editor Level 2).
                             MuseumMount find = stub.mount("find");
-                            int[] findCell = com.hexvane.aetherhaven.museum.show.ShowBlock.cellOf(find.seats().get(0));
                             String relicBlock = MuseumDisplayService.blockOf("relics", stub.relics().get(8), stub.relics().get(8));
-                            require(relicBlock != null && relicBlock.equals(blockIdAt(interior, findCell)), "relic as a block", "the cell over the find square holds " + blockIdAt(interior, findCell) + ", wanted " + relicBlock);
+                            boolean findAsItem = blockSeatStands(interior, stub, "find", relicBlock, "find square");
                             require("Aetherhaven_Museum_Find_Square_Flagged".equals(blockIdAt(interior, find.x(), find.y(), find.z())), "stage", "the find square is " + blockIdAt(interior, find.x(), find.y(), find.z()));
                             MuseumMount seam = stub.mount("seam");
-                            int[] oreCell = com.hexvane.aetherhaven.museum.show.ShowBlock.cellOf(seam.seats().get(0));
-                            require("Ore_Copper_Stone".equals(blockIdAt(interior, oreCell)) && "Aetherhaven_Museum_Seam_Frame_Lit".equals(blockIdAt(interior, seam.x(), seam.y(), seam.z())),
+                            int[] oreCell = com.hexvane.aetherhaven.museum.show.ShowBlock.cellOf(stub.plan(), seam.seats().get(0));
+                            boolean seamAsItem = blockSeatStands(interior, stub, "seam", "Ore_Copper_Stone", "seam frame");
+                            require("Aetherhaven_Museum_Seam_Frame_Lit".equals(blockIdAt(interior, seam.x(), seam.y(), seam.z())),
                                 "seam frame", "ore cell " + blockIdAt(interior, oreCell) + ", frame " + blockIdAt(interior, seam.x(), seam.y(), seam.z()));
                             MuseumMount bed = stub.mount("bed");
-                            int[] plantCell = com.hexvane.aetherhaven.museum.show.ShowBlock.cellOf(bed.seats().get(0));
-                            require("Plant_Flower_Common_Red".equals(blockIdAt(interior, plantCell)), "planter bed", "the cell over the bed holds " + blockIdAt(interior, plantCell));
+                            int[] plantCell = com.hexvane.aetherhaven.museum.show.ShowBlock.cellOf(stub.plan(), bed.seats().get(0));
+                            boolean bedAsItem = blockSeatStands(interior, stub, "bed", "Plant_Flower_Common_Red", "planter bed");
+                            int asItems = (findAsItem ? 1 : 0) + (seamAsItem ? 1 : 0) + (bedAsItem ? 1 : 0);
                             MuseumMount shelf = stub.mount("shelf");
                             String shelfNow = shelf == null ? null : blockIdAt(interior, shelf.x(), shelf.y(), shelf.z());
                             require(shelf == null || ("Aetherhaven_Museum_Series_Shelf_1".equals(shelfOne) && "Aetherhaven_Museum_Series_Shelf_2".equals(shelfNow)), "series shelf", "after one note " + shelfOne + ", after two " + shelfNow);
-                            facts.add("Block and stage: the relic (a block item on a posed kind) stands as its real block " + relicBlock + " over the Find Square, whose own block is now ..._Flagged; the ore is "
-                                + blockIdAt(interior, oreCell) + " over a Seam Frame that is now ..._Lit; the flower is a real " + blockIdAt(interior, plantCell) + " over the Planter Bed"
+                            facts.add("Block and stage: block-way seats " + (3 - asItems) + " shown as real blocks (no pose entry), " + asItems + " as item displays over an empty cell (a pose entry). The relic (a block item on a posed kind) "
+                                + (findAsItem ? "is an item display of " + relicBlock : "stands as its real block " + relicBlock) + " over the Find Square, whose own block is now ..._Flagged; the ore "
+                                + (seamAsItem ? "is an item display of Ore_Copper_Stone" : "is " + blockIdAt(interior, oreCell)) + " over a Seam Frame that is now ..._Lit; the flower "
+                                + (bedAsItem ? "is an item display" : "is a real " + blockIdAt(interior, plantCell)) + " over the Planter Bed"
                                 + (shelf == null ? "." : "; the Series Shelf read ..._1 after one note and ..._2 after two, with no entity made for a note."));
                             String all = counts(context);
                             int notes = shelf == null ? 0 : 2;
                             int packed0 = pack0 == null ? 0 : 1;
-                            require(MuseumShows.count(context).get(MuseumShows.ITEM) == 8 + packed0 && MuseumShows.count(context).get(MuseumShows.POSED) == 2
-                                && MuseumShows.count(context).get(MuseumShows.BLOCK) == 3 && MuseumShows.count(context).get(MuseumShows.STAGE) == 2 + (notes > 0 ? 1 : 0), "counts", all);
+                            require(MuseumShows.count(context).get(MuseumShows.ITEM) == 8 + packed0 + asItems && MuseumShows.count(context).get(MuseumShows.POSED) == 2
+                                && MuseumShows.count(context).get(MuseumShows.BLOCK) == 3 - asItems && MuseumShows.count(context).get(MuseumShows.STAGE) == 2 + (notes > 0 ? 1 : 0), "counts",
+                                all + " (wanted item " + (8 + packed0 + asItems) + ", posed 2, block " + (3 - asItems) + ", stage " + (2 + (notes > 0 ? 1 : 0)) + ")");
                             facts.add("Counted in the world: " + all + ".");
                             // Idempotent: a full reconcile of a room that is right does nothing.
                             com.hexvane.aetherhaven.museum.show.MuseumShow.Result again = MuseumShows.reconcile(context);
@@ -1179,14 +1277,21 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                             MuseumDisplayService.spawn(interior, "Weapon_Sword_Crude", new Vector3d(hangerSeat.x(), hangerSeat.y(), hangerSeat.z()), (float) Math.PI);
                             MuseumDisplayService.remove(interior, displayOn(interior, stub.seat("mantel", 0)).id());
                             MuseumDisplayService.spawn(interior, stub.relics().get(7), new Vector3d(find.x() + 2.5, find.y() + 0.2, find.z() + 0.5), 0f);
-                            com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.setBlockEmpty(interior, oreCell[0], oreCell[1], oreCell[2], 0);
+                            if (seamAsItem) {
+                                // m2-tests5: the ore stands as an item display by its pose entry: that display is what goes.
+                                MuseumDisplayService.remove(interior, displayOn(interior, seam.seats().get(0)).id());
+                            } else {
+                                com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.setBlockEmpty(interior, oreCell[0], oreCell[1], oreCell[2], 0);
+                            }
                             MuseumFixtures.place(interior, "Aetherhaven_Museum_Seam_Frame", 0, seam.x(), seam.y(), seam.z(), MuseumFixtureKinds.of("seam_frame").blocks());
                             com.hexvane.aetherhaven.museum.show.MuseumShow.Result repaired = MuseumShows.reconcile(context);
                             require(repaired.spawned() == 4 && repaired.removed() == 2, "repair", "a broken room got " + repaired + " (wanted 4 made: sword, relic, ore, lamp; 2 removed: the bare sword, the stray)");
                             require(counts(context).equals(all), "repair", "after the repair: " + counts(context) + ", before: " + all);
                             MuseumDisplayService.Display back = displayOn(interior, hangerSeat);
                             require(back != null && back.model(), "repair", "the sword put back is " + back);
-                            facts.add("Reconcile: a second full pass changed nothing; a room broken on purpose (a posed sword standing as its bare item without a model, as after a reload; one item display gone; one stray; the ore dug out; the lamp dark) was repaired with "
+                            blockSeatStands(interior, stub, "seam", "Ore_Copper_Stone", "seam frame after the repair");
+                            facts.add("Reconcile: a second full pass changed nothing; a room broken on purpose (a posed sword standing as its bare item without a model, as after a reload; one item display gone; one stray; "
+                                + (seamAsItem ? "the ore's item display gone" : "the ore dug out") + "; the lamp dark) was repaired with "
                                 + repaired.spawned() + " made and " + repaired.removed() + " removed, and counts again " + counts(context) + ".");
                             // P14, the part that needs no water: a neighbour is placed and broken beside the flower and the
                             // cells round it are set ticking, so its support is asked again.
@@ -1233,11 +1338,14 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                     String planter = blockIdAt(box[0], plantCell[0] - 2, plantCell[1], plantCell[2]);
                     String under = blockIdAt(box[0], plantCell[0] - 2, plantCell[1] - 1, plantCell[2]);
                     boolean stayed = "Plant_Flower_Common_Red".equals(now);
+                    boolean bedAsItem = posedBlockSeat(stubBox[0].mount("bed"), stubBox[0].seat("bed", 0));
                     // Whatever the engine did to the flower, the record still has it: the reconcile stands it up again.
                     com.hexvane.aetherhaven.museum.show.MuseumShow.Result replanted = MuseumShows.reconcile(context);
-                    require("Plant_Flower_Common_Red".equals(blockIdAt(box[0], plantCell)), "P14", "the reconcile did not stand the flower up again: " + blockIdAt(box[0], plantCell));
+                    // m2-tests5: with a pose entry the exhibit flower is an item display over an empty cell, before and after.
+                    blockSeatStands(box[0], stubBox[0], "bed", "Plant_Flower_Common_Red", "planter bed after P14");
                     facts.add("P14 (the dry half): a block was placed on each side of the exhibit flower (between it and two control flowers), then broken, the cells round all three set ticking each time, 3 s waited after each. The flower over the stub Planter Bed (a block with no soil tag) reads "
-                        + now + (stayed ? " (it stayed)" : " (IT DID NOT STAY: the engine asks the block under a flower for the tag Type=Soil or SubType=Planter)")
+                        + now + (bedAsItem ? " (it is an item display by its pose entry, so no block flower stands there to fall; only the two controls tested the engine)"
+                            : stayed ? " (it stayed)" : " (IT DID NOT STAY: the engine asks the block under a flower for the tag Type=Soil or SubType=Planter)")
                         + "; the control flower on a real Soil_Dirt block reads " + control + "; the control flower on the vanilla planter " + under + " (tag SubType=Planter) reads " + planter
                         + ". The reconcile then did " + replanted + "; " + MuseumDisplayService.displays(box[0]).size() + " display entities are in memory at the end, "
                         + asleepSeats(box[0], context) + " of " + context.plan().seats().size() + " seats stand in a section carrying the NonTicking marker (left alone by the reconcile).");
@@ -1350,8 +1458,13 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                     MuseumDisplayService.Display sword = displayOn(interior, stub.seat("hanger", 0));
                     MuseumDisplayService.Display turned = displayOn(interior, stub.seat("hanger_turned", 0));
                     require(sword != null && turned != null, "restart", "a posed sword's item entity did not come back: " + sword + " / " + turned);
+                    // m2-tests5: a block-way seat with a pose entry stands as an item display (a display entity too).
+                    int asItems = 0;
+                    for (String mountName : List.of("find", "seam", "bed")) {
+                        asItems += posedBlockSeat(stub.mount(mountName), stub.seat(mountName, 0)) ? 1 : 0;
+                    }
                     // Review: one display per shown item or posed seat came back, never a twin (THE OPEN FINDING).
-                    int expectedDisplays = 8 + (stub.mount("pack") == null ? 0 : 1) + 2;
+                    int expectedDisplays = 8 + (stub.mount("pack") == null ? 0 : 1) + 2 + asItems;
                     require(items == expectedDisplays, "twins", items + " display entities came back from disk for " + expectedDisplays + " shown item and posed seats");
                     String before = "Woken from disk, before any reconcile: " + items + " display entities in memory, " + bare + " of them without a model; the two posed swords came back as item entities at yaw "
                         + sword.yawDegrees() + " and " + turned.yawDegrees() + " with model " + sword.model() + " and " + turned.model() + "; blocks and states by themselves: " + counts(context) + ".";
@@ -1359,15 +1472,22 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                     MuseumDisplayService.Display swordNow = displayOn(interior, stub.seat("hanger", 0));
                     MuseumDisplayService.Display turnedNow = displayOn(interior, stub.seat("hanger_turned", 0));
                     require(swordNow != null && swordNow.model() && turnedNow != null && turnedNow.model(), "restart", "after the reconcile the posed swords are " + swordNow + " / " + turnedNow);
-                    require(Math.abs(swordNow.yawDegrees() - posedYaw(180.0)) < 0.5f && Math.abs(turnedNow.yawDegrees() - posedYaw(270.0)) < 0.5f, "restart yaw", swordNow.yawDegrees() + " / " + turnedNow.yawDegrees());
+                    require(Math.abs(swordNow.yawDegrees() - posedYaw(180.0, "Weapon_Sword_Crude")) < 0.5f && Math.abs(turnedNow.yawDegrees() - posedYaw(270.0, "Weapon_Sword_Copper")) < 0.5f,
+                        "restart yaw", swordNow.yawDegrees() + " / " + turnedNow.yawDegrees());
                     java.util.Map<String, Integer> all = MuseumShows.count(context);
                     boolean shelf = stub.mount("shelf") != null;
                     int packed = stub.mount("pack") == null ? 0 : 1;
-                    require(all.get(MuseumShows.ITEM) == 8 + packed && all.get(MuseumShows.POSED) == 2 && all.get(MuseumShows.BLOCK) == 3 && all.get(MuseumShows.STAGE) == 2 + (shelf ? 1 : 0), "restart counts", counts(context));
+                    require(all.get(MuseumShows.ITEM) == 8 + packed + asItems && all.get(MuseumShows.POSED) == 2 && all.get(MuseumShows.BLOCK) == 3 - asItems && all.get(MuseumShows.STAGE) == 2 + (shelf ? 1 : 0),
+                        "restart counts", counts(context) + " (wanted item " + (8 + packed + asItems) + ", posed 2, block " + (3 - asItems) + ", stage " + (2 + (shelf ? 1 : 0)) + ")");
+                    String relicBlock = MuseumDisplayService.blockOf("relics", stub.relics().get(8), stub.relics().get(8));
+                    blockSeatStands(interior, stub, "find", relicBlock, "find square after the restart");
+                    blockSeatStands(interior, stub, "seam", "Ore_Copper_Stone", "seam frame after the restart");
+                    blockSeatStands(interior, stub, "bed", "Plant_Flower_Common_Red", "planter bed after the restart");
                     com.hexvane.aetherhaven.museum.show.MuseumShow.Result again = MuseumShows.reconcile(context);
                     require(again.spawned() == 0 && again.removed() == 0, "restart idempotent", "a second reconcile did " + again);
                     facts.add(before + " The reconcile then did " + result + " (P9 was not run with a viewer; the fallback is built: a posed display found without its model is removed and stood up again) and the world counts "
-                        + counts(context) + "; the swords stand at yaw " + swordNow.yawDegrees() + " and " + turnedNow.yawDegrees() + " with their models; a second reconcile changed nothing.");
+                        + counts(context) + "; block-way seats " + (3 - asItems) + " shown as real blocks (no pose entry), " + asItems + " as item displays over an empty cell (a pose entry); the swords stand at yaw "
+                        + swordNow.yawDegrees() + " and " + turnedNow.yawDegrees() + " with their models; a second reconcile changed nothing.");
                     return null;
                 }, box[0]));
         }

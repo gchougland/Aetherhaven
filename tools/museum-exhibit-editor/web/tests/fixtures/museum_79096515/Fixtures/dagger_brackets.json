@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "dagger_brackets",
+  "block": "Aetherhaven_Museum_Dagger_Brackets",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0.0,
+        0.6875,
+        -0.375
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        0.6,
+        -0.22
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 90,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Weapon_Daggers_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Ring_Light"
+}

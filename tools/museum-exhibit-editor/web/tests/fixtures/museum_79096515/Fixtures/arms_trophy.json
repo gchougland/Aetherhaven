@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "kind": "arms_trophy",
+  "block": "Aetherhaven_Museum_Arms_Trophy",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      2,
+      1,
+      0
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      2,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0,
+        0.3125,
+        -0.04
+      ]
+    },
+    {
+      "point": [
+        1,
+        0.3125,
+        -0.04
+      ]
+    },
+    {
+      "point": [
+        2,
+        0.3125,
+        -0.04
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        0.36,
+        -0.04
+      ]
+    },
+    {
+      "point": [
+        1,
+        0.36,
+        -0.04
+      ]
+    },
+    {
+      "point": [
+        2,
+        0.36,
+        -0.04
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": -90,
+    "roll": 0,
+    "scale": 0
+  },
+  "poseByFamily": {
+    "Crossbow": {
+      "pitch": 0,
+      "yaw": 0,
+      "roll": 0,
+      "scale": 0
+    }
+  },
+  "accepts": [
+    "Weapon_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Steel"
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "shield_boss",
+  "block": "Aetherhaven_Museum_Shield_Boss",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        0.0,
+        0.0625,
+        -0.1328
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        0,
+        0.62,
+        -0.22
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 90,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Weapon_Shield_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Clang"
+}

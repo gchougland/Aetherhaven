@@ -331,7 +331,12 @@ public final class MuseumSleepCheck {
             if (MuseumShows.SPECIMEN.equals(seat.show())) {
                 specimens.add(seat);
             } else if (MuseumShows.BLOCK.equals(seat.show()) && blockOf(seat) != null) {
-                blocks.add(seat);
+                // m2-tests5: a block seat with a pose entry for (its kind, its item) is shown as an item display, not a
+                // real block: the block steps below take only the seats that stand as real blocks.
+                MuseumMount mount = plan.mount(seat.roomId(), seat.mountId());
+                if (mount != null && MuseumPoses.entry(mount.kind(), seat.itemId()) == null) {
+                    blocks.add(seat);
+                }
             } else if (MuseumShows.STAGE.equals(seat.show())) {
                 MuseumMount mount = plan.mount(seat.roomId(), seat.mountId());
                 MuseumFixtureKind kind = mount == null ? null : MuseumFixtureKinds.of(mount.kind());
@@ -383,6 +388,16 @@ public final class MuseumSleepCheck {
             cells.addAll(MuseumDisplayService.sectionCells(box[0], box[1], box[2], box[3], box[4], box[5]));
         }
         return cells;
+    }
+
+    /**
+     * m2-tests5: the block in a seat's cell as the plan places it: a block seat with a pose entry had the entry's
+     * offset added to its point, and its cell is worked out without it (ShowBlock.cellOf with the plan).
+     */
+    @Nullable
+    private static String blockAt(World world, MuseumPlanGenerator.Plan plan, MuseumSeat seat) {
+        int[] cell = ShowBlock.cellOf(plan, seat);
+        return blockAt(world, cell[0], cell[1], cell[2]);
     }
 
     @Nullable
@@ -488,7 +503,8 @@ public final class MuseumSleepCheck {
                 Picks p = picks[0];
                 MuseumFixtureCheck.require(p.figureNear() != null && p.figureFar() != null && p.specimenFar() != null && p.specimenNear() != null
                     && p.blocks().size() >= 6 && p.stageA() != null && p.stageB() != null, "setup",
-                    "the plan lacks two figure mounts, two specimen mounts, six block mounts or two Hide Frames in different places: " + p);
+                    "the plan lacks two figure mounts, two specimen mounts, six block mounts whose exhibit stands as a real block (no pose entry; found "
+                        + p.blocks().size() + ") or two Hide Frames in different places: " + p);
                 TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
                 TownRecord town = new TownRecord(townId, owner, home.getName(), 6144, 128, 6144, 1, 1, System.currentTimeMillis());
                 town.setDisplayName("Museum Sleep Fixture");
@@ -519,7 +535,7 @@ public final class MuseumSleepCheck {
                             continue;
                         }
                         seats++;
-                        String now = blockAt(interior[0], seat);
+                        String now = blockAt(interior[0], plan[0], seat);
                         if (air(now)) {
                             free++;
                         } else {
@@ -530,7 +546,8 @@ public final class MuseumSleepCheck {
                         wrong.add("[rooms] a fresh build found blocks in block seats' cells: emptied " + foreign + ", still held " + held);
                     }
                     facts.add("2. Rooms: " + free + " of " + seats + " block seats in " + plan[0].rooms().size()
-                        + " rooms have an empty cell after a fresh build and its reconcile; foreign blocks emptied: " + foreign.size() + ".");
+                        + " rooms have an empty cell after a fresh build and its reconcile; foreign blocks emptied: " + foreign.size() + ". "
+                        + picks[0].blocks().size() + " block mounts stand as real blocks (no pose entry) for the steps below.");
                     return null;
                 }, interior[0]));
 

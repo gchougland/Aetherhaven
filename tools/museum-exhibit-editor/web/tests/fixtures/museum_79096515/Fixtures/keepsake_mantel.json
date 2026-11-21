@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "keepsake_mantel",
+  "block": "Aetherhaven_Museum_Keepsake_Mantel",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        0.1406,
+        1.3438,
+        -0.4453
+      ]
+    },
+    {
+      "point": [
+        1.0156,
+        1.3438,
+        -0.4453
+      ]
+    },
+    {
+      "point": [
+        0.1406,
+        0.8438,
+        -0.4453
+      ]
+    },
+    {
+      "point": [
+        1.0156,
+        0.8438,
+        -0.4453
+      ]
+    },
+    {
+      "point": [
+        -0.125,
+        0.6562,
+        -0.2812
+      ]
+    },
+    {
+      "point": [
+        0.5,
+        0.4688,
+        -0.2812
+      ]
+    },
+    {
+      "point": [
+        1.125,
+        0.4844,
+        -0.2812
+      ]
+    }
+  ],
+  "accepts": [
+    "Aetherhaven_Festival_*",
+    "Aetherhaven_Snowball",
+    "Aetherhaven_Spooky_Candy"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Paper"
+}

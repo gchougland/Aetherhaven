@@ -100,6 +100,12 @@ final class MuseumEightWaysCheck extends AbstractAsyncCommand {
         List<MuseumSeat> seats = new ArrayList<>();
         for (int index = 0; index < items.size(); index++) {
             double[] p = kind.seats().get(Math.min(index, kind.seats().size() - 1)).point();
+            // m2-tests5: the plan's seat loop adds a Level 2 offset to the point (facing south: right +X, front +Z);
+            // the stub does the same, so ShowBlock.cellOf(plan, seat) finds the cell a real plan would have.
+            MuseumPoses.Entry level2 = MuseumPoses.offsetsSeat(show != null ? show : kind.show()) ? MuseumPoses.entry(kindId, items.get(index)) : null;
+            if (level2 != null) {
+                p = new double[] {p[0] + level2.offset()[0], p[1] + level2.offset()[1], p[2] + level2.offset()[2]};
+            }
             seats.add(new MuseumSeat(ROOM, id, null, index, wing, items.get(index), List.of(), null, show != null ? show : kind.show(),
                 anchor[0] + 0.5 + p[0], anchor[1] + p[1], anchor[2] + 0.5 + p[2], MuseumPlanGenerator.yawDegrees("south", 0), 0));
         }
@@ -123,11 +129,24 @@ final class MuseumEightWaysCheck extends AbstractAsyncCommand {
         MuseumMount hanger = mount("hanger", "sword_hanger", 5, 2, "armoury", List.of("Weapon_Sword_Crude"), null, null, null);
         mounts.add(hanger);
         ways.put(MuseumShows.POSED, new Way(MuseumShows.POSED, "armoury", "Weapon_Sword_Crude", hanger.cells().get(hanger.cells().size() - 1), hanger.seats().get(0), "sword_hanger"));
-        // block: copper ore in the Seam Frame.
+        // block: copper ore in the Seam Frame. m2-tests5: a pose entry for (seam_frame, ore) shows the ore as an item
+        // display, so the block way is shown by the first ore of the minerals wing that has none (copper first); when
+        // every ore has one, copper stays and is read as that item display (standing).
         require("minerals".equals(wingOf("Ore_Copper")), "stub", "the minerals wing lacks copper ore");
-        MuseumMount seam = mount("seam", "seam_frame", 8, 2, "minerals", List.of("Ore_Copper"), null, null, null);
+        String ore = "Ore_Copper";
+        if (MuseumPoses.entry("seam_frame", ore) != null) {
+            for (MuseumWing.Exhibit exhibit : catalog.wing("minerals").exhibits()) {
+                String id = exhibit.itemId();
+                if (id.startsWith("Ore_") && MuseumPoses.entry("seam_frame", id) == null && MuseumDisplayService.blockOf("minerals", id, id) != null
+                    && com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(id) != null) {
+                    ore = id;
+                    break;
+                }
+            }
+        }
+        MuseumMount seam = mount("seam", "seam_frame", 8, 2, "minerals", List.of(ore), null, null, null);
         mounts.add(seam);
-        ways.put(MuseumShows.BLOCK, new Way(MuseumShows.BLOCK, "minerals", "Ore_Copper", seam.cells().get(0), seam.seats().get(0), "seam_frame"));
+        ways.put(MuseumShows.BLOCK, new Way(MuseumShows.BLOCK, "minerals", ore, seam.cells().get(0), seam.seats().get(0), "seam_frame"));
         // stage: a hide on the Hide Frame (the frame itself becomes that hide's block).
         MuseumFixtureKind hideKind = MuseumFixtureKinds.of("hide_frame");
         require(hideKind != null, "stub", "no hide_frame kind");
@@ -259,9 +278,6 @@ final class MuseumEightWaysCheck extends AbstractAsyncCommand {
     private static String standing(MuseumShow.Context context, Stub stub, Way way) {
         World world = context.interior();
         MuseumSeat seat = way.seat();
-        int sx = (int) Math.floor(seat.x());
-        int sy = (int) Math.floor(seat.y());
-        int sz = (int) Math.floor(seat.z());
         switch (way.word()) {
             case MuseumShows.ITEM: {
                 MuseumDisplayService.Display display = displayOn(world, seat);
@@ -273,10 +289,20 @@ final class MuseumEightWaysCheck extends AbstractAsyncCommand {
                     ? "its own model at yaw " + display.yawDegrees() : null;
             }
             case MuseumShows.BLOCK: {
-                String block = blockAt(world, sx, sy, sz);
+                int[] cell = com.hexvane.aetherhaven.museum.show.ShowBlock.cellOf(stub.plan(), seat);
+                String block = blockAt(world, cell[0], cell[1], cell[2]);
                 String wantedBlock = MuseumDisplayService.blockOf(way.wing(), way.itemId(), way.itemId());
-                return wantedBlock != null && wantedBlock.equals(block) ? "the real block " + block + " in the cell above the frame, the frame now "
-                    + blockAt(world, way.useCell()[0], way.useCell()[1], way.useCell()[2]) : null;
+                String frame = blockAt(world, way.useCell()[0], way.useCell()[1], way.useCell()[2]);
+                if (wantedBlock != null && MuseumPoses.entry(way.kind(), way.itemId()) != null) {
+                    // m2-tests5: a pose entry shows the block seat as an item display (of the block's item) over an empty cell.
+                    String carried = com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(wantedBlock) != null ? wantedBlock : way.itemId();
+                    MuseumDisplayService.Display display = displayOn(world, seat);
+                    boolean empty = "Empty".equals(block) || BlockType.EMPTY.getId().equals(block);
+                    return empty && display != null && !display.model() && carried.equals(display.itemId())
+                        ? "an item display of " + carried + " (its pose entry for " + way.kind() + "), the cell above the frame empty, the frame now " + frame : null;
+                }
+                return wantedBlock != null && wantedBlock.equals(block) && displayOn(world, seat) == null ? "the real block " + block + " in the cell above the frame, the frame now "
+                    + frame : null;
             }
             case MuseumShows.STAGE: {
                 String block = blockAt(world, way.useCell()[0], way.useCell()[1], way.useCell()[2]);
@@ -435,8 +461,12 @@ final class MuseumEightWaysCheck extends AbstractAsyncCommand {
                 MuseumShow.Result again = MuseumShows.reconcile(context);
                 require(again.nothingToDo(), "full reconcile", "the full reconcile with its sweep did " + again + " on a museum that was already right");
                 Map<String, Integer> counts = MuseumShows.count(context);
+                // m2-tests5: a block seat with a pose entry counts under item (the stub's block exhibit, when every ore is posed).
+                Way blockWay = stubBox[0].ways().get(MuseumShows.BLOCK);
+                boolean blockAsItem = MuseumPoses.entry(blockWay.kind(), blockWay.itemId()) != null;
                 for (String word : MuseumShows.WORDS) {
-                    require(counts.getOrDefault(word, 0) >= 1, "count", "way " + word + " counts " + counts.get(word) + ": " + counts);
+                    int wanted = MuseumShows.BLOCK.equals(word) && blockAsItem ? 0 : MuseumShows.ITEM.equals(word) && blockAsItem ? 2 : 1;
+                    require(counts.getOrDefault(word, 0) >= wanted, "count", "way " + word + " counts " + counts.get(word) + ", wanted at least " + wanted + ": " + counts);
                 }
                 facts.add("Full reconcile and sweep: " + again + " (nothing to do); counted by way " + counts + ".");
                 return null;

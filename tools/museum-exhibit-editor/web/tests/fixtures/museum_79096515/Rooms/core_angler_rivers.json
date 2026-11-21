@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "id": "core_angler_rivers",
+  "wing": "angler",
+  "order": 20,
+  "arm": "life",
+  "nameLangKey": "aetherhaven_museum_room_life_b.rivers.name",
+  "prefab": "Museum/Room_Angler_Rivers.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "strand",
+      "itemId": "Deco_Starfish",
+      "cell": [
+        9,
+        1,
+        11
+      ],
+      "kind": "strand_tray",
+      "facing": "north",
+      "seat": 0
+    },
+    {
+      "mount": "strand",
+      "itemId": "Deco_Coral_Shell_Sanddollar",
+      "seat": 1
+    },
+    {
+      "mount": "strand",
+      "itemId": "Deco_Coral_Shell",
+      "seat": 2
+    },
+    {
+      "mount": "strand",
+      "itemId": "Deco_Coral_Shell_Purple",
+      "seat": 3
+    },
+    {
+      "mount": "strand",
+      "itemId": "Deco_Coral_Shell_Swirly",
+      "seat": 4
+    },
+    {
+      "mount": "strand",
+      "itemId": "Deco_Coral_Shell_Urchin",
+      "seat": 5
+    },
+    {
+      "mount": "catch_board",
+      "itemId": "Fish_Snapjaw_Item",
+      "cell": [
+        13,
+        4,
+        1
+      ],
+      "kind": "catch_board",
+      "facing": "west"
+    }
+  ],
+  "habitats": [
+    {
+      "id": "brook",
+      "tag": "brook",
+      "mode": "swim",
+      "capacity": 4,
+      "boxes": [
+        [
+          [
+            1,
+            3,
+            1
+          ],
+          [
+            2,
+            4,
+            4
+          ]
+        ]
+      ],
+      "fillAt": 0,
+      "use": {
+        "cell": [
+          3,
+          4,
+          2
+        ],
+        "kind": "keepers_hatch",
+        "facing": "east"
+      },
+      "board": {
+        "cell": [
+          4,
+          2,
+          1
+        ],
+        "facing": "south"
+      }
+    },
+    {
+      "id": "jungle",
+      "tag": "jungle",
+      "mode": "swim",
+      "capacity": 3,
+      "boxes": [
+        [
+          [
+            1,
+            2,
+            9
+          ],
+          [
+            2,
+            3,
+            11
+          ]
+        ]
+      ],
+      "fillAt": 0,
+      "use": {
+        "cell": [
+          3,
+          3,
+          10
+        ],
+        "kind": "keepers_hatch",
+        "facing": "east"
+      },
+      "board": {
+        "cell": [
+          4,
+          2,
+          11
+        ],
+        "facing": "north"
+      }
+    },
+    {
+      "id": "river_pool",
+      "tag": "river",
+      "mode": "swim",
+      "capacity": 8,
+      "boxes": [
+        [
+          [
+            3,
+            1,
+            5
+          ],
+          [
+            9,
+            2,
+            7
+          ]
+        ]
+      ],
+      "fillAt": 0,
+      "use": {
+        "cell": [
+          6,
+          2,
+          4
+        ],
+        "kind": "keepers_hatch",
+        "facing": "north"
+      },
+      "board": {
+        "cell": [
+          7,
+          2,
+          1
+        ],
+        "facing": "south"
+      }
+    },
+    {
+      "id": "tide_pool",
+      "tag": "tidepool",
+      "mode": "swim",
+      "capacity": 3,
+      "boxes": [
+        [
+          [
+            12,
+            1,
+            9
+          ],
+          [
+            13,
+            2,
+            11
+          ]
+        ]
+      ],
+      "fillAt": 0,
+      "use": {
+        "cell": [
+          11,
+          2,
+          10
+        ],
+        "kind": "keepers_hatch",
+        "facing": "west"
+      },
+      "board": {
+        "cell": [
+          10,
+          2,
+          11
+        ],
+        "facing": "north"
+      }
+    }
+  ],
+  "setPieces": [
+    "core_angler_rivers__pool_dressing",
+    "core_angler_rivers__cascade"
+  ],
+  "patrons": [
+    [
+      12,
+      1,
+      3
+    ],
+    [
+      6,
+      1,
+      10
+    ]
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "id": "core_forge_line",
+  "wing": "armoury",
+  "order": 70,
+  "arm": "arms",
+  "nameLangKey": "aetherhaven_museum_room_arms_a.room.core_forge_line",
+  "prefab": "Museum/Room_Forge_Line.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "wood_figure",
+      "cell": [
+        7,
+        1,
+        2
+      ],
+      "kind": "figure_dais",
+      "facing": "south",
+      "use": [
+        [
+          7,
+          1,
+          3
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud",
+      "seat": 0,
+      "itemId": "Armor_Wood_Head"
+    },
+    {
+      "mount": "wood_figure",
+      "seat": 1,
+      "itemId": "Armor_Wood_Chest"
+    },
+    {
+      "mount": "wood_figure",
+      "seat": 2,
+      "itemId": "Armor_Wood_Hands"
+    },
+    {
+      "mount": "wood_figure",
+      "seat": 3,
+      "itemId": "Armor_Wood_Legs"
+    },
+    {
+      "mount": "wood_pole",
+      "cell": [
+        4,
+        1,
+        1
+      ],
+      "kind": "pole_rest",
+      "facing": "south",
+      "itemId": "Weapon_Spear_Crude"
+    },
+    {
+      "mount": "wood_sword",
+      "cell": [
+        5,
+        2,
+        1
+      ],
+      "kind": "sword_hanger",
+      "facing": "south",
+      "itemId": "Weapon_Sword_Crude"
+    },
+    {
+      "mount": "wood_shield",
+      "cell": [
+        9,
+        3,
+        1
+      ],
+      "kind": "shield_boss",
+      "facing": "south",
+      "itemId": "Weapon_Shield_Wood"
+    },
+    {
+      "mount": "wood_bow",
+      "cell": [
+        10,
+        2,
+        1
+      ],
+      "kind": "bow_pegs",
+      "facing": "south",
+      "itemId": "Weapon_Shortbow_Crude"
+    },
+    {
+      "mount": "copper_figure",
+      "cell": [
+        2,
+        1,
+        6
+      ],
+      "kind": "figure_dais",
+      "facing": "east",
+      "use": [
+        [
+          3,
+          1,
+          6
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud",
+      "seat": 0,
+      "itemId": "Armor_Copper_Head"
+    },
+    {
+      "mount": "copper_figure",
+      "seat": 1,
+      "itemId": "Armor_Copper_Chest"
+    },
+    {
+      "mount": "copper_figure",
+      "seat": 2,
+      "itemId": "Armor_Copper_Hands"
+    },
+    {
+      "mount": "copper_figure",
+      "seat": 3,
+      "itemId": "Armor_Copper_Legs"
+    },
+    {
+      "mount": "copper_dagger",
+      "cell": [
+        1,
+        2,
+        9
+      ],
+      "kind": "dagger_brackets",
+      "facing": "east",
+      "itemId": "Weapon_Daggers_Copper"
+    },
+    {
+      "mount": "copper_sword",
+      "cell": [
+        1,
+        2,
+        8
+      ],
+      "kind": "sword_hanger",
+      "facing": "east",
+      "itemId": "Weapon_Sword_Copper"
+    },
+    {
+      "mount": "copper_shield",
+      "cell": [
+        1,
+        3,
+        4
+      ],
+      "kind": "shield_boss",
+      "facing": "east",
+      "itemId": "Weapon_Shield_Copper"
+    },
+    {
+      "mount": "copper_haft",
+      "cell": [
+        1,
+        2,
+        3
+      ],
+      "kind": "haft_cradle",
+      "facing": "east",
+      "itemId": "Weapon_Mace_Copper"
+    },
+    {
+      "mount": "iron_figure",
+      "cell": [
+        7,
+        1,
+        10
+      ],
+      "kind": "figure_dais",
+      "facing": "north",
+      "use": [
+        [
+          7,
+          1,
+          9
+        ]
+      ],
+      "pose": "Rest",
+      "poseComplete": "Proud",
+      "seat": 0,
+      "itemId": "Armor_Iron_Head"
+    },
+    {
+      "mount": "iron_figure",
+      "seat": 1,
+      "itemId": "Armor_Iron_Chest"
+    },
+    {
+      "mount": "iron_figure",
+      "seat": 2,
+      "itemId": "Armor_Iron_Hands"
+    },
+    {
+      "mount": "iron_figure",
+      "seat": 3,
+      "itemId": "Armor_Iron_Legs"
+    },
+    {
+      "mount": "iron_haft",
+      "cell": [
+        10,
+        2,
+        11
+      ],
+      "kind": "haft_cradle",
+      "facing": "north",
+      "itemId": "Weapon_Axe_Iron"
+    },
+    {
+      "mount": "iron_sword",
+      "cell": [
+        9,
+        2,
+        11
+      ],
+      "kind": "sword_hanger",
+      "facing": "north",
+      "itemId": "Weapon_Sword_Iron"
+    },
+    {
+      "mount": "iron_shield",
+      "cell": [
+        5,
+        3,
+        11
+      ],
+      "kind": "shield_boss",
+      "facing": "north",
+      "itemId": "Weapon_Shield_Iron"
+    },
+    {
+      "mount": "iron_crossbow",
+      "cell": [
+        4,
+        2,
+        11
+      ],
+      "kind": "crossbow_cradle",
+      "facing": "north",
+      "itemId": "Weapon_Crossbow_Iron"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_forge_line__wood_lamp",
+    "core_forge_line__wood_seal",
+    "core_forge_line__copper_lamp",
+    "core_forge_line__copper_seal",
+    "core_forge_line__iron_lamp",
+    "core_forge_line__iron_seal"
+  ],
+  "patrons": [
+    [
+      12,
+      1,
+      4
+    ],
+    [
+      11,
+      1,
+      8
+    ]
+  ]
+}
