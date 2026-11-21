@@ -60,7 +60,7 @@ public final class WorkplaceSupplyPlanner {
                 if(order.paused()) continue;
                 var recipe=plugin.getApprenticeRecipes().find(order.recipeId());
                 if(recipe==null||recipe.type()!=site.type()||!recipe.unlocked(town)||!hasWorker(town,recipe)) continue;
-                var source=recipe.source();if(source==null||recipe.nativeUnlockIssue(town,world)!=null||source.getOutputs()==null) continue;
+                var source=recipe.source();if(source==null||recipe.nativeUnlockIssue(town,world,order)!=null||source.getOutputs()==null) continue;
                 List<ItemStack> outputs=new ArrayList<>();boolean supported=true;
                 for(var material:source.getOutputs()) {
                     if(material==null||material.getItemId()==null) {supported=false;break;}

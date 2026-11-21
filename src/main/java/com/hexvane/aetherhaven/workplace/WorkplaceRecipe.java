@@ -65,13 +65,38 @@ public record WorkplaceRecipe(String id, String name, String workplace, String s
         return nativeUnlockIssue(town, WorkplaceEquipment.memoriesLevel(world));
     }
     public String nativeUnlockIssue(com.hexvane.aetherhaven.town.TownRecord town, int memoriesLevel) {
-        var source=source();
+        return nativeUnlockIssue(town, memoriesLevel, false);
+    }
+    /** For a queued task: it counts as known when the player who gave or saw it knew the recipe. */
+    public String nativeUnlockIssue(com.hexvane.aetherhaven.town.TownRecord town, com.hypixel.hytale.server.core.universe.world.World world, WorkplaceOrders.Order order) {
+        return nativeUnlockIssue(town, WorkplaceEquipment.memoriesLevel(world), order!=null&&order.recipeKnown());
+    }
+    /** @param playerKnows the ordering player knows this recipe themselves, as the game's own crafting checks it */
+    public String nativeUnlockIssue(com.hexvane.aetherhaven.town.TownRecord town, int memoriesLevel, boolean playerKnows) {
+        return nativeUnlockIssue(source(), town, memoriesLevel, playerKnows);
+    }
+    public static final String NEEDS_KNOWLEDGE = "Learn this recipe yourself, or have the town unlock it.";
+    /**
+     * A recipe the game makes players learn can be ordered when the town shares it or the ordering player knows it.
+     * Both are keyed by the recipe's primary output item, as the game keys a player's known recipes.
+     */
+    public static String nativeUnlockIssue(CraftingRecipe source, com.hexvane.aetherhaven.town.TownRecord town, int memoriesLevel, boolean playerKnows) {
         if(source==null)return "Recipe unavailable.";
         var primary=source.getPrimaryOutput();
-        if(source.isKnowledgeRequired()&&(primary==null||primary.getItemId()==null||town==null||!town.sharesCraftRecipeItem(primary.getItemId())))
-            return "This recipe needs its town crafting unlock.";
+        if(source.isKnowledgeRequired()&&(primary==null||primary.getItemId()==null
+                ||!playerKnows&&(town==null||!town.sharesCraftRecipeItem(primary.getItemId()))))
+            return NEEDS_KNOWLEDGE;
         return source.getRequiredMemoriesLevel()>Math.max(1,memoriesLevel)
             ? "Requires Memories level "+source.getRequiredMemoriesLevel()+"." : null;
+    }
+    /** Whether a player with these known recipes knows this one. False for a recipe nobody has to learn. */
+    public boolean knownBy(java.util.Set<String> knownRecipes) {
+        return knownBy(source(), knownRecipes);
+    }
+    public static boolean knownBy(CraftingRecipe source, java.util.Set<String> knownRecipes) {
+        if(source==null||!source.isKnowledgeRequired()||knownRecipes==null)return false;
+        var primary=source.getPrimaryOutput();
+        return primary!=null&&primary.getItemId()!=null&&knownRecipes.contains(primary.getItemId());
     }
     public TownsfolkWorkType type() { return TownsfolkWorkType.byId(workplace); }
     /** Horticultural crafting runs at a Crafting workplace but uses the worker's Farming skill. */

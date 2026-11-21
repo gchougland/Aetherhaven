@@ -70,7 +70,7 @@ public final class NativeFurnaceService {
      */
     public static WarehouseBatch queue(World world,TownRecord town,ApprenticeWorkplace site,WorkplaceOrders.Order order,WorkplaceRecipe recipe,WarehouseBatch.Point point,List<TownWarehouse.ProductionStock> sources,int need,boolean forever) {
         var furnace=at(world,point);if(town.getWarehouse().destinationReserved(point)||furnace==null||!furnace.processing.getInputContainer().isEmpty()||!furnace.processing.getOutputContainer().isEmpty())return null;
-        var source=recipe.source();if(source==null||source.getOutputs()==null||recipe.nativeUnlockIssue(town,world)!=null)return null;
+        var source=recipe.source();if(source==null||source.getOutputs()==null||recipe.nativeUnlockIssue(town,world,order)!=null)return null;
         if(recipe.nativeCharcoal()) {
             var processing=furnace.processing.getProcessingBench();var extra=processing.getExtraOutput();
             if(!processing.shouldAllowNoInputProcessing()||extra==null||extra.getPerFuelItemsConsumed()!=2

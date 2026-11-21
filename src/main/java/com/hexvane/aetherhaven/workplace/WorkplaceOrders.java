@@ -30,9 +30,17 @@ public final class WorkplaceOrders {
      * and that is no reason to refuse: only a full list or a bad amount is.
      */
     public String add(String recipeId, Mode mode, int quantity) {
+        return add(recipeId, mode, quantity, false);
+    }
+    /**
+     * @param recipeKnown true when the player giving the order knows this recipe themselves. It is kept with the task,
+     *                    so the work carries on while that player is offline.
+     */
+    public String add(String recipeId, Mode mode, int quantity, boolean recipeKnown) {
         if (orders.size() >= MAX_ORDERS) return "A workplace can keep up to 35 tasks.";
         if (recipeId == null || recipeId.isBlank() || mode == null || quantity < 1 || quantity > MAX_QUANTITY) return "Choose a recipe and an amount from 1 to 9999.";
-        orders.add(new Order(recipeId, mode, quantity)); revision++; return null;
+        var order = new Order(recipeId, mode, quantity); order.recipeKnown = recipeKnown;
+        orders.add(order); revision++; return null;
     }
     /**
      * Acts on the task the press named by its id, wherever it sits in the list now. Work finishing elsewhere in the
@@ -57,8 +65,13 @@ public final class WorkplaceOrders {
         private Mode mode;
         private int quantity, completed;
         private boolean paused;
+        /** A player who knew the recipe gave or later saw this task. Never cleared, so the work never stops on its own. */
+        private boolean recipeKnown;
         private Order(String recipeId, Mode mode, int quantity) { this.recipeId=recipeId; this.mode=mode; this.quantity=quantity; }
         public UUID id() { return id; }
+        public boolean recipeKnown() { return recipeKnown; }
+        /** Returns true when this changed the task. One way only. */
+        public boolean markRecipeKnown() { if (recipeKnown) return false; recipeKnown = true; return true; }
         public String recipeId() { return recipeId; }
         public Mode mode() { return mode; }
         public int quantity() { return quantity; }

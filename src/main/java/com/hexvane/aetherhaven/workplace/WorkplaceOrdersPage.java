@@ -27,6 +27,8 @@ public final class WorkplaceOrdersPage extends AetherhavenInteractiveCustomUIPag
     private WorkplaceOrders.Mode mode=WorkplaceOrders.Mode.COUNT;
     private boolean appended;
     private int recipePage;
+    /** The viewing player's learned recipes, read at the start of each build. */
+    private Set<String> known=Set.of();
     private static final int RECIPES_PER_PAGE=12;
     private boolean jewelryAppended, browseJewelry;
     private boolean alchemyAppended, browseAlchemy;
@@ -62,6 +64,14 @@ public final class WorkplaceOrdersPage extends AetherhavenInteractiveCustomUIPag
         var site=town.getApprenticeWorkplaces().find(siteId); if(site==null) { close(); return; }
         var equipment=WorkplaceEquipment.scan(store.getExternalData().getWorld(),site.area());
         var workers=TownsfolkWorkRoster.list(town,manager,store,plugin);
+        known=knownRecipes(ref,store);
+        // A task this player could have ordered themselves keeps working after they log off.
+        boolean learned=false;
+        for(var order:site.orders().list()) {
+            var rule=plugin.getApprenticeRecipes().find(order.recipeId());
+            if(rule!=null&&rule.knownBy(known))learned|=order.markRecipeKnown();
+        }
+        if(learned)manager.updateTown(town);
         c.set("#TitleText.Text",site.name()+" | TASKS");
         c.set("#Station.Visible",station!=null);
         e.addEventBinding(CustomUIEventBindingType.Activating,"#Station",event("Station",site),false);
@@ -187,7 +197,7 @@ public final class WorkplaceOrdersPage extends AetherhavenInteractiveCustomUIPag
             }
             if(batch!=null&&!batch.cancelled()&&!batch.smelting()&&!town.getWarehouse().hasOutputRoom(batch.id()))
                 delivery="Work paused. Make room in Crafted Goods at the warehouse.";
-            c.set(row+" #Status.Text",order.mode()==WorkplaceOrders.Mode.COUNT&&order.completed()>=order.quantity()?"Completed":order.paused()?"Paused":recipe==null?"Recipe unavailable. This task is kept for later.":delivery!=null&&recipe.unlocked(town)&&recipe.source()!=null&&recipe.equipmentIssue(site,equipment)==null&&recipe.nativeUnlockIssue(town,equipment.memoriesLevel())==null?delivery:status(recipe,site,equipment,town,workers));
+            c.set(row+" #Status.Text",order.mode()==WorkplaceOrders.Mode.COUNT&&order.completed()>=order.quantity()?"Completed":order.paused()?"Paused":recipe==null?"Recipe unavailable. This task is kept for later.":delivery!=null&&recipe.unlocked(town)&&recipe.source()!=null&&recipe.equipmentIssue(site,equipment)==null&&recipe.nativeUnlockIssue(town,equipment.memoriesLevel(),order.recipeKnown())==null?delivery:status(recipe,site,equipment,town,workers,order.recipeKnown()));
             c.set(row+" #Up.Disabled",index==1); c.set(row+" #Down.Disabled",index==site.orders().list().size());
             c.set(row+" #Pause.Text",order.paused()?"Resume":"Pause");
             // Every button names its task by id, and the pause button names the state it asks for.
@@ -490,21 +500,32 @@ public final class WorkplaceOrdersPage extends AetherhavenInteractiveCustomUIPag
     private static String modeLabel(WorkplaceOrders.Mode mode) {
         return switch(mode) { case COUNT -> "Craft an amount"; case FOREVER -> "Craft forever"; case MAINTAIN -> "Maintain in storage"; };
     }
-    private static String status(WorkplaceRecipe recipe,ApprenticeWorkplace site,WorkplaceEquipment.Snapshot equipment,TownRecord town,List<TownsfolkWorkRoster.Worker> workers) {
+    /** The base game's recipes this player has learned, keyed by output item as its own crafting checks them. */
+    private static Set<String> knownRecipes(Ref<EntityStore> ref,Store<EntityStore> store) {
+        var player=ref==null||!ref.isValid()?null:store.getComponent(ref,Player.getComponentType());
+        var data=player==null?null:player.getPlayerConfigData();
+        var learned=data==null?null:data.getKnownRecipes();
+        return learned==null?Set.of():Set.copyOf(learned);
+    }
+    /** Recipes as this player would order them now. */
+    private String status(WorkplaceRecipe recipe,ApprenticeWorkplace site,WorkplaceEquipment.Snapshot equipment,TownRecord town,List<TownsfolkWorkRoster.Worker> workers) {
+        return status(recipe,site,equipment,town,workers,recipe.knownBy(known));
+    }
+    private static String status(WorkplaceRecipe recipe,ApprenticeWorkplace site,WorkplaceEquipment.Snapshot equipment,TownRecord town,List<TownsfolkWorkRoster.Worker> workers,boolean playerKnows) {
         var source=recipe.source();
         if(source==null) return "Recipe unavailable. This task is kept for later.";
         String issue=recipe.equipmentIssue(site,equipment); if(issue!=null) return issue;
         if(!recipe.unlocked(town)) return recipe.unlockIssue(town);
-        String nativeIssue=recipe.nativeUnlockIssue(town,equipment.memoriesLevel());
+        String nativeIssue=recipe.nativeUnlockIssue(town,equipment.memoriesLevel(),playerKnows);
         if(nativeIssue!=null)return nativeIssue;
         boolean worker=workers.stream().anyMatch(w->w.progress().skill(recipe.skill())>=recipe.skillLevel()
             && w.progress().canPerform(recipe.type(),w.guard(),town.getPayroll().overdue(w.characterId()),w.alive()));
         return worker?"Equipment ready. Awaiting materials and work.":"Enable an employed Apprentice with skill "+recipe.skillLevel()+" in the journal.";
     }
-    private static boolean locked(WorkplaceRecipe recipe,ApprenticeWorkplace site,WorkplaceEquipment.Snapshot equipment,
+    private boolean locked(WorkplaceRecipe recipe,ApprenticeWorkplace site,WorkplaceEquipment.Snapshot equipment,
                                   TownRecord town,List<TownsfolkWorkRoster.Worker> workers) {
         return recipe.source()==null || recipe.equipmentIssue(site,equipment)!=null || !recipe.unlocked(town)
-            || recipe.nativeUnlockIssue(town,equipment.memoriesLevel())!=null
+            || recipe.nativeUnlockIssue(town,equipment.memoriesLevel(),recipe.knownBy(known))!=null
             || workers.stream().noneMatch(w->w.progress().skill(recipe.skill())>=recipe.skillLevel());
     }
     /** The item a recipe is counted by, as the supply planner counts it. Null when the recipe cannot be read. */
@@ -646,7 +667,8 @@ public final class WorkplaceOrdersPage extends AetherhavenInteractiveCustomUIPag
             var recipe=selected==null?null:plugin.getApprenticeRecipes().find(selected);
             if(recipe==null || recipe.type()!=site.type()) hint="Choose a recipe for this workplace.";
             else try {
-                String error=site.orders().add(recipe.id(),mode,mode==WorkplaceOrders.Mode.FOREVER?1:Integer.parseInt(quantity));
+                String error=site.orders().add(recipe.id(),mode,mode==WorkplaceOrders.Mode.FOREVER?1:Integer.parseInt(quantity),
+                    recipe.knownBy(knownRecipes(ref,store)));
                 hint=error==null?"Task added. Enable a skilled Apprentice in the journal.":error;
                 if(error==null) manager.updateTown(town);
             } catch(RuntimeException error) { hint="Enter a whole amount from 1 to 9999."; }

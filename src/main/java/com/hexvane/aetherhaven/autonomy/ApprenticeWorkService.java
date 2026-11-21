@@ -782,7 +782,7 @@ public final class ApprenticeWorkService {
         else if(batch.state()!=WarehouseBatch.State.READY||!town.getWarehouse().hasOutputRoom(batch.id()))return false;
         if(batch.cultivation()&&!NativeCultivationService.needsWork(world,batch))return false;
         var recipe=plugin.getApprenticeRecipes().find(batch.recipeId());var site=town.getApprenticeWorkplaces().find(batch.workplaceId());
-        return recipe!=null&&site!=null&&recipe.unlocked(town)&&(recipe.type()!=TownsfolkWorkType.SMELTING||batch.smelting())&&recipe.source()!=null&&recipe.nativeUnlockIssue(town,world)==null
+        return recipe!=null&&site!=null&&recipe.unlocked(town)&&(recipe.type()!=TownsfolkWorkType.SMELTING||batch.smelting())&&recipe.source()!=null&&recipe.nativeUnlockIssue(town,world,site.orders().find(batch.orderId()))==null
             &&(recipe.type()==TownsfolkWorkType.CULTIVATION)==batch.cultivation()
             &&(batch.nativeLoaded()||site.orders().canComplete(batch.orderId(),batch.recipeId()))&&progress.skill(recipe.skill())>=recipe.skillLevel()
             &&progress.canPerform(recipe.type(),false,false,true);
