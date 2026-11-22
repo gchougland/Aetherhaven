@@ -27,7 +27,7 @@ A mailbox inside a town shows your letters from that town. Anywhere else, it sho
 
 1. Pick a letter on the left to read it. A gold mark means you have not read it yet.
 2. Anything enclosed is shown under the letter. Press Take all to put it in your bags.
-3. Once a letter is empty you can delete it. A letter with a gift waiting cannot be deleted.
+3. Once a letter is empty you can throw it away. A letter with a gift still waiting cannot be thrown away.
 
 Your mailbox holds up to 50 letters. When it is full, the oldest letters you have already read and emptied make room first.
 

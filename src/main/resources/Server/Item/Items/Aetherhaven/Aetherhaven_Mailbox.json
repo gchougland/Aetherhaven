@@ -26,12 +26,12 @@
       }
     ]
   },
-  "Icon": "Icons/ItemsGenerated/Furniture_Village_Chest_Small.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Mailbox.png",
   "IconProperties": {
-    "Scale": 0.55,
+    "Scale": 0.42,
     "Translation": [
       0,
-      -15
+      -24
     ],
     "Rotation": [
       22.5,
@@ -60,14 +60,16 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Decorative_Sets/Village/Chest_Small.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Boards/Mailbox.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Decorative_Sets/Village/Chest_Small_Texture.png",
+        "Texture": "Blocks/Aetherhaven/Boards/Mailbox.png",
         "Weight": 1
       }
     ],
     "Group": "Wood",
+    "HitboxType": "Aetherhaven_Mailbox",
+    "InteractionHitboxType": "Aetherhaven_Mailbox",
     "Gathering": {
       "Breaking": {
         "GatherType": "Woods"

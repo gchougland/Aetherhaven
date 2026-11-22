@@ -1,9 +1,9 @@
 $C = "../Common.ui";
-$T = "TownUiTheme.ui";
-Group { Anchor: (Width: 62, Height: 58);
- Group #Slot { Anchor: (Width: 54, Height: 54); Background: $T.@Slot;
-  ItemIcon #TileIcon { Anchor: (Left: 5, Top: 3, Width: 44, Height: 44); }
-  Label #TileCount { Anchor: (Right: 4, Bottom: 2, Width: 48, Height: 16); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: End); }
-  Group #TileTaken { Anchor: (Full: 0); Background: #000000(0.55); Visible: false; HitTestVisible: false; }
+$B = "BoardsTheme.ui";
+Group { Anchor: (Width: 64, Height: 58);
+ Group #Slot { Anchor: (Width: 56, Height: 56, Left: 0); Background: $B.@Slot;
+  ItemIcon #TileIcon { Anchor: (Left: 6, Top: 4, Width: 44, Height: 44); }
+  Label #TileCount { Anchor: (Right: 5, Bottom: 3, Width: 46, Height: 16); Style: (...$B.@InkBold, FontSize: 12, HorizontalAlignment: End); }
+  Group #TileTaken { Anchor: (Full: 0); Background: #e6d9b5(0.7); Visible: false; HitTestVisible: false; }
  }
 }

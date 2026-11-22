@@ -153,10 +153,23 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
             b.set("#Body.TextSpans", Message.raw(""));
             b.set("#EnclosedTitle.TextSpans", Message.raw(""));
             b.set("#Actions.Visible", false);
+            b.set("#LetterFaceSlot.Visible", false);
+            b.set("#SealMark.Visible", false);
             return;
         }
         MailLetter letter = MailCatalog.get().byId(chosen.letterId());
         VillagerDefinition sender = sender(letter);
+        b.set("#LetterFaceSlot.Visible", true);
+        b.set("#SealMark.Visible", true);
+        if (sender != null) {
+            b.set("#LetterFace.Visible", true);
+            b.set("#LetterFace.AssetPath", NpcPortraitProvider.portraitPathForRoleId(sender.getNpcRoleId()));
+            b.set("#LetterEnvelope.Visible", false);
+        } else {
+            b.set("#LetterFace.Visible", false);
+            b.set("#LetterEnvelope.Visible", true);
+            b.set("#LetterEnvelope.ItemId", ENVELOPE_ITEM);
+        }
         b.set("#Subject.TextSpans", subject(letter, townName));
         b.set("#From.TextSpans", fromLine(sender));
         AetherhavenCalendar.CalendarDate date = AetherhavenCalendar.from(LocalDate.ofEpochDay(chosen.day()).atStartOfDay());
@@ -176,8 +189,10 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
             b.set(tile + " #TileTaken.Visible", chosen.isClaimed());
         }
         b.set("#TakeAll.Disabled", chosen.isClaimed());
+        b.set("#TakeAllIcon.ItemId", tiles.isEmpty() ? ENVELOPE_ITEM : tiles.get(0)[0]);
         b.set("#Delete.Disabled", !chosen.isClaimed());
-        b.set("#Delete.TooltipText", chosen.isClaimed() ? Message.raw("") : Message.translation(LANG + "page.deleteLocked"));
+        // A tooltip's text is a string property; a Message must go to its Spans twin or the client disconnects.
+        b.set("#Delete.TooltipTextSpans", chosen.isClaimed() ? Message.raw("") : Message.translation(LANG + "page.deleteLocked"));
     }
 
     private static void showEmpty(@Nonnull UICommandBuilder b, @Nonnull Message text) {
@@ -190,6 +205,8 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
         b.set("#Body.TextSpans", text);
         b.set("#EnclosedTitle.TextSpans", Message.raw(""));
         b.set("#Actions.Visible", false);
+        b.set("#LetterFaceSlot.Visible", false);
+        b.set("#SealMark.Visible", false);
     }
 
     @Nullable

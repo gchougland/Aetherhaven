@@ -28,6 +28,22 @@ import javax.annotation.Nullable;
 
 /** The parts of Deeded lots that touch the game: plot footprints, the town log and the weekly rent. */
 public final class LotsService {
+    /**
+     * The sign's own cell for a cell of it. The sign stands taller than one block, so a press or a break on its board
+     * lands on a filler cell above the base; the lot is saved under the base cell.
+     */
+    @Nonnull
+    public static org.joml.Vector3i signBase(@Nonnull World world, int x, int y, int z) {
+        int filler = com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.filler(world, x, y, z);
+        if (filler == com.hypixel.hytale.server.core.util.FillerBlockUtil.NO_FILLER) {
+            return new org.joml.Vector3i(x, y, z);
+        }
+        return new org.joml.Vector3i(
+            x - com.hypixel.hytale.server.core.util.FillerBlockUtil.unpackX(filler),
+            y - com.hypixel.hytale.server.core.util.FillerBlockUtil.unpackY(filler),
+            z - com.hypixel.hytale.server.core.util.FillerBlockUtil.unpackZ(filler));
+    }
+
     private LotsService() {}
 
     /** Every building plot of the town as a column box; heights are ignored by the overlap rule. */

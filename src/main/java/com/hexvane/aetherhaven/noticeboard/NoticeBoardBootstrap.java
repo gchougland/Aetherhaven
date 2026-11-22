@@ -60,6 +60,7 @@ public final class NoticeBoardBootstrap {
                 return new NoticeBoardPage(playerRef, town.getTownId());
             });
         AetherhavenTestCommand.addFeatureCheck(new NoticeBoardCheckCommand());
+        AetherhavenTestCommand.addFeatureCheck(new NoticeBoardOpenCommand());
     }
 
     /** This feature's game-time listener, or null when it needs none. */

@@ -79,6 +79,7 @@ public final class MailBootstrap {
         CuriosityEvents.subscribe(CuriosityEvents.ANY, MailService::onEvent);
         host.getEventRegistry().registerGlobal(PlayerReadyEvent.class, MailBootstrap::onReady);
         AetherhavenTestCommand.addFeatureCheck(new MailTestCheck());
+        AetherhavenTestCommand.addFeatureCheck(new MailOpenCommand());
     }
 
     private static void onReady(@Nonnull PlayerReadyEvent event) {

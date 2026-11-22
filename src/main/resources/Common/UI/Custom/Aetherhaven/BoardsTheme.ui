@@ -1,0 +1,38 @@
+// The town boards' look (notice board, mailbox, lot sign): a walnut framed cork board, pinned paper notes,
+// maroon plank buttons, ink on paper. No gold fields, no teal.
+@Cork = PatchStyle(TexturePath: "BoardsCork.png", Border: 14);
+@Paper = PatchStyle(TexturePath: "BoardsPaper.png", Border: 10);
+@PaperBlue = PatchStyle(TexturePath: "BoardsPaperBlue.png", Border: 10);
+@PaperYellow = PatchStyle(TexturePath: "BoardsPaperYellow.png", Border: 10);
+@Letter = PatchStyle(TexturePath: "BoardsLetter.png", Border: 24);
+@Plank = PatchStyle(TexturePath: "BoardsPlank.png", Border: 10);
+@Slot = PatchStyle(TexturePath: "BoardsSlot.png", Border: 8);
+@PinRed = PatchStyle(TexturePath: "BoardsPinRed.png");
+@PinBlue = PatchStyle(TexturePath: "BoardsPinBlue.png");
+@PinGreen = PatchStyle(TexturePath: "BoardsPinGreen.png");
+@Seal = PatchStyle(TexturePath: "BoardsSeal.png");
+@ButtonBg = PatchStyle(TexturePath: "BoardsButton.png", Border: 8);
+@ButtonHoverBg = PatchStyle(TexturePath: "BoardsButtonHover.png", Border: 8);
+@ButtonOffBg = PatchStyle(TexturePath: "BoardsButtonOff.png", Border: 8);
+
+@Ink = #3a2418;
+@InkSoft = #6b5444;
+@Maroon = #7a2430;
+@Cream = #f5efde;
+
+@InkLabel = LabelStyle(FontSize: 13, TextColor: #3a2418, Wrap: true);
+@InkSoftLabel = LabelStyle(FontSize: 12, TextColor: #6b5444, Wrap: true);
+@InkBold = LabelStyle(FontSize: 14, RenderBold: true, TextColor: #3a2418);
+@NoteHead = LabelStyle(FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1, TextColor: #7a2430);
+@NoteTitle = LabelStyle(FontSize: 16, RenderBold: true, TextColor: #7a2430);
+@PlankLabel = LabelStyle(FontName: "Secondary", FontSize: 17, TextColor: #f5efde, VerticalAlignment: Center);
+@ButtonLabel = LabelStyle(FontSize: 13, RenderBold: true, RenderUppercase: true, TextColor: #f5efde, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+// A plank button: maroon, lighter when hovered, faded brown when it cannot be pressed.
+@ButtonStyle = (Default: (Background: @ButtonBg), Hovered: (Background: @ButtonHoverBg), Pressed: (Background: @ButtonOffBg), Disabled: (Background: @ButtonOffBg));
+// A quieter button for the second choice: paper, hovered yellow.
+@QuietStyle = (Default: (Background: @Paper), Hovered: (Background: @PaperYellow), Pressed: (Background: @PaperBlue), Disabled: (Background: @PaperBlue));
+@QuietLabel = LabelStyle(FontSize: 13, RenderBold: true, TextColor: #3a2418, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+// A thin maroon rule across a note.
+@Rule = Group { Anchor: (Height: 1, Top: 5, Bottom: 5); Background: #7a2430(0.45); };

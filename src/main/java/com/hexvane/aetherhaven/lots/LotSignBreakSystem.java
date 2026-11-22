@@ -66,7 +66,7 @@ public final class LotSignBreakSystem extends EntityEventSystem<EntityStore, Bre
         UUID playerUuid = identity.getUuid();
         World world = store.getExternalData().getWorld();
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
-        Vector3i pos = event.getTargetBlock();
+        Vector3i pos = LotsService.signBase(world, event.getTargetBlock().x, event.getTargetBlock().y, event.getTargetBlock().z);
         TownRecord town = tm.findTownContainingBlock(world.getName(), pos.x, pos.z);
         TownLots lots = town == null ? null : town.peekLots();
         Lot lot = lots == null ? null : lots.get(TownLots.idFor(pos.x, pos.y, pos.z));

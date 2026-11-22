@@ -1,20 +1,19 @@
 $C = "../Common.ui";
-$T = "TownUiTheme.ui";
-Group { Anchor: (Height: 66, Bottom: 4);
- Button #Cell { Anchor: (Full: 0); TextTooltipStyle: $C.@DefaultTextTooltipStyle;
-  Style: (Default: (Background: $T.@Card), Hovered: (Background: $T.@CardHovered), Pressed: (Background: $T.@CardPressed), Disabled: (Background: $T.@CardPressed));
-  Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Left: 8, Right: 8, Top: 6, Bottom: 6);
-   Group { Anchor: (Width: 54, Height: 54, Right: 10); Background: #1a2530;
-    AssetImage #Portrait { Anchor: (Full: 0); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
-    ItemIcon #Envelope { Anchor: (Left: 5, Top: 5, Width: 44, Height: 44); Visible: false; }
+$B = "BoardsTheme.ui";
+Group { Anchor: (Height: 70, Bottom: 6);
+ Button #Cell { Anchor: (Full: 0); Style: (Default: (Background: $B.@Paper), Hovered: (Background: $B.@PaperYellow), Pressed: (Background: $B.@PaperBlue), Disabled: (Background: $B.@PaperYellow));
+  Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Left: 10, Right: 14, Top: 8, Bottom: 10); HitTestVisible: false;
+   Group { Anchor: (Width: 52, Height: 52, Right: 10); Background: $B.@Slot; HitTestVisible: false;
+    AssetImage #Portrait { Anchor: (Left: 4, Top: 4, Width: 44, Height: 44); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; HitTestVisible: false; }
+    ItemIcon #Envelope { Anchor: (Left: 6, Top: 6, Width: 40, Height: 40); Visible: false; HitTestVisible: false; }
    }
-   Group { FlexWeight: 1; LayoutMode: Top;
-    Label #RowSubject { Anchor: (Height: 24); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true); }
-    Label #RowSender { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7c9bb); }
+   Group { FlexWeight: 1; LayoutMode: Top; HitTestVisible: false;
+    Label #RowSubject { Anchor: (Height: 24); HitTestVisible: false; Style: (...$B.@InkBold, FontSize: 14); }
+    Label #RowSender { Anchor: (Height: 18); HitTestVisible: false; Style: $B.@InkSoftLabel; }
    }
-   Group { Anchor: (Width: 26); LayoutMode: Middle;
-    Group #UnreadMark { Anchor: (Width: 12, Height: 12); Background: #e0b040; }
-    ItemIcon #GiftMark { Anchor: (Width: 22, Height: 22); Visible: false; }
+   Group { Anchor: (Width: 30); LayoutMode: Middle; HitTestVisible: false;
+    Group #UnreadMark { Anchor: (Width: 26, Height: 26); Background: $B.@Seal; HitTestVisible: false; }
+    ItemIcon #GiftMark { Anchor: (Width: 26, Height: 26); Visible: false; HitTestVisible: false; }
    }
   }
  }

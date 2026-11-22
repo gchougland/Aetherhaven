@@ -14,6 +14,7 @@ import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownPopulation;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hexvane.aetherhaven.ui.NpcPortraitProvider;
 import com.hexvane.aetherhaven.ui.UiMaterialLabels;
 import com.hexvane.aetherhaven.villager.data.VillagerDefinition;
 import com.hypixel.hytale.codec.Codec;
@@ -52,7 +53,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
     static final String ICON_TODAY = "Aetherhaven_Calendar";
     static final String ICON_FESTIVAL = "Plant_Flower_Common_Yellow";
     static final String ICON_LEVEL = "Aetherhaven_Charter";
-    static final String ICON_RESIDENTS = "Aetherhaven_Quest_Journal";
+    static final String ICON_RESIDENTS = "Furniture_Village_Door";
     static final String ICON_FOOD = "Food_Bread";
     static final String ICON_NEWS = "Deco_Scroll";
     static final int NEWS_LINES = 5;
@@ -217,19 +218,30 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
                 }
                 b.append("#Birthdays", BIRTHDAY_ROW);
                 String row = "#Birthdays[" + rows + "]";
-                List<String> loves = def.getGiftLoves();
-                String gift = loves == null || loves.isEmpty() ? null : loves.get(0);
-                b.set(row + " #Gift.ItemId", gift == null ? ICON_TODAY : gift);
-                String when = d == 0 ? "today" : d == 1 ? "tomorrow" : "in " + d + " days";
-                String love = gift == null ? "" : ". Loves " + UiMaterialLabels.itemLabelForPlayer(playerRef, gift);
-                b.set(row + " #Who.Text", nameOf(def, "A neighbour") + ", " + when + love);
+                b.set(row + " #BdayFace.AssetPath", NpcPortraitProvider.portraitPathForRoleId(def.getNpcRoleId()));
+                // Loves are earned: only what someone in this town has found out by giving is shown.
+                List<String> known = NoticeBoardRules.discoveredLoves(
+                    town.getVillagerGiftLogByRoleId().get(def.getNpcRoleId()), def.getGiftLoves());
+                String gift = known.isEmpty() ? null : known.get(0);
+                String when = d == 0 ? "Today" : d == 1 ? "Tomorrow" : "In " + d + " days";
+                b.set(row + " #Who.Text", nameOf(def, "A neighbour"));
+                if (gift != null) {
+                    b.set(row + " #Gift.ItemId", gift);
+                    b.set(row + " #Love.Text", when + ". Loves " + UiMaterialLabels.itemLabelForPlayer(playerRef, gift));
+                } else {
+                    b.set(row + " #Gift.Visible", false);
+                    b.set(row + " #GiftUnknown.Visible", true);
+                    b.set(row + " #Love.Text", when + ". Give gifts to learn what they love.");
+                }
                 rows++;
             }
         }
         if (rows == 0) {
             b.append("#Birthdays", BIRTHDAY_ROW);
+            b.set("#Birthdays[0] #BdayFace.Visible", false);
             b.set("#Birthdays[0] #Gift.ItemId", ICON_TODAY);
             b.set("#Birthdays[0] #Who.Text", "No birthdays this week.");
+            b.set("#Birthdays[0] #Love.Text", "");
         }
     }
 
@@ -288,6 +300,13 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
             b.append("#Requests", REQUEST_CARD);
             String card = "#Requests[" + i + "]";
             VillagerDefinition def = plugin == null ? null : plugin.getVillagerDefinitionCatalog().byNpcRoleId(r.getVillagerRoleId());
+            // Each note on the board is a different paper with a different pin, so the cards do not look stamped out.
+            String[] variants = {"A", "B", "C"};
+            for (int v = 0; v < variants.length; v++) {
+                b.set(card + " #Paper" + variants[v] + ".Visible", v == i % variants.length);
+                b.set(card + " #Pin" + variants[v] + ".Visible", v == i % variants.length);
+            }
+            b.set(card + " #ReqFace.AssetPath", NpcPortraitProvider.portraitPathForRoleId(r.getVillagerRoleId()));
             b.set(card + " #Villager.Text", nameOf(def, r.getKind()));
             b.set(card + " #Ask.Text", r.isDone() ? "All sorted, thank you!" : "Could anyone spare a few of these?");
             b.set(card + " #Item.ItemId", r.getItemId());
@@ -296,7 +315,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
             b.set(card + " #Carry.Text", r.isDone() ? "" : "You carry " + carried);
             b.set(card + " #Coin.ItemId", GoldCoinPayment.coinItemId());
             b.set(card + " #Reward.Text", r.getGold() + " gold and a little friendship");
-            b.set(card + " #Give.Text", r.isDone() ? "Done" : "Hand over");
+            b.set(card + " #GiveText.Text", r.isDone() ? "Done" : "Hand over");
             b.set(card + " #Give.Disabled", r.isDone() || carried < r.getCount());
             e.addEventBinding(CustomUIEventBindingType.Activating, card + " #Give",
                 EventData.of("Action", "Give").append("Key", i + ":" + board.getDay()), false);
@@ -305,6 +324,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
             b.append("#Requests", REQUEST_CARD);
             b.set("#Requests[0] #Villager.Text", "Nothing pinned yet");
             b.set("#Requests[0] #Ask.Text", "Villagers who move in will pin requests here each morning.");
+            b.set("#Requests[0] #ReqFace.Visible", false);
             b.set("#Requests[0] #Item.ItemId", ICON_NEWS);
             b.set("#Requests[0] #ItemName.Text", "Check back tomorrow");
             b.set("#Requests[0] #Carry.Text", "");

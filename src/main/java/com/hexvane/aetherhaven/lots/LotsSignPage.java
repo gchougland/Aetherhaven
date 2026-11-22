@@ -232,6 +232,10 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             b.set("#OfferPrivate.Disabled", !editing || Lot.OFFER_PRIVATE.equals(shown.getOffer()));
             b.set("#OfferSale.Disabled", !editing || Lot.OFFER_SALE.equals(shown.getOffer()));
             b.set("#OfferRent.Disabled", !editing || Lot.OFFER_RENT.equals(shown.getOffer()));
+            // A maroon bar under the chosen offer, so the choice still shows while the buttons are locked.
+            b.set("#PrivateMark.Visible", Lot.OFFER_PRIVATE.equals(shown.getOffer()));
+            b.set("#SaleMark.Visible", Lot.OFFER_SALE.equals(shown.getOffer()));
+            b.set("#RentMark.Visible", Lot.OFFER_RENT.equals(shown.getOffer()));
             b.set("#Evict.Disabled", !held);
             b.set("#Remove.Disabled", saved == null || held);
         } else {
@@ -258,8 +262,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             text = "Someone who manages " + townName + " needs to set this lot up before it can be offered.";
         } else if (mine) {
             title = "This lot is yours";
-            text = "You may break, place and use blocks inside this lot, and nowhere else in " + townName
-                + ". Show bounds marks its edges."
+            text = "Show bounds marks its edges."
                 + (saved.isRented() ? " Rent of " + saved.getPrice() + " gold is collected from your pack at dawn each"
                     + " game week while you are here. A missed week is owed with the next one, and two missed weeks in a row"
                     + " return the lot to the town." : "")
@@ -275,24 +278,23 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             long carried = inventory == null ? 0L : InventoryMaterials.count(inventory, GoldCoinPayment.coinItemId());
             afford = carried >= saved.getPrice();
             canTake = true;
-            String access = " You may then break, place and use blocks inside the lot, and nowhere else in the town.";
             if (Lot.OFFER_RENT.equals(saved.getOffer())) {
                 title = "For rent";
                 text = "Rent this lot for " + saved.getPrice() + " gold each game week. The first week is paid now from"
                     + " your pack, and each later week is collected at dawn while you are here. Two missed weeks in a"
-                    + " row return the lot to the town." + access + " You carry " + carried + " gold.";
+                    + " row return the lot to the town. You carry " + carried + " gold.";
                 takeText = "Rent for " + saved.getPrice() + " gold a week";
             } else {
                 title = "For sale";
                 text = "Buy this lot for " + saved.getPrice() + " gold from your pack. The gold goes to the treasury of "
-                    + townName + "." + access + " You carry " + carried + " gold.";
+                    + townName + ". You carry " + carried + " gold.";
                 takeText = "Buy for " + saved.getPrice() + " gold";
             }
         }
         b.set("#OfferTitle.Text", title);
         b.set("#OfferText.Text", text);
         b.set("#Take.Visible", canTake);
-        b.set("#Take.Text", takeText);
+        b.set("#TakeText.Text", takeText);
         b.set("#Take.Disabled", !afford);
         b.set("#GiveBack.Visible", mine);
     }

@@ -29,7 +29,7 @@
       }
     ]
   },
-  "Icon": "Icons/ItemsGenerated/Furniture_Lumberjack_Sign.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Lot_Sign.png",
   "Categories": [
     "Furniture.Signs",
     "Aetherhaven.All"
@@ -39,14 +39,15 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Decorative_Sets/Lumberjack/Sign.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Boards/Lot_Sign.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Decorative_Sets/Lumberjack/Sign_Texture.png",
+        "Texture": "Blocks/Aetherhaven/Boards/Lot_Sign.png",
         "Weight": 1
       }
     ],
-    "HitboxType": "Sign_Tall",
+    "HitboxType": "Aetherhaven_Lot_Sign",
+    "InteractionHitboxType": "Aetherhaven_Lot_Sign",
     "Gathering": {
       "Soft": {
         "IsWeaponBreakable": false

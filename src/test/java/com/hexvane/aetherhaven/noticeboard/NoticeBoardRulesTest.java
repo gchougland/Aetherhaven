@@ -179,7 +179,9 @@ class NoticeBoardRulesTest {
                 "Common/" + type.get("CustomModel").getAsString(),
                 "Common/" + type.getAsJsonArray("CustomModelTexture").get(0).getAsJsonObject().get("Texture").getAsString(),
                 "Common/" + block.get("Icon").getAsString())) {
-                assertNotNull(zip.getEntry(path), path);
+                // The board has its own model, texture and icon in the mod; none of it is borrowed from the game.
+                assertTrue(Files.isRegularFile(RESOURCES.resolve(path)), path);
+                assertNull(zip.getEntry(path), path + " should not shadow a game file");
             }
         }
         String hint = type(block).get("InteractionHint").getAsString();
@@ -204,5 +206,30 @@ class NoticeBoardRulesTest {
         assertTrue(full.contains("plus " + NoticeBoardRules.ALL_DONE_BONUS_GOLD));
         assertTrue(full.contains("went to the treasury"));
         assertFalse(full.contains("-"), "no dashes in player text");
+    }
+
+    @Test
+    void lovesShowOnlyOnceTheTownHasFoundThemOutByGiving() {
+        List<String> loves = List.of("Food_Bread", "Ore_Topaz", "Plant_Flower_Common_Yellow");
+        // Nothing given yet: nothing is shown, however much the villager loves.
+        assertTrue(NoticeBoardRules.discoveredLoves(List.of(), loves).isEmpty());
+        assertTrue(NoticeBoardRules.discoveredLoves(null, loves).isEmpty());
+        var log = new java.util.ArrayList<com.hexvane.aetherhaven.town.VillagerGiftLogEntry>();
+        String alice = UUID.randomUUID().toString();
+        String bob = UUID.randomUUID().toString();
+        log.add(new com.hexvane.aetherhaven.town.VillagerGiftLogEntry(
+            "Food_Bread", com.hexvane.aetherhaven.villager.gift.GiftPreference.LIKE, alice, 1));
+        // A gift that was only liked reveals no love.
+        assertTrue(NoticeBoardRules.discoveredLoves(log, loves).isEmpty());
+        log.add(new com.hexvane.aetherhaven.town.VillagerGiftLogEntry(
+            "Ore_Topaz", com.hexvane.aetherhaven.villager.gift.GiftPreference.LOVE, alice, 2));
+        log.add(new com.hexvane.aetherhaven.town.VillagerGiftLogEntry(
+            "Plant_Flower_Common_Yellow", com.hexvane.aetherhaven.villager.gift.GiftPreference.LOVE, bob, 3));
+        log.add(new com.hexvane.aetherhaven.town.VillagerGiftLogEntry(
+            "Ore_Topaz", com.hexvane.aetherhaven.villager.gift.GiftPreference.LOVE, bob, 4));
+        // Any member's discovery counts for the town board, newest first, each item once.
+        assertEquals(List.of("Ore_Topaz", "Plant_Flower_Common_Yellow"), NoticeBoardRules.discoveredLoves(log, loves));
+        // A love the villager no longer has is not shown.
+        assertEquals(List.of("Ore_Topaz"), NoticeBoardRules.discoveredLoves(log, List.of("Ore_Topaz")));
     }
 }

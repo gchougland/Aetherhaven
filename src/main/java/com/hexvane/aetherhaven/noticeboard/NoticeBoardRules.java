@@ -32,6 +32,32 @@ public final class NoticeBoardRules {
 
     private NoticeBoardRules() {}
 
+    /**
+     * The loved gifts this town has found out by giving: items that any member gave this villager and that the
+     * villager loved, newest first, kept only while the villager still loves them. The board never shows a love the
+     * town has not discovered.
+     */
+    @Nonnull
+    public static List<String> discoveredLoves(
+        @Nullable List<com.hexvane.aetherhaven.town.VillagerGiftLogEntry> townGiftLog, @Nullable List<String> lovesNow
+    ) {
+        List<String> out = new ArrayList<>();
+        if (townGiftLog == null || lovesNow == null || lovesNow.isEmpty()) {
+            return out;
+        }
+        for (int i = townGiftLog.size() - 1; i >= 0; i--) {
+            var entry = townGiftLog.get(i);
+            if (entry == null || entry.getTier() != com.hexvane.aetherhaven.villager.gift.GiftPreference.LOVE) {
+                continue;
+            }
+            String item = entry.getItemId().trim();
+            if (!item.isEmpty() && lovesNow.contains(item) && !out.contains(item)) {
+                out.add(item);
+            }
+        }
+        return out;
+    }
+
     /** A seed that depends only on the day and the town, so the pick survives restarts. */
     public static long seed(long day, @Nonnull UUID townId) {
         long h = day * 0x9E3779B97F4A7C15L;

@@ -32,10 +32,12 @@ public final class LotsBootstrap {
                 if (target == null) {
                     return null;
                 }
-                return LotsSignPage.create(ref, playerRef, target.x, target.y, target.z);
+                var base = LotsService.signBase(ref.getStore().getExternalData().getWorld(), target.x, target.y, target.z);
+                return LotsSignPage.create(ref, playerRef, base.x, base.y, base.z);
             });
         host.getEntityStoreRegistry().registerSystem(new LotSignBreakSystem(core));
         AetherhavenTestCommand.addFeatureCheck(new LotsTestCommand());
+        AetherhavenTestCommand.addFeatureCheck(new LotsOpenCommand());
     }
 
     /** This feature's game-time listener, or null when it needs none. */
