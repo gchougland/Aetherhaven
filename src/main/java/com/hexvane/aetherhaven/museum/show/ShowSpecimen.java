@@ -330,15 +330,22 @@ public final class ShowSpecimen implements MuseumShow {
         return 0;
     }
 
-    /** The still model and point a specimen seat would show, whether or not it is given; null when none can be named. */
+    /** The model a specimen seat shows: the wing's specimenModel, else the fish's own creature model; null when none. */
     @Nullable
-    private static Wanted specimenOf(@Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
+    public static String modelOf(@Nonnull MuseumSeat seat) {
         MuseumWing.Exhibit exhibit = ShowHabitat.exhibit(seat);
         String model = exhibit == null ? null : exhibit.specimenModel();
         if (model == null && seat.itemId() != null) {
             String fish = ShowHabitat.fishModel(seat.itemId());
             model = fish != null && ModelAsset.getAssetMap().getAsset(fish) != null ? fish : null;
         }
+        return model;
+    }
+
+    /** The still model and point a specimen seat would show, whether or not it is given; null when none can be named. */
+    @Nullable
+    private static Wanted specimenOf(@Nonnull com.hexvane.aetherhaven.museum.MuseumPlanGenerator.Plan plan, @Nonnull MuseumSeat seat) {
+        String model = modelOf(seat);
         if (model == null) {
             return null;
         }
@@ -346,7 +353,11 @@ public final class ShowSpecimen implements MuseumShow {
         float[] tilt = tiltOf(plan, seat);
         // m2-play-code (Gibson: "the snapjaw on its plaque is animated, it should just be the static model"): a specimen
         // is the model as authored, with no animation sets, so the client has no Idle to play.
-        return new Wanted(seat.key() == null ? "" : seat.key(), model, seat.x(), seat.y(), seat.z(), yawScale[0], yawScale[1], tilt[0], tilt[1], true);
+        // p3-rotate: the stored pose was made by eye on the editor's drawing, which shows the root of the Idle clip's
+        // frame 0 (the fish models lie on their side there); that turn is folded into what is sent, so the static
+        // model hangs as the editor shows it (SpecimenRest). Seat lines keep printing the stored numbers.
+        SpecimenRest.Sent sent = SpecimenRest.convert(tilt[0], yawScale[0], tilt[1], seat.x(), seat.y(), seat.z(), yawScale[1], SpecimenRest.of(model));
+        return new Wanted(seat.key() == null ? "" : seat.key(), model, sent.x(), sent.y(), sent.z(), sent.yaw(), yawScale[1], sent.pitch(), sent.roll(), true);
     }
 
     /**
@@ -458,6 +469,15 @@ public final class ShowSpecimen implements MuseumShow {
             }
         }
         for (MuseumSeat seat : context.plan().seats()) {
+            // p3-rotate: a specimen seat's own model (the whale, the hammerhead and the Snapjaw name no specimenModel):
+            // the specimen fold moves the sent point up to about 0.65 block, beyond NEAR, so the sideways still an older
+            // jar saved is no twin of the new one and must be swept as ours.
+            if (MuseumShows.SPECIMEN.equals(seat.show())) {
+                String model = modelOf(seat);
+                if (model != null) {
+                    models.add(model);
+                }
+            }
             if (MuseumShows.CREATURE.equals(seat.show())) {
                 String model = ShowCreature.modelOf(ShowCreature.roleFor(seat));
                 if (model != null) {

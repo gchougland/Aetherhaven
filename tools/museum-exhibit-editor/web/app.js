@@ -350,7 +350,9 @@ async function buildDrawable(ex) {
   if (way === 'specimen') {
     const id = (ex.specimenModel || ex.itemId.replace(/^Fish_/, '').replace(/_Item$/, ''));
     const r = await fetchJson('/api/resolve?model=' + encodeURIComponent(id));
-    if (r && r.model) { const m = await loadModel(r.model, r.texture, r.animations?.Idle); if (m) return { object: m.object, unit: 'model' }; }
+    // p3-rotate: the game sends the static model with the Idle clip's frame-0 root turn folded into its pose; draw the
+    // same (root chain at frame 0, limbs in their bind pose)
+    if (r && r.model) { const m = await loadModel(r.model, r.texture, r.animations?.Idle, { rootOnly: true }); if (m) return { object: m.object, unit: 'model' }; }
     return { object: placeholder(), unit: 'model' };
   }
   if (way === 'figure') {
@@ -752,7 +754,7 @@ function renderBadges() {
   if (ex.wayFrom) add(`planned ${ex.wayFrom}, shown as its ${ex.effWay}: ${ex.effWay === 'block' ? 'no model of its own' : 'no block to place'} (the server's rule)`);
   if (ex.unconfirmed) add('way unconfirmed: no model and texture found, drawn as the item way');
   if ((ex.effWay === 'item' || ex.unconfirmed) && f.droppedAnimation) add('moves in game (dropped-item animation); drawn still');
-  if (ex.effWay === 'specimen') add('Idle frame 0; plays Idle in game');
+  if (ex.effWay === 'specimen') add('still in game: the body as at Idle frame 0, limbs in their rest pose (the game folds that turn into the pose it sends)');
   if (ex.blockFromItem) add('no block model resolved: drawn from the item\'s own model at 32 units a block (inferred)');
   if (ex.effWay === 'block' && ex.showBlock && ex.showBlock !== ex.itemId) add('placed block: ' + ex.showBlock);
   if (ex.blockCubeMissing) add('the block\'s stone cube is not drawn, only its model (cube faces not resolved)');

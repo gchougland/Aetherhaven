@@ -381,7 +381,13 @@ public final class MuseumPosesCheck {
                 double yaw = seatYaw + (e != null ? e.yaw() : own == null ? 0 : own.yaw());
                 double pitch = e != null ? e.pitch() : own == null ? 0 : own.pitch();
                 double roll = e != null ? e.roll() : own == null ? 0 : own.roll();
-                yield new Expected(x, y, z, pitch, yaw, roll, pick(slot, eScale, exScale, own == null ? 0 : own.scale()), e != null);
+                double scale = pick(slot, eScale, exScale, own == null ? 0 : own.scale());
+                // p3-rotate: the world holds what is sent, the formula's numbers through the specimen fold (SpecimenRest)
+                String model = com.hexvane.aetherhaven.museum.show.ShowSpecimen.modelOf(seat);
+                com.hexvane.aetherhaven.museum.show.SpecimenRest.Sent sent = com.hexvane.aetherhaven.museum.show.SpecimenRest.convert((float) pitch,
+                    (float) (((yaw % 360.0) + 360.0) % 360.0), (float) roll, x, y, z, (float) scale,
+                    model == null ? com.hexvane.aetherhaven.museum.show.SpecimenRest.Fold.NONE : com.hexvane.aetherhaven.museum.show.SpecimenRest.of(model));
+                yield new Expected(sent.x(), sent.y(), sent.z(), sent.pitch(), sent.yaw(), sent.roll(), scale, e != null);
             }
             default -> null;
         };

@@ -91,4 +91,51 @@ class ShowHabitatTest {
         assertNotNull(ShowHabitat.refusal(habitat("leash", 0, Map.of("a", new double[] {9, 0, 9}), lawn), c -> false));
         assertEquals(1.5, ShowHabitat.edgeDistance(habitat("leash", 0, Map.of(), lawn), 1.5, 0, 2.5), 1e-9);
     }
+
+    /** p3-rotate: the Reef's swimmers get distinct homes spread through both tanks, inside the water, the same every time. */
+    @Test
+    void swimmersAreSpreadThroughTheirWater() {
+        int[] tankA = {9, 1, 1, 12, 4, 3};
+        int[] tankB = {9, 1, 9, 12, 4, 11};
+        int[] trough = {9, 5, 3, 12, 5, 9};
+        String[] fish = {"Fish_Clownfish_Item", "Fish_Tang_Blue_Item", "Fish_Tang_Chevron_Item", "Fish_Tang_Lemon_Peel_Item",
+            "Fish_Tang_Sailfin_Item", "Fish_Pufferfish_Item", "Fish_Minnow_Item", "Fish_Bluegill_Item"};
+        java.util.List<com.hexvane.aetherhaven.museum.MuseumSeat> seats = new java.util.ArrayList<>();
+        for (int i = 0; i < fish.length; i++) {
+            seats.add(new com.hexvane.aetherhaven.museum.MuseumSeat("room", null, "reef", i, "angler", fish[i], List.of(), null, "habitat", 11, 2.5, 2.5, 0f, 0));
+        }
+        MuseumHabitat reef = new MuseumHabitat("room", "reef", "angler", "reef", "swim", 8, List.of(tankA, tankB, trough), 0, null, null, Map.of(), seats);
+        java.util.List<org.joml.Vector3d> homes = new java.util.ArrayList<>();
+        int inA = 0;
+        int inB = 0;
+        for (var seat : seats) {
+            org.joml.Vector3d home = ShowHabitat.home(reef, seat);
+            org.joml.Vector3d again = ShowHabitat.home(reef, seat);
+            assertEquals(home.x, again.x, 0);
+            assertEquals(home.y, again.y, 0);
+            assertEquals(home.z, again.z, 0);
+            boolean a = home.x >= 9.5 && home.x <= 12.5 && home.z >= 1.5 && home.z <= 3.5;
+            boolean b = home.x >= 9.5 && home.x <= 12.5 && home.z >= 9.5 && home.z <= 11.5;
+            assertTrue(a || b, "home in a tank, clear of the walls: " + home);
+            assertTrue(home.y >= 1.3 && home.y <= 4.2, "home under the surface and over the floor: " + home);
+            inA += a ? 1 : 0;
+            inB += b ? 1 : 0;
+            homes.add(home);
+        }
+        assertTrue(inA >= 3 && inB >= 3, "both tanks lived in: " + inA + " / " + inB);
+        double min = Double.MAX_VALUE;
+        java.util.Set<Long> depths = new java.util.HashSet<>();
+        for (int i = 0; i < homes.size(); i++) {
+            depths.add(Math.round(homes.get(i).y * 4));
+            for (int j = i + 1; j < homes.size(); j++) {
+                min = Math.min(min, homes.get(i).distance(homes.get(j)));
+            }
+        }
+        assertTrue(min > 0.5, "homes apart: " + min);
+        assertTrue(depths.size() >= 5, "at different depths: " + depths);
+        // a fish with a home of its own in the room file keeps it
+        MuseumHabitat own = new MuseumHabitat("room", "reef", "angler", "reef", "swim", 8, List.of(tankA, tankB, trough), 0, null, null,
+            Map.of(fish[0], new double[] {11, 2.5, 2.5}), seats);
+        assertEquals(11, ShowHabitat.home(own, seats.get(0)).x, 1e-9);
+    }
 }

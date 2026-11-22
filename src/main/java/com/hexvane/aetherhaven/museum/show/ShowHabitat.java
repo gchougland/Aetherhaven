@@ -20,6 +20,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.shape.Box;
 import com.hypixel.hytale.math.vector.Rotation3f;
+import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.asset.type.fluid.Fluid;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
@@ -298,7 +299,8 @@ public final class ShowHabitat implements MuseumShow {
         if (entry > 0) {
             return (float) entry;
         }
-        Vector3d home = home(habitat, seat);
+        // p3-rotate: fitted in the box of the planner's point, as before the swimmers were spread (no size change, no respawn)
+        Vector3d home = seatHome(habitat, seat);
         return fitScale(asset, boxAt(habitat, home.x, home.y, home.z));
     }
 
@@ -444,9 +446,129 @@ public final class ShowHabitat implements MuseumShow {
         return null;
     }
 
-    /** The resident's home point: the seat's point when it lies inside the habitat, else the middle of the first box's floor. */
+    /**
+     * The resident's home point. p3-rotate (Gibson: the tropical fish "just kind of sit on one big clump"): every
+     * swimmer without a home of its own in the room file had the planner's one point, the middle of the first box, and
+     * a wander of 0.8 around it. A swimmer now gets its own point spread through its water ({@link #swimHome}); others
+     * keep the seat's point ({@link #seatHome}).
+     */
     @Nonnull
     public static Vector3d home(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat) {
+        if (MuseumHabitat.SWIM.equals(habitat.mode()) && (seat.itemId() == null || !habitat.homes().containsKey(seat.itemId()))) {
+            Vector3d spread = swimHome(habitat, seat);
+            if (spread != null) {
+                return spread;
+            }
+        }
+        return seatHome(habitat, seat);
+    }
+
+    /** p3-rotate: a swimmer farther than this from its home at a wake is put back at its home (the role's Seek starts at 2). */
+    static final double SWIM_RESEAT = 3.0;
+
+    /** Height of water kept clear above a swimmer's home point (its body and the Dive controller's depth below the surface). */
+    static final double SWIM_TOP_CLEAR = 0.8;
+    /** Height kept clear under a swimmer's home point. */
+    static final double SWIM_FLOOR_CLEAR = 0.3;
+    /** Kept clear from a side wall where the box allows. */
+    static final double SWIM_SIDE_CLEAR = 0.5;
+
+    /**
+     * p3-rotate. A swimmer's own home point, spread through the volume of its habitat at different depths and fixed by
+     * the plan alone (so a reconcile never moves it): the residents of the habitat are ranked by a hash of their item
+     * id (a new donation does not reshuffle the others' order much) and the resident of rank r takes the r-th point of
+     * a Halton sequence (bases 2, 3, 5) over the boxes, each box weighted by its volume. Boxes under two cells high (the
+     * Reef's top channel) are left to swim through, not to live in, when the habitat has taller ones. Null when the
+     * habitat has no box.
+     */
+    @Nullable
+    public static Vector3d swimHome(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat) {
+        List<int[]> boxes = new ArrayList<>();
+        for (int[] box : habitat.boxes()) {
+            if (box[4] - box[1] + 1 >= 2) {
+                boxes.add(box);
+            }
+        }
+        if (boxes.isEmpty()) {
+            boxes.addAll(habitat.boxes());
+        }
+        if (boxes.isEmpty()) {
+            return null;
+        }
+        List<MuseumSeat> ranked = new ArrayList<>(habitat.residents());
+        ranked.sort(java.util.Comparator.comparingInt((MuseumSeat s) -> mix(s.itemId())).thenComparing(s -> s.itemId() == null ? "" : s.itemId())
+            .thenComparingInt(MuseumSeat::seat));
+        int rank = 0;
+        for (int i = 0; i < ranked.size(); i++) {
+            MuseumSeat other = ranked.get(i);
+            if (java.util.Objects.equals(other.itemId(), seat.itemId()) && other.seat() == seat.seat()) {
+                rank = i;
+                break;
+            }
+        }
+        return spreadPoint(boxes, rank);
+    }
+
+    /** The r-th spread point (r from 0) over the boxes, as {@link #swimHome} describes. */
+    @Nonnull
+    static Vector3d spreadPoint(@Nonnull List<int[]> boxes, int rank) {
+        int index = rank + 1;
+        double total = 0;
+        for (int[] box : boxes) {
+            total += (double) (box[3] - box[0] + 1) * (box[4] - box[1] + 1) * (box[5] - box[2] + 1);
+        }
+        double u = halton(index, 2) * total;
+        int[] box = boxes.get(boxes.size() - 1);
+        double within = 1;
+        double start = 0;
+        for (int[] b : boxes) {
+            double volume = (double) (b[3] - b[0] + 1) * (b[4] - b[1] + 1) * (b[5] - b[2] + 1);
+            if (u < start + volume) {
+                box = b;
+                within = (u - start) / volume;
+                break;
+            }
+            start += volume;
+        }
+        double x = along(box[0], box[3] - box[0] + 1, within, SWIM_SIDE_CLEAR, SWIM_SIDE_CLEAR);
+        double z = along(box[2], box[5] - box[2] + 1, halton(index, 5), SWIM_SIDE_CLEAR, SWIM_SIDE_CLEAR);
+        double y = along(box[1], box[4] - box[1] + 1, halton(index, 3), SWIM_FLOOR_CLEAR, SWIM_TOP_CLEAR);
+        return new Vector3d(x, y, z);
+    }
+
+    /** A point at fraction t of a run of cells from {@code min}, keeping the clearances where the run allows. */
+    private static double along(int min, int cells, double t, double lowClear, double highClear) {
+        double lo = min + lowClear;
+        double hi = min + cells - highClear;
+        if (hi <= lo) {
+            return min + cells / 2.0;
+        }
+        return lo + t * (hi - lo);
+    }
+
+    static double halton(int index, int base) {
+        double f = 1;
+        double r = 0;
+        for (int i = index; i > 0; i /= base) {
+            f /= base;
+            r += f * (i % base);
+        }
+        return r;
+    }
+
+    private static int mix(@Nullable String s) {
+        int h = s == null ? 0 : s.hashCode();
+        h ^= h >>> 16;
+        h *= 0x85ebca6b;
+        h ^= h >>> 13;
+        h *= 0xc2b2ae35;
+        h ^= h >>> 16;
+        return h;
+    }
+
+    /** The planner's point: the seat's point when it lies inside the habitat, else the middle of the first box's floor. */
+    @Nonnull
+    static Vector3d seatHome(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat) {
         if (inside(habitat, seat.x(), seat.y(), seat.z())) {
             return new Vector3d(seat.x(), seat.y(), seat.z());
         }
@@ -470,14 +592,16 @@ public final class ShowHabitat implements MuseumShow {
         int[] box = boxAt(habitat, home.x, home.y, home.z);
         float scale = seated.scale();
         Vector3d at = new Vector3d(home);
-        if (box != null) {
+        boolean swims = role.contains("_Museum_Swim_");
+        boolean spread = swims && MuseumHabitat.SWIM.equals(habitat.mode());
+        if (box != null && !spread) {
             Box hit = Model.createUnitScaleModel(asset).getBoundingBox();
             double height = (hit == null ? 1.0 : hit.height()) * scale;
-            boolean swims = role.contains("_Museum_Swim_");
             // A swimmer starts in the middle of its water, a walker on the floor of its box.
             at.y = swims ? box[1] + Math.max(0.05, (box[4] - box[1] + 1 - height) / 2) : box[1] + 0.02;
         }
-        boolean leashed = MuseumHabitat.LEASH.equals(habitat.mode());
+        // p3-rotate: a swimmer starts at its own spread home point and is leashed there (its wander circles the leash point)
+        boolean leashed = MuseumHabitat.LEASH.equals(habitat.mode()) || spread;
         try {
             var spawned = NPCPlugin.get().spawnEntity(world.getEntityStore().getStore(), roleIndex, at,
                 new Rotation3f(0f, (float) Math.toRadians(seated.seat().yawDegrees()), 0f), Model.createScaledModel(asset, scale),
@@ -737,13 +861,24 @@ public final class ShowHabitat implements MuseumShow {
         Matching matching = match(context, list(context.interior(), ShowHabitat::isHabitatRole));
         int given = 0;
         for (MuseumHabitat habitat : context.plan().habitats()) {
-            if (!MuseumHabitat.LEASH.equals(habitat.mode())) {
+            // p3-rotate: swimmers too, so a fish saved by an older jar (leashed at the one shared spawn point) swims
+            // back to its own spread home and wanders there; never respawned for it
+            if (!MuseumHabitat.LEASH.equals(habitat.mode()) && !MuseumHabitat.SWIM.equals(habitat.mode())) {
                 continue;
             }
             for (MuseumSeat seat : habitat.residents()) {
                 Found found = seat.key() == null ? null : matching.kept().getOrDefault(seat.key(), matching.stale().get(seat.key()));
-                if (found != null) {
-                    found.npc().setLeashPoint(home(habitat, seat));
+                if (found != null && (MuseumHabitat.LEASH.equals(habitat.mode()) || found.role().contains("_Museum_Swim_"))) {
+                    Vector3d home = home(habitat, seat);
+                    found.npc().setLeashPoint(home);
+                    // p3-rotate: a swimmer far from its home (saved by an older jar at the one shared point, possibly in
+                    // the other tank of a two-tank habitat, reachable only over a trough) is put at its home once, as the
+                    // reconcile would spawn it; its wander and its seek back then keep it there.
+                    double dx = found.x() - home.x, dy = found.y() - home.y, dz = found.z() - home.z;
+                    if (MuseumHabitat.SWIM.equals(habitat.mode()) && dx * dx + dy * dy + dz * dz > SWIM_RESEAT * SWIM_RESEAT && found.ref().isValid()) {
+                        context.interior().getEntityStore().getStore().putComponent(found.ref(), Teleport.getComponentType(),
+                            Teleport.createExact(new Vector3d(home), new Rotation3f(0f, (float) Math.toRadians(seat.yawDegrees()), 0f)));
+                    }
                     given++;
                 }
             }

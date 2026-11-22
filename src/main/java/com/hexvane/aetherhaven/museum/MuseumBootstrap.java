@@ -48,6 +48,10 @@ public final class MuseumBootstrap {
         core.registerAetherhavenSubcommand(new MuseumCommand());
         AetherhavenTestCommand.addFeatureCheck(new MuseumCheckCommand());
         AetherhavenTestCommand.addFeatureCheck(new MuseumCheckCommand.Open());
+        // p3-rotate: one screenshot of a labelled row settles how the client turns an entity's pitch and roll.
+        AetherhavenTestCommand.addFeatureCheck(new com.hexvane.aetherhaven.museum.show.TiltTestCommand());
+        AetherhavenTestCommand.addFeatureCheck(new MuseumTint.Check());
+        AetherhavenTestCommand.addFeatureCheck(new MuseumTint.Blacken());
         // The walk-in Museum: the three block interactions and the in-server checks that count real displays.
         var interactions = core.getCodecRegistry(com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction.CODEC);
         interactions.register(MuseumBlockUse.DISPLAY_TYPE, MuseumBlockUse.Display.class, MuseumBlockUse.Display.CODEC);

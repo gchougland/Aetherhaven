@@ -65,12 +65,26 @@
           }
         },
         {
+          "$Comment": "p3-rotate: copied from the base game's Template_Swimming_Passive: back toward its own home point (the leash point the museum sets, spread through the tank) once it strays, else wander around it. UseSphere keeps each fish near its own depth too.",
+          "Sensor": {
+            "Type": "Leash",
+            "Range": 2
+          },
+          "BodyMotion": {
+            "Type": "Seek",
+            "SlowDownDistance": 1.25,
+            "StopDistance": 0.75,
+            "RelativeSpeed": 0.15
+          }
+        },
+        {
           "Sensor": {
             "Type": "Any"
           },
           "BodyMotion": {
             "Type": "WanderInCircle",
-            "Radius": 0.8,
+            "Radius": 1.25,
+            "UseSphere": true,
             "MaxHeadingChange": 60,
             "RelativeSpeed": 0.15
           }

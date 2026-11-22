@@ -716,6 +716,8 @@ public final class MuseumInteriorService {
                         // m2-fix-guard: every reconcile also makes sure of the interior's config, so an interior that
                         // the boot loaded from an older save (and that is reconciled without an open) is guarded too.
                         guardFluids(interior);
+                        // p3-rotate: grass is tinted by its column; an interior built from the old template has black columns.
+                        MuseumTint.ensure(interior, boxes);
                         return MuseumShows.reconcile(new com.hexvane.aetherhaven.museum.show.MuseumShow.Context(townId, interior, plan, snapshot, boxes, null));
                     }, interior));
         }).exceptionally(error -> {

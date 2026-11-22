@@ -406,6 +406,71 @@ public final class MuseumHabitatCheck extends AbstractAsyncCommand {
         return n;
     }
 
+    /**
+     * p3-rotate (Gibson: the reef fish "just kind of sit on one big clump"). Every swim habitat with two or more residents
+     * in memory: the pairwise distances between its residents (min and mean), whether each stands inside its habitat's
+     * boxes (exact cells; 0.5 above the top is the surface), and the count against {@code before}. PASS when no count
+     * changed, nobody is outside and the Reef's residents are spread (min 0.3, mean 1.0 blocks or more).
+     */
+    static String spread(@Nonnull Fixture fixture, @Nonnull MuseumShow.Context context, @Nonnull String when, int before, boolean[] pass) {
+        Map<String, double[]> at = ShowHabitat.residentsAt(context);
+        StringBuilder out = new StringBuilder();
+        boolean ok = at.size() == before;
+        int outside = 0;
+        for (MuseumHabitat habitat : fixture.plan().habitats()) {
+            if (!MuseumHabitat.SWIM.equals(habitat.mode())) {
+                continue;
+            }
+            List<double[]> points = new ArrayList<>();
+            List<double[]> homes = new ArrayList<>();
+            for (MuseumSeat seat : habitat.residents()) {
+                double[] p = seat.key() == null ? null : at.get(seat.key());
+                if (p == null) {
+                    continue;
+                }
+                points.add(p);
+                Vector3d home = ShowHabitat.home(habitat, seat);
+                homes.add(new double[] {home.x, home.y, home.z});
+                boolean in = false;
+                for (int[] b : habitat.boxes()) {
+                    int cx = (int) Math.floor(p[0]);
+                    int cz = (int) Math.floor(p[2]);
+                    in |= cx >= b[0] && cx <= b[3] && cz >= b[2] && cz <= b[5] && p[1] >= b[1] - 0.5 && p[1] < b[4] + 1.5;
+                }
+                outside += in ? 0 : 1;
+            }
+            if (points.size() < 2) {
+                continue;
+            }
+            double[] now = pairs(points);
+            double[] home = pairs(homes);
+            out.append(String.format(Locale.ROOT, " %s n=%d min %.2f mean %.2f (homes min %.2f mean %.2f);", habitat.id(), points.size(), now[0], now[1], home[0], home[1]));
+            if ("reef".equals(habitat.id())) {
+                ok &= now[0] >= 0.3 && now[1] >= 1.0;
+            }
+        }
+        ok &= outside == 0;
+        pass[0] &= ok;
+        return LINE + (ok ? "PASS " : "FAIL ") + "spread " + when + ": residents " + at.size() + " (at spawn " + before + "), outside their water " + outside + ";" + out;
+    }
+
+    private static double[] pairs(List<double[]> points) {
+        double min = Double.MAX_VALUE;
+        double sum = 0;
+        int n = 0;
+        for (int i = 0; i < points.size(); i++) {
+            for (int j = i + 1; j < points.size(); j++) {
+                double[] a = points.get(i);
+                double[] b = points.get(j);
+                double d = Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2]));
+                min = Math.min(min, d);
+                sum += d;
+                n++;
+            }
+        }
+        return new double[] {n == 0 ? 0 : min, n == 0 ? 0 : sum / n};
+    }
+
     static String blockKey(@Nonnull World world, int x, int y, int z) {
         var type = ChunkSectionBlockUtil.blockType(world, x, y, z);
         return type == null ? "air" : type.getId();
@@ -561,6 +626,7 @@ public final class MuseumHabitatCheck extends AbstractAsyncCommand {
         World[] box = new World[1];
         Fixture[] fx = new Fixture[1];
         boolean[] pass = {true};
+        int[] residentsAtSpawn = {0};
         CompletableFuture<World> opened = inside != null ? CompletableFuture.completedFuture(inside) : CompletableFuture.supplyAsync(() -> {
             TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin);
             TownRecord town = new TownRecord(townId, UUID.randomUUID(), home.getName(), 6400, 128, 6400, 1, 1, System.currentTimeMillis());
@@ -619,8 +685,18 @@ public final class MuseumHabitatCheck extends AbstractAsyncCommand {
                 say(ctx, count(world, fixture, c, "at spawn", pass));
                 say(ctx, specimens(world, fixture, c, pass));
                 say(ctx, refusals(world, fixture, pass));
+                residentsAtSpawn[0] = ShowHabitat.residentsAt(c).size();
+                say(ctx, spread(fixture, c, "at spawn", residentsAtSpawn[0], pass));
                 return null;
             }, box[0]))
+            // p3-rotate: 30 s with the habitat sections kept awake (woken every 5 s), then where the swimmers are.
+            .thenCompose(ignored -> awake(box[0], fx[0], 6))
+            .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> spread(fx[0], context(townId, box[0], fx[0], null), "after 30 s awake",
+                residentsAtSpawn[0], pass), box[0]))
+            .thenApply(line -> {
+                say(ctx, line);
+                return null;
+            })
             // 70 s later; the sections are woken first (with no player inside they unload and reload from disk, which
             // also proves the save), then counted with no reconcile in between.
             .thenCompose(ignored -> CompletableFuture.runAsync(() -> {}, CompletableFuture.delayedExecutor(70, TimeUnit.SECONDS)))
@@ -631,11 +707,21 @@ public final class MuseumHabitatCheck extends AbstractAsyncCommand {
                 say(ctx, line);
                 return null;
             })
-            .orTimeout(150, TimeUnit.SECONDS)
+            .orTimeout(200, TimeUnit.SECONDS)
             .handle((ignored, error) -> {
                 say(ctx, LINE + (error == null && pass[0] ? "PASS END" : "FAIL END " + (error == null ? "see the lines above" : root(error))));
                 return null;
             });
+    }
+
+    /** p3-rotate: wakes the habitat sections, waits 5 s, {@code times} times over. */
+    private static CompletableFuture<Void> awake(World world, Fixture fixture, int times) {
+        CompletableFuture<Void> chain = CompletableFuture.completedFuture(null);
+        for (int i = 0; i < times; i++) {
+            chain = chain.thenCompose(ignored -> MuseumDisplayService.wake(world, wakeCells(fixture)))
+                .thenCompose(ignored -> CompletableFuture.runAsync(() -> {}, CompletableFuture.delayedExecutor(5, TimeUnit.SECONDS)));
+        }
+        return chain;
     }
 
     private CompletableFuture<World> markedInterior(CommandContext ctx, UUID[] townOut) {
@@ -666,7 +752,13 @@ public final class MuseumHabitatCheck extends AbstractAsyncCommand {
                 MuseumShow.Context c = context(town[0], box[0], fx[0], null);
                 say(ctx, count(box[0], fx[0], c, "after a restart, woken, before any reconcile", pass));
                 say(ctx, specimens(box[0], fx[0], c, pass));
+                // p3-rotate: where the saved swimmers stand before this jar touches them (shown, not judged)
+                say(ctx, spread(fx[0], c, "before any reconcile (shown, not judged)", ShowHabitat.residentsAt(c).size(), new boolean[] {true})
+                    .replace(LINE + "FAIL ", LINE + "INFO ").replace(LINE + "PASS ", LINE + "INFO "));
                 MuseumShow.Result r = MuseumShows.reconcile(c);
+                // p3-rotate: the still models once more after this jar's reconcile (a still an older jar saved at the
+                // unfolded point must be gone: exactly one of each)
+                say(ctx, specimens(box[0], fx[0], context(town[0], box[0], fx[0], null), pass).replace("P5 still models", "P5 after the reconcile, still models"));
                 boolean quiet = r.spawned() == 0;
                 pass[0] &= quiet;
                 return LINE + (quiet ? "PASS " : "FAIL ") + "reconcile after the restart spawned " + r.spawned() + " removed " + r.removed() + " kept " + r.kept()
@@ -676,7 +768,18 @@ public final class MuseumHabitatCheck extends AbstractAsyncCommand {
                 say(ctx, line);
                 return null;
             })
-            .orTimeout(60, TimeUnit.SECONDS)
+            // p3-rotate: the residents an older jar saved (all at one point of their habitat) are spread after the
+            // reconcile and the leash points of this boot, 25 s with the sections awake (an interior with nobody inside is put to sleep soon after).
+            .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> ShowHabitat.residentsAt(context(town[0], box[0], fx[0], null)).size(), box[0]))
+            .thenCompose(before -> awake(box[0], fx[0], 5).thenCompose(ignored -> CompletableFuture.supplyAsync(() -> {
+                MuseumShow.Context c = context(town[0], box[0], fx[0], null);
+                return spread(fx[0], c, "after the restart and 25 s awake", before, pass);
+            }, box[0])))
+            .thenApply(line -> {
+                say(ctx, line);
+                return null;
+            })
+            .orTimeout(150, TimeUnit.SECONDS)
             .handle((ignored, error) -> {
                 say(ctx, LINE + (error == null && pass[0] ? "PASS END" : "FAIL END " + (error == null ? "see the lines above" : root(error))));
                 return null;

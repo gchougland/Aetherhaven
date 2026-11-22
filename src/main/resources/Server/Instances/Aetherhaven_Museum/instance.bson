@@ -19,6 +19,7 @@
   },
   "WorldGen": {
     "Type": "Void",
+    "Tint": "#5b9e28",
     "Environment": "Default"
   },
   "ChunkStorage": {

@@ -89,7 +89,9 @@ Inferred, and labelled in the editor:
 - **"sent, not yet seen in the client"**: tilt (pitch and roll) reaches the client, but nobody has yet seen the client
   turn a model by it.
 - **"moves in game"**: item-way weapons lean, turn and bob in game; the editor draws them still.
-- **"Idle frame 0"**: specimens play their Idle in game; the editor draws its first frame.
+- **Specimens are still**: the game sends the static model and folds the turn that frame 0 of its Idle gives the body
+  (the fish lie on their side there) into the pose it sends; the editor draws the same (the body as at Idle frame 0,
+  limbs in their rest pose), so the stored pose numbers mean the same picture in both.
 - The picture itself is a reconstruction of the client from its files: model units (32 a block for fixtures, 64 for
   entities), the half turn of entities, and that a posed item is drawn as its model are inferred, not read from the
   client.

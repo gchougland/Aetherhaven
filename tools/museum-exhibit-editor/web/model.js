@@ -279,11 +279,33 @@ export async function cubeObject(faces, size) {
   const g = new THREE.Group(); g.add(m); return g;
 }
 
-/** Load model + texture paths ('Common/...') and an optional animation clip frame 0. Returns {object, built} or null. */
+/**
+ * p3-rotate: the root chain, as the server's SpecimenRest walks it: from the single root, down while a node has exactly
+ * one child and draws no box or quad; the node it stops at is the last of the chain (everything drawn hangs under it).
+ */
+export function rootChain(model) {
+  const out = [];
+  let nodes = Array.isArray(model?.nodes) ? model.nodes : [];
+  if (nodes.length !== 1) return out;
+  for (let node = nodes[0], depth = 0; node && depth < 64; depth++) {
+    out.push(String(node.name ?? ''));
+    const type = node.shape?.type ?? 'none', kids = Array.isArray(node.children) ? node.children : [];
+    if (kids.length !== 1 || type === 'box' || type === 'quad') break;
+    node = kids[0];
+  }
+  return out;
+}
+
+/**
+ * Load model + texture paths ('Common/...') and an optional animation clip frame 0. Returns {object, built} or null.
+ * opts.rootOnly (p3-rotate, specimens): only the root chain takes the clip's frame 0 and the limbs keep their bind
+ * pose, which is exactly what the game shows (the server folds that root turn into the static model's pose).
+ */
 export async function loadModel(modelPath, texturePath, animPath, opts = {}) {
   const model = await fetchJson(assetUrl(modelPath));
   if (!model) return null;
-  const pose = animPath ? samplePose(await fetchJson(assetUrl(animPath)), 0) : {};
+  let pose = animPath ? samplePose(await fetchJson(assetUrl(animPath)), 0) : {};
+  if (opts.rootOnly) { const keep = new Set(rootChain(model)); pose = Object.fromEntries(Object.entries(pose).filter(([k]) => keep.has(k))); }
   // opts.base: node frames of a posed base model; pieces named after its nodes attach there (render.md 1.8, armour)
   const built = buildSurfaces(model, pose, opts.base);
   const tex = await loadTexture(texturePath);
