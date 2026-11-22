@@ -33,23 +33,47 @@ for (const s of hoists) {
     near(M.applyAffine(f.matrix, [0, 0, 1]), [0, 0, 1], 'model front');
   });
   test(`rig of mount ${s.mount}: small chain under the winch's iron block, a V sling of small chain under the rig layer`, () => {
-    const got = M.contextBlocks(prefab, { cell: s.cell, facing: s.facing, kindCells: hoist.cells, points: M.seatPoints(hoist), radius: 6, hang: true });
-    const byCell = new Map(got.blocks.map(e => [e.cellF.join(','), e.block.name]));
-    for (let y = 1; y <= 4; y++) assert.equal(byCell.get(`0,${y},0`), 'Deco_Iron_Chain_Small', 'chain at y ' + y);
-    assert.equal(byCell.get('0,5,0'), 'Metal_Iron_Decorative');
-    // the darkwood beams run along the hoist at y 5 over the winch (z 0) and at z 3; each sling hangs as a V of two
-    // slanted small chains (z 1 and 2) from the iron joints at z 0 and z 3, one layer under the beams
-    const beams = got.blocks.filter(e => e.block.name === 'Wood_Darkwood_Beam' && e.cellF[1] === 5).map(e => e.cellF[2]);
-    assert.ok(beams.includes(0) && beams.includes(3), 'beam z ' + JSON.stringify(beams));
-    for (const z of [1, 2]) assert.equal(byCell.get(`0,4,${z}`), 'Aetherhaven_Museum_Sling_Chain', 'sling at z ' + z);
-    assert.equal(byCell.get('0,5,3'), 'Metal_Iron_Decorative');
-    assert.equal(got.blocks.filter(e => e.block.name === 'Deco_Iron_Chains' || e.block.name === 'Deco_Iron_Chains_Vertical').length, 0, 'no large chain left');
-    // the whole rig layer and the slings are support (never cut away); the lantern beside the whale is not
+    // Read from the shipped room, relative to the winch: no rig cell is pinned, so the prefab may move a layer or a
+    // station and still pass, but a broken column or a sling without its partner or joints fails.
+    const shape = M.contextBlocks(prefab, { cell: s.cell, facing: s.facing, kindCells: hoist.cells, points: M.seatPoints(hoist), radius: 6 });
+    const byCell = new Map(shape.blocks.map(e => [e.cellF.join(','), e.block]));
+    const name = (x, y, z) => byCell.get(`${x},${y},${z}`)?.name;
+    // the winch's own small chain runs straight up from the winch to an iron pulley in the rig layer B
+    let B = 1;
+    while (name(0, B, 0) === 'Deco_Iron_Chain_Small') B++;
+    assert.ok(B >= 3, `small chain above the winch, up to y ${B}: ${name(0, 1, 0)}`);
+    assert.equal(name(0, B, 0), 'Metal_Iron_Decorative', 'iron pulley over the chain');
+    assert.ok(shape.blocks.some(e => e.block.name === 'Wood_Darkwood_Beam' && e.cellF[1] === B), 'darkwood beams in the rig layer');
+    // every sling chain near the hoist is half of a V: two slanted links side by side one layer under the rig layer,
+    // turned opposite ways, each hanging from an iron joint in the rig layer
+    const slings = shape.blocks.filter(e => e.block.name === 'Aetherhaven_Museum_Sling_Chain');
+    const vees = [];
+    for (const e of slings) {
+      const [x, y, z] = e.cellF;
+      assert.equal(y, B - 1, `sling at ${e.cellF} hangs one layer under the rig layer`);
+      const left = byCell.get(`${x},${y},${z - 1}`)?.name === e.block.name, right = byCell.get(`${x},${y},${z + 1}`)?.name === e.block.name;
+      assert.ok(left !== right, `sling at ${e.cellF} has exactly one partner beside it`);
+      if (!right) continue;
+      const other = byCell.get(`${x},${y},${z + 1}`);
+      assert.notEqual(other.rotation || 0, e.block.rotation || 0, `V at ${e.cellF}: the two links slant opposite ways`);
+      assert.equal(name(x, B, z - 1), 'Metal_Iron_Decorative', `V at ${e.cellF}: iron joint over its outer end`);
+      assert.equal(name(x, B, z + 2), 'Metal_Iron_Decorative', `V at ${e.cellF}: iron joint over its other end`);
+      vees.push([x, z + 0.5]);
+    }
+    const own = vees.find(v => v[0] === 0);
+    assert.ok(own, 'a V sling in the winch\'s own line: ' + JSON.stringify(vees));
+    assert.equal(shape.blocks.filter(e => e.block.name === 'Deco_Iron_Chains' || e.block.name === 'Deco_Iron_Chains_Vertical').length, 0, 'no large chain left');
+    // Support (never cut away), with a seat this test controls (cradled in that V), not the saved one: the owner moves
+    // the hoist seat in the editor, and the band follows it.
+    const seat = [0, B - 0.75, own[1]];
+    const got = M.contextBlocks(prefab, { cell: s.cell, facing: s.facing, kindCells: hoist.cells, points: [seat], seats: [seat], radius: 6, hang: true });
     const sup = new Set(got.blocks.filter(e => e.support).map(e => e.cellF.join(',')));
-    for (const e of got.blocks) if (e.cellF[1] === 5 && Math.abs(e.cellF[0]) <= 2 && e.cellF[2] >= 0 && e.cellF[2] <= 3) assert.ok(e.support, 'support ' + e.cellF);
-    assert.ok(sup.has('0,5,0') && sup.has('0,5,3') && sup.has('0,4,1') && sup.has('0,4,2'));
-    // (with the seat at 4.72 up the band reaches the ceiling layer at y 6, which is drawn from inside only)
-    assert.ok(got.blocks.every(e => !e.support || e.cellF[1] >= 5 || /Chain|Sling/.test(e.block.name)));
+    for (const e of got.blocks) if (e.cellF[1] === B && Math.abs(e.cellF[0]) <= 2 && e.cellF[2] >= 0 && e.cellF[2] <= own[1] + 1.5) assert.ok(e.support, 'rig layer support ' + e.cellF);
+    for (const e of got.blocks) if (e.block.name === 'Aetherhaven_Museum_Sling_Chain' && Math.abs(e.cellF[0]) <= 2) assert.ok(e.support, 'sling support ' + e.cellF);
+    for (let y = B - 2; y < B; y++) assert.ok(sup.has(`0,${y},0`), 'winch chain support at y ' + y);
+    // under the rig layer only chain is rig: the lantern, the tank rims and hatches beside it are room
+    assert.ok(got.blocks.every(e => !e.support || e.cellF[1] >= B || /Chain|Sling/.test(e.block.name)),
+      'room under the rig layer marked support: ' + got.blocks.filter(e => e.support && e.cellF[1] < B && !/Chain|Sling/.test(e.block.name)).map(e => e.block.name + ' ' + e.cellF));
     assert.ok(got.blocks.filter(e => e.block.name === 'Deco_Lantern_Ceiling').every(e => !e.support), 'the lantern is room');
     assert.ok(got.blocks.filter(e => e.cellF[2] < 0).every(e => !e.support), 'nothing behind the winch is rig');
     // the own cell is left to the editor's fixture drawing
@@ -114,9 +138,12 @@ test('fluids are kept in the box and drawn; fillers are skipped', () => {
   assert.equal(got.blocks.length, 0);
 });
 
-test('seatOutside: the hoist seat hangs well above and out of its cell, a plinth seat is inside', () => {
-  const [r, u, f] = M.seatPoints(hoist)[0];
-  assert.ok(Math.abs(M.seatOutside(hoist) - Math.hypot(Math.max(0, Math.abs(r) - 0.5), u - 1, Math.max(0, Math.abs(f) - 0.5))) < 1e-9);
-  assert.ok(M.seatOutside(hoist) >= 1.5, 'the hoist frames the room');
+test('seatOutside: a hoist seat hangs well above and out of its cell, a plinth seat is inside', () => {
+  // (a seat this test owns: the shipped hoist seat is the owner's to move in the editor)
+  const kind = { cells: [[0, 0, 0]], seats: [{ point: [0.5, 3.7, 1.4] }] };
+  const [r, u, f] = M.seatPoints(kind)[0];
+  assert.ok(Math.abs(M.seatOutside(kind) - Math.hypot(Math.max(0, Math.abs(r) - 0.5), u - 1, Math.max(0, Math.abs(f) - 0.5))) < 1e-9);
+  assert.ok(M.seatOutside(kind) >= 1.5, 'the hoist frames the room');
+  assert.ok(M.seatPoints(hoist).length >= 1, 'the shipped hoist has a seat');
   assert.equal(M.seatOutside({ cells: [[0, 0, 0]], seats: [{ point: [0, 1, 0] }] }), 0);
 });

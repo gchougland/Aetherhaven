@@ -152,13 +152,7 @@ class MuseumPosesTest {
         }
         MuseumPoses.Table t = r.table();
         assertEquals(List.of(), t.refusals());
-        // the hoist animals are sized and seated in their slings here, where the editor can change them
-        MuseumPoses.Entry whale = t.entries().get(MuseumPoses.key("hoist_winch", "Fish_Whale_Humpback_Item"));
-        assertNotNull(whale);
-        assertEquals(0.67, whale.scale(), 1e-9);
-        assertEquals(15, whale.pitch(), 1e-9);
-        assertEquals(90, whale.yaw(), 1e-9);
-        assertEquals(-90, whale.roll(), 1e-9);
-        assertNotNull(t.entries().get(MuseumPoses.key("hoist_winch", "Fish_Shark_Hammerhead_Item")));
+        // (which entries it holds, and their numbers, are the owner's: he poses exhibits with the editor, so nothing
+        // here pins them; an empty file passes too)
     }
 }

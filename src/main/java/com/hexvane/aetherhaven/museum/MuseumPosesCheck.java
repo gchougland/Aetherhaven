@@ -657,7 +657,11 @@ public final class MuseumPosesCheck {
         return null;
     }
 
-    /** The kind and own item id of a shown seat of this way in the plan, or null. */
+    /**
+     * The kind and own item id of a shown seat of this way in the plan that no Poses file in force poses (so the live
+     * pack's entry for it is the one read: the mod's own {@code core.json} is read first and wins, and it is the
+     * owner's), or null.
+     */
     @Nullable
     static String[] shownOf(@Nonnull MuseumPlanGenerator.Plan plan, @Nonnull Set<String> shown, @Nonnull String way) {
         for (MuseumMount mount : plan.mounts()) {
@@ -665,7 +669,9 @@ public final class MuseumPosesCheck {
                 if (seat.itemId() != null && shown.contains(seat.key()) && way.equals(trueWay(seat, mount.kind()))) {
                     // A figure's entry is keyed on its first seat's item (DESIGN 4.4).
                     String keyItem = MuseumShows.FIGURE.equals(way) ? mount.seats().get(0).itemId() : seat.itemId();
-                    return keyItem == null ? null : new String[] {mount.kind(), keyItem};
+                    if (keyItem != null && MuseumPoses.entry(mount.kind(), keyItem) == null) {
+                        return new String[] {mount.kind(), keyItem};
+                    }
                 }
             }
         }
@@ -681,6 +687,7 @@ public final class MuseumPosesCheck {
         for (MuseumMount mount : plan.mounts()) {
             for (MuseumSeat seat : mount.seats()) {
                 if (seat.itemId() != null && shown.contains(seat.key()) && MuseumShows.BLOCK.equals(trueWay(seat, mount.kind()))
+                    && MuseumPoses.entry(mount.kind(), seat.itemId()) == null
                     && !seat.itemId().equals(MuseumDisplayService.displayItemOf(seat, seat.itemId()))) {
                     return new String[] {mount.kind(), seat.itemId()};
                 }
@@ -710,6 +717,9 @@ public final class MuseumPosesCheck {
             Path file = root.resolve(MuseumPoses.PATH.replace("/", root.getFileSystem().getSeparator())).resolve("live.json");
             List<String> said = new ArrayList<>();
             return sliceTown().thenCompose(town -> CompletableFuture.supplyAsync(() -> {
+                // the live file emptied first (a run before may have left entries), so the targets are picked among
+                // seats nothing else poses
+                writeLive(file, NO_POSES);
                 Set<String> shown = MuseumInteriorService.shownKeysNow(town.home(), town.townId());
                 MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.current();
                 String[] posed = shownOf(plan, shown, MuseumShows.POSED);
@@ -718,7 +728,7 @@ public final class MuseumPosesCheck {
                 String[] figure = shownOf(plan, shown, MuseumShows.FIGURE);
                 String[] block = shownBlockOf(plan, shown);
                 if (posed == null || item == null || specimen == null || figure == null || block == null) {
-                    throw new IllegalStateException("setup: the slice town shows no posed, item, specimen, figure or block exhibit");
+                    throw new IllegalStateException("setup: the slice town shows no posed, item, specimen, figure or block exhibit that no Poses file poses");
                 }
                 return new String[][] {posed, item, specimen, figure, block};
             }, town.home()).thenCompose(targets -> {
@@ -732,7 +742,7 @@ public final class MuseumPosesCheck {
                     + entryJson(targets[1], "[0.0, 0.05, 0.0]", 0, 90, 0, 0.75) + ",\n"
                     + entryJson(targets[3], "[0.0625, 0.0, -0.0625]", 0, 45, 0, 0) + ",\n"
                     + entryJson(targets[4], "[0.0, 0.0, 0.0]", 0, 0, 0, 0) + "\n  ]\n}\n";
-                String none = "{\n  \"schema\": 1,\n  \"poses\": []\n}\n";
+                String none = NO_POSES;
                 return phase(town, file, a, "A (four entries)", 4, said)
                     .thenCompose(x -> blockPhase(town, targets[4], true, "A", said))
                     .thenCompose(x -> phase(town, file, b, "B (three changed entries, the specimen's removed, the figure's added)", 4, said))
@@ -785,18 +795,27 @@ public final class MuseumPosesCheck {
             }, town.interior()).thenAccept(said::add);
         }
 
+        private static final String NO_POSES = "{\n  \"schema\": 1,\n  \"poses\": []\n}\n";
+
+        /** Writes the live pack's file and runs the same call {@code /ah reload} makes. Home thread. */
+        private static void writeLive(Path file, String text) {
+            try {
+                Files.createDirectories(file.getParent());
+                Files.writeString(file, text, StandardCharsets.UTF_8);
+            } catch (IOException e) {
+                throw new IllegalStateException("could not write " + file + ": " + e);
+            }
+            AetherhavenPlugin.get().reloadConfigsAndAssetCatalogs();
+        }
+
         private static CompletableFuture<Void> phase(Town town, Path file, String text, String name, int entries, List<String> said) {
             return CompletableFuture.runAsync(() -> {
-                try {
-                    Files.createDirectories(file.getParent());
-                    Files.writeString(file, text, StandardCharsets.UTF_8);
-                } catch (IOException e) {
-                    throw new IllegalStateException("could not write " + file + ": " + e);
-                }
-                // The same call /ah reload makes.
-                AetherhavenPlugin.get().reloadConfigsAndAssetCatalogs();
-                if (MuseumPoses.entries().size() != entries) {
-                    throw new IllegalStateException(name + ": the reload read " + MuseumPoses.entries().size() + " entries, the file has " + entries);
+                writeLive(file, text);
+                // Counted from the live pack only: the shipped Poses file (the owner's) may hold any number of entries.
+                long live = MuseumPoses.entries().stream().filter(e -> e.source().startsWith(LIVE_PACK + ":")).count();
+                if (live != entries) {
+                    throw new IllegalStateException(name + ": the reload read " + live + " entries from " + LIVE_PACK + " (" + MuseumPoses.entries().size()
+                        + " in force in all), the file has " + entries);
                 }
             }, town.home()).thenCompose(x -> reconcileAndCompare(town, name)).thenAccept(said::add);
         }
