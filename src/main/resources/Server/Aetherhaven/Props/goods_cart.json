@@ -1,7 +1,0 @@
-{
-  "id": "goods_cart",
-  "displayName": "Goods Cart",
-  "prefabPath": "Props/Goods_Cart.prefab.json",
-  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Goods_Cart.png",
-  "goldPrice": 50
-}

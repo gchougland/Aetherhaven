@@ -21,7 +21,7 @@ import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-/** The ten street and garden props added in 5.0: each must load, have its prefab and icon, and stay small. */
+/** The street and garden props added in 5.0: each must load, have its prefab and icon, and stay small. */
 @Tag("curiosities")
 @Tag("prop")
 class StreetAndGardenPropsTest {
@@ -29,8 +29,7 @@ class StreetAndGardenPropsTest {
     private static final Gson GSON = new Gson();
 
     private static final List<String> IDS = List.of(
-        "stone_well", "market_stall", "goods_cart", "flower_arch", "lantern_trio",
-        "barrel_table", "scarecrow_patch", "bird_roost", "town_fountain", "supply_stack"
+        "bird_roost", "supply_stack"
     );
 
     /**

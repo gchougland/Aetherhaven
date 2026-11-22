@@ -1,7 +1,9 @@
 package com.hexvane.aetherhaven.shopspot;
 
+import com.hexvane.aetherhaven.jewelry.JewelryVirtualItemRegistry;
 import com.hypixel.hytale.protocol.ItemWithAllMetadata;
 import java.util.Objects;
+import java.util.Set;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.bson.BsonDocument;
@@ -32,6 +34,31 @@ public final class ShopPriceTooltipWire {
             return null;
         }
         if ((before == null || before.isBlank()) && merged.isEmpty()) {
+            return null;
+        }
+        ItemWithAllMetadata copy = new ItemWithAllMetadata(item);
+        copy.metadata = after;
+        return copy;
+    }
+
+    /**
+     * Returns a detached copy with the Museum's "would take this" line when {@code museumWants} holds the item, or
+     * {@code null} to leave it as it is. Never mutates {@code item}.
+     */
+    @Nullable
+    public static ItemWithAllMetadata copyWithLine(@Nonnull ItemWithAllMetadata item, @Nonnull Set<String> museumWants) {
+        if (item.itemId.isEmpty()) {
+            return null;
+        }
+        String base = JewelryVirtualItemRegistry.isVirtualId(item.itemId) ? JewelryVirtualItemRegistry.getBaseItemId(item.itemId) : null;
+        if (!museumWants.contains(item.itemId) && (base == null || !museumWants.contains(base))) {
+            return null;
+        }
+        String before = item.metadata;
+        BsonDocument merged =
+            ShopPriceTooltipMessages.appendLineToMetadata(parseMetadata(before), item.itemId, MuseumExhibitTooltip.line());
+        String after = merged.toJson();
+        if (Objects.equals(before, after)) {
             return null;
         }
         ItemWithAllMetadata copy = new ItemWithAllMetadata(item);

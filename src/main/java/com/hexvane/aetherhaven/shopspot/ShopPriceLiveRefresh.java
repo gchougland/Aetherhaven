@@ -9,6 +9,8 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.List;
+import java.util.UUID;
+import java.util.function.Predicate;
 import javax.annotation.Nonnull;
 
 /**
@@ -21,6 +23,11 @@ public final class ShopPriceLiveRefresh {
 
     /** Safe from any thread: the work is handed to each world. Does nothing when nobody is online. */
     public static void afterPriceChange() {
+        afterChangeFor(player -> true);
+    }
+
+    /** The same, only for the online players this accepts (by player id). Safe from any thread. */
+    public static void afterChangeFor(@Nonnull Predicate<UUID> players) {
         Universe universe = Universe.get();
         if (universe == null) {
             return;
@@ -29,11 +36,11 @@ public final class ShopPriceLiveRefresh {
             if (world.getPlayerRefs().isEmpty()) {
                 continue;
             }
-            world.execute(() -> resendInventories(world));
+            world.execute(() -> resendInventories(world, players));
         }
     }
 
-    private static void resendInventories(@Nonnull World world) {
+    private static void resendInventories(@Nonnull World world, @Nonnull Predicate<UUID> players) {
         if (!world.isAlive() || world.getEntityStore() == null) {
             return;
         }
@@ -42,6 +49,9 @@ public final class ShopPriceLiveRefresh {
             return;
         }
         for (PlayerRef player : world.getPlayerRefs()) {
+            if (!players.test(player.getUuid())) {
+                continue;
+            }
             Ref<EntityStore> ref = player.getReference();
             if (ref == null || !ref.isValid()) {
                 continue;

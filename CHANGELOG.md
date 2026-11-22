@@ -17,10 +17,9 @@
 - **Charter Ring** Craft a ring that carries you home to your town charter.
 - **Sapling Shears** Snip leaves with these shears to collect saplings of any tree.
 - **Bridge Builder** Mark a block on each bank and raise a bridge between them, in three styles.
-- **New house designs** Build a Thatched Cottage, a Stone Townhouse or a Timber Longhouse in place of the standard house.
 - **Garden plots** Build a Rose Garden, a Koi Pond or an Orchard Corner as new looks for your town park.
 - **Wall styles** The Wall Wand can now build a Timber Palisade or a Mossy Rampart.
-- **Street and garden props** Ten new props, from a stone well and a fountain to a market stall, sold by the Furniture Merchant.
+- **Street props** A Bird Roost and a Supply Stack join the props sold by the Furniture Merchant.
 - **New townsfolk** Meet six new townsfolk, including Mortimer Graves, a kindly skeleton gravedigger.
 - **Villagers who teach** Ask a villager about their work and your Town Journal opens at the guide page that explains it.
 - **Festival chatter** The newer villagers have their own lines at every festival, and their own Wintertide gifts and thanks.

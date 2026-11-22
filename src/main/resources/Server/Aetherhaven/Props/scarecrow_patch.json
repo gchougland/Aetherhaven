@@ -1,7 +1,0 @@
-{
-  "id": "scarecrow_patch",
-  "displayName": "Scarecrow Patch",
-  "prefabPath": "Props/Scarecrow_Patch.prefab.json",
-  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Scarecrow_Patch.png",
-  "goldPrice": 30
-}

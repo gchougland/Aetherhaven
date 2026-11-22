@@ -56,6 +56,8 @@ public final class AetherhavenTestCommand extends AbstractCommandCollection {
         addSubCommand(new Inn(false));
         addSubCommand(new Inn(true));
         addSubCommand(new Placement());
+        addSubCommand(new CharterGuardCheck());
+        addSubCommand(new CharterGuardCheck.MuseumTooltip());
         addSubCommand(new Construction());
         addSubCommand(new Shop());
         addSubCommand(new AetherhavenClinicTestCommand());

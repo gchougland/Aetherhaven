@@ -1,7 +1,0 @@
-{
-  "id": "flower_arch",
-  "displayName": "Flower Arch",
-  "prefabPath": "Props/Flower_Arch.prefab.json",
-  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Flower_Arch.png",
-  "goldPrice": 45
-}

@@ -70,6 +70,54 @@ public final class ShopPriceTooltipMessages {
         return meta;
     }
 
+    /**
+     * Appends one more display-only line under the tooltip text, after any shop price line already merged in. The item's
+     * own description is kept as {@link #mergeFooterIntoMetadata} keeps it. Does nothing when a line with the same
+     * translation key is already there.
+     */
+    @Nonnull
+    public static BsonDocument appendLineToMetadata(
+        @Nullable BsonDocument metadata,
+        @Nonnull String itemId,
+        @Nonnull Message line
+    ) {
+        BsonDocument meta = metadata != null ? metadata.clone() : new BsonDocument();
+        String baseId = resolveBaseItemId(itemId);
+        String lineKey = line.getMessageId();
+        ItemDisplayMetadata display = decodeDisplay(meta);
+        Message body = null;
+        if (display != null && display.getDescription() != null && !isEmptyMessage(display.getDescription())) {
+            Message existing = display.getDescription();
+            if (lineKey != null && containsMessageId(existing.getFormattedMessage(), lineKey)) {
+                return meta;
+            }
+            if (containsFooterMessageId(existing.getFormattedMessage()) || hasMeaningfulCustomBody(existing)) {
+                body = existing;
+            }
+        } else {
+            Item item = resolveItem(baseId);
+            if (item != null && hasLangText(item.getDescriptionTranslationKey())) {
+                body = item.getDescriptionTranslationMessage();
+            }
+        }
+        writeDisplayDescription(meta, body == null ? line : Message.join(body, Message.raw("\n"), line));
+        return meta;
+    }
+
+    private static boolean containsMessageId(@Nonnull FormattedMessage node, @Nonnull String messageId) {
+        if (messageId.equals(node.messageId)) {
+            return true;
+        }
+        if (node.children != null) {
+            for (FormattedMessage child : node.children) {
+                if (containsMessageId(child, messageId)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     @Nonnull
     private static Message buildMergedDescription(
         @Nonnull BsonDocument metadata,

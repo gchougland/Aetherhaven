@@ -1,8 +1,0 @@
-{
-  "id": "town_fountain",
-  "displayName": "Town Fountain",
-  "prefabPath": "Props/Town_Fountain.prefab.json",
-  "iconPath": "Icons/ItemsGenerated/Aetherhaven_Prop_Town_Fountain.png",
-  "frontFacing": "South",
-  "goldPrice": 90
-}

@@ -74,6 +74,7 @@ aetherhaven.shop.buy.cancel=Cancel
 
 aetherhaven.shop.items.tooltipWithPrice={body}\n{price}
 aetherhaven.shop.items.tooltipPrice={amount} Gold Coins
+aetherhaven.shop.items.tooltipMuseumWants=The Museum would take this.
 aetherhaven.shop.items.tooltipPriceBatch={amount} Gold Coins per {count}
 
 # /ah price: item prices set on this server (operators)

@@ -76,7 +76,7 @@ public final class PlotPlacementValidator {
                     }
                 }
             }
-            if (fp.containsBlock(town.getCharterX(), town.getCharterY(), town.getCharterZ())) {
+            if (CharterFootprintGuard.buildingCoversCharter(town, fp, buf, buildingPrefabAnchor, prefabYaw)) {
                 return "This plot would overlap the town charter.";
             }
             if (def.isWallSegment()) {
@@ -135,7 +135,7 @@ public final class PlotPlacementValidator {
                     }
                 }
             }
-            if (fp.containsBlock(town.getCharterX(), town.getCharterY(), town.getCharterZ())) {
+            if (CharterFootprintGuard.buildingCoversCharter(town, fp, buf, prefabOrigin, prefabYaw)) {
                 return "This plot would overlap the town charter.";
             }
             if (def.isWallSegment()) {
