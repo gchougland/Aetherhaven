@@ -1,0 +1,18 @@
+{
+  "Spawners": [
+    {
+      "SpawnerId": "Block_Break_Metal_Flash"
+    },
+    {
+      "SpawnerId": "Aetherhaven_Strongbox_Open_Sparks",
+      "StartDelay": 0.02
+    },
+    {
+      "SpawnerId": "Aetherhaven_Strongbox_Open_Glitter",
+      "StartDelay": 0.12
+    }
+  ],
+  "BoundingRadius": 3.0,
+  "CullDistance": 48.0,
+  "IsImportant": true
+}

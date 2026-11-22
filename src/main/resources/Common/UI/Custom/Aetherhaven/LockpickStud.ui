@@ -1,0 +1,6 @@
+// One wrong try of tension: iron when free, glowing maroon when strained, ringed red for the try that breaks a pick.
+Group { Anchor: (Width: 34, Height: 30);
+  Group #StudFree { Anchor: (Left: 2, Width: 26, Height: 26); Background: "LockpickStud.png"; }
+  Group #StudHot { Anchor: (Left: 2, Width: 26, Height: 26); Background: "LockpickStudHot.png"; Visible: false; }
+  Group #StudLast { Anchor: (Left: 2, Width: 26, Height: 26); Background: "LockpickStudLast.png"; Visible: false; }
+}

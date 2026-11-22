@@ -1,0 +1,2 @@
+// Plays once over the lock when it opens, drawn larger than its frames; its last frame is empty.
+Sprite { Anchor: (Width: 360, Height: 360); HitTestVisible: false; TexturePath: "LockpickFlashSheet.png"; Frame: (Width: 160, Height: 160, PerRow: 4, Count: 8); FramesPerSecond: 16; RepeatCount: 1; KeepLastFrame: true; }

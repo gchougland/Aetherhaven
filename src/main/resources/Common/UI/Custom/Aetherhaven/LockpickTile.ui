@@ -1,21 +1,24 @@
 $C = "../Common.ui";
-$T = "TownUiTheme.ui";
-Group { Anchor: (Width: 100, Height: 50);
-  Button #Tile { Anchor: (Width: 94, Height: 46); TextTooltipStyle: $C.@DefaultTextTooltipStyle;
-    Style: (Default: (Background: $T.@Slot), Hovered: (Background: $T.@CardHovered), Pressed: (Background: $T.@CardPressed), Disabled: (Background: $T.@Inset));
-    Group #TileLow { Anchor: (Full: 4); Background: #1f3550(0.92); Visible: false; HitTestVisible: false;
-      Label { Text: "TOO LOW"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #8fb8e6); }
+$L = "LockpickTheme.ui";
+// One height of one bore. The pin answers with a mark: slate pointing up (it sits higher), maroon pointing down (it
+// sits lower), a brass pin when it sets, a dropped bronze pin when it slipped, an iron plug where it cannot be.
+Group { Anchor: (Width: 84, Height: 42);
+  Button #Tile { Anchor: (Width: 76, Height: 42); TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: $L.@CellStyle;
+    Group #TileLow { Anchor: (Left: 6, Right: 6, Top: 1, Bottom: 1); Background: #2e3d55(0.62); Visible: false; HitTestVisible: false; LayoutMode: Center;
+      Group { Anchor: (Width: 16, Height: 16, Right: 3); Background: "LockpickMarkUp.png"; }
+      Label { Text: "TOO LOW"; Style: (FontSize: 11, RenderBold: true, TextColor: #b9c9de, VerticalAlignment: Center); }
     }
-    Group #TileHigh { Anchor: (Full: 4); Background: #4f2622(0.92); Visible: false; HitTestVisible: false;
-      Label { Text: "TOO HIGH"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #e8a094); }
+    Group #TileHigh { Anchor: (Left: 6, Right: 6, Top: 1, Bottom: 1); Background: #561d27(0.62); Visible: false; HitTestVisible: false; LayoutMode: Center;
+      Group { Anchor: (Width: 16, Height: 16, Right: 3); Background: "LockpickMarkDown.png"; }
+      Label { Text: "TOO HIGH"; Style: (FontSize: 11, RenderBold: true, TextColor: #efb3a6, VerticalAlignment: Center); }
     }
-    Group #TileSet { Anchor: (Full: 4); Background: #2c7a43(0.95); Visible: false; HitTestVisible: false;
-      Label { Text: "SET"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #eaffea); }
+    Group #TileOff { Anchor: (Full: 0); Background: "LockpickCellOff.png"; Visible: false; HitTestVisible: false; }
+    Group #TileSet { Anchor: (Full: 0); Background: "LockpickPinSet.png"; Visible: false; HitTestVisible: false;
+      Label { Text: "SET"; Anchor: (Top: 18, Height: 22); Style: (FontSize: 12, RenderBold: true, TextColor: #4a3414, HorizontalAlignment: Center, VerticalAlignment: Center); }
     }
-    Group #TileSlipped { Anchor: (Full: 4); Background: #8a671c(0.95); Visible: false; HitTestVisible: false;
-      Label { Text: "SLIPPED"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #fff1c4); }
+    Group #TileSlipped { Anchor: (Full: 0); Background: "LockpickPinSlipped.png"; Visible: false; HitTestVisible: false;
+      Label { Text: "SLIPPED"; Anchor: (Top: 22, Height: 18); Style: (FontSize: 11, RenderBold: true, TextColor: #f6dcb4, HorizontalAlignment: Center, VerticalAlignment: Center); }
     }
-    Group #TileOff { Anchor: (Full: 3); Background: #0b1118(0.72); Visible: false; HitTestVisible: false; }
-    Label #TileHeight { Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 20, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); HitTestVisible: false; }
+    Label #TileHeight { Anchor: (Full: 0); Style: (FontName: "Secondary", FontSize: 18, TextColor: #b8ad98, HorizontalAlignment: Center, VerticalAlignment: Center); HitTestVisible: false; }
   }
 }

@@ -1,0 +1,26 @@
+{
+  "AudioCategory": "AudioCat_UI",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Items/Lever/Lever_Metal_On.ogg"
+      ],
+      "Volume": -1.0,
+      "RandomSettings": {
+        "MinPitch": 0,
+        "MaxPitch": 1
+      }
+    },
+    {
+      "Files": [
+        "Sounds/UI/Memories_Bench/Memories_Unlock_Stereo_01.ogg"
+      ],
+      "StartDelay": 0.18,
+      "Volume": -7.0
+    }
+  ],
+  "Volume": 0,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 2,
+  "Parent": "SFX_Attn_Quiet"
+}

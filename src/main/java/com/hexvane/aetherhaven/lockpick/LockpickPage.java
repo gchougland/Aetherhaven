@@ -1,5 +1,6 @@
 package com.hexvane.aetherhaven.lockpick;
 
+import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.construction.PlotMaterialDepositService;
 import com.hexvane.aetherhaven.inventory.InventoryMaterials;
 import com.hexvane.aetherhaven.plugin.AetherhavenFeatures;
@@ -17,10 +18,13 @@ import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.ui.Anchor;
+import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.ArrayList;
 import java.util.List;
@@ -33,13 +37,32 @@ import org.joml.Vector3d;
 /**
  * The lock of the strongbox in the hand of the player, played in beats: every press tries one pin at one height. Each
  * press checks again that the player still carries the box and a lockpick, so nothing can be opened from a stale page.
+ *
+ * <p>The page draws the lock as a padlock on the box, cut away to show one bore per pin. The pick in the keyway moves to
+ * the pin last tried, the tension wrench bends as wrong tries build up, and the press that changed something plays a
+ * one-shot flourish (a glint where a pin sets, a snap where a pick breaks). The press that opens the lock springs the
+ * shackle; a moment later the lid sounds, the burst shows in the world and the loot is revealed.
  */
 public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<LockpickPage.Data> {
     public static final String PAGE_ID = "AetherhavenLockpick";
     private static final String PIN = "Aetherhaven/LockpickPin.ui";
-    private static final String PIN_LABEL = "Aetherhaven/LockpickPinLabel.ui";
     private static final String TILE = "Aetherhaven/LockpickTile.ui";
     private static final String LOOT = "Aetherhaven/LockpickLoot.ui";
+    private static final String STUD = "Aetherhaven/LockpickStud.ui";
+    private static final String TALLY = "Aetherhaven/LockpickTally.ui";
+    private static final String FX_GLINT = "Aetherhaven/LockpickFxGlint.ui";
+    private static final String FX_SNAP = "Aetherhaven/LockpickFxSnap.ui";
+    private static final String FX_FLASH = "Aetherhaven/LockpickFxFlash.ui";
+    private static final String FX_SHACKLE = "Aetherhaven/LockpickFxShackle.ui";
+    /** Width of one bore and the inside width of the keyway the bores sit over, in the page's logical pixels. */
+    private static final int BORE = 84;
+    private static final int KEYWAY = 464;
+    /** The shackle's spring plays for about this long before the lid lifts and the loot shows. */
+    private static final long REVEAL_MS = 650L;
+    private static final int MAX_TALLY = 5;
+
+    /** What the last press did, kept only for the update that answers it so a flourish never plays twice. */
+    private record Flourish(int pin, @Nonnull LockPuzzle.Answer answer, boolean pickBroke, boolean opened) {}
 
     private final String tierId;
     private boolean appended;
@@ -50,6 +73,13 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
     @Nullable private LockPuzzle finished;
     private boolean cleanOpen;
     private int knownExperience;
+    /** The pin the pick last pushed; -1 until the first press of this page. */
+    private int pickPin = -1;
+    @Nullable private Flourish flourish;
+    /** True once the lid has lifted and the loot is shown. */
+    private boolean revealed;
+    /** True for the one update that shows the loot appearing. */
+    private boolean revealing;
 
     public LockpickPage(@Nonnull PlayerRef player, @Nonnull String tierId) {
         super(player, CustomPageLifetime.CanDismiss, Data.CODEC);
@@ -85,43 +115,72 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         int level = skill.level(experience);
         LockPuzzle puzzle = done ? open : LockpickSessions.lockFor(player, tier, level);
         int picks = InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM);
+        Flourish beat = flourish;
+        flourish = null;
+        boolean showLoot = done && revealed;
         if (!appended) {
             b.append("Aetherhaven/LockpickPage.ui");
             appended = true;
             e.addEventBinding(CustomUIEventBindingType.Activating, "#Done", EventData.of("Action", "Close"), false);
         }
+        // The padlock is made of the metal of its box; a tier from another pack gets iron.
+        String metal = switch (tier.id()) {
+            case "wooden" -> "bronze";
+            case "gilded" -> "gilded";
+            default -> "iron";
+        };
+        b.set("#BodyBronze.Visible", metal.equals("bronze"));
+        b.set("#BodyIron.Visible", metal.equals("iron"));
+        b.set("#BodyGilded.Visible", metal.equals("gilded"));
         b.set("#BoxIcon.ItemId", tier.itemId());
         b.set("#BoxName.Text", tier.name());
         b.set("#BoxTier.Text", puzzle.pins() + " PINS, HEIGHTS 1 TO " + puzzle.heights());
-        int left = puzzle.capacity() - puzzle.tension();
-        b.set("#Tension.Value", done ? 0f : puzzle.tension() / (float) puzzle.capacity());
-        b.set("#TensionText.Text", done ? "The lock is open."
-            : left == 1 ? "One more wrong try breaks a lockpick."
-            : left + " wrong tries left before a lockpick breaks.");
         b.set("#PickIcon.ItemId", LockpickCatalog.LOCKPICK_ITEM);
         b.set("#PickCount.Text", picks == 1 ? "1 lockpick" : picks + " lockpicks");
         b.set("#PickBroken.Text", puzzle.brokenPicks() == 0 ? "None broken on this lock"
             : puzzle.brokenPicks() + " broken on this lock");
+        b.clear("#BrokenTally");
+        for (int i = 0; i < Math.min(puzzle.brokenPicks(), MAX_TALLY); i++) {
+            b.append("#BrokenTally", TALLY);
+        }
+        // Tension: one stud per wrong try the lock forgives; strained studs glow, the one that breaks a pick is ringed.
+        int left = puzzle.capacity() - puzzle.tension();
+        b.set("#TensionText.Text", done ? "The lock is open."
+            : left == 1 ? "One more wrong try breaks a lockpick."
+            : left + " wrong tries left before a lockpick breaks.");
+        b.clear("#TensionStuds");
+        for (int i = 0; i < puzzle.capacity(); i++) {
+            b.append("#TensionStuds", STUD);
+            boolean hot = !done && i < puzzle.tension();
+            boolean last = !done && !hot && i == puzzle.capacity() - 1;
+            String stud = "#TensionStuds[" + i + "]";
+            b.set(stud + " #StudFree.Visible", !hot && !last);
+            b.set(stud + " #StudHot.Visible", hot);
+            b.set(stud + " #StudLast.Visible", last);
+        }
+        int bend = done || puzzle.tension() == 0 ? 0 : left == 1 ? 3 : puzzle.tension() * 2 < puzzle.capacity() ? 1 : 2;
+        b.set("#Wrench0.Visible", bend == 0);
+        b.set("#Wrench1.Visible", bend == 1);
+        b.set("#Wrench2.Visible", bend == 2);
+        b.set("#Wrench3.Visible", bend == 3);
         int next = skill.nextLevelAt(level);
         b.set("#SkillLevel.Text", "Level " + level + " of " + LockpickSkill.MAX_LEVEL);
         b.set("#SkillBar.Value", skill.progress(experience));
         b.set("#SkillText.Text", next < 0 ? "A master of locks. Four extra wrong tries are forgiven."
             : experience + " of " + next + " experience. Each level forgives one more wrong try.");
-        b.clear("#PinLabels");
         b.clear("#Pins");
         for (int pin = 0; pin < puzzle.pins(); pin++) {
-            b.append("#PinLabels", PIN_LABEL);
-            String label = "#PinLabels[" + pin + "]";
-            b.set(label + " #PinName.Text", "PIN " + (pin + 1));
-            b.set(label + " #PinState.Text", puzzle.isSet(pin) ? "Set"
-                : puzzle.isFound(pin) ? "Slipped" : puzzle.candidates(pin) == 1 ? "1 height left" : puzzle.candidates(pin) + " heights left");
             b.append("#Pins", PIN);
-            String column = "#Pins[" + pin + "]";
+            String bore = "#Pins[" + pin + "]";
+            b.set(bore + " #PinName.Text", "PIN " + (pin + 1));
+            b.set(bore + " #PinState.Text", puzzle.isSet(pin) ? "Set"
+                : puzzle.isFound(pin) ? "Slipped" : puzzle.candidates(pin) == 1 ? "1 height left" : puzzle.candidates(pin) + " heights left");
+            String cells = bore + " #PinCells";
             boolean found = puzzle.isFound(pin);
             for (int row = 0; row < puzzle.heights(); row++) {
                 int height = puzzle.heights() - row;
-                b.append(column, TILE);
-                String tile = column + "[" + row + "] #Tile";
+                b.append(cells, TILE);
+                String tile = cells + "[" + row + "] #Tile";
                 LockPuzzle.Cell cell = puzzle.cell(pin, height);
                 boolean pressable = !done && picks > 0 && puzzle.canProbe(pin, height);
                 b.set(tile + " #TileHeight.Text", Integer.toString(height));
@@ -143,17 +202,47 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
                     e.addEventBinding(
                         CustomUIEventBindingType.Activating, tile, EventData.of("Action", "Probe").append("Key", pin + ":" + height), false);
                 }
+                // The pin that just set glints where it sits.
+                if (beat != null && beat.pin() == pin && beat.answer() == LockPuzzle.Answer.SET && cell == LockPuzzle.Cell.SET) {
+                    b.append(cells + "[" + row + "]", FX_GLINT);
+                }
             }
+        }
+        // The pick: its tip under the pin last pushed, or resting at the mouth of the keyway.
+        int first = (KEYWAY - puzzle.pins() * BORE) / 2;
+        int tip = first + (pickPin >= 0 && pickPin < puzzle.pins() ? pickPin * BORE + BORE / 2 : -14);
+        boolean snapped = beat != null && beat.pickBroke();
+        b.set("#PickShaft.Visible", !snapped);
+        b.set("#PickShaftBroken.Visible", snapped);
+        b.setObject("#PickShaft.Anchor", anchor(-8, 22, Math.max(28, tip + 8), 12));
+        b.setObject("#PickShaftBroken.Anchor", anchor(-8, 22, Math.max(28, tip - 10), 12));
+        b.clear("#PickFx");
+        b.setObject("#PickFx.Anchor", anchor(tip - 48, -4, 96, 64));
+        if (snapped) {
+            b.append("#PickFx", FX_SNAP);
+        }
+        // The shackle: shut, springing open on the press that opened it, then open.
+        boolean springing = beat != null && beat.opened();
+        b.set("#ShackleShut.Visible", !done);
+        b.set("#ShackleOpen.Visible", done && !springing);
+        b.clear("#ShackleFx");
+        b.clear("#FlashFx");
+        if (springing) {
+            b.append("#ShackleFx", FX_SHACKLE);
+            b.append("#FlashFx", FX_FLASH);
         }
         b.set("#Status.Text", status != null ? status
             : picks < 1 ? "You have no lockpicks. Craft five from 5 iron bars at the Town Planning Desk, or buy them from the Merchant."
             : puzzle.beats() > 0 ? "You pick up where you left off. The lock remembers every try."
             : "Every pin hides one height. Find them all to open the box.");
-        b.set("#LootTitle.Text", done && cleanOpen ? "INSIDE THE BOX, WITH A CLEAN OPEN BONUS" : "INSIDE THE BOX");
+        b.set("#LootTitle.Text", showLoot && cleanOpen ? "INSIDE THE BOX, WITH A CLEAN OPEN BONUS"
+            : done && !showLoot ? "THE LOCK GIVES" : "INSIDE THE BOX");
         b.set("#LootHint.Visible", !done);
-        b.set("#Loot.Visible", done);
+        b.set("#Loot.Visible", showLoot);
         b.clear("#Loot");
-        if (done) {
+        if (showLoot) {
+            boolean glint = revealing;
+            revealing = false;
             for (int i = 0; i < drops.size(); i++) {
                 StrongboxTier.Drop drop = drops.get(i);
                 b.append("#Loot", LOOT);
@@ -161,9 +250,22 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
                 b.set(slot + " #LootIcon.ItemId", drop.itemId());
                 b.set(slot + " #LootCount.Text", "x" + drop.count());
                 b.set(slot + " #LootBonus.Visible", drop.bonus());
+                if (glint) {
+                    b.append("#Loot[" + i + "]", FX_GLINT);
+                }
             }
         }
         return true;
+    }
+
+    @Nonnull
+    private static Anchor anchor(int left, int top, int width, int height) {
+        Anchor a = new Anchor();
+        a.setLeft(Value.of(left));
+        a.setTop(Value.of(top));
+        a.setWidth(Value.of(width));
+        a.setHeight(Value.of(height));
+        return a;
     }
 
     @Override
@@ -213,6 +315,10 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         if (beat.answer() == LockPuzzle.Answer.IGNORED) {
             return;
         }
+        // How the press looks and sounds; the rules above and below are untouched by it.
+        pickPin = pin;
+        flourish = new Flourish(pin, beat.answer(), beat.pickBroke(), beat.opened());
+        LockpickEffects.beat(ref, store, beat);
         if (beat.pickBroke()) {
             pack.removeItemStack(new ItemStack(LockpickCatalog.LOCKPICK_ITEM, 1));
         }
@@ -238,6 +344,7 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
             // The lock is open but its box is gone: forget it, or the next box of this tier would show an opened lock.
             LockpickSessions.finish(player, tier);
             status = "The strongbox is no longer in your pack.";
+            flourish = null;
             return;
         }
         // The box is gone, so its lock is too, whatever happens while the loot is handed out.
@@ -267,6 +374,36 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         status = (clean ? "A clean open! Not one lockpick broke." : "The lock springs open.")
             + " You gain " + gained + " lockpicking experience."
             + (skill.level(total) > level ? " You reached level " + skill.level(total) + "." : "");
+        scheduleReveal(store.getExternalData().getWorld());
+    }
+
+    /** After the shackle has sprung: the lid sounds, the burst shows in the world, and the page reveals the loot. */
+    private void scheduleReveal(@Nonnull World world) {
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        if (plugin == null) {
+            revealed = true;
+            return;
+        }
+        plugin.scheduleOnWorld(world, () -> {
+            Ref<EntityStore> ref = playerRef.getReference();
+            if (ref == null || !ref.isValid() || ref.getStore().getExternalData().getWorld() != world) {
+                revealed = true;
+                return;
+            }
+            Store<EntityStore> store = ref.getStore();
+            LockpickEffects.lid(ref, store);
+            revealed = true;
+            revealing = true;
+            Player player = store.getComponent(ref, Player.getComponentType());
+            if (isDismissed() || player == null || player.getPageManager().getCustomPage() != this) {
+                return;
+            }
+            UICommandBuilder b = new UICommandBuilder();
+            UIEventBuilder e = new UIEventBuilder();
+            if (fill(ref, b, e, store)) {
+                sendUpdate(b, e, false);
+            }
+        }, REVEAL_MS);
     }
 
     /** What a press sends back. */

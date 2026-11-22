@@ -1,0 +1,26 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Items/Chest/Chest_Wooden_Open_01.ogg"
+      ],
+      "Volume": -1.0
+    },
+    {
+      "Files": [
+        "Sounds/Blocks/Coins/Coins_Hit_01.ogg",
+        "Sounds/Blocks/Coins/Coins_Hit_02.ogg",
+        "Sounds/Blocks/Coins/Coins_Hit_03.ogg",
+        "Sounds/Blocks/Coins/Coins_Hit_04.ogg",
+        "Sounds/Blocks/Coins/Coins_Hit_05.ogg"
+      ],
+      "StartDelay": 0.35,
+      "Volume": -3.0
+    }
+  ],
+  "Volume": 1.0,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 4,
+  "Parent": "SFX_Attn_Moderate"
+}

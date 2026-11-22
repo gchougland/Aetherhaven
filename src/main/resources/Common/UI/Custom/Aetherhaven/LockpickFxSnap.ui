@@ -1,0 +1,2 @@
+// Plays once at the pick's tip when it breaks; its last frame is empty.
+Sprite { Anchor: (Width: 96, Height: 64); HitTestVisible: false; TexturePath: "LockpickSnapSheet.png"; Frame: (Width: 96, Height: 64, PerRow: 4, Count: 8); FramesPerSecond: 14; RepeatCount: 1; KeepLastFrame: true; }

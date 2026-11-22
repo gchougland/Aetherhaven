@@ -1,0 +1,24 @@
+{
+  "AudioCategory": "AudioCat_UI",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Tools/Hookshot/Tool_Hookshot_Latch_01.ogg",
+        "Sounds/Tools/Hookshot/Tool_Hookshot_Latch_02.ogg",
+        "Sounds/Tools/Hookshot/Tool_Hookshot_Latch_03.ogg",
+        "Sounds/Tools/Hookshot/Tool_Hookshot_Latch_04.ogg"
+      ],
+      "Volume": -2.0,
+      "RoundRobinHistorySize": 2,
+      "RandomSettings": {
+        "MinPitch": -0.5,
+        "MaxPitch": 1,
+        "MinVolume": -1
+      }
+    }
+  ],
+  "Volume": 0,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 4,
+  "Parent": "SFX_Attn_Quiet"
+}

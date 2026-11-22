@@ -1,9 +1,9 @@
 $C = "../Common.ui";
-$T = "TownUiTheme.ui";
-Group { Anchor: (Width: 68, Height: 62);
-  Group #LootSlot { Anchor: (Width: 62, Height: 62); Background: $T.@Slot;
-    Group #LootBonus { Anchor: (Full: 0); Background: $T.@CardPressed; Visible: false; }
-    ItemIcon #LootIcon { Anchor: (Left: 9, Top: 5, Width: 44, Height: 44); }
-    Label #LootCount { Anchor: (Right: 6, Bottom: 3, Width: 50, Height: 16); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: End); }
+$L = "LockpickTheme.ui";
+Group { Anchor: (Width: 70, Height: 62);
+  Group #LootSlot { Anchor: (Left: 0, Width: 62, Height: 62); Background: $L.@Slot;
+    Group #LootBonus { Anchor: (Full: 0); Background: $L.@SlotBonus; Visible: false; }
+    ItemIcon #LootIcon { Anchor: (Left: 11, Top: 8, Width: 40, Height: 40); }
+    Label #LootCount { Anchor: (Right: 7, Bottom: 4, Width: 50, Height: 16); Style: (FontSize: 12, RenderBold: true, TextColor: #f2e8d2, HorizontalAlignment: End); }
   }
 }

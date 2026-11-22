@@ -1,0 +1,2 @@
+// Plays once where a pin sets or a prize appears; its last frame is empty.
+Sprite { Anchor: (Width: 64, Height: 64); HitTestVisible: false; TexturePath: "LockpickGlintSheet.png"; Frame: (Width: 64, Height: 64, PerRow: 4, Count: 8); FramesPerSecond: 16; RepeatCount: 1; KeepLastFrame: true; }

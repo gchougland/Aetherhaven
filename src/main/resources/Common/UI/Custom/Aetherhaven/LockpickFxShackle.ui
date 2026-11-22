@@ -1,0 +1,2 @@
+// The shackle lifts with a small bounce and swings open about its long leg, then stays open.
+Sprite { Anchor: (Width: 220, Height: 150); HitTestVisible: false; TexturePath: "LockpickShackleSheet.png"; Frame: (Width: 220, Height: 150, PerRow: 4, Count: 8); FramesPerSecond: 14; RepeatCount: 1; KeepLastFrame: true; }

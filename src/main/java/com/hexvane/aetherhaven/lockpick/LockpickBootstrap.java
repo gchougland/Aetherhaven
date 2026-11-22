@@ -42,6 +42,7 @@ public final class LockpickBootstrap {
             }
         );
         AetherhavenTestCommand.addFeatureCheck(new LockpickTestCommand());
+        AetherhavenTestCommand.addFeatureCheck(new LockpickPageTestCommand());
     }
 
     @Nullable
