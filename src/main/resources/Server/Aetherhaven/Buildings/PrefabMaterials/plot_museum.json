@@ -4,51 +4,63 @@
   "materials": [
     {
       "itemId": "Rock_Marble_Brick_Smooth",
-      "count": 250
+      "count": 481
     },
     {
       "itemId": "Rock_Slate_Brick_Smooth",
-      "count": 112
-    },
-    {
-      "itemId": "Rock_Marble_Brick_Ornate",
-      "count": 58
+      "count": 183
     },
     {
       "itemId": "Rock_Marble_Brick",
-      "count": 42
+      "count": 137
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Ornate",
+      "count": 94
     },
     {
       "itemId": "Rock_Slate_Brick_Smooth_Half",
-      "count": 42
+      "count": 92
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Pillar_Middle",
+      "count": 76
     },
     {
       "itemId": "Rock_Marble_Brick_Decorative",
-      "count": 28
+      "count": 56
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Pillar_Base",
+      "count": 24
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Smooth_Half",
+      "count": 24
     },
     {
       "itemId": "Wood_Blackwood_Planks",
       "count": 22
     },
     {
+      "itemId": "Furniture_Village_Window",
+      "count": 20
+    },
+    {
+      "itemId": "Rock_Slate_Brick",
+      "count": 19
+    },
+    {
       "itemId": "Wood_Darkwood_Planks",
       "count": 19
     },
     {
-      "itemId": "Rock_Marble_Brick_Pillar_Middle",
-      "count": 16
-    },
-    {
-      "itemId": "Cloth_Block_Wool_Cyan",
+      "itemId": "Cloth_Block_Wool_Red",
       "count": 14
     },
     {
       "itemId": "Wood_Hardwood_Planks",
       "count": 14
-    },
-    {
-      "itemId": "Rock_Marble_Brick_Smooth_Half",
-      "count": 12
     },
     {
       "itemId": "Deco_Lantern",
@@ -61,14 +73,6 @@
     {
       "resourceTypeId": "Rock",
       "count": 10
-    },
-    {
-      "itemId": "Furniture_Village_Window",
-      "count": 8
-    },
-    {
-      "itemId": "Rock_Marble_Brick_Pillar_Base",
-      "count": 6
     },
     {
       "itemId": "Aetherhaven_Museum_Door",

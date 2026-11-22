@@ -1,7 +1,7 @@
 {
   "id": "plot_museum",
   "displayName": "Museum",
-  "description": "A marble front for Professor Quillfeather, with the grand door to the town's galleries.",
+  "description": "A small domed marble museum for Professor Quillfeather, with the grand door to the town's galleries.",
   "touristDestination": true,
   "prefabPath": "Museum.prefab.json",
   "selfBuildGameDays": 1.0,
@@ -24,11 +24,11 @@
   "materials": [
     {
       "resourceTypeId": "Wood_All",
-      "count": 80
+      "count": 95
     },
     {
       "resourceTypeId": "Rock",
-      "count": 420
+      "count": 890
     },
     {
       "itemId": "Aetherhaven_Museum_Door",
@@ -59,13 +59,13 @@
   "frontFacing": "South",
   "boundsLocal": {
     "min": [
-      -6,
+      -7,
       -1,
-      -4
+      -16
     ],
     "max": [
-      5,
-      8,
+      6,
+      15,
       4
     ]
   }
