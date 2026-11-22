@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "wingId": "library",
+  "exhibits": [
+    {"itemId": "Lore_Note_Enkindled_Research_Gateways", "nameLangKey": "server.items.Lore_Note_Enkindled_Research_Gateways.name", "hintLangKey": "aetherhaven_museum.hint.library.enkindledResearchGateways", "set": "enkindled", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Goblin_Commission_Abandoned_Parts", "nameLangKey": "server.items.Lore_Note_Goblin_Commission_Abandoned_Parts.name", "hintLangKey": "aetherhaven_museum.hint.library.goblinCommissionAbandonedParts", "set": "goblin", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Goblin_Musings_Too_Heavy", "nameLangKey": "server.items.Lore_Note_Goblin_Musings_Too_Heavy.name", "hintLangKey": "aetherhaven_museum.hint.library.goblinMusingsTooHeavy", "set": "goblin", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Goblin_Musings_Translocation", "nameLangKey": "server.items.Lore_Note_Goblin_Musings_Translocation.name", "hintLangKey": "aetherhaven_museum.hint.library.goblinMusingsTranslocation", "set": "goblin", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Goblin_Poem", "nameLangKey": "server.items.Lore_Note_Goblin_Poem.name", "hintLangKey": "aetherhaven_museum.hint.library.goblinPoem", "set": "goblin", "fixture": "series_shelf"},
+    {"itemId": "Lore_Note_Died_Improperly", "nameLangKey": "server.items.Lore_Note_Died_Improperly.name", "hintLangKey": "aetherhaven_museum.hint.library.diedImproperly", "set": "goblin", "fixture": "series_shelf"}
+  ]
+}

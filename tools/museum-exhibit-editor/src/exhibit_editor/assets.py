@@ -68,6 +68,11 @@ class Assets:
         self.resources = Path(resources).resolve()
         self.zip_path = Path(assets_zip).resolve() if assets_zip and Path(assets_zip).is_file() else None
         self.packs = [Path(p).resolve() for p in (packs or []) if Path(p).is_dir()]
+        # p3-rooms: the mod's optional sub-packs (subplugin-assets/<Sub>/, beside src/main/resources) hold items a
+        # museum may show (Gaia's Draught and the other town remedies); read after the main resources, never written
+        root = self.resources.parent.parent.parent if self.resources.as_posix().lower().endswith("src/main/resources") else None
+        sub = root / "subplugin-assets" if root else None
+        self.subpacks = sorted(p for p in sub.iterdir() if p.is_dir()) if sub and sub.is_dir() else []
         self._lock = threading.RLock()
         self._zip: zipfile.ZipFile | None = None
         self._zip_names: set[str] = set()
@@ -117,6 +122,10 @@ class Assets:
                 return rp.read_bytes(), "mod"
         except OSError:
             pass
+        for sp in self.subpacks:
+            q = sp / rel
+            if q.is_file():
+                return q.read_bytes(), "mod"
         data = self._zip_read(rel)
         if data is not None:
             return data, "zip"
@@ -128,7 +137,7 @@ class Assets:
         rel2 = safe_rel(rel)
         if rel2 is None:
             return False
-        if (self.resources / rel2).is_file():
+        if (self.resources / rel2).is_file() or any((sp / rel2).is_file() for sp in self.subpacks):
             return True
         return rel2 in self._zip_names
 
@@ -150,11 +159,12 @@ class Assets:
                 cache = self._mod_idx = {}
             if prefix in cache:
                 return cache[prefix]
-            root = self.resources / prefix
             out: dict[str, Path] = {}
-            if root.is_dir():
-                for p in sorted(root.rglob("*.json")):
-                    out.setdefault(p.stem, p)
+            for base in [self.resources] + self.subpacks:
+                root = base / prefix
+                if root.is_dir():
+                    for p in sorted(root.rglob("*.json")):
+                        out.setdefault(p.stem, p)
             cache[prefix] = out
             return out
 
@@ -164,7 +174,8 @@ class Assets:
         mod = self._mod_index(prefix).get(ident)
         if mod is not None:
             try:
-                return self._json(mod.read_bytes()), mod.relative_to(self.resources).as_posix()
+                base = next((b for b in [self.resources] + self.subpacks if mod.is_relative_to(b)), self.resources)
+                return self._json(mod.read_bytes()), mod.relative_to(base).as_posix()
             except (OSError, ValueError):
                 return None
         name = (self._zip_items if kind == "item" else self._zip_models).get(ident)
@@ -222,6 +233,11 @@ class Assets:
         if mod_dir.is_dir():
             for p in sorted(mod_dir.glob("*.lang")):
                 mod_files.append((p.name, p.read_bytes()))
+        for sp in self.subpacks:
+            d = sp / LANG_PREFIX
+            if d.is_dir():
+                for p in sorted(d.glob("*.lang")):
+                    mod_files.append((p.name, p.read_bytes()))
         out = self._lang_from(mod_files)
         if self._zip_lang is None:
             files = []

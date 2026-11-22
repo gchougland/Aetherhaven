@@ -25453,6 +25453,13 @@
       "y": 24,
       "z": 15,
       "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 10,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Wing_Emblem_Alchemy",
+      "rotation": 1
     }
   ]
 }

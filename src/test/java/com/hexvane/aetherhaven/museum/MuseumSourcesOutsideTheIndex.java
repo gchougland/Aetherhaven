@@ -15,6 +15,8 @@ final class MuseumSourcesOutsideTheIndex {
     private static final String TROPHY = "festival trophy handed out from code (TrophyRules)";
     private static final String DIG = "dug up at dig spots or found in strongboxes (Archaeology/loot.json, Lockpicking/Strongboxes)";
     private static final String NOTE = "a breakable note block standing on desks in world encounter prefabs (Orbis/Goblins)";
+    private static final String TEMPLE = "a note block in the Forgotten_Temple_Goblins instance, entered by the portal of the world's temple monuments";
+    private static final String DEEPWORKS = "a note block in The_Deepworks instance, whose key (PortalKey_The_Deepworks) is made at the goblin bench in the Forgotten Temple";
 
     static final Map<String, String> REASONS = Map.ofEntries(
         Map.entry("Aetherhaven_Snowball", "festival prize handed out from code (SnowballIds)"),
@@ -44,6 +46,13 @@ final class MuseumSourcesOutsideTheIndex {
         Map.entry("Lore_Note_Enkindled_Letter_Workshops", NOTE),
         Map.entry("Lore_Note_Goblin_Feastmaster_Menu", NOTE),
         Map.entry("Lore_Note_Goblin_Why_Purple", NOTE),
+        // p3-rooms: placed only in the chunks of two instances (Server/Instances/*/chunks, zstd), never in a prefab
+        Map.entry("Lore_Note_Goblin_Commission_Abandoned_Parts", TEMPLE),
+        Map.entry("Lore_Note_Died_Improperly", DEEPWORKS),
+        Map.entry("Lore_Note_Enkindled_Research_Gateways", DEEPWORKS),
+        Map.entry("Lore_Note_Goblin_Musings_Too_Heavy", DEEPWORKS),
+        Map.entry("Lore_Note_Goblin_Musings_Translocation", DEEPWORKS),
+        Map.entry("Lore_Note_Goblin_Poem", DEEPWORKS),
         Map.entry("Aetherhaven_Critter_Frog_Blue", NET), Map.entry("Aetherhaven_Critter_Frog_Green", NET),
         Map.entry("Aetherhaven_Critter_Frog_Orange", NET), Map.entry("Aetherhaven_Critter_Gecko", NET),
         Map.entry("Aetherhaven_Critter_Meerkat", NET), Map.entry("Aetherhaven_Critter_Mouse", NET),

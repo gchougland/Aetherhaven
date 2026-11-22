@@ -60,6 +60,8 @@ public final class MuseumFixtureKinds {
     public static final String BOLT_RACK = "Aetherhaven_Museum_Bolt_Rack";
     public static final String FEAST_SETTING = "Aetherhaven_Museum_Feast_Setting";
     public static final String LARDER_DRESSER = "Aetherhaven_Museum_Larder_Dresser";
+    /** p3-rooms: the Stillroom's potion rack (six bottle rests on two tiers). */
+    public static final String APOTHECARY_RACK = "Aetherhaven_Museum_Apothecary_Rack";
     public static final String PRIZE_TABLE = "Aetherhaven_Museum_Prize_Table";
     public static final String KEEPSAKE_MANTEL = "Aetherhaven_Museum_Keepsake_Mantel";
     public static final String FOUNDERS_DESK = "Aetherhaven_Museum_Founders_Desk";
@@ -78,7 +80,7 @@ public final class MuseumFixtureKinds {
     private static volatile Map<String, MuseumFixtureKind> current;
 
     static {
-        // The 41 display fixtures of DESIGN 3.2 to 3.5.
+        // The 41 display fixtures of DESIGN 3.2 to 3.5, and the Stillroom's apothecary rack (p3-rooms).
         add(kind("figure_dais", FIGURE_DAIS, List.of(new int[] {0, 0, 0}), MuseumShows.FIGURE, 4).at(0, 0.5, 0));
         add(kind("tailor_form", TAILOR_FORM, List.of(new int[] {0, 0, 0}), MuseumShows.FIGURE, 4).at(0, 0.375, 0));
         add(kind("sword_hanger", SWORD_HANGER, List.of(new int[] {0, 0, 0}, new int[] {0, 1, 0}), MuseumShows.POSED, 1));
@@ -114,6 +116,7 @@ public final class MuseumFixtureKinds {
         add(kind("bolt_rack", BOLT_RACK, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 5));
         add(kind("feast_setting", FEAST_SETTING, List.of(new int[] {0, 0, 0}), MuseumShows.ITEM, 1).state("empty", FEAST_SETTING).state("full", "Aetherhaven_Museum_Feast_Setting_Served"));
         add(kind("larder_dresser", LARDER_DRESSER, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 4));
+        add(kind("apothecary_rack", APOTHECARY_RACK, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 6));
         add(kind("prize_table", PRIZE_TABLE, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}), MuseumShows.POSED, 2));
         add(kind("keepsake_mantel", KEEPSAKE_MANTEL, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 7));
         add(kind("founders_desk", FOUNDERS_DESK, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 3));

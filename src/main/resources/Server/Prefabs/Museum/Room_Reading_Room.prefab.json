@@ -2411,7 +2411,9 @@
       "x": 1,
       "y": 3,
       "z": 4,
-      "name": "Wood_Darkwood_Ornate"
+      "name": "Aetherhaven_Museum_Series_Shelf",
+      "rotation": 1,
+      "filler": 992
     },
     {
       "x": 11,
@@ -2437,7 +2439,8 @@
       "x": 1,
       "y": 3,
       "z": 5,
-      "name": "Wood_Darkwood_Ornate"
+      "name": "Aetherhaven_Museum_Series_Shelf",
+      "rotation": 1
     },
     {
       "x": 0,
@@ -2461,7 +2464,9 @@
       "x": 1,
       "y": 3,
       "z": 7,
-      "name": "Wood_Darkwood_Ornate"
+      "name": "Aetherhaven_Museum_Series_Shelf",
+      "rotation": 1,
+      "filler": 992
     },
     {
       "x": 0,
@@ -2473,7 +2478,8 @@
       "x": 1,
       "y": 3,
       "z": 8,
-      "name": "Wood_Darkwood_Ornate"
+      "name": "Aetherhaven_Museum_Series_Shelf",
+      "rotation": 1
     },
     {
       "x": 11,

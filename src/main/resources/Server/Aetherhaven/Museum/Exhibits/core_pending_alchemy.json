@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "wingId": "alchemy",
+  "exhibits": [
+    {"itemId": "Potion_Stamina_Large", "nameLangKey": "server.items.Potion_Stamina_Large.name", "hintLangKey": "aetherhaven_museum.hint.alchemy.staminaLarge", "set": "stamina", "fixture": "apothecary_rack", "pending": true, "pendingWhy": "no recipe, drop table, trader or container gives it in 0.7.7 (the Large Health Potion is in the ruins' wardrobe drops; this one is not)"},
+    {"itemId": "Potion_Signature_Large", "nameLangKey": "server.items.Potion_Signature_Large.name", "hintLangKey": "aetherhaven_museum.hint.alchemy.energyLarge", "set": "energy", "fixture": "apothecary_rack", "pending": true, "pendingWhy": "no recipe, drop table, trader or container gives it in 0.7.7 (the Large Health Potion is in the ruins' wardrobe drops; this one is not)"}
+  ]
+}

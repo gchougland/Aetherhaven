@@ -317,6 +317,13 @@ public final class MuseumCatalog {
                 if (newerSchema(root, file, lines)) {
                     continue;
                 }
+                if (switchedOff(root)) {
+                    // p3-rooms: a whole wing held back by one flag in its own file. It is not shown, not counted and
+                    // claims nothing; a town's record keeps what was given to it (the Ledger lists it in storage).
+                    String id = root.has("id") && root.get("id").isJsonPrimitive() ? root.get("id").getAsString().trim() : "(no id)";
+                    lines.add("Museum: wing " + id + " of " + file.label() + " is switched off (\"disabled\": true in its file) and is left out with its room");
+                    continue;
+                }
                 int pending = pendingIn(root);
                 MuseumWing wing = gson.fromJson(root, MuseumWing.class);
                 if (wing == null || wing.id().isEmpty()) {
@@ -392,6 +399,16 @@ public final class MuseumCatalog {
             return true;
         }
         return false;
+    }
+
+    /** A wing file that says {@code "disabled": true}: the wing is held back whole until the flag is removed. */
+    static boolean switchedOff(@Nonnull JsonObject root) {
+        JsonElement flag = root.get("disabled");
+        try {
+            return flag != null && flag.isJsonPrimitive() && flag.getAsBoolean();
+        } catch (RuntimeException notABoolean) {
+            return false;
+        }
     }
 
     private static int pendingIn(@Nonnull JsonObject root) {

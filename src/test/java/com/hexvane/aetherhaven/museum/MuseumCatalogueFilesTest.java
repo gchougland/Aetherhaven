@@ -36,7 +36,8 @@ class MuseumCatalogueFilesTest {
         Map.entry("bestiary", new int[] {19, 1}), Map.entry("minerals", new int[] {23, 0}), Map.entry("armoury", new int[] {56, 7}),
         Map.entry("arms", new int[] {35, 0}), Map.entry("wardrobe", new int[] {5, 40}), Map.entry("relics", new int[] {12, 0}),
         Map.entry("smithing", new int[] {20, 0}), Map.entry("culinary", new int[] {17, 0}), Map.entry("trophies", new int[] {10, 0}),
-        Map.entry("treasures", new int[] {12, 0}), Map.entry("library", new int[] {6, 11}), Map.entry("gallery", new int[] {0, 6}));
+        Map.entry("treasures", new int[] {12, 0}), Map.entry("library", new int[] {12, 5}), Map.entry("gallery", new int[] {0, 6}),
+        Map.entry("alchemy", new int[] {30, 2}));
 
     /**
      * Today's 124 exhibits before Museum 2, less the Hunt Beacon (m2-game2: removed on Gibson's word, it cannot be
@@ -131,7 +132,7 @@ class MuseumCatalogueFilesTest {
     void everyWingIsSchemaOneWithAUniqueOrderAnArmAndNoPendingLine() throws IOException {
         var orders = new HashMap<Integer, String>();
         var wings = wings();
-        assertEquals(COUNTS.keySet(), wings.keySet(), "the fifteen wings of the roster");
+        assertEquals(COUNTS.keySet(), wings.keySet(), "the sixteen wings of the roster");
         for (var entry : wings.entrySet()) {
             JsonObject wing = entry.getValue();
             assertEquals(1, wing.get("schema").getAsInt(), entry.getKey());
@@ -140,6 +141,17 @@ class MuseumCatalogueFilesTest {
             for (JsonElement e : wing.getAsJsonArray("exhibits"))
                 assertFalse(e.getAsJsonObject().has("pending"), entry.getKey() + ": a pending line belongs in an Exhibits file, " + e);
         }
+    }
+
+    /** p3-rooms: the Atelier is held back whole by one flag in its wing file, its lines kept for the day it returns. */
+    @Test
+    void theAtelierIsSwitchedOffByOneFlagAndKeepsItsLines() throws IOException {
+        var wings = wings();
+        for (var entry : wings.entrySet()) {
+            boolean off = entry.getValue().has("disabled") && entry.getValue().get("disabled").getAsBoolean();
+            assertEquals(entry.getKey().equals("wardrobe"), off, entry.getKey() + " disabled flag");
+        }
+        assertEquals(5, wings.get("wardrobe").getAsJsonArray("exhibits").size(), "the five bolts stay written");
     }
 
     @Test
@@ -155,8 +167,8 @@ class MuseumCatalogueFilesTest {
             totalFirm += entry.getValue()[0];
             totalPending += entry.getValue()[1];
         }
-        assertEquals(284, totalFirm);
-        assertEquals(65, totalPending);
+        assertEquals(320, totalFirm);
+        assertEquals(61, totalPending);
     }
 
     @Test

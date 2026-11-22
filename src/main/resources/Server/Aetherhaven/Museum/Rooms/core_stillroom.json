@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "id": "core_stillroom",
+  "wing": "alchemy",
+  "order": 65,
+  "arm": "life",
+  "nameLangKey": "aetherhaven_museum_room_stillroom.room.stillroom.name",
+  "prefab": "Museum/Room_Stillroom.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "bed_health_1",
+      "itemId": "Plant_Crop_Health1",
+      "cell": [
+        5,
+        1,
+        4
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_health_2",
+      "itemId": "Plant_Crop_Health2",
+      "cell": [
+        4,
+        2,
+        4
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_health_3",
+      "itemId": "Plant_Crop_Health3",
+      "cell": [
+        3,
+        3,
+        4
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_stamina_1",
+      "itemId": "Plant_Crop_Stamina1",
+      "cell": [
+        5,
+        1,
+        6
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_stamina_2",
+      "itemId": "Plant_Crop_Stamina2",
+      "cell": [
+        4,
+        2,
+        6
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_stamina_3",
+      "itemId": "Plant_Crop_Stamina3",
+      "cell": [
+        3,
+        3,
+        6
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_energy_1",
+      "itemId": "Plant_Crop_Mana1",
+      "cell": [
+        5,
+        1,
+        8
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_energy_2",
+      "itemId": "Plant_Crop_Mana2",
+      "cell": [
+        4,
+        2,
+        8
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "bed_energy_3",
+      "itemId": "Plant_Crop_Mana3",
+      "cell": [
+        3,
+        3,
+        8
+      ],
+      "kind": "planter_bed",
+      "facing": "east"
+    },
+    {
+      "mount": "rack_health",
+      "seat": 0,
+      "itemId": "Potion_Health_Lesser",
+      "cell": [
+        12,
+        1,
+        1
+      ],
+      "kind": "apothecary_rack",
+      "facing": "south",
+      "seats": 1
+    },
+    {
+      "mount": "rack_health",
+      "seat": 1,
+      "itemId": "Potion_Health_Small"
+    },
+    {
+      "mount": "rack_health",
+      "seat": 2,
+      "itemId": "Potion_Health"
+    },
+    {
+      "mount": "rack_health",
+      "seat": 3,
+      "itemId": "Potion_Health_Greater"
+    },
+    {
+      "mount": "rack_health",
+      "seat": 4,
+      "itemId": "Potion_Health_Large"
+    },
+    {
+      "mount": "rack_stamina",
+      "seat": 0,
+      "itemId": "Potion_Stamina_Lesser",
+      "cell": [
+        9,
+        1,
+        1
+      ],
+      "kind": "apothecary_rack",
+      "facing": "south",
+      "seats": 2
+    },
+    {
+      "mount": "rack_stamina",
+      "seat": 1,
+      "itemId": "Potion_Stamina_Small"
+    },
+    {
+      "mount": "rack_stamina",
+      "seat": 2,
+      "itemId": "Potion_Stamina"
+    },
+    {
+      "mount": "rack_stamina",
+      "seat": 3,
+      "itemId": "Potion_Stamina_Greater"
+    },
+    {
+      "mount": "rack_energy",
+      "seat": 0,
+      "itemId": "Potion_Signature_Lesser",
+      "cell": [
+        6,
+        1,
+        1
+      ],
+      "kind": "apothecary_rack",
+      "facing": "south",
+      "seats": 2
+    },
+    {
+      "mount": "rack_energy",
+      "seat": 1,
+      "itemId": "Potion_Signature_Small"
+    },
+    {
+      "mount": "rack_energy",
+      "seat": 2,
+      "itemId": "Potion_Signature"
+    },
+    {
+      "mount": "rack_energy",
+      "seat": 3,
+      "itemId": "Potion_Signature_Greater"
+    },
+    {
+      "mount": "rack_remedies",
+      "seat": 0,
+      "itemId": "Potion_Antidote",
+      "cell": [
+        13,
+        1,
+        11
+      ],
+      "kind": "apothecary_rack",
+      "facing": "north",
+      "seats": 1
+    },
+    {
+      "mount": "rack_remedies",
+      "seat": 1,
+      "itemId": "Potion_Morph_Dog"
+    },
+    {
+      "mount": "rack_remedies",
+      "seat": 2,
+      "itemId": "Potion_Morph_Frog"
+    },
+    {
+      "mount": "rack_remedies",
+      "seat": 3,
+      "itemId": "Potion_Morph_Mouse"
+    },
+    {
+      "mount": "rack_remedies",
+      "seat": 4,
+      "itemId": "Potion_Morph_Pigeon"
+    },
+    {
+      "mount": "rack_town",
+      "seat": 0,
+      "itemId": "Aetherhaven_Gaias_Draught",
+      "cell": [
+        10,
+        1,
+        11
+      ],
+      "kind": "apothecary_rack",
+      "facing": "north",
+      "seats": 3
+    },
+    {
+      "mount": "rack_town",
+      "seat": 1,
+      "itemId": "Aetherhaven_Growth_Serum"
+    },
+    {
+      "mount": "rack_town",
+      "seat": 2,
+      "itemId": "Aetherhaven_Purification_Powder"
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_stillroom__lamps"
+  ],
+  "patrons": [
+    [
+      12,
+      1,
+      3
+    ],
+    [
+      7,
+      1,
+      9
+    ]
+  ]
+}

@@ -123,6 +123,20 @@ class MuseumPlanGeneratorTest {
         return files;
     }
 
+    /**
+     * p3-rooms: the room files a plan must hold. The Receiving Room (the repeatable overflow room) is built only while
+     * an exhibit has no place of its own; with the Atelier switched off nothing is homeless, so it is not built.
+     */
+    private static List<MuseumPlanGenerator.RoomFile> wantedRoomFiles(MuseumPlanGenerator.Plan plan) {
+        List<MuseumPlanGenerator.RoomFile> wanted = new ArrayList<>();
+        for (MuseumPlanGenerator.RoomFile file : roomFiles()) {
+            if (!file.repeatable() || placed(plan, file)) {
+                wanted.add(file);
+            }
+        }
+        return wanted;
+    }
+
     /** A room file is in the plan under its own id, or (the overflow room) as numbered copies. */
     private static boolean placed(MuseumPlanGenerator.Plan plan, MuseumPlanGenerator.RoomFile file) {
         for (MuseumPlanGenerator.Room room : plan.rooms()) {
@@ -167,11 +181,11 @@ class MuseumPlanGeneratorTest {
         MuseumPlanGenerator.Generated made = shipped(MuseumPlanGenerator.readSpine(LOADER, new ArrayList<>()).shape(), -1);
         assertTrue(made.checked());
         MuseumPlanGenerator.Plan plan = made.plan();
-        List<MuseumPlanGenerator.RoomFile> files = roomFiles();
+        List<MuseumPlanGenerator.RoomFile> files = wantedRoomFiles(plan);
         for (MuseumPlanGenerator.RoomFile file : files) {
             assertTrue(placed(plan, file), "room file " + file.id() + " is not in the plan: " + plan.refusals());
         }
-        assertEquals(files.size(), made.roomFiles(), "the generator read the same room files");
+        assertEquals(roomFiles().size(), made.roomFiles(), "the generator read the same room files");
         for (String line : plan.refusals()) {
             assertFalse(line.contains("refused") || line.contains("left out, the museum holds at most") || line.contains("is not in the catalogue"), line);
         }
@@ -196,7 +210,7 @@ class MuseumPlanGeneratorTest {
         assertTrue(made.checked());
         MuseumPlanGenerator.Plan plan = made.plan();
         // One hall grows by a bay for every two rooms, so it takes every room file too.
-        assertEquals(roomFiles().size(), plan.rooms().size(), String.valueOf(plan.refusals()));
+        assertEquals(wantedRoomFiles(plan).size(), plan.rooms().size(), String.valueOf(plan.refusals()));
         for (MuseumPlanGenerator.Room room : plan.rooms()) {
             assertEquals(room.west() ? 0 : 2, room.rotation(), room.id() + " should stand as it was built, or half a turn round on the east side");
         }
@@ -211,7 +225,7 @@ class MuseumPlanGeneratorTest {
     void theHubHasThreeArmsWithBaysAtAQuarterTurnAndCanBeWalked() {
         MuseumPlanGenerator.Generated made = shipped("hub", -1);
         MuseumPlanGenerator.Plan plan = made.plan();
-        List<MuseumPlanGenerator.RoomFile> files = roomFiles();
+        List<MuseumPlanGenerator.RoomFile> files = wantedRoomFiles(plan);
         assertEquals(files.size(), plan.rooms().size(), String.valueOf(plan.refusals()));
         // Each room stands in the arm its file (or its wing) names.
         Map<String, MuseumWing> wingById = new HashMap<>();
@@ -518,7 +532,13 @@ class MuseumPlanGeneratorTest {
         for (MuseumWing wing : wings) {
             total += wing.exhibits().size();
         }
-        assertEquals(284, total, all);
+        // p3-rooms: the Atelier (wardrobe) is switched off by "disabled": true in its wing file; the Stillroom (alchemy)
+        // brings 30 and the Reading Room six more notes
+        assertTrue(wings.stream().noneMatch(w -> w.id().equals("wardrobe")), "the switched-off Atelier is not in the catalogue");
+        assertTrue(all.contains("Museum: wing wardrobe of wardrobe.json is switched off"), all);
+        assertEquals(30, wings.stream().filter(w -> w.id().equals("alchemy")).findFirst().orElseThrow().exhibits().size(), all);
+        assertEquals(12, wings.stream().filter(w -> w.id().equals("library")).findFirst().orElseThrow().exhibits().size(), all);
+        assertEquals(315, total, all);
         assertEquals(14, wings.size());
     }
 
@@ -565,10 +585,14 @@ class MuseumPlanGeneratorTest {
         for (String line : plan.refusals()) {
             assertFalse(line.contains("refused") || line.contains("dropped") || line.contains("left out"), line);
         }
+        // p3-rooms: the Stillroom joins and the Receiving Room is not built (nothing is homeless with the Atelier off):
+        // 192 mounts - 19 crates + 9 beds + 5 racks + 2 Reading Room shelves
         assertEquals(16, plan.rooms().size(), String.valueOf(plan.refusals()));
-        assertEquals(192, plan.mounts().size());
+        assertTrue(plan.rooms().stream().noneMatch(room -> room.id().startsWith("core_receiving_room")), String.valueOf(plan.rooms()));
+        assertNotNull(plan.room("core_stillroom"));
+        assertEquals(189, plan.mounts().size());
         long seated = plan.seats().stream().filter(seat -> seat.itemId() != null).count();
-        assertEquals(284, seated);
+        assertEquals(315, seated);
         assertEquals(List.of(), plan.inStorage());
     }
 

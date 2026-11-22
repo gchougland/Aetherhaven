@@ -254,7 +254,7 @@ class TestAllRealKinds(unittest.TestCase):
 
     def test_every_kind_round_trips_and_changes_one_line(self):
         files = sorted((REAL_MUSEUM / "Fixtures").glob("*.json"))
-        self.assertEqual(len(files), 46)
+        self.assertEqual(len(files), 47)
         for f in files:
             raw = f.read_bytes()
             data = json.loads(raw)

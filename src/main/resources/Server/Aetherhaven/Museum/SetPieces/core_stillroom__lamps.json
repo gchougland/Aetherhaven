@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "core_stillroom__lamps",
+  "room": "core_stillroom",
+  "wing": "alchemy",
+  "sticky": true,
+  "when": {
+    "wingFraction": [
+      0.25,
+      0.5,
+      1
+    ]
+  },
+  "writes": [
+    [
+      [
+        12,
+        6,
+        1,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        12,
+        6,
+        11,
+        "Deco_Lantern_Ceiling"
+      ]
+    ],
+    [
+      [
+        7,
+        6,
+        1,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        7,
+        6,
+        11,
+        "Deco_Lantern_Ceiling"
+      ]
+    ],
+    [
+      [
+        4,
+        6,
+        5,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        4,
+        6,
+        7,
+        "Deco_Lantern_Ceiling"
+      ]
+    ]
+  ]
+}

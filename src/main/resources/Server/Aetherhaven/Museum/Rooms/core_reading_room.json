@@ -27,7 +27,7 @@
       ],
       "kind": "series_shelf",
       "facing": "east",
-      "seats": 2
+      "seats": 1
     },
     {
       "mount": "enkindled_shelf",
@@ -45,6 +45,11 @@
       "itemId": "Lore_Note_Enkindled_Letter_Workshops"
     },
     {
+      "mount": "enkindled_shelf",
+      "seat": 4,
+      "itemId": "Lore_Note_Enkindled_Research_Gateways"
+    },
+    {
       "mount": "goblin_shelf",
       "seat": 0,
       "itemId": "Lore_Note_Goblin_Feastmaster_Menu",
@@ -55,12 +60,56 @@
       ],
       "kind": "series_shelf",
       "facing": "east",
-      "seats": 4
+      "seats": 2
     },
     {
       "mount": "goblin_shelf",
       "seat": 1,
       "itemId": "Lore_Note_Goblin_Why_Purple"
+    },
+    {
+      "mount": "goblin_shelf",
+      "seat": 2,
+      "itemId": "Lore_Note_Goblin_Poem"
+    },
+    {
+      "mount": "goblin_shelf",
+      "seat": 3,
+      "itemId": "Lore_Note_Died_Improperly"
+    },
+    {
+      "mount": "workshop_shelf",
+      "seat": 0,
+      "itemId": "Lore_Note_Goblin_Commission_Abandoned_Parts",
+      "cell": [
+        1,
+        3,
+        8
+      ],
+      "kind": "series_shelf",
+      "facing": "east",
+      "seats": 3
+    },
+    {
+      "mount": "workshop_shelf",
+      "seat": 1,
+      "itemId": "Lore_Note_Goblin_Musings_Too_Heavy"
+    },
+    {
+      "mount": "workshop_shelf",
+      "seat": 2,
+      "itemId": "Lore_Note_Goblin_Musings_Translocation"
+    },
+    {
+      "mount": "spare_shelf",
+      "cell": [
+        1,
+        3,
+        5
+      ],
+      "kind": "series_shelf",
+      "facing": "east",
+      "seats": 6
     },
     {
       "mount": "lectern_east",

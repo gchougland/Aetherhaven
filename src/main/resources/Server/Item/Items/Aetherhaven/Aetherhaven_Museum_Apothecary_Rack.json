@@ -1,0 +1,56 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Apothecary_Rack.name",
+    "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Apothecary_Rack.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Apothecary_Rack.png",
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Apothecary_Rack.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Museum/Apothecary_Rack.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Aetherhaven_Museum_Apothecary_Rack",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Unbreakable"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#4f2f20",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenMuseumDisplayUse"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_museum.display.hint"
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 16,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

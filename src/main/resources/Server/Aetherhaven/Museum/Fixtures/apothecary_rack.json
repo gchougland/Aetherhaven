@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "kind": "apothecary_rack",
+  "block": "Aetherhaven_Museum_Apothecary_Rack",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ]
+  ],
+  "show": "item",
+  "seats": [
+    {
+      "point": [
+        0.0,
+        0.8125,
+        -0.2188
+      ]
+    },
+    {
+      "point": [
+        0.5,
+        0.8125,
+        -0.2188
+      ]
+    },
+    {
+      "point": [
+        1.0,
+        0.8125,
+        -0.2188
+      ]
+    },
+    {
+      "point": [
+        0.0,
+        1.4375,
+        -0.3125
+      ]
+    },
+    {
+      "point": [
+        0.5,
+        1.4375,
+        -0.3125
+      ]
+    },
+    {
+      "point": [
+        1.0,
+        1.4375,
+        -0.3125
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 0,
+    "yaw": 0,
+    "roll": 0,
+    "scale": 0
+  },
+  "accepts": [
+    "Potion_*",
+    "Aetherhaven_Gaias_Draught",
+    "Aetherhaven_Growth_Serum",
+    "Aetherhaven_Purification_Powder"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Chime"
+}

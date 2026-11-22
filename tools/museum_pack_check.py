@@ -187,7 +187,8 @@ def read_core(path):
         if isinstance(data, dict) and data.get("id"):
             core["wings"][data["id"]] = data
             for exhibit in data.get("exhibits") or []:
-                if exhibit.get("pending"):
+                # a wing switched off with "disabled": true is left out whole by the server: it claims nothing
+                if exhibit.get("pending") or data.get("disabled") is True:
                     if exhibit.get("itemId"):
                         core["pending"].add(exhibit["itemId"])
                     continue

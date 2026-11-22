@@ -3,6 +3,8 @@
   "id": "wardrobe",
   "order": 130,
   "arm": "arms",
+  "disabled": true,
+  "disabledWhy": "Off for now (Gibson, 2026-11-21): no bolt can be obtained in 0.7.7 (four need the Loom, which has no survival recipe). Remove the disabled line to turn the Atelier back on; a town's record keeps every bolt already given.",
   "nameLangKey": "aetherhaven_museum.wing.wardrobe.name",
   "descriptionLangKey": "aetherhaven_museum.wing.wardrobe.description",
   "iconItemId": "Ingredient_Bolt_Silk",

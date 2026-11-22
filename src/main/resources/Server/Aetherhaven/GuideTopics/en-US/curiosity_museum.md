@@ -40,6 +40,7 @@ Three halls lead from the rotunda, each through a great archway with the emblems
 - **The Garden Court**. Every flower and mushroom grows in its own bed round a fountain, and fruit lies in trugs.
 - **Bestiary**. A hunter's lodge with hides laced on frames, feathers pinned in boxes and small finds under glass bell jars.
 - **Minerals and Gems**. A mine gallery. Each ore becomes part of the rock wall in its Seam Frame, crystals sit in split geodes and gems lie in the assayer's tray.
+- **The Stillroom**. The alchemist's health, stamina and energy plants grow tier by tier on a terraced herb bed, and every potion stands on an apothecary's rack beside the iron still.
 
 ## Arms rooms
 
