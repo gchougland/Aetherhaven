@@ -3,104 +3,108 @@
   "prefabPath": "Museum.prefab.json",
   "materials": [
     {
-      "itemId": "Rock_Marble_Brick_Smooth",
-      "count": 392
-    },
-    {
-      "itemId": "Rock_Sandstone_Red_Brick",
-      "count": 175
-    },
-    {
       "itemId": "Rock_Stone_Brick",
-      "count": 175
-    },
-    {
-      "itemId": "Rock_Marble_Brick",
-      "count": 150
-    },
-    {
-      "itemId": "Rock_Sandstone_Red_Brick_Decorative",
-      "count": 147
-    },
-    {
-      "itemId": "Rock_Sandstone_Red_Brick_Half",
-      "count": 108
+      "count": 394
     },
     {
       "itemId": "Rock_Stone_Cobble",
-      "count": 86
+      "count": 178
     },
     {
-      "itemId": "Rock_Marble_Brick_Smooth_Half",
-      "count": 68
+      "itemId": "Rock_Marble_Brick_Smooth",
+      "count": 173
     },
     {
-      "itemId": "Rock_Marble_Brick_Pillar_Middle",
-      "count": 64
+      "resourceTypeId": "Soils",
+      "count": 161
+    },
+    {
+      "itemId": "Rock_Peach_Brick",
+      "count": 153
+    },
+    {
+      "itemId": "Rock_Peach_Brick_Half",
+      "count": 142
+    },
+    {
+      "itemId": "Rock_Chalk_Brick",
+      "count": 132
     },
     {
       "itemId": "Wood_Darkwood_Planks",
-      "count": 62
+      "count": 118
     },
     {
       "itemId": "Rock_Marble_Brick_Stairs",
-      "count": 54
-    },
-    {
-      "itemId": "Rock_Sandstone_Red_Brick_Smooth",
-      "count": 54
+      "count": 114
     },
     {
       "itemId": "Rock_Stone_Brick_Mossy",
-      "count": 49
+      "count": 109
+    },
+    {
+      "itemId": "Rock_Chalk_Brick_Smooth",
+      "count": 92
+    },
+    {
+      "itemId": "Rock_Marble_Brick",
+      "count": 87
     },
     {
       "resourceTypeId": "Rock",
-      "count": 38
+      "count": 80
     },
     {
-      "itemId": "Rock_Marble_Brick_Pillar_Base",
-      "count": 36
+      "itemId": "Ingredient_Fibre",
+      "count": 70
     },
     {
       "itemId": "Furniture_Village_Window",
-      "count": 28
-    },
-    {
-      "itemId": "Rock_Marble_Brick_Decorative",
-      "count": 24
+      "count": 60
     },
     {
       "itemId": "Rock_Marble_Brick_Ornate",
-      "count": 22
+      "count": 36
     },
     {
-      "itemId": "Rock_Sandstone_Red_Brick_Roof_Shallow",
+      "itemId": "Rock_Peach_Cobble",
+      "count": 33
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Pillar_Base",
+      "count": 26
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Pillar_Middle",
+      "count": 25
+    },
+    {
+      "itemId": "Cloth_Block_Wool_White",
+      "count": 24
+    },
+    {
+      "itemId": "Rock_Peach_Cobble_Half",
       "count": 20
     },
     {
       "itemId": "Cloth_Block_Wool_Red",
-      "count": 8
-    },
-    {
-      "itemId": "Ingredient_Fibre",
-      "count": 8
+      "count": 6
     },
     {
       "itemId": "Deco_Lantern",
-      "count": 5
+      "count": 4
     },
     {
-      "itemId": "Wood_Blackwood_Planks",
-      "count": 5
+      "itemId": "Wood_Blackwood_Beam",
+      "count": 4
+    },
+    {
+      "itemId": "Furniture_Temple_Light_Statue",
+      "count": 2
     },
     {
       "itemId": "Wood_Hardwood_Planks",
-      "count": 4
-    },
-    {
-      "resourceTypeId": "Soils",
-      "count": 4
+      "count": 2
     },
     {
       "itemId": "Aetherhaven_Museum_Door",
@@ -108,6 +112,10 @@
     },
     {
       "itemId": "Furniture_Crude_Candle",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Temple_Light_Bench",
       "count": 1
     }
   ]

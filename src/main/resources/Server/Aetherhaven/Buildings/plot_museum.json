@@ -1,7 +1,7 @@
 {
   "id": "plot_museum",
   "displayName": "Museum",
-  "description": "A marble rotunda for Professor Quillfeather under a terracotta dome, with a temple porch and the grand door to the town's galleries.",
+  "description": "A broad marble museum under a terracotta roof, with a columned porch and the grand door to the town's galleries. Professor Quillfeather keeps his stand on the forecourt.",
   "touristDestination": true,
   "prefabPath": "Museum.prefab.json",
   "selfBuildGameDays": 1.0,
@@ -12,9 +12,9 @@
     0
   ],
   "managementBlockLocalPos": [
-    2,
-    1,
-    -1
+    4,
+    0,
+    1
   ],
   "rotationYaw": "None",
   "autonomyNavFloorYAboveMinY": 1.0,
@@ -24,11 +24,11 @@
   "materials": [
     {
       "resourceTypeId": "Wood_All",
-      "count": 125
+      "count": 235
     },
     {
       "resourceTypeId": "Rock",
-      "count": 1230
+      "count": 1330
     },
     {
       "itemId": "Aetherhaven_Museum_Door",
@@ -37,9 +37,9 @@
   ],
   "pois": [
     {
-      "localX": -3,
+      "localX": 7,
       "localY": 0,
-      "localZ": -1,
+      "localZ": 0,
       "tags": [
         "workActivity:leisure",
         "WORK"
@@ -48,7 +48,7 @@
       "blockTypeId": "Wood_Darkwood_Planks",
       "interactionKind": "WORK_SURFACE",
       "workResidentKind": "curator",
-      "interactionTargetYawDegrees": -90.0
+      "interactionTargetYawDegrees": 180.0
     }
   ],
   "styleId": "core",
@@ -59,13 +59,13 @@
   "frontFacing": "South",
   "boundsLocal": {
     "min": [
-      -9,
+      -14,
       -1,
       -18
     ],
     "max": [
-      8,
-      26,
+      13,
+      10,
       4
     ]
   }
