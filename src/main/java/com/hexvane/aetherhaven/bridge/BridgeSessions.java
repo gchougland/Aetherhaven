@@ -28,6 +28,16 @@ final class BridgeSessions {
          * and not a flag: if a world closes in the middle of a build, the player is not locked out for good.
          */
         private long buildingUntilMillis;
+        /** Deck blocks of the plan last shown, or -1 when no plan is shown. Read by the held-tool HUD. */
+        int plannedLength = -1;
+        /** What the plan last shown costs, in the player's language, or null. */
+        @Nullable
+        String plannedCost;
+        /** Why the plan last shown cannot be built, or null when nothing protected is in its way. */
+        @Nullable
+        com.hypixel.hytale.server.core.Message plannedBlocker;
+        /** Bumped on every change the HUD shows, so it only redraws when something changed. */
+        int revision;
 
         boolean isBuilding() {
             return System.currentTimeMillis() < buildingUntilMillis;
@@ -35,15 +45,25 @@ final class BridgeSessions {
 
         void startBuilding() {
             buildingUntilMillis = System.currentTimeMillis() + BUILD_LOCK_MILLIS;
+            revision++;
         }
 
         void stopBuilding() {
             buildingUntilMillis = 0L;
+            revision++;
         }
 
         void clearEnds() {
             first = null;
             second = null;
+            clearPlan();
+        }
+
+        void clearPlan() {
+            plannedLength = -1;
+            plannedCost = null;
+            plannedBlocker = null;
+            revision++;
         }
     }
 
@@ -57,6 +77,12 @@ final class BridgeSessions {
     @Nonnull
     static Session of(@Nonnull UUID player) {
         return SESSIONS.computeIfAbsent(player, ignored -> new Session());
+    }
+
+    /** The session of a player who has used the tool, or null. Never creates one. */
+    @Nullable
+    static Session peek(@Nonnull UUID player) {
+        return SESSIONS.get(player);
     }
 
     static void clearAll() {

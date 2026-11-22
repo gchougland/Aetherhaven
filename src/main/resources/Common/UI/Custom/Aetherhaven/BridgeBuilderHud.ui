@@ -1,0 +1,63 @@
+$C = "../Common.ui";
+
+// Shown while the Bridge Builder is held: how the tool works and what is planned.
+// The rows name actions, never keys: the game lists the player's own keys at the bottom right.
+
+Group #BridgeHudRoot {
+  LayoutMode: Top;
+  Anchor: (Top: 72, Left: 20, Width: 460);
+
+  $C.@DecoratedContainer {
+    Anchor: (Width: 460);
+
+    #Title {
+      Label #BridgeHudTitle {
+        Style: (...$C.@TitleStyle, HorizontalAlignment: Center);
+        Padding: (Horizontal: 12);
+        Text: "BRIDGE BUILDER";
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Left: 14, Right: 14, Top: 10, Bottom: 14);
+
+      Label #BridgeHelp {
+        Text: " ";
+        Style: (...$C.@DefaultLabelStyle, TextColor: #dce4ec, FontSize: 14, Wrap: true);
+        Anchor: (Bottom: 10);
+      }
+
+      Label #EndsLine {
+        Text: " ";
+        Style: (...$C.@DefaultLabelStyle, TextColor: #c8d0d8, FontSize: 15, Wrap: true);
+        Anchor: (Bottom: 6);
+      }
+      Label #SpanLine {
+        Text: " ";
+        Style: (...$C.@DefaultLabelStyle, TextColor: #c8d0d8, FontSize: 15, Wrap: true);
+        Anchor: (Bottom: 6);
+      }
+      Label #StyleLine {
+        Text: " ";
+        Style: (...$C.@DefaultLabelStyle, TextColor: #c8d0d8, FontSize: 15, Wrap: true);
+        Anchor: (Bottom: 6);
+      }
+      Label #CostLine {
+        Text: " ";
+        Style: (...$C.@DefaultLabelStyle, TextColor: #c8d0d8, FontSize: 15, Wrap: true);
+        Anchor: (Bottom: 6);
+      }
+      Label #WarnLine {
+        Text: " ";
+        Style: (...$C.@DefaultLabelStyle, TextColor: #e85c5c, FontSize: 14, Wrap: true);
+        Anchor: (Bottom: 6);
+      }
+
+      Group #BridgeRows {
+        LayoutMode: Top;
+        Anchor: (Top: 4);
+      }
+    }
+  }
+}

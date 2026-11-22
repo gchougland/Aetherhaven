@@ -6,11 +6,14 @@ import com.hexvane.aetherhaven.crafter.PatternBookPayment;
 import com.hexvane.aetherhaven.pathtool.PathDebugPreviewUtil;
 import com.hexvane.aetherhaven.plugin.CuriosityEvents;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
+import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
+import com.hexvane.aetherhaven.town.WallSegmentRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenLanguage;
 import com.hexvane.aetherhaven.warehouse.TownWarehouse;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
+import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.BlockMaterial;
@@ -22,12 +25,14 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
+import com.hypixel.hytale.server.core.modules.block.components.ItemContainerBlock;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.FluidSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.hypixel.hytale.server.core.util.FillerBlockUtil;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -54,7 +59,10 @@ final class BridgeBuildService {
 
     private BridgeBuildService() {}
 
-    /** The live world as the plan reads it. A cell whose chunk is not in memory counts as blocked. */
+    /**
+     * The live world as the plan reads it, to send posts down to the ground. A cell whose chunk is not in memory
+     * counts as ground. Whether the bridge may take a cell is a separate question: {@link #refusalAt}.
+     */
     @Nonnull
     static BridgePlan.Terrain terrain(@Nonnull World world) {
         return (x, y, z) -> open(world, x, y, z);
@@ -68,7 +76,134 @@ final class BridgeBuildService {
         if (type == null || type == BlockType.EMPTY) {
             return true;
         }
-        return BridgeObstacles.replaceable(type.getId(), type.getMaterial() == BlockMaterial.Solid);
+        return BridgeObstacles.passable(type.getId(), type.getMaterial() == BlockMaterial.Solid);
+    }
+
+    /** A cell of a plan that must not be built through, and why. */
+    record Blocker(@Nonnull BridgeObstacles.Refusal refusal, int x, int y, int z) {
+        @Nonnull
+        Message message() {
+            return Message.translation(LANG + BridgeObstacles.messageKey(refusal))
+                .param("x", Integer.toString(x))
+                .param("y", Integer.toString(y))
+                .param("z", Integer.toString(z));
+        }
+    }
+
+    /**
+     * Whether the bridge may take this cell. Terrain, plants, water and loose blocks are built through; see
+     * {@link BridgeObstacles} for what is refused. A cell of a block that fills several cells is judged by that
+     * block. With no town manager, plot footprints are not looked at.
+     */
+    @Nonnull
+    static BridgeObstacles.Refusal refusalAt(@Nonnull World world, @Nullable TownManager towns, int x, int y, int z) {
+        boolean insidePlot = towns != null && insidePlot(world, towns, x, y, z);
+        Vector3i main = mainCell(world, x, y, z);
+        BlockType type = ChunkSectionBlockUtil.blockType(world, main.x(), main.y(), main.z());
+        if (type == null) {
+            // Not a block this game knows: leave it alone.
+            return BridgeObstacles.refusal("Unknown", false, false, insidePlot);
+        }
+        if (type == BlockType.EMPTY) {
+            return BridgeObstacles.refusal(null, true, false, insidePlot);
+        }
+        return BridgeObstacles.refusal(
+            type.getId(), breakable(type), holdsItems(world, type, main.x(), main.y(), main.z()), insidePlot
+        );
+    }
+
+    /**
+     * Whether the game lets this block be removed at all. Only a solid block with no way to be gathered counts as
+     * unbreakable (bedrock, barriers). Soft wild things without one (roots, trash, a dead fish) and fluid blocks are
+     * terrain like any other.
+     */
+    static boolean breakable(@Nonnull BlockType type) {
+        String id = type.getId();
+        return type.getGathering() != null || type.getMaterial() != BlockMaterial.Solid || (id != null && id.startsWith("Fluid_"));
+    }
+
+    /** The first cell of the plan the bridge may not take, or null when it may take them all. */
+    @Nullable
+    static Blocker firstBlocker(@Nonnull World world, @Nullable TownManager towns, @Nonnull BridgePlan plan) {
+        for (BridgePlan.Cell cell : plan.cells()) {
+            if (!ChunkSectionBlockUtil.isChunkInMemory(world, cell.x(), cell.z())) {
+                continue;
+            }
+            BridgeObstacles.Refusal refusal = refusalAt(world, towns, cell.x(), cell.y(), cell.z());
+            if (refusal != BridgeObstacles.Refusal.NONE) {
+                return new Blocker(refusal, cell.x(), cell.y(), cell.z());
+            }
+        }
+        return null;
+    }
+
+    private static boolean insidePlot(@Nonnull World world, @Nonnull TownManager towns, int x, int y, int z) {
+        TownRecord town = towns.findTownContainingBlock(world.getName(), x, z);
+        if (town == null) {
+            return false;
+        }
+        for (PlotInstance plot : town.getPlotInstances()) {
+            if (plot.toFootprint().containsBlock(x, y, z)) {
+                return true;
+            }
+        }
+        for (WallSegmentRecord wall : town.getWallSegments()) {
+            if (wall.toFootprint().containsBlock(x, y, z)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** The cell a block that fills several cells is stored in; the cell itself for any other block. */
+    @Nonnull
+    private static Vector3i mainCell(@Nonnull World world, int x, int y, int z) {
+        int filler = ChunkSectionBlockUtil.filler(world, x, y, z);
+        if (filler == FillerBlockUtil.NO_FILLER) {
+            return new Vector3i(x, y, z);
+        }
+        return new Vector3i(
+            x - FillerBlockUtil.unpackX(filler), y - FillerBlockUtil.unpackY(filler), z - FillerBlockUtil.unpackZ(filler)
+        );
+    }
+
+    /** A chest, barrel or any block whose kind keeps an inventory, whether or not its inventory exists yet. */
+    private static boolean holdsItems(@Nonnull World world, @Nonnull BlockType type, int x, int y, int z) {
+        Holder<ChunkStore> template = type.getBlockEntity();
+        if (template != null && template.getComponent(ItemContainerBlock.getComponentType()) != null) {
+            return true;
+        }
+        Ref<ChunkStore> block = ChunkSectionBlockUtil.blockEntityRefAt(world, x, y, z);
+        return block != null && block.isValid()
+            && world.getChunkStore().getStore().getComponent(block, ItemContainerBlock.getComponentType()) != null;
+    }
+
+    /**
+     * Puts one bridge block in, taking the place of whatever was there unless it is protected. A block that fills
+     * several cells is taken out whole first, so no stray part of it is left behind.
+     *
+     * @return whether the block went in
+     */
+    static boolean placeCell(
+        @Nonnull World world, @Nullable TownManager towns, @Nonnull BridgePlan.Cell cell, @Nonnull String blockId
+    ) {
+        int x = cell.x();
+        int y = cell.y();
+        int z = cell.z();
+        // The world may have changed since the check: never take what has become protected meanwhile.
+        if (refusalAt(world, towns, x, y, z) != BridgeObstacles.Refusal.NONE) {
+            return false;
+        }
+        BlockType there = ChunkSectionBlockUtil.blockType(world, x, y, z);
+        if (there != null && there != BlockType.EMPTY) {
+            Vector3i main = mainCell(world, x, y, z);
+            ChunkSectionBlockUtil.setBlockEmpty(world, main.x(), main.y(), main.z(), PLACE_SETTINGS);
+        }
+        boolean placed = ChunkSectionBlockUtil.setBlockByKey(world, x, y, z, blockId, PLACE_SETTINGS);
+        if (placed && cell.part() != BridgePlan.Part.RAIL) {
+            clearFluid(world, x, y, z);
+        }
+        return placed;
     }
 
     static void markEnd(
@@ -108,6 +243,7 @@ final class BridgeBuildService {
         if (session.first == null || session.second != null) {
             session.first = end;
             session.second = null;
+            session.clearPlan();
             PathDebugPreviewUtil.clear(player);
             PathDebugPreviewUtil.drawPlannedBlock(player, end.x(), end.y(), end.z(), END_COLOR, world);
             player.sendMessage(Message.translation(LANG + "firstEnd"));
@@ -147,6 +283,14 @@ final class BridgeBuildService {
             return;
         }
         BridgePlan plan = BridgePlan.plan(a.x(), a.y(), a.z(), b.x(), b.y(), b.z(), terrain(world));
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        TownManager towns = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+        Blocker blocker = firstBlocker(world, towns, plan);
+        String cost = materials(player, plan.materials(style));
+        session.plannedLength = plan.length();
+        session.plannedCost = cost;
+        session.plannedBlocker = blocker == null ? null : blocker.message();
+        session.revision++;
         PathDebugPreviewUtil.clear(player);
         PathDebugPreviewUtil.drawPlannedBlock(player, a.x(), a.y(), a.z(), END_COLOR, world);
         PathDebugPreviewUtil.drawPlannedBlock(player, b.x(), b.y(), b.z(), END_COLOR, world);
@@ -165,8 +309,12 @@ final class BridgeBuildService {
         player.sendMessage(Message.translation(LANG + "planned")
             .param("length", Integer.toString(plan.length()))
             .param("style", name(player, style.nameLangKey(), style.id()))
-            .param("materials", materials(player, plan.materials(style))));
-        player.sendMessage(Message.translation(LANG + "plannedHint"));
+            .param("materials", cost));
+        if (blocker != null) {
+            player.sendMessage(blocker.message());
+        } else {
+            player.sendMessage(Message.translation(LANG + "plannedHint"));
+        }
     }
 
     static void cancel(@Nonnull PlayerRef player) {
@@ -193,6 +341,7 @@ final class BridgeBuildService {
             return;
         }
         session.styleIndex = Math.floorMod(session.styleIndex + 1, count);
+        session.revision++;
         BridgeStyle style = BridgeStyleCatalog.get().at(session.styleIndex);
         if (style == null) {
             return;
@@ -234,11 +383,9 @@ final class BridgeBuildService {
                 player.sendMessage(Message.translation(LANG + "tooFar"));
                 return;
             }
-            if (!open(world, cell.x(), cell.y(), cell.z())) {
-                player.sendMessage(Message.translation(LANG + "blocked")
-                    .param("x", Integer.toString(cell.x()))
-                    .param("y", Integer.toString(cell.y()))
-                    .param("z", Integer.toString(cell.z())));
+            BridgeObstacles.Refusal refusal = refusalAt(world, towns, cell.x(), cell.y(), cell.z());
+            if (refusal != BridgeObstacles.Refusal.NONE) {
+                player.sendMessage(new Blocker(refusal, cell.x(), cell.y(), cell.z()).message());
                 return;
             }
             // Inside a town a bridge needs what a wall needs: a member with the right to place plots. In the wild
@@ -286,13 +433,14 @@ final class BridgeBuildService {
             }
         }
         session.startBuilding();
-        Job job = new Job(world, ref, player, session, plan, style, bridgeTown == null ? null : bridgeTown.getTownId(), !free);
+        Job job = new Job(world, towns, ref, player, session, plan, style, bridgeTown == null ? null : bridgeTown.getTownId(), !free);
         placeBatch(job, 0);
     }
 
     /** One bridge being placed. {@code skipped} collects blocks that could not go in after all, by item id. */
     private record Job(
         @Nonnull World world,
+        @Nonnull TownManager towns,
         @Nonnull Ref<EntityStore> ref,
         @Nonnull PlayerRef player,
         @Nonnull BridgeSessions.Session session,
@@ -303,10 +451,10 @@ final class BridgeBuildService {
         @Nonnull Map<String, Integer> skipped
     ) {
         Job(
-            World world, Ref<EntityStore> ref, PlayerRef player, BridgeSessions.Session session, BridgePlan plan,
-            BridgeStyle style, UUID townId, boolean charged
+            World world, TownManager towns, Ref<EntityStore> ref, PlayerRef player, BridgeSessions.Session session,
+            BridgePlan plan, BridgeStyle style, UUID townId, boolean charged
         ) {
-            this(world, ref, player, session, plan, style, townId, charged, new LinkedHashMap<>());
+            this(world, towns, ref, player, session, plan, style, townId, charged, new LinkedHashMap<>());
         }
     }
 
@@ -319,13 +467,8 @@ final class BridgeBuildService {
             for (int i = from; i < to; i++) {
                 BridgePlan.Cell cell = cells.get(i);
                 String blockId = job.style().blockId(cell.part());
-                // The world may have changed since the check: never overwrite what was put there meanwhile.
-                boolean placed = open(job.world(), cell.x(), cell.y(), cell.z())
-                    && ChunkSectionBlockUtil.setBlockByKey(job.world(), cell.x(), cell.y(), cell.z(), blockId, PLACE_SETTINGS);
-                if (!placed) {
+                if (!placeCell(job.world(), job.towns(), cell, blockId)) {
                     job.skipped().merge(blockId, 1, Integer::sum);
-                } else if (cell.part() != BridgePlan.Part.RAIL) {
-                    clearFluid(job.world(), cell.x(), cell.y(), cell.z());
                 }
             }
         } catch (RuntimeException e) {
@@ -352,15 +495,19 @@ final class BridgeBuildService {
         fluids.setFluid(x, y, z, 0, (byte) 0);
     }
 
+    /** Fences and walls join their neighbours when the cells around them are updated. */
+    static void joinRails(@Nonnull World world, @Nonnull BridgePlan plan) {
+        for (BridgePlan.Cell cell : plan.cells()) {
+            if (cell.part() == BridgePlan.Part.RAIL) {
+                ChunkSectionBlockUtil.performBlockUpdate(world, cell.x(), cell.y(), cell.z(), false);
+            }
+        }
+    }
+
     private static void finish(@Nonnull Job job) {
         job.session().stopBuilding();
         job.session().clearEnds();
-        // Fences and walls join their neighbours when the cells around them are updated.
-        for (BridgePlan.Cell cell : job.plan().cells()) {
-            if (cell.part() == BridgePlan.Part.RAIL) {
-                ChunkSectionBlockUtil.performBlockUpdate(job.world(), cell.x(), cell.y(), cell.z(), false);
-            }
-        }
+        joinRails(job.world(), job.plan());
         if (job.charged() && !job.skipped().isEmpty() && job.ref().isValid()) {
             Store<EntityStore> store = job.ref().getStore();
             Player playerEntity = store.getComponent(job.ref(), Player.getComponentType());

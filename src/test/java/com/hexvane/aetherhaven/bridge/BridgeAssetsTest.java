@@ -98,6 +98,20 @@ class BridgeAssetsTest {
             count++;
         }
         assertTrue(count >= 15, "found only " + count + " messages");
+        for (BridgeObstacles.Refusal refusal : BridgeObstacles.Refusal.values()) {
+            String key = "msg." + BridgeObstacles.messageKey(refusal);
+            assertNotNull(lang.get(key), "aetherhaven_bridge." + key + " has no text");
+        }
+        String hud = Files.readString(
+            Path.of("src/main/java/com/hexvane/aetherhaven/bridge/BridgeBuilderHud.java"), StandardCharsets.UTF_8);
+        var hudLines = java.util.regex.Pattern.compile("LANG \\+ \"([A-Za-z]+)\"").matcher(hud);
+        while (hudLines.find()) {
+            assertNotNull(lang.get("hud." + hudLines.group(1)), "aetherhaven_bridge.hud." + hudLines.group(1) + " has no text");
+        }
+        for (String row : List.of("primary", "ability1", "use", "secondary")) {
+            assertNotNull(lang.get("hud.row." + row), "aetherhaven_bridge.hud.row." + row + " has no text");
+        }
+        assertTrue(Files.exists(RES.resolve("Common/UI/Custom/" + BridgeBuilderHud.DOCUMENT)), "the HUD document is missing");
         assertNotNull(lang.get("msg.cancelled"));
         assertNotNull(lang.get("msg.nothingMarked"));
         assertNotNull(lang.get("items.Aetherhaven_Bridge_Builder.name"));

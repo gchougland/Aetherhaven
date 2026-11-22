@@ -12,7 +12,7 @@ The Bridge Builder raises a whole bridge between two banks in one go. It works i
 
 Craft the Bridge Builder at the Town Planning Desk, under Tools. It costs 5 sticks and 10 wood of any kind.
 
-While you hold it, the game lists your own keys for its four actions at the bottom right of the screen: Mark end, Cancel, Build and Next style.
+While you hold it, a panel at the top left lists the steps and shows what you have marked, how long the bridge will be, its style and its cost. The game lists your own keys for the four actions at the bottom right of the screen: Mark end, Cancel, Build and Next style.
 
 ## Building a bridge
 
@@ -33,7 +33,7 @@ The bridge fills the gap between the two blocks you marked, level with them. It 
 - The two ends must be straight across from each other, along one line of blocks.
 - The gap must be 3 to 48 blocks.
 - One bank may be at most 3 blocks higher than the other.
-- A bridge only takes the place of air, water and wild plants. If anything else is in the way, nothing is built and you are told where the problem is.
+- A bridge builds straight through ground, stone, plants, logs, water and anything loose in its way. It never builds over a town block (a charter, a plot sign and the like), a building plot or town wall, a chest or other block holding items, or a block that cannot be broken. If one of those is in the way, nothing is built and you are told where it is.
 - Inside a town you need the right to place plots there. In the wild anyone may build.
 
 ## Styles

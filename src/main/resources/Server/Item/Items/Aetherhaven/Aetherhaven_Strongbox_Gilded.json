@@ -3,7 +3,7 @@
     "Name": "aetherhaven_lockpick.items.Aetherhaven_Strongbox_Gilded.name",
     "Description": "aetherhaven_lockpick.items.Aetherhaven_Strongbox_Gilded.description"
   },
-  "Icon": "Icons/ItemsGenerated/Furniture_Dungeon_Chest_Epic.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Strongbox_Gilded.png",
   "PlayerAnimationsId": "Block",
   "MaxStack": 16,
   "Quality": "Rare",
@@ -19,15 +19,15 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Dungeons/Chest_Epic_Small.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Strongbox/Strongbox_Gilded.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Dungeons/Chest_Epic_Small_Texture.png",
+        "Texture": "Blocks/Aetherhaven/Strongbox/Strongbox_Gilded.png",
         "Weight": 1
       }
     ],
     "Group": "Wood",
-    "HitboxType": "Full",
+    "HitboxType": "Aetherhaven_Strongbox_Gilded",
     "Gathering": {
       "Breaking": {
         "GatherType": "Woods"

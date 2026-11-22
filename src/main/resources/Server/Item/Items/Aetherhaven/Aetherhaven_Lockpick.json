@@ -3,9 +3,9 @@
     "Name": "aetherhaven_lockpick.items.Aetherhaven_Lockpick.name",
     "Description": "aetherhaven_lockpick.items.Aetherhaven_Lockpick.description"
   },
-  "Model": "Items/Events/Coffer_Key.blockymodel",
-  "Texture": "Items/Events/Coffer_Key_Texture.png",
-  "Icon": "Icons/ItemsGenerated/Coffer_Key.png",
+  "Model": "Items/Aetherhaven/Lockpick/Lockpick.blockymodel",
+  "Texture": "Items/Aetherhaven/Lockpick/Lockpick.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Lockpick.png",
   "PlayerAnimationsId": "Item",
   "MaxStack": 100,
   "Quality": "Common",

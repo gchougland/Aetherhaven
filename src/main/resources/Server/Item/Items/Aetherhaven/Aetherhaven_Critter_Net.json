@@ -29,7 +29,7 @@
     "Items.Tools",
     "Aetherhaven.All"
   ],
-  "Icon": "Icons/ItemsGenerated/Tool_Hoe_Crude.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Critter_Net.png",
   "IconProperties": {
     "Scale": 0.45,
     "Translation": [
@@ -43,8 +43,8 @@
     ]
   },
   "Quality": "Uncommon",
-  "Model": "Items/Tools/Hoe/Crude.blockymodel",
-  "Texture": "Items/Tools/Hoe/Crude_Texture.png",
+  "Model": "Items/Aetherhaven/Critter_Net/Critter_Net.blockymodel",
+  "Texture": "Items/Aetherhaven/Critter_Net/Critter_Net.png",
   "PlayerAnimationsId": "Hoe",
   "MaxStack": 1,
   "Set": "Aetherhaven",

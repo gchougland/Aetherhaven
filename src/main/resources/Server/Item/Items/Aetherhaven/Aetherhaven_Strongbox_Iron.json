@@ -3,7 +3,7 @@
     "Name": "aetherhaven_lockpick.items.Aetherhaven_Strongbox_Iron.name",
     "Description": "aetherhaven_lockpick.items.Aetherhaven_Strongbox_Iron.description"
   },
-  "Icon": "Icons/ItemsGenerated/Furniture_Village_Chest_Small.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Strongbox_Iron.png",
   "PlayerAnimationsId": "Block",
   "MaxStack": 16,
   "Quality": "Uncommon",
@@ -19,15 +19,15 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Decorative_Sets/Village/Chest_Small.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Strongbox/Strongbox_Iron.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Decorative_Sets/Village/Chest_Small_Texture.png",
+        "Texture": "Blocks/Aetherhaven/Strongbox/Strongbox_Iron.png",
         "Weight": 1
       }
     ],
     "Group": "Wood",
-    "HitboxType": "Full",
+    "HitboxType": "Aetherhaven_Strongbox_Iron",
     "Gathering": {
       "Breaking": {
         "GatherType": "Woods"

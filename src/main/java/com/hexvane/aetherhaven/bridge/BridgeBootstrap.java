@@ -23,8 +23,10 @@ public final class BridgeBootstrap {
     public static void register(@Nonnull AetherhavenPlugin core, @Nonnull JavaPlugin host) {
         core.getCodecRegistry(Interaction.CODEC)
             .register(INTERACTION_ID, BridgeBuilderInteraction.class, BridgeBuilderInteraction.CODEC);
+        host.getEntityStoreRegistry().registerSystem(new BridgeHudSystem());
         AetherhavenTestCommand.addFeatureCheck(new BridgeTestCommand());
         AetherhavenFeatureBootstrap.registerShutdownHook(BridgeSessions::clearAll);
+        AetherhavenFeatureBootstrap.registerShutdownHook(BridgeHudSystem::forgetAll);
     }
 
     /** This feature's game-time listener, or null when it needs none. */

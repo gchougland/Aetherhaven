@@ -162,15 +162,41 @@ class BridgePlanTest {
     }
 
     @Test
-    void onlyAirAndSoftWildPlantsMakeWayForABridge() {
-        assertTrue(BridgeObstacles.replaceable(null, false));
-        assertTrue(BridgeObstacles.replaceable("Empty", false));
-        assertTrue(BridgeObstacles.replaceable("Plant_Grass_Lush_Short", false));
-        assertTrue(BridgeObstacles.replaceable("Plant_Flower_Common_Red", false));
-        assertFalse(BridgeObstacles.replaceable("Plant_Crop_Wheat_Block", false));
-        assertFalse(BridgeObstacles.replaceable("Plant_Sapling_Oak", false));
-        assertFalse(BridgeObstacles.replaceable("Soil_Grass", true));
-        assertFalse(BridgeObstacles.replaceable("Plant_Cactus_1", true));
-        assertFalse(BridgeObstacles.replaceable("Furniture_Crude_Torch", false));
+    void postsGoDownThroughAirWaterAndWildPlantsAndStopOnTheGround() {
+        assertTrue(BridgeObstacles.passable(null, false));
+        assertTrue(BridgeObstacles.passable("Empty", false));
+        assertTrue(BridgeObstacles.passable("Plant_Grass_Lush_Short", false));
+        assertTrue(BridgeObstacles.passable("Plant_Flower_Common_Red", false));
+        assertFalse(BridgeObstacles.passable("Plant_Crop_Wheat_Block", false));
+        assertFalse(BridgeObstacles.passable("Plant_Sapling_Oak", false));
+        assertFalse(BridgeObstacles.passable("Soil_Grass", true));
+        assertFalse(BridgeObstacles.passable("Plant_Cactus_1", true));
+        assertFalse(BridgeObstacles.passable("Furniture_Crude_Torch", false));
+    }
+
+    @Test
+    void theBridgeBuildsThroughTerrainPlantsAndLooseBlocks() {
+        for (String id : new String[] {null, "Empty", "Soil_Grass", "Rock_Stone", "Soil_Sand", "Wood_Oak_Trunk",
+            "Plant_Leaves_Oak", "Plant_Grass_Lush_Short", "Plant_Crop_Wheat_Block", "Plant_Sapling_Oak",
+            "Plant_Cactus_1", "Furniture_Crude_Torch"}) {
+            assertEquals(BridgeObstacles.Refusal.NONE, BridgeObstacles.refusal(id, true, false, false), String.valueOf(id));
+        }
+    }
+
+    @Test
+    void onlyTownBlocksPlotsInventoriesAndUnbreakableBlocksStopIt() {
+        assertEquals(BridgeObstacles.Refusal.TOWN_BLOCK, BridgeObstacles.refusal("Aetherhaven_Charter", true, false, false));
+        assertEquals(BridgeObstacles.Refusal.TOWN_BLOCK, BridgeObstacles.refusal("Aetherhaven_Management_Block", true, true, false));
+        assertEquals(BridgeObstacles.Refusal.HOLDS_ITEMS, BridgeObstacles.refusal("Furniture_Crude_Chest_Small", true, true, false));
+        assertEquals(BridgeObstacles.Refusal.UNBREAKABLE, BridgeObstacles.refusal("Rock_Bedrock", false, false, false));
+        // A dig spot is put in the wild by the world itself and has no way to be gathered: still terrain.
+        assertEquals(BridgeObstacles.Refusal.NONE, BridgeObstacles.refusal("Aetherhaven_Dig_Spot", false, false, false));
+        assertEquals(BridgeObstacles.Refusal.PLOT, BridgeObstacles.refusal(null, true, false, true));
+        assertEquals(BridgeObstacles.Refusal.PLOT, BridgeObstacles.refusal("Soil_Grass", true, false, true));
+        for (BridgeObstacles.Refusal refusal : BridgeObstacles.Refusal.values()) {
+            if (refusal != BridgeObstacles.Refusal.NONE) {
+                assertTrue(BridgeObstacles.messageKey(refusal).startsWith("blocked"), refusal.name());
+            }
+        }
     }
 }
