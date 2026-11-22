@@ -1,7 +1,7 @@
 {
   "id": "plot_museum",
   "displayName": "Museum",
-  "description": "A small domed marble museum for Professor Quillfeather, with the grand door to the town's galleries.",
+  "description": "A marble rotunda for Professor Quillfeather under a terracotta dome, with a temple porch and the grand door to the town's galleries.",
   "touristDestination": true,
   "prefabPath": "Museum.prefab.json",
   "selfBuildGameDays": 1.0,
@@ -12,9 +12,9 @@
     0
   ],
   "managementBlockLocalPos": [
-    -4,
+    2,
     1,
-    -3
+    -1
   ],
   "rotationYaw": "None",
   "autonomyNavFloorYAboveMinY": 1.0,
@@ -24,11 +24,11 @@
   "materials": [
     {
       "resourceTypeId": "Wood_All",
-      "count": 95
+      "count": 125
     },
     {
       "resourceTypeId": "Rock",
-      "count": 890
+      "count": 1230
     },
     {
       "itemId": "Aetherhaven_Museum_Door",
@@ -37,7 +37,7 @@
   ],
   "pois": [
     {
-      "localX": -4,
+      "localX": -3,
       "localY": 0,
       "localZ": -1,
       "tags": [
@@ -59,13 +59,13 @@
   "frontFacing": "South",
   "boundsLocal": {
     "min": [
-      -7,
+      -9,
       -1,
-      -16
+      -18
     ],
     "max": [
-      6,
-      15,
+      8,
+      26,
       4
     ]
   }
