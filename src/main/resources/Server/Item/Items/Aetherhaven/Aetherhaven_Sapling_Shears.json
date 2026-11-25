@@ -8,9 +8,9 @@
   "Set": "Aetherhaven",
   "Quality": "Uncommon",
   "ItemLevel": 16,
-  "Icon": "Icons/ItemsGenerated/Tool_Shears_Basic.png",
-  "Model": "Items/Tools/Shears/Basic.blockymodel",
-  "Texture": "Items/Tools/Shears/Basic_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Sapling_Shears.png",
+  "Model": "Items/Aetherhaven/Sapling_Shears/Sapling_Shears.blockymodel",
+  "Texture": "Items/Aetherhaven/Sapling_Shears/Sapling_Shears.png",
   "MaxStack": 1,
   "MaxDurability": 250,
   "Recipe": {

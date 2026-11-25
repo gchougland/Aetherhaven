@@ -29,7 +29,7 @@
       }
     ]
   },
-  "Icon": "Icons/ItemsGenerated/Furniture_Lumberjack_Sign.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Project_Board.png",
   "Categories": [
     "Furniture.Benches",
     "Aetherhaven.All"
@@ -39,15 +39,16 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Decorative_Sets/Lumberjack/Sign.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Boards/Project_Board.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Decorative_Sets/Lumberjack/Sign_Texture.png",
+        "Texture": "Blocks/Aetherhaven/Boards/Project_Board.png",
         "Weight": 1
       }
     ],
     "Group": "Wood",
-    "HitboxType": "Sign_Tall",
+    "HitboxType": "Aetherhaven_Project_Board",
+    "InteractionHitboxType": "Aetherhaven_Project_Board",
     "Gathering": {
       "Breaking": {
         "GatherType": "Woods"

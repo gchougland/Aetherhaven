@@ -3,7 +3,7 @@
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Dig_Spot.name",
     "Description": "aetherhaven_archaeology.items.Aetherhaven_Dig_Spot.description"
   },
-  "Icon": "Icons/ItemsGenerated/Rubble_Sandstone_Red_Medium.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Dig_Spot.png",
   "IconProperties": {
     "Scale": 0.58823,
     "Rotation": [
@@ -26,15 +26,16 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Stone/Rubble_Medium.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Dig_Spot/Dig_Spot.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "BlockTextures/Soil_Dirt.png",
+        "Texture": "Blocks/Aetherhaven/Dig_Spot/Dig_Spot.png",
         "Weight": 1
       }
     ],
     "Group": "Soil",
-    "HitboxType": "Rubble",
+    "HitboxType": "Aetherhaven_Dig_Spot",
+    "InteractionHitboxType": "Aetherhaven_Dig_Spot",
     "Flags": {},
     "RandomRotation": "YawStep1",
     "BlockParticleSetId": "Dirt",
