@@ -366,6 +366,7 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
                     if (entry != null && !entry.isRead()) {
                         entry.setRead(true);
                         tm.updateTown(town);
+                        com.hexvane.aetherhaven.post.MailboxFlags.syncNear(store.getExternalData().getWorld());
                     }
                 }
                 case "TakeAll" -> {
@@ -393,6 +394,7 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
                             entry.setClaimed(true);
                             entry.setRead(true);
                             MuseumSaves.townNow(tm, town);
+                            com.hexvane.aetherhaven.post.MailboxFlags.syncNear(store.getExternalData().getWorld());
                         }
                     }
                 }

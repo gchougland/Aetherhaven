@@ -41,9 +41,10 @@ import javax.annotation.Nullable;
 import org.joml.Vector3i;
 
 /**
- * The mailbox in the world shows its owner's post (design B.2): the red flag goes up for an unread player letter, and a
- * parcel sits on the shelf while goods wait to be taken. A mailbox with no owner raises its flag when any member of its
- * town has player post. The truth lives in the ledger and the post store; the block state is only a picture of it.
+ * The mailbox in the world shows its owner's post (design B.2): the red flag goes up for an unread letter, from a player
+ * or a villager, and a parcel sits on the shelf while goods wait to be taken (a player parcel or a villager gift). A
+ * mailbox with no owner follows the same rule for anyone in its town ({@link #stateFor}). The truth lives in the ledger,
+ * the post store and the town's villager mail; the block state is only a picture of it.
  *
  * <p>Every 5 seconds, on each world's thread, only mailboxes in loaded chunks within {@link #NEAR} blocks of a player are
  * looked at ({@link Tracker} knows where the loaded ones are), so no chunk is ever loaded for a flag. Pages call
@@ -59,7 +60,7 @@ public final class MailboxFlags {
 
     /** Loaded mailboxes per world name, as packed positions. */
     private static final Map<String, Set<Long>> LOADED = new ConcurrentHashMap<>();
-    /** Whether player mail is switched on ({@code PlayerMailEnabled}); off lowers every flag. */
+    /** Whether player mail is switched on ({@code PlayerMailEnabled}); off, only villager letters move the flag. */
     @Nonnull
     private static volatile BooleanSupplier enabled = () -> true;
 
@@ -74,37 +75,86 @@ public final class MailboxFlags {
         plugin.getEntityStoreRegistry().registerSystem(new Place());
     }
 
-    /** The state a mailbox should show: Parcel, Mail, or the plain mailbox. */
+    /**
+     * What waits for one player (or, combined with {@link #or}, for anyone in a town): unread player letters, player
+     * parcels to take, unread villager letters, and villager letters whose gifts are not taken yet.
+     */
+    public record Waiting(boolean unreadLetter, boolean parcel, boolean unreadVillager, boolean villagerGift) {
+        public static final Waiting NONE = new Waiting(false, false, false, false);
+
+        @Nonnull
+        public Waiting or(@Nonnull Waiting other) {
+            return new Waiting(unreadLetter || other.unreadLetter, parcel || other.parcel,
+                unreadVillager || other.unreadVillager, villagerGift || other.villagerGift);
+        }
+
+        public boolean any() {
+            return unreadLetter || parcel || unreadVillager || villagerGift;
+        }
+    }
+
+    /** The villager letters a player has waiting, for a mailbox at x, z. Supplied by the villager mail feature. */
+    @FunctionalInterface
+    public interface VillagerPost {
+        @Nonnull
+        Waiting waiting(@Nonnull World world, int x, int z, @Nonnull UUID player);
+    }
+
     @Nonnull
-    public static String wantedState(@Nullable UUID owner, @Nonnull List<UUID> townMembers, @Nullable PostService post, boolean on) {
-        if (!on || post == null) {
-            return StateData.NULL_STATE_ID;
+    private static volatile VillagerPost villagers = (world, x, z, player) -> Waiting.NONE;
+
+    /** Called from the villager mail feature's setup, so villager letters raise the flag too. */
+    public static void setVillagerPost(@Nonnull VillagerPost source) {
+        villagers = source;
+    }
+
+    /**
+     * The flag rule: Parcel while anything can be taken (a player parcel or a villager gift), else Mail while any letter
+     * is unread, else the plain mailbox with its flag down.
+     */
+    @Nonnull
+    public static String stateFor(@Nonnull Waiting w) {
+        if (w.parcel() || w.villagerGift()) {
+            return MailboxOwner.STATE_PARCEL;
         }
-        if (owner != null) {
-            if (post.parcelFor(owner)) {
-                return MailboxOwner.STATE_PARCEL;
-            }
-            return post.flagFor(owner) ? MailboxOwner.STATE_MAIL : StateData.NULL_STATE_ID;
-        }
-        for (UUID member : townMembers) {
-            if (post.flagFor(member)) {
-                return MailboxOwner.STATE_MAIL;
-            }
+        if (w.unreadLetter() || w.unreadVillager()) {
+            return MailboxOwner.STATE_MAIL;
         }
         return StateData.NULL_STATE_ID;
     }
 
-    /** True when someone in the town of a shared mailbox has player post (the page's "someone has post" line). */
-    public static boolean someoneHasPost(@Nonnull List<UUID> townMembers, @Nullable PostService post) {
-        if (post == null) {
-            return false;
+    /** Everything waiting for one player at the mailbox at x, z. Player post counts only while player mail is on. */
+    @Nonnull
+    public static Waiting waitingFor(@Nonnull World world, int x, int z, @Nonnull UUID player, @Nullable PostService post, boolean on) {
+        Waiting mine = on && post != null
+            ? new Waiting(post.hasUnread(player), post.parcelFor(player), false, false) : Waiting.NONE;
+        Waiting villager;
+        try {
+            villager = villagers.waiting(world, x, z, player);
+        } catch (RuntimeException e) {
+            LOG.atWarning().withCause(e).log("Post: villager letters for %s could not be read", player);
+            villager = Waiting.NONE;
         }
+        return mine.or(new Waiting(false, false, villager.unreadVillager(), villager.villagerGift()));
+    }
+
+    /** What waits at a mailbox: its owner's post, or for a shared one, anyone's in its town. */
+    @Nonnull
+    public static Waiting waitingAt(@Nonnull World world, int x, int z, @Nullable UUID owner, @Nonnull List<UUID> townMembers,
+        @Nullable PostService post, boolean on) {
+        if (owner != null) {
+            return waitingFor(world, x, z, owner, post, on);
+        }
+        Waiting all = Waiting.NONE;
         for (UUID member : townMembers) {
-            if (post.flagFor(member)) {
-                return true;
-            }
+            all = all.or(waitingFor(world, x, z, member, post, on));
         }
-        return false;
+        return all;
+    }
+
+    /** True when someone in the town of a shared mailbox has post waiting (the page's "someone has post" line). */
+    public static boolean someoneHasPost(@Nonnull World world, int x, int z, @Nonnull List<UUID> townMembers, @Nullable PostService post, boolean on) {
+        return waitingAt(world, x, z, null, townMembers, post, on).any();
     }
 
     /** Owner and members of the town whose claim holds this block, or an empty list. */
@@ -174,6 +224,18 @@ public final class MailboxFlags {
         }
     }
 
+    /** {@link #syncNear} as a later task on the world's thread: safe from a tick, a listener or another thread. */
+    public static void syncNearSoon(@Nullable World world) {
+        if (world == null || !world.isAlive()) {
+            return;
+        }
+        try {
+            world.execute(() -> syncNear(world));
+        } catch (RuntimeException refused) {
+            LOG.atInfo().log("Post: world %s refused a flag update", world.getName());
+        }
+    }
+
     /** Switches one mailbox to what its owner's post says. Returns the state it now shows, or null. World thread. */
     @Nullable
     public static String sync(@Nonnull World world, int x, int y, int z, @Nullable PostService post, boolean on) {
@@ -187,7 +249,7 @@ public final class MailboxFlags {
         MailboxOwner component = MailboxOwner.at(world, x, y, z);
         UUID owner = component == null ? null : component.owner();
         List<UUID> members = owner == null ? townMembersAt(world, x, z) : List.of();
-        String wanted = wantedState(owner, members, post, on);
+        String wanted = stateFor(waitingAt(world, x, z, owner, members, post, on));
         BlockType target = current.getBlockForState(wanted);
         if (target == null) {
             return null;

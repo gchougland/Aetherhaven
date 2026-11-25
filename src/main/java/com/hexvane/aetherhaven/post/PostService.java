@@ -323,6 +323,11 @@ public final class PostService {
         return store.hasUnread(player, ledger) || store.hasParcelFor(player, ledger);
     }
 
+    /** True when the player has an unread player letter. */
+    public boolean hasUnread(@Nonnull UUID player) {
+        return store.hasUnread(player, ledger);
+    }
+
     /** True when a parcel waits for the player. */
     public boolean parcelFor(@Nonnull UUID player) {
         return store.hasParcelFor(player, ledger);

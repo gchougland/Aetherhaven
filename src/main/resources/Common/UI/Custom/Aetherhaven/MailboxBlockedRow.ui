@@ -1,0 +1,12 @@
+$C = "../Common.ui";
+$B = "BoardsTheme.ui";
+// One blocked player on the Write tab: their seal, their name, and Unblock.
+Group { Anchor: (Height: 46, Bottom: 4); Background: $B.@Paper; LayoutMode: Left; Padding: (Left: 6, Right: 6, Top: 4, Bottom: 4);
+ Group { Anchor: (Width: 38, Height: 38, Right: 8); Background: $B.@Slot;
+  AssetImage #BlockedFace { Anchor: (Left: 3, Top: 3, Width: 32, Height: 32); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+ }
+ Label #BlockedName { FlexWeight: 1; Style: (...$B.@InkBold, FontSize: 13, VerticalAlignment: Center); }
+ Button #BlockedUnblock { Anchor: (Width: 100); Style: $B.@ButtonStyle;
+  Label #BlockedUnblockText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: (...$B.@ButtonLabel, FontSize: 11); }
+ }
+}

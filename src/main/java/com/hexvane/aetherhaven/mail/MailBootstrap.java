@@ -81,6 +81,8 @@ public final class MailBootstrap {
         AetherhavenTestCommand.addFeatureCheck(new MailTestCheck());
         AetherhavenTestCommand.addFeatureCheck(new MailOpenCommand());
         com.hexvane.aetherhaven.post.PlayerMailBootstrap.register(core);
+        VillagerMailFlags.register();
+        AetherhavenTestCommand.addFeatureCheck(new MailFlagCheck());
         AetherhavenTestCommand.addFeatureCheck(new MailPostOpenCommand());
     }
 

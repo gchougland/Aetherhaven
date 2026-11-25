@@ -42,6 +42,7 @@ import javax.annotation.Nullable;
 final class PlayerPostView {
     static final String WRITE_DOC = "Aetherhaven/MailboxWrite.ui";
     static final String PICK_DOC = "Aetherhaven/MailboxStackPicker.ui";
+    static final String BLOCKED_ROW_DOC = "Aetherhaven/MailboxBlockedRow.ui";
     static final String EMBLEM = "UI/Custom/Aetherhaven/MailPlayerEmblem.png";
     private static final String LANG = MailService.LANG;
     /** The post's own sounds: a letter unfolding, the quill on Send, the wax seal once it is sent. */
@@ -166,7 +167,7 @@ final class PlayerPostView {
             List<UUID> members = MailboxFlags.townMembersAt(world, mailbox.x, mailbox.z);
             if (who == null) {
                 showClaim = members.contains(me);
-                note = MailboxFlags.someoneHasPost(members, PostService.live())
+                note = MailboxFlags.someoneHasPost(world, mailbox.x, mailbox.z, members, PostService.live(), PostDesk.enabled())
                     ? Message.translation(LANG + "post.someoneHasPost") : Message.translation(LANG + "post.shared");
             } else if (who.equals(me)) {
                 note = Message.translation(LANG + "post.yours");
@@ -342,6 +343,26 @@ final class PlayerPostView {
         b.set("#WNotice.TextSpans", notice == null ? Message.raw("") : notice);
         b.set("#WSend.Disabled", busy);
         fillBag(b, e, bag);
+        fillBlocked(b, e, PostDesk.blockedBy(ref, store));
+    }
+
+    /** The Blocked list under the bag: a row per blocked player with Unblock, or a line saying there is nobody. */
+    private void fillBlocked(@Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull List<UUID> blocked) {
+        PlayerDirectory dir = PostBootstrap.directory();
+        b.set("#BlockedTitle.TextSpans", Message.translation(LANG + "write.blockedTitle").param("count", String.valueOf(blocked.size())));
+        b.set("#BlockedEmpty.Visible", blocked.isEmpty());
+        b.set("#BlockedEmpty.TextSpans", Message.translation(LANG + "write.blockedNone"));
+        b.set("#BlockedScroll.Visible", !blocked.isEmpty());
+        b.clear("#BlockedList");
+        for (int i = 0; i < blocked.size(); i++) {
+            UUID who = blocked.get(i);
+            b.append("#BlockedList", BLOCKED_ROW_DOC);
+            String p = "#BlockedList[" + i + "]";
+            b.set(p + " #BlockedFace.AssetPath", EMBLEM);
+            b.set(p + " #BlockedName.Text", nameOr(dir == null ? null : dir.nameOf(who)));
+            b.set(p + " #BlockedUnblockText.TextSpans", Message.translation(LANG + "post.unblock"));
+            e.addEventBinding(CustomUIEventBindingType.Activating, p + " #BlockedUnblock", fields("WUnblock").append("Key", who.toString()), false);
+        }
     }
 
     private void bindWrite(@Nonnull UIEventBuilder e) {
@@ -510,6 +531,14 @@ final class PlayerPostView {
                         MailboxOwner.set(world, mailbox.x, mailbox.y, mailbox.z, me);
                         MailboxFlags.sync(world, mailbox.x, mailbox.y, mailbox.z, PostService.live(), PostDesk.enabled());
                     }
+                }
+            }
+            case "WUnblock" -> {
+                UUID other = PostDesk.parseBlocked(key, PostDesk.blockedBy(ref, store));
+                if (other != null && me != null) {
+                    PostDesk.setBlocked(ref, store, me, other, false);
+                    PlayerDirectory dir = PostBootstrap.directory();
+                    notice = Message.translation(LANG + "post.unblocked").param("name", nameOr(dir == null ? null : dir.nameOf(other)));
                 }
             }
             case "WTyped" -> notice = null;

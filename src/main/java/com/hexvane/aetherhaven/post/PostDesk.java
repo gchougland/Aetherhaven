@@ -138,6 +138,30 @@ public final class PostDesk {
         return changed;
     }
 
+    /** Everyone this player blocks, in the order they were blocked. World thread. */
+    @Nonnull
+    public static List<UUID> blockedBy(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        PlayerPostState state = PlayerPostState.getOrNull(store, ref);
+        return state == null ? List.of() : List.copyOf(state.blocked());
+    }
+
+    /**
+     * The player an Unblock button names, or null when the key is not an id or names nobody on the list (a stale page,
+     * or a forged event): only someone actually blocked can be unblocked.
+     */
+    @Nullable
+    public static UUID parseBlocked(@Nullable String key, @Nonnull java.util.Collection<UUID> blocked) {
+        if (key == null) {
+            return null;
+        }
+        try {
+            UUID id = UUID.fromString(key.trim());
+            return blocked.contains(id) ? id : null;
+        } catch (IllegalArgumentException notAnId) {
+            return null;
+        }
+    }
+
     /** True when this player blocks that one. World thread. */
     public static boolean blocks(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull UUID other) {
         PlayerPostState state = PlayerPostState.getOrNull(store, ref);
