@@ -70,12 +70,28 @@ aetherhaven.ui.treasury.tax.townsfolkFlatGold=Pays {amount} gold
 aetherhaven.ui.treasury.tax.footerMore=Only {shown} of {total} residents fit here. Load more of the town and open this again to see the rest.
 
 # === UI: open geodes (blacksmith) + result / error lines ===
-aetherhaven.ui.geodeopen.title=Open geodes
-aetherhaven.ui.geodeopen.hint=5 gold coins per geode. Click a row to open one. Use Back when you are done.
-aetherhaven.ui.geodeopen.hintAnvil=No gold fee. Click a row to open one geode. Use Back when you are done.
+aetherhaven.ui.geodeopen.title=Geodes
 aetherhaven.ui.geodeopen.empty=No geodes in your hotbar, armor, or storage.
+aetherhaven.ui.geodeopen.done=Done
+aetherhaven.ui.geodeopen.crack=Crack it open
+aetherhaven.ui.geodeopen.another=Open another
+aetherhaven.ui.geodeopen.pickFirst=Pick a pocket
+aetherhaven.ui.geodeopen.noneButton=No geodes
+aetherhaven.ui.geodeopen.leftNone=No geodes left
+aetherhaven.ui.geodeopen.leftOne=1 geode left
+aetherhaven.ui.geodeopen.leftMany={count} geodes left
+aetherhaven.ui.geodeopen.feePaid={cost} gold coins each
+aetherhaven.ui.geodeopen.feeFree=No fee at the geode anvil
+aetherhaven.ui.geodeopen.count=x{count}
+aetherhaven.ui.geodeopen.countKept=x{count} in your bag
+aetherhaven.ui.geodeopen.lost=Lost
+aetherhaven.ui.geodeopen.noteWhole=Crack a geode to see what is inside.
+aetherhaven.ui.geodeopen.noteChoose=Three pockets. Pick one; the other two crumble away.
+aetherhaven.ui.geodeopen.notePicked=You kept the {itemName}. The other pockets crumbled.
+aetherhaven.ui.geodeopen.noteKeptFirst=Your bag had no room to swap, so you kept the first pocket.
+aetherhaven.ui.geodeopen.noteNoRoom=Your bag is full. Make room for what is inside, then try again.
+aetherhaven.ui.geodeopen.noteFailed=Could not roll loot. Nothing was used.
 
-aetherhaven.geode.row={count} × {itemName}
 aetherhaven.geode.open.insufficientGold=You need 5 gold coins per geode.
 aetherhaven.geode.open.reward=Geode: {amount} × {itemName}
 aetherhaven.geode.open.failed=Could not roll loot; your coins and geode were returned.

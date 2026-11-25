@@ -244,6 +244,7 @@ public final class AetherhavenUiLocalization {
 
     public static void applyGeodeOpen(@Nonnull UICommandBuilder b) {
         b.set("#GeodeOpenTitleText.TextSpans", t("aetherhaven_jewelry_geode.aetherhaven.ui.geodeopen.title"));
+        b.set("#DoneText.TextSpans", t("aetherhaven_jewelry_geode.aetherhaven.ui.geodeopen.done"));
     }
 
     public static void applyBlacksmithRepairPage(@Nonnull UICommandBuilder b) {

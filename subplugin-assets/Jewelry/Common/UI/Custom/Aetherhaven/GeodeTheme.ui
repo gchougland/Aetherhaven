@@ -1,0 +1,30 @@
+// The geode screen's own look: walnut frame, parchment page, oxblood ribbon and buttons, a slate tray for the stone.
+// Crystal colours live only in the painted geode art. No gold fields, no teal.
+@Frame = PatchStyle(TexturePath: "GeodeWalnut.png", Border: 16);
+@Page = PatchStyle(TexturePath: "GeodeParchment.png", Border: 10);
+@Tray = PatchStyle(TexturePath: "GeodeTray.png", Border: 14);
+@Ribbon = PatchStyle(TexturePath: "GeodeRibbon.png", HorizontalBorder: 14, VerticalBorder: 0);
+@Button = PatchStyle(TexturePath: "GeodeButton.png", Border: 8);
+@ButtonHover = PatchStyle(TexturePath: "GeodeButtonHover.png", Border: 8);
+@ButtonOff = PatchStyle(TexturePath: "GeodeButtonOff.png", Border: 8);
+@Stone = PatchStyle(TexturePath: "GeodeButtonStone.png", Border: 8);
+@StoneHover = PatchStyle(TexturePath: "GeodeButtonStoneHover.png", Border: 8);
+@PocketRing = PatchStyle(TexturePath: "GeodePocketRing.png");
+@PocketHover = PatchStyle(TexturePath: "GeodePocketHover.png");
+@Rubble = PatchStyle(TexturePath: "GeodeRubble.png");
+
+@Ink = #3a2418;
+@InkSoft = #6b5444;
+@Cream = #f5efde;
+@Oxblood = #7a2430;
+
+@HeadLabel = LabelStyle(FontName: "Secondary", FontSize: 18, TextColor: #f5efde, HorizontalAlignment: Center, VerticalAlignment: Center);
+@InkLabel = LabelStyle(FontSize: 14, TextColor: #3a2418, VerticalAlignment: Center);
+@NameLabel = LabelStyle(FontName: "Secondary", FontSize: 18, TextColor: #3a2418, HorizontalAlignment: Center, VerticalAlignment: Center);
+@CountLabel = LabelStyle(FontSize: 14, RenderBold: true, TextColor: #7a2430, HorizontalAlignment: Center, VerticalAlignment: Center);
+@LostLabel = LabelStyle(FontName: "Secondary", FontSize: 18, TextColor: #94806c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@NoteLabel = LabelStyle(FontSize: 14, TextColor: #6b5444, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true);
+@ButtonLabel = LabelStyle(FontSize: 15, RenderBold: true, TextColor: #f5efde, HorizontalAlignment: Center, VerticalAlignment: Center);
+@ButtonStyle = (Default: (Background: @Button), Hovered: (Background: @ButtonHover), Pressed: (Background: @ButtonHover), Disabled: (Background: @ButtonOff));
+@StoneStyle = (Default: (Background: @Stone), Hovered: (Background: @StoneHover), Pressed: (Background: @StoneHover));
+@PocketStyle = (Default: (Background: #000000(0.0)), Hovered: (Background: @PocketHover), Pressed: (Background: @PocketRing));

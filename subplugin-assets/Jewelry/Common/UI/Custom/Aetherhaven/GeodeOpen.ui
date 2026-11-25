@@ -1,35 +1,75 @@
 $C = "../Common.ui";
-
-$C.@PageOverlay {
-  LayoutMode: Middle;
-
-  $C.@DecoratedContainer {
-    Anchor: (Width: 520);
-
-    #Title {
-      Label #GeodeOpenTitleText {
-        Style: (...$C.@TitleStyle, HorizontalAlignment: Center);
-        Padding: (Horizontal: 19);
-        Text: "";
-      }
+$G = "GeodeTheme.ui";
+// Opening geodes (Blacksmith for a fee, geode anvil for free). The geode sits on a slate tray: whole, then broken open
+// with the reward in its hollow, or broken into three pockets when the town has split-and-choose. GeodeOpenPage sets
+// which pictures show; all text is set from Java.
+$C.@PageOverlay { LayoutMode: Middle;
+ Group #GeodeFrame { Anchor: (Width: 720, Height: 556); Background: $G.@Frame; Padding: (Full: 16);
+  Group #GeodePage { Background: $G.@Page; Padding: (Full: 14); LayoutMode: Top;
+   Group #GeodeRibbon { Anchor: (Height: 40, Left: 150, Right: 150); Background: $G.@Ribbon;
+    Label #GeodeOpenTitleText { Anchor: (Left: 20, Right: 20); Text: ""; Style: $G.@HeadLabel; }
+   }
+   Group #Stage { Anchor: (Height: 286, Top: 10); Background: $G.@Tray; LayoutMode: Full;
+    Group #WholeArt { Anchor: (Width: 240, Height: 210); Background: "GeodeWhole.png"; }
+    Group #EmptyArt { Anchor: (Width: 120, Height: 104); Background: $G.@Rubble; Visible: false; }
+    Group #CrackedArt { Anchor: (Width: 340, Height: 256, Top: 16); Background: "GeodeCracked.png"; Visible: false;
+     ItemIcon #SingleIcon { Anchor: (Left: 126, Top: 73, Width: 88, Height: 88); }
     }
-
-    #Content {
-      LayoutMode: Top;
-      Padding: (Full: 16);
-
-      Label #Hint {
-        Anchor: (Bottom: 10);
-        Style: (...$C.@DefaultLabelStyle, Wrap: true);
-        Text: "";
-      }
-
-      Group #GeodeRows {
-        LayoutMode: Top;
-        Anchor: (Bottom: 8);
-      }
+    Group #PocketsArt { Anchor: (Width: 560, Height: 240, Top: 24); Background: "GeodePockets.png"; Visible: false;
+     Group #Pocket1 { Anchor: (Left: 40, Top: 53, Width: 136, Height: 118);
+      Group #Pocket1Ring { Background: $G.@PocketRing; Visible: false; }
+      ItemIcon #Pocket1Icon { Anchor: (Width: 64, Height: 64); }
+      Group #Pocket1Rubble { Anchor: (Width: 120, Height: 104); Background: $G.@Rubble; Visible: false; }
+      Button #Pocket1Pick { Style: $G.@PocketStyle; }
+     }
+     Group #Pocket2 { Anchor: (Left: 212, Top: 53, Width: 136, Height: 118);
+      Group #Pocket2Ring { Background: $G.@PocketRing; Visible: false; }
+      ItemIcon #Pocket2Icon { Anchor: (Width: 64, Height: 64); }
+      Group #Pocket2Rubble { Anchor: (Width: 120, Height: 104); Background: $G.@Rubble; Visible: false; }
+      Button #Pocket2Pick { Style: $G.@PocketStyle; }
+     }
+     Group #Pocket3 { Anchor: (Left: 384, Top: 53, Width: 136, Height: 118);
+      Group #Pocket3Ring { Background: $G.@PocketRing; Visible: false; }
+      ItemIcon #Pocket3Icon { Anchor: (Width: 64, Height: 64); }
+      Group #Pocket3Rubble { Anchor: (Width: 120, Height: 104); Background: $G.@Rubble; Visible: false; }
+      Button #Pocket3Pick { Style: $G.@PocketStyle; }
+     }
     }
+   }
+   Group #SingleResult { Anchor: (Height: 56, Top: 6); LayoutMode: Top; Visible: false;
+    Label #SingleName { Anchor: (Height: 30); Text: ""; Style: (...$G.@NameLabel, FontSize: 22); }
+    Label #SingleCount { Anchor: (Height: 22); Text: ""; Style: $G.@CountLabel; }
+   }
+   Group #ChoiceResult { Anchor: (Height: 56, Top: 6); LayoutMode: Left; Padding: (Left: 72); Visible: false;
+    Group #Choice1 { Anchor: (Width: 172); LayoutMode: Top;
+     Label #Choice1Name { Anchor: (Height: 30, Left: -14, Right: -14); Text: ""; Style: (...$G.@NameLabel, FontSize: 16); }
+     Label #Choice1Count { Anchor: (Height: 22); Text: ""; Style: $G.@CountLabel; }
+    }
+    Group #Choice2 { Anchor: (Width: 172); LayoutMode: Top;
+     Label #Choice2Name { Anchor: (Height: 30, Left: -14, Right: -14); Text: ""; Style: (...$G.@NameLabel, FontSize: 16); }
+     Label #Choice2Count { Anchor: (Height: 22); Text: ""; Style: $G.@CountLabel; }
+    }
+    Group #Choice3 { Anchor: (Width: 172); LayoutMode: Top;
+     Label #Choice3Name { Anchor: (Height: 30, Left: -14, Right: -14); Text: ""; Style: (...$G.@NameLabel, FontSize: 16); }
+     Label #Choice3Count { Anchor: (Height: 22); Text: ""; Style: $G.@CountLabel; }
+    }
+   }
+   Label #GeodeNote { Anchor: (Height: 40, Top: 4, Left: 20, Right: 20); Text: ""; Style: $G.@NoteLabel; }
+   Group { FlexWeight: 1; }
+   Group #GeodeFooter { Anchor: (Height: 48); LayoutMode: Left;
+    ItemIcon #LeftIcon { Anchor: (Width: 40, Height: 40, Top: 4); ItemId: "Aetherhaven_Geode"; }
+    Group { Anchor: (Width: 240, Left: 8); LayoutMode: Top;
+     Label #LeftText { Anchor: (Height: 24); Text: ""; Style: (...$G.@InkLabel, FontSize: 16, RenderBold: true); }
+     Label #FeeText { Anchor: (Height: 20); Text: ""; Style: (...$G.@InkLabel, FontSize: 13, TextColor: #6b5444); }
+    }
+    Group { FlexWeight: 1; }
+    Button #CrackButton { Anchor: (Width: 190, Height: 44, Top: 2); Style: $G.@ButtonStyle;
+     Label #CrackText { Text: ""; Style: $G.@ButtonLabel; HitTestVisible: false; }
+    }
+    Button #DoneButton { Anchor: (Width: 110, Height: 44, Top: 2, Left: 10); Style: $G.@StoneStyle;
+     Label #DoneText { Text: ""; Style: $G.@ButtonLabel; HitTestVisible: false; }
+    }
+   }
   }
+ }
 }
-
-$C.@BackButton {}

@@ -99,6 +99,7 @@ public final class AetherhavenTestCommand extends AbstractCommandCollection {
         addSubCommand(new AetherhavenPaletteTestCommand());
         addSubCommand(new AetherhavenShopMetaTestCommand());
         addSubCommand(new AetherhavenMobsTestCommand());
+        addSubCommand(new AetherhavenGeodeChoiceTestCommand());
     }
 
     private static final class Shop extends AbstractPlayerCommand {
