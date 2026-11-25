@@ -2066,13 +2066,13 @@
       "x": 0,
       "y": 0,
       "z": 8,
-      "name": "Soil_Grass_Deep"
+      "name": "Soil_Pathway"
     },
     {
       "x": 1,
       "y": 0,
       "z": 8,
-      "name": "Soil_Grass_Deep"
+      "name": "Soil_Pathway"
     },
     {
       "x": 2,
@@ -2180,13 +2180,13 @@
       "x": 0,
       "y": 0,
       "z": 9,
-      "name": "Soil_Grass_Deep"
+      "name": "Soil_Pathway"
     },
     {
       "x": 1,
       "y": 0,
       "z": 9,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 2,
@@ -2240,7 +2240,8 @@
       "x": -9,
       "y": 1,
       "z": -9,
-      "name": "Wood_Softwood_Fence"
+      "name": "*Wood_Softwood_Fence_State_Definitions_Corner",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -2348,13 +2349,14 @@
       "x": 9,
       "y": 1,
       "z": -9,
-      "name": "Wood_Softwood_Fence"
+      "name": "*Wood_Softwood_Fence_State_Definitions_Corner"
     },
     {
       "x": -9,
       "y": 1,
       "z": -8,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -2473,13 +2475,15 @@
       "x": 9,
       "y": 1,
       "z": -8,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": -7,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -2592,13 +2596,15 @@
       "x": 9,
       "y": 1,
       "z": -7,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": -6,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -2710,13 +2716,15 @@
       "x": 9,
       "y": 1,
       "z": -6,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": -5,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -2827,13 +2835,15 @@
       "x": 9,
       "y": 1,
       "z": -5,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": -4,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -2945,13 +2955,15 @@
       "x": 9,
       "y": 1,
       "z": -4,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": -3,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -3062,13 +3074,15 @@
       "x": 9,
       "y": 1,
       "z": -3,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": -2,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -3178,13 +3192,15 @@
       "x": 9,
       "y": 1,
       "z": -2,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": -1,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -3296,13 +3312,15 @@
       "x": 9,
       "y": 1,
       "z": -1,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 0,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -3415,13 +3433,15 @@
       "x": 9,
       "y": 1,
       "z": 0,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 1,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -3532,13 +3552,15 @@
       "x": 9,
       "y": 1,
       "z": 1,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 2,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -3582,7 +3604,7 @@
       "x": -2,
       "y": 1,
       "z": 2,
-      "name": "Wood_Hardwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
@@ -3651,13 +3673,15 @@
       "x": 9,
       "y": 1,
       "z": 2,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 3,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -3768,13 +3792,15 @@
       "x": 9,
       "y": 1,
       "z": 3,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 4,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -3887,13 +3913,15 @@
       "x": 9,
       "y": 1,
       "z": 4,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 5,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -4008,13 +4036,15 @@
       "x": 9,
       "y": 1,
       "z": 5,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 6,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -4129,13 +4159,15 @@
       "x": 9,
       "y": 1,
       "z": 6,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 7,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -4231,7 +4263,7 @@
       "x": 6,
       "y": 1,
       "z": 7,
-      "name": "Wood_Hardwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 7,
@@ -4250,13 +4282,15 @@
       "x": 9,
       "y": 1,
       "z": 7,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 8,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -8,
@@ -4370,13 +4404,15 @@
       "x": 9,
       "y": 1,
       "z": 8,
-      "name": "Wood_Softwood_Fence"
+      "name": "Wood_Softwood_Fence",
+      "rotation": 1
     },
     {
       "x": -9,
       "y": 1,
       "z": 9,
-      "name": "Wood_Softwood_Fence"
+      "name": "*Wood_Softwood_Fence_State_Definitions_Corner",
+      "rotation": 2
     },
     {
       "x": -8,
@@ -4430,8 +4466,7 @@
       "x": 0,
       "y": 1,
       "z": 9,
-      "name": "Plant_Grass_Sharp_Short",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 1,
@@ -4485,7 +4520,8 @@
       "x": 9,
       "y": 1,
       "z": 9,
-      "name": "Wood_Softwood_Fence"
+      "name": "*Wood_Softwood_Fence_State_Definitions_Corner",
+      "rotation": 3
     },
     {
       "x": -9,
@@ -5797,7 +5833,7 @@
       "x": -2,
       "y": 2,
       "z": 2,
-      "name": "Wood_Hardwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
@@ -6426,7 +6462,7 @@
       "x": 6,
       "y": 2,
       "z": 7,
-      "name": "Wood_Hardwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 7,

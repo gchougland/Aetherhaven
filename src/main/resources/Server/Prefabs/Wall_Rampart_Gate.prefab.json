@@ -4503,7 +4503,7 @@
       "x": 0,
       "y": 9,
       "z": -3,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": 1,
@@ -4533,7 +4533,7 @@
       "x": 0,
       "y": 9,
       "z": -2,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": 1,
@@ -4683,7 +4683,7 @@
       "x": 0,
       "y": 9,
       "z": 3,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": 1,
@@ -4713,7 +4713,7 @@
       "x": 0,
       "y": 9,
       "z": 4,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": 1,
@@ -4983,7 +4983,7 @@
       "x": 0,
       "y": 10,
       "z": -3,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Empty"
     },
     {
       "x": 1,
@@ -5013,7 +5013,7 @@
       "x": 0,
       "y": 10,
       "z": -2,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Empty"
     },
     {
       "x": 1,
@@ -5163,7 +5163,7 @@
       "x": 0,
       "y": 10,
       "z": 3,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Empty"
     },
     {
       "x": 1,
@@ -5193,7 +5193,7 @@
       "x": 0,
       "y": 10,
       "z": 4,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": 1,

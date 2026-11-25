@@ -1,0 +1,38 @@
+{
+  "constructionId": "plot_wall_rampart_segment",
+  "prefabPath": "Wall_Rampart_Segment.prefab.json",
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 288
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 216
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Mossy",
+      "count": 75
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 53
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 44
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Stairs",
+      "count": 32
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Half",
+      "count": 6
+    },
+    {
+      "itemId": "Furniture_Human_Ruins_Torch",
+      "count": 4
+    }
+  ]
+}

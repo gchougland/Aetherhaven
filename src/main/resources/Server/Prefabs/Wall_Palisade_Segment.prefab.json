@@ -4666,7 +4666,8 @@
       "x": 0,
       "y": 9,
       "z": -6,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -4696,7 +4697,8 @@
       "x": 0,
       "y": 9,
       "z": -5,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -4788,7 +4790,8 @@
       "x": 0,
       "y": 9,
       "z": -2,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -4818,7 +4821,8 @@
       "x": 0,
       "y": 9,
       "z": -1,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -4910,7 +4914,8 @@
       "x": 0,
       "y": 9,
       "z": 2,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -4940,7 +4945,8 @@
       "x": 0,
       "y": 9,
       "z": 3,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -5032,7 +5038,8 @@
       "x": 0,
       "y": 9,
       "z": 6,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -5062,7 +5069,8 @@
       "x": 0,
       "y": 9,
       "z": 7,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -5213,7 +5221,8 @@
       "x": 0,
       "y": 10,
       "z": -4,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -5243,7 +5252,8 @@
       "x": 0,
       "y": 10,
       "z": -3,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -5333,7 +5343,8 @@
       "x": 0,
       "y": 10,
       "z": 0,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -5363,7 +5374,8 @@
       "x": 0,
       "y": 10,
       "z": 1,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -5453,7 +5465,8 @@
       "x": 0,
       "y": 10,
       "z": 4,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -5483,7 +5496,8 @@
       "x": 0,
       "y": 10,
       "z": 5,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,

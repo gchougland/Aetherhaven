@@ -1,0 +1,46 @@
+{
+  "constructionId": "plot_wall_rampart_tower_end",
+  "prefabPath": "Wall_Rampart_Tower_End.prefab.json",
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 250
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 216
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Mossy",
+      "count": 113
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 77
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 28
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Stairs",
+      "count": 28
+    },
+    {
+      "itemId": "Furniture_Village_Ladder",
+      "count": 11
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 2
+    },
+    {
+      "itemId": "Furniture_Human_Ruins_Torch",
+      "count": 2
+    },
+    {
+      "itemId": "Furniture_Village_Brazier",
+      "count": 1
+    }
+  ]
+}

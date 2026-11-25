@@ -1,0 +1,30 @@
+{
+  "constructionId": "plot_wall_palisade_segment",
+  "prefabPath": "Wall_Palisade_Segment.prefab.json",
+  "materials": [
+    {
+      "itemId": "Wood_Oak_Trunk",
+      "count": 214
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 180
+    },
+    {
+      "itemId": "Wood_Fir_Trunk",
+      "count": 26
+    },
+    {
+      "itemId": "Wood_Darkwood_Fence",
+      "count": 16
+    },
+    {
+      "itemId": "Deco_Rope",
+      "count": 4
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Lantern",
+      "count": 2
+    }
+  ]
+}

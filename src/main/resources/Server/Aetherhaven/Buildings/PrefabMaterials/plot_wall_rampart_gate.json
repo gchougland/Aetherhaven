@@ -1,0 +1,38 @@
+{
+  "constructionId": "plot_wall_rampart_gate",
+  "prefabPath": "Wall_Rampart_Gate.prefab.json",
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 283
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 221
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Mossy",
+      "count": 84
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 70
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 20
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Stairs",
+      "count": 20
+    },
+    {
+      "itemId": "Furniture_Village_Brazier",
+      "count": 4
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 2
+    }
+  ]
+}

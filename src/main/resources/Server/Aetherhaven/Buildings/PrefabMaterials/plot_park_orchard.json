@@ -4,7 +4,7 @@
   "materials": [
     {
       "itemId": "Ingredient_Fibre",
-      "count": 522
+      "count": 520
     },
     {
       "resourceTypeId": "Soils",
@@ -35,16 +35,12 @@
       "count": 8
     },
     {
+      "itemId": "Wood_Hardwood_Beam",
+      "count": 8
+    },
+    {
       "itemId": "Rock_Stone_Brick_Mossy",
       "count": 6
-    },
-    {
-      "itemId": "Wood_Hardwood_Beam",
-      "count": 4
-    },
-    {
-      "itemId": "Wood_Hardwood_Fence",
-      "count": 4
     },
     {
       "resourceTypeId": "Rock",

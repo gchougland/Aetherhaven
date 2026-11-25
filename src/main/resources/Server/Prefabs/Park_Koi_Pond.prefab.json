@@ -1456,13 +1456,13 @@
       "x": -2,
       "y": -1,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
       "y": -1,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 0,
@@ -1474,13 +1474,13 @@
       "x": 1,
       "y": -1,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 2,
       "y": -1,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -1798,13 +1798,13 @@
       "x": -2,
       "y": -1,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
       "y": -1,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 0,
@@ -1816,13 +1816,13 @@
       "x": 1,
       "y": -1,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 2,
       "y": -1,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -2140,13 +2140,13 @@
       "x": -2,
       "y": -1,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
       "y": -1,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 0,
@@ -2158,13 +2158,13 @@
       "x": 1,
       "y": -1,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 2,
       "y": -1,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -3513,8 +3513,7 @@
       "x": -2,
       "y": 0,
       "z": -4,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": -1,
@@ -3538,8 +3537,7 @@
       "x": 2,
       "y": 0,
       "z": -4,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": 3,
@@ -3630,14 +3628,13 @@
       "x": -2,
       "y": 0,
       "z": -3,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
       "y": 0,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 0,
@@ -3649,14 +3646,13 @@
       "x": 1,
       "y": 0,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 2,
       "y": 0,
       "z": -3,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -3748,8 +3744,7 @@
       "x": -2,
       "y": 0,
       "z": -2,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": -1,
@@ -3773,8 +3768,7 @@
       "x": 2,
       "y": 0,
       "z": -2,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": 3,
@@ -3866,8 +3860,7 @@
       "x": -2,
       "y": 0,
       "z": -1,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": -1,
@@ -3891,8 +3884,7 @@
       "x": 2,
       "y": 0,
       "z": -1,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": 3,
@@ -3983,14 +3975,13 @@
       "x": -2,
       "y": 0,
       "z": 0,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
       "y": 0,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 0,
@@ -4002,14 +3993,13 @@
       "x": 1,
       "y": 0,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 2,
       "y": 0,
       "z": 0,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -4100,8 +4090,7 @@
       "x": -2,
       "y": 0,
       "z": 1,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": -1,
@@ -4125,8 +4114,7 @@
       "x": 2,
       "y": 0,
       "z": 1,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": 3,
@@ -4217,8 +4205,7 @@
       "x": -2,
       "y": 0,
       "z": 2,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": -1,
@@ -4242,8 +4229,7 @@
       "x": 2,
       "y": 0,
       "z": 2,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": 3,
@@ -4334,14 +4320,13 @@
       "x": -2,
       "y": 0,
       "z": 3,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
       "y": 0,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 0,
@@ -4353,14 +4338,13 @@
       "x": 1,
       "y": 0,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 2,
       "y": 0,
       "z": 3,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -4451,8 +4435,7 @@
       "x": -2,
       "y": 0,
       "z": 4,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": -1,
@@ -4476,8 +4459,7 @@
       "x": 2,
       "y": 0,
       "z": 4,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": 3,
@@ -4568,8 +4550,7 @@
       "x": -2,
       "y": 0,
       "z": 5,
-      "name": "Wood_Hardwood_Beam",
-      "rotation": 4
+      "name": "Empty"
     },
     {
       "x": -1,
@@ -5506,7 +5487,7 @@
       "x": -2,
       "y": 1,
       "z": -6,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
@@ -5530,7 +5511,7 @@
       "x": 2,
       "y": 1,
       "z": -6,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -5862,7 +5843,7 @@
       "x": -2,
       "y": 1,
       "z": -3,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
@@ -5886,7 +5867,7 @@
       "x": 2,
       "y": 1,
       "z": -3,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -6220,7 +6201,7 @@
       "x": -2,
       "y": 1,
       "z": 0,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
@@ -6244,7 +6225,7 @@
       "x": 2,
       "y": 1,
       "z": 0,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -6567,7 +6548,7 @@
       "x": -2,
       "y": 1,
       "z": 3,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
@@ -6591,7 +6572,7 @@
       "x": 2,
       "y": 1,
       "z": 3,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,
@@ -6925,7 +6906,7 @@
       "x": -2,
       "y": 1,
       "z": 6,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": -1,
@@ -6949,7 +6930,7 @@
       "x": 2,
       "y": 1,
       "z": 6,
-      "name": "Wood_Redwood_Fence"
+      "name": "Wood_Hardwood_Beam"
     },
     {
       "x": 3,

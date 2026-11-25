@@ -1,0 +1,46 @@
+{
+  "constructionId": "plot_wall_palisade_tower_corner",
+  "prefabPath": "Wall_Palisade_Tower_Corner.prefab.json",
+  "materials": [
+    {
+      "itemId": "Wood_Oak_Trunk",
+      "count": 273
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 165
+    },
+    {
+      "itemId": "Wood_Softwood_Roof",
+      "count": 72
+    },
+    {
+      "itemId": "Wood_Softwood_Planks",
+      "count": 63
+    },
+    {
+      "itemId": "Wood_Fir_Trunk",
+      "count": 24
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 17
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Flat",
+      "count": 9
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Ladder",
+      "count": 6
+    },
+    {
+      "itemId": "Wood_Darkwood_Fence",
+      "count": 4
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 2
+    }
+  ]
+}

@@ -4,15 +4,15 @@
   "materials": [
     {
       "itemId": "Ingredient_Fibre",
-      "count": 468
+      "count": 448
     },
     {
       "resourceTypeId": "Soils",
-      "count": 216
+      "count": 214
     },
     {
       "itemId": "Rock_Stone_Brick_Smooth",
-      "count": 67
+      "count": 69
     },
     {
       "itemId": "Rock_Stone_Brick",
@@ -47,7 +47,7 @@
       "count": 8
     },
     {
-      "itemId": "Wood_Hardwood_Fence",
+      "itemId": "Wood_Hardwood_Beam",
       "count": 4
     },
     {
