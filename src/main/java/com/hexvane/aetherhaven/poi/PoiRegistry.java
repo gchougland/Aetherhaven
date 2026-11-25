@@ -174,7 +174,8 @@ public final class PoiRegistry {
         List<PoiEntry> out = new ArrayList<>();
         for (PoiEntry e : byId.values()) {
             if (e.getTags().contains(AetherhavenConstants.POI_TAG_FEAST_EPHEMERAL)
-                || e.getTags().contains(AetherhavenConstants.POI_TAG_FESTIVAL_EPHEMERAL)) {
+                || e.getTags().contains(AetherhavenConstants.POI_TAG_FESTIVAL_EPHEMERAL)
+                || e.getTags().contains(com.hexvane.aetherhaven.shopdisplay.ShopDisplays.POI_TAG)) {
                 continue;
             }
             out.add(e);

@@ -3,6 +3,32 @@
     "Name": "aetherhaven_shops.items.Aetherhaven_Display_Shelf.name",
     "Description": "aetherhaven_shops.items.Aetherhaven_Display_Shelf.description"
   },
+  "Recipe": {
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Planks",
+        "Quantity": 20
+      },
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Linen",
+        "Quantity": 2
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Misc"
+        ]
+      }
+    ],
+    "OutputQuantity": 1
+  },
   "Categories": [
     "Furniture.Decorative",
     "Aetherhaven.All"
@@ -15,15 +41,15 @@
   },
   "Icon": "Icons/ItemsGenerated/Aetherhaven_Display_Shelf.png",
   "IconProperties": {
-    "Scale": 0.6,
     "Rotation": [
       22.5,
       45,
       22.5
     ],
+    "Scale": 0.36,
     "Translation": [
-      0,
-      -8
+      13.8,
+      -22.8
     ]
   },
   "BlockType": {
@@ -38,6 +64,9 @@
       }
     ],
     "HitboxType": "Aetherhaven_Display_Shelf",
+    "PlacementSettings": {
+      "RotationMode": "BlockNormal"
+    },
     "VariantRotation": "NESW",
     "Gathering": {
       "Breaking": {

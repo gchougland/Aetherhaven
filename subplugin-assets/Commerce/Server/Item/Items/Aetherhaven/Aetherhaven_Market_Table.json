@@ -1,0 +1,127 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_shops.items.Aetherhaven_Market_Table.name",
+    "Description": "aetherhaven_shops.items.Aetherhaven_Market_Table.description"
+  },
+  "Recipe": {
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Planks",
+        "Quantity": 8
+      },
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Linen",
+        "Quantity": 3
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Misc"
+        ]
+      }
+    ],
+    "OutputQuantity": 1
+  },
+  "Categories": [
+    "Furniture.Decorative",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": "Block_Secondary"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Market_Table.png",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -8
+    ]
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Shops/Market_Table.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Shops/Market_Table_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Aetherhaven_Market_Table",
+    "PlacementSettings": {
+      "RotationMode": "BlockNormal"
+    },
+    "VariantRotation": "NESW",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "ParticleColor": "#4a2c1e",
+    "InteractionHint": "aetherhaven_shops.fixture.hint",
+    "BlockEntity": {
+      "Components": {
+        "AetherhavenShopSpotBlock": {
+          "SpotId": "",
+          "TownId": "",
+          "PlotId": "",
+          "PlayerControlled": true,
+          "LootTableId": "",
+          "Configured": true
+        }
+      }
+    },
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenShopSpotUse"
+          }
+        ]
+      },
+      "Secondary": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenShopSpotSecondary"
+          }
+        ]
+      }
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "MaxStack": 25
+}

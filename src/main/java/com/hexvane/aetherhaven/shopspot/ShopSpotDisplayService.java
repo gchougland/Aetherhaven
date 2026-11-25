@@ -141,16 +141,17 @@ public final class ShopSpotDisplayService {
         String signature = (card ? "card" : ShopSpotJewelrySupport.listingDisplaySignature(itemId, record))
             + (plan != null ? "#" + plan.places().size() : "");
         UUID existing = record.getDisplayEntityUuid();
+        double[] turn = plan != null && !card ? plan.rotation(0) : null;
         if (existing != null) {
             Ref<EntityStore> ref = findEntityByUuid(store, existing);
             if (ref != null && ref.isValid() && signature.equals(record.getListingDisplaySignature())) {
-                updateTransform(world, store, ref, pos, record);
+                updateTransform(world, store, ref, pos, record, turn);
                 return;
             }
         }
         removeDisplayNow(world, store, plugin, registry, record, batch);
         float scale = plan != null ? DISPLAY_SCALE * plan.scale() : DISPLAY_SCALE;
-        Ref<EntityStore> spawned = spawnDisplay(writer, world, record, itemId, pos, scale, card);
+        Ref<EntityStore> spawned = spawnDisplay(writer, world, record, itemId, pos, scale, card, turn);
         if (spawned != null && spawned.isValid()) {
             record.setListingDisplaySignature(signature);
             UUIDComponent uc = store.getComponent(spawned, UUIDComponent.getComponentType());
@@ -160,7 +161,7 @@ public final class ShopSpotDisplayService {
         }
         if (plan != null) {
             for (int i = 1; i < plan.places().size(); i++) {
-                Ref<EntityStore> copy = spawnDisplay(writer, world, record, itemId, new Vector3d(plan.places().get(i)), scale, card);
+                Ref<EntityStore> copy = spawnDisplay(writer, world, record, itemId, new Vector3d(plan.places().get(i)), scale, card, card ? null : plan.rotation(i));
                 UUIDComponent cu = copy != null && copy.isValid() ? store.getComponent(copy, UUIDComponent.getComponentType()) : null;
                 if (cu != null) {
                     record.copyDisplayUuids().add(cu.getUuid());
@@ -349,9 +350,11 @@ public final class ShopSpotDisplayService {
     }
 
     static boolean isOrphanAtSpot(ShopSpotRecord record, Vector3d position) {
-        return Math.abs(position.x - (record.getBlockX() + .5)) <= 1.25
-            && Math.abs(position.y - record.getBlockY()) <= 2.0
-            && Math.abs(position.z - (record.getBlockZ() + .5)) <= 1.25;
+        // As far as a display's copies may reach: displays may span several cells (a wardrobe-sized shelf).
+        double reach = com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog.MAX_REACH + 0.25;
+        return Math.abs(position.x - (record.getBlockX() + .5)) <= reach
+            && Math.abs(position.y - record.getBlockY()) <= com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog.MAX_HEIGHT
+            && Math.abs(position.z - (record.getBlockZ() + .5)) <= reach;
     }
 
     @Nonnull
@@ -362,6 +365,8 @@ public final class ShopSpotDisplayService {
             if (displayId != null) {
                 ids.add(displayId);
             }
+            // A neighbour's live copies are not orphans of this display (displays stand side by side).
+            ids.addAll(r.copyDisplayUuids());
         }
         return ids;
     }
@@ -390,9 +395,10 @@ public final class ShopSpotDisplayService {
         @Nonnull Store<EntityStore> store,
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Vector3d pos,
-        @Nonnull ShopSpotRecord record
+        @Nonnull ShopSpotRecord record,
+        @Nullable double[] turn
     ) {
-        Rotation3f rot = ShopSpotDisplayRotation.forRecord(world, record);
+        Rotation3f rot = turned(ShopSpotDisplayRotation.forRecord(world, record), turn);
         TransformComponent tc = store.getComponent(ref, TransformComponent.getComponentType());
         if (tc != null) {
             tc.getPosition().set(pos);
@@ -412,13 +418,14 @@ public final class ShopSpotDisplayService {
         @Nonnull String itemId,
         @Nonnull Vector3d pos,
         float scale,
-        boolean card
+        boolean card,
+        @Nullable double[] turn
     ) {
         Item item = Item.getAssetMap().getAsset(itemId);
         if (item == null) {
             return null;
         }
-        Rotation3f rot = ShopSpotDisplayRotation.forRecord(world, record);
+        Rotation3f rot = turned(ShopSpotDisplayRotation.forRecord(world, record), turn);
         Model model = resolveItemModel(item, scale);
         Store<EntityStore> store = writer.store;
         Holder<EntityStore> holder = store.getRegistry().newHolder();
@@ -443,6 +450,19 @@ public final class ShopSpotDisplayService {
             }
         }
         return writer.addEntity(holder);
+    }
+
+    /** A display's facing with a fixture's extra [pitch, yaw, roll] in degrees (an upright sword, a hung tool). */
+    @Nonnull
+    static Rotation3f turned(@Nonnull Rotation3f base, @Nullable double[] turnDegrees) {
+        if (turnDegrees == null || turnDegrees.length != 3) {
+            return base;
+        }
+        return new Rotation3f(
+            base.pitch() + (float) Math.toRadians(turnDegrees[0]),
+            base.yaw() + (float) Math.toRadians(turnDegrees[1]),
+            base.roll() + (float) Math.toRadians(turnDegrees[2])
+        );
     }
 
     @Nullable

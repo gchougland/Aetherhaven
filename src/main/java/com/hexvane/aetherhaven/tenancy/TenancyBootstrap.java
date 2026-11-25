@@ -27,6 +27,8 @@ public final class TenancyBootstrap {
         AetherhavenTestCommand.addFeatureCheck(new TenancyGuardCheck());
         AetherhavenTestCommand.addFeatureCheck(new TenancySelfCheckCommand());
         AetherhavenTestCommand.addFeatureCheck(new TenancyDisplayCheck());
+        AetherhavenTestCommand.addFeatureCheck(new com.hexvane.aetherhaven.shopdisplay.ShopDisplayReachCheck());
+        AetherhavenTestCommand.addFeatureCheck(new com.hexvane.aetherhaven.shopdisplay.ShopDisplayProofCheck());
         LotRecipeGate.register(core);
     }
 
@@ -37,5 +39,6 @@ public final class TenancyBootstrap {
 
     public static void reloadCatalogs(@Nonnull ClassLoader loader) {
         ShopFixtureCatalog.reload(loader);
+        com.hexvane.aetherhaven.shopdisplay.ShopDisplayRules.reload(loader);
     }
 }

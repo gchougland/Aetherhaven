@@ -47,10 +47,14 @@ public final class TenancyConstants {
         return isBlock(blockId, SIGN_ID);
     }
 
-    /** A display fixture: the plain Shop Spot or one of the shop furniture fixtures. */
+    /**
+     * A display fixture: the plain Shop Spot, one of the shop furniture fixtures, or any block another pack gives a
+     * display layout ({@link ShopFixtureCatalog}). The first four are named here too, so they still count before the
+     * catalog has loaded.
+     */
     public static boolean isFixture(@Nullable String blockId) {
         return isBlock(blockId, SPOT_ID) || isBlock(blockId, COUNTER_ID) || isBlock(blockId, SHELF_ID)
-            || isBlock(blockId, STAND_ID);
+            || isBlock(blockId, STAND_ID) || ShopFixtureCatalog.isDisplay(blockId);
     }
 
     /** Blocks only the tenant of a rented shop may use. */

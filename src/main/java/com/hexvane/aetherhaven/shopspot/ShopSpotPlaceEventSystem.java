@@ -48,6 +48,10 @@ public final class ShopSpotPlaceEventSystem extends EntityEventSystem<EntityStor
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull PlaceBlockEvent event
     ) {
+        // A counter, shelf, rack or any block with a display layout: a working display inside a shop, else furniture.
+        if (com.hexvane.aetherhaven.shopdisplay.ShopDisplays.handlePlace(plugin, archetypeChunk.getReferenceTo(index), store, event)) {
+            return;
+        }
         ItemStack hand = event.getItemInHand();
         if (hand == null || hand.isEmpty() || !AetherhavenConstants.SHOP_SPOT_ITEM_ID.equals(hand.getItemId())) {
             return;

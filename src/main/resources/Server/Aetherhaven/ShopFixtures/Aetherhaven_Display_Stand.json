@@ -1,25 +1,19 @@
 {
   "blockId": "Aetherhaven_Display_Stand",
+  "show": "copies",
+  "accepts": [
+    "any"
+  ],
   "copies": [
     [
       0,
-      0.5,
-      0.15
-    ],
-    [
-      -0.25,
-      0.5,
-      0.15
-    ],
-    [
-      0.25,
-      0.5,
-      0.15
+      0.78,
+      0
     ]
   ],
   "soldOut": [
     0,
-    0.91,
+    0.78,
     0
   ],
   "scale": 0.85

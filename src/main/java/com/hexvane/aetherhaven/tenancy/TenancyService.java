@@ -245,7 +245,10 @@ public final class TenancyService {
         refs.put(REF_REASON, reason.name());
         TenancyReturns.freeze(lease);
         StockChestUseInteraction.drainLive(plot.getPlotId(), lease);
-        Custody.Draft draft = TenancyReturns.draft(lease, listings(registry, plot.getPlotId(), lease.getTenantUuid()), reason, refs);
+        // Every listing of the tenant, and every display they placed, go into the one custody entry.
+        List<TenancyReturns.Listing> goods = new ArrayList<>(listings(registry, plot.getPlotId(), lease.getTenantUuid()));
+        goods.addAll(placedDisplays(registry, plot.getPlotId(), lease.getTenantUuid()));
+        Custody.Draft draft = TenancyReturns.draft(lease, goods, reason, refs);
         ledger.create(draft, Custody.State.HELD).whenComplete((entry, error) -> world.execute(() -> {
             if (error != null || entry == null) {
                 // Nothing reached the ledger, so nothing has moved: the shop goes on as it was.
@@ -274,9 +277,18 @@ public final class TenancyService {
         ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<RecordListing> shown = listings(registry, plot.getPlotId(), entry.owner());
-        town.addTreasuryGoldCoins(TenancyReturns.clear(lease, entry, shown));
+        List<PlacedDisplay> placed = placedDisplays(registry, plot.getPlotId(), entry.owner());
+        List<TenancyReturns.Listing> all = new ArrayList<>(shown);
+        all.addAll(placed);
+        town.addTreasuryGoldCoins(TenancyReturns.clear(lease, entry, all));
         for (RecordListing l : shown) {
             registry.put(l.record());
+        }
+        // The displays the tenant placed are in custody now: the floor is left empty for the next tenant.
+        for (PlacedDisplay d : placed) {
+            if (d.cleared) {
+                com.hexvane.aetherhaven.shopdisplay.ShopDisplays.takeOutAfterLease(world, store, plugin, registry, lease, d.record);
+            }
         }
         // The building goes back to its own state: no goods, and no Sold out cards either.
         for (ShopSpotRecord r : registry.listForPlot(plot.getPlotId())) {
@@ -391,6 +403,50 @@ public final class TenancyService {
         public void clear() {
             ShopListing.clear(record);
         }
+    }
+
+    /** One display item as a custody stack. Replaced only by tests, which have no item assets. */
+    static java.util.function.Function<String, String> displayItemEncoder = id -> MuseumStacks.encode(new ItemStack(id, 1));
+
+    /** A display a tenant placed by hand: at lease end its own item goes to custody with their goods. */
+    static final class PlacedDisplay implements TenancyReturns.Listing {
+        final ShopSpotRecord record;
+        boolean cleared;
+
+        PlacedDisplay(@Nonnull ShopSpotRecord record) {
+            this.record = record;
+        }
+
+        @Override
+        public UUID seller() {
+            return record.getPlacedBy();
+        }
+
+        @Override
+        public List<String> stacks() {
+            String saved = record.getPlacedItemId() == null ? null : displayItemEncoder.apply(record.getPlacedItemId());
+            return saved == null ? List.of() : List.of(saved);
+        }
+
+        @Override
+        public void clear() {
+            cleared = true;
+        }
+    }
+
+    /** Every display on the plot this player placed by hand. */
+    @Nonnull
+    static List<PlacedDisplay> placedDisplays(@Nonnull ShopSpotRegistry registry, @Nonnull UUID plotId, @Nullable UUID placer) {
+        List<PlacedDisplay> out = new ArrayList<>();
+        if (placer == null) {
+            return out;
+        }
+        for (ShopSpotRecord record : registry.listForPlot(plotId)) {
+            if (placer.equals(record.getPlacedBy()) && record.getPlacedItemId() != null) {
+                out.add(new PlacedDisplay(record));
+            }
+        }
+        return out;
     }
 
     @Nonnull

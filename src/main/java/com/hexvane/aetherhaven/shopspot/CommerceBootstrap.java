@@ -113,6 +113,7 @@ public final class CommerceBootstrap {
         plugin.getEntityStoreRegistry().registerSystem(new ShopSpotPlaceEventSystem(core));
         plugin.getEntityStoreRegistry().registerSystem(new TouristPortalPlaceEventSystem(core));
         plugin.getEntityStoreRegistry().registerSystem(new ShopSpotBreakBlockSystem(core));
+        plugin.getEntityStoreRegistry().registerSystem(new com.hexvane.aetherhaven.shopdisplay.ShopDisplayEnvironmentBreakSystem(core));
         plugin.getEntityStoreRegistry().registerSystem(new ShopSpotDisplayTickSystem(core));
         plugin.getEntityStoreRegistry().registerSystem(new ShopSpotLookAtSystem(core));
         core.registerShopPriceTooltipPackets();
@@ -139,6 +140,7 @@ public final class CommerceBootstrap {
                 FurnitureMerchantShopService.scheduleTickFromHub(world, core, wtr);
                 ShopSpotRefreshSystem.onGameMinute(world, store, core, wtr);
                 ShopSpotListingReturns.deliverToOnlineSellers(world, core);
+                com.hexvane.aetherhaven.shopdisplay.ShopDisplays.onGameMinute(world, core);
             }
 
             @Override

@@ -154,6 +154,10 @@ public final class ConstructionCompleter {
                     prefabAnchorWorld,
                     prefabYaw
                 );
+                // Before the stalls are registered, so a shop that already had displays never gets a starter set.
+                if (com.hexvane.aetherhaven.plugin.AetherhavenFeatures.isLoaded(com.hexvane.aetherhaven.plugin.AetherhavenPluginIds.RENTABLE_SHOPS)) {
+                    com.hexvane.aetherhaven.shopdisplay.ShopDisplays.grantStarterOnComplete(plugin, world, town, plot);
+                }
                 ShopSpotExtractor.registerForCompletedBuild(world, plugin, entityStore, town, plotId, plot);
                 TouristPortalExtractor.registerForCompletedBuild(world, plugin, entityStore, town, plotId, plot);
             }

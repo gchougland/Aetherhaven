@@ -1,0 +1,32 @@
+{
+  "blockId": "Aetherhaven_Wall_Shelf",
+  "show": "copies",
+  "accepts": [
+    "small",
+    "food",
+    "tool"
+  ],
+  "copies": [
+    [
+      0,
+      0.34,
+      -0.22
+    ],
+    [
+      -0.28,
+      0.34,
+      -0.22
+    ],
+    [
+      0.28,
+      0.34,
+      -0.22
+    ]
+  ],
+  "soldOut": [
+    0,
+    0.34,
+    -0.16
+  ],
+  "scale": 0.4
+}

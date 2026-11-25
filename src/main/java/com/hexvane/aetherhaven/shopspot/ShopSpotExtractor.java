@@ -47,6 +47,10 @@ public final class ShopSpotExtractor {
                     if (!ShopSpotBlockUtil.isShopSpotBlock(ChunkSectionBlockUtil.blockType(world, x, y, z))) {
                         continue;
                     }
+                    // A display handed back to a former tenant, waiting for its chunk to be cleared: never a stall again.
+                    if (com.hexvane.aetherhaven.shopdisplay.ShopDisplays.isWaitingToClear(town, plotId, x, y, z)) {
+                        continue;
+                    }
                     Vector3i pos = new Vector3i(x, y, z);
                     ShopSpotBlock blockComp = ShopSpotBlockUtil.getBlockComponent(world, pos);
                     if (blockComp != null && blockComp.isConfigured() && !blockComp.isTemplatePlacement()) {

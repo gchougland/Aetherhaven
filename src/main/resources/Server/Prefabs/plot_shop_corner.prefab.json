@@ -652,44 +652,6 @@
       "name": "Empty"
     },
     {
-      "x": 4,
-      "y": 1,
-      "z": -4,
-      "name": "Aetherhaven_Shop_Counter",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "",
-            "TownId": "",
-            "PlotId": "",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          }
-        }
-      },
-      "support": 15
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "z": -4,
-      "name": "Aetherhaven_Shop_Counter",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "",
-            "TownId": "",
-            "PlotId": "",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          }
-        }
-      },
-      "support": 15
-    },
-    {
       "x": 6,
       "y": 1,
       "z": -4,
@@ -708,26 +670,6 @@
       "name": "Wood_Village_Wall_White_Full"
     },
     {
-      "x": 2,
-      "y": 1,
-      "z": -3,
-      "name": "Aetherhaven_Display_Shelf",
-      "rotation": 1,
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "",
-            "TownId": "",
-            "PlotId": "",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          }
-        }
-      },
-      "support": 15
-    },
-    {
       "x": 3,
       "y": 1,
       "z": -3,
@@ -744,26 +686,6 @@
       "y": 1,
       "z": -3,
       "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "z": -3,
-      "name": "Aetherhaven_Display_Shelf",
-      "rotation": 3,
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "",
-            "TownId": "",
-            "PlotId": "",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          }
-        }
-      },
-      "support": 15
     },
     {
       "x": 7,
@@ -794,25 +716,6 @@
       "y": 1,
       "z": -2,
       "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "z": -2,
-      "name": "Aetherhaven_Display_Stand",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "",
-            "TownId": "",
-            "PlotId": "",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          }
-        }
-      },
-      "support": 15
     },
     {
       "x": 6,

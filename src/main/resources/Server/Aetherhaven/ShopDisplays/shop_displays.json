@@ -1,0 +1,42 @@
+{
+  "rentedShopBuyChance": 0.5,
+  "defaultCap": 10,
+  "caps": {
+    "plot_shop_corner": 10,
+    "plot_player_shop": 16
+  },
+  "starterDisplays": {
+    "plot_shop_corner": [
+      { "item": "Aetherhaven_Shop_Counter", "count": 1 },
+      { "item": "Aetherhaven_Display_Shelf", "count": 2 },
+      { "item": "Aetherhaven_Display_Stand", "count": 1 }
+    ]
+  },
+  "kinds": {
+    "armor": {
+      "categories": ["Items.Armors"],
+      "typeTags": ["Armor"],
+      "itemPrefixes": ["Armor_"]
+    },
+    "weapon": {
+      "categories": ["Items.Weapons"],
+      "typeTags": ["Weapon"],
+      "itemPrefixes": ["Weapon_"]
+    },
+    "tool": {
+      "categories": ["Items.Tools"],
+      "typeTags": ["Tool"],
+      "itemPrefixes": ["Tool_"]
+    },
+    "food": {
+      "categories": ["Items.Foods"],
+      "typeTags": ["Food"],
+      "itemPrefixes": ["Food_", "Plant_Fruit_"]
+    },
+    "material": {
+      "categories": ["Items.Ingredients", "Blocks."],
+      "typeTags": ["Ingredient", "Ore", "Rock", "Wood", "Metal", "Soil", "Cloth"],
+      "itemPrefixes": ["Ingredient_", "Ore_"]
+    }
+  }
+}

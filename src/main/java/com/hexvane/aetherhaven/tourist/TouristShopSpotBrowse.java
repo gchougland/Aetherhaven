@@ -9,6 +9,7 @@ import com.hexvane.aetherhaven.poi.PoiOccupancy;
 import com.hexvane.aetherhaven.poi.PoiRegistry;
 import com.hexvane.aetherhaven.shopspot.ShopSpotRecord;
 import com.hexvane.aetherhaven.shopspot.ShopSpotRegistry;
+import com.hexvane.aetherhaven.shopdisplay.ShopDisplays;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -42,6 +43,23 @@ public final class TouristShopSpotBrowse {
             }
         }
         return out;
+    }
+
+    /**
+     * The spots a tourist may walk to on this plot: displays nobody can reach are never chosen, and when something is
+     * for sale only the stocked spots are offered, so a shopper goes to the goods.
+     */
+    @Nonnull
+    public static List<ShopSpotRecord> listBrowsable(@Nonnull World world, @Nonnull ShopSpotRegistry registry, @Nonnull UUID plotId) {
+        List<ShopSpotRecord> stocked = new ArrayList<>();
+        List<ShopSpotRecord> rest = new ArrayList<>();
+        for (ShopSpotRecord record : listOnPlot(registry, plotId)) {
+            if (ShopDisplays.isDisplayRecord(world, record) && !ShopDisplays.reachable(world, record)) {
+                continue;
+            }
+            (record.hasStock() ? stocked : rest).add(record);
+        }
+        return stocked.isEmpty() ? rest : stocked;
     }
 
     public static boolean plotHasShopSpots(@Nonnull ShopSpotRegistry registry, @Nonnull UUID plotId) {
@@ -107,6 +125,10 @@ public final class TouristShopSpotBrowse {
         @Nullable Vector3d preferNear,
         @Nullable Map<String, Integer> occupancy
     ) {
+        // A display (counter, shelf, rack...): walk up to its own customer cell, in front of it or at a side.
+        if (ShopDisplays.isDisplayRecord(world, spot)) {
+            return ShopDisplays.standCell(world, spot, occupancy);
+        }
         Vector3i block = spot.getBlockPosition();
         int[] forward = horizontalForwardWorld(world, block);
         double shopCx = block.x + 0.5;

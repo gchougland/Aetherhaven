@@ -46,6 +46,7 @@ public final class TenancyAuthoring {
         return poi == null ? null : new int[] {poi.getLocalX(), poi.getLocalY(), poi.getLocalZ()};
     }
 
+    /** Displays the building ships with (zero for an empty floor); recorded only as information. */
     private static int displays(@Nonnull PlotCreatorDraft draft) {
         int n = 0;
         for (PlotCreatorPoiDraft poi : draft.getPois()) {
@@ -58,14 +59,17 @@ public final class TenancyAuthoring {
         return n;
     }
 
-    /** The save barrier for both writers: a rentable shop needs its sign, a display and its safe recorded. */
+    /**
+     * The save barrier for both writers: a rentable shop needs its sign, its safe and its Stock Chest recorded.
+     * Displays are no longer required: tenants craft and place their own, so a shop may ship with an empty floor.
+     */
     @Nullable
     public static String validationError(@Nonnull PlotCreatorDraft draft, @Nullable AetherhavenPlugin plugin) {
         if (!isRentable(draft, plugin)) {
             return null;
         }
         if (recorded(draft, TenancyConstants.SIGN_ID) == null || recorded(draft, TenancyConstants.SAFE_ID) == null
-            || displays(draft) < 1) {
+            || recorded(draft, TenancyConstants.STOCK_CHEST_ID) == null) {
             return ERROR;
         }
         return null;

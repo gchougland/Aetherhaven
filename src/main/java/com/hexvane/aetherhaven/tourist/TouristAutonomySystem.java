@@ -1120,7 +1120,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
             return false;
         }
         ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
-        List<ShopSpotRecord> spots = TouristShopSpotBrowse.listOnPlot(registry, plotId);
+        List<ShopSpotRecord> spots = TouristShopSpotBrowse.listBrowsable(world, registry, plotId);
         if (spots.isEmpty()) {
             return false;
         }
@@ -1282,7 +1282,8 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         ShopSpotRecord shopSpot = targetId != null ? shopRegistry.get(targetId) : null;
         if (shopSpot != null) {
             ShopSpotBrowseVisuals.endPonder(ref, store, commandBuffer);
-            tryTouristPlayerShopPurchase(ref, store, autonomy, town, world, shopSpot.getPlotId(), now);
+            // Buy what was looked at: this display's item, in the player shop or a let rented shop.
+            tryTouristBuyAtDisplay(ref, store, autonomy, town, world, shopSpot);
             autonomy.setPhase(TouristAutonomyState.PHASE_VISIT);
             commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
             if (tryTravelToNextShopSpot(ref, store, commandBuffer, npc, autonomy, now, town, world)) {
@@ -1320,6 +1321,44 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         scheduleNextPoiPick(autonomy, now, ref.hashCode());
         commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
         clearAutonomyRoleState(ref, npc, commandBuffer);
+    }
+
+    private void tryTouristBuyAtDisplay(
+        @Nonnull Ref<EntityStore> ref,
+        @Nonnull Store<EntityStore> store,
+        @Nonnull TouristAutonomyState autonomy,
+        @Nonnull TownRecord town,
+        @Nonnull World world,
+        @Nonnull ShopSpotRecord spot
+    ) {
+        if (autonomy.isShopPurchaseDoneThisVisit()
+            || !com.hexvane.aetherhaven.shopdisplay.ShopDisplays.npcBuysHere(plugin, town, spot.getPlotId())) {
+            return;
+        }
+        if (!spot.isPlayerControlled() || !spot.hasStock() || spot.getSellerUuid() == null) {
+            return;
+        }
+        UUIDComponent uc = store.getComponent(ref, UUIDComponent.getComponentType());
+        if (uc == null) {
+            return;
+        }
+        String buyerName = "A visitor";
+        TownsfolkCharacterBinding tb = store.getComponent(ref, TownsfolkCharacterBinding.getComponentType());
+        if (tb != null && !tb.getCharacterId().isBlank()) {
+            TownsfolkCharacterDefinition ch = plugin.getTownsfolkCharacterCatalog().byId(tb.getCharacterId().trim());
+            if (ch != null && ch.getDisplayName() != null && !ch.getDisplayName().isBlank()) {
+                buyerName = ch.getDisplayName().trim();
+            }
+        }
+        TransformComponent at = store.getComponent(ref, TransformComponent.getComponentType());
+        if (at != null) {
+            com.hexvane.aetherhaven.shopdisplay.ShopDisplays.logShopperAt(buyerName, at.getPosition(), spot);
+        }
+        // One roll per visit, as before; a closed or emptied display may be tried again.
+        var outcome = NpcShopSpotBuyerService.attemptAt(world, town.getTownId(), spot.getPlotId(), spot.getSpotId(), buyerName, uc.getUuid());
+        if (outcome.visitComplete()) {
+            autonomy.setShopPurchaseDoneThisVisit(true);
+        }
     }
 
     private void tryTouristPlayerShopPurchase(

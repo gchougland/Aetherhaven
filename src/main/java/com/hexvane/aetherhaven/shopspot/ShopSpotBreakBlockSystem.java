@@ -43,8 +43,9 @@ public final class ShopSpotBreakBlockSystem extends EntityEventSystem<EntityStor
         if (!ShopSpotBlockUtil.isShopSpotBlock(event.getBlockType())) {
             return;
         }
-        Vector3i pos = event.getTargetBlock();
         World world = store.getExternalData().getWorld();
+        // The top of a two-cell display breaks the display.
+        Vector3i pos = com.hexvane.aetherhaven.shopdisplay.ShopDisplays.origin(world, event.getTargetBlock());
         ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
         ShopSpotRecord record = registry.getAtBlock(pos.x(), pos.y(), pos.z());
         if (record == null) {
@@ -66,14 +67,21 @@ public final class ShopSpotBreakBlockSystem extends EntityEventSystem<EntityStor
         if (creative || plotCreatorBounds) {
             ShopSpotInteractionCleanup.healLegacyQuantityOverlay(playerRef, commandBuffer);
             if (record != null) {
+                // Once the block is really gone the stock goes back to its seller (it used to be deleted here).
                 ShopSpotDisplayService.removeDisplay(world, store, commandBuffer, plugin, registry, record);
-                registry.remove(record.getSpotId());
-                ShopSpotPersistence.save(world, plugin, registry);
+                com.hexvane.aetherhaven.shopdisplay.ShopDisplays.retireIfGone(world, plugin, record.getBlockPosition());
             }
             return;
         }
 
         if (record != null) {
+            // The tenant moves their own displays, the player shop's managers theirs: stock back first, then the
+            // block drops as its item. Every other stall stays put in survival, as before.
+            if (com.hexvane.aetherhaven.shopdisplay.ShopDisplays.mayBreakInSurvival(plugin, world, record, uc != null ? uc.getUuid() : null)) {
+                ShopSpotDisplayService.removeDisplay(world, store, commandBuffer, plugin, registry, record);
+                com.hexvane.aetherhaven.shopdisplay.ShopDisplays.retireIfGone(world, plugin, record.getBlockPosition());
+                return;
+            }
             event.setCancelled(true);
         }
     }

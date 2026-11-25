@@ -22,8 +22,10 @@ import org.junit.jupiter.api.io.TempDir;
  */
 @Tag("curiosities")
 class RentableShopAuthoringTest {
-    private static final List<String> EQUIPMENT = List.of("Aetherhaven_Shop_Sign", "Aetherhaven_Shop_Counter", "Aetherhaven_Display_Shelf",
-        "Aetherhaven_Display_Stand", "Aetherhaven_Stock_Chest", "Aetherhaven_Strongroom_Door", "Aetherhaven_Shop_Safe");
+    private static final List<String> EQUIPMENT = List.of("Aetherhaven_Shop_Sign", "Aetherhaven_Stock_Chest",
+        "Aetherhaven_Strongroom_Door", "Aetherhaven_Shop_Safe");
+    /** Displays are the tenant's own now: placed by hand, never required equipment. */
+    private static final List<String> DISPLAYS = List.of("Aetherhaven_Shop_Counter", "Aetherhaven_Display_Shelf", "Aetherhaven_Display_Stand");
 
     private static PlotCreatorDraft draft(String id) {
         var d = new PlotCreatorDraft();
@@ -72,6 +74,27 @@ class RentableShopAuthoringTest {
         }
         assertNotNull(def.getTenancy());
         assertTrue(def.getTenancy().isComplete(), "the shipped corner shop can be let");
+        for (var d : List.of(fresh, edited, variant)) {
+            for (String display : DISPLAYS) {
+                assertFalse(CoreBuildingSpecialties.required(d, null).contains(display), display + " is no longer required in " + d.getConstructionId());
+            }
+            assertFalse(PlotBuildingKindRequirements.requiresNpcShopSpots(d, null), "a shop for rent needs no built-in Shop Spot");
+        }
+    }
+
+    @Test
+    void olderShopJsonStaysValidAndANewShopNeedsNoDisplay() {
+        var older = new Gson().fromJson("{\"kind\":\"shop\",\"signLocalPos\":[2,3,0],\"stockChestLocalPos\":[2,1,-8],\"displayCount\":5}",
+            TenancyDefinition.class);
+        assertTrue(older.isComplete(), "a shop saved with displays still lets");
+        var empty = new Gson().fromJson("{\"kind\":\"shop\",\"signLocalPos\":[2,3,0],\"displayCount\":0}", TenancyDefinition.class);
+        assertTrue(empty.isComplete(), "a shop with an empty floor lets");
+        assertFalse(new Gson().fromJson("{\"kind\":\"shop\",\"displayCount\":3}", TenancyDefinition.class).isComplete(), "no sign, no lease");
+        var d = draft("plot_shop_corner");
+        placeAll(d);
+        assertNull(TenancyAuthoring.validationError(d, null), "sign, chest and safe are enough");
+        d.getPois().removeIf(p -> "Aetherhaven_Stock_Chest".equals(p.getBlockTypeId()));
+        assertNotNull(TenancyAuthoring.validationError(d, null), "the Stock Chest stays required");
     }
 
     @Test
@@ -86,10 +109,11 @@ class RentableShopAuthoringTest {
         TenancyDefinition t = written.getTenancy();
         assertNotNull(t);
         assertArrayEquals(new int[] {0, 1, -3}, t.getSignLocalPos());
-        assertArrayEquals(new int[] {4, 1, -3}, t.getStockChestLocalPos());
-        assertArrayEquals(new int[] {5, 1, -3}, t.getStrongroomDoorLocalPos());
-        assertEquals(3, t.getDisplayCount());
-        assertArrayEquals(new int[] {6, 1, -3}, written.getShopSafeLocalPos());
+        assertArrayEquals(new int[] {1, 1, -3}, t.getStockChestLocalPos());
+        assertArrayEquals(new int[] {2, 1, -3}, t.getStrongroomDoorLocalPos());
+        assertEquals(0, t.getDisplayCount(), "an empty shop floor saves");
+        assertTrue(t.isComplete(), "and can be let");
+        assertArrayEquals(new int[] {3, 1, -3}, written.getShopSafeLocalPos());
 
         BuildingEditorJsonWriter.writeMerged(dir.resolve("edit.json"), d, Map.of("keepMe", "yes"));
         String edited = Files.readString(dir.resolve("edit.json"));

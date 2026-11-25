@@ -54,6 +54,32 @@ public final class ShopSpotRecord {
     @Nullable
     private transient java.util.List<UUID> copyDisplayUuids;
 
+    /** The player who placed this display by hand; null for a display the building came with. */
+    @Nullable
+    private UUID placedBy;
+
+    @Nullable
+    public UUID getPlacedBy() {
+        return placedBy;
+    }
+
+    public void setPlacedBy(@Nullable UUID placedBy) {
+        this.placedBy = placedBy;
+    }
+
+    /** The item a hand-placed display is picked up as, so it can be handed back even while its chunk is unloaded. */
+    @Nullable
+    private String placedItemId;
+
+    @Nullable
+    public String getPlacedItemId() {
+        return placedItemId;
+    }
+
+    public void setPlacedItemId(@Nullable String placedItemId) {
+        this.placedItemId = placedItemId != null && !placedItemId.isBlank() ? placedItemId.trim() : null;
+    }
+
     public boolean isSoldOut() {
         return soldOut;
     }

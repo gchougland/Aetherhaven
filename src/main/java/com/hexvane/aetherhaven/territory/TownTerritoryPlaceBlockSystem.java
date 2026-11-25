@@ -59,6 +59,12 @@ public final class TownTerritoryPlaceBlockSystem extends EntityEventSystem<Entit
         if (TownTerritoryGuard.shouldBypassPlayer(player, playerUuid, pos, store, ref)) {
             return;
         }
+        // A shop's tenant or managers set out its displays; the display's own rules decide the rest.
+        var hand = event.getItemInHand();
+        if (com.hexvane.aetherhaven.shopdisplay.ShopDisplays.guardAllows(plugin, world, town, playerUuid, pos,
+            hand == null || hand.isEmpty() ? null : hand.getItemId(), false)) {
+            return;
+        }
         if (com.hexvane.aetherhaven.tenancy.TenancyHooks.refuseEdit(plugin, town, pos)
             || !TownTerritoryGuard.allowsWithLots(TownTerritoryGuard.playerMayPlace(town, playerUuid), town, playerUuid, pos)) {
             event.setCancelled(true);

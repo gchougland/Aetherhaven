@@ -25,6 +25,7 @@ import javax.annotation.Nullable;
  * store directly.
  */
 public final class NpcShopSpotBuyerService {
+    private static final com.hypixel.hytale.logger.HytaleLogger LOGGER = com.hypixel.hytale.logger.HytaleLogger.forEnclosingClass();
     public enum Result { UNAVAILABLE, DECLINED, PURCHASED;
         public boolean visitComplete() { return this != UNAVAILABLE; }
     }
@@ -78,10 +79,55 @@ public final class NpcShopSpotBuyerService {
             return Result.UNAVAILABLE;
         }
         ShopSpotRecord record = listings.get(ThreadLocalRandom.current().nextInt(listings.size()));
+        return buy(world, plugin, store, tm, town, registry, record, playerShopPlotId, buyerDisplayName, buyerEntityUuid);
+    }
+
+    /** Schedules a purchase of the item on one display, the one the NPC walked up to. Safe from tick systems. */
+    public static void scheduleBuyAt(
+        @Nonnull World world,
+        @Nonnull UUID townId,
+        @Nonnull UUID plotId,
+        @Nonnull UUID spotId,
+        @Nonnull String buyerDisplayName,
+        @Nullable UUID buyerEntityUuid
+    ) {
+        world.execute(() -> attemptAt(world, townId, plotId, spotId, buyerDisplayName, buyerEntityUuid));
+    }
+
+    /**
+     * A villager or tourist standing at one display buys the item on it: that display, never another listing of the
+     * shop. The money goes exactly where a player's purchase there would.
+     */
+    public static Result attemptAt(World world, UUID townId, UUID plotId, UUID spotId, String buyerDisplayName, UUID buyerEntityUuid) {
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        Store<EntityStore> store = world.getEntityStore() != null ? world.getEntityStore().getStore() : null;
+        if (plugin == null || store == null) {
+            return Result.UNAVAILABLE;
+        }
+        TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+        TownRecord town = tm.getTown(townId);
+        PlotInstance plot = town == null ? null : town.findPlotById(plotId);
+        if (plot == null || !plot.isAllowNpcShopPurchases()) {
+            return Result.UNAVAILABLE;
+        }
+        ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
+        ShopSpotRecord record = registry.get(spotId);
+        if (record == null || !plotId.equals(record.getPlotId()) || !record.isPlayerControlled() || !record.hasStock()
+            || record.getSellerUuid() == null) {
+            return Result.UNAVAILABLE;
+        }
+        return buy(world, plugin, store, tm, town, registry, record, plotId, buyerDisplayName, buyerEntityUuid);
+    }
+
+    private static Result buy(World world, AetherhavenPlugin plugin, Store<EntityStore> store, TownManager tm, TownRecord town,
+                              ShopSpotRegistry registry, ShopSpotRecord record, UUID playerShopPlotId, String buyerDisplayName,
+                              UUID buyerEntityUuid) {
         if (!ShopSpotOpenService.isOpen(record, town, world, store)) {
             return Result.UNAVAILABLE;
         }
-        int commerce = com.hexvane.aetherhaven.autonomy.ShopClerkWorkService.attendingSkill(store, town, playerShopPlotId);
+        // A rented shop has no clerk: a flat chance from the shop display rules. The player shop keeps its clerk rule.
+        boolean letShop = com.hexvane.aetherhaven.shopdisplay.ShopDisplays.isLetShop(town, playerShopPlotId);
+        int commerce = letShop ? 0 : com.hexvane.aetherhaven.autonomy.ShopClerkWorkService.attendingSkill(store, town, playerShopPlotId);
         String itemId = record.getItemId();
         if (itemId == null || record.getStock() <= 0) {
             return Result.UNAVAILABLE;
@@ -97,7 +143,15 @@ public final class NpcShopSpotBuyerService {
         if (totalCost <= 0L) {
             return Result.UNAVAILABLE;
         }
-        if (!ShopStaffing.makesPurchase(commerce, ThreadLocalRandom.current().nextDouble())) return Result.DECLINED;
+        double roll = ThreadLocalRandom.current().nextDouble();
+        boolean buys = letShop
+            ? roll < com.hexvane.aetherhaven.shopdisplay.ShopDisplayRules.get().rentedShopBuyChance()
+            : ShopStaffing.makesPurchase(commerce, roll);
+        if (!buys) {
+            LOGGER.atInfo().log("NPC shop: %s looked at %s on display %s and did not buy (roll %.2f)",
+                buyerDisplayName, record.getItemId(), record.getSpotId(), roll);
+            return Result.DECLINED;
+        }
         ShopSpotPurchaseService.creditSellerPayout(plugin, town, record, totalCost);
         TownLogService.appendEntry(
             town,
@@ -123,6 +177,9 @@ public final class NpcShopSpotBuyerService {
         com.hexvane.aetherhaven.autonomy.ShopClerkWorkService.completedSale(store,town,playerShopPlotId);
         tm.updateTown(town);
         ShopSpotDisplayService.syncDisplay(world, store, null, plugin, registry, record, town);
+        LOGGER.atInfo().log("NPC shop: %s bought %s x%s for %s gold at display %s (%s,%s,%s), %s left; paid to %s",
+            buyerDisplayName, itemId, itemQty, totalCost, record.getSpotId(), record.getBlockX(), record.getBlockY(),
+            record.getBlockZ(), record.getStock(), letShop ? "the shop's safe" : "the seller's player-shop safe");
         return Result.PURCHASED;
     }
 }

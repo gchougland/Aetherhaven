@@ -16,13 +16,27 @@ import org.joml.Vector3d;
 import org.joml.Vector3i;
 
 /**
- * Where a display fixture shows its stock (design A.2): 1, 2 or 3 copies of the listed item as the stock grows, or a
- * Sold out card once a rented shop's last copy has sold. Null means "show it the old way" (one copy above the plain
- * Shop Spot), so every shop that has no fixture layout is unchanged.
+ * Where a display fixture shows its stock (design A.2): one copy of the listed item per item left, up to the display's
+ * number of places, or a Sold out card once a rented shop's last copy has sold. Null means "show it the old way" (one
+ * copy above the plain Shop Spot), so every shop that has no fixture layout is unchanged.
  */
 public final class TenancyDisplays {
-    /** What a display shows. */
-    public record Plan(@Nonnull List<Vector3d> places, float scale, boolean soldOut) {}
+    /**
+     * What a display shows.
+     *
+     * @param rotations extra [pitch, yaw, roll] of each copy (an entry may be null), or null for none
+     */
+    public record Plan(@Nonnull List<Vector3d> places, float scale, boolean soldOut, @Nullable List<double[]> rotations) {
+        public Plan(@Nonnull List<Vector3d> places, float scale, boolean soldOut) {
+            this(places, scale, soldOut, null);
+        }
+
+        /** The extra turn of copy {@code i}, or null. */
+        @Nullable
+        public double[] rotation(int i) {
+            return rotations == null || i < 0 || i >= rotations.size() ? null : rotations.get(i);
+        }
+    }
 
     private TenancyDisplays() {}
 
@@ -40,17 +54,28 @@ public final class TenancyDisplays {
             boolean card = record.isSoldOut() && record.isPlayerControlled() && lease != null && lease.hasTenant();
             return card ? new Plan(List.of(place(at, yaw, fixture.soldOut())), 1f, true) : new Plan(List.of(), 1f, false);
         }
-        int n = Math.min(fixture.copies().size(), ShopFixtureCatalog.copiesFor(record.getStock()));
+        List<Vector3d> places = places(at, yaw, fixture, record.getStock());
+        List<double[]> turns = new ArrayList<>(places.size());
+        for (int i = 0; i < places.size(); i++) {
+            turns.add(fixture.rotation(i));
+        }
+        return new Plan(places, fixture.scale(), false, turns);
+    }
+
+    /** The world places of the copies a stock shows on this fixture at this block and facing. Pure. */
+    @Nonnull
+    public static List<Vector3d> places(@Nonnull Vector3i at, @Nonnull Rotation yaw, @Nonnull ShopFixtureCatalog.Fixture fixture, int stock) {
+        int n = ShopFixtureCatalog.copiesFor(stock, fixture.positions());
         List<Vector3d> out = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
             out.add(place(at, yaw, fixture.copies().get(i)));
         }
-        return new Plan(out, fixture.scale(), false);
+        return out;
     }
 
-    /** A fixture-local offset (blocks, facing north) at this block, turned with it. */
+    /** A fixture-local offset (blocks, default facing) at this block, turned with it. */
     @Nonnull
-    static Vector3d place(@Nonnull Vector3i block, @Nonnull Rotation yaw, @Nonnull double[] offset) {
+    public static Vector3d place(@Nonnull Vector3i block, @Nonnull Rotation yaw, @Nonnull double[] offset) {
         Vector3i d = PrefabLocalOffset.rotate(yaw, (int) Math.round(offset[0] * 32), 0, (int) Math.round(offset[2] * 32));
         return new Vector3d(block.x + 0.5 + d.x / 32.0, block.y + offset[1], block.z + 0.5 + d.z / 32.0);
     }

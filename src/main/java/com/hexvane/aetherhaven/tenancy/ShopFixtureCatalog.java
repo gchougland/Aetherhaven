@@ -43,6 +43,18 @@ public final class ShopFixtureCatalog {
         /** Size of the shown items, 1 = as the Shop Spot shows them. */
         @SerializedName("scale")
         float scale = 1f;
+        /** How the stock is drawn: {@code copies} (default), {@code upright} or {@code worn}. */
+        @SerializedName("show")
+        String show;
+        /**
+         * Optional turn of the shown copies, [pitch, yaw, roll] in degrees, added to the display's own facing: one triple
+         * for every copy, or a list with one triple per copy.
+         */
+        @SerializedName("rotation")
+        com.google.gson.JsonElement rotation;
+        /** The kinds of goods this display takes (see {@code ShopDisplayKinds}); absent means {@code ["any"]}. */
+        @SerializedName("accepts")
+        List<String> accepts;
 
         public String blockId() {
             return blockId;
@@ -53,22 +65,94 @@ public final class ShopFixtureCatalog {
             return copies == null ? List.of() : copies;
         }
 
+        /** Where the Sold out card stands; a file without one uses its first copy place. */
         @Nullable
         public double[] soldOut() {
-            return soldOut != null && soldOut.length == 3 ? soldOut : null;
+            if (soldOut != null && soldOut.length == 3) {
+                return soldOut;
+            }
+            return copies != null && !copies.isEmpty() ? copies.get(0) : null;
         }
 
         public float scale() {
             return scale <= 0f ? 1f : scale;
         }
 
-        /** True when the entry can be used: a block, 1 to 3 copy places of three numbers each, and a card place. */
+        /** {@code copies}, {@code upright} or {@code worn}; anything else reads as {@code copies}. */
+        @Nonnull
+        public String show() {
+            if (show == null) {
+                return SHOW_COPIES;
+            }
+            String s = show.trim().toLowerCase(java.util.Locale.ROOT);
+            return SHOW_UPRIGHT.equals(s) || SHOW_WORN.equals(s) ? s : SHOW_COPIES;
+        }
+
+        /** The extra turn of copy {@code i} in degrees, or null for none. */
+        @Nullable
+        public double[] rotation(int i) {
+            if (rotation == null || !rotation.isJsonArray()) {
+                return null;
+            }
+            var array = rotation.getAsJsonArray();
+            if (array.size() == 3 && array.get(0).isJsonPrimitive()) {
+                return triple(array);
+            }
+            if (array.isEmpty()) {
+                return null;
+            }
+            var one = array.get(Math.min(i, array.size() - 1));
+            return one.isJsonArray() ? triple(one.getAsJsonArray()) : null;
+        }
+
+        @Nullable
+        private static double[] triple(@Nonnull com.google.gson.JsonArray a) {
+            if (a.size() != 3) {
+                return null;
+            }
+            try {
+                return new double[] {a.get(0).getAsDouble(), a.get(1).getAsDouble(), a.get(2).getAsDouble()};
+            } catch (RuntimeException e) {
+                return null;
+            }
+        }
+
+        /** The kinds taken, lower case; {@code ["any"]} when the file names none. */
+        @Nonnull
+        public List<String> accepts() {
+            if (accepts == null || accepts.isEmpty()) {
+                return List.of("any");
+            }
+            List<String> out = new ArrayList<>();
+            for (String a : accepts) {
+                if (a != null && !a.isBlank()) {
+                    out.add(a.trim().toLowerCase(java.util.Locale.ROOT));
+                }
+            }
+            return out.isEmpty() ? List.of("any") : out;
+        }
+
+        /**
+         * How many copy places are drawn: every one for {@code copies} and {@code upright}, only the first for
+         * {@code worn} (one armour piece on its mannequin).
+         */
+        public int positions() {
+            return SHOW_WORN.equals(show()) ? Math.min(1, copies().size()) : copies().size();
+        }
+
+        /**
+         * True when the entry can be used: a block, 1 to {@link #MAX_COPIES} copy places of three numbers each, inside
+         * the block's neighbourhood. The Sold out card place is optional.
+         */
         public boolean valid() {
-            if (blockId == null || blockId.isBlank() || copies == null || copies.isEmpty() || copies.size() > 3 || soldOut() == null) {
+            if (blockId == null || blockId.isBlank() || copies == null || copies.isEmpty() || copies.size() > MAX_COPIES
+                || soldOut() == null) {
                 return false;
             }
             for (double[] c : copies) {
-                if (c == null || c.length != 3 || Math.abs(c[0]) > 1 || Math.abs(c[2]) > 1 || c[1] < 0 || c[1] > 3) {
+                // Within the reach the display sweep looks for leftover copies after a restart (a display may span
+                // several cells, as wide as a wardrobe).
+                if (c == null || c.length != 3 || Math.abs(c[0]) > MAX_REACH || Math.abs(c[2]) > MAX_REACH || c[1] < 0 || c[1] > MAX_HEIGHT) {
                     return false;
                 }
             }
@@ -76,14 +160,43 @@ public final class ShopFixtureCatalog {
         }
     }
 
+    public static final String SHOW_COPIES = "copies";
+    public static final String SHOW_UPRIGHT = "upright";
+    public static final String SHOW_WORN = "worn";
+    /** Most copy places one display may have. */
+    public static final int MAX_COPIES = 24;
+    /** How far a copy may sit from the display's main cell centre, across (blocks). */
+    public static final double MAX_REACH = 2.5;
+    /**
+     * How high a copy may sit above the display's main cell floor (blocks): two cells, so the leftover sweep never
+     * reaches the display on the floor above.
+     */
+    public static final double MAX_HEIGHT = 2.0;
+
     private ShopFixtureCatalog() {}
 
-    /** How many copies a stock of this size shows: 1 for 1 to 4, 2 for 5 to 15, 3 for 16 or more (design A.2). */
-    public static int copiesFor(int stock) {
-        if (stock <= 0) {
-            return 0;
-        }
-        return stock <= 4 ? 1 : stock <= 15 ? 2 : 3;
+    /**
+     * How many copies a stock of this size shows: one per item left, up to the display's number of places. Five
+     * potions on a five-place shelf show five; two show two; none shows none.
+     */
+    public static int copiesFor(int stock, int positions) {
+        return Math.max(0, Math.min(stock, positions));
+    }
+
+    /** True when this block (any state) has a display layout: every such block is a shop display. */
+    public static boolean isDisplay(@Nullable String blockId) {
+        return get(blockId) != null;
+    }
+
+    /** For tests: load fixtures without the asset packs. */
+    public static void replaceForTests(@Nonnull Map<String, Fixture> map) {
+        fixtures = Map.copyOf(map);
+    }
+
+    /** For tests: parse one fixture file from any package. */
+    @Nullable
+    public static Fixture parseForTests(@Nonnull String json) {
+        return parse(json);
     }
 
     @Nullable

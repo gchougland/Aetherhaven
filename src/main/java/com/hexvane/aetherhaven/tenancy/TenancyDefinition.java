@@ -54,9 +54,12 @@ public final class TenancyDefinition {
         return Math.max(0, displayCount);
     }
 
-    /** True when the shop can be let: it has a sign and at least one display. */
+    /**
+     * True when the shop can be let: it has a sign. Displays are the tenant's own now (they place them), so a shop with
+     * an empty floor can be let; {@code displayCount} stays only as a record of what a building shipped with.
+     */
     public boolean isComplete() {
-        return getSignLocalPos() != null && getDisplayCount() >= 1;
+        return getSignLocalPos() != null;
     }
 
     @Nullable

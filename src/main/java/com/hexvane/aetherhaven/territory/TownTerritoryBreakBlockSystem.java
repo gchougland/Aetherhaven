@@ -59,6 +59,10 @@ public final class TownTerritoryBreakBlockSystem extends EntityEventSystem<Entit
         if (TownTerritoryGuard.shouldBypassPlayer(player, playerUuid, pos, store, ref)) {
             return;
         }
+        if (event.getBlockType() != null && com.hexvane.aetherhaven.shopdisplay.ShopDisplays.guardAllows(plugin, world, town,
+            playerUuid, pos, event.getBlockType().getId(), true)) {
+            return;
+        }
         if (com.hexvane.aetherhaven.production.MiningNodeBlocks.managed(world,town,pos) || com.hexvane.aetherhaven.tenancy.TenancyHooks.refuseEdit(plugin, town, pos)) {
             event.setCancelled(true);
             return;

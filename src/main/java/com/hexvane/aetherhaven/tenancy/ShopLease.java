@@ -46,6 +46,14 @@ public final class ShopLease {
     /** Set while a lease is being ended (design A.6): the custody entry that holds the goods. */
     private String endingCustodyId;
 
+    /** The building's starter displays went into its Stock Chest. Null in saves older than player-placed displays. */
+    private Boolean starterDisplaysGiven;
+    /**
+     * Displays a former tenant placed, now in their custody, whose blocks still stand because their chunk was not
+     * loaded when the lease ended: "x,y,z" cells, cleared as soon as they load. Never registered again meanwhile.
+     */
+    private List<String> displaysToClear;
+
     private int sales;
     private long goldTaken;
     private int periodsPaid;
@@ -194,6 +202,25 @@ public final class ShopLease {
             stockChest = new ArrayList<>();
         }
         return stockChest;
+    }
+
+    /** Null: a lease from an older save, which never gets a starter set. */
+    @Nullable
+    public Boolean getStarterDisplaysGiven() {
+        return starterDisplaysGiven;
+    }
+
+    public void setStarterDisplaysGiven(boolean given) {
+        this.starterDisplaysGiven = given;
+    }
+
+    /** The cells of handed-back displays still to take out of the world, a live list (never null). */
+    @Nonnull
+    public List<String> displaysToClear() {
+        if (displaysToClear == null) {
+            displaysToClear = new ArrayList<>();
+        }
+        return displaysToClear;
     }
 
     @Nullable

@@ -1,7 +1,7 @@
 {
   "id": "plot_shop_corner",
   "displayName": "Corner Shop for Rent",
-  "description": "A small timber shop with a counter, shelves, a stockroom and a strongroom. Let it to another player from its sign.",
+  "description": "A small timber shop with an empty floor, a stockroom and a strongroom. Let it to another player from its sign; they set out their own displays.",
   "displayNameLangKey": "aetherhaven_shops.building.plot_shop_corner.name",
   "prefabPath": "plot_shop_corner.prefab.json",
   "plotTokenItemId": "Aetherhaven_Plot_Token_Shop_Corner",
@@ -42,7 +42,7 @@
     "signLocalPos": [2, 3, 0],
     "stockChestLocalPos": [2, 1, -8],
     "strongroomDoorLocalPos": [6, 1, -6],
-    "displayCount": 5
+    "displayCount": 0
   },
   "styleId": "core",
   "frontFacing": "North",

@@ -117,6 +117,8 @@ public final class ShopSpotLookAtSystem extends EntityTickingSystem<EntityStore>
             return;
         }
         LAST_SIG.put(pr.getUuid(), sig);
+        // The shop's tenant or manager is told when no customer can reach this display.
+        com.hexvane.aetherhaven.shopdisplay.ShopDisplays.warnOnLook(world, plugin, record, pr);
         ShopSpotStatusHud hud = ShopSpotHudSupport.obtainHud(player, pr);
         hud.refresh(world, record, town, gameDay, pr.getUuid(), plugin);
     }

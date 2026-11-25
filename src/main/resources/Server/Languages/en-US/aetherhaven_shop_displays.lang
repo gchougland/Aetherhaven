@@ -1,0 +1,17 @@
+place.done=This display is now part of your shop. Hold goods and use it to put them up for sale.
+place.furniture=Displays only sell inside a shop. This one is just furniture here.
+place.notTenant=Only the shop's tenant can set out displays here.
+place.noPermission=Only the town owner and members who may use shop spots can set out displays here.
+place.notLet=Displays go in once someone rents this shop.
+place.full=This shop already has {count} displays, as many as it takes.
+unreachable=No customer can reach this display. Leave a free space in front of it or beside it.
+list.wrongKind1=This display only takes {a}.
+list.wrongKind2=This display only takes {a} or {b}.
+list.wrongKind3=This display only takes {a}, {b} or {c}.
+kind.any=anything
+kind.weapon=weapons
+kind.tool=tools
+kind.armor=armour
+kind.food=food
+kind.material=materials
+kind.small=small goods

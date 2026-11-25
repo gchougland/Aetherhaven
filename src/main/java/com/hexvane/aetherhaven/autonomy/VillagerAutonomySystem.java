@@ -2548,7 +2548,8 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
             return;
         }
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        if (plugin == null || !ShopSpotPurchaseService.isPlayerShopPlot(plugin, townRecord, poi.getPlotId())) {
+        // The player shop, or a let rented shop (whose displays NPCs now walk up to as well).
+        if (plugin == null || !com.hexvane.aetherhaven.shopdisplay.ShopDisplays.npcBuysHere(plugin, townRecord, poi.getPlotId())) {
             return;
         }
         PlotInstance plot = townRecord.findPlotById(poi.getPlotId());
@@ -2568,13 +2569,29 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         }
         String roleId = npc.getRoleName();
         String buyerName = roleId != null ? AetherhavenRoleLabels.displayNameForRoleId(roleId.trim()) : "A villager";
-        NpcShopSpotBuyerService.scheduleBuyOneListing(
-            world,
-            binding.getTownId(),
-            poi.getPlotId(),
-            buyerName,
-            uc.getUuid()
-        );
+        UUID displaySpot = com.hexvane.aetherhaven.shopdisplay.ShopDisplays.spotForPoi(poi.getId());
+        if (displaySpot != null) {
+            // Stood at one display and looked at it: buy that item.
+            TransformComponent at = store.getComponent(ref, TransformComponent.getComponentType());
+            com.hexvane.aetherhaven.shopspot.ShopSpotRecord shown =
+                AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin).get(displaySpot);
+            if (at != null && shown != null) {
+                com.hexvane.aetherhaven.shopdisplay.ShopDisplays.logShopperAt(buyerName, at.getPosition(), shown);
+            }
+            NpcShopSpotBuyerService.scheduleBuyAt(world, binding.getTownId(), poi.getPlotId(), displaySpot, buyerName, uc.getUuid());
+        } else if (com.hexvane.aetherhaven.shopdisplay.ShopDisplays.plotHasDisplayPois(world, poi.getPlotId())
+            || !ShopSpotPurchaseService.isPlayerShopPlot(plugin, townRecord, poi.getPlotId())) {
+            // Reachable stocked displays here: the villager buys at one of those, not from this browsing spot.
+            return;
+        } else {
+            NpcShopSpotBuyerService.scheduleBuyOneListing(
+                world,
+                binding.getTownId(),
+                poi.getPlotId(),
+                buyerName,
+                uc.getUuid()
+            );
+        }
         sched.setShopSegmentPurchaseDone(true);
         commandBuffer.putComponent(ref, VillagerScheduleTickState.getComponentType(), sched);
     }

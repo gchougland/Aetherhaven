@@ -1,0 +1,25 @@
+{
+  "blockId": "Aetherhaven_Armour_Mannequin",
+  "show": "worn",
+  "accepts": [
+    "armor"
+  ],
+  "copies": [
+    [
+      0,
+      1.08,
+      0
+    ]
+  ],
+  "wearerOrigin": [
+    0,
+    0,
+    0
+  ],
+  "soldOut": [
+    0.16,
+    0.13,
+    0.13
+  ],
+  "scale": 1
+}

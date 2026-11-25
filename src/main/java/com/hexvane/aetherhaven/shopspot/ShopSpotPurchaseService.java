@@ -287,6 +287,17 @@ public final class ShopSpotPurchaseService {
             fail(context);
             return;
         }
+        // Typed displays: a weapon rack takes weapons and tools, a mannequin armour, and so on.
+        ItemStack held = hotbar.getInventory().getItemStack(hotbar.getActiveSlot());
+        var displayBlock = com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.blockType(
+            world, record.getBlockX(), record.getBlockY(), record.getBlockZ());
+        var fixture = displayBlock == null ? null : com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog.get(displayBlock.getId());
+        if (!ItemStack.isEmpty(held) && fixture != null
+            && !com.hexvane.aetherhaven.shopdisplay.ShopDisplayKinds.displayAccepts(displayBlock.getId(), held.getItemId())) {
+            notify(playerRef, commandBuffer, com.hexvane.aetherhaven.shopdisplay.ShopDisplays.wrongKind(fixture.accepts()));
+            fail(context);
+            return;
+        }
         PlayerRef sellerRef = commandBuffer.getComponent(playerRef, PlayerRef.getComponentType());
         Listed listed =
             listFromSlot(
@@ -518,7 +529,13 @@ public final class ShopSpotPurchaseService {
                 return byId;
             }
         }
-        return registry.getAtBlock(pos.x, pos.y, pos.z);
+        ShopSpotRecord at = registry.getAtBlock(pos.x, pos.y, pos.z);
+        if (at != null) {
+            return at;
+        }
+        // The upper cell of a two-cell display (the armour mannequin) sells what its main cell holds.
+        Vector3i origin = com.hexvane.aetherhaven.shopdisplay.ShopDisplays.origin(world, pos);
+        return origin.equals(pos) ? null : registry.getAtBlock(origin.x, origin.y, origin.z);
     }
 
     private static void notify(

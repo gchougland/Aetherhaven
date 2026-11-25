@@ -100,7 +100,7 @@ public final class TenancyDisplayCheck extends AbstractAsyncCommand {
             registry.put(spot);
             List<String> seen = new ArrayList<>();
             seen.add("at " + at + " chunk " + ticking);
-            int[][] steps = {{3, 1}, {10, 2}, {20, 3}};
+            int[][] steps = {{1, 1}, {2, 2}, {20, 3}};
             step(world, plugin, registry, spot, town, steps, 0, seen, () -> {
                 // Sell the last one: the Sold out card.
                 ShopListing.sold(spot, spot.getStock());
@@ -154,8 +154,11 @@ public final class TenancyDisplayCheck extends AbstractAsyncCommand {
             int shown = (main ? 1 : 0) + spot.copyDisplayCount();
             var plan = TenancyDisplays.plan(world, spot, town);
             var bt = ChunkSectionBlockUtil.blockType(world, spot.getBlockX(), spot.getBlockY(), spot.getBlockZ());
+            // Copies follow stock: one per item, up to the counter's number of places.
+            ShopFixtureCatalog.Fixture layout = ShopFixtureCatalog.get(TenancyConstants.COUNTER_ID);
+            int expected = layout == null ? steps[i][1] : ShopFixtureCatalog.copiesFor(steps[i][0], layout.positions());
             seen.add("stock " + steps[i][0] + " -> " + shown + " (plan " + (plan == null ? "none" : plan.places().size())
-                + ", block " + (bt == null ? "none" : bt.getId()) + ", catalog " + ShopFixtureCatalog.all().size() + ") shown " + (shown == steps[i][1]));
+                + ", block " + (bt == null ? "none" : bt.getId()) + ", catalog " + ShopFixtureCatalog.all().size() + ") shown " + (shown == expected));
             step(world, plugin, registry, spot, town, steps, i + 1, seen, then);
         }));
     }

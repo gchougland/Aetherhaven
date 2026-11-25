@@ -86,6 +86,12 @@ public final class ShopSpotWorldFile {
         public String sellerName;
         @Nullable
         public String displayEntityUuid;
+        /** The player who placed this display by hand. Absent for displays a building came with and in older files. */
+        @Nullable
+        public String placedBy;
+        /** The display's own item, kept with {@link #placedBy}. */
+        @Nullable
+        public String placedItemId;
     }
 
     @Nonnull
@@ -164,6 +170,9 @@ public final class ShopSpotWorldFile {
             row.sellerName = r.getSellerName();
             UUID display = r.getDisplayEntityUuid();
             row.displayEntityUuid = display != null ? display.toString() : null;
+            UUID placedBy = r.getPlacedBy();
+            row.placedBy = placedBy != null ? placedBy.toString() : null;
+            row.placedItemId = r.getPlacedItemId();
             rows.add(row);
         }
     }
@@ -229,6 +238,10 @@ public final class ShopSpotWorldFile {
             if (row.displayEntityUuid != null && !row.displayEntityUuid.isBlank()) {
                 r.setDisplayEntityUuid(UUID.fromString(row.displayEntityUuid.trim()));
             }
+            if (row.placedBy != null && !row.placedBy.isBlank()) {
+                r.setPlacedBy(UUID.fromString(row.placedBy.trim()));
+            }
+            r.setPlacedItemId(row.placedItemId);
             return r;
         } catch (IllegalArgumentException e) {
             LOGGER.atWarning().withCause(e).log("Skipping invalid shop spot row %s", row.spotId);
