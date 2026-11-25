@@ -62,7 +62,7 @@ public final class MailBootstrap {
                 BlockPosition target = context.getTargetBlock();
                 if (target != null) {
                     BlockType bt = ChunkSectionBlockUtil.blockType(world, target.x, target.y, target.z);
-                    if (bt == null || !MAILBOX_ITEM_ID.equals(bt.getId())) {
+                    if (!com.hexvane.aetherhaven.post.MailboxOwner.isMailbox(bt)) {
                         return null;
                     }
                     TownRecord here = tm.findTownContainingBlock(world.getName(), target.x, target.z);
@@ -73,13 +73,15 @@ public final class MailBootstrap {
                 if (town == null) {
                     town = tm.findTownForPlayerInWorld(playerUuid);
                 }
-                return new MailboxPage(playerRef, town == null ? null : town.getTownId());
+                return new MailboxPage(playerRef, town == null ? null : town.getTownId(), target);
             }
         );
         CuriosityEvents.subscribe(CuriosityEvents.ANY, MailService::onEvent);
         host.getEventRegistry().registerGlobal(PlayerReadyEvent.class, MailBootstrap::onReady);
         AetherhavenTestCommand.addFeatureCheck(new MailTestCheck());
         AetherhavenTestCommand.addFeatureCheck(new MailOpenCommand());
+        com.hexvane.aetherhaven.post.PlayerMailBootstrap.register(core);
+        AetherhavenTestCommand.addFeatureCheck(new MailPostOpenCommand());
     }
 
     private static void onReady(@Nonnull PlayerReadyEvent event) {

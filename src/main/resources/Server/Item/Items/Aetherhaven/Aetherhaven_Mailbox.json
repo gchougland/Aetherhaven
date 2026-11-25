@@ -60,7 +60,7 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Boards/Mailbox.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Boards/Mailbox_FlagDown.blockymodel",
     "CustomModelTexture": [
       {
         "Texture": "Blocks/Aetherhaven/Boards/Mailbox.png",
@@ -98,6 +98,27 @@
         ]
       }
     },
-    "InteractionHint": "aetherhaven_mail.items.Aetherhaven_Mailbox.hint"
+    "InteractionHint": "aetherhaven_mail.items.Aetherhaven_Mailbox.hint",
+    "BlockEntity": {
+      "Components": {
+        "AetherhavenMailboxOwner": {}
+      }
+    },
+    "State": {
+      "Definitions": {
+        "Mail": {
+          "CustomModel": "Blocks/Aetherhaven/Boards/Mailbox.blockymodel"
+        },
+        "Parcel": {
+          "CustomModel": "Blocks/Aetherhaven/Boards/Mailbox_Parcel.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Boards/Mailbox_Parcel.png",
+              "Weight": 1
+            }
+          ]
+        }
+      }
+    }
   }
 }

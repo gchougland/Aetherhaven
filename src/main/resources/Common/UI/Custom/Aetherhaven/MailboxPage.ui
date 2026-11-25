@@ -6,7 +6,26 @@ $C.@PageOverlay { LayoutMode: Middle;
   #Content { LayoutMode: Left; Padding: (Full: 16);
    // The letters, pinned to a board on the left.
    Group { Anchor: (Width: 392, Right: 14); Background: $B.@Cork; LayoutMode: Top; Padding: (Left: 22, Right: 18, Top: 20, Bottom: 20);
-    Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 10); Background: $B.@Plank; Padding: (Left: 16, Right: 16);
+    // Player mail: two tabs, Letters and Write. Hidden when player mail is switched off.
+    Group #Tabs { LayoutMode: Left; Anchor: (Height: 40, Bottom: 10); Visible: false;
+     Button #TabLetters { FlexWeight: 1; Anchor: (Right: 8); Style: $B.@QuietStyle;
+      Group #TabLettersOn { Anchor: (Full: 0); Background: $B.@Chosen; HitTestVisible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon #TabLettersIcon { Anchor: (Width: 24, Height: 24, Right: 6); ItemId: "Deco_Scroll"; HitTestVisible: false; }
+       Label #TabLettersText { Text: ""; HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); }
+      }
+      Group #TabLettersBar { Anchor: (Left: 10, Right: 10, Bottom: 3, Height: 3); Background: #7a2430; HitTestVisible: false; }
+     }
+     Button #TabWrite { FlexWeight: 1; Style: $B.@QuietStyle;
+      Group #TabWriteOn { Anchor: (Full: 0); Background: $B.@Chosen; HitTestVisible: false; Visible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon #TabWriteIcon { Anchor: (Width: 24, Height: 24, Right: 6); ItemId: "Deco_Inkwell"; HitTestVisible: false; }
+       Label #TabWriteText { Text: ""; HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); }
+      }
+      Group #TabWriteBar { Anchor: (Left: 10, Right: 10, Bottom: 3, Height: 3); Background: #7a2430; HitTestVisible: false; Visible: false; }
+     }
+    }
+    Group #LettersHead { LayoutMode: Left; Anchor: (Height: 40, Bottom: 10); Background: $B.@Plank; Padding: (Left: 16, Right: 16);
      ItemIcon #MailIcon { Anchor: (Width: 26, Height: 26, Right: 8, Top: 7); ItemId: "Deco_Scroll"; }
      Label #Summary { FlexWeight: 1; Style: $B.@PlankLabel; }
     }
@@ -24,6 +43,22 @@ $C.@PageOverlay { LayoutMode: Middle;
     }
     Group #LetterScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
      Group #Letters { LayoutMode: Top; }
+    }
+    // Write tab: the bag, to choose what goes in the letter.
+    Group #BagPanel { FlexWeight: 1; LayoutMode: Top; Visible: false;
+     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 10); Background: $B.@Plank; Padding: (Left: 16, Right: 16);
+      ItemIcon #BagIcon { Anchor: (Width: 26, Height: 26, Right: 8, Top: 7); ItemId: "Deco_Inkwell"; }
+      Label #BagTitle { FlexWeight: 1; Style: $B.@PlankLabel; }
+     }
+     Label #BagHint { Anchor: (Height: 34, Bottom: 4); Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #f5efde); }
+     Group #BagScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Group #Bag { LayoutMode: Top; }
+     }
+    }
+    // A shared mailbox (no owner yet): someone's post, and the button to make it yours.
+    Label #SharedNote { Anchor: (Height: 18, Top: 4); Visible: false; Style: (...$C.@DefaultLabelStyle, FontSize: 12, HorizontalAlignment: Center, TextColor: #f5efde); }
+    Button #ClaimBox { Anchor: (Height: 34, Top: 6); Visible: false; Style: $B.@QuietStyle;
+     Label #ClaimText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
     }
     Label #TownName { Anchor: (Height: 20, Top: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 12, HorizontalAlignment: Center, TextColor: #f5efde); }
    }
@@ -52,7 +87,11 @@ $C.@PageOverlay { LayoutMode: Middle;
     Label #Body { FlexWeight: 1; Style: (...$B.@InkLabel, FontSize: 15); }
     Label #EnclosedTitle { Anchor: (Height: 20, Bottom: 4); Style: $B.@NoteHead; }
     Group #Tiles { LayoutMode: Left; Anchor: (Height: 62, Bottom: 12); }
+    Label #Notice { Anchor: (Height: 20, Bottom: 4); Visible: false; Style: (...$B.@InkBold, FontSize: 13, TextColor: #7a2430); }
     Group #Actions { LayoutMode: Left; Anchor: (Height: 42);
+     Button #Block { Anchor: (Width: 150, Right: 12); Visible: false; Style: $B.@QuietStyle;
+      Label #BlockText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
+     }
      Button #TakeAll { FlexWeight: 1; Anchor: (Right: 12); Style: $B.@ButtonStyle;
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
        ItemIcon #TakeAllIcon { Anchor: (Width: 26, Height: 26, Right: 8); ItemId: "Aetherhaven_Gold_Coin"; HitTestVisible: false; }
@@ -65,6 +104,8 @@ $C.@PageOverlay { LayoutMode: Middle;
      }
     }
    }
+   // Write tab: the letter being written (MailboxWrite.ui is appended here).
+   Group #WriteSlot { FlexWeight: 1; LayoutMode: Top; Visible: false; }
   }
  }
 }

@@ -7,6 +7,7 @@ sub-topics:
   - curiosity_archaeology
   - curiosity_critters
   - curiosity_mail
+  - curiosity_player_mail
   - curiosity_lockpicking
   - curiosity_charter_ring
   - curiosity_lots

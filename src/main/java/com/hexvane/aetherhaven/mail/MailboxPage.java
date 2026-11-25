@@ -1,11 +1,9 @@
 package com.hexvane.aetherhaven.mail;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
-import com.hexvane.aetherhaven.construction.PlotMaterialDepositService;
 import com.hexvane.aetherhaven.economy.GoldCoinPayment;
-import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import org.joml.Vector3d;
 import com.hexvane.aetherhaven.hud.AetherhavenCalendar;
+import com.hexvane.aetherhaven.museum.MuseumSaves;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
@@ -21,8 +19,8 @@ import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
-import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
+import com.hypixel.hytale.server.core.inventory.container.CombinedItemContainer;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
@@ -49,10 +47,38 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
     private final UUID townId;
     private int selected = -1;
     private boolean appended;
+    /** Player mail: the Write tab, player letters, the mailbox's owner. */
+    private final PlayerPostView post;
+    @Nullable
+    private Ref<EntityStore> lastRef;
+    @Nullable
+    private Store<EntityStore> lastStore;
+    /** A line under the letter (villager Take all with a full bag). */
+    @Nullable
+    private Message villagerNotice;
 
     public MailboxPage(@Nonnull PlayerRef player, @Nullable UUID townId) {
+        this(player, townId, null);
+    }
+
+    /** @param mailbox the Mailbox block the page was opened at, or null (opened by command) */
+    public MailboxPage(@Nonnull PlayerRef player, @Nullable UUID townId, @Nullable com.hypixel.hytale.protocol.BlockPosition mailbox) {
         super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
         this.townId = townId;
+        this.post = new PlayerPostView(player, mailbox, this::refresh);
+    }
+
+    /** Sends the page again after a send or a claim finished. World thread. */
+    private void refresh() {
+        Ref<EntityStore> ref = lastRef;
+        Store<EntityStore> store = lastStore;
+        if (ref == null || store == null || !ref.isValid() || isDismissed()) {
+            return;
+        }
+        UICommandBuilder b = new UICommandBuilder();
+        UIEventBuilder e = new UIEventBuilder();
+        fill(ref, b, e, store);
+        sendUpdate(b, e, false);
     }
 
     @Override
@@ -61,6 +87,7 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
     ) {
         // A full build starts from an empty page, so the layout must be appended again.
         appended = false;
+        post.reset();
         fill(ref, b, e, store);
     }
 
@@ -77,6 +104,9 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
     private void fill(
         @Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store
     ) {
+        lastRef = ref;
+        lastStore = store;
+        boolean firstAppend = !appended;
         if (!appended) {
             b.append(DOC);
             appended = true;
@@ -89,28 +119,39 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
         }
         b.clear("#Letters");
         b.clear("#Tiles");
-        TownRecord town = town(store);
-        UUID player = playerRef.getUuid();
-        if (town == null || player == null || !town.hasMemberOrOwner(player)) {
-            b.set("#Summary.TextSpans", Message.translation(LANG + "page.title"));
-            b.set("#TownName.Text", "");
-            showEmpty(b, Message.translation(LANG + "page.noTown"));
+        post.frame(b, e, store, firstAppend);
+        if (post.writeTab()) {
+            post.fillWrite(b, e, store, ref);
             return;
         }
-        String townName = town.getDisplayName() == null ? "" : town.getDisplayName();
+        if (villagerNotice != null && post.selected() == null) {
+            b.set("#Notice.Visible", true);
+            b.set("#Notice.TextSpans", villagerNotice);
+        }
+        TownRecord town = town(store);
+        UUID player = playerRef.getUuid();
+        List<com.hexvane.aetherhaven.post.PostStore.Letter> playerLetters = post.letters();
+        boolean member = town != null && player != null && town.hasMemberOrOwner(player);
+        if (!member && playerLetters.isEmpty()) {
+            b.set("#Summary.TextSpans", Message.translation(LANG + "page.title"));
+            b.set("#TownName.Text", "");
+            showEmpty(b, Message.translation(LANG + (PlayerPostView.on() ? "post.visitorEmpty" : "page.noTown")));
+            return;
+        }
+        String townName = !member || town.getDisplayName() == null ? "" : town.getDisplayName();
         b.set("#TownName.Text", townName);
-        TownMail mail = town.peekMail();
+        TownMail mail = member ? town.peekMail() : null;
         TownMail.Box box = mail == null ? null : mail.peekBox(player.toString());
         List<TownMail.Entry> letters = new ArrayList<>(box == null ? List.of() : box.letters());
         letters.removeIf(entry -> MailCatalog.get().byId(entry.letterId()) == null);
         java.util.Collections.reverse(letters);
-        int unread = 0;
+        int unread = post.unread(playerLetters);
         for (TownMail.Entry entry : letters) {
             if (!entry.isRead()) {
                 unread++;
             }
         }
-        if (letters.isEmpty()) {
+        if (letters.isEmpty() && playerLetters.isEmpty()) {
             b.set("#Summary.TextSpans", Message.translation(LANG + "page.summaryNone"));
             showEmpty(b, Message.join(
                 Message.translation(LANG + "page.empty"), Message.raw(" "), Message.translation(LANG + "page.emptyHint")));
@@ -118,7 +159,8 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
         }
         b.set(
             "#Summary.TextSpans",
-            Message.translation(LANG + "page.summary").param("unread", String.valueOf(unread)).param("count", String.valueOf(letters.size()))
+            Message.translation(LANG + "page.summary").param("unread", String.valueOf(unread))
+                .param("count", String.valueOf(letters.size() + playerLetters.size()))
         );
         b.set("#EmptyNote.Visible", false);
         b.set("#EmptyArt.Visible", false);
@@ -129,11 +171,14 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
                 chosen = entry;
             }
         }
+        // Player letters first, then the villagers' (rows after them).
+        post.appendRows(b, e, playerLetters, ROW);
+        int offset = playerLetters.size();
         for (int i = 0; i < letters.size(); i++) {
             TownMail.Entry entry = letters.get(i);
             MailLetter letter = MailCatalog.get().byId(entry.letterId());
             b.append("#Letters", ROW);
-            String row = "#Letters[" + i + "]";
+            String row = "#Letters[" + (offset + i) + "]";
             VillagerDefinition sender = sender(letter);
             if (sender != null) {
                 b.set(row + " #Portrait.AssetPath", NpcPortraitProvider.portraitPathForRoleId(sender.getNpcRoleId()));
@@ -154,6 +199,9 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
             e.addEventBinding(
                 CustomUIEventBindingType.Activating, row + " #Cell", EventData.of("Action", "Select").append("Key", String.valueOf(entry.number())), false
             );
+        }
+        if (post.fillPaper(b, store, ref, TILE)) {
+            return;
         }
         if (chosen == null) {
             b.set("#Subject.TextSpans", Message.translation(LANG + "page.emptyDetail"));
@@ -290,7 +338,23 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
         TownRecord town = town(store);
         UUID player = playerRef.getUuid();
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        if (town != null && player != null && plugin != null && town.hasMemberOrOwner(player) && data.action != null) {
+        String action = data.action;
+        if (post.selected() != null && ("TakeAll".equals(action) || "Delete".equals(action))) {
+            // Take all and Throw away on a player letter.
+            action = "P" + action;
+        }
+        if ("Select".equals(action)) {
+            post.clearSelection();
+        }
+        if ("PSelect".equals(action)) {
+            selected = -1;
+        }
+        if (action != null && !"TakeAll".equals(action)) {
+            villagerNotice = null;
+        }
+        if (PlayerPostView.handles(action)) {
+            post.handle(ref, store, action, data.key, data.to, data.subject, data.body);
+        } else if (town != null && player != null && plugin != null && town.hasMemberOrOwner(player) && data.action != null) {
             TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(store.getExternalData().getWorld(), plugin);
             TownMail.Box box = town.getMail().box(player.toString());
             switch (data.action) {
@@ -305,20 +369,29 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
                 case "TakeAll" -> {
                     TownMail.Entry entry = box.find(selected);
                     MailLetter letter = entry == null ? null : MailCatalog.get().byId(entry.letterId());
-                    Player p = store.getComponent(ref, Player.getComponentType());
-                    TransformComponent at = store.getComponent(ref, TransformComponent.getComponentType());
-                    if (entry != null && letter != null && p != null && at != null && !entry.isClaimed()) {
-                        entry.setClaimed(true);
-                        entry.setRead(true);
-                        tm.updateTown(town);
+                    villagerNotice = null;
+                    if (entry != null && letter != null && !entry.isClaimed()) {
                         List<ItemStack> stacks = new ArrayList<>();
                         for (String[] tile : attachments(letter)) {
                             if (Item.getAssetMap().getAsset(tile[0]) != null) {
                                 stacks.add(new ItemStack(tile[0], Integer.parseInt(tile[1])));
                             }
                         }
-                        // What does not fit in the bags drops at the player's feet, so nothing is lost.
-                        PlotMaterialDepositService.refundItemStacksToPlayer(p, ref, store, stacks, new Vector3d(at.getPosition()));
+                        // Owner-approved fix (design B.5): refuse when the bag is full instead of dropping at the feet,
+                        // and save in the museum's order: give, write the player, mark claimed, save the town now.
+                        CombinedItemContainer bag = com.hexvane.aetherhaven.post.PostHands.bag(store, ref);
+                        int missing = bag == null ? Math.max(1, stacks.size())
+                            : com.hexvane.aetherhaven.post.PostHands.roomNeeded(bag, stacks);
+                        if (missing > 0) {
+                            villagerNotice = PlayerPostView.refusal(
+                                com.hexvane.aetherhaven.post.PostRules.Refusal.NO_ROOM, null, missing);
+                        } else {
+                            com.hexvane.aetherhaven.post.PostHands.giveAll(bag, stacks);
+                            MuseumSaves.playerNow(ref);
+                            entry.setClaimed(true);
+                            entry.setRead(true);
+                            MuseumSaves.townNow(tm, town);
+                        }
                     }
                 }
                 case "Delete" -> {
@@ -352,8 +425,18 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
             .add()
             .append(new KeyedCodec<>("Key", Codec.STRING), (d, v) -> d.key = v, d -> d.key)
             .add()
+            .append(new KeyedCodec<>("@To", Codec.STRING), (d, v) -> d.to = v, d -> d.to)
+            .add()
+            .append(new KeyedCodec<>("@Subject", Codec.STRING), (d, v) -> d.subject = v, d -> d.subject)
+            .add()
+            .append(new KeyedCodec<>("@Body", Codec.STRING), (d, v) -> d.body = v, d -> d.body)
+            .add()
             .build();
         String action;
         String key;
+        /** Player mail's Write form: what is typed, sent with every Write tab event. */
+        String to;
+        String subject;
+        String body;
     }
 }

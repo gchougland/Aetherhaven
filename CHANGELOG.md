@@ -8,11 +8,11 @@
 - **Dig spots and relics** A dirt mound appears near your town each morning and opens into a pit you dig layer by layer with a brush, trowel and sounding rod. Careful digging brings out clay, gems, strongboxes and twelve relics in better condition, which sell for more.
 - **Critter catching** Craft a Critter Net to catch frogs, birds, crabs and other small creatures, then set them free in your garden or show them in the Museum.
 - **Festival trophies** Be in your town during a festival to take home its keepsake, eight in all.
-- **Mail** Craft a mailbox to receive letters and small gifts from your villagers, with birthday reminders and seasonal greetings.
-- **Strongboxes and lockpicking** Buy locked strongboxes from the Merchant and pick them pin by pin for gold and gems.
+- **Mail** Craft a mailbox to receive letters and small gifts from your villagers, with birthday reminders and seasonal greetings. Write to other players and send them items and gold, even while they are away; your mailbox shows when post has arrived.
+- **Strongboxes and lockpicking** Find locked strongboxes left by raid leaders, washed up after rain, hidden at rescue camps and in ruin chests, then pick them pin by pin where they stand. Craft lockpicks at the Town Planning Desk.
 - **Town Notice Board** See the day, festivals, birthdays and town news at a glance, and help three villagers with small requests each morning.
 - **Town projects** Work together on eight town projects, each giving your town a lasting perk such as more food or a bigger morning tithe.
-- **Deeded lots** Mark out pieces of your town with a Lot Sign and sell or rent them to other players, who can build only inside their own lot.
+- **Shops for rent** Build a corner shop with a counter, shelves and a strongroom, then rent it to any player, who stocks it and earns while away. The rent goes to your town's treasury.
 - **Stables** Recruit Wren Hartwell the Stablemaster, build her Stables and buy a town horse to ride.
 - **Charter Ring** Craft a ring that carries you home to your town charter.
 - **Sapling Shears** Snip leaves with these shears to collect saplings of any tree.
@@ -26,6 +26,7 @@
 ### Changed
 
 - **Festival chatter** The villagers who joined in 4.0 now have their own lines at every festival. Those with a trade give their own Wintertide gifts too.
+- **Geodes** Opening a geode now shows the stone split open with your find inside.
 
 ## [4.0.4] - 10/31/2026
 

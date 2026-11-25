@@ -1,0 +1,15 @@
+$C = "../Common.ui";
+$B = "BoardsTheme.ui";
+// One stack in the bag, on the Write tab: click it to enclose it in the letter.
+Group { Anchor: (Height: 56, Bottom: 5);
+ Button #PickCell { Anchor: (Full: 0); Style: (Default: (Background: $B.@Paper), Hovered: (Background: $B.@PaperYellow), Pressed: (Background: $B.@PaperBlue), Disabled: (Background: $B.@PaperOff));
+  Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Left: 8, Right: 12, Top: 5, Bottom: 5); HitTestVisible: false;
+   Group { Anchor: (Width: 46, Height: 46, Right: 10); Background: $B.@Slot; HitTestVisible: false;
+    ItemIcon #PickIcon { Anchor: (Left: 5, Top: 5, Width: 36, Height: 36); HitTestVisible: false; }
+   }
+   Label #PickName { FlexWeight: 1; HitTestVisible: false; Style: (...$B.@InkBold, FontSize: 13, Wrap: true, WrapMaxLines: 2, VerticalAlignment: Center); }
+   Label #PickCount { Anchor: (Width: 56); HitTestVisible: false; Style: (...$B.@InkSoftLabel, FontSize: 13, HorizontalAlignment: End, VerticalAlignment: Center); }
+  }
+  Group #PickTaken { Anchor: (Left: 4, Top: 3, Width: 20, Height: 20); Background: $B.@Seal; Visible: false; HitTestVisible: false; }
+ }
+}

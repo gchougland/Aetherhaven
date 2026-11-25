@@ -694,6 +694,12 @@ public final class AetherhavenPluginConfig {
         )
         .documentation("Upload mod save data and logs for remote debugging (/aetherhaven support upload).")
         .add()
+        .append(new KeyedCodec<>("PlayerMailEnabled", Codec.BOOLEAN), (o, v) -> o.playerMailEnabled = v == null || v, o -> o.playerMailEnabled)
+        .documentation("When true (default), players may write letters to each other at a Mailbox. When false, only villager mail works.")
+        .add()
+        .append(new KeyedCodec<>("PlayerMail", PlayerMailConfig.CODEC), (o, v) -> o.playerMail = v != null ? v : new PlayerMailConfig(), o -> o.playerMail)
+        .documentation("Limits of player mail: stacks per letter, sends per hour and per day, and letters waiting per recipient.")
+        .add()
         .build();
 
     private int constructionBlocksPerTick = 8;
@@ -811,6 +817,17 @@ public final class AetherhavenPluginConfig {
 
     private CommunityMarketplaceConfig communityMarketplace = new CommunityMarketplaceConfig();
     private SupportUploadConfig supportUpload = new SupportUploadConfig();
+    private boolean playerMailEnabled = true;
+    private PlayerMailConfig playerMail = new PlayerMailConfig();
+
+    public boolean isPlayerMailEnabled() {
+        return playerMailEnabled;
+    }
+
+    @Nonnull
+    public PlayerMailConfig getPlayerMail() {
+        return playerMail != null ? playerMail : new PlayerMailConfig();
+    }
 
     @Nonnull
     public CommunityMarketplaceConfig getCommunityMarketplace() {
@@ -1800,6 +1817,8 @@ public final class AetherhavenPluginConfig {
         this.reputationWaveCooldownSeconds = o.reputationWaveCooldownSeconds;
         this.communityMarketplace = o.communityMarketplace != null ? o.communityMarketplace : new CommunityMarketplaceConfig();
         this.supportUpload = o.supportUpload != null ? o.supportUpload : new SupportUploadConfig();
+        this.playerMailEnabled = o.playerMailEnabled;
+        this.playerMail = o.playerMail != null ? o.playerMail : new PlayerMailConfig();
     }
 
     @Nonnull
