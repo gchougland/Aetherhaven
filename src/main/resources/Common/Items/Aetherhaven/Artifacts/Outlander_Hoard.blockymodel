@@ -133,7 +133,7 @@
         "stretch": {
           "x": 1,
           "y": 1,
-          "z": 0.99
+          "z": 0.96
         },
         "settings": {
           "isPiece": false,
@@ -242,7 +242,7 @@
         "stretch": {
           "x": 0.99,
           "y": 1,
-          "z": 0.98
+          "z": 0.92
         },
         "settings": {
           "isPiece": false,
@@ -351,7 +351,7 @@
         "stretch": {
           "x": 0.99,
           "y": 1,
-          "z": 0.97
+          "z": 0.88
         },
         "settings": {
           "isPiece": false,
@@ -517,7 +517,7 @@
           },
           "top": {
             "offset": {
-              "x": 27,
+              "x": 12,
               "y": 44
             },
             "mirror": {
@@ -528,7 +528,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 33,
+              "x": 18,
               "y": 44
             },
             "mirror": {
@@ -569,7 +569,7 @@
         "stretch": {
           "x": 1,
           "y": 1,
-          "z": 0.99
+          "z": 0.9
         },
         "settings": {
           "isPiece": false,
@@ -626,7 +626,7 @@
           },
           "top": {
             "offset": {
-              "x": 39,
+              "x": 24,
               "y": 44
             },
             "mirror": {
@@ -637,7 +637,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 45,
+              "x": 30,
               "y": 44
             },
             "mirror": {
@@ -678,7 +678,7 @@
         "stretch": {
           "x": 0.99,
           "y": 1,
-          "z": 0.98
+          "z": 0.8
         },
         "settings": {
           "isPiece": false,
@@ -735,7 +735,7 @@
           },
           "top": {
             "offset": {
-              "x": 51,
+              "x": 36,
               "y": 44
             },
             "mirror": {
@@ -746,7 +746,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 57,
+              "x": 42,
               "y": 44
             },
             "mirror": {
@@ -787,7 +787,7 @@
         "stretch": {
           "x": 0.99,
           "y": 1,
-          "z": 0.97
+          "z": 0.7
         },
         "settings": {
           "isPiece": false,
@@ -844,8 +844,8 @@
           },
           "top": {
             "offset": {
-              "x": 0,
-              "y": 47
+              "x": 48,
+              "y": 44
             },
             "mirror": {
               "x": false,
@@ -855,8 +855,8 @@
           },
           "bottom": {
             "offset": {
-              "x": 6,
-              "y": 47
+              "x": 54,
+              "y": 44
             },
             "mirror": {
               "x": false,
@@ -953,7 +953,7 @@
           },
           "top": {
             "offset": {
-              "x": 12,
+              "x": 0,
               "y": 47
             },
             "mirror": {
@@ -964,7 +964,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 20,
+              "x": 8,
               "y": 47
             },
             "mirror": {
@@ -1005,7 +1005,7 @@
         "stretch": {
           "x": 1,
           "y": 1,
-          "z": 0.99
+          "z": 0.9
         },
         "settings": {
           "isPiece": false,
@@ -1062,7 +1062,7 @@
           },
           "top": {
             "offset": {
-              "x": 28,
+              "x": 16,
               "y": 47
             },
             "mirror": {
@@ -1073,7 +1073,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 36,
+              "x": 24,
               "y": 47
             },
             "mirror": {
@@ -1114,7 +1114,7 @@
         "stretch": {
           "x": 0.99,
           "y": 1,
-          "z": 0.98
+          "z": 0.8
         },
         "settings": {
           "isPiece": false,
@@ -1171,7 +1171,7 @@
           },
           "top": {
             "offset": {
-              "x": 44,
+              "x": 32,
               "y": 47
             },
             "mirror": {
@@ -1182,7 +1182,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 52,
+              "x": 40,
               "y": 47
             },
             "mirror": {
@@ -1223,7 +1223,7 @@
         "stretch": {
           "x": 0.99,
           "y": 1,
-          "z": 0.97
+          "z": 0.7
         },
         "settings": {
           "isPiece": false,
@@ -1280,8 +1280,8 @@
           },
           "top": {
             "offset": {
-              "x": 0,
-              "y": 49
+              "x": 48,
+              "y": 47
             },
             "mirror": {
               "x": false,
@@ -1291,8 +1291,8 @@
           },
           "bottom": {
             "offset": {
-              "x": 8,
-              "y": 49
+              "x": 56,
+              "y": 47
             },
             "mirror": {
               "x": false,
@@ -1310,224 +1310,6 @@
     },
     {
       "id": "13",
-      "name": "Pot_Shard_A",
-      "position": {
-        "x": 5.0,
-        "y": 0.5,
-        "z": -9.0
-      },
-      "orientation": {
-        "x": 0.0,
-        "y": 0.25882,
-        "z": 0.0,
-        "w": 0.96593
-      },
-      "shape": {
-        "type": "box",
-        "offset": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "stretch": {
-          "x": 1,
-          "y": 1,
-          "z": 1
-        },
-        "settings": {
-          "isPiece": false,
-          "size": {
-            "x": 4,
-            "y": 1,
-            "z": 3
-          }
-        },
-        "textureLayout": {
-          "front": {
-            "offset": {
-              "x": 55,
-              "y": 51
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "back": {
-            "offset": {
-              "x": 59,
-              "y": 51
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "left": {
-            "offset": {
-              "x": 0,
-              "y": 53
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "right": {
-            "offset": {
-              "x": 3,
-              "y": 53
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "top": {
-            "offset": {
-              "x": 26,
-              "y": 41
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "bottom": {
-            "offset": {
-              "x": 30,
-              "y": 41
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          }
-        },
-        "unwrapMode": "custom",
-        "visible": true,
-        "doubleSided": false,
-        "shadingMode": "flat"
-      },
-      "children": []
-    },
-    {
-      "id": "14",
-      "name": "Pot_Shard_B",
-      "position": {
-        "x": -9.0,
-        "y": 0.5,
-        "z": 0.0
-      },
-      "orientation": {
-        "x": 0.0,
-        "y": -0.17365,
-        "z": 0.0,
-        "w": 0.98481
-      },
-      "shape": {
-        "type": "box",
-        "offset": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "stretch": {
-          "x": 1,
-          "y": 1,
-          "z": 1
-        },
-        "settings": {
-          "isPiece": false,
-          "size": {
-            "x": 3,
-            "y": 1,
-            "z": 2
-          }
-        },
-        "textureLayout": {
-          "front": {
-            "offset": {
-              "x": 6,
-              "y": 53
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "back": {
-            "offset": {
-              "x": 9,
-              "y": 53
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "left": {
-            "offset": {
-              "x": 12,
-              "y": 53
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "right": {
-            "offset": {
-              "x": 14,
-              "y": 53
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "top": {
-            "offset": {
-              "x": 16,
-              "y": 49
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "bottom": {
-            "offset": {
-              "x": 19,
-              "y": 49
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          }
-        },
-        "unwrapMode": "custom",
-        "visible": true,
-        "doubleSided": false,
-        "shadingMode": "flat"
-      },
-      "children": []
-    },
-    {
-      "id": "15",
       "name": "Coin_Inside",
       "position": {
         "x": -3.0,
@@ -1563,7 +1345,7 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 22,
+              "x": 0,
               "y": 49
             },
             "mirror": {
@@ -1574,7 +1356,7 @@
           },
           "back": {
             "offset": {
-              "x": 27,
+              "x": 5,
               "y": 49
             },
             "mirror": {
@@ -1585,7 +1367,7 @@
           },
           "left": {
             "offset": {
-              "x": 32,
+              "x": 10,
               "y": 49
             },
             "mirror": {
@@ -1596,7 +1378,7 @@
           },
           "right": {
             "offset": {
-              "x": 36,
+              "x": 14,
               "y": 49
             },
             "mirror": {
@@ -1636,11 +1418,11 @@
       "children": []
     },
     {
-      "id": "16",
+      "id": "14",
       "name": "Spill_Base",
       "position": {
         "x": -1.0,
-        "y": 1,
+        "y": 1.05,
         "z": 7.5
       },
       "orientation": {
@@ -1672,7 +1454,7 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 40,
+              "x": 18,
               "y": 49
             },
             "mirror": {
@@ -1683,8 +1465,8 @@
           },
           "back": {
             "offset": {
-              "x": 0,
-              "y": 51
+              "x": 31,
+              "y": 49
             },
             "mirror": {
               "x": false,
@@ -1694,8 +1476,8 @@
           },
           "left": {
             "offset": {
-              "x": 13,
-              "y": 51
+              "x": 44,
+              "y": 49
             },
             "mirror": {
               "x": false,
@@ -1705,8 +1487,8 @@
           },
           "right": {
             "offset": {
-              "x": 20,
-              "y": 51
+              "x": 51,
+              "y": 49
             },
             "mirror": {
               "x": false,
@@ -1745,7 +1527,7 @@
       "children": []
     },
     {
-      "id": "17",
+      "id": "15",
       "name": "Spill_Top",
       "position": {
         "x": -2.0,
@@ -1781,8 +1563,8 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 16,
-              "y": 53
+              "x": 26,
+              "y": 51
             },
             "mirror": {
               "x": false,
@@ -1792,8 +1574,8 @@
           },
           "back": {
             "offset": {
-              "x": 24,
-              "y": 53
+              "x": 34,
+              "y": 51
             },
             "mirror": {
               "x": false,
@@ -1803,8 +1585,8 @@
           },
           "left": {
             "offset": {
-              "x": 32,
-              "y": 53
+              "x": 42,
+              "y": 51
             },
             "mirror": {
               "x": false,
@@ -1814,8 +1596,8 @@
           },
           "right": {
             "offset": {
-              "x": 37,
-              "y": 53
+              "x": 47,
+              "y": 51
             },
             "mirror": {
               "x": false,
@@ -1854,7 +1636,7 @@
       "children": []
     },
     {
-      "id": "18",
+      "id": "16",
       "name": "Spill_Gold",
       "position": {
         "x": 3.0,
@@ -1890,8 +1672,8 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 42,
-              "y": 53
+              "x": 52,
+              "y": 51
             },
             "mirror": {
               "x": false,
@@ -1901,8 +1683,8 @@
           },
           "back": {
             "offset": {
-              "x": 46,
-              "y": 53
+              "x": 56,
+              "y": 51
             },
             "mirror": {
               "x": false,
@@ -1912,8 +1694,8 @@
           },
           "left": {
             "offset": {
-              "x": 50,
-              "y": 53
+              "x": 60,
+              "y": 51
             },
             "mirror": {
               "x": false,
@@ -1923,7 +1705,7 @@
           },
           "right": {
             "offset": {
-              "x": 53,
+              "x": 0,
               "y": 53
             },
             "mirror": {
@@ -1934,7 +1716,7 @@
           },
           "top": {
             "offset": {
-              "x": 34,
+              "x": 26,
               "y": 41
             },
             "mirror": {
@@ -1945,7 +1727,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 38,
+              "x": 30,
               "y": 41
             },
             "mirror": {
@@ -1963,7 +1745,7 @@
       "children": []
     },
     {
-      "id": "19",
+      "id": "17",
       "name": "Coin_Stack_A",
       "position": {
         "x": 6.0,
@@ -2043,7 +1825,7 @@
           },
           "top": {
             "offset": {
-              "x": 42,
+              "x": 34,
               "y": 41
             },
             "mirror": {
@@ -2054,7 +1836,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 45,
+              "x": 37,
               "y": 41
             },
             "mirror": {
@@ -2072,7 +1854,7 @@
       "children": []
     },
     {
-      "id": "20",
+      "id": "18",
       "name": "Coin_Stack_B",
       "position": {
         "x": 8.0,
@@ -2108,7 +1890,7 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 48,
+              "x": 40,
               "y": 41
             },
             "mirror": {
@@ -2119,7 +1901,7 @@
           },
           "back": {
             "offset": {
-              "x": 51,
+              "x": 43,
               "y": 41
             },
             "mirror": {
@@ -2130,7 +1912,7 @@
           },
           "left": {
             "offset": {
-              "x": 54,
+              "x": 46,
               "y": 41
             },
             "mirror": {
@@ -2141,7 +1923,7 @@
           },
           "right": {
             "offset": {
-              "x": 57,
+              "x": 49,
               "y": 41
             },
             "mirror": {
@@ -2152,7 +1934,7 @@
           },
           "top": {
             "offset": {
-              "x": 60,
+              "x": 52,
               "y": 41
             },
             "mirror": {
@@ -2163,8 +1945,8 @@
           },
           "bottom": {
             "offset": {
-              "x": 0,
-              "y": 44
+              "x": 55,
+              "y": 41
             },
             "mirror": {
               "x": false,
@@ -2181,7 +1963,7 @@
       "children": []
     },
     {
-      "id": "21",
+      "id": "19",
       "name": "Coin_Stack_C",
       "position": {
         "x": -8.5,
@@ -2261,8 +2043,8 @@
           },
           "top": {
             "offset": {
-              "x": 3,
-              "y": 44
+              "x": 58,
+              "y": 41
             },
             "mirror": {
               "x": false,
@@ -2272,8 +2054,8 @@
           },
           "bottom": {
             "offset": {
-              "x": 6,
-              "y": 44
+              "x": 61,
+              "y": 41
             },
             "mirror": {
               "x": false,
@@ -2290,7 +2072,7 @@
       "children": []
     },
     {
-      "id": "22",
+      "id": "20",
       "name": "Coin_Loose_1",
       "position": {
         "x": -6.0,
@@ -2326,7 +2108,7 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 56,
+              "x": 3,
               "y": 53
             },
             "mirror": {
@@ -2337,7 +2119,7 @@
           },
           "back": {
             "offset": {
-              "x": 59,
+              "x": 6,
               "y": 53
             },
             "mirror": {
@@ -2348,8 +2130,8 @@
           },
           "left": {
             "offset": {
-              "x": 0,
-              "y": 54
+              "x": 9,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2359,8 +2141,8 @@
           },
           "right": {
             "offset": {
-              "x": 3,
-              "y": 54
+              "x": 12,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2370,7 +2152,7 @@
           },
           "top": {
             "offset": {
-              "x": 9,
+              "x": 0,
               "y": 44
             },
             "mirror": {
@@ -2381,7 +2163,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 12,
+              "x": 3,
               "y": 44
             },
             "mirror": {
@@ -2399,11 +2181,11 @@
       "children": []
     },
     {
-      "id": "23",
+      "id": "21",
       "name": "Coin_Loose_2",
       "position": {
         "x": 7.5,
-        "y": 0.5,
+        "y": 0.55,
         "z": 10.5
       },
       "orientation": {
@@ -2435,8 +2217,8 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 6,
-              "y": 54
+              "x": 15,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2445,52 +2227,52 @@
             "angle": 0
           },
           "back": {
+            "offset": {
+              "x": 18,
+              "y": 53
+            },
+            "mirror": {
+              "x": false,
+              "y": false
+            },
+            "angle": 0
+          },
+          "left": {
+            "offset": {
+              "x": 21,
+              "y": 53
+            },
+            "mirror": {
+              "x": false,
+              "y": false
+            },
+            "angle": 0
+          },
+          "right": {
+            "offset": {
+              "x": 24,
+              "y": 53
+            },
+            "mirror": {
+              "x": false,
+              "y": false
+            },
+            "angle": 0
+          },
+          "top": {
+            "offset": {
+              "x": 6,
+              "y": 44
+            },
+            "mirror": {
+              "x": false,
+              "y": false
+            },
+            "angle": 0
+          },
+          "bottom": {
             "offset": {
               "x": 9,
-              "y": 54
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "left": {
-            "offset": {
-              "x": 12,
-              "y": 54
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "right": {
-            "offset": {
-              "x": 15,
-              "y": 54
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "top": {
-            "offset": {
-              "x": 15,
-              "y": 44
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "bottom": {
-            "offset": {
-              "x": 18,
               "y": 44
             },
             "mirror": {
@@ -2508,116 +2290,7 @@
       "children": []
     },
     {
-      "id": "24",
-      "name": "Coin_Loose_3",
-      "position": {
-        "x": 8.0,
-        "y": 0.5,
-        "z": -1.0
-      },
-      "orientation": {
-        "x": 0.0,
-        "y": 0.34202,
-        "z": 0.0,
-        "w": 0.93969
-      },
-      "shape": {
-        "type": "box",
-        "offset": {
-          "x": 0,
-          "y": 0,
-          "z": 0
-        },
-        "stretch": {
-          "x": 1,
-          "y": 1,
-          "z": 1
-        },
-        "settings": {
-          "isPiece": false,
-          "size": {
-            "x": 3,
-            "y": 1,
-            "z": 3
-          }
-        },
-        "textureLayout": {
-          "front": {
-            "offset": {
-              "x": 18,
-              "y": 54
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "back": {
-            "offset": {
-              "x": 21,
-              "y": 54
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "left": {
-            "offset": {
-              "x": 24,
-              "y": 54
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "right": {
-            "offset": {
-              "x": 27,
-              "y": 54
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "top": {
-            "offset": {
-              "x": 21,
-              "y": 44
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          },
-          "bottom": {
-            "offset": {
-              "x": 24,
-              "y": 44
-            },
-            "mirror": {
-              "x": false,
-              "y": false
-            },
-            "angle": 0
-          }
-        },
-        "unwrapMode": "custom",
-        "visible": true,
-        "doubleSided": false,
-        "shadingMode": "flat"
-      },
-      "children": []
-    },
-    {
-      "id": "25",
+      "id": "22",
       "name": "Dagger_Blade",
       "position": {
         "x": 3.391,
@@ -2653,8 +2326,8 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 30,
-              "y": 54
+              "x": 27,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2664,8 +2337,8 @@
           },
           "back": {
             "offset": {
-              "x": 32,
-              "y": 54
+              "x": 29,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2675,8 +2348,8 @@
           },
           "left": {
             "offset": {
-              "x": 34,
-              "y": 54
+              "x": 31,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2686,8 +2359,8 @@
           },
           "right": {
             "offset": {
-              "x": 45,
-              "y": 54
+              "x": 42,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2726,7 +2399,7 @@
       "children": []
     },
     {
-      "id": "26",
+      "id": "23",
       "name": "Dagger_Tip",
       "position": {
         "x": 9.282,
@@ -2762,8 +2435,8 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 56,
-              "y": 54
+              "x": 53,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2773,8 +2446,8 @@
           },
           "back": {
             "offset": {
-              "x": 57,
-              "y": 54
+              "x": 54,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2784,8 +2457,8 @@
           },
           "left": {
             "offset": {
-              "x": 58,
-              "y": 54
+              "x": 55,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2795,8 +2468,8 @@
           },
           "right": {
             "offset": {
-              "x": 60,
-              "y": 54
+              "x": 57,
+              "y": 53
             },
             "mirror": {
               "x": false,
@@ -2806,8 +2479,8 @@
           },
           "top": {
             "offset": {
-              "x": 27,
-              "y": 51
+              "x": 58,
+              "y": 49
             },
             "mirror": {
               "x": false,
@@ -2817,8 +2490,8 @@
           },
           "bottom": {
             "offset": {
-              "x": 28,
-              "y": 51
+              "x": 59,
+              "y": 49
             },
             "mirror": {
               "x": false,
@@ -2835,7 +2508,7 @@
       "children": []
     },
     {
-      "id": "27",
+      "id": "24",
       "name": "Dagger_Guard",
       "position": {
         "x": -2.047,
@@ -2871,7 +2544,7 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 29,
+              "x": 0,
               "y": 51
             },
             "mirror": {
@@ -2882,7 +2555,7 @@
           },
           "back": {
             "offset": {
-              "x": 35,
+              "x": 6,
               "y": 51
             },
             "mirror": {
@@ -2893,7 +2566,7 @@
           },
           "left": {
             "offset": {
-              "x": 41,
+              "x": 12,
               "y": 51
             },
             "mirror": {
@@ -2904,7 +2577,7 @@
           },
           "right": {
             "offset": {
-              "x": 42,
+              "x": 13,
               "y": 51
             },
             "mirror": {
@@ -2916,7 +2589,7 @@
           "top": {
             "offset": {
               "x": 0,
-              "y": 55
+              "y": 54
             },
             "mirror": {
               "x": false,
@@ -2927,7 +2600,7 @@
           "bottom": {
             "offset": {
               "x": 6,
-              "y": 55
+              "y": 54
             },
             "mirror": {
               "x": false,
@@ -2944,7 +2617,7 @@
       "children": []
     },
     {
-      "id": "28",
+      "id": "25",
       "name": "Dagger_Grip",
       "position": {
         "x": -4.313,
@@ -2981,7 +2654,7 @@
           "front": {
             "offset": {
               "x": 12,
-              "y": 55
+              "y": 54
             },
             "mirror": {
               "x": false,
@@ -2992,7 +2665,7 @@
           "back": {
             "offset": {
               "x": 13,
-              "y": 55
+              "y": 54
             },
             "mirror": {
               "x": false,
@@ -3003,7 +2676,7 @@
           "left": {
             "offset": {
               "x": 14,
-              "y": 55
+              "y": 54
             },
             "mirror": {
               "x": false,
@@ -3014,7 +2687,7 @@
           "right": {
             "offset": {
               "x": 18,
-              "y": 55
+              "y": 54
             },
             "mirror": {
               "x": false,
@@ -3053,7 +2726,7 @@
       "children": []
     },
     {
-      "id": "29",
+      "id": "26",
       "name": "Dagger_Pommel",
       "position": {
         "x": -6.578,
@@ -3089,7 +2762,7 @@
         "textureLayout": {
           "front": {
             "offset": {
-              "x": 43,
+              "x": 14,
               "y": 51
             },
             "mirror": {
@@ -3100,7 +2773,7 @@
           },
           "back": {
             "offset": {
-              "x": 45,
+              "x": 16,
               "y": 51
             },
             "mirror": {
@@ -3111,7 +2784,7 @@
           },
           "left": {
             "offset": {
-              "x": 47,
+              "x": 18,
               "y": 51
             },
             "mirror": {
@@ -3122,7 +2795,7 @@
           },
           "right": {
             "offset": {
-              "x": 49,
+              "x": 20,
               "y": 51
             },
             "mirror": {
@@ -3133,7 +2806,7 @@
           },
           "top": {
             "offset": {
-              "x": 51,
+              "x": 22,
               "y": 51
             },
             "mirror": {
@@ -3144,7 +2817,7 @@
           },
           "bottom": {
             "offset": {
-              "x": 53,
+              "x": 24,
               "y": 51
             },
             "mirror": {

@@ -18,6 +18,7 @@
   },
   "BlockType": {
     "DrawType": "Model",
+    "HitboxType": "Aetherhaven_Artifact_Feran_Moon_Mask",
     "CustomModel": "Items/Aetherhaven/Artifacts/Feran_Moon_Mask.blockymodel",
     "CustomModelTexture": [
       {

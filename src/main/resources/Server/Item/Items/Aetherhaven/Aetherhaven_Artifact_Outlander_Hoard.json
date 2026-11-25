@@ -33,7 +33,7 @@
         "TargetEntityPart": "Entity"
       }
     ],
-    "HitboxType": "Rubble",
+    "HitboxType": "Aetherhaven_Artifact_Outlander_Hoard",
     "TextureComputedColor": "#CE8422"
   },
   "PlayerAnimationsId": "Block",

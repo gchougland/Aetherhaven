@@ -38,7 +38,7 @@
         "TargetEntityPart": "Entity"
       }
     ],
-    "HitboxType": "Block_Half",
+    "HitboxType": "Aetherhaven_Trophy_Market",
     "TextureComputedColor": "#CE8422"
   },
   "PlayerAnimationsId": "Block",

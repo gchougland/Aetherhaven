@@ -10,6 +10,7 @@
   ],
   "BlockType": {
     "DrawType": "Model",
+    "HitboxType": "Aetherhaven_Trophy_New_Life",
     "Opacity": "Semitransparent",
     "CustomModel": "Items/Aetherhaven/Trophies/New_Life.blockymodel",
     "CustomModelTexture": [

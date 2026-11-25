@@ -1550,7 +1550,7 @@
         "stretch": {
           "x": 1,
           "y": 1,
-          "z": 0.99
+          "z": 0.85
         },
         "settings": {
           "isPiece": false,
@@ -1659,7 +1659,7 @@
         "stretch": {
           "x": 0.99,
           "y": 1,
-          "z": 0.98
+          "z": 0.75
         },
         "settings": {
           "isPiece": false,
@@ -1768,7 +1768,7 @@
         "stretch": {
           "x": 0.99,
           "y": 1,
-          "z": 0.97
+          "z": 0.65
         },
         "settings": {
           "isPiece": false,
@@ -1858,7 +1858,7 @@
       "name": "Ray_Up",
       "position": {
         "x": 0.0,
-        "y": 26.5,
+        "y": 25.9,
         "z": 0.0
       },
       "orientation": {
@@ -1966,7 +1966,7 @@
       "id": "19",
       "name": "Ray_L",
       "position": {
-        "x": -5.5,
+        "x": -4.4,
         "y": 21.5,
         "z": 0.0
       },
@@ -2075,7 +2075,7 @@
       "id": "20",
       "name": "Ray_R",
       "position": {
-        "x": 5.5,
+        "x": 4.4,
         "y": 21.5,
         "z": 0.0
       },
@@ -2184,8 +2184,8 @@
       "id": "21",
       "name": "Ray_UL",
       "position": {
-        "x": -3.9,
-        "y": 25.4,
+        "x": -3.2,
+        "y": 24.7,
         "z": 0.0
       },
       "orientation": {
@@ -2293,8 +2293,8 @@
       "id": "22",
       "name": "Ray_UR",
       "position": {
-        "x": 3.9,
-        "y": 25.4,
+        "x": 3.2,
+        "y": 24.7,
         "z": 0.0
       },
       "orientation": {

@@ -31,7 +31,7 @@
       ]
     },
     "Material": "Empty",
-    "HitboxType": "Food_Medium",
+    "HitboxType": "Aetherhaven_Artifact_Lost_Charter",
     "TextureComputedColor": "#CCC197"
   },
   "PlayerAnimationsId": "Item",

@@ -715,7 +715,7 @@
    "position": {
     "x": -6,
     "y": 12.0,
-    "z": -0.7
+    "z": -1.15
    },
    "orientation": {
     "x": 0,
@@ -800,7 +800,7 @@
     "textureLayout": {
      "front": {
       "offset": {
-       "x": 102,
+       "x": 112,
        "y": 0
       },
       "mirror": {
@@ -811,7 +811,7 @@
      },
      "back": {
       "offset": {
-       "x": 110,
+       "x": 120,
        "y": 0
       },
       "mirror": {
@@ -822,17 +822,6 @@
      },
      "top": {
       "offset": {
-       "x": 118,
-       "y": 0
-      },
-      "mirror": {
-       "x": false,
-       "y": false
-      },
-      "angle": 0
-     },
-     "bottom": {
-      "offset": {
        "x": 0,
        "y": 23
       },
@@ -842,7 +831,7 @@
       },
       "angle": 0
      },
-     "left": {
+     "bottom": {
       "offset": {
        "x": 8,
        "y": 23
@@ -853,9 +842,20 @@
       },
       "angle": 0
      },
+     "left": {
+      "offset": {
+       "x": 28,
+       "y": 23
+      },
+      "mirror": {
+       "x": false,
+       "y": false
+      },
+      "angle": 0
+     },
      "right": {
       "offset": {
-       "x": 13,
+       "x": 33,
        "y": 23
       },
       "mirror": {
@@ -903,14 +903,14 @@
      "size": {
       "x": 4,
       "y": 4,
-      "z": 4
+      "z": 5
      }
     },
     "textureLayout": {
-     "front": {
+     "top": {
       "offset": {
-       "x": 18,
-       "y": 23
+       "x": 102,
+       "y": 0
       },
       "mirror": {
        "x": false,
@@ -918,10 +918,10 @@
       },
       "angle": 0
      },
-     "back": {
+     "bottom": {
       "offset": {
-       "x": 23,
-       "y": 23
+       "x": 107,
+       "y": 0
       },
       "mirror": {
        "x": false,
@@ -931,7 +931,7 @@
      },
      "left": {
       "offset": {
-       "x": 28,
+       "x": 16,
        "y": 23
       },
       "mirror": {
@@ -942,7 +942,7 @@
      },
      "right": {
       "offset": {
-       "x": 33,
+       "x": 22,
        "y": 23
       },
       "mirror": {
@@ -951,7 +951,7 @@
       },
       "angle": 0
      },
-     "top": {
+     "front": {
       "offset": {
        "x": 38,
        "y": 23
@@ -962,7 +962,7 @@
       },
       "angle": 0
      },
-     "bottom": {
+     "back": {
       "offset": {
        "x": 43,
        "y": 23

@@ -39,7 +39,7 @@
         "GatherType": "Benches"
       }
     },
-    "HitboxType": "Beam_Thin",
+    "HitboxType": "Aetherhaven_Trophy_Pig_Race",
     "Material": "Empty",
     "Opacity": "Transparent",
     "Support": {

@@ -11,6 +11,7 @@
   "BlockType": {
     "Material": "Solid",
     "DrawType": "Model",
+    "HitboxType": "Aetherhaven_Trophy_Snowball",
     "Opacity": "Transparent",
     "CustomModel": "Items/Aetherhaven/Trophies/Snowball.blockymodel",
     "CustomModelTexture": [

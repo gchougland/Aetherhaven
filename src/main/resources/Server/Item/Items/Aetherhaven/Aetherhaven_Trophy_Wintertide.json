@@ -34,6 +34,7 @@
       }
     ],
     "DrawType": "Model",
+    "HitboxType": "Aetherhaven_Trophy_Wintertide",
     "Flags": {},
     "Gathering": {
       "Breaking": {

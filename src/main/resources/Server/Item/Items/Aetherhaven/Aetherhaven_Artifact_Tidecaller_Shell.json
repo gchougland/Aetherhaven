@@ -14,7 +14,7 @@
         "Weight": 1
       }
     ],
-    "HitboxType": "Plant_Large",
+    "HitboxType": "Aetherhaven_Artifact_Tidecaller_Shell",
     "Flags": {
       "IsStackable": false
     },
