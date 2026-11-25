@@ -5,6 +5,7 @@
   "descriptionLangKey": "aetherhaven_projects.projects.lantern_row.description",
   "perkLangKey": "aetherhaven_projects.projects.lantern_row.perk",
   "iconItemId": "Deco_Lantern",
+  "iconTexture": "Icons/ItemsGenerated/Aetherhaven_Project_Lantern_Row.png",
   "minimumTownLevel": 2,
   "requirements": [
     {"itemId": "Ingredient_Bar_Iron", "count": 10},

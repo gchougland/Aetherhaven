@@ -75,6 +75,11 @@ public final class ProjectDefinition {
     public String descriptionLangKey;
     public String perkLangKey;
     public String iconItemId;
+    /**
+     * Optional painted card picture, a Common asset path such as {@code Icons/ItemsGenerated/Aetherhaven_Project_Old_Well.png}.
+     * When set, the projects page shows it instead of {@link #iconItemId}'s item icon; the item stays as the fallback.
+     */
+    public String iconTexture;
     public int minimumTownLevel = 1;
     public List<Requirement> requirements;
     /** Gold coins the project needs, contributed from a player's pack. */
@@ -89,6 +94,12 @@ public final class ProjectDefinition {
     public List<Requirement> requirements() {
         if (requirements == null) requirements = new ArrayList<>();
         return requirements;
+    }
+
+    /** The painted card picture to show, or null to fall back to the item icon. */
+    @Nullable
+    public String cardTexture() {
+        return iconTexture == null || iconTexture.isBlank() ? null : iconTexture.trim();
     }
 
     /** Key of the gold row in a project's progress. */

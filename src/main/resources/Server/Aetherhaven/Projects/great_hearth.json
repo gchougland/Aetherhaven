@@ -5,6 +5,7 @@
   "descriptionLangKey": "aetherhaven_projects.projects.great_hearth.description",
   "perkLangKey": "aetherhaven_projects.projects.great_hearth.perk",
   "iconItemId": "Food_Bread",
+  "iconTexture": "Icons/ItemsGenerated/Aetherhaven_Project_Great_Hearth.png",
   "minimumTownLevel": 3,
   "requirements": [
     {"itemId": "Rock_Stone_Brick", "count": 80},

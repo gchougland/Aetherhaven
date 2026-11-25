@@ -5,6 +5,7 @@
   "descriptionLangKey": "aetherhaven_projects.projects.clocktower.description",
   "perkLangKey": "aetherhaven_projects.projects.clocktower.perk",
   "iconItemId": "Rock_Stone_Brick",
+  "iconTexture": "Icons/ItemsGenerated/Aetherhaven_Project_Clocktower.png",
   "minimumTownLevel": 5,
   "requirements": [
     {"itemId": "Rock_Stone_Brick", "count": 150},

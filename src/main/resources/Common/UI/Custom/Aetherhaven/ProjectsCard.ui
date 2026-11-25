@@ -6,6 +6,7 @@ Group { Anchor: (Width: 262, Height: 104);
     Group #Chosen { Anchor: (Full: 0); Background: $T.@CardPressed; Visible: false; HitTestVisible: false; }
     Group { Anchor: (Left: 8, Top: 10, Width: 52, Height: 52); Background: $T.@Slot; HitTestVisible: false;
       ItemIcon #Icon { Anchor: (Left: 4, Top: 4, Width: 44, Height: 44); }
+      AssetImage #IconArt { Anchor: (Left: 4, Top: 4, Width: 44, Height: 44); Visible: false; }
     }
     Label #Name { Anchor: (Left: 68, Top: 8, Right: 8, Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true); HitTestVisible: false; }
     Label #Perk { Anchor: (Left: 68, Top: 30, Right: 8, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); HitTestVisible: false; }

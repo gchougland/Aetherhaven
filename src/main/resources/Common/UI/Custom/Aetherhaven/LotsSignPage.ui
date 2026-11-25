@@ -37,7 +37,7 @@ $C.@PageOverlay { LayoutMode: Middle;
    // Who holds it.
    Group { LayoutMode: Left; Anchor: (Height: 56, Bottom: 10); Background: $B.@Paper; Padding: (Left: 14, Right: 16, Top: 7, Bottom: 9);
     Group { Anchor: (Width: 40, Height: 40, Right: 12); Background: $B.@Slot;
-     ItemIcon #HolderIcon { Anchor: (Left: 5, Top: 5, Width: 30, Height: 30); ItemId: "Deco_Scroll"; }
+     AssetImage #HolderIcon { Anchor: (Left: 5, Top: 5, Width: 30, Height: 30); AssetPath: "UI/Custom/Aetherhaven/LotsGlyphHolder.png"; }
     }
     Label #HolderLine { FlexWeight: 1; Style: (...$B.@InkLabel, FontSize: 14, VerticalAlignment: Center); }
    }
@@ -45,7 +45,7 @@ $C.@PageOverlay { LayoutMode: Middle;
    Group #ManagePanel { LayoutMode: Top; Anchor: (Height: 316, Bottom: 10); Background: $B.@Paper; Padding: (Left: 20, Right: 20, Top: 16, Bottom: 16);
     Label #ManageTitle { Text: ""; Anchor: (Height: 18, Bottom: 6); Style: $B.@NoteHead; }
     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 6);
-     ItemIcon #SizeIcon { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); ItemId: "Wood_Softwood_Fence"; }
+     AssetImage #SizeIcon { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); AssetPath: "UI/Custom/Aetherhaven/LotsGlyphSize.png"; }
      Label #WidthLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
      @Step #WidthDown { @Marks { @Less {} } }
      Label #WidthValue { Anchor: (Width: 56); Style: @Value; }
@@ -56,7 +56,7 @@ $C.@PageOverlay { LayoutMode: Middle;
      @Step #DepthUp { @Marks { @More {} } }
     }
     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 8);
-     ItemIcon #HeightIcon { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); ItemId: "Furniture_Village_Ladder"; }
+     AssetImage #HeightIcon { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); AssetPath: "UI/Custom/Aetherhaven/LotsGlyphHeight.png"; }
      Label #UpLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
      @Step #AboveDown { @Marks { @Less {} } }
      Label #AboveValue { Anchor: (Width: 56); Style: @Value; }
@@ -71,7 +71,7 @@ $C.@PageOverlay { LayoutMode: Middle;
      Button #OfferPrivate { Anchor: (Width: 176, Right: 10); Style: $B.@QuietStyle;
       Group #PrivateChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
-       ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Furniture_Village_Door"; HitTestVisible: false; }
+       AssetImage { Anchor: (Width: 28, Height: 28, Right: 8); AssetPath: "UI/Custom/Aetherhaven/LotsGlyphPrivate.png"; HitTestVisible: false; }
        @Words #OfferPrivateText { Text: ""; }
        @WordsOff #OfferPrivateTextOff { Text: ""; }
       }
@@ -142,19 +142,19 @@ $C.@PageOverlay { LayoutMode: Middle;
     Label #PermHead { Text: ""; Anchor: (Height: 18, Bottom: 4); Style: $B.@NoteHead; }
     Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 2);
      Group { Anchor: (Width: 34, Height: 34, Right: 12); Background: $B.@Slot;
-      ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Tool_Pickaxe_Iron"; }
+      AssetImage { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); AssetPath: "UI/Custom/Aetherhaven/LotsGlyphBreak.png"; }
      }
      Label #PermBreak { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
     }
     Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 2);
      Group { Anchor: (Width: 34, Height: 34, Right: 12); Background: $B.@Slot;
-      ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Wood_Darkwood_Planks"; }
+      AssetImage { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); AssetPath: "UI/Custom/Aetherhaven/LotsGlyphPlace.png"; }
      }
      Label #PermPlace { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
     }
     Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 8);
      Group { Anchor: (Width: 34, Height: 34, Right: 12); Background: $B.@Slot;
-      ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Furniture_Village_Chest_Small"; }
+      AssetImage { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); AssetPath: "UI/Custom/Aetherhaven/LotsGlyphUse.png"; }
      }
      Label #PermUse { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
     }
@@ -168,7 +168,7 @@ $C.@PageOverlay { LayoutMode: Middle;
      }
      Button #GiveBack { Anchor: (Width: 260); Style: $B.@QuietStyle;
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
-       ItemIcon { Anchor: (Width: 26, Height: 26, Right: 8); ItemId: "Deco_Scroll"; HitTestVisible: false; }
+       AssetImage { Anchor: (Width: 26, Height: 26, Right: 8); AssetPath: "UI/Custom/Aetherhaven/LotsGlyphHolder.png"; HitTestVisible: false; }
        @Words #GiveBackText { Text: ""; }
       }
      }

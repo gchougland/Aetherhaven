@@ -5,6 +5,7 @@
   "descriptionLangKey": "aetherhaven_projects.projects.founders_bell.description",
   "perkLangKey": "aetherhaven_projects.projects.founders_bell.perk",
   "iconItemId": "Ingredient_Bar_Copper",
+  "iconTexture": "Icons/ItemsGenerated/Aetherhaven_Project_Founders_Bell.png",
   "minimumTownLevel": 1,
   "requirements": [
     {"itemId": "Ingredient_Bar_Copper", "count": 20},

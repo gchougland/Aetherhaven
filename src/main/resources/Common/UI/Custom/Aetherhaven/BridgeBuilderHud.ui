@@ -46,7 +46,7 @@ Group #BridgeHudRoot {
         Label #StyleLine { Text: " "; FlexWeight: 1; Style: @Line; }
       }
       @Row #CostRow {
-        @Icon { ItemId: "Furniture_Village_Chest_Small"; }
+        AssetImage { Anchor: (Width: 22, Height: 22, Right: 8); AssetPath: "Icons/ItemsGenerated/Aetherhaven_Prop_Supply_Stack.png"; }
         Label #CostLine { Text: " "; FlexWeight: 1; Style: @Line; }
       }
       Label #WarnLine {

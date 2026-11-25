@@ -5,6 +5,7 @@
   "descriptionLangKey": "aetherhaven_projects.projects.town_granary.description",
   "perkLangKey": "aetherhaven_projects.projects.town_granary.perk",
   "iconItemId": "Plant_Crop_Wheat_Item",
+  "iconTexture": "Icons/ItemsGenerated/Aetherhaven_Project_Town_Granary.png",
   "minimumTownLevel": 2,
   "requirements": [
     {"itemId": "Plant_Crop_Wheat_Item", "count": 60},

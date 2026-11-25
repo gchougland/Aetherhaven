@@ -5,6 +5,7 @@
   "descriptionLangKey": "aetherhaven_projects.projects.merchants_scales.description",
   "perkLangKey": "aetherhaven_projects.projects.merchants_scales.perk",
   "iconItemId": "Ingredient_Bar_Gold",
+  "iconTexture": "Icons/ItemsGenerated/Aetherhaven_Project_Merchants_Scales.png",
   "minimumTownLevel": 4,
   "requirements": [
     {"itemId": "Ingredient_Bar_Gold", "count": 10},

@@ -3,7 +3,7 @@
     "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Sling_Chain.name",
     "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Sling_Chain.description"
   },
-  "Icon": "Icons/ItemsGenerated/Deco_Iron_Chain_Small.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Sling_Chain.png",
   "Categories": [
     "Blocks.Deco",
     "Aetherhaven.All"

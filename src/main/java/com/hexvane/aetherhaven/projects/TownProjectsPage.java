@@ -100,7 +100,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
             boolean finished = state != null && state.isCompleted(def.id);
             boolean locked = !finished && TownProjectRules.lockedReason(def, c.level()) != null;
             float fraction = TownProjectRules.fraction(state, def);
-            b.set(card + " #Icon.ItemId", def.iconItemId == null ? "" : def.iconItemId);
+            setIcon(b, card + " #Icon", card + " #IconArt", def);
             b.set(card + " #Name.TextSpans", Message.translation(def.nameLangKey));
             b.set(card + " #Perk.TextSpans", perkMessage(def));
             b.set(card + " #Bar.Value", fraction);
@@ -132,7 +132,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         }
         boolean finished = state != null && state.isCompleted(def.id);
         String locked = TownProjectRules.lockedReason(def, c.level());
-        b.set("#DetailIcon.ItemId", def.iconItemId == null ? "" : def.iconItemId);
+        setIcon(b, "#DetailIcon", "#DetailArt", def);
         b.set("#DetailName.TextSpans", Message.translation(def.nameLangKey));
         b.set("#DetailDesc.TextSpans", def.descriptionLangKey == null ? Message.raw("") : Message.translation(def.descriptionLangKey));
         b.set("#DetailPerk.TextSpans", perkMessage(def));
@@ -162,6 +162,15 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
                 EventData.of("Action", "Give").append("Key", def.id + "|" + key), false);
         }
         b.set("#Helpers.TextSpans", helpersMessage(progress));
+    }
+
+    /** A project's picture: its painted card art when it has one, else its item's icon. */
+    private static void setIcon(UICommandBuilder b, String itemIcon, String art, ProjectDefinition def) {
+        String texture = def.cardTexture();
+        b.set(itemIcon + ".Visible", texture == null);
+        b.set(art + ".Visible", texture != null);
+        if (texture != null) b.set(art + ".AssetPath", texture);
+        else b.set(itemIcon + ".ItemId", def.iconItemId == null ? "" : def.iconItemId);
     }
 
     @Nullable

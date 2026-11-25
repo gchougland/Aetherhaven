@@ -5,6 +5,7 @@
   "descriptionLangKey": "aetherhaven_projects.projects.waterwheel.description",
   "perkLangKey": "aetherhaven_projects.projects.waterwheel.perk",
   "iconItemId": "Wood_Oak_Trunk",
+  "iconTexture": "Icons/ItemsGenerated/Aetherhaven_Project_Waterwheel.png",
   "minimumTownLevel": 3,
   "requirements": [
     {"resourceTypeId": "Wood_All", "iconItemId": "Wood_Oak_Trunk", "labelLangKey": "aetherhaven_projects.need.anyLogs", "count":  100},

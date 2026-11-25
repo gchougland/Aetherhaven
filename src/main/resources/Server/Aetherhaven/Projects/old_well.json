@@ -5,6 +5,7 @@
   "descriptionLangKey": "aetherhaven_projects.projects.old_well.description",
   "perkLangKey": "aetherhaven_projects.projects.old_well.perk",
   "iconItemId": "Container_Bucket",
+  "iconTexture": "Icons/ItemsGenerated/Aetherhaven_Project_Old_Well.png",
   "minimumTownLevel": 1,
   "requirements": [
     {"resourceTypeId": "Wood_All", "iconItemId": "Wood_Oak_Trunk", "labelLangKey": "aetherhaven_projects.need.anyLogs", "count":  20},

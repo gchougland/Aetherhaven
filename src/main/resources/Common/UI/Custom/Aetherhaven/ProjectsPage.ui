@@ -19,6 +19,7 @@ $C.@PageOverlay { LayoutMode: Middle;
      Group { LayoutMode: Left; Anchor: (Height: 64, Bottom: 6);
       Group { Anchor: (Width: 60, Height: 60, Right: 12); Background: $T.@Slot;
        ItemIcon #DetailIcon { Anchor: (Left: 6, Top: 6, Width: 48, Height: 48); }
+       AssetImage #DetailArt { Anchor: (Left: 6, Top: 6, Width: 48, Height: 48); Visible: false; }
       }
       Group { FlexWeight: 1; LayoutMode: Top;
        Label #DetailState { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); }
