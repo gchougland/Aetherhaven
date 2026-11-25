@@ -1,6 +1,6 @@
 ---
 name: Curiosities
-description: The museum, dig spots, critters, mail, strongboxes and other discoveries
+description: The museum, dig spots, critters, mail, gardens, walls and other discoveries
 author: Hexvane
 sub-topics:
   - curiosity_museum
@@ -16,10 +16,12 @@ sub-topics:
   - curiosity_town_projects
   - curiosity_stables
   - curiosity_trophies
+  - curiosity_gardens
+  - curiosity_walls
 ---
 
 # Curiosities
 
-Your town is more than its workshops. There are relics under the grass, small creatures in the hedges, letters in the mailbox and locks that want picking. This part of the guide covers the things you find, collect and show off.
+Your town is more than its workshops. There are relics under the grass, small creatures in the hedges, letters in the mailbox and locks that want picking. This part of the guide covers the things you find, collect and show off, and a few new ways to dress up your town.
 
 Pick a page from the list to read about it.

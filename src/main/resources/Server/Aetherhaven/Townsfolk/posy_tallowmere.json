@@ -1,9 +1,9 @@
 {
-  "id": "wren_tallowmere",
-  "displayName": "Wren Tallowmere",
+  "id": "posy_tallowmere",
+  "displayName": "Posy Tallowmere",
   "gender": "female",
   "race": "human",
-  "modelAssetId": "Wren_Tallowmere",
+  "modelAssetId": "Posy_Tallowmere",
   "personalityIds": [
     "cheerful",
     "crafty",

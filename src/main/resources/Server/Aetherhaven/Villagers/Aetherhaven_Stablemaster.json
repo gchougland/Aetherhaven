@@ -97,6 +97,10 @@
     "Deco_Bone_Full",
     "Deco_Moving_Box"
   ],
+  "wintertideGifts": [
+    { "itemId": "Plant_Seeds_Carrot_Eternal", "count": 10 },
+    { "itemId": "Ingredient_Leather_Heavy", "count": 5 }
+  ],
   "reputationMilestones": [
     {
       "rewardId": "rep_stablemaster_25",
@@ -124,5 +128,14 @@
     "aetherhaven_stablemaster.greeting.0",
     "aetherhaven_stablemaster.greeting.1",
     "aetherhaven_stablemaster.greeting.2"
+  ],
+  "dialogueGiftHintLangKeys": [
+    "aetherhaven_stablemaster.hint.love.0",
+    "aetherhaven_stablemaster.hint.love.1",
+    "aetherhaven_stablemaster.hint.dislike.0",
+    "aetherhaven_stablemaster.hint.dislike.1"
+  ],
+  "dialogueBirthdayGreetingLangKeys": [
+    "aetherhaven_stablemaster.birthday.greeting"
   ]
 }

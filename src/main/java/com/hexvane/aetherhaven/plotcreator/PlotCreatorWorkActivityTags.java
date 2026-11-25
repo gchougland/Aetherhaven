@@ -69,7 +69,8 @@ public final class PlotCreatorWorkActivityTags {
                 TownVillagerBinding.KIND_PYROTECHNIC,
                 TownVillagerBinding.KIND_CRYSTAL_KEEPER,
                 TownVillagerBinding.KIND_ELDER,
-                TownVillagerBinding.KIND_PRIESTESS -> "read";
+                TownVillagerBinding.KIND_PRIESTESS,
+                "curator" -> "read";
             default -> "leisure";
         };
     }

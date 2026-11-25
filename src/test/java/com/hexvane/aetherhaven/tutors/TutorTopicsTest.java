@@ -32,14 +32,11 @@ class TutorTopicsTest {
     private static final Path VILLAGERS = RES.resolve("Server/Aetherhaven/Villagers");
     private static final Path DIALOGUE = RES.resolve("Server/Aetherhaven/Dialogue");
     private static final Path LANG = RES.resolve("Server/Languages/en-US/aetherhaven_tutors.lang");
-    /**
-     * Villagers whose main hub carries the guide choice. Not the Merchant (another feature edits that file tonight),
-     * the seasonal Halloween villager, or villagers added by features merged separately (Curator, Stablemaster).
-     */
+    /** Villagers whose main hub carries the guide choice: every core villager except the seasonal Halloween villager. */
     private static final Set<String> WITH_CHOICE = Set.of("alchemist", "bard", "blacksmith", "builder", "chef", "clown",
-        "crafter", "crystal_keeper", "doctor", "druid", "elder_lyren", "farmer", "florist", "furniture_merchant",
-        "guild_master", "innkeeper", "leatherworker", "logger", "miner", "monster_hunter", "priestess", "pyrotechnic",
-        "rancher", "warehouse_manager");
+        "crafter", "crystal_keeper", "curator", "doctor", "druid", "elder_lyren", "farmer", "florist",
+        "furniture_merchant", "guild_master", "innkeeper", "leatherworker", "logger", "merchant", "miner",
+        "monster_hunter", "priestess", "pyrotechnic", "rancher", "stablemaster", "warehouse_manager");
 
     private static Map<String, String> topics() throws IOException {
         return TutorTopics.parse(new StringReader(Files.readString(TOPICS, StandardCharsets.UTF_8)));

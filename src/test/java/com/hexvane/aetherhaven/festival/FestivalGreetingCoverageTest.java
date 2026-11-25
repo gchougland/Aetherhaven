@@ -45,8 +45,8 @@ final class FestivalGreetingCoverageTest {
      */
     private static final Set<String> USES_DEFAULT_ON_PURPOSE = Set.of();
 
-    /** Kinds that must have lines even before their villager file ships (the 5.0 Curator). */
-    private static final Set<String> EXTRA_KINDS = Set.of("curator");
+    /** Kinds that must keep their lines even if their villager file is renamed or moved (the 5.0 villagers). */
+    private static final Set<String> EXTRA_KINDS = Set.of("curator", "stablemaster");
 
     @Test
     void everyCoreVillagerHasTheirOwnLinesAtEveryFestival() throws IOException {

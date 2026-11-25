@@ -129,6 +129,8 @@ const ROLE_PORTRAITS = {
   Aetherhaven_Monster_Hunter: "Aetherhaven_Monster_Hunter.png",
   Aetherhaven_Crafter: "Aetherhaven_Crafter.png",
   Aetherhaven_Leatherworker: "Aetherhaven_Leatherworker.png",
+  Aetherhaven_Curator: "Aetherhaven_Curator.png",
+  Aetherhaven_Stablemaster: "Aetherhaven_Stablemaster.png",
   Aetherhaven_Courier: "Aetherhaven_Courier.png",
   Machinaria_Mechanic: "Machinaria_Mechanic.png",
   CozyFishing_Fisherman: "CozyFishing_Fisherman.png",

@@ -148,6 +148,17 @@
           "whenFalse": "hide"
         },
         {
+          "text": "aetherhaven_tutors.ask.curator",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "curiosity_museum"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_curator.bye",
           "next": null
         }

@@ -128,6 +128,10 @@
     "curator": [
       { "itemId": "Rock_Gem_Ruby", "count": 5, "gold": 25 },
       { "itemId": "Ingredient_Fabric_Scrap_Linen", "count": 5, "gold": 15 }
+    ],
+    "stablemaster": [
+      { "itemId": "Wood_Softwood_Fence", "count": 10, "gold": 15 },
+      { "itemId": "Plant_Seeds_Wheat", "count": 10, "gold": 15 }
     ]
   }
 }

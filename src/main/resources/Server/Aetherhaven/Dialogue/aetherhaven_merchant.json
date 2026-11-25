@@ -287,6 +287,17 @@
           "next": "vex_player_shop_building"
         },
         {
+          "text": "aetherhaven_tutors.ask.merchant",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "villager_merchant"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_dialogue_merchant.aetherhaven.dialogue.aetherhaven_merchant.root.c9",
           "next": null
         }

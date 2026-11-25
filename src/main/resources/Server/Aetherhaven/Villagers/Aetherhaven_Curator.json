@@ -97,6 +97,9 @@
     "Tool_Hammer_Iron",
     "Deco_Moving_Box"
   ],
+  "wintertideGifts": [
+    { "pickOne": ["Aetherhaven_Artifact_Feran_Moon_Mask", "Aetherhaven_Artifact_Founders_Chart", "Aetherhaven_Artifact_Kweebec_Elder_Carving", "Aetherhaven_Artifact_Kweebec_Seed_Urn", "Aetherhaven_Artifact_Lost_Charter", "Aetherhaven_Artifact_Old_Road_Watcher", "Aetherhaven_Artifact_Outlander_Hoard", "Aetherhaven_Artifact_Petrified_Heartberry", "Aetherhaven_Artifact_Scribes_Inkwell", "Aetherhaven_Artifact_Sunstone_Idol", "Aetherhaven_Artifact_Tidecaller_Shell", "Aetherhaven_Artifact_Trork_War_Tally"], "count": 1 }
+  ],
   "reputationMilestones": [
     {
       "rewardId": "rep_curator_25",
@@ -124,5 +127,14 @@
     "aetherhaven_curator.greeting.0",
     "aetherhaven_curator.greeting.1",
     "aetherhaven_curator.greeting.2"
+  ],
+  "dialogueGiftHintLangKeys": [
+    "aetherhaven_curator.hint.love.0",
+    "aetherhaven_curator.hint.love.1",
+    "aetherhaven_curator.hint.dislike.0",
+    "aetherhaven_curator.hint.dislike.1"
+  ],
+  "dialogueBirthdayGreetingLangKeys": [
+    "aetherhaven_curator.birthday.greeting"
   ]
 }

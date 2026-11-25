@@ -124,6 +124,17 @@
           "whenFalse": "hide"
         },
         {
+          "text": "aetherhaven_tutors.ask.stablemaster",
+          "icon": "UI/Custom/open-book.png",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_guide",
+              "topic": "curiosity_stables"
+            }
+          ]
+        },
+        {
           "text": "aetherhaven_stablemaster.bye",
           "next": null
         }

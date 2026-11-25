@@ -128,6 +128,12 @@ public enum VillagerWorkActivity {
         if (isBlacksmithBinding(bindingKind)) {
             return SMITH;
         }
+        // The Stablemaster sweeps the tack room and the Curator reads at his desk. Their work spots were first
+        // authored with the generic leisure default, so that tag (or none) still gets their own job.
+        VillagerWorkActivity own = ownJob(bindingKind);
+        if (own != null && (tagged == null || tagged == LEISURE)) {
+            return own;
+        }
         if (tagged != null) {
             return tagged;
         }
@@ -146,12 +152,26 @@ public enum VillagerWorkActivity {
         return LEISURE;
     }
 
+    @Nullable
+    private static VillagerWorkActivity ownJob(@Nullable String bindingKind) {
+        if (bindingKind == null || TownVillagerBinding.isVisitorKind(bindingKind)) {
+            return null;
+        }
+        return switch (bindingKind.trim().toLowerCase(Locale.ROOT)) {
+            case "stablemaster" -> SWEEP;
+            case "curator" -> READ;
+            default -> null;
+        };
+    }
+
     /** Vary standing shop work without making seated readers sweep or replacing real tool work. */
     static VillagerWorkActivity chooseBeat(PoiEntry poi, String bindingKind, boolean mounted, double roll) {
         VillagerWorkActivity primary = resolve(poi, bindingKind);
         boolean seated = mounted || poi.getInteractionKind() == PoiInteractionKind.SIT;
         if (poi.getInteractionKind() == PoiInteractionKind.SLEEP || PoiScoring.isEatPoi(poi)) return LEISURE;
         if (primary == SWEEP && seated) return roll < .15 ? READ : LEISURE;
+        // The Stablemaster has no counter to keep, so she leans on the broom between rounds.
+        if (primary == SWEEP && ownJob(bindingKind) == SWEEP && PoiScoring.isWorkPoi(poi)) return roll < .6 ? SWEEP : LEISURE;
         if (primary == READ) {
             if (roll >= 0 && roll < .15) return READ;
             if (!seated && PoiScoring.isWorkPoi(poi) && isShopkeeper(bindingKind) && roll < .35) return SWEEP;

@@ -22,7 +22,10 @@
 - **Street props** A Bird Roost and a Supply Stack join the props sold by the Furniture Merchant.
 - **New townsfolk** Meet six new townsfolk, including Mortimer Graves, a kindly skeleton gravedigger.
 - **Villagers who teach** Ask a villager about their work and your Town Journal opens at the guide page that explains it.
-- **Festival chatter** The newer villagers have their own lines at every festival, and their own Wintertide gifts and thanks.
+
+### Changed
+
+- **Festival chatter** The villagers who joined in 4.0 now have their own lines at every festival. Those with a trade give their own Wintertide gifts too.
 
 ## [4.0.4] - 10/31/2026
 

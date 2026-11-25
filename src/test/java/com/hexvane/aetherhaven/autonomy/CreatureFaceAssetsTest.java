@@ -37,7 +37,7 @@ class CreatureFaceAssetsTest {
 
     @Test void eachResidentUsesNativeFacesInBothAnimationSlotsAndAtEveryPitch() throws Exception {
         var rigs = json(RES.resolve("defaults/villager_creature_faces.json"));
-        assertEquals(12, rigs.size());
+        assertEquals(13, rigs.size());
         for (var entry : rigs.entrySet()) {
             var profile = entry.getValue().getAsJsonObject();
             String rig = profile.get("rig").getAsString();

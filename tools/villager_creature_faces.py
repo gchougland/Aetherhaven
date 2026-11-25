@@ -13,7 +13,7 @@ RIGS = {
     'Feran': (['Saffra_Dunear', 'Zephyr_Sandtail'], 26),
     'Klops': (['Nell_Clinkjar', 'Pippin_Geargrin'], 18),
     'Slothian': (['Haku_Mistclaw', 'Momo_Canopy'], 24),
-    'Skeleton': (['Rattle_Morrow'], 22),
+    'Skeleton': (['Rattle_Morrow', 'Mortimer_Graves'], 22),
     'Kweebec': (['Briar_Mosscap'], 0),
     'KweebecSharp': (['Tumble_Reedwhistle'], 0),
     'Outlander': (['Vask_Hollowmark'], 0),

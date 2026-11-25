@@ -126,6 +126,20 @@
     ],
     "sharesHumanFaces": false
   },
+  "Mortimer_Graves": {
+    "rig": "Skeleton",
+    "model": "NPC/Undead/Skeleton/Models/Model.blockymodel",
+    "jawDegrees": 22,
+    "mutedAnimations": [
+      "Search"
+    ],
+    "faceNodes": [
+      "Jaw",
+      "L-Eye",
+      "R-Eye"
+    ],
+    "sharesHumanFaces": false
+  },
   "Briar_Mosscap": {
     "rig": "Kweebec",
     "model": "NPC/Intelligent/Kweebec_Rootling/Kweebec_Rootling.blockymodel",
