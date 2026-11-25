@@ -1,0 +1,49 @@
+$M = "MuseumTheme.ui";
+// The dig strip: shown while a member stands by an open excavation pit. It supports the pit, it never replaces it:
+// Patience pips, probe charges, the find's condition and one line about the last stroke. Walnut and parchment from
+// the museum's theme, so it adds no texture to the UI atlas.
+@PipHollow = PatchStyle(Color: #c9b993);
+@PipFull = PatchStyle(Color: #7a2430);
+@ProbeHollow = PatchStyle(Color: #c9b993);
+@ProbeFull = PatchStyle(Color: #4f2f20);
+@Head = LabelStyle(FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1, TextColor: #7a2430, VerticalAlignment: Center);
+@Value = LabelStyle(FontSize: 13, TextColor: #3a2418, VerticalAlignment: Center);
+Group #DigStrip { Anchor: (Top: 16, Width: 560, Height: 78); Background: $M.@Frame; Padding: (Full: 8);
+ Group #DigStripInner { Background: $M.@Page; LayoutMode: Left; Padding: (Left: 6, Right: 10, Top: 4, Bottom: 4);
+  Group #DigSlot { Anchor: (Width: 46, Height: 46, Top: 4); Background: $M.@SlotEmpty;
+   ItemIcon #DigIcon { Anchor: (Left: 10, Top: 10, Width: 26, Height: 26); Visible: false; }
+  }
+  Group { FlexWeight: 1; LayoutMode: Top; Padding: (Left: 10);
+   Group { Anchor: (Height: 18); LayoutMode: Left;
+    Label #DigHeadPatience { Anchor: (Width: 78); Text: "Patience"; Style: @Head; }
+    Group #DigPips { Anchor: (Width: 180, Height: 18); LayoutMode: Left; Padding: (Top: 4, Bottom: 4);
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip0 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip1 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip2 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip3 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip4 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip5 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip6 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip7 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip8 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip9 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip10 { Background: @PipFull; } }
+     Group { Anchor: (Width: 11, Right: 4); Background: @PipHollow; Padding: (Full: 2); Group #DigPip11 { Background: @PipFull; } }
+    }
+    Label #DigPatience { Anchor: (Width: 44); Text: "24/24"; Style: @Value; }
+    Label #DigHeadProbes { Anchor: (Width: 54); Text: "Probes"; Style: @Head; }
+    Group { Anchor: (Width: 48, Height: 18); LayoutMode: Left; Padding: (Top: 3, Bottom: 3);
+     Group { Anchor: (Width: 9, Right: 5); Background: @ProbeHollow; Padding: (Full: 2); Group #DigProbe0 { Background: @ProbeFull; } }
+     Group { Anchor: (Width: 9, Right: 5); Background: @ProbeHollow; Padding: (Full: 2); Group #DigProbe1 { Background: @ProbeFull; } }
+     Group { Anchor: (Width: 9, Right: 5); Background: @ProbeHollow; Padding: (Full: 2); Group #DigProbe2 { Background: @ProbeFull; } }
+    }
+   }
+   Group { Anchor: (Height: 18); LayoutMode: Left;
+    Label #DigHeadCondition { Anchor: (Width: 78); Text: "Condition"; Style: @Head; }
+    Label #DigCondition { FlexWeight: 1; Text: "Pristine (100)"; Style: @Value; }
+   }
+   Group { Anchor: (Height: 1, Top: 2, Bottom: 2); Background: #a37d36; }
+   Label #DigLine { Anchor: (Height: 18); Text: "Choose a column. The rod costs no Patience."; Style: (FontSize: 13, TextColor: #6b5444, VerticalAlignment: Center); }
+  }
+ }
+}

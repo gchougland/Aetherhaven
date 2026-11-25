@@ -52,6 +52,10 @@ public final class ShopSpotPricing {
         ShopPriceEntry entry = itemId.equals(record.getItemId()) ? entry(plugin, record) : catalogEntry(plugin, itemId);
         long catalogGold = entry.getGoldPerBatch();
         catalogGold = ShopSpotJewelrySupport.scaleCatalogGold(plugin, itemId, record, catalogGold);
+        if (itemId.equals(record.getItemId())) {
+            // Archaeology finds sell by the condition they were dug up in (better excavation, better price).
+            catalogGold = com.hexvane.aetherhaven.archaeology.excavation.world.FindCondition.scaleShopGold(record, catalogGold);
+        }
         TownDifficultySettings difficulty = DifficultyResolver.effectiveForTown(resolveTown(record));
         catalogGold = applyBuyPriceMultiplier(catalogGold, difficulty);
         if (!record.isPlayerControlled()) {

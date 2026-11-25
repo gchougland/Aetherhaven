@@ -11,7 +11,10 @@
         { "itemId": "Soil_Clay", "weight": 30, "min": 2, "max": 4 },
         { "itemId": "Ingredient_Bone_Fragment", "weight": 25, "min": 2, "max": 5 },
         { "itemId": "Rubble_Stone", "weight": 25, "min": 2, "max": 4 },
-        { "itemId": "Aetherhaven_Gold_Coin", "weight": 20, "min": 5, "max": 10 }
+        { "itemId": "Aetherhaven_Gold_Coin", "weight": 20, "min": 5, "max": 10 },
+        { "itemId": "Deco_Coral_Shell", "weight": 8, "min": 1, "max": 2 },
+        { "itemId": "Deco_Coral_Shell_Swirly", "weight": 6, "min": 1, "max": 1 },
+        { "itemId": "Deco_Coral_Shell_Sanddollar", "weight": 6, "min": 1, "max": 1 }
       ]
     },
     {
@@ -29,7 +32,10 @@
         { "itemId": "Tool_Sickle_Steel_Rusty", "weight": 8, "min": 1, "max": 1 },
         { "itemId": "Deco_Pot_Clay_Broken", "weight": 10, "min": 1, "max": 1 },
         { "itemId": "Aetherhaven_Strongbox_Wooden", "weight": 10, "min": 1, "max": 1 },
-        { "itemId": "Aetherhaven_Strongbox_Iron", "weight": 4, "min": 1, "max": 1 }
+        { "itemId": "Aetherhaven_Strongbox_Iron", "weight": 4, "min": 1, "max": 1 },
+        { "itemId": "Ore_Copper", "weight": 8, "min": 2, "max": 4 },
+        { "itemId": "Ore_Iron", "weight": 6, "min": 1, "max": 3 },
+        { "itemId": "Ore_Silver", "weight": 3, "min": 1, "max": 2 }
       ]
     },
     {

@@ -11,21 +11,38 @@ import org.junit.jupiter.api.Test;
 
 @Tag("curiosities")
 class DigSpotPolicyTest {
-    @Test void aTownGainsTwoSpotsPlusOneForEveryTwoLevelsAndNeverMoreThanSix() {
-        assertEquals(2, DigSpotPolicy.morningTarget(0));
-        assertEquals(2, DigSpotPolicy.morningTarget(1));
-        assertEquals(3, DigSpotPolicy.morningTarget(2));
-        assertEquals(3, DigSpotPolicy.morningTarget(3));
-        assertEquals(4, DigSpotPolicy.morningTarget(4));
-        assertEquals(5, DigSpotPolicy.morningTarget(6));
-        assertEquals(6, DigSpotPolicy.morningTarget(40));
-        assertEquals(2, DigSpotPolicy.morningTarget(-3));
+    @Test void aTownGainsAboutOneMoundADayWhateverItsLevel() {
+        // His ruling (2026-11-24): every mound is now a whole excavation, so about one a day.
+        for (int level : new int[] {-3, 0, 1, 2, 4, 6, 40}) {
+            assertEquals(1, DigSpotPolicy.morningTarget(level), "level " + level);
+        }
+        assertEquals(2, DigSpotPolicy.MAX_ACTIVE, "at most two standing, so a missed day is not lost");
+    }
+
+    @Test void aMoundADayOverAWeekNeverPilesUp() {
+        // Seven mornings with nobody digging: one new mound a day, each lasting two days, never more than two standing.
+        int standing = 0;
+        java.util.List<Integer> ages = new java.util.ArrayList<>();
+        int placed = 0;
+        for (int day = 0; day < 7; day++) {
+            ages.replaceAll(a -> a + 1);
+            ages.removeIf(a -> DigSpotPolicy.expired(0, a));
+            int room = DigSpotPolicy.roomFor(DigSpotPolicy.morningTarget(3), ages.size());
+            for (int i = 0; i < room; i++) {
+                ages.add(0);
+                placed++;
+            }
+            assertTrue(ages.size() <= DigSpotPolicy.MAX_ACTIVE);
+            standing = ages.size();
+        }
+        assertEquals(7, placed, "one a day");
+        assertEquals(2, standing);
     }
 
     @Test void spotsStillOwedOnlyFillTheRoomUnderTheLimit() {
-        assertEquals(3, DigSpotPolicy.roomFor(3, 0));
-        assertEquals(2, DigSpotPolicy.roomFor(5, 4));
-        assertEquals(0, DigSpotPolicy.roomFor(5, 6));
+        assertEquals(1, DigSpotPolicy.roomFor(1, 0));
+        assertEquals(1, DigSpotPolicy.roomFor(3, 1));
+        assertEquals(0, DigSpotPolicy.roomFor(5, 2));
         assertEquals(0, DigSpotPolicy.roomFor(5, 9));
         assertEquals(0, DigSpotPolicy.roomFor(0, 0));
     }

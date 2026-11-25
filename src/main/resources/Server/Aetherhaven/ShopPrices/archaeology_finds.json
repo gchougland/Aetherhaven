@@ -1,0 +1,20 @@
+{
+  "catalogRevision": 1,
+  "prices": {
+    "Aetherhaven_Artifact_Kweebec_Seed_Urn": 120,
+    "Aetherhaven_Artifact_Kweebec_Elder_Carving": 120,
+    "Aetherhaven_Artifact_Trork_War_Tally": 120,
+    "Aetherhaven_Artifact_Feran_Moon_Mask": 120,
+    "Aetherhaven_Artifact_Tidecaller_Shell": 120,
+    "Aetherhaven_Artifact_Scribes_Inkwell": 120,
+    "Aetherhaven_Artifact_Lost_Charter": 120,
+    "Aetherhaven_Artifact_Old_Road_Watcher": 120,
+    "Aetherhaven_Artifact_Founders_Chart": 180,
+    "Aetherhaven_Artifact_Petrified_Heartberry": 180,
+    "Aetherhaven_Artifact_Outlander_Hoard": 180,
+    "Aetherhaven_Artifact_Sunstone_Idol": 180,
+    "Deco_Pot_Clay_Broken": 8,
+    "Aetherhaven_Strongbox_Wooden": 20,
+    "Aetherhaven_Strongbox_Iron": 45
+  }
+}

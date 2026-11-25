@@ -1,0 +1,85 @@
+# Archaeology: the excavation pit, its tools and blocks, the dig strip and the Curator's lesson.
+hint.stake=Press [{key}] to stake out a dig
+hint.dig=Press [{key}] to dig here
+hint.lift=Press [{key}] to lift the find
+
+stake.needTool=You need a {item} or a Field Brush in your pack to dig here. Professor Quillfeather teaches the craft.
+stake.disturbed=The ground round this mound has been disturbed. Another will turn up somewhere else.
+stake.broken=The dig could not be saved, so nothing was dug. Please tell the server owner.
+stake.done=You stake out a dig. Work the ground with a Field Brush, Trowel or Sounding Rod in your hand.
+
+stroke.needTool=Hold a Field Brush, a Trowel or a Sounding Rod to work the pit.
+stroke.roots=Roots. The brush cannot cut them, the trowel can.
+stroke.brushIt=Brush this one. A trowel would chip the find.
+stroke.bed=Nothing left here but the hard bed.
+stroke.scratched=Scratched! The find lost {lost} condition. Brush the crust next time.
+tool.brush=You brush away one layer.
+tool.trowel=You trowel out the loose earth.
+tool.rod=The rod sinks in.
+
+probe.0=Ember: right under here.
+probe.1=Brick: very close.
+probe.2=Rust: somewhere near.
+probe.3=Slate: nothing near.
+probe.none=No probes left for this dig.
+
+pry.done=Your hands are tired, so you work the find loose. It lost {lost} condition.
+
+strip.patience=Patience
+strip.probes=Probes
+strip.condition=Condition
+strip.conditionValue={grade} ({condition})
+strip.start=Choose a column. The rod costs no Patience.
+strip.tired=Your hands are tired. Use the pit once more to pry the find loose.
+strip.uncovered=Uncovered! Use the find to lift it out.
+
+lift.done=You lifted {count} {item}. {grade} ({condition}).
+lift.relic=A relic! You lifted the {item}. {grade} ({condition}).
+lift.packFull=Your pack is full. Make room and lift it again.
+lift.restLater=The rest will be handed to you when you have room.
+lift.closing=This dig is done. The pit fills itself in again by tomorrow.
+climb.out=You climb out of the pit.
+held.given=A find you left in a pit was kept for you: {item}.
+
+grade.pristine=Pristine
+grade.fine=Fine
+grade.worn=Worn
+grade.chipped=Chipped
+
+items.Aetherhaven_Dig_Brush.name=Field Brush
+items.Aetherhaven_Dig_Brush.description=Hold it and use a dig column to sweep away one layer. Slow, but it never harms a find.
+items.Aetherhaven_Sounding_Rod.name=Sounding Rod
+items.Aetherhaven_Sounding_Rod.description=Push it into a dig column to read how near the find is. It leaves a pennant and costs no Patience.
+items.Aetherhaven_Trowel.description=Hold it and use a dig column to take out two layers at once. Going through crust scratches the find.
+items.Aetherhaven_Strata_Loam.name=Loose Loam
+items.Aetherhaven_Strata_Loam.description=Soft dark earth at the top of a dig.
+items.Aetherhaven_Strata_Clay.name=Packed Clay
+items.Aetherhaven_Strata_Clay.description=Red clay pressed hard by years of earth above it.
+items.Aetherhaven_Strata_Roots.name=Rooted Earth
+items.Aetherhaven_Strata_Roots.description=Earth bound by old roots. Too tough for a brush.
+items.Aetherhaven_Strata_Crust.name=Find Crust
+items.Aetherhaven_Strata_Crust.description=A pale cracked crust with something glinting through. Brush it gently.
+items.Aetherhaven_Strata_Bed.name=Hard Bed
+items.Aetherhaven_Strata_Bed.description=The packed floor of a dig. Nothing lies below it.
+items.Aetherhaven_Find_Encrusted.name=Encrusted Find
+items.Aetherhaven_Find_Encrusted.description=A find still caked in clay. One more stroke of the brush.
+items.Aetherhaven_Find_Uncovered.name=Uncovered Find
+items.Aetherhaven_Find_Uncovered.description=Free of the earth at last, waiting to be lifted.
+items.Aetherhaven_Dig_Pennant_Ember.name=Ember Pennant
+items.Aetherhaven_Dig_Pennant_Ember.description=The rod found the find right under here.
+items.Aetherhaven_Dig_Pennant_Brick.name=Brick Pennant
+items.Aetherhaven_Dig_Pennant_Brick.description=The rod found the find very close.
+items.Aetherhaven_Dig_Pennant_Rust.name=Rust Pennant
+items.Aetherhaven_Dig_Pennant_Rust.description=The rod found the find somewhere near.
+items.Aetherhaven_Dig_Pennant_Slate.name=Slate Pennant
+items.Aetherhaven_Dig_Pennant_Slate.description=The rod found nothing near.
+
+shop.title=Professor Quillfeather's Field Kit
+
+curator.ask=Will you teach me to dig?
+curator.teach.body=With pleasure! Every morning a mound turns up somewhere in town. Use it to stake out a dig, and you will find yourself standing at a little square of earth, four by four. Push the Sounding Rod into a column and the pennant tells you how near the find lies: ember right on it, brick close, rust near, slate nothing. Trowel the top earth out, but never through the pale crust. Brush that, gently. A find that comes out clean fetches a far better price.
+curator.teach.take=I'm ready. Hand me the tools.
+curator.taught.body=Here: a Field Brush and a Sounding Rod, and a trowel if you had none. Spares can be made at the Town Planning Desk. Mind your Patience, it runs out. If it does, you can still work the find loose, only it will not come out as nicely. And do not dawdle: a dig fills itself in again by the next day, and whatever you left in it waits for your next mound.
+curator.again.body=You already have my best brush and rod, my friend. If you need spares, I keep a little field kit for sale.
+curator.shop=Show me your field kit.
+curator.back=Back.

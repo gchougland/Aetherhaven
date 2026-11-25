@@ -148,6 +148,18 @@
           "whenFalse": "hide"
         },
         {
+          "text": "aetherhaven_dig.curator.ask",
+          "icon": "UI/Custom/open-book.png",
+          "next": "dig_teach",
+          "condition": {
+            "type": "not",
+            "condition": {
+              "type": "npc_binding_is_visitor"
+            }
+          },
+          "whenFalse": "hide"
+        },
+        {
           "text": "aetherhaven_tutors.ask.curator",
           "icon": "UI/Custom/open-book.png",
           "next": null,
@@ -450,6 +462,69 @@
       "choices": [
         {
           "text": "aetherhaven_dialogue_gift.aetherhaven.dialogue.gift.back",
+          "next": "main_hub"
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "dig_teach": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_dig.curator.teach.body",
+      "choices": [
+        {
+          "text": "aetherhaven_dig.curator.teach.take",
+          "next": "dig_taught",
+          "actions": [
+            {
+              "type": "archaeology_teach"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_dig.curator.back",
+          "next": "main_hub"
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "dig_taught": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_dig.curator.taught.body",
+      "choices": [
+        {
+          "text": "aetherhaven_dig.curator.shop",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_barter_shop",
+              "shop": "Aetherhaven_Archaeology"
+            }
+          ]
+        },
+        {
+          "text": "aetherhaven_dig.curator.back",
+          "next": "main_hub"
+        }
+      ],
+      "speechClip": "Agree"
+    },
+    "dig_again": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_dig.curator.again.body",
+      "choices": [
+        {
+          "text": "aetherhaven_dig.curator.shop",
+          "next": null,
+          "actions": [
+            {
+              "type": "open_barter_shop",
+              "shop": "Aetherhaven_Archaeology"
+            }
+          ]
+        },
+        {
+          "text": "aetherhaven_dig.curator.back",
           "next": "main_hub"
         }
       ],

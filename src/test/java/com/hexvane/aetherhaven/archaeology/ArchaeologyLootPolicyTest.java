@@ -216,8 +216,10 @@ class ArchaeologyLootPolicyTest {
         assertTrue(block.getAsJsonObject("Interactions").getAsJsonObject("Use").toString()
             .contains("\"" + ArchaeologyBootstrap.DIG_INTERACTION_ID + "\""));
         String hintKey = block.get("InteractionHint").getAsString();
-        String hint = Files.readAllLines(RES.resolve("Server/Languages/en-US/aetherhaven_archaeology.lang")).stream()
-            .filter(line -> hintKey.equals("aetherhaven_archaeology." + line.split("=", 2)[0].trim()))
+        // The hint lives in the dig's own lang file since the mound became an excavation ("Press [{key}] to stake out a dig").
+        String langFile = hintKey.substring(0, hintKey.indexOf('.'));
+        String hint = Files.readAllLines(RES.resolve("Server/Languages/en-US/" + langFile + ".lang")).stream()
+            .filter(line -> hintKey.equals(langFile + "." + line.split("=", 2)[0].trim()))
             .findFirst().orElseThrow();
         assertTrue(hint.contains("{key}"), hint);
         assertEquals(DigSpotService.DIG_SPOT_BLOCK, "Aetherhaven_Dig_Spot");

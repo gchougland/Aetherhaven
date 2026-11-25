@@ -1,0 +1,63 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_dig.items.Aetherhaven_Dig_Pennant_Rust.name",
+    "Description": "aetherhaven_dig.items.Aetherhaven_Dig_Pennant_Rust.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Dig_Pennant_Rust.png",
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -13.5
+    ]
+  },
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Excavation/Dig_Pennant.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Excavation/Dig_Pennant_Rust.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Soil",
+    "HitboxType": "Aetherhaven_Dig_Pennant",
+    "InteractionHitboxType": "Aetherhaven_Dig_Pennant",
+    "Flags": {},
+    "BlockParticleSetId": "Dirt",
+    "BlockSoundSetId": "Dirt",
+    "PhysicalMaterialId": "Dirt",
+    "ParticleColor": "#8a6034",
+    "TextureComputedColor": "#8a6034",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenExcavationStroke"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_dig.hint.dig"
+  },
+  "Tags": {
+    "Type": [
+      "Rubble"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 1,
+  "Quality": "Common",
+  "ItemSoundSetId": "ISS_Blocks_Stone"
+}

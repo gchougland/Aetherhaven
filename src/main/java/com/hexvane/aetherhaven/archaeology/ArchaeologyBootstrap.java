@@ -1,6 +1,11 @@
 package com.hexvane.aetherhaven.archaeology;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.archaeology.excavation.world.ExcavationCheckCommand;
+import com.hexvane.aetherhaven.archaeology.excavation.world.ExcavationDialogue;
+import com.hexvane.aetherhaven.archaeology.excavation.world.ExcavationProtection;
+import com.hexvane.aetherhaven.archaeology.excavation.world.ExcavationService;
+import com.hexvane.aetherhaven.archaeology.excavation.world.ExcavationStrokeInteraction;
 import com.hexvane.aetherhaven.command.AetherhavenTestCommand;
 import com.hexvane.aetherhaven.plugin.GameTimeTickListener;
 import com.hypixel.hytale.component.Store;
@@ -18,6 +23,8 @@ import javax.annotation.Nullable;
 public final class ArchaeologyBootstrap {
     /** The interaction the dig spot block runs when it is used. */
     public static final String DIG_INTERACTION_ID = "AetherhavenArchaeologyDig";
+    /** The interaction every block of an excavation pit runs when it is used. */
+    public static final String STROKE_INTERACTION_ID = "AetherhavenExcavationStroke";
 
     private ArchaeologyBootstrap() {}
 
@@ -28,7 +35,13 @@ public final class ArchaeologyBootstrap {
     public static void register(@Nonnull AetherhavenPlugin core, @Nonnull JavaPlugin host) {
         core.getCodecRegistry(Interaction.CODEC)
             .register(DIG_INTERACTION_ID, ArchaeologyDigInteraction.class, ArchaeologyDigInteraction.CODEC);
+        core.getCodecRegistry(Interaction.CODEC)
+            .register(STROKE_INTERACTION_ID, ExcavationStrokeInteraction.class, ExcavationStrokeInteraction.CODEC);
+        host.getEntityStoreRegistry().registerSystem(new ExcavationProtection.Break());
+        host.getEntityStoreRegistry().registerSystem(new ExcavationProtection.Place());
+        ExcavationDialogue.register(core);
         AetherhavenTestCommand.addFeatureCheck(new ArchaeologyCheckCommand());
+        AetherhavenTestCommand.addFeatureCheck(new ExcavationCheckCommand());
     }
 
     /** This feature's game-time listener, or null when it needs none. */
@@ -43,7 +56,10 @@ public final class ArchaeologyBootstrap {
                 long prevEpochMinute,
                 long newEpochMinute
             ) {
-                world.execute(() -> DigSpotService.tick(world, core));
+                world.execute(() -> {
+                    DigSpotService.tick(world, core);
+                    ExcavationService.tick(world, core);
+                });
             }
 
             @Override

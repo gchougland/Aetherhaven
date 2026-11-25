@@ -1,0 +1,62 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_dig.items.Aetherhaven_Dig_Brush.name",
+    "Description": "aetherhaven_dig.items.Aetherhaven_Dig_Brush.description"
+  },
+  "Recipe": {
+    "TimeSeconds": 3,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Stick",
+        "Quantity": 3
+      },
+      {
+        "ItemId": "Ingredient_Fibre",
+        "Quantity": 4
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Tools"
+        ],
+        "RequiredTierLevel": 1
+      }
+    ]
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Dig_Brush.png",
+  "IconProperties": {
+    "Scale": 0.37,
+    "Translation": [
+      34,
+      -38
+    ],
+    "Rotation": [
+      45,
+      270,
+      0
+    ]
+  },
+  "Categories": [
+    "Items.Tools",
+    "Aetherhaven.All"
+  ],
+  "Model": "Items/Aetherhaven/Dig_Brush/Dig_Brush.blockymodel",
+  "Texture": "Items/Aetherhaven/Dig_Brush/Dig_Brush.png",
+  "PlayerAnimationsId": "Sickle",
+  "DroppedItemAnimation": "Items/Animations/Dropped/Dropped_Diagonal_Left.blockyanim",
+  "MaxStack": 1,
+  "Quality": "Uncommon",
+  "Set": "Aetherhaven",
+  "Tags": {
+    "Type": [
+      "Tool"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Weapons_Wood"
+}

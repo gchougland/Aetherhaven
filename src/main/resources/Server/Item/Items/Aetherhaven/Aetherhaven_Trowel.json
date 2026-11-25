@@ -1,7 +1,7 @@
 {
   "TranslationProperties": {
     "Name": "aetherhaven_archaeology.items.Aetherhaven_Trowel.name",
-    "Description": "aetherhaven_archaeology.items.Aetherhaven_Trowel.description"
+    "Description": "aetherhaven_dig.items.Aetherhaven_Trowel.description"
   },
   "Recipe": {
     "TimeSeconds": 3,

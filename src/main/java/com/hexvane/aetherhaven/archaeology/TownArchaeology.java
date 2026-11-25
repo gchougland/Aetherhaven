@@ -93,8 +93,77 @@ public final class TownArchaeology {
     private Map<String, Integer> digsSinceRelicByPlayer;
     private int totalDigs;
     private int relicsFound;
+    /**
+     * A find that went back into the ground when its pit filled in before it was lifted, by player id. The next mound
+     * that player stakes holds that same find, in the condition it had reached, so nothing rolled is ever lost and
+     * nothing comes out without a dig.
+     */
+    private Map<String, List<ReturnedFind>> returnedFinds;
+    /** Players the Curator has taught to dig and given their first brush and sounding rod, by player id. */
+    private List<String> taughtPlayers;
 
     public TownArchaeology() {}
+
+    /** A find waiting in the ground for its finder's next dig. Plain fields for Gson. */
+    public static final class ReturnedFind {
+        @Nullable
+        public String itemId;
+        public int count;
+        @Nullable
+        public String tierId;
+        @Nullable
+        public String rarity;
+        public boolean relic;
+        public int condition;
+
+        public ReturnedFind() {}
+
+        public ReturnedFind(@Nonnull ArchaeologyLootPolicy.Drop drop, int condition) {
+            this.itemId = drop.itemId();
+            this.count = drop.count();
+            this.tierId = drop.tierId();
+            this.rarity = drop.rarity();
+            this.relic = drop.relic();
+            this.condition = condition;
+        }
+
+        @Nullable
+        public ArchaeologyLootPolicy.Drop drop() {
+            if (itemId == null || itemId.isBlank()) {
+                return null;
+            }
+            String tier = tierId == null ? "" : tierId;
+            return new ArchaeologyLootPolicy.Drop(itemId, Math.max(1, count), tier, rarity == null ? tier : rarity, relic);
+        }
+    }
+
+    /** Puts a find back in the ground for this player's next dig. */
+    public void returnFind(@Nonnull UUID player, @Nonnull ReturnedFind find) {
+        if (returnedFinds == null) {
+            returnedFinds = new HashMap<>();
+        }
+        returnedFinds.computeIfAbsent(player.toString(), k -> new ArrayList<>()).add(find);
+    }
+
+    /** Takes the find waiting for this player's next dig, or null. */
+    @Nullable
+    public ReturnedFind takeReturnedFind(@Nonnull UUID player) {
+        List<ReturnedFind> list = returnedFinds == null ? null : returnedFinds.get(player.toString());
+        if (list == null || list.isEmpty()) {
+            return null;
+        }
+        ReturnedFind first = list.remove(0);
+        if (list.isEmpty()) {
+            returnedFinds.remove(player.toString());
+        }
+        return first;
+    }
+
+    @Nullable
+    public ReturnedFind peekReturnedFind(@Nonnull UUID player) {
+        List<ReturnedFind> list = returnedFinds == null ? null : returnedFinds.get(player.toString());
+        return list == null || list.isEmpty() ? null : list.get(0);
+    }
 
     @Nonnull
     public List<DigSpot> getSpots() {
@@ -185,6 +254,20 @@ public final class TownArchaeology {
         }
         relicsFound = getRelicsFound() + 1;
         return relicsFound == 1;
+    }
+
+    /** True when the Curator has already taught this player and handed over their first tools. */
+    public boolean wasTaught(@Nonnull UUID player) {
+        return taughtPlayers != null && taughtPlayers.contains(player.toString());
+    }
+
+    public void markTaught(@Nonnull UUID player) {
+        if (taughtPlayers == null) {
+            taughtPlayers = new ArrayList<>();
+        }
+        if (!taughtPlayers.contains(player.toString())) {
+            taughtPlayers.add(player.toString());
+        }
     }
 
     /** Moves one player's wait for a relic: back to zero on a relic, one further on anything else. */

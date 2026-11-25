@@ -1,0 +1,60 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_dig.items.Aetherhaven_Strata_Bed.name",
+    "Description": "aetherhaven_dig.items.Aetherhaven_Strata_Bed.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Strata_Bed.png",
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -13.5
+    ]
+  },
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Opacity": "Solid",
+    "Group": "Soil",
+    "Flags": {},
+    "Textures": [
+      {
+        "All": "BlockTextures/Aetherhaven_Strata_Bed.png",
+        "Weight": 1
+      }
+    ],
+    "BlockParticleSetId": "Stone",
+    "BlockSoundSetId": "Stone",
+    "PhysicalMaterialId": "Stone",
+    "ParticleColor": "#40342a",
+    "TextureComputedColor": "#40342a",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenExcavationStroke"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_dig.hint.dig"
+  },
+  "Tags": {
+    "Type": [
+      "Rubble"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 1,
+  "Quality": "Common",
+  "ItemSoundSetId": "ISS_Blocks_Stone"
+}

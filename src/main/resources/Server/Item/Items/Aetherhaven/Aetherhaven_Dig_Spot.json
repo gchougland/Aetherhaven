@@ -66,7 +66,7 @@
         ]
       }
     },
-    "InteractionHint": "aetherhaven_archaeology.digSpot.hint"
+    "InteractionHint": "aetherhaven_dig.hint.stake"
   },
   "Tags": {
     "Type": [

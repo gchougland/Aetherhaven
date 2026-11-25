@@ -1,7 +1,8 @@
 package com.hexvane.aetherhaven.archaeology;
 
-import com.hexvane.aetherhaven.AetherhavenConstants;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.archaeology.excavation.world.ExcavationIds;
+import com.hexvane.aetherhaven.archaeology.excavation.world.ExcavationService;
 import com.hexvane.aetherhaven.economy.TownEconomyPresence;
 import com.hexvane.aetherhaven.inventory.InventoryMaterials;
 import com.hexvane.aetherhaven.plugin.AetherhavenFeatures;
@@ -49,7 +50,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Puts dig spots into the world, takes stale ones away and pays out a dig. Everything here runs on the world thread,
+ * Puts dig spots into the world, takes stale ones away and stakes an excavation pit on a used one. Everything here runs on the world thread,
  * outside any tick system, and only ever touches chunks that are already in memory.
  */
 public final class DigSpotService {
@@ -176,6 +177,11 @@ public final class DigSpotService {
                 || ChunkSectionBlockUtil.blockId(world, x, surface + 2, z) != BlockType.EMPTY_ID) {
                 continue;
             }
+            // Every mound is a whole excavation now: only where a pit fits round it (natural ground, level, clear of
+            // plots, the charter, fluids and anything a player made).
+            if (ExcavationService.findLayout(world, town, x, surface, z, null, random) == null) {
+                continue;
+            }
             return new int[] {x, surface + 1, z};
         }
         return null;
@@ -222,69 +228,20 @@ public final class DigSpotService {
             return;
         }
         var inventory = InventoryComponent.getCombined(store, playerRef, InventoryComponent.EVERYTHING);
-        if (inventory == null || InventoryMaterials.count(inventory, TROWEL_ITEM) <= 0) {
+        if (inventory == null
+            || (InventoryMaterials.count(inventory, TROWEL_ITEM) <= 0
+                && InventoryMaterials.count(inventory, ExcavationIds.BRUSH_ITEM) <= 0)) {
             tell(identity,
-                Message.translation(LANG + "dig.needTrowel").param("item", UiMaterialLabels.itemNameMessage(TROWEL_ITEM)),
+                Message.translation("aetherhaven_dig.stake.needTool").param("item", UiMaterialLabels.itemNameMessage(TROWEL_ITEM)),
                 NotificationStyle.Warning);
             return;
         }
-        // A find rolled earlier for this spot (the pack was full then) is handed over as it was: no fresh roll, so a
-        // nearly full pack cannot be used to throw away finds until a relic comes up.
-        ArchaeologyLootPolicy.Drop drop = spot.heldDrop();
-        boolean wasHeld = drop != null && itemExists(drop.itemId());
-        if (!wasHeld) {
-            ArchaeologyCatalog catalog = ArchaeologyCatalog.get();
-            catalog.reportUnknownOnce(DigSpotService::itemExists);
-            drop = ArchaeologyLootPolicy.roll(
-                catalog.tiers(), ThreadLocalRandom.current(), state.getDigsSinceRelic(uuid), catalog.pityDigs(),
-                DigSpotService::itemExists);
-        }
-        if (drop == null) {
-            tell(identity, Message.translation(LANG + "dig.nothing"), NotificationStyle.Default);
-            return;
-        }
-        ItemStackTransaction tx = player.giveItem(new ItemStack(drop.itemId(), drop.count()), playerRef, store);
-        ItemStack rest = tx.getRemainder();
-        int notAdded = ItemStack.isEmpty(rest) ? (tx.succeeded() ? 0 : drop.count()) : Math.min(drop.count(), rest.getQuantity());
-        if (notAdded > 0) {
-            // Whatever did not fit stays with the spot, which stays in the ground until there is room. The roll has
-            // used up this player's wait already, so a full pack cannot hold one promised relic on every spot.
-            if (!wasHeld) {
-                state.countPity(uuid, drop.relic());
-            }
-            spot.holdDrop(new ArchaeologyLootPolicy.Drop(
-                drop.itemId(), notAdded, drop.tierId(), drop.rarity(), drop.relic()));
-            tm.updateTown(town);
-            tell(identity, Message.translation(LANG + "dig.packFull"), NotificationStyle.Warning);
-            return;
-        }
-        ChunkSectionBlockUtil.setBlockEmpty(world, x, y, z, 0);
-        state.removeSpot(x, y, z);
-        boolean firstRelic = state.recordDig(uuid, drop.relic(), wasHeld);
-        if (firstRelic) {
-            Map<String, String> params = new LinkedHashMap<>();
-            params.put("player", identity.getUsername());
-            params.put("item", drop.itemId());
-            params.put("_itemId", drop.itemId());
-            TownLogService.appendEntry(
-                town, new TownLogEntry(VillagerReputationService.currentGameEpochDay(store), KEY_FIRST_RELIC, params));
-        }
-        tm.updateTown(town);
-        CuriosityEvents.post(
-            CuriosityEvents.ARCHAEOLOGY_UNEARTHED, town.getTownId(), uuid,
-            Map.of("itemId", drop.itemId(), "rarity", drop.rarity()));
-        Message found = Message.translation(LANG + (drop.relic() ? "dig.relic" : "dig.found"))
-            .param("count", String.valueOf(drop.count()))
-            .param("item", UiMaterialLabels.itemNameMessage(drop.itemId()));
-        tell(identity, found, drop.relic() ? NotificationStyle.Success : NotificationStyle.Default);
-        // Both helpers stay silent when the sound is not in this game version.
-        UiSoundEffects.play2d(playerRef, store, DIG_SOUND, SoundCategory.SFX, 1f, 1f);
-        if (drop.relic()) {
-            UiSoundEffects.play2dUi(playerRef, store, AetherhavenConstants.EVENT_TITLE_SHORT_SUCCESS_SOUND_ID);
-        }
+        // The mound becomes an excavation pit. The find only ever comes out of the ground by digging it up there; a
+        // find rolled for this spot by an older version (held while the pack was full) becomes this pit's find.
+        ExcavationService.stake(world, playerRef, tm, town, spot);
     }
 
-    static boolean itemExists(@Nonnull String itemId) {
+    public static boolean itemExists(@Nonnull String itemId) {
         return Item.getAssetMap().getAsset(itemId) != null;
     }
 

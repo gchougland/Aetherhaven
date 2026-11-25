@@ -7,10 +7,13 @@ import javax.annotation.Nullable;
 
 /** Where and how many dig spots a town gets. No engine types, so the tests need no server. */
 public final class DigSpotPolicy {
-    /** A town never has more spots than this standing at once. */
-    public static final int MAX_ACTIVE = 6;
-    /** Spots a town of level 0 or 1 gains each morning. */
-    public static final int BASE_PER_MORNING = 2;
+    /**
+     * A town never has more spots than this standing at once. Each mound is now a whole excavation, so a town gets
+     * about one a day (his ruling, 2026-11-24): one each morning, and at most two standing so a missed day is not lost.
+     */
+    public static final int MAX_ACTIVE = 2;
+    /** Spots a town gains each morning, whatever its level. */
+    public static final int BASE_PER_MORNING = 1;
     /** A spot nobody dug up is taken away after this many game days. */
     public static final int LIFETIME_DAYS = 2;
     /** Two spots keep at least this many blocks between them, so they never sit in a clump. */
@@ -35,9 +38,9 @@ public final class DigSpotPolicy {
 
     private DigSpotPolicy() {}
 
-    /** Spots a town of this level gains on one morning: two, plus one for every two town levels. */
+    /** Spots a town gains on one morning: one, at every town level. */
     public static int morningTarget(int townLevel) {
-        return Math.min(MAX_ACTIVE, BASE_PER_MORNING + Math.max(0, townLevel) / 2);
+        return Math.min(MAX_ACTIVE, BASE_PER_MORNING);
     }
 
     /** How many of the spots still owed can be placed now without passing the limit. */
