@@ -33,8 +33,8 @@
     "BlockParticleSetId": "Dirt",
     "BlockSoundSetId": "Dirt",
     "PhysicalMaterialId": "Dirt",
-    "ParticleColor": "#ae9678",
-    "TextureComputedColor": "#ae9678",
+    "ParticleColor": "#ae9577",
+    "TextureComputedColor": "#ae9577",
     "Interactions": {
       "Use": {
         "Interactions": [
