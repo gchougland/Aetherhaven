@@ -64,6 +64,7 @@ public final class ShopListing {
         ItemStack one = single(offered);
         record.setItemId(offered.getItemId());
         record.setStock(quantity);
+        record.setSoldOut(false);
         record.setStackData(encode(one));
         record.setStackCache(one);
         record.setQuote(quote);
@@ -94,6 +95,7 @@ public final class ShopListing {
         record.setStock(record.getStock() - Math.max(0, quantity));
         if (record.getStock() <= 0) {
             clear(record);
+            record.setSoldOut(true);
         }
     }
 
@@ -102,6 +104,7 @@ public final class ShopListing {
         record.setItemId(null);
         record.setStock(0);
         record.setSellerUuid(null);
+        record.setSoldOut(false);
     }
 
     /** Changes with anything a buyer could see, so a relisted stack with other contents gets a fresh display. */

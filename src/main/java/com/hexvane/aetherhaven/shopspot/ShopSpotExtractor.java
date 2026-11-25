@@ -44,7 +44,7 @@ public final class ShopSpotExtractor {
         for (int x = fp.getMinX(); x <= fp.getMaxX(); x++) {
             for (int y = fp.getMinY(); y <= fp.getMaxY(); y++) {
                 for (int z = fp.getMinZ(); z <= fp.getMaxZ(); z++) {
-                    if (!AetherhavenConstants.SHOP_SPOT_BLOCK_TYPE_ID.equals(ChunkSectionBlockUtil.blockType(world, x, y, z).getId())) {
+                    if (!ShopSpotBlockUtil.isShopSpotBlock(ChunkSectionBlockUtil.blockType(world, x, y, z))) {
                         continue;
                     }
                     Vector3i pos = new Vector3i(x, y, z);

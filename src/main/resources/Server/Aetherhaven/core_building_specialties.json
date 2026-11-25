@@ -25,5 +25,6 @@
   "plot_gaia_altar": [],
   "plot_barn": ["Bench_Farming"],
   "plot_stables": [],
-  "plot_warehouse": ["Aetherhaven_Warehouse_Ledger_Desk"]
+  "plot_warehouse": ["Aetherhaven_Warehouse_Ledger_Desk"],
+  "plot_shop_corner": ["Aetherhaven_Shop_Sign", "Aetherhaven_Shop_Counter", "Aetherhaven_Display_Shelf", "Aetherhaven_Display_Stand", "Aetherhaven_Stock_Chest", "Aetherhaven_Strongroom_Door", "Aetherhaven_Shop_Safe"]
 }

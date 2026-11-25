@@ -64,6 +64,7 @@ public final class TownTerritoryUseBlockSystem extends EntityEventSystem<EntityS
             return;
         }
         TownTerritoryGuard.UseKind kind = TownTerritoryGuard.classifyUseBlock(event.getBlockType());
+        switch (com.hexvane.aetherhaven.tenancy.TenancyHooks.use(plugin, store, town, playerUuid, pos, event.getBlockType(), kind)) { case ALLOW -> { return; } case DENY -> { event.setCancelled(true); return; } default -> {} }
         if (kind == TownTerritoryGuard.UseKind.OTHER
             && FestivalOpenAccess.isInsideRunningFestivalSquare(plugin, town, pos.x, pos.y, pos.z)) {
             return;

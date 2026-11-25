@@ -51,6 +51,6 @@ public final class ShopSpotBlockInteractSupport {
     }
 
     public static boolean isShopSpotBlock(@Nonnull World world, @Nonnull Vector3i targetBlock) {
-        return AetherhavenConstants.SHOP_SPOT_BLOCK_TYPE_ID.equals(ChunkSectionBlockUtil.blockType(world, targetBlock).getId());
+        return ShopSpotBlockUtil.isShopSpotBlock(ChunkSectionBlockUtil.blockType(world, targetBlock));
     }
 }

@@ -120,11 +120,14 @@ public final class ShopSpotDisplayService {
             removeDisplayNow(world, store, plugin, registry, record, batch);
             return;
         }
-        if (!batch.shouldShow(record, town)) {
+        // Shops for rent: a fixture shows 1 to 3 copies, or a Sold out card. Null: one copy, as always.
+        var plan = com.hexvane.aetherhaven.tenancy.TenancyDisplays.plan(world, record, town);
+        boolean card = plan != null && plan.soldOut();
+        if (!card && !batch.shouldShow(record, town) || plan != null && plan.places().isEmpty()) {
             removeDisplayNow(world, store, plugin, registry, record, batch);
             return;
         }
-        String itemId = record.getItemId();
+        String itemId = card ? com.hexvane.aetherhaven.tenancy.TenancyConstants.SOLD_OUT_CARD_ID : record.getItemId();
         if (itemId == null) {
             removeDisplayNow(world, store, plugin, registry, record, batch);
             return;
@@ -132,7 +135,11 @@ public final class ShopSpotDisplayService {
         reconcileDisplayEntities(world, store, record, batch);
         Vector3d pos = blockCenter(record);
         pos.y += Y_OFFSET;
-        String signature = ShopSpotJewelrySupport.listingDisplaySignature(itemId, record);
+        if (plan != null) {
+            pos = new Vector3d(plan.places().get(0));
+        }
+        String signature = (card ? "card" : ShopSpotJewelrySupport.listingDisplaySignature(itemId, record))
+            + (plan != null ? "#" + plan.places().size() : "");
         UUID existing = record.getDisplayEntityUuid();
         if (existing != null) {
             Ref<EntityStore> ref = findEntityByUuid(store, existing);
@@ -142,12 +149,22 @@ public final class ShopSpotDisplayService {
             }
         }
         removeDisplayNow(world, store, plugin, registry, record, batch);
-        Ref<EntityStore> spawned = spawnDisplay(writer, world, record, itemId, pos);
+        float scale = plan != null ? DISPLAY_SCALE * plan.scale() : DISPLAY_SCALE;
+        Ref<EntityStore> spawned = spawnDisplay(writer, world, record, itemId, pos, scale, card);
         if (spawned != null && spawned.isValid()) {
             record.setListingDisplaySignature(signature);
             UUIDComponent uc = store.getComponent(spawned, UUIDComponent.getComponentType());
             if (uc != null) {
                 record.setDisplayEntityUuid(uc.getUuid());
+            }
+        }
+        if (plan != null) {
+            for (int i = 1; i < plan.places().size(); i++) {
+                Ref<EntityStore> copy = spawnDisplay(writer, world, record, itemId, new Vector3d(plan.places().get(i)), scale, card);
+                UUIDComponent cu = copy != null && copy.isValid() ? store.getComponent(copy, UUIDComponent.getComponentType()) : null;
+                if (cu != null) {
+                    record.copyDisplayUuids().add(cu.getUuid());
+                }
             }
         }
     }
@@ -212,6 +229,13 @@ public final class ShopSpotDisplayService {
     ) {
         EntityWriter writer = new EntityWriter(store);
         reconcileDisplayEntities(world, store, record, batch);
+        for (UUID copyId : record.copyDisplayUuids()) {
+            Ref<EntityStore> copy = findEntityByUuid(store, copyId);
+            if (copy != null && copy.isValid()) {
+                writer.removeEntity(copy);
+            }
+        }
+        record.copyDisplayUuids().clear();
         UUID id = record.getDisplayEntityUuid();
         record.setDisplayEntityUuid(null);
         record.setListingDisplaySignature(null);
@@ -386,20 +410,22 @@ public final class ShopSpotDisplayService {
         @Nonnull World world,
         @Nonnull ShopSpotRecord record,
         @Nonnull String itemId,
-        @Nonnull Vector3d pos
+        @Nonnull Vector3d pos,
+        float scale,
+        boolean card
     ) {
         Item item = Item.getAssetMap().getAsset(itemId);
         if (item == null) {
             return null;
         }
         Rotation3f rot = ShopSpotDisplayRotation.forRecord(world, record);
-        Model model = resolveItemModel(item);
+        Model model = resolveItemModel(item, scale);
         Store<EntityStore> store = writer.store;
         Holder<EntityStore> holder = store.getRegistry().newHolder();
         holder.addComponent(NetworkId.getComponentType(), new NetworkId(store.getExternalData().takeNextNetworkId()));
         holder.addComponent(TransformComponent.getComponentType(), new TransformComponent(pos, rot));
         holder.addComponent(Intangible.getComponentType(), Intangible.INSTANCE);
-        ItemStack stack = ShopSpotJewelrySupport.buildDisplayStack(itemId, record);
+        ItemStack stack = card ? new ItemStack(itemId, 1) : ShopSpotJewelrySupport.buildDisplayStack(itemId, record);
         holder.addComponent(ItemComponent.getComponentType(), new ItemComponent(stack));
         holder.addComponent(PreventPickup.getComponentType(), PreventPickup.INSTANCE);
         holder.addComponent(PreventItemMerging.getComponentType(), PreventItemMerging.INSTANCE);
@@ -412,7 +438,7 @@ public final class ShopSpotDisplayService {
                 holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(model));
                 holder.addComponent(
                     PersistentModel.getComponentType(),
-                    new PersistentModel(new Model.ModelReference(modelId, DISPLAY_SCALE, null, true))
+                    new PersistentModel(new Model.ModelReference(modelId, scale, null, true))
                 );
             }
         }
@@ -432,13 +458,13 @@ public final class ShopSpotDisplayService {
     }
 
     @Nullable
-    private static Model resolveItemModel(@Nonnull Item item) {
+    private static Model resolveItemModel(@Nonnull Item item, float scale) {
         String modelId = resolveItemModelId(item);
         if (modelId == null) {
             return null;
         }
         ModelAsset asset = ModelAsset.getAssetMap().getAsset(modelId);
-        return asset != null ? Model.createStaticScaledModel(asset, DISPLAY_SCALE) : null;
+        return asset != null ? Model.createStaticScaledModel(asset, scale) : null;
     }
 
     @Nullable

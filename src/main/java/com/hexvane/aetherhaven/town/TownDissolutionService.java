@@ -49,6 +49,7 @@ public final class TownDissolutionService {
         @Nonnull Store<EntityStore> entityStore
     ) {
         UUID townId = town.getTownId();
+        com.hexvane.aetherhaven.tenancy.TenancyHooks.onTownDissolving(world, town);
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         PoiRegistry reg = AetherhavenWorldRegistries.getOrCreatePoiRegistry(world, plugin);
 

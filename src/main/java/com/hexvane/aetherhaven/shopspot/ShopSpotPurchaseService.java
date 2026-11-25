@@ -255,7 +255,14 @@ public final class ShopSpotPurchaseService {
             return;
         }
         UUID playerUuid = uc.getUuid();
-        if (!town.hasMemberOrOwner(playerUuid)) {
+        var letRole = com.hexvane.aetherhaven.tenancy.TenancyHooks.listRole(town, record, playerUuid);
+        if (letRole == com.hexvane.aetherhaven.tenancy.TenancyHooks.ListRole.REFUSED) {
+            notify(playerRef, commandBuffer, com.hexvane.aetherhaven.tenancy.TenancyHooks.listRefusal());
+            fail(context);
+            return;
+        }
+        boolean tenantHere = letRole == com.hexvane.aetherhaven.tenancy.TenancyHooks.ListRole.TENANT;
+        if (!tenantHere && !town.hasMemberOrOwner(playerUuid)) {
             notify(playerRef, commandBuffer, Message.translation(MSG + ".notTownMember"));
             fail(context);
             return;
@@ -268,7 +275,7 @@ public final class ShopSpotPurchaseService {
             fail(context);
             return;
         }
-        if (!town.playerCanUseShopSpots(playerUuid)) {
+        if (!tenantHere && !town.playerCanUseShopSpots(playerUuid)) {
             String key =
                 town.hasMemberOrOwner(playerUuid) ? MSG + ".noShopSpotPermission" : MSG + ".notTownMember";
             notify(playerRef, commandBuffer, Message.translation(key));
@@ -437,6 +444,9 @@ public final class ShopSpotPurchaseService {
         }
         UUID seller = record.getSellerUuid();
         if (seller == null) {
+            return;
+        }
+        if (com.hexvane.aetherhaven.tenancy.TenancyHooks.creditSale(town, record, totalCost)) {
             return;
         }
         if (isPlayerShopPlot(plugin, town, record.getPlotId())) {

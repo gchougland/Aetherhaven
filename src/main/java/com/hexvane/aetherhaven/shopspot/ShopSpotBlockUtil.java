@@ -18,7 +18,12 @@ public final class ShopSpotBlockUtil {
     private ShopSpotBlockUtil() {}
 
     public static boolean isShopSpotBlock(@Nullable BlockType type) {
-        return type != null && AetherhavenConstants.SHOP_SPOT_BLOCK_TYPE_ID.equals(type.getId());
+        return type != null && isShopSpotId(type.getId());
+    }
+
+    /** The plain Shop Spot, or a shop display fixture that carries the same stall (counter, shelf, stand). */
+    public static boolean isShopSpotId(@Nullable String blockId) {
+        return com.hexvane.aetherhaven.tenancy.TenancyConstants.isFixture(blockId);
     }
 
     @Nullable

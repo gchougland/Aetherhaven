@@ -215,6 +215,11 @@ public final class ConstructionDefinition {
     @Nullable
     private int[] shopSafeLocalPos;
 
+    /** Shops for rent: present on a building that can be let (sign, displays, safe). */
+    @SerializedName("tenancy") @Nullable private com.hexvane.aetherhaven.tenancy.TenancyDefinition tenancy;
+    @Nullable public com.hexvane.aetherhaven.tenancy.TenancyDefinition getTenancy() { return tenancy; }
+    public void setTenancy(@Nullable com.hexvane.aetherhaven.tenancy.TenancyDefinition tenancy) { this.tenancy = tenancy; }
+
     /** Prefab-local position of the inn bell block; optional. */
     @SerializedName("innBellLocalPos")
     @Nullable

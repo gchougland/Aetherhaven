@@ -5,6 +5,7 @@
   },
   "Recipe": {
     "TimeSeconds": 3,
+    "KnowledgeRequired": true,
     "Input": [
       {
         "ResourceTypeId": "Wood_All",

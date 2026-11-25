@@ -48,6 +48,32 @@ public final class ShopSpotRecord {
     private String sellerName;
     @Nullable
     private UUID displayEntityUuid;
+    /** Shops for rent: the last copy sold; the display shows a Sold out card until something is listed. */
+    private boolean soldOut;
+    /** Extra display copies (stock shown 1 to 3 times on a fixture); never persisted, swept as orphans after a restart. */
+    @Nullable
+    private transient java.util.List<UUID> copyDisplayUuids;
+
+    public boolean isSoldOut() {
+        return soldOut;
+    }
+
+    public void setSoldOut(boolean soldOut) {
+        this.soldOut = soldOut;
+    }
+
+    /** How many extra copies the display shows now (0 to 2), for checks. */
+    public int copyDisplayCount() {
+        return copyDisplayUuids == null ? 0 : copyDisplayUuids.size();
+    }
+
+    @Nonnull
+    java.util.List<UUID> copyDisplayUuids() {
+        if (copyDisplayUuids == null) {
+            copyDisplayUuids = new java.util.ArrayList<>();
+        }
+        return copyDisplayUuids;
+    }
     /** Identity of the loaded chunk already checked for orphan displays; never persisted. */
     private transient Object reconciledDisplayChunk;
 

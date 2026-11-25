@@ -1,0 +1,21 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_shops.items.Aetherhaven_Sold_Out_Card.name",
+    "Description": "aetherhaven_shops.items.Aetherhaven_Sold_Out_Card.description"
+  },
+  "Model": "Items/Aetherhaven/Shops/Sold_Out_Card.blockymodel",
+  "Texture": "Items/Aetherhaven/Shops/Sold_Out_Card_Texture.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Sold_Out_Card.png",
+  "PlayerAnimationsId": "Item",
+  "Set": "Aetherhaven",
+  "Quality": "Common",
+  "MaxStack": 1,
+  "Tags": {
+    "Type": [
+      "Misc"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  }
+}

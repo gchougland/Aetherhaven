@@ -60,6 +60,10 @@ public final class ShopSpotOpenService {
         if (!record.hasStock()) {
             return false;
         }
+        Boolean let = com.hexvane.aetherhaven.tenancy.TenancyHooks.isOpen(record, town, store);
+        if (let != null) {
+            return let;
+        }
         if (record.isPlayerControlled()) {
             return com.hexvane.aetherhaven.autonomy.ShopClerkWorkService.attendingSkill(store, town, record.getPlotId()) > 0;
         }

@@ -1,0 +1,106 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_shops.items.Aetherhaven_Shop_Sign.name",
+    "Description": "aetherhaven_shops.items.Aetherhaven_Shop_Sign.description"
+  },
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": "Block_Secondary"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Shop_Sign.png",
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -8
+    ]
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Shops/Shop_Sign.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Shops/Shop_Sign_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Aetherhaven_Shop_Sign",
+    "VariantRotation": "NESW",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "ParticleColor": "#4a2c1e",
+    "InteractionHint": "aetherhaven_shops.sign.hint",
+    "State": {
+      "Definitions": {
+        "Open": {
+          "CustomModel": "Blocks/Aetherhaven/Shops/Shop_Sign_Open.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Shops/Shop_Sign_Open_Texture.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Closed": {
+          "CustomModel": "Blocks/Aetherhaven/Shops/Shop_Sign_Closed.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Shops/Shop_Sign_Closed_Texture.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Behind": {
+          "CustomModel": "Blocks/Aetherhaven/Shops/Shop_Sign_Behind.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Shops/Shop_Sign_Behind_Texture.png",
+              "Weight": 1
+            }
+          ]
+        }
+      }
+    },
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "OpenCustomUI",
+            "Page": {
+              "Id": "AetherhavenShopsSign"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "MaxStack": 25
+}

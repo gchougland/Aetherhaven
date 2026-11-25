@@ -86,6 +86,8 @@ public final class PlotCreatorProductionRules {
     public static String validationError(PlotCreatorDraft draft, AetherhavenPlugin plugin) {
         String specialty=CoreBuildingSpecialties.validationError(draft,plugin);
         if(specialty!=null)return specialty;
+        String tenancy=com.hexvane.aetherhaven.tenancy.TenancyAuthoring.validationError(draft,plugin);
+        if(tenancy!=null)return tenancy;
         if(requiresBarnPens(draft,plugin)) {
             var pens=draft.getPois().stream().filter(p->p.getTags().contains("BARN_PEN")).toList();
             if(pens.size()!=5||pens.stream().map(p->p.getLocalX()+":"+p.getLocalY()+":"+p.getLocalZ()).distinct().count()!=5||pens.stream().anyMatch(p->!draft.isInsideBounds(PlotCreatorLocalCoords.toWorldBlock(draft,new int[]{p.getLocalX(),p.getLocalY(),p.getLocalZ()}))))return "barnPensRequired";

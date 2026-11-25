@@ -81,6 +81,7 @@ public final class BuildingEditorJsonWriter {
         } else {
             root.remove("materials");
         }
+        com.hexvane.aetherhaven.tenancy.TenancyAuthoring.write(root, draft, com.hexvane.aetherhaven.AetherhavenPlugin.get());
         if (!draft.getPois().isEmpty()) {
             root.put("pois", draft.getPois());
         } else {

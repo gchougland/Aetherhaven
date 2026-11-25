@@ -153,6 +153,9 @@ public final class AetherhavenPluginConfig {
                 + "Each town can also turn use protection off. When false, town territory never blocks using blocks."
         )
         .add()
+        .append(new KeyedCodec<>("DeededLotsCraftable", Codec.BOOLEAN), (o, v) -> o.deededLotsCraftable = v != null && v, o -> o.deededLotsCraftable)
+        .documentation("When true, players learn the Lot Sign recipe at the Town Planning Desk. Default false: shops for rent replace lots; lots already made keep working.")
+        .add()
         .append(
             new KeyedCodec<>("VillagerNeedsDecayPerSecond", Codec.FLOAT),
             (o, v) -> o.villagerNeedsDecayPerSecond = v,
@@ -708,6 +711,8 @@ public final class AetherhavenPluginConfig {
     private boolean townTerritoryBreakProtectionEnabled = true;
     /** When false, town territory never cancels UseBlockEvent. Default true. */
     private boolean townTerritoryUseProtectionEnabled = true;
+    /** Deeded lots: whether the Lot Sign recipe is offered. Default false. */
+    private boolean deededLotsCraftable = false;
     /** Hunger points (0..100 scale) drained per second of game time; energy/fun use lower multipliers in code. */
     private float villagerNeedsDecayPerSecond = DEFAULT_VILLAGER_NEEDS_DECAY_PER_SECOND;
 
@@ -865,6 +870,10 @@ public final class AetherhavenPluginConfig {
 
     public boolean isTownTerritoryUseProtectionEnabled() {
         return townTerritoryUseProtectionEnabled;
+    }
+
+    public boolean isDeededLotsCraftable() {
+        return deededLotsCraftable;
     }
 
     public int getMaxTerritoryExpansionClaimBlocks() {
@@ -1725,6 +1734,7 @@ public final class AetherhavenPluginConfig {
         this.maxTerritoryExpansionClaimBlocks = o.maxTerritoryExpansionClaimBlocks;
         this.townTerritoryBreakProtectionEnabled = o.townTerritoryBreakProtectionEnabled;
         this.townTerritoryUseProtectionEnabled = o.townTerritoryUseProtectionEnabled;
+        this.deededLotsCraftable = o.deededLotsCraftable;
         this.villagerNeedsDecayPerSecond = o.villagerNeedsDecayPerSecond;
         this.innPoolMorningStartHour = o.innPoolMorningStartHour;
         this.innPoolMorningEndHour = o.innPoolMorningEndHour;

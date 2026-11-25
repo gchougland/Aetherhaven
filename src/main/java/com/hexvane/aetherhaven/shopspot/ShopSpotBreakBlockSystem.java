@@ -40,7 +40,7 @@ public final class ShopSpotBreakBlockSystem extends EntityEventSystem<EntityStor
         if (event.isCancelled()) {
             return;
         }
-        if (!AetherhavenConstants.SHOP_SPOT_BLOCK_TYPE_ID.equals(event.getBlockType().getId())) {
+        if (!ShopSpotBlockUtil.isShopSpotBlock(event.getBlockType())) {
             return;
         }
         Vector3i pos = event.getTargetBlock();

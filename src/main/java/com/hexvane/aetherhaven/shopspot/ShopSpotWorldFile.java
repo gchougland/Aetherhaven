@@ -72,6 +72,9 @@ public final class ShopSpotWorldFile {
         /** The whole stack for sale as the engine saves one. Left out for NPC stock; absent in older files. */
         @Nullable
         public String stack;
+        /** Shops for rent: the last copy sold, so the display shows a Sold out card. Absent means false. */
+        @Nullable
+        public Boolean soldOut;
         /** Catalog price the listing went up at, per lot. Left out when none was recorded. */
         @Nullable
         public Long quoteGold;
@@ -152,6 +155,7 @@ public final class ShopSpotWorldFile {
             row.stockEpochDay = r.getStockEpochDay();
             row.jewelryMetaJson = r.getJewelryMetaJson();
             row.stack = r.getStackData();
+            row.soldOut = r.isSoldOut() ? Boolean.TRUE : null;
             ShopPriceEntry quote = r.getQuote();
             row.quoteGold = quote != null ? quote.getGoldPerBatch() : null;
             row.quoteBatch = quote != null ? quote.getBatchSize() : null;
@@ -214,6 +218,7 @@ public final class ShopSpotWorldFile {
             r.setStockEpochDay(row.stockEpochDay);
             r.setJewelryMetaJson(row.jewelryMetaJson);
             r.setStackData(row.stack);
+            r.setSoldOut(Boolean.TRUE.equals(row.soldOut));
             if (row.quoteBatch != null && row.quoteBatch > 0 && row.quoteGold != null) {
                 r.setQuote(new ShopPriceEntry(row.quoteGold, row.quoteBatch));
             }

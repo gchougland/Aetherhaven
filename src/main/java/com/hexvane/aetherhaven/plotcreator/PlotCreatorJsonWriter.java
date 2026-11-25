@@ -51,6 +51,7 @@ public final class PlotCreatorJsonWriter {
         if (!draft.getMaterials().isEmpty()) {
             root.put("materials", materialMaps(draft.getMaterials()));
         }
+        com.hexvane.aetherhaven.tenancy.TenancyAuthoring.write(root, draft, com.hexvane.aetherhaven.AetherhavenPlugin.get());
         if (!draft.getPois().isEmpty()) {
             root.put("pois", draft.getPois());
         }

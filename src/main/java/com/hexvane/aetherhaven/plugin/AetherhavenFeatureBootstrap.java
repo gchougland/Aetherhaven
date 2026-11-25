@@ -153,6 +153,7 @@ public final class AetherhavenFeatureBootstrap {
             AetherhavenPluginIds.DEEDED_LOTS,
             () -> com.hexvane.aetherhaven.lots.LotsBootstrap.register(core, host),
             () -> com.hexvane.aetherhaven.lots.LotsBootstrap.createGameTimeListener(core));
+        registerAlways(core, AetherhavenPluginIds.RENTABLE_SHOPS, () -> com.hexvane.aetherhaven.tenancy.TenancyBootstrap.register(core, host), () -> com.hexvane.aetherhaven.tenancy.TenancyBootstrap.createGameTimeListener(core));
         registerAlways(
             core,
             AetherhavenPluginIds.SAPLING_SHEARS,

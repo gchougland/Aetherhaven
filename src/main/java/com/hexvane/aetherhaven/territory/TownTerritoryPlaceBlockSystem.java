@@ -59,7 +59,8 @@ public final class TownTerritoryPlaceBlockSystem extends EntityEventSystem<Entit
         if (TownTerritoryGuard.shouldBypassPlayer(player, playerUuid, pos, store, ref)) {
             return;
         }
-        if (!TownTerritoryGuard.allowsWithLots(TownTerritoryGuard.playerMayPlace(town, playerUuid), town, playerUuid, pos)) {
+        if (com.hexvane.aetherhaven.tenancy.TenancyHooks.refuseEdit(plugin, town, pos)
+            || !TownTerritoryGuard.allowsWithLots(TownTerritoryGuard.playerMayPlace(town, playerUuid), town, playerUuid, pos)) {
             event.setCancelled(true);
         }
     }

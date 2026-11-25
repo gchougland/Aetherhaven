@@ -18,7 +18,8 @@ public final class CuriosityFeatures {
         reload(AetherhavenPluginIds.LOCKPICKING, () -> com.hexvane.aetherhaven.lockpick.LockpickBootstrap.reloadCatalogs(loader));
         reload(AetherhavenPluginIds.CHARTER_RING, () -> com.hexvane.aetherhaven.charterring.CharterRingBootstrap.reloadCatalogs(loader));
         reload(AetherhavenPluginIds.DEEDED_LOTS, () -> com.hexvane.aetherhaven.lots.LotsBootstrap.reloadCatalogs(loader));
-        reload(AetherhavenPluginIds.SAPLING_SHEARS, () -> com.hexvane.aetherhaven.shears.ShearsBootstrap.reloadCatalogs(loader));
+        reload(AetherhavenPluginIds.RENTABLE_SHOPS, () -> com.hexvane.aetherhaven.tenancy.TenancyBootstrap.reloadCatalogs(loader));
+        reload(AetherhavenPluginIds.SAPLING_SHEARS,() -> com.hexvane.aetherhaven.shears.ShearsBootstrap.reloadCatalogs(loader));
         reload(AetherhavenPluginIds.BRIDGE_BUILDER, () -> com.hexvane.aetherhaven.bridge.BridgeBootstrap.reloadCatalogs(loader));
         reload(AetherhavenPluginIds.NOTICE_BOARD, () -> com.hexvane.aetherhaven.noticeboard.NoticeBoardBootstrap.reloadCatalogs(loader));
         reload(AetherhavenPluginIds.TOWN_PROJECTS, () -> com.hexvane.aetherhaven.projects.TownProjectsBootstrap.reloadCatalogs(loader));

@@ -35,6 +35,7 @@ public final class AetherhavenPluginIds {
     public static final PluginIdentifier LOCKPICKING = id("Lockpicking");
     public static final PluginIdentifier CHARTER_RING = id("CharterRing");
     public static final PluginIdentifier DEEDED_LOTS = id("DeededLots");
+    public static final PluginIdentifier RENTABLE_SHOPS = id("RentableShops");
     public static final PluginIdentifier SAPLING_SHEARS = id("SaplingShears");
     public static final PluginIdentifier BRIDGE_BUILDER = id("BridgeBuilder");
     public static final PluginIdentifier NOTICE_BOARD = id("NoticeBoard");

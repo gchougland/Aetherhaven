@@ -36,6 +36,7 @@ sub-topics:
   - mechanic_quest_board
   - mechanic_guild_hall_and_guards
   - mechanic_player_shop
+  - mechanic_shop_buildings
   - mechanic_tourist_portal
   - mechanic_festivals
 ---

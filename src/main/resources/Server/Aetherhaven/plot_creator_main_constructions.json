@@ -45,6 +45,10 @@
       "labelLang": "aetherhaven_plot_creator.aetherhaven.plotcreator.mainType.plot_player_shop"
     },
     {
+      "id": "plot_shop_corner",
+      "labelLang": "aetherhaven_shops.plotcreator.mainType.plot_shop_corner"
+    },
+    {
       "id": "plot_bomb_shop",
       "labelLang": "aetherhaven_plot_creator.aetherhaven.plotcreator.mainType.plot_bomb_shop"
     },

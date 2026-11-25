@@ -1,0 +1,182 @@
+$C = "../Common.ui";
+$B = "BoardsTheme.ui";
+@Step = Button { Anchor: (Width: 40, Height: 34); Style: $B.@QuietStyle; };
+@Less = Group { Anchor: (Width: 12, Height: 12); Background: $B.@StepLess; HitTestVisible: false; };
+@More = Group { Anchor: (Width: 12, Height: 12); Background: $B.@StepMore; HitTestVisible: false; };
+@Marks = Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false; };
+@RowLabel = LabelStyle(FontSize: 13, RenderBold: true, TextColor: #3a2418, VerticalAlignment: Center);
+@Value = LabelStyle(FontSize: 16, RenderBold: true, TextColor: #7a2430, HorizontalAlignment: Center, VerticalAlignment: Center);
+@Words = Label { HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); };
+@IconSlot = Group { Anchor: (Width: 40, Height: 40, Right: 12); Background: $B.@Slot; };
+$C.@PageOverlay { LayoutMode: Middle;
+ $C.@DecoratedContainer #ShopsWindow { Anchor: (Width: 900, Height: 690);
+  #Title { Label #ShopsTitle { Text: ""; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
+  #Content { LayoutMode: Top; Padding: (Full: 18);
+   // The sign itself: the shop's name on a plank, and the rent pinned beside it.
+   Group { LayoutMode: Left; Anchor: (Height: 118, Bottom: 10); Background: $B.@Plank; Padding: (Left: 18, Right: 18, Top: 16, Bottom: 16);
+    Group { Anchor: (Width: 84, Height: 84, Right: 16); Background: $B.@Slot;
+     ItemIcon #SignIcon { Anchor: (Left: 8, Top: 8, Width: 68, Height: 68); ItemId: "Aetherhaven_Shop_Sign"; }
+    }
+    Group { FlexWeight: 1; LayoutMode: Top;
+     Label #ShopName { Anchor: (Height: 36); Style: (...$B.@PlankLabel, FontSize: 26); }
+     Label #ShopState { Anchor: (Height: 46); Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #ead9bd); }
+    }
+    Group #RentBox { Anchor: (Width: 220, Left: 12);
+     Group { Anchor: (Top: 4); Background: $B.@PaperYellow; LayoutMode: Left; Padding: (Left: 14, Right: 14, Top: 14, Bottom: 12);
+      ItemIcon #RentCoin { Anchor: (Width: 44, Height: 44, Right: 10, Top: 2); ItemId: "Aetherhaven_Gold_Coin"; }
+      Group { FlexWeight: 1; LayoutMode: Top;
+       Label #RentText { Anchor: (Height: 30); Style: (...$B.@InkBold, FontSize: 24); }
+       Label #RentKind { Anchor: (Height: 18); Style: $B.@InkSoftLabel; }
+      }
+     }
+     Group { Anchor: (Top: -4, Width: 16, Height: 16); Background: $B.@PinRed; }
+    }
+   }
+   // Who keeps the shop, and how its rent stands.
+   Group { LayoutMode: Left; Anchor: (Height: 56, Bottom: 10); Background: $B.@Paper; Padding: (Left: 14, Right: 16, Top: 7, Bottom: 9);
+    @IconSlot { ItemIcon #TenantIcon { Anchor: (Left: 5, Top: 5, Width: 30, Height: 30); ItemId: "Deco_Scroll"; } }
+    Label #TenantLine { FlexWeight: 1; Style: (...$B.@InkLabel, FontSize: 14, VerticalAlignment: Center); }
+   }
+   // For a town manager: let the shop.
+   Group #LandlordPanel { LayoutMode: Top; Anchor: (Height: 300, Bottom: 10); Background: $B.@Paper; Padding: (Left: 20, Right: 20, Top: 16, Bottom: 16);
+    Label #LandlordHead { Text: ""; Anchor: (Height: 18, Bottom: 8); Style: $B.@NoteHead; }
+    Group { LayoutMode: Left; Anchor: (Height: 50, Bottom: 10);
+     Button #OfferPrivate { Anchor: (Width: 220, Right: 10); Style: $B.@QuietStyle;
+      Group #PrivateChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Furniture_Village_Door"; HitTestVisible: false; }
+       @Words #OfferPrivateText { Text: ""; }
+      }
+     }
+     Button #OfferRent { Anchor: (Width: 220, Right: 10); Style: $B.@QuietStyle;
+      Group #RentChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Aetherhaven_Calendar"; HitTestVisible: false; }
+       @Words #OfferRentText { Text: ""; }
+      }
+     }
+     Label #OfferHint { Text: ""; FlexWeight: 1; Anchor: (Left: 6); Style: (...$B.@InkSoftLabel, Wrap: true, VerticalAlignment: Center); }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 10);
+     ItemIcon #AskCoin { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); ItemId: "Aetherhaven_Gold_Coin"; }
+     Label #AskLabel { Text: ""; Anchor: (Width: 150); Style: @RowLabel; }
+     @Step #PriceDownBig { Anchor: (Width: 48, Height: 34, Right: 6); @Marks { @Less {} @Less { Anchor: (Width: 12, Height: 12, Left: -3); } } }
+     @Step #PriceDown { Anchor: (Width: 40, Height: 34); @Marks { @Less {} } }
+     Label #PriceValue { Anchor: (Width: 90); Style: @Value; }
+     @Step #PriceUp { Anchor: (Width: 40, Height: 34, Right: 6); @Marks { @More {} } }
+     @Step #PriceUpBig { Anchor: (Width: 48, Height: 34); @Marks { @More {} @More { Anchor: (Width: 12, Height: 12, Left: -3); } } }
+     Label #PriceStep { Text: ""; FlexWeight: 1; Anchor: (Left: 14); Style: (...$B.@InkSoftLabel, VerticalAlignment: Center); }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 10);
+     @IconSlot { Anchor: (Width: 34, Height: 34, Right: 12); ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Aetherhaven_Shop_Safe"; } }
+     Label #StatsLine { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+    }
+    Group { FlexWeight: 1; }
+    Group { LayoutMode: Left; Anchor: (Height: 44);
+     Button #Save { Anchor: (Width: 260, Right: 12); Style: $B.@ButtonStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Aetherhaven_Shop_Sign"; HitTestVisible: false; }
+       Label #SaveText { Text: ""; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
+      }
+     }
+     Button #Notice { Anchor: (Width: 260); Style: $B.@QuietStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 26, Height: 26, Right: 8); ItemId: "Deco_Scroll"; HitTestVisible: false; }
+       @Words #NoticeText { Text: ""; }
+      }
+     }
+    }
+   }
+   // For the tenant: hours, takings, rent paid ahead, and giving the shop back.
+   Group #TenantPanel { LayoutMode: Top; Anchor: (Height: 300, Bottom: 10); Background: $B.@Paper; Padding: (Left: 20, Right: 20, Top: 16, Bottom: 16);
+    Label #HoursHead { Text: ""; Anchor: (Height: 18, Bottom: 8); Style: $B.@NoteHead; }
+    Group { LayoutMode: Left; Anchor: (Height: 50, Bottom: 10);
+     Button #HoursDay { Anchor: (Width: 200, Right: 10); Style: $B.@QuietStyle;
+      Group #DayChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Plant_Flower_Common_Yellow"; HitTestVisible: false; }
+       @Words #HoursDayText { Text: ""; }
+      }
+     }
+     Button #HoursAll { Anchor: (Width: 200, Right: 10); Style: $B.@QuietStyle;
+      Group #AllChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Aetherhaven_Calendar"; HitTestVisible: false; }
+       @Words #HoursAllText { Text: ""; }
+      }
+     }
+     Button #HoursEvening { Anchor: (Width: 200); Style: $B.@QuietStyle;
+      Group #EveningChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Furniture_Tavern_Candle"; HitTestVisible: false; }
+       @Words #HoursEveningText { Text: ""; }
+      }
+     }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 6);
+     @IconSlot { Anchor: (Width: 34, Height: 34, Right: 12); ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Aetherhaven_Shop_Safe"; } }
+     Label #SafeLine { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 6);
+     @IconSlot { Anchor: (Width: 34, Height: 34, Right: 12); ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Aetherhaven_Gold_Coin"; } }
+     Label #CreditLine { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+     Button #Prepay { Anchor: (Width: 240, Height: 36); Style: $B.@QuietStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 24, Height: 24, Right: 8); ItemId: "Aetherhaven_Gold_Coin"; HitTestVisible: false; }
+       @Words #PrepayText { Text: ""; }
+      }
+     }
+    }
+    Group { FlexWeight: 1; }
+    Group { LayoutMode: Left; Anchor: (Height: 44);
+     Button #GiveBack { Anchor: (Width: 260, Right: 12); Style: $B.@QuietStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 26, Height: 26, Right: 8); ItemId: "Deco_Scroll"; HitTestVisible: false; }
+       @Words #GiveBackText { Text: ""; }
+      }
+     }
+     Label #GiveBackHint { Text: ""; FlexWeight: 1; Style: (...$B.@InkSoftLabel, Wrap: true, VerticalAlignment: Center); }
+    }
+   }
+   // For everyone else: the offer, what a tenant gets, and the button to rent it.
+   Group #VisitorPanel { LayoutMode: Top; Anchor: (Height: 300, Bottom: 10); Background: $B.@Paper; Padding: (Left: 22, Right: 22, Top: 18, Bottom: 18);
+    Label #OfferTitle { Anchor: (Height: 30); Style: (...$B.@NoteTitle, FontSize: 20); }
+    Label #OfferText { Anchor: (Height: 52, Bottom: 4); Style: (...$B.@InkLabel, FontSize: 14, Wrap: true); }
+    $B.@Rule {}
+    Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 2);
+     @IconSlot { Anchor: (Width: 34, Height: 34, Right: 12); ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Aetherhaven_Shop_Spot"; } }
+     Label #GetDisplays { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 2);
+     @IconSlot { Anchor: (Width: 34, Height: 34, Right: 12); ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Aetherhaven_Shop_Safe"; } }
+     Label #GetSafe { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 8);
+     @IconSlot { Anchor: (Width: 34, Height: 34, Right: 12); ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Aetherhaven_Calendar"; } }
+     Label #GetRent { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+    }
+    Group { FlexWeight: 1; }
+    Group { LayoutMode: Left; Anchor: (Height: 46);
+     Button #Rent { Anchor: (Width: 360); Style: $B.@ButtonStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Aetherhaven_Gold_Coin"; HitTestVisible: false; }
+       Label #RentButtonText { Text: ""; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
+      }
+     }
+    }
+   }
+   // Goods a lease that ended left in custody for this player: handed back here.
+   Group #ReturnsPanel { LayoutMode: Left; Anchor: (Height: 56, Bottom: 10); Background: $B.@PaperYellow; Padding: (Left: 14, Right: 14, Top: 7, Bottom: 7);
+    @IconSlot { ItemIcon #ReturnsIcon { Anchor: (Left: 5, Top: 5, Width: 30, Height: 30); ItemId: "Furniture_Village_Chest_Small"; } }
+    Label #ReturnsLine { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, FontSize: 14, VerticalAlignment: Center); }
+    Button #Collect { Anchor: (Width: 200, Height: 40); Style: $B.@ButtonStyle;
+     Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+      Label #CollectText { Text: ""; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
+     }
+    }
+   }
+   Label #Note { Anchor: (Height: 36); Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #dec68d, VerticalAlignment: Center); }
+  }
+ }
+}
+$C.@BackButton {}

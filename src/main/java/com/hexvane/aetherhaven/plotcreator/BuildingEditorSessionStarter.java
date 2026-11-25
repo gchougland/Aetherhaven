@@ -349,7 +349,7 @@ public final class BuildingEditorSessionStarter {
         draft.getPlacedSpecialBlocks().clear();
         for (PlotCreatorPoiDraft poi : draft.getPois()) {
             String blockId = poi.getBlockTypeId();
-            if (!AetherhavenConstants.SHOP_SPOT_BLOCK_TYPE_ID.equals(blockId)
+            if (!com.hexvane.aetherhaven.shopspot.ShopSpotBlockUtil.isShopSpotId(blockId)
                 && !TownPortalTravelColor.isTouristPortalBlockTypeId(blockId)) {
                 continue;
             }
@@ -370,7 +370,7 @@ public final class BuildingEditorSessionStarter {
         for (int x = fp.getMinX(); x <= fp.getMaxX(); x++) {
             for (int y = fp.getMinY(); y <= fp.getMaxY(); y++) {
                 for (int z = fp.getMinZ(); z <= fp.getMaxZ(); z++) {
-                    if (!AetherhavenConstants.SHOP_SPOT_BLOCK_TYPE_ID.equals(ChunkSectionBlockUtil.blockType(world, x, y, z).getId())) {
+                    if (!com.hexvane.aetherhaven.shopspot.ShopSpotBlockUtil.isShopSpotBlock(ChunkSectionBlockUtil.blockType(world, x, y, z))) {
                         continue;
                     }
                     Vector3i pos = new Vector3i(x, y, z);

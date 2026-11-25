@@ -645,6 +645,9 @@ public final class TownRecord {
         return lots;
     }
     public com.hexvane.aetherhaven.lots.TownLots peekLots() { return lots; }
+    private com.hexvane.aetherhaven.tenancy.TownShops shops;
+    public com.hexvane.aetherhaven.tenancy.TownShops getShops() { if (shops == null) shops = new com.hexvane.aetherhaven.tenancy.TownShops(); return shops; }
+    public com.hexvane.aetherhaven.tenancy.TownShops peekShops() { return shops; }
     private com.hexvane.aetherhaven.noticeboard.TownNoticeBoard noticeBoard;
     public com.hexvane.aetherhaven.noticeboard.TownNoticeBoard getNoticeBoard() {
         if (noticeBoard == null) noticeBoard = new com.hexvane.aetherhaven.noticeboard.TownNoticeBoard();

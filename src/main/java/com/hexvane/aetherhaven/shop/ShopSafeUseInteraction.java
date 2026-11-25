@@ -95,6 +95,10 @@ public final class ShopSafeUseInteraction extends SimpleBlockInteraction {
             context.getState().state = InteractionState.Failed;
             return;
         }
+        if (com.hexvane.aetherhaven.tenancy.TenancyHooks.useSafe(world, store, playerRef, townId, safe.getPlotId())) {
+            context.getState().state = InteractionState.Finished;
+            return;
+        }
         if (TownMemberBlockAccess.denyIfNotMember(pr, tm, townId, uc.getUuid())) {
             context.getState().state = InteractionState.Failed;
             return;
