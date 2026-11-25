@@ -12,7 +12,7 @@ final class PlotCreatorSpotRemoval {
     static boolean remove(PlotCreatorDraft draft,Spot spot) {
         var req=new PlotBuildingKindRequirements.SubstepRequirement(spot.type(),0,spot.role());
         return switch(spot.type()) {
-            case SPECIALTY_BLOCK,WORK_POI,SLEEP_POI,EAT_POI,FUN_POI,SHOP_POI,TOURIST_VISIT_POI,PLANNING_DESK_POI,BARD_WORK_POI,QUEST_BOARD_POI,BARN_PEN,CLERK_STAND ->
+            case SPECIALTY_BLOCK,WORK_POI,SLEEP_POI,EAT_POI,FUN_POI,SHOP_POI,TOURIST_VISIT_POI,PLANNING_DESK_POI,BARD_WORK_POI,QUEST_BOARD_POI,BARN_PEN,CLERK_STAND,HORSE_PADDOCK ->
                 first(draft.getPois(),p->PlotCreatorValidator.matchesPoiRequirement(p,req)
                     &&(spot.type()!=PlotCreatorSubstepType.WORK_POI||java.util.Objects.equals(p.getWorkResidentKind(),spot.role()))
                     &&at(draft,spot,p.getLocalX(),p.getLocalY(),p.getLocalZ()));

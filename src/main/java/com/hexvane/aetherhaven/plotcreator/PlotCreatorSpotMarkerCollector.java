@@ -486,6 +486,7 @@ public final class PlotCreatorSpotMarkerCollector {
     private static PlotCreatorSubstepType resolvePoiType(@Nonnull PlotCreatorPoiDraft poi) {
         if(poi.getTags().contains(CoreBuildingSpecialties.TAG))return PlotCreatorSubstepType.SPECIALTY_BLOCK;
         if(poi.getTags().contains("BARN_PEN"))return PlotCreatorSubstepType.BARN_PEN;
+        if(poi.getTags().contains(com.hexvane.aetherhaven.stables.StablesPaddock.TAG))return PlotCreatorSubstepType.HORSE_PADDOCK;
         if (poi.getTags().contains(com.hexvane.aetherhaven.shop.ShopClerkStand.TAG)) {
             return PlotCreatorSubstepType.CLERK_STAND;
         }

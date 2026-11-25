@@ -64,5 +64,7 @@ public enum PlotCreatorSubstepType {
     /** Animal standing position, in Barn slot order. */
     BARN_PEN,
     /** Where a shop's townsfolk clerk stands while working, usually behind the counter. */
-    CLERK_STAND
+    CLERK_STAND,
+    /** Where a horse bought at the Stables appears (a clear three by three); stores the horse's facing. */
+    HORSE_PADDOCK
 }

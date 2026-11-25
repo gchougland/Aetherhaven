@@ -24,7 +24,7 @@
     },
     {
       "itemId": "Wood_Softwood_Planks",
-      "count": 29
+      "count": 65
     },
     {
       "resourceTypeId": "Rock",
@@ -35,6 +35,10 @@
       "count": 23
     },
     {
+      "itemId": "Rock_Stone_Brick_Stairs",
+      "count": 15
+    },
+    {
       "itemId": "Rock_Stone_Brick",
       "count": 13
     },
@@ -43,11 +47,11 @@
       "count": 10
     },
     {
-      "itemId": "Deco_Lantern",
-      "count": 8
+      "itemId": "Ingredient_Hay",
+      "count": 9
     },
     {
-      "itemId": "Ingredient_Hay",
+      "itemId": "Deco_Lantern",
       "count": 8
     },
     {
@@ -59,15 +63,11 @@
       "count": 5
     },
     {
-      "itemId": "Ingredient_Fibre",
-      "count": 4
-    },
-    {
       "itemId": "Wood_Hardwood_Fence_Gate",
       "count": 4
     },
     {
-      "itemId": "Wood_Softwood_Stairs",
+      "itemId": "Ingredient_Fibre",
       "count": 2
     },
     {

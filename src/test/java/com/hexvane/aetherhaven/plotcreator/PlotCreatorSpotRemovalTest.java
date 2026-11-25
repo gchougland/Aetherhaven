@@ -119,10 +119,10 @@ class PlotCreatorSpotRemovalTest {
         switch(type) {
             case SPECIALTY_BLOCK -> {var p=poi(2,3,4,List.of(CoreBuildingSpecialties.TAG));p.setBlockTypeId("Bench_Farming");d.getPois().add(p);}
             case PLANNING_DESK_POI -> {var p=poi(2,3,4,List.of());p.setBlockTypeId("Aetherhaven_Town_Planning_Desk");d.getPois().add(p);}
-            case WORK_POI,SLEEP_POI,EAT_POI,FUN_POI,SHOP_POI,TOURIST_VISIT_POI,QUEST_BOARD_POI,BARD_WORK_POI,BARN_PEN,CLERK_STAND -> {
+            case WORK_POI,SLEEP_POI,EAT_POI,FUN_POI,SHOP_POI,TOURIST_VISIT_POI,QUEST_BOARD_POI,BARD_WORK_POI,BARN_PEN,CLERK_STAND,HORSE_PADDOCK -> {
                 String tag=switch(type) {case WORK_POI->"WORK";case SLEEP_POI->"SLEEP";case EAT_POI->"EAT";case FUN_POI->"FUN";
                     case SHOP_POI->"SHOP";case TOURIST_VISIT_POI->"TOURIST_VISIT";case QUEST_BOARD_POI->"QUEST_BOARD";
-                    case BARD_WORK_POI->"BARD";case BARN_PEN->"BARN_PEN";default->"CLERK_STAND";};
+                    case BARD_WORK_POI->"BARD";case BARN_PEN->"BARN_PEN";case HORSE_PADDOCK->"HORSE_PADDOCK";default->"CLERK_STAND";};
                 d.getPois().add(poi(2,3,4,List.of(tag)));
             }
             case MANAGEMENT_BLOCK -> d.setManagementBlockLocalPos(local);

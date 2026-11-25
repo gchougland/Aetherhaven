@@ -1,7 +1,6 @@
 package com.hexvane.aetherhaven.stables;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
-import com.hexvane.aetherhaven.construction.PrefabLocalOffset;
 import com.hexvane.aetherhaven.economy.GoldCoinPayment;
 import com.hexvane.aetherhaven.plugin.AetherhavenFeatures;
 import com.hexvane.aetherhaven.plugin.AetherhavenPluginIds;
@@ -37,8 +36,8 @@ import org.joml.Vector3i;
 
 /**
  * Sells a horse at the Stablemaster. The horse is the game's own {@code Tamed_Horse}: tamed and mountable, with no
- * owner in the game's rules, so it is a town horse anyone may ride. It appears in the paddock of the town's Stables,
- * only while that spot is loaded, and each player may buy {@link StablesPolicy#MAX_HORSES_PER_PLAYER} per town.
+ * owner in the game's rules, so it is a town horse anyone may ride. It appears on the Stables' authored paddock spot
+ * ({@link StablesPaddock}), facing the way the author chose, only while that spot is loaded, and each player may buy {@link StablesPolicy#MAX_HORSES_PER_PLAYER} per town.
  */
 public final class StablesService {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
@@ -82,7 +81,9 @@ public final class StablesService {
             return;
         }
         PlotInstance plot = town.findCompletePlotWithConstruction(plugin.getConstructionCatalog(), StablesPolicy.CONSTRUCTION_ID);
-        Vector3i paddock = plot == null ? null : paddockWorldPoint(plot);
+        // The authored paddock spot of this Stables, or the old constant spot for one saved before spots were authored.
+        StablesPaddock.Spot spot = StablesPaddock.spot(plot == null ? null : plugin.getConstructionCatalog().get(plot.getConstructionId()));
+        Vector3i paddock = plot == null ? null : StablesPaddock.worldCell(spot, plot);
         CombinedItemContainer inventory = InventoryComponent.getCombined(store, playerRef, InventoryComponent.EVERYTHING);
         boolean allowTreasury = town.playerCanSpendTreasuryGold(player);
         int already = town.peekStables() == null ? 0 : town.peekStables().horsesBought(player);
@@ -114,7 +115,8 @@ public final class StablesService {
             recipient.sendMessage(Message.translation(StablesPolicy.messageKey(StablesPolicy.Refusal.NOT_ENOUGH_GOLD)));
             return;
         }
-        var spawned = NPCPlugin.get().spawnNPC(store, StablesPolicy.HORSE_ROLE, null, at, Rotation3f.ZERO);
+        Rotation3f facing = new Rotation3f(0, inPaddock ? StablesPaddock.worldYawRadians(spot, plot) : 0f, 0);
+        var spawned = NPCPlugin.get().spawnNPC(store, StablesPolicy.HORSE_ROLE, null, at, facing);
         if (spawned == null || spawned.first() == null || !spawned.first().isValid()) {
             Player payer = store.getComponent(playerRef, Player.getComponentType());
             if (payer != null) {
@@ -131,16 +133,6 @@ public final class StablesService {
             inPaddock ? StablesPolicy.messageKey(StablesPolicy.Refusal.NONE) : "aetherhaven_stables.buy.doneBeside"));
         LOGGER.atInfo().log("Stables: %s bought horse %s of %s in town %s", player, count, StablesPolicy.MAX_HORSES_PER_PLAYER, town.getTownId());
         CuriosityEvents.post(CuriosityEvents.HORSE_BOUGHT, town.getTownId(), player, Map.of("horse", StablesPolicy.OFFER_ID));
-    }
-
-    /** The paddock spot of a built Stables in world coordinates, or null when the plot has no stored placement. */
-    @Nullable
-    static Vector3i paddockWorldPoint(@Nonnull PlotInstance plot) {
-        if (!plot.hasStoredPrefabWorldAnchor()) {
-            return null;
-        }
-        return plot.getStoredPrefabWorldAnchor().add(PrefabLocalOffset.rotate(
-            plot.resolvePrefabYaw(), StablesPolicy.PADDOCK_LOCAL_X, StablesPolicy.PADDOCK_LOCAL_Y, StablesPolicy.PADDOCK_LOCAL_Z));
     }
 
     /** True when the paddock's chunk is ticking and its section is active. Never loads a chunk. */

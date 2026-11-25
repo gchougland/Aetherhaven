@@ -244,6 +244,8 @@ public final class PlotCreatorImportantSpotsPage
                 continue;
             }
             if(type==PlotCreatorSubstepType.BARN_PEN&&!PlotCreatorProductionRules.requiresBarnPens(session.getDraft(),AetherhavenPlugin.get()))continue;
+            // Only a Stables (or a building counting as one) sells horses, so only it has a paddock spot.
+            if(type==PlotCreatorSubstepType.HORSE_PADDOCK&&!com.hexvane.aetherhaven.plotcreator.PlotCreatorStablesPaddock.required(session.getDraft(),AetherhavenPlugin.get()))continue;
             // Only a shop that townsfolk can staff has a clerk to place.
             if (type == PlotCreatorSubstepType.CLERK_STAND
                 && !com.hexvane.aetherhaven.plotcreator.PlotCreatorClerkStand.offered(session.getDraft(), AetherhavenPlugin.get())) continue;
@@ -354,6 +356,8 @@ public final class PlotCreatorImportantSpotsPage
         if(spot.type()==PlotCreatorSubstepType.SPECIALTY_BLOCK)return true;
         if(spot.type()==PlotCreatorSubstepType.PRODUCTION_STORAGE&&PlotBuildingKindRequirements.requiresProductionStorage(session.getDraft(),AetherhavenPlugin.get()))return true;
         if (spot.type()==PlotCreatorSubstepType.BARN_PEN && PlotCreatorProductionRules.requiresBarnPens(
+            session.getDraft(),AetherhavenPlugin.get())) return true;
+        if (spot.type()==PlotCreatorSubstepType.HORSE_PADDOCK && com.hexvane.aetherhaven.plotcreator.PlotCreatorStablesPaddock.required(
             session.getDraft(),AetherhavenPlugin.get())) return true;
         if (spot.type()==PlotCreatorSubstepType.MINING_NODE && PlotCreatorProductionRules.requiresMiningNodes(
             session.getDraft(),AetherhavenPlugin.get())) return true;

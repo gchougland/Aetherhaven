@@ -6,12 +6,29 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractAsyncCommand;
 import com.hypixel.hytale.server.npc.NPCPlugin;
+import com.hexvane.aetherhaven.autonomy.VillagerBlockUtil;
+import com.hexvane.aetherhaven.construction.PrefabLocalOffset;
+import com.hexvane.aetherhaven.production.BarnPenCompatibility;
+import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
+import com.hexvane.aetherhaven.town.PlotInstance;
+import com.hexvane.aetherhaven.town.TownManager;
+import com.hexvane.aetherhaven.town.TownRecord;
+import com.hypixel.hytale.server.core.universe.Universe;
+import com.hypixel.hytale.server.core.universe.world.World;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import org.joml.Vector3i;
 
 /**
  * {@code /ah test stables}: checks that the Stables building, the Stablemaster and the horse role loaded on this
- * server, and runs the sale rules on a scratch record. It changes no town, spends no gold and spawns nothing.
+ * server, and runs the sale rules on a scratch record. For every built Stables in a loaded world it also checks the
+ * authored horse spot has the sale's clear space and that Wren can walk from it to her work spot. It changes no town,
+ * spends no gold and spawns nothing.
  */
 public final class StablesCheckCommand extends AbstractAsyncCommand {
     public StablesCheckCommand() {
@@ -21,17 +38,100 @@ public final class StablesCheckCommand extends AbstractAsyncCommand {
 
     @Override
     protected CompletableFuture<Void> executeAsync(CommandContext ctx) {
-        String text;
+        String rules;
         try {
-            text = "Stables check: PASS. " + run();
+            rules = run();
         } catch (IllegalStateException failed) {
-            text = "Stables check: FAIL at " + failed.getMessage();
+            return report(ctx, "Stables check: FAIL at " + failed.getMessage());
         } catch (RuntimeException broken) {
-            text = "Stables check: FAIL at run: " + broken;
+            return report(ctx, "Stables check: FAIL at run: " + broken);
         }
+        // Every built Stables in a loaded world: the horse spot is clear and Wren can walk from it to her work spot.
+        List<CompletableFuture<String>> built = new ArrayList<>();
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        for (World world : Universe.get().getWorlds().values()) {
+            CompletableFuture<String> done = new CompletableFuture<>();
+            world.execute(() -> {
+                try {
+                    done.complete(builtStables(world, plugin));
+                } catch (IllegalStateException failed) {
+                    done.complete("FAIL at " + failed.getMessage());
+                } catch (RuntimeException broken) {
+                    done.complete("FAIL at " + world.getName() + ": " + broken);
+                }
+            });
+            built.add(done.completeOnTimeout("FAIL at " + world.getName() + ": the world thread did not answer", 20, TimeUnit.SECONDS));
+        }
+        return CompletableFuture.allOf(built.toArray(CompletableFuture[]::new)).thenCompose(ignored -> {
+            List<String> lines = built.stream().map(CompletableFuture::join).filter(line -> !line.isEmpty()).toList();
+            boolean failed = lines.stream().anyMatch(line -> line.startsWith("FAIL"));
+            String text = "Stables check: " + (failed ? "FAIL" : "PASS") + ". " + rules
+                + (lines.isEmpty() ? " No built Stables in a loaded world." : " " + String.join(" ", lines));
+            return report(ctx, text);
+        });
+    }
+
+    private static CompletableFuture<Void> report(CommandContext ctx, String text) {
         ctx.sendMessage(Message.raw(text));
         HytaleLogger.forEnclosingClass().atInfo().log(text);
         return CompletableFuture.completedFuture(null);
+    }
+
+    /** On the world thread: each complete Stables of each town in this world. Empty when there is none. */
+    private static String builtStables(World world, AetherhavenPlugin plugin) {
+        TownManager towns = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+        StringBuilder out = new StringBuilder();
+        for (TownRecord town : towns.allTowns()) {
+            PlotInstance plot = town.findCompletePlotWithConstruction(plugin.getConstructionCatalog(), StablesPolicy.CONSTRUCTION_ID);
+            if (plot == null) continue;
+            var def = plugin.getConstructionCatalog().get(plot.getConstructionId());
+            StablesPaddock.Spot spot = StablesPaddock.spot(def);
+            Vector3i cell = StablesPaddock.worldCell(spot, plot);
+            String where = "Stables in " + world.getName() + " with its horse spot at " + cell(cell);
+            require(cell != null && def != null, where, "the plot has no stored placement");
+            require(spot.authored(), where, "the building does not author its horse spot");
+            var space = BarnPenCompatibility.space(world, plot, cell);
+            require(space == BarnPenCompatibility.Space.CLEAR, where, "the horse spot is " + space + ", a horse would be handed over beside Wren");
+            var work = def.getPois().stream().filter(p -> p.getTags().contains("WORK")).findFirst().orElse(null);
+            require(work != null, where, "no work spot");
+            Vector3i desk = plot.getStoredPrefabWorldAnchor().add(
+                PrefabLocalOffset.rotate(plot.resolvePrefabYaw(), work.getLocalX(), work.getLocalY(), work.getLocalZ()));
+            int steps = walk(world, plot, cell, desk);
+            require(steps >= 0, where, "Wren's work spot " + cell(desk) + " cannot be walked to from the paddock");
+            out.append(where).append(": horse spot clear (3x3, 4 high), facing ").append((int) spot.yawDegrees())
+                .append(" degrees; Wren's work spot ").append(cell(desk)).append(" is ").append(steps).append(" steps from it on foot.");
+        }
+        return out.toString();
+    }
+
+    /** Steps on the ground floor from one standing cell to another inside the plot, through doors and gates; -1 if none. */
+    private static int walk(World world, PlotInstance plot, Vector3i from, Vector3i to) {
+        if (from.y != to.y) return -1;
+        var seen = new HashMap<Long, Integer>();
+        var queue = new ArrayDeque<Vector3i>();
+        queue.add(from);
+        seen.put(key(from), 0);
+        while (!queue.isEmpty()) {
+            Vector3i at = queue.poll();
+            int d = seen.get(key(at));
+            if (at.x == to.x && at.z == to.z) return d;
+            for (int[] step : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                Vector3i next = new Vector3i(at.x + step[0], at.y, at.z + step[1]);
+                if (seen.containsKey(key(next)) || !plot.containsWorldBlock(next.x, next.y, next.z)) continue;
+                if (!VillagerBlockUtil.isNpcStandColumn(world, next.x, next.y, next.z)) continue;
+                seen.put(key(next), d + 1);
+                queue.add(next);
+            }
+        }
+        return -1;
+    }
+
+    private static String cell(Vector3i v) {
+        return v == null ? "nowhere" : v.x + ", " + v.y + ", " + v.z;
+    }
+
+    private static long key(Vector3i v) {
+        return ((long) v.x & 0x1FFFFFL) | (((long) v.z & 0x1FFFFFL) << 21) | (((long) v.y & 0x3FFL) << 42);
     }
 
     private static void require(boolean ok, String stage, String cause) {

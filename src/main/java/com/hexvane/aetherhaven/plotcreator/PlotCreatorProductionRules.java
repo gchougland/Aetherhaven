@@ -48,6 +48,10 @@ public final class PlotCreatorProductionRules {
         }
         if(requiresBarnPens(draft,AetherhavenPlugin.get())&&draft.getSelectedSpots().stream().noneMatch(s->s.type()==PlotCreatorSubstepType.BARN_PEN))
             draft.getSelectedSpots().add(PlotCreatorSpotEntry.of(PlotCreatorSubstepType.BARN_PEN,5));
+        if(PlotCreatorStablesPaddock.required(draft,AetherhavenPlugin.get())) {
+            draft.getSelectedSpots().removeIf(s->s.type()==PlotCreatorSubstepType.HORSE_PADDOCK);
+            draft.getSelectedSpots().add(PlotCreatorSpotEntry.of(PlotCreatorSubstepType.HORSE_PADDOCK,1));
+        }
         if(requiresHuntStorage(draft,AetherhavenPlugin.get())&&draft.getSelectedSpots().stream().noneMatch(s->s.type()==PlotCreatorSubstepType.PRODUCTION_STORAGE))
             draft.getSelectedSpots().add(PlotCreatorSpotEntry.of(PlotCreatorSubstepType.PRODUCTION_STORAGE,1));
         if (!requiresMiningNodes(draft,AetherhavenPlugin.get())) return;
@@ -65,6 +69,10 @@ public final class PlotCreatorProductionRules {
         }
         if(requiresBarnPens(draft,plugin)&&requirements.stream().noneMatch(s->s.type()==PlotCreatorSubstepType.BARN_PEN))
             requirements.add(new PlotBuildingKindRequirements.SubstepRequirement(PlotCreatorSubstepType.BARN_PEN,5));
+        if(PlotCreatorStablesPaddock.required(draft,plugin)) {
+            requirements.removeIf(r->r.type()==PlotCreatorSubstepType.HORSE_PADDOCK);
+            requirements.add(new PlotBuildingKindRequirements.SubstepRequirement(PlotCreatorSubstepType.HORSE_PADDOCK,1));
+        }
         if(requiresHuntStorage(draft,plugin)&&requirements.stream().noneMatch(r->r.type()==PlotCreatorSubstepType.PRODUCTION_STORAGE))
             requirements.add(new PlotBuildingKindRequirements.SubstepRequirement(PlotCreatorSubstepType.PRODUCTION_STORAGE,1));
         if (!requiresMiningNodes(draft,plugin)) return;
@@ -82,6 +90,8 @@ public final class PlotCreatorProductionRules {
             var pens=draft.getPois().stream().filter(p->p.getTags().contains("BARN_PEN")).toList();
             if(pens.size()!=5||pens.stream().map(p->p.getLocalX()+":"+p.getLocalY()+":"+p.getLocalZ()).distinct().count()!=5||pens.stream().anyMatch(p->!draft.isInsideBounds(PlotCreatorLocalCoords.toWorldBlock(draft,new int[]{p.getLocalX(),p.getLocalY(),p.getLocalZ()}))))return "barnPensRequired";
         }
+        String paddock=PlotCreatorStablesPaddock.validationError(draft,plugin);
+        if(paddock!=null)return paddock;
         if(requiresHuntStorage(draft,plugin)&&(draft.getProductionStorageLocalPos()==null
             ||!draft.isInsideBounds(PlotCreatorLocalCoords.toWorldBlock(draft,draft.getProductionStorageLocalPos()))))return "huntStorageRequired";
         if(!draft.isDecorationOnly()&&!draft.isFestivalMode()&&!draft.isWallMode()&&!draft.isPropMode()

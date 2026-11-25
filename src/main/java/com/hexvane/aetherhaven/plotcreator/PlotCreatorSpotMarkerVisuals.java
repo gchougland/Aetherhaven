@@ -19,7 +19,7 @@ public final class PlotCreatorSpotMarkerVisuals {
         return switch (type) {
             case SPECIALTY_BLOCK -> TEX_GREEN;
             case MINING_NODE -> TEX_ORANGE;
-            case BARN_PEN -> TEX_TEAL;
+            case BARN_PEN, HORSE_PADDOCK -> TEX_TEAL;
             case VISITOR_SPAWN, TOURIST_VISIT_POI, TOURIST_PORTAL_BLOCK, FESTIVAL_TOURIST_SPOT -> TEX_TEAL;
             // Purple marks where a particular person stands.
             case ADVENTURER_SPAWN, INNKEEPER_SPAWN, GUILD_MASTER_SPAWN, FESTIVAL_NPC, CLERK_STAND -> TEX_PURPLE;
@@ -82,6 +82,7 @@ public final class PlotCreatorSpotMarkerVisuals {
             case MINING_NODE -> "Mining node";
             case SPECIALTY_BLOCK -> CoreBuildingSpecialties.label(workResidentKind);
             case BARN_PEN -> "Animal pen";
+            case HORSE_PADDOCK -> "Horse appears here";
             case CLERK_STAND -> "Clerk stand";
             case MANAGEMENT_BLOCK -> "Town records shelf";
             case PRODUCTION_STORAGE -> "Production chest";

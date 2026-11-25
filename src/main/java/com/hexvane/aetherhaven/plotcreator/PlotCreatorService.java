@@ -871,6 +871,7 @@ public final class PlotCreatorService {
         CoreBuildingSpecialties.refresh(session.getWorld(),draft,plugin);
         String err = PlotCreatorValidator.validateBeforeSave(draft, plugin);
         if(err==null)err=CoreBuildingSpecialties.validateArena(session.getWorld(),draft);
+        if(err==null)err=PlotCreatorStablesPaddock.validateWorld(session.getWorld(),draft,plugin);
         if (err == null) err = PlotCreatorMiningNodes.validateWorld(session);
         if (err != null) {
             String messageKey = err.startsWith("substep_")

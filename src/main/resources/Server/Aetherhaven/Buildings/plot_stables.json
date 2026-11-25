@@ -45,6 +45,15 @@
       "interactionKind": "WORK_SURFACE",
       "workResidentKind": "stablemaster",
       "interactionTargetYawDegrees": 180.0
+    },
+    {
+      "localX": 2,
+      "localY": 0,
+      "localZ": 3,
+      "tags": [
+        "HORSE_PADDOCK"
+      ],
+      "interactionTargetYawDegrees": 0.0
     }
   ],
   "styleId": "core",

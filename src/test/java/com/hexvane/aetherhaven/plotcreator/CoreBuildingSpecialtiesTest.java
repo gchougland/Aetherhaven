@@ -50,6 +50,21 @@ class CoreBuildingSpecialtiesTest {
             var variant=draft("plot_community_"+name);variant.setCountsAsConstructionIds(List.of("plot_"+name));assertRequired(variant);
         }
     }
+    /** AGENTS.md: required animal and spawn positions are audited like equipment. The Stables' horse spot is one. */
+    @Test void theStablesHorseSpotIsRequiredForNewEditedAndVariantStables() throws Exception {
+        var def=new Gson().fromJson(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Buildings/plot_stables.json")),ConstructionDefinition.class);
+        var fresh=draft("plot_stables");
+        var edited=draft("plot_stables");PlotCreatorDraftLoader.loadIntoDraft(edited,def);
+        var variant=draft("plot_community_stables");variant.setCountsAsConstructionIds(List.of("plot_stables"));
+        for(var d:List.of(fresh,edited,variant)) {
+            d.setImportantSpotsConfirmed(true);d.getSelectedSpots().clear();
+            var steps=PlotBuildingKindRequirements.forDraft(d,null);
+            assertTrue(steps.stream().anyMatch(r->r.type()==PlotCreatorSubstepType.HORSE_PADDOCK&&r.minCount()==1),"Cannot omit the horse spot: "+d.getConstructionId());
+        }
+        assertEquals("horsePaddockRequired",PlotCreatorProductionRules.validationError(fresh,null));
+        assertEquals("horsePaddockRequired",PlotCreatorProductionRules.validationError(variant,null));
+        assertNull(PlotCreatorProductionRules.validationError(edited,null),"The shipped Stables records its horse spot");
+    }
     @Test void productionStorageCannotBeUncheckedForNewOrEditedProductionVariants() {
         var d=draft("plot_community_druid");d.setCountsAsConstructionIds(List.of("plot_druid"));d.setImportantSpotsConfirmed(true);
         d.getSelectedSpots().add(PlotCreatorSpotEntry.of(PlotCreatorSubstepType.PRODUCTION_STORAGE,0));
