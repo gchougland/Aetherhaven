@@ -16,7 +16,10 @@ import javax.annotation.Nullable;
  */
 public final class FindCondition {
     /** Metadata key on the stack, a whole number 0 to 100. */
-    public static final String META_KEY = "AetherhavenFindCondition";
+    public static final String META_KEY = "FindCondition";
+
+    /** The key used before the name was made neutral. Read so finds dug under it keep their condition; never written. */
+    private static final String LEGACY_META_KEY = "AetherhavenFindCondition";
 
     private FindCondition() {}
 

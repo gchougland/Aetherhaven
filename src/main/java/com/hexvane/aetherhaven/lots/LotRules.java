@@ -155,8 +155,8 @@ public final class LotRules {
         if (lot == null || !isOnOffer(lot)) {
             return "";
         }
-        return lot.getOffer() + "|" + lot.getPrice() + "|" + lot.getWidth() + "|" + lot.getDepth() + "|" + lot.getUp()
-            + "|" + lot.getDown() + "|" + lot.getFacing();
+        return RentMath.offerKey(lot.getOffer(), lot.getPrice(), lot.getWidth(), lot.getDepth(), lot.getUp(),
+            lot.getDown(), lot.getFacing());
     }
 
     /**
@@ -164,8 +164,7 @@ public final class LotRules {
      * player has read, so a price, size or direction changed since then refuses the press.
      */
     public static boolean offerIsAsShown(@Nullable String shownKey, @Nullable Lot saved) {
-        String now = offerKey(saved);
-        return !now.isEmpty() && now.equals(shownKey);
+        return RentMath.isAsShown(shownKey, offerKey(saved));
     }
 
     /**
@@ -181,7 +180,7 @@ public final class LotRules {
         lot.setHolder(player, name);
         lot.setRented(rent);
         lot.setMissedWeeks(0);
-        lot.setPaidThroughDay(rent ? today + RENT_PERIOD_DAYS - 1 : null);
+        lot.setPaidThroughDay(rent ? RentMath.paidThroughFrom(today, RENT_PERIOD_DAYS) : null);
         return true;
     }
 
@@ -205,8 +204,7 @@ public final class LotRules {
         if (!lot.isRented()) {
             return false;
         }
-        Long paid = lot.getPaidThroughDay();
-        return paid == null || today > paid;
+        return RentMath.isDue(lot.getPaidThroughDay(), today);
     }
 
     /**
@@ -214,7 +212,7 @@ public final class LotRules {
      * forgiven, so skipping every other week cannot halve the rent.
      */
     public static int rentOwed(@Nonnull Lot lot) {
-        return lot.getPrice() * (1 + lot.getMissedWeeks());
+        return RentMath.owed(lot.getPrice(), lot.getMissedWeeks());
     }
 
     /**
@@ -224,25 +222,20 @@ public final class LotRules {
      */
     @Nonnull
     public static RentOutcome settleRent(@Nonnull Lot lot, long today, boolean paid) {
-        if (paid) {
-            lot.setMissedWeeks(0);
-            lot.setPaidThroughDay(today + RENT_PERIOD_DAYS - 1);
-            return RentOutcome.PAID;
-        }
-        int missed = lot.getMissedWeeks() + 1;
-        if (missed >= MISSED_WEEKS_BEFORE_RETURN) {
+        RentMath.Settlement settled =
+            RentMath.settle(lot.getMissedWeeks(), paid, today, RENT_PERIOD_DAYS, MISSED_WEEKS_BEFORE_RETURN);
+        if (settled.outcome() == RentMath.Outcome.ENDED) {
             release(lot, true);
             return RentOutcome.RETURNED;
         }
-        lot.setMissedWeeks(missed);
-        lot.setPaidThroughDay(today + RENT_PERIOD_DAYS - 1);
-        return RentOutcome.MISSED;
+        lot.setMissedWeeks(settled.missedPeriods());
+        lot.setPaidThroughDay(settled.paidThroughDay());
+        return settled.outcome() == RentMath.Outcome.PAID ? RentOutcome.PAID : RentOutcome.MISSED;
     }
 
     /** Days of paid rent left, counting today; 0 when rent is due. */
     public static long paidDaysLeft(@Nonnull Lot lot, long today) {
-        Long paid = lot.getPaidThroughDay();
-        return paid == null ? 0L : Math.max(0L, paid - today + 1);
+        return RentMath.daysLeft(lot.getPaidThroughDay(), today);
     }
 
     /** True when this player holds the lot. */

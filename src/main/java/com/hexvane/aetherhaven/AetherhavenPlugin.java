@@ -754,6 +754,7 @@ public final class AetherhavenPlugin extends JavaPlugin {
         com.hexvane.aetherhaven.ui.AetherhavenLanguage.shutdown();
         com.hexvane.aetherhaven.backup.AetherhavenBackupResource.shutdown();
         AetherhavenFeatureBootstrap.shutdownEnabled();
+        com.hexvane.aetherhaven.post.PostBootstrap.shutdown();
         if (this.blockEntityItemUpdateFilter != null) {
             this.blockEntityItemUpdateFilter.deregister();
             this.blockEntityItemUpdateFilter = null;

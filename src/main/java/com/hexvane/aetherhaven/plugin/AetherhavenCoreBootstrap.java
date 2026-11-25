@@ -97,6 +97,7 @@ public final class AetherhavenCoreBootstrap {
 
         AetherhavenSharedEntityComponents.register(plugin);
         AetherhavenSharedChunkComponents.register(plugin);
+        com.hexvane.aetherhaven.post.PostBootstrap.register(plugin);
 
         plugin
             .getCodecRegistry(Interaction.CODEC)
