@@ -52,7 +52,7 @@ public final class GuideMarkdownUiAppender {
 
     /**
      * @param assetClassLoader class loader that can read mod resources (e.g. {@code plugin.getClass().getClassLoader()})
-     * @param guideNpcRoleId when set, {@code wiki/villager_*.png} hero images resolve to {@link NpcPortraitProvider} paths
+     * @param guideNpcRoleId when set, the villager's portrait ({@link NpcPortraitProvider}) is the first row
      * @return number of appended rows
      */
     public static int appendMarkdown(
@@ -73,7 +73,7 @@ public final class GuideMarkdownUiAppender {
             return 0;
         }
         Node doc = PARSER.parse(body);
-        RenderState st = new RenderState(cmd, hostListSelector, maxRows, assetClassLoader, guideNpcRoleId);
+        RenderState st = new RenderState(cmd, hostListSelector, maxRows, assetClassLoader);
         if (villager) st.appendImage(NpcPortraitProvider.portraitPathForRoleId(guideNpcRoleId));
         for (Node n = doc.getFirstChild(); n != null; n = n.getNext()) {
             if (!st.renderBlock(n)) {
@@ -88,22 +88,18 @@ public final class GuideMarkdownUiAppender {
         private final String host;
         private final int maxRows;
         private final ClassLoader assetClassLoader;
-        @Nullable
-        private final String guideNpcRoleId;
         private int rows;
 
         private RenderState(
             @Nonnull UICommandBuilder cmd,
             @Nonnull String host,
             int maxRows,
-            @Nonnull ClassLoader assetClassLoader,
-            @Nullable String guideNpcRoleId
+            @Nonnull ClassLoader assetClassLoader
         ) {
             this.cmd = cmd;
             this.host = host;
             this.maxRows = maxRows;
             this.assetClassLoader = assetClassLoader;
-            this.guideNpcRoleId = guideNpcRoleId;
         }
 
         private boolean room() {
@@ -151,9 +147,10 @@ public final class GuideMarkdownUiAppender {
             boolean wroteText = false;
             for (Node c = p.getFirstChild(); c != null; c = c.getNext()) {
                 if (c instanceof Image img) {
-                    // The portrait is always the first row, including translated and pack-provided topics.
-                    if (guideNpcRoleId != null && !guideNpcRoleId.isBlank()
-                        && isWikiVillagerHeroScreenshot(img.getUrl().toString())) continue;
+                    // Website pictures (wiki/...) are not shipped in game: the UI atlas has no room for them. The
+                    // markdown keeps them because the public wiki is synced from these files. A villager's portrait
+                    // is drawn as the first row by appendMarkdown instead.
+                    if (isWebsiteOnlyImage(img.getUrl().toString())) continue;
                     if (!wroteText) {
                         flushParagraphRich(p);
                         wroteText = true;
@@ -296,49 +293,25 @@ public final class GuideMarkdownUiAppender {
             return sb.toString();
         }
 
-        /**
-         * Markdown uses short paths like {@code wiki/villager_farmer.png}; {@code AssetImage.AssetPath} expects pack ids
-         * such as {@code UI/Custom/Aetherhaven/wiki/...} (same convention as dialogue portraits and {@code Feasts.ui}).
-         * Villager topics with {@code npcRoleId} remap {@code wiki/villager_*.png} to {@link NpcPortraitProvider} assets.
-         */
+        /** Images other packs' topics may still show: pack asset ids such as {@code Icons/...} or {@code UI/...}. */
         @Nonnull
-        private String resolveImageAssetPath(@Nonnull String url) {
-            if (guideNpcRoleId != null
-                && !guideNpcRoleId.isBlank()
-                && isWikiVillagerHeroScreenshot(url)) {
-                return NpcPortraitProvider.portraitPathForRoleId(guideNpcRoleId);
-            }
-            return toTexturePath(url);
+        private static String resolveImageAssetPath(@Nonnull String url) {
+            return url.trim();
         }
+    }
 
-        private static boolean isWikiVillagerHeroScreenshot(@Nonnull String url) {
-            String u = url.trim();
-            if (u.startsWith("/")) {
-                u = u.substring(1);
-            }
-            if (!u.regionMatches(true, 0, "wiki/villager_", 0, "wiki/villager_".length())) {
-                return false;
-            }
-            return u.toLowerCase(Locale.ROOT).endsWith(".png");
+    /**
+     * True for the guide pictures that live only on the website: {@code wiki/...} (the short form the topics use) and
+     * the old in-pack folder {@code UI/Custom/Aetherhaven/wiki/}. They are skipped in game, so no row and no texture
+     * request is sent for them.
+     */
+    static boolean isWebsiteOnlyImage(@Nonnull String url) {
+        String u = url.trim();
+        if (u.startsWith("/")) {
+            u = u.substring(1);
         }
-
-        @Nonnull
-        private static String toTexturePath(@Nonnull String url) {
-            String u = url.trim();
-            if (u.isEmpty()) {
-                return u;
-            }
-            if (u.startsWith("UI/") || u.startsWith("Icons/")) {
-                return u;
-            }
-            if (u.startsWith("wiki/")) {
-                return "UI/Custom/Aetherhaven/" + u;
-            }
-            if (u.startsWith("/wiki/")) {
-                return "UI/Custom/Aetherhaven" + u;
-            }
-            return u;
-        }
+        String lower = u.toLowerCase(Locale.ROOT);
+        return lower.startsWith("wiki/") || lower.startsWith("ui/custom/aetherhaven/wiki/");
     }
 
     /**

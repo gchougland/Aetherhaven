@@ -26,17 +26,8 @@ const GUIDE_EN = path.join(
   "GuideTopics",
   "en-US"
 );
-const GUIDE_IMG = path.join(
-  REPO,
-  "src",
-  "main",
-  "resources",
-  "Common",
-  "UI",
-  "Custom",
-  "Aetherhaven",
-  "wiki"
-);
+// Guide pictures are website-only: they are kept out of the game pack (the client's UI atlas has no room for them).
+const GUIDE_IMG = path.join(REPO, "art", "guide-wiki");
 const PORTRAITS = path.join(
   REPO,
   "src",
@@ -317,6 +308,11 @@ function main() {
     console.error(`Guide source missing: ${GUIDE_EN}`);
     process.exit(1);
   }
+  // Checked before the images folder is emptied below.
+  if (!fs.existsSync(GUIDE_IMG)) {
+    console.error(`Guide pictures missing: ${GUIDE_IMG}`);
+    process.exit(1);
+  }
 
   ensureDir(TOPICS_OUT);
   ensureDir(IMAGES_OUT);
@@ -337,11 +333,9 @@ function main() {
   }
 
   // Guide images
-  if (fs.existsSync(GUIDE_IMG)) {
-    for (const f of fs.readdirSync(GUIDE_IMG)) {
-      if (!/\.(png|jpg|jpeg|webp)$/i.test(f)) continue;
-      copyFile(path.join(GUIDE_IMG, f), path.join(IMAGES_OUT, f));
-    }
+  for (const f of fs.readdirSync(GUIDE_IMG)) {
+    if (!/\.(png|jpg|jpeg|webp)$/i.test(f)) continue;
+    copyFile(path.join(GUIDE_IMG, f), path.join(IMAGES_OUT, f));
   }
 
   // Portraits

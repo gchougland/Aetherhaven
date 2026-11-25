@@ -1,2 +1,3 @@
-// The shackle lifts with a small bounce and swings open about its long leg, then stays open.
-Sprite { Anchor: (Width: 220, Height: 150); HitTestVisible: false; TexturePath: "LockpickShackleSheet.png"; Frame: (Width: 220, Height: 150, PerRow: 4, Count: 8); FramesPerSecond: 14; RepeatCount: 1; KeepLastFrame: true; }
+// The shackle lifts with a small bounce and swings open about its long leg, then stays open. Frames are drawn at half
+// resolution (the motion lasts 0.6 s) and cropped to the shackle; the still pictures are full resolution.
+Sprite { Anchor: (Width: 150, Height: 140); HitTestVisible: false; TexturePath: "LockpickShackleSheet.png"; Frame: (Width: 75, Height: 70, PerRow: 6, Count: 6); FramesPerSecond: 10; RepeatCount: 1; KeepLastFrame: true; }

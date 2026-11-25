@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Resize journal guide wiki PNGs to power-of-two dimensions (per side).
+Resize the guide wiki PNGs (website only, not shipped in game) to power-of-two dimensions (per side).
 
 Backs up originals outside the repo, then overwrites files in:
-  src/main/resources/Common/UI/Custom/Aetherhaven/wiki/
+  art/guide-wiki/   (run community-marketplace `npm run sync-wiki` afterwards)
 
 Requires: pip install pillow
 
@@ -43,7 +43,7 @@ except ImportError as e:
     raise SystemExit(1) from e
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_WIKI_DIR = REPO_ROOT / "src/main/resources/Common/UI/Custom/Aetherhaven/wiki"
+DEFAULT_WIKI_DIR = REPO_ROOT / "art/guide-wiki"
 DEFAULT_BACKUP_DIR = REPO_ROOT.parent / "Aetherhaven-guide-wiki-backup"
 
 IMAGE_EXTENSIONS = frozenset({".png", ".jpg", ".jpeg", ".webp"})

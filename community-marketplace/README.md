@@ -91,7 +91,7 @@ npm run sync-wiki
 Sources:
 
 - Guide topics: `../src/main/resources/Server/Aetherhaven/GuideTopics/en-US/`
-- Guide images: `../src/main/resources/Common/UI/Custom/Aetherhaven/wiki/`
+- Guide images: `../art/guide-wiki/` (website only; not shipped in the game pack)
 - Crossmod guide: `../tutorials/crossmod-integration.md`
 - Website-only pages: `web/wiki/site-pages/`
 - Optional sibling Addon GuideTopics (when present beside this repo):

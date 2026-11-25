@@ -25,10 +25,15 @@ $C.@PageOverlay { LayoutMode: Middle;
    }
   }
   Group #LockMain { Anchor: (Height: 504, Bottom: 10); LayoutMode: Left;
-   Group #LockArea { Anchor: (Width: 640, Right: 12); Background: "LockpickChestFront.png";
-    Group #ShackleShut { Anchor: (Left: 230, Top: -32, Width: 220, Height: 150); HitTestVisible: false; Background: "LockpickShackleShut.png"; }
-    Group #ShackleOpen { Anchor: (Left: 230, Top: -32, Width: 220, Height: 150); HitTestVisible: false; Background: "LockpickShackleOpen.png"; Visible: false; }
-    Group #ShackleFx { Anchor: (Left: 230, Top: -32, Width: 220, Height: 150); HitTestVisible: false; }
+   Group #LockArea { Anchor: (Width: 640, Right: 12);
+    // The strongbox front shows only around the padlock body, so only those strips are drawn.
+    Group { Anchor: (Left: 0, Top: 0, Width: 84, Height: 504); Background: "LockpickChestLeft.png"; }
+    Group { Anchor: (Left: 596, Top: 0, Width: 44, Height: 504); Background: "LockpickChestRight.png"; }
+    Group { Anchor: (Left: 84, Top: 0, Width: 512, Height: 78); Background: "LockpickChestTop.png"; }
+    Group { Anchor: (Left: 84, Top: 503, Width: 512, Height: 1); Background: "LockpickChestBottom.png"; }
+    Group #ShackleShut { Anchor: (Left: 274, Top: 13, Width: 132, Height: 105); HitTestVisible: false; Background: "LockpickShackleShut.png"; }
+    Group #ShackleOpen { Anchor: (Left: 306, Top: -21, Width: 100, Height: 139); HitTestVisible: false; Background: "LockpickShackleOpen.png"; Visible: false; }
+    Group #ShackleFx { Anchor: (Left: 258, Top: -22, Width: 150, Height: 140); HitTestVisible: false; }
     Group #BodyBronze { Anchor: (Left: 70, Top: 64, Width: 540, Height: 440); Background: $L.@BodyBronze; Visible: false; }
     Group #BodyIron { Anchor: (Left: 70, Top: 64, Width: 540, Height: 440); Background: $L.@BodyIron; }
     Group #BodyGilded { Anchor: (Left: 70, Top: 64, Width: 540, Height: 440); Background: $L.@BodyGilded; Visible: false; }
