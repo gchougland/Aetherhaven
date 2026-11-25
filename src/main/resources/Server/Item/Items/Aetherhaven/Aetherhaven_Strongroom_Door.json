@@ -52,11 +52,11 @@
     "State": {
       "Definitions": {
         "CloseDoorIn": {
-          "InteractionSoundEventId": "SFX_Door_Wooden_Close",
+          "InteractionSoundEventId": "Aetherhaven_Strongroom_Door_Close",
           "CustomModelAnimation": "Blocks/Animations/Door/Door_Close_In.blockyanim"
         },
         "CloseDoorOut": {
-          "InteractionSoundEventId": "SFX_Door_Wooden_Close",
+          "InteractionSoundEventId": "Aetherhaven_Strongroom_Door_Close",
           "CustomModelAnimation": "Blocks/Animations/Door/Door_Close_Out.blockyanim"
         },
         "DoorBlocked": {},
@@ -64,7 +64,7 @@
           "SoundOcclusionOpacity": 0.0,
           "HitboxType": "Door_Open_In",
           "InteractionHitboxType": "Door_Open_In_Interaction",
-          "InteractionSoundEventId": "SFX_Door_Wooden_Open",
+          "InteractionSoundEventId": "Aetherhaven_Strongroom_Door_Open",
           "CustomModelAnimation": "Blocks/Animations/Door/Door_Open_In.blockyanim",
           "InteractionHint": "server.interactionHints.closeDoor"
         },
@@ -72,7 +72,7 @@
           "SoundOcclusionOpacity": 0.0,
           "HitboxType": "Door_Open_Out",
           "InteractionHitboxType": "Door_Open_Out_Interaction",
-          "InteractionSoundEventId": "SFX_Door_Wooden_Open",
+          "InteractionSoundEventId": "Aetherhaven_Strongroom_Door_Open",
           "CustomModelAnimation": "Blocks/Animations/Door/Door_Open_Out.blockyanim",
           "InteractionHint": "server.interactionHints.closeDoor"
         }

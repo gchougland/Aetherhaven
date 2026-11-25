@@ -69,6 +69,7 @@ public final class FoundStrongboxBreakSystem extends EntityEventSystem<EntitySto
         // Forget it only once the block is really gone: a later system may still cancel this break.
         world.execute(() -> {
             if (!FoundStrongboxService.isFoundBlock(ChunkSectionBlockUtil.blockType(world, x, y, z))) {
+                if (box != null && !box.opened) FoundStrongboxService.playAt(world, FoundStrongboxService.PRY_SOUND, x + 0.5, y + 0.5, z + 0.5);
                 FoundStrongboxService.broken(world, x, y, z);
             }
         });

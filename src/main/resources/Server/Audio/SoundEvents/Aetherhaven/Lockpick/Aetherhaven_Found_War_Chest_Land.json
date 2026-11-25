@@ -1,0 +1,16 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Aetherhaven/Strongbox/War_Chest_Land.ogg"
+      ],
+      "Volume": 0,
+      "RandomSettings": { "MinPitch": -1, "MaxPitch": 1, "MinVolume": -1 }
+    }
+  ],
+  "Volume": 0,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 4,
+  "Parent": "SFX_Attn_Moderate"
+}

@@ -3,6 +3,7 @@ package com.hexvane.aetherhaven.post;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.TownRecord;
+import com.hexvane.aetherhaven.ui.UiSoundEffects;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.ArchetypeChunk;
@@ -53,6 +54,8 @@ public final class MailboxFlags {
     static final float INTERVAL_SECONDS = 5f;
     /** Mailboxes farther than this from every player are left as they are. */
     static final int NEAR = 64;
+    /** The flag creaking up. */
+    static final String SOUND_FLAG = "Aetherhaven_Post_Mailbox_Flag";
 
     /** Loaded mailboxes per world name, as packed positions. */
     private static final Map<String, Set<Long>> LOADED = new ConcurrentHashMap<>();
@@ -197,6 +200,7 @@ public final class MailboxFlags {
             return null;
         }
         BlockOperations.setBlockInteractionState(world.getChunkStore(), sectionRef, x, y, z, current, wanted, false);
+        if (MailboxOwner.STATE_MAIL.equals(wanted)) UiSoundEffects.play3d(world.getEntityStore().getStore(), SOUND_FLAG, x + 0.5, y + 0.8, z + 0.5);
         // The block keeps its block entity across a state change; should a build not, the owner is written back.
         MailboxOwner after = MailboxOwner.at(world, x, y, z);
         if (owner != null && (after == null || !owner.equals(after.owner()))) {

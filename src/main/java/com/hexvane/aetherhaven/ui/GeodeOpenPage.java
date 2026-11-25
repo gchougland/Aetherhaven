@@ -52,6 +52,9 @@ import org.joml.Vector3d;
  */
 public final class GeodeOpenPage extends AetherhavenInteractiveCustomUIPage<GeodeOpenPage.PageData> {
     private static final String LANG = "aetherhaven_jewelry_geode.aetherhaven.";
+    /** The stone cracking open, and the small chime of picking a pocket. */
+    private static final String SOUND_CRACK = "Aetherhaven_Geode_Crack";
+    private static final String SOUND_PICK = "Aetherhaven_Geode_Pick";
     private static final int POCKETS = 3;
 
     private final boolean chargeGold;
@@ -239,7 +242,7 @@ public final class GeodeOpenPage extends AetherhavenInteractiveCustomUIPage<Geod
             }
             note = outcome == GeodeCrack.Outcome.NO_ROOM ? Message.translation(LANG + "ui.geodeopen.noteKeptFirst") : null;
             announceKept(pr);
-            UiSoundEffects.play2dUi(ref, store, AetherhavenConstants.SFX_WEAPON_BENCH_CRAFT);
+            UiSoundEffects.play2dUi(ref, store, SOUND_PICK);
             refresh(ref, store);
             return;
         }
@@ -290,9 +293,9 @@ public final class GeodeOpenPage extends AetherhavenInteractiveCustomUIPage<Geod
         switch (outcome) {
             case OPENED -> {
                 announceKept(pr);
-                UiSoundEffects.play2dUi(ref, store, AetherhavenConstants.SFX_WEAPON_BENCH_CRAFT);
+                UiSoundEffects.play2dUi(ref, store, SOUND_CRACK);
             }
-            case CHOOSE -> UiSoundEffects.play2dUi(ref, store, AetherhavenConstants.SFX_WEAPON_BENCH_CRAFT);
+            case CHOOSE -> UiSoundEffects.play2dUi(ref, store, SOUND_CRACK);
             case NO_ROOM -> NotificationUtil.sendNotification(pr.getPacketHandler(), note, NotificationStyle.Warning);
             case NO_GOLD, NO_LOOT -> NotificationUtil.sendNotification(pr.getPacketHandler(), note, NotificationStyle.Danger);
             default -> {}

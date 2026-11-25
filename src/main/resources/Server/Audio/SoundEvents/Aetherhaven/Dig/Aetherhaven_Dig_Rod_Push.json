@@ -1,0 +1,16 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Aetherhaven/Dig/Rod_Push.ogg"
+      ],
+      "Volume": 0,
+      "RandomSettings": { "MinVolume": -1 }
+    }
+  ],
+  "Volume": -4,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 3,
+  "Parent": "SFX_Attn_Quiet"
+}

@@ -151,6 +151,7 @@ public final class FoundStrongboxDawn {
                 if (spot != null && FoundStrongboxService.place(world, spot[0], spot[1], spot[2], tier, FoundStrongboxRules.LOOK_WASHED,
                         StrongboxSources.WASHED, List.of(), 0L, random) != null) {
                     washedUp++;
+                    FoundStrongboxService.playAt(world, FoundStrongboxService.WASH_UP_SOUND, spot[0] + 0.5, spot[1] + 0.3, spot[2] + 0.5);
                 }
             }
             FoundStrongboxService.save(store);

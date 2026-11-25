@@ -13,6 +13,7 @@ import com.hexvane.aetherhaven.post.PostHands;
 import com.hexvane.aetherhaven.post.PostRules;
 import com.hexvane.aetherhaven.post.PostService;
 import com.hexvane.aetherhaven.post.PostStore;
+import com.hexvane.aetherhaven.ui.UiSoundEffects;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.BlockPosition;
@@ -43,6 +44,10 @@ final class PlayerPostView {
     static final String PICK_DOC = "Aetherhaven/MailboxStackPicker.ui";
     static final String EMBLEM = "UI/Custom/Aetherhaven/MailPlayerEmblem.png";
     private static final String LANG = MailService.LANG;
+    /** The post's own sounds: a letter unfolding, the quill on Send, the wax seal once it is sent. */
+    static final String SOUND_LETTER_OPEN = "Aetherhaven_Post_Letter_Open";
+    static final String SOUND_QUILL = "Aetherhaven_Post_Quill";
+    static final String SOUND_SEAL = "Aetherhaven_Post_Seal";
     /** Enclosure slots on the Write form. */
     static final int SLOTS = 4;
 
@@ -467,6 +472,7 @@ final class PlayerPostView {
                 notice = null;
                 PostService post = PostService.live();
                 PostStore.Letter l = key == null || post == null ? null : post.store().get(key);
+                if (l != null) UiSoundEffects.play2dUi(ref, store, SOUND_LETTER_OPEN);
                 if (l != null && me != null && me.equals(l.to()) && !l.read()) {
                     post.markRead(key).thenRun(() -> world.execute(() -> {
                         MailboxFlags.syncNear(world);
@@ -576,6 +582,7 @@ final class PlayerPostView {
             picks.add(new PostHands.Pick(enc.slot(), enc.quantity(), encoded));
         }
         busy = true;
+        UiSoundEffects.play2dUi(ref, store, SOUND_QUILL);
         notice = Message.translation(LANG + "write.sending");
         PostDesk.send(ref, store, playerRef, new PostDesk.Form(to, subject, body, picks, gold)).whenComplete((sent, error) -> world.execute(() -> {
             busy = false;
@@ -585,6 +592,7 @@ final class PlayerPostView {
                 notice = refusal(sent.refusal(), sent.recipientName(), 0);
             } else if (sent.outcome() == PostService.Outcome.DONE) {
                 notice = Message.translation(LANG + "write.sent").param("name", nameOr(sent.recipientName()));
+                if (ref.isValid()) UiSoundEffects.play2dUi(ref, ref.getStore(), SOUND_SEAL);
                 toastRecipient(sent.recipientName());
                 to = "";
                 subject = "";

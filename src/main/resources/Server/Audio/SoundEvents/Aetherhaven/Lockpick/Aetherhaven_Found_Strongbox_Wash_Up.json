@@ -1,0 +1,16 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Aetherhaven/Strongbox/Wash_Up.ogg"
+      ],
+      "Volume": 0,
+      "RandomSettings": { "MinPitch": -0.5, "MaxPitch": 0.5, "MinVolume": -1 }
+    }
+  ],
+  "Volume": -2,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 4,
+  "Parent": "SFX_Attn_Moderate"
+}

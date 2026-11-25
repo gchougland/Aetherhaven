@@ -1,0 +1,16 @@
+{
+  "AudioCategory": "AudioCat_UI",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Aetherhaven/Geode/Pocket_Chime.ogg"
+      ],
+      "Volume": 0,
+      "RandomSettings": { "MinPitch": -2, "MaxPitch": 2, "MinVolume": -1 }
+    }
+  ],
+  "Volume": -4,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 3,
+  "Parent": "SFX_Attn_Quiet"
+}

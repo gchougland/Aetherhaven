@@ -5,6 +5,7 @@ import com.hexvane.aetherhaven.museum.MuseumStacks;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
+import com.hexvane.aetherhaven.ui.UiSoundEffects;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
@@ -89,6 +90,7 @@ public final class StockChestUseInteraction extends SimpleBlockInteraction {
             tm.updateTown(town);
         });
         LIVE.put(site.plot().getPlotId(), box);
+        UiSoundEffects.play3d(commandBuffer, TenancyConstants.SOUND_STOCK_CHEST, targetBlock.x + 0.5, targetBlock.y + 0.5, targetBlock.z + 0.5);
         player.getPageManager().setPageWithWindows(ref, store, Page.Bench, true, new ContainerWindow(box));
         context.getState().state = InteractionState.Finished;
     }

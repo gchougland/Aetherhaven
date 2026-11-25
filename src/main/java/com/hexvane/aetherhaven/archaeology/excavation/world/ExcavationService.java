@@ -240,7 +240,7 @@ public final class ExcavationService {
         tm.updateTown(town);
         PitLifecycle.apply(pw, site, ExcavationIds::key);
         tell(identity, Message.translation(LANG + "stake.done"), NotificationStyle.Success);
-        UiSoundEffects.play2d(playerRef, store, DigSpotService.DIG_SOUND, SoundCategory.SFX, 1f, 0.8f);
+        UiSoundEffects.play2d(playerRef, store, ExcavationIds.SOUND_TROWEL, SoundCategory.SFX, 1f, 0.9f);
         ExcavationHud.show(playerRef, site, Message.translation(LANG + "strip.start"));
         return true;
     }
@@ -305,7 +305,7 @@ public final class ExcavationService {
             PitLifecycle.apply(pw, site, ExcavationIds::key);
             Message line = Message.translation(LANG + "pry.done").param("lost", Integer.toString(lost));
             tell(identity, line, NotificationStyle.Default);
-            UiSoundEffects.play2d(playerRef, store, DigSpotService.DIG_SOUND, SoundCategory.SFX, 1f, 0.7f);
+            UiSoundEffects.play2d(playerRef, store, ExcavationIds.SOUND_FIND_FREE, SoundCategory.SFX, 1f, 1f);
             ExcavationHud.show(playerRef, site, line);
             return;
         }
@@ -325,13 +325,16 @@ public final class ExcavationService {
                 return;
             }
             PitLifecycle.apply(pw, site, ExcavationIds::key);
-            float pitch = tool == Tool.ROD ? 1.6f - 0.15f * Math.min(3, stroke.reading()) : (tool == Tool.BRUSH ? 1.25f : 0.95f);
-            UiSoundEffects.play2d(playerRef, store, DigSpotService.DIG_SOUND, SoundCategory.SFX, tool == Tool.ROD ? 0.6f : 1f, pitch);
+            // The rod's pitch still tells the reading: deeper finds answer lower.
+            float pitch = tool == Tool.ROD ? 1.3f - 0.1f * Math.min(3, stroke.reading()) : 1f;
+            String sound = tool == Tool.ROD ? ExcavationIds.SOUND_ROD : (tool == Tool.BRUSH ? ExcavationIds.SOUND_BRUSH : ExcavationIds.SOUND_TROWEL);
+            UiSoundEffects.play2d(playerRef, store, sound, SoundCategory.SFX, 1f, pitch);
         }
         if (stroke.outcome() == Board.Outcome.UNCOVERED) {
             UiSoundEffects.play2dUi(playerRef, store, AetherhavenConstants.EVENT_TITLE_SHORT_SUCCESS_SOUND_ID);
             tell(identity, line, NotificationStyle.Success);
         } else if (stroke.conditionLost() > 0 || stroke.outcome() == Board.Outcome.TIRED) {
+            if (stroke.conditionLost() > 0) UiSoundEffects.play2d(playerRef, store, ExcavationIds.SOUND_SCRATCH, SoundCategory.SFX, 1f, 1f);
             tell(identity, line, NotificationStyle.Warning);
         }
         ExcavationHud.show(playerRef, site, line);
@@ -409,6 +412,7 @@ public final class ExcavationService {
             .param("grade", gradeName)
             .param("condition", Integer.toString(condition));
         tell(identity, line, site.findRelic() ? NotificationStyle.Success : NotificationStyle.Default);
+        UiSoundEffects.play2d(playerRef, store, ExcavationIds.SOUND_FIND_FREE, SoundCategory.SFX, 1f, 1f);
         UiSoundEffects.play2dUi(playerRef, store, AetherhavenConstants.EVENT_TITLE_SHORT_SUCCESS_SOUND_ID);
         // The dig is finished; the open pit waits out its day as the player left it, then fills in (minute pass).
         ExcavationHud.finish(playerRef, line);

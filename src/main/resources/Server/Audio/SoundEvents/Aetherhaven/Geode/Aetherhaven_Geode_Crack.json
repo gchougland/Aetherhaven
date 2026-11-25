@@ -1,0 +1,16 @@
+{
+  "AudioCategory": "AudioCat_UI",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Aetherhaven/Geode/Geode_Crack.ogg"
+      ],
+      "Volume": 0,
+      "RandomSettings": { "MinPitch": -1.5, "MaxPitch": 1.5, "MinVolume": -1 }
+    }
+  ],
+  "Volume": -1,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 2,
+  "Parent": "SFX_Attn_Quiet"
+}

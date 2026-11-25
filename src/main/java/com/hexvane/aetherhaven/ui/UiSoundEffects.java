@@ -1,5 +1,6 @@
 package com.hexvane.aetherhaven.ui;
 
+import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.SoundCategory;
@@ -39,5 +40,14 @@ public final class UiSoundEffects {
             return;
         }
         SoundUtil.playSoundEvent2d(ref, idx, category, volumeModifier, pitchModifier, store);
+    }
+
+    /** A world sound at a point, heard by everyone near it; nothing when the event is missing. */
+    public static void play3d(@Nonnull ComponentAccessor<EntityStore> store, @Nonnull String soundEventId, double x, double y, double z) {
+        int idx = SoundEvent.getAssetMap().getIndex(soundEventId);
+        if (idx == Integer.MIN_VALUE || idx == SoundEvent.EMPTY_ID) {
+            return;
+        }
+        SoundUtil.playSoundEvent3d(idx, SoundCategory.SFX, x, y, z, store);
     }
 }

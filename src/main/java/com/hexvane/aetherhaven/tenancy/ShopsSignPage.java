@@ -10,6 +10,7 @@ import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hexvane.aetherhaven.ui.UiSoundEffects;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
@@ -364,6 +365,7 @@ public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<Shop
         }
         TenancyRules.prepay(lease);
         c.tm().updateTown(c.site().town());
+        UiSoundEffects.play2dUi(ref, store, TenancyConstants.SOUND_RENT_COINS);
         note = text("note.prepaid");
     }
 
@@ -403,12 +405,14 @@ public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<Shop
         TenancyRules.take(lease, c.uuid(), playerRef.getUsername(), TenancyService.today(store));
         c.tm().updateTown(town);
         TenancySigns.draw(c.world(), c.site());
+        UiSoundEffects.play2dUi(ref, store, TenancyConstants.SOUND_RENT_COINS);
         note = text("note.rented");
     }
 
     private void collect(@Nonnull Context c, @Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
         TenancyClaims.Result r = TenancyClaims.claimOne(c.world(), store, ref, c.uuid(), ok -> {
             note = text(ok ? "note.collected" : "note.collectFailed");
+            if (ok && ref.isValid()) UiSoundEffects.play2dUi(ref, ref.getStore(), TenancyConstants.SOUND_PARCEL);
             if (ref.isValid()) {
                 refresh(ref, ref.getStore());
             }

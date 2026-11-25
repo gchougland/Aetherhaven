@@ -25,6 +25,13 @@ public final class ExcavationIds {
     public static final String ROD_ITEM = "Aetherhaven_Sounding_Rod";
     public static final String TROWEL_ITEM = "Aetherhaven_Trowel";
 
+    /** The pit's own sounds: each tool, a find coming free, and the scratch when a find is damaged. */
+    public static final String SOUND_BRUSH = "Aetherhaven_Dig_Brush_Stroke";
+    public static final String SOUND_TROWEL = "Aetherhaven_Dig_Trowel_Cut";
+    public static final String SOUND_ROD = "Aetherhaven_Dig_Rod_Push";
+    public static final String SOUND_FIND_FREE = "Aetherhaven_Dig_Find_Free";
+    public static final String SOUND_SCRATCH = "Aetherhaven_Dig_Scratch";
+
     /** Every block that only ever stands in a pit. None can be broken, picked up or built against by ordinary means. */
     public static final Set<String> PIT_BLOCKS = Set.of(
         LOAM, CLAY, ROOTS, CRUST, BED, ENCRUSTED, FIND, PENNANT_EMBER, PENNANT_BRICK, PENNANT_RUST, PENNANT_SLATE);

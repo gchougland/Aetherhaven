@@ -1,0 +1,16 @@
+{
+  "AudioCategory": "AudioCat_UI",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Aetherhaven/Post/Letter_Unfold.ogg"
+      ],
+      "Volume": 0,
+      "RandomSettings": { "MinPitch": -1, "MaxPitch": 1, "MinVolume": -1 }
+    }
+  ],
+  "Volume": -3,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 2,
+  "Parent": "SFX_Attn_Quiet"
+}

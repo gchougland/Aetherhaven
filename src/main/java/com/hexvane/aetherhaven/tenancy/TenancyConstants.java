@@ -30,6 +30,12 @@ public final class TenancyConstants {
 
     public static final String LANG = "aetherhaven_shops.";
 
+    /** The shops' own sounds: the board flipping, rent paid, goods handed back, the Stock Chest lid. */
+    public static final String SOUND_SIGN_FLIP = "Aetherhaven_Shop_Sign_Flip";
+    public static final String SOUND_RENT_COINS = "Aetherhaven_Shop_Rent_Coins";
+    public static final String SOUND_PARCEL = "Aetherhaven_Shop_Parcel";
+    public static final String SOUND_STOCK_CHEST = "Aetherhaven_Shop_Stock_Chest_Open";
+
     private TenancyConstants() {}
 
     /** A block state is its own block id ({@code *Id_State_Definitions_Open}); this matches the block in any state. */

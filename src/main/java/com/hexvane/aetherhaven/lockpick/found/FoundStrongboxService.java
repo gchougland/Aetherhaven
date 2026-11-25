@@ -55,9 +55,12 @@ public final class FoundStrongboxService {
     public static final String BLOCK_PREFIX = "Aetherhaven_Found_Strongbox_";
     public static final String LANG = "aetherhaven_found_strongbox.";
     static final String FILE_NAME = "found_strongboxes.json";
-    /** The lid as it lifts, and the dust of a box crumbling: vanilla sounds until the box has its own. */
-    static final String LID_SOUND = "SFX_Chest_Wooden_Open";
-    static final String CRUMBLE_SOUND = "SFX_Wood_Break";
+    /** The box's own sounds: the lid as it lifts, crumbling at dawn, pried loose, a war chest landing, a box washed up. */
+    static final String LID_SOUND = "Aetherhaven_Found_Strongbox_Lid";
+    static final String CRUMBLE_SOUND = "Aetherhaven_Found_Strongbox_Crumble";
+    static final String PRY_SOUND = "Aetherhaven_Found_Strongbox_Pry";
+    static final String WAR_CHEST_SOUND = "Aetherhaven_Found_War_Chest_Land";
+    static final String WASH_UP_SOUND = "Aetherhaven_Found_Strongbox_Wash_Up";
     static final String CRUMBLE_DUST = "Block_Break_Dust";
     /** A picker who drops out without closing the page frees the box after this long. */
     static final long PICKER_MS = 10L * 60_000L;
@@ -398,7 +401,7 @@ public final class FoundStrongboxService {
         List<StrongboxTier.Drop> drops = tier.rollLoot(random, clean, LockpickCatalog.GOLD_ITEM, LockpickService::itemExists);
         setOpenState(world, box);
         spawnDrops(world, box, drops, toward, random, spawned);
-        // The lid's creak: the vanilla chest until the box has its own. The page adds the strongbox's own burst.
+        // The lid's creak. The page adds the strongbox's own burst.
         playAt(world, LID_SOUND, box.x + 0.5, box.y + 0.5, box.z + 0.5);
         return drops;
     }

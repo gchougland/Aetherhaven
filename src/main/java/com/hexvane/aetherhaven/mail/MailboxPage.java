@@ -9,6 +9,7 @@ import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
 import com.hexvane.aetherhaven.ui.NpcPortraitProvider;
+import com.hexvane.aetherhaven.ui.UiSoundEffects;
 import com.hexvane.aetherhaven.villager.data.VillagerDefinition;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
@@ -361,6 +362,7 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
                 case "Select" -> {
                     selected = parse(data.key);
                     TownMail.Entry entry = box.find(selected);
+                    if (entry != null) UiSoundEffects.play2dUi(ref, store, PlayerPostView.SOUND_LETTER_OPEN);
                     if (entry != null && !entry.isRead()) {
                         entry.setRead(true);
                         tm.updateTown(town);

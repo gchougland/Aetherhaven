@@ -104,6 +104,7 @@ public final class FoundStrongboxSources {
                 StrongboxSources.RAID, near, reserveMs, ThreadLocalRandom.current());
             if (box != null) {
                 placed++;
+                FoundStrongboxService.playAt(world, FoundStrongboxService.WAR_CHEST_SOUND, spot[0] + 0.5, spot[1] + 0.3, spot[2] + 0.5);
             }
         }
         if (placed > 0) {

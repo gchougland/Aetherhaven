@@ -4,6 +4,7 @@ import com.hexvane.aetherhaven.AetherhavenConstants;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hexvane.aetherhaven.town.TownRecord;
+import com.hexvane.aetherhaven.ui.UiSoundEffects;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.component.AddReason;
 import com.hypixel.hytale.component.Holder;
@@ -106,6 +107,7 @@ public final class TenancySigns {
             return false;
         }
         BlockOperations.setBlockInteractionState(world.getChunkStore(), section, at.x, at.y, at.z, current, wanted, false);
+        if (TenancyConstants.SIGN_STATE_OPEN.equals(wanted) || TenancyConstants.SIGN_STATE_CLOSED.equals(wanted)) UiSoundEffects.play3d(world.getEntityStore().getStore(), TenancyConstants.SOUND_SIGN_FLIP, at.x + 0.5, at.y + 0.5, at.z + 0.5);
         return true;
     }
 

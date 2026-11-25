@@ -1,0 +1,16 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Aetherhaven/Shops/Strongroom_Door_Open.ogg"
+      ],
+      "Volume": 0,
+      "RandomSettings": { "MinPitch": -1.5, "MaxPitch": 1.5, "MinVolume": -1 }
+    }
+  ],
+  "Volume": 0,
+  "PreventSoundInterruption": true,
+  "MaxInstance": 10,
+  "Parent": "SFX_Attn_Quiet"
+}
