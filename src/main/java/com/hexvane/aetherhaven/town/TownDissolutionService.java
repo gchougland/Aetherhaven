@@ -50,6 +50,9 @@ public final class TownDissolutionService {
     ) {
         UUID townId = town.getTownId();
         com.hexvane.aetherhaven.tenancy.TenancyHooks.onTownDissolving(world, town);
+        // Addons hear it while the town is still whole: plots, record and addon data all still answer (hook H5).
+        com.hexvane.aetherhaven.plugin.CuriosityEvents.post(
+            com.hexvane.aetherhaven.plugin.CuriosityEvents.TOWN_DISSOLVED, townId, null, java.util.Map.of());
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         PoiRegistry reg = AetherhavenWorldRegistries.getOrCreatePoiRegistry(world, plugin);
 
@@ -71,6 +74,8 @@ public final class TownDissolutionService {
         reg.unregisterAllForTown(townId);
         // Players' items a festival was holding for this town are handed back or set down at the charter, not deleted.
         com.hexvane.aetherhaven.festival.FestivalHeldItemsService.releaseAll(world, entityStore, town);
+        // Its addon data (hook H6) goes with the record, after addons heard town.dissolved above.
+        town.clearAddonData();
         tm.removeTown(townId);
         com.hexvane.aetherhaven.museum.MuseumInteriorLifecycle.onTownDissolved(townId);
         TownBorderMapOverlayService.onWorldTownsChanged(world);

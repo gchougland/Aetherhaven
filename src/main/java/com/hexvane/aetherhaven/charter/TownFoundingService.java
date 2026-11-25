@@ -58,6 +58,8 @@ public final class TownFoundingService {
         town.setElderSpawned(true);
         tm.updateTown(town);
         TownMapMarkerCache.scheduleRebuild(world);
+        com.hexvane.aetherhaven.plugin.CuriosityEvents.post(
+            com.hexvane.aetherhaven.plugin.CuriosityEvents.TOWN_CREATED, town.getTownId(), owner, java.util.Map.of());
         return town;
     }
 
@@ -96,6 +98,8 @@ public final class TownFoundingService {
         town.setElderSpawned(true);
         tm.updateTown(town);
         TownMapMarkerCache.scheduleRebuild(world);
+        com.hexvane.aetherhaven.plugin.CuriosityEvents.post(
+            com.hexvane.aetherhaven.plugin.CuriosityEvents.TOWN_CREATED, town.getTownId(), owner, java.util.Map.of());
         return town;
     }
 

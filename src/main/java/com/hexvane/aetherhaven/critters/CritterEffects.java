@@ -10,13 +10,13 @@ import javax.annotation.Nonnull;
 import org.joml.Vector3d;
 
 /** The little puff and sound when a critter is caught or set free. Vanilla particle and sound. */
-final class CritterEffects {
+public final class CritterEffects {
     static final String PARTICLE = "Block_Break_Leaves";
     static final String SOUND = "SFX_Player_Pickup_Item";
 
     private CritterEffects() {}
 
-    static void puff(@Nonnull Vector3d at, @Nonnull CommandBuffer<EntityStore> buffer) {
+    public static void puff(@Nonnull Vector3d at, @Nonnull CommandBuffer<EntityStore> buffer) {
         Vector3d p = new Vector3d(at.x, at.y + 0.3, at.z);
         try {
             ParticleUtil.spawnParticleEffect(PARTICLE, p, buffer);

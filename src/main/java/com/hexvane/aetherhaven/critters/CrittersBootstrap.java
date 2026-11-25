@@ -26,6 +26,7 @@ public final class CrittersBootstrap {
         core.getCodecRegistry(Interaction.CODEC)
             .register(RELEASE_INTERACTION, CritterReleaseInteraction.class, CritterReleaseInteraction.CODEC);
         AetherhavenTestCommand.addFeatureCheck(new CrittersCheckCommand());
+        CritterNetRecipeGate.register(core);
     }
 
     /** This feature's game-time listener, or null when it needs none. */
@@ -37,5 +38,6 @@ public final class CrittersBootstrap {
     /** Runs on every asset catalog reload: server start, /ah reload and a pack registering. Load this feature's JSON here. */
     public static void reloadCatalogs(@Nonnull ClassLoader loader) {
         CritterCatalog.set(CritterCatalog.load(loader));
+        CritterNetRecipeGate.apply();
     }
 }

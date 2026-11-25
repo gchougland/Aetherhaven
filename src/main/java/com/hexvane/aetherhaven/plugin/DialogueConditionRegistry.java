@@ -31,6 +31,16 @@ public final class DialogueConditionRegistry {
         handlers.remove(type);
     }
 
+    /** Registers only when the type is free. @return false when another handler already has it */
+    public boolean registerIfAbsent(@Nonnull String type, @Nonnull Handler handler) {
+        return handlers.putIfAbsent(type, handler) == null;
+    }
+
+    /** Removes the type only while it still belongs to this handler. */
+    public boolean unregister(@Nonnull String type, @Nonnull Handler handler) {
+        return handlers.remove(type, handler);
+    }
+
     /**
      * @return null if no handler is registered for {@code type}; otherwise the handler result
      */

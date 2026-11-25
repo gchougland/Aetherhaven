@@ -88,6 +88,8 @@ public final class WorldQuestProgressionService {
         registry.markPlayerDirty();
         WorldNpcPersistence.save(world, plugin, registry);
         com.hexvane.aetherhaven.leveling.LevelingIntegration.rewardCompletion(playerUuid, world, false);
+        com.hexvane.aetherhaven.plugin.CuriosityEvents.post(com.hexvane.aetherhaven.plugin.CuriosityEvents.QUEST_COMPLETED,
+            null, playerUuid, java.util.Map.of("questId", questId.trim()));
         return true;
     }
 

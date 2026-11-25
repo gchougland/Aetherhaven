@@ -511,8 +511,10 @@ public final class VillagerCosmeticAppearanceService {
     public static void applyModel(
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull Store<EntityStore> store,
-        @Nonnull Model model
+        @Nonnull Model built
     ) {
+        // Addon attachments (hook H10) go on top of the rebuilt look; with no contributor this is the same model.
+        Model model = com.hexvane.aetherhaven.api.VillagerAttachmentContributors.apply(npcRef, store, built);
         runStoreWrite(
             store,
             () -> {

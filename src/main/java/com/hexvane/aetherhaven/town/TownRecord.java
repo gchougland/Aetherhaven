@@ -607,6 +607,40 @@ public final class TownRecord {
         return hunts;
     }
 
+    // Addon data (hook H6): one small JSON object per addon namespace, saved inside towns.json. Kept untouched when no
+    // installed addon reads it; empty objects are not written, so a town without any saves as it always did.
+    @com.google.gson.annotations.JsonAdapter(TownAddonDataAdapter.class)
+    private Map<String, com.google.gson.JsonObject> addonData;
+
+    /**
+     * This town's data for one addon, created empty on first use. Change it on the world thread, then save the town
+     * with {@code TownManager.updateTown}. Keep it small: it is written with every save of the town.
+     */
+    @Nonnull
+    public com.google.gson.JsonObject getAddonData(@Nonnull String namespace) {
+        String ns = addonNamespace(namespace);
+        if (addonData == null) addonData = new LinkedHashMap<>();
+        return addonData.computeIfAbsent(ns, ignored -> new com.google.gson.JsonObject());
+    }
+
+    /** This town's data for one addon, or null when that addon has none. Never creates it. */
+    @Nullable
+    public com.google.gson.JsonObject peekAddonData(@Nonnull String namespace) {
+        return addonData == null ? null : addonData.get(addonNamespace(namespace));
+    }
+
+    /** Drops every addon's data. The base calls this when the town is dissolved, after {@code town.dissolved}. */
+    public void clearAddonData() {
+        addonData = null;
+    }
+
+    @Nonnull
+    private static String addonNamespace(@Nonnull String namespace) {
+        String ns = namespace.trim();
+        if (ns.isEmpty()) throw new IllegalArgumentException("An addon namespace must not be blank");
+        return ns;
+    }
+
     // 5.0 feature states. Older saves have none of these: the get methods create one on first use and the peek
     // methods never do.
     private com.hexvane.aetherhaven.museum.TownMuseum museum;
@@ -1277,6 +1311,16 @@ public final class TownRecord {
     @Nonnull
     public UUID getTownId() {
         return UUID.fromString(townId);
+    }
+
+    /** The town id for an event, or null on a record that has none yet (fixtures). */
+    @Nullable
+    private UUID eventTownId() {
+        try {
+            return townId == null ? null : UUID.fromString(townId);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 
     public void setTownId(@Nonnull UUID id) {
@@ -1991,12 +2035,16 @@ public final class TownRecord {
         active.remove(q);
         activeQuestIds = new ArrayList<>(active);
         Set<String> done = normalizedQuestSet(completedQuestIds);
-        done.add(q);
+        boolean newlyDone = done.add(q);
         completedQuestIds = new ArrayList<>(done);
         if(com.hexvane.aetherhaven.halloween.HalloweenResident.RESCUE_QUEST.equals(q))halloweenRescue().complete();
         clearQuestObjectiveProgress(q);
         clearQuestKillProgress(q);
         clearQuestTarget(q);
+        if (newlyDone) {
+            com.hexvane.aetherhaven.plugin.CuriosityEvents.post(com.hexvane.aetherhaven.plugin.CuriosityEvents.QUEST_COMPLETED,
+                eventTownId(), null, java.util.Map.of("questId", q));
+        }
     }
 
     public void clearActiveQuest(@Nonnull String questId) {
@@ -2023,10 +2071,15 @@ public final class TownRecord {
         Set<String> active = normalizedQuestSet(activeQuestIds);
         active.remove(q);
         activeQuestIds = new ArrayList<>(active);
+        boolean newlyDone = !hasQuestCompletedForEntity(q, entityUuid);
         markQuestCompletedForEntity(q, entityUuid);
         clearQuestObjectiveProgress(q);
         clearQuestKillProgress(q);
         clearQuestTarget(q);
+        if (newlyDone) {
+            com.hexvane.aetherhaven.plugin.CuriosityEvents.post(com.hexvane.aetherhaven.plugin.CuriosityEvents.QUEST_COMPLETED,
+                eventTownId(), null, java.util.Map.of("questId", q, "entity", entityUuid.toString()));
+        }
     }
 
     /** Initializes persisted objective entries without replacing progress from an existing save. */

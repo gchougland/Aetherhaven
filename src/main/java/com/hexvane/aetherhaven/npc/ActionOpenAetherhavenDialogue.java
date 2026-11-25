@@ -89,6 +89,18 @@ public final class ActionOpenAetherhavenDialogue extends ActionBase {
             });
             return true;
         }
+        // An addon may take this interaction instead of dialogue (hook H1). Nothing registered: never taken.
+        var addon = com.hexvane.aetherhaven.api.NpcInteractionOverrides.find(playerRef, ref, store);
+        if (addon != null) {
+            Ref<EntityStore> addonNpc = ref, addonPlayer = playerRef;
+            here.execute(() -> {
+                if (addonPlayer.isValid() && addonNpc.isValid()) {
+                    com.hexvane.aetherhaven.api.NpcInteractionOverrides.runGuarded(addon, addonPlayer, addonNpc, store);
+                }
+                NpcDialogueCleanup.scheduleReturnToIdle(addonNpc, addonPlayer, store);
+            });
+            return true;
+        }
         DialogueCatalog catalog = plugin.getDialogueCatalog();
         DialogueResolver resolver = plugin.getDialogueResolver();
         DialogueResolver.ResolvedDialogue resolved = resolver.resolve(this.dialogueId, this.villagerKind, ref, playerRef, store);

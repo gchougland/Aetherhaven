@@ -55,7 +55,11 @@ public final class ActionSetAetherhavenInteractable extends ActionBase {
         var state = executionSupport.getStateSupport();
         UUIDComponent id = store.getComponent(ref, UUIDComponent.getComponentType());
         boolean bound = id != null && RescueCampService.isTied(id.getUuid());
-        state.setInteractable(ref, state.getInteractionIterationTarget(), true, bound ? CUT_LOOSE_HINT : hint, true, store);
+        Ref<EntityStore> player = state.getInteractionIterationTarget();
+        // Addon prompts (hook H1) come after the captive's ropes; with none registered this is the configured hint.
+        String shown = bound ? CUT_LOOSE_HINT
+            : player == null ? hint : com.hexvane.aetherhaven.api.NpcInteractionOverrides.hintOr(hint, player, ref, store);
+        state.setInteractable(ref, player, true, shown, true, store);
         return true;
     }
 }

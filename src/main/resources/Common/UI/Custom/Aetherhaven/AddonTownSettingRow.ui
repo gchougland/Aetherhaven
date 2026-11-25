@@ -1,0 +1,18 @@
+$C = "../Common.ui";
+
+Group {
+  LayoutMode: Left;
+  Anchor: (Bottom: 8);
+
+  Label #AddonSettingLabel {
+    Anchor: (Top: 8, Right: 12, Width: 180);
+    Style: (...$C.@DefaultLabelStyle, TextColor: #d8ccb8);
+    Text: "";
+  }
+
+  Group #AddonSettingChoice {
+    LayoutMode: Left;
+    FlexWeight: 1;
+    $C.@DropdownBox #Input { @Anchor = (Left: 0, Right: 0); }
+  }
+}

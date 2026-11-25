@@ -72,6 +72,14 @@ public final class CritterCatchPolicy {
     /** The result of one swing of the net. {@code random} decides only between caught and escaped. */
     @Nonnull
     public static Outcome swing(@Nonnull CritterCatalog catalog, @Nonnull Target target, @Nonnull RandomGenerator random) {
+        return swing(catalog, target, random, 0.0);
+    }
+
+    /** One swing with {@code bonusChance} added to the creature's catch chance (another mod's better net). */
+    @Nonnull
+    public static Outcome swing(
+        @Nonnull CritterCatalog catalog, @Nonnull Target target, @Nonnull RandomGenerator random, double bonusChance
+    ) {
         if (isProtected(target)) {
             return Outcome.PROTECTED;
         }
@@ -79,7 +87,7 @@ public final class CritterCatchPolicy {
         if (entry == null) {
             return Outcome.NOT_A_CRITTER;
         }
-        return random.nextDouble() < entry.catchChance() ? Outcome.CAUGHT : Outcome.ESCAPED;
+        return random.nextDouble() < entry.catchChance() + bonusChance ? Outcome.CAUGHT : Outcome.ESCAPED;
     }
 
     /** Whether a held item can set its creature free: it must be a listed critter whose role is not protected. */

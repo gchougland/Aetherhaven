@@ -50,6 +50,20 @@ public final class CuriosityEvents {
     public static final String HORSE_BOUGHT = "stables.horseBought";
     /** A festival trophy was awarded. Data: festivalId, itemId. */
     public static final String TROPHY_AWARDED = "trophies.awarded";
+    /** A town was founded (its charter is linked and it is saved). Data: none. Posted on the world thread. */
+    public static final String TOWN_CREATED = "town.created";
+    /**
+     * A town is being dissolved. Posted first, while the town is whole: {@code TownManager.getTown(townId)}, its
+     * plots and its addon data still answer. When the dissolution ends the record and its addon data are gone.
+     * Posted on the world thread. Data: none.
+     */
+    public static final String TOWN_DISSOLVED = "town.dissolved";
+    /**
+     * A quest became completed. Town quests carry the town id (and no player: a town quest belongs to the town);
+     * world quests carry the player. Posted once per completion, never again for a quest that was already done.
+     * Data: questId.
+     */
+    public static final String QUEST_COMPLETED = "quest.completed";
     /** Subscribe with this type to hear everything. */
     public static final String ANY = "*";
 
@@ -65,6 +79,9 @@ public final class CuriosityEvents {
     }
 
     private static final Map<String, List<Consumer<Event>>> LISTENERS = new ConcurrentHashMap<>();
+    /** Kept through {@link #clear()}: addons subscribe again from these after every reset. */
+    private static final List<Runnable> REGISTRATIONS = new CopyOnWriteArrayList<>();
+    private static volatile boolean cleared;
 
     private CuriosityEvents() {}
 
@@ -80,9 +97,42 @@ public final class CuriosityEvents {
         deliver(LISTENERS.get(ANY), event);
     }
 
-    /** Forgets every listener. Called before the feature packs register, so a plugin reload starts clean. */
+    /**
+     * Forgets every listener. Called before the feature packs register, so a plugin reload starts clean. Every
+     * {@link #onRegistration} callback then runs again, so addon listeners come back.
+     */
     public static void clear() {
         LISTENERS.clear();
+        cleared = true;
+        for (Runnable registration : REGISTRATIONS) {
+            runRegistration(registration);
+        }
+    }
+
+    /**
+     * Hook H5, for addons: {@code subscribe} calls made directly are lost when the base resets its listeners on a
+     * reload. Subscribe inside {@code registration} instead: it runs now (when the base has already registered its
+     * listeners) and again after every reset. It must only call {@link #subscribe}. Listeners must not write the entity
+     * store; defer such work with {@code world.execute}. A registration or listener that throws is logged and skipped.
+     *
+     * @return a handle that stops the callback running at later resets (listeners it already added stay until then)
+     */
+    @Nonnull
+    public static com.hexvane.aetherhaven.api.AddonRegistration onRegistration(@Nonnull Runnable registration) {
+        java.util.Objects.requireNonNull(registration, "registration");
+        REGISTRATIONS.add(registration);
+        if (cleared) {
+            runRegistration(registration);
+        }
+        return () -> REGISTRATIONS.remove(registration);
+    }
+
+    private static void runRegistration(@Nonnull Runnable registration) {
+        try {
+            registration.run();
+        } catch (RuntimeException | LinkageError e) {
+            LOGGER.atWarning().withCause(e).log("An event registration failed: %s", registration.getClass().getName());
+        }
     }
 
     private static void deliver(@Nullable List<Consumer<Event>> listeners, @Nonnull Event event) {
@@ -92,7 +142,7 @@ public final class CuriosityEvents {
         for (Consumer<Event> listener : listeners) {
             try {
                 listener.accept(event);
-            } catch (RuntimeException e) {
+            } catch (RuntimeException | LinkageError e) {
                 LOGGER.atWarning().withCause(e).log("A listener failed on %s", event.type());
             }
         }

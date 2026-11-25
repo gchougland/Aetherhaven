@@ -139,6 +139,8 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
     private static final int MAX_ICONS_PER_GUIDE_GIFT_GRID = 400;
 
     private boolean templateAppended;
+    /** Whether this page holds the container for addon town setting rows (hook H7); never added when none exist. */
+    private boolean addonSettingRowsAdded;
     private final JournalRowLayout townVillagerLayout =
         new JournalRowLayout(TOWN_VILLAGER_ROWS, "Aetherhaven/TownJournalVillagerRow.ui");
     private final JournalRowLayout townPlotLayout =
@@ -962,6 +964,8 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
                     .append("@TerritoryUseProtection", "#SettingsTerritoryUseCheck #CheckBox.Value"),
                 false
             );
+            addonSettingRowsAdded =
+                AddonTownSettingRowsView.build(commandBuilder, eventBuilder, townProtectionTown, addonSettingRowsAdded);
         }
         Season birthdaySeason = journalPrefs.getBirthdaySeason();
         int birthdayDay = journalPrefs.getBirthdayDay();
@@ -1151,6 +1155,32 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
         }
         town.setTerritoryUseProtectionEnabled(enabled);
         AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin).updateTown(town);
+        UICommandBuilder cmd = new UICommandBuilder();
+        UIEventBuilder ev = new UIEventBuilder();
+        build(ref, cmd, ev, store);
+        sendUpdate(cmd, ev, false);
+    }
+
+    /** An addon town setting row changed (hook H7): same town and permission as the protection toggles. */
+    private void handleAddonTownSetting(
+        @Nonnull Ref<EntityStore> ref,
+        @Nonnull Store<EntityStore> store,
+        @Nullable String rowId,
+        @Nullable String value
+    ) {
+        UUIDComponent uc = store.getComponent(ref, UUIDComponent.getComponentType());
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        if (uc == null || plugin == null || rowId == null || value == null) {
+            return;
+        }
+        World world = store.getExternalData().getWorld();
+        TownRecord town = journalTown(world, store, ref, plugin, uc.getUuid());
+        if (town == null || !town.playerCanPlacePlots(uc.getUuid())) {
+            return;
+        }
+        if (com.hexvane.aetherhaven.api.TownSettingRows.set(town, rowId, value)) {
+            AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin).updateTown(town);
+        }
         UICommandBuilder cmd = new UICommandBuilder();
         UIEventBuilder ev = new UIEventBuilder();
         build(ref, cmd, ev, store);
@@ -2668,6 +2698,10 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             handleJournalTerritoryUseProtection(ref, store, data.territoryUseProtection);
             return;
         }
+        if (action.equals(AddonTownSettingRowsView.ACTION)) {
+            handleAddonTownSetting(ref, store, data.addonSettingRow, data.addonSettingValue);
+            return;
+        }
         if (action.equalsIgnoreCase("TownShowBordersToggle")) {
             if (data.checked == null) {
                 return;
@@ -4174,6 +4208,10 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
                 d -> d.territoryUseProtection
             )
             .add()
+            .append(new KeyedCodec<>("AddonSettingRow", Codec.STRING), (d, v) -> d.addonSettingRow = v, d -> d.addonSettingRow)
+            .add()
+            .append(new KeyedCodec<>("@AddonSettingValue", Codec.STRING), (d, v) -> d.addonSettingValue = v, d -> d.addonSettingValue)
+            .add()
             .build();
 
         @Nullable
@@ -4273,5 +4311,9 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
         private Boolean territoryBreakProtection;
         @Nullable
         private Boolean territoryUseProtection;
+        @Nullable
+        private String addonSettingRow;
+        @Nullable
+        private String addonSettingValue;
     }
 }
