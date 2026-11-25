@@ -33,8 +33,8 @@
     "BlockParticleSetId": "Stone",
     "BlockSoundSetId": "Stone",
     "PhysicalMaterialId": "Stone",
-    "ParticleColor": "#40342a",
-    "TextureComputedColor": "#40342a",
+    "ParticleColor": "#412e2a",
+    "TextureComputedColor": "#412e2a",
     "Interactions": {
       "Use": {
         "Interactions": [
