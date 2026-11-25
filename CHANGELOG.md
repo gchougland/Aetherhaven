@@ -5,7 +5,7 @@
 ### Added
 
 - **Museum** Recruit Professor Hobart Quillfeather and walk your town's own museum, where armor stands on figures, fish swim in tanks and every find has a place made for it. Visitors leave gold coins in its Patrons' Box each day, more as the collection grows.
-- **Dig spots and relics** Dig spots appear around your town each morning. Craft a Trowel to unearth clay, gems and twelve relics of old Orbis.
+- **Dig spots and relics** A dirt mound appears near your town each morning and opens into a pit you dig layer by layer with a brush, trowel and sounding rod. Careful digging brings out clay, gems, strongboxes and twelve relics in better condition, which sell for more.
 - **Critter catching** Craft a Critter Net to catch frogs, birds, crabs and other small creatures, then set them free in your garden or show them in the Museum.
 - **Festival trophies** Be in your town during a festival to take home its keepsake, eight in all.
 - **Mail** Craft a mailbox to receive letters and small gifts from your villagers, with birthday reminders and seasonal greetings.
