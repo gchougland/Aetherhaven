@@ -187,6 +187,7 @@ public final class QuestKillProgressSystem extends DeathSystems.OnDeathSystem {
                 slot.setRaidKillProgress(cur + 1);
                 changed = true;
                 notifyRaidProgress(store, town, slot, cur + 1, need);
+                com.hexvane.aetherhaven.lockpick.found.FoundStrongboxSources.raidMobFell(store, victimRef, slot, cur + 1 >= need);
             }
             break;
         }

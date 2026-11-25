@@ -1,0 +1,15 @@
+# Strongboxes found in the world (Aetherhaven 5.0)
+items.Aetherhaven_Found_Strongbox_Wooden.name=Wooden Strongbox
+items.Aetherhaven_Found_Strongbox_Wooden.description=A locked box left in the world. Pick the lock where it stands, or pry it loose and carry it home.
+items.Aetherhaven_Found_Strongbox_Iron.name=Iron Strongbox
+items.Aetherhaven_Found_Strongbox_Iron.description=A sturdy locked box left in the world. Pick the lock where it stands, or pry it loose and carry it home.
+items.Aetherhaven_Found_Strongbox_Gilded.name=Gilded Strongbox
+items.Aetherhaven_Found_Strongbox_Gilded.description=A rich locked box left in the world. Pick the lock where it stands, or pry it loose and carry it home.
+hint.pick=Press [{key}] to pick the lock
+hint.open=Press [{key}] to look inside
+pick.opened=The box is empty. It will crumble to dust at dawn.
+pick.notMember=This strongbox is in another town. Only its members may open it.
+pick.reserved=This war chest is kept for the players who fought the raid. Try again in a few minutes.
+pick.busy=Someone is working this lock.
+raid.chest=The raid leader left a war chest where they fell. Pick its lock before the others do.
+rescue.chest=The freed captive points out where the captors hid their pay chest, beside the camp.

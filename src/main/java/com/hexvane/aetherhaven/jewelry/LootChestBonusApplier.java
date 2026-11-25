@@ -410,6 +410,7 @@ public final class LootChestBonusApplier {
         boolean changed = false;
         changed |= tryInjectJewelryToContainer(inv, cfg, rnd, adventureZoneIndex, forceJewelry);
         changed |= tryInjectGoldCoinsToContainer(inv, cfg, rnd, forceGold);
+        changed |= com.hexvane.aetherhaven.lockpick.found.FoundStrongboxSources.lootChestBox(inv, rnd, adventureZoneIndex);
         return changed;
     }
 

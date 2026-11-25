@@ -39,6 +39,7 @@ gift_neutral_birthday=You remembered my birthday! Thank you for thinking of me.
 gift_dislike_birthday=You remembered my birthday! I appreciate the thought, though this is not quite my sort of thing.
 reward.25=A gift for our arena. Place in the hunting lodge for 5% more damage during runs. Duplicates do not stack.
 reward.50=A gift for our arena. Place in the hunting lodge to recover 4 extra health between waves. Duplicates do not stack.
+reward.50.lockpick=One more thing. Strongboxes turn up on every hunt, so here is how I make a Fine Lockpick: a cobalt shaft with a leather wrap. When it snaps, what is left still works as a plain pick.
 reward.75=A gift for our arena. Place in the hunting lodge to make Second Wind restore 45% health instead of 30%. Train Second Wind first.
 hunts=Let us plan a survival run.
 portal=Hunt Portal

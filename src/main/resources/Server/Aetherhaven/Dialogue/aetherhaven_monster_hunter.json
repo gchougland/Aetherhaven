@@ -375,6 +375,23 @@
         }
       ]
     },
+    "rep_reward_50_lockpick": {
+      "speaker": "aetherhaven_monster_hunter.speaker",
+      "text": "aetherhaven_monster_hunter.reward.50.lockpick",
+      "speechClip": "Agree",
+      "actions": [
+        {
+          "type": "reputation_reward_grant",
+          "rewardId": "rep_monster_hunter_50_lockpick"
+        }
+      ],
+      "choices": [
+        {
+          "text": "aetherhaven_ui_town.aetherhaven.reputation.reward.continue",
+          "next": "main_hub"
+        }
+      ]
+    },
     "rep_reward_75": {
       "speaker": "aetherhaven_monster_hunter.speaker",
       "text": "aetherhaven_monster_hunter.reward.75",

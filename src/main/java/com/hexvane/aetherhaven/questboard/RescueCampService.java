@@ -153,6 +153,7 @@ public final class RescueCampService {
         if (result == CutResult.FREED) {
             com.hexvane.aetherhaven.town.AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin).updateTown(bound.town());
             LOGGER.atInfo().log("Rescue %s: %s was cut loose", slot.instanceIdOrEmpty(), slot.getRescueCharacterId());
+            com.hexvane.aetherhaven.lockpick.found.FoundStrongboxSources.rescueFreed(world, slot, player);
         }
         if (viewer == null || result == CutResult.GONE) {
             return;

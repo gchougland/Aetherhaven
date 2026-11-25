@@ -18,7 +18,11 @@
     "Input": [
       {
         "ItemId": "Ingredient_Bar_Iron",
-        "Quantity": 5
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Linen",
+        "Quantity": 1
       }
     ],
     "BenchRequirement": [
@@ -30,7 +34,7 @@
         ]
       }
     ],
-    "OutputQuantity": 5
+    "OutputQuantity": 3
   },
   "IconProperties": {
     "Scale": 0.5,

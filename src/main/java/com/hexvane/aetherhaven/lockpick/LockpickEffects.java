@@ -33,6 +33,13 @@ final class LockpickEffects {
 
     /** The answer of one press, for the player alone. Call on the world thread, once per beat that did something. */
     static void beat(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull LockPuzzle.Beat beat) {
+        beat(ref, store, beat, null);
+    }
+
+    /** The same, with the box standing in the world at {@code boxAt} instead of in the hand. */
+    static void beat(
+        @Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull LockPuzzle.Beat beat, @Nullable Vector3d boxAt
+    ) {
         if (beat.answer() == LockPuzzle.Answer.IGNORED) {
             return;
         }
@@ -45,7 +52,7 @@ final class LockpickEffects {
             if (beat.slippedPin() >= 0) {
                 toPlayer(ref, store, PIN_SLIP, 0.85F);
             }
-            Vector3d at = boxSpot(ref, store);
+            Vector3d at = boxAt != null ? boxAt : boxSpot(ref, store);
             if (at != null) {
                 ParticleUtil.spawnParticleEffect(SNAP_SPARKS, at, store);
             }
@@ -61,7 +68,12 @@ final class LockpickEffects {
 
     /** The lid lifts and the loot shows: heard and seen by everyone near the box. */
     static void lid(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
-        Vector3d at = boxSpot(ref, store);
+        lid(ref, store, null);
+    }
+
+    /** The same, at a box standing in the world when {@code boxAt} is given. */
+    static void lid(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nullable Vector3d boxAt) {
+        Vector3d at = boxAt != null ? boxAt : boxSpot(ref, store);
         if (at == null) {
             return;
         }

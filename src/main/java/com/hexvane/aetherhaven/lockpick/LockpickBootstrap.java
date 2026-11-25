@@ -2,6 +2,7 @@ package com.hexvane.aetherhaven.lockpick;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.command.AetherhavenTestCommand;
+import com.hexvane.aetherhaven.lockpick.found.FoundStrongboxBootstrap;
 import com.hexvane.aetherhaven.plugin.AetherhavenFeatures;
 import com.hexvane.aetherhaven.plugin.AetherhavenPluginIds;
 import com.hexvane.aetherhaven.plugin.GameTimeTickListener;
@@ -43,6 +44,7 @@ public final class LockpickBootstrap {
         );
         AetherhavenTestCommand.addFeatureCheck(new LockpickTestCommand());
         AetherhavenTestCommand.addFeatureCheck(new LockpickPageTestCommand());
+        FoundStrongboxBootstrap.register(core, host);
     }
 
     @Nullable
@@ -53,11 +55,12 @@ public final class LockpickBootstrap {
     /** This feature's game-time listener, or null when it needs none. */
     @Nullable
     public static GameTimeTickListener createGameTimeListener(@Nonnull AetherhavenPlugin core) {
-        return null;
+        return FoundStrongboxBootstrap.gameTimeListener();
     }
 
     /** Runs on every asset catalog reload: server start, /ah reload and a pack registering. Load this feature's JSON here. */
     public static void reloadCatalogs(@Nonnull ClassLoader loader) {
         LockpickCatalog.reload(loader);
+        FoundStrongboxBootstrap.reloadCatalogs(loader);
     }
 }

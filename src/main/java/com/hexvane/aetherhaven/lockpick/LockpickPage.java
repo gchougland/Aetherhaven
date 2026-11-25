@@ -3,6 +3,9 @@ package com.hexvane.aetherhaven.lockpick;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.construction.PlotMaterialDepositService;
 import com.hexvane.aetherhaven.inventory.InventoryMaterials;
+import com.hexvane.aetherhaven.lockpick.found.FoundStrongbox;
+import com.hexvane.aetherhaven.lockpick.found.FoundStrongboxRules;
+import com.hexvane.aetherhaven.lockpick.found.FoundStrongboxService;
 import com.hexvane.aetherhaven.plugin.AetherhavenFeatures;
 import com.hexvane.aetherhaven.plugin.AetherhavenPluginIds;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
@@ -33,6 +36,7 @@ import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.joml.Vector3d;
+import org.joml.Vector3i;
 
 /**
  * The lock of the strongbox in the hand of the player, played in beats: every press tries one pin at one height. Each
@@ -65,6 +69,8 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
     private record Flourish(int pin, @Nonnull LockPuzzle.Answer answer, boolean pickBroke, boolean opened) {}
 
     private final String tierId;
+    /** The strongbox standing in the world that this page picks in place, or null for the box in the hand. */
+    @Nullable private final Vector3i boxAt;
     private boolean appended;
     @Nullable private String status;
     /** What the box held, once it is open. */
@@ -82,8 +88,45 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
     private boolean revealing;
 
     public LockpickPage(@Nonnull PlayerRef player, @Nonnull String tierId) {
+        this(player, tierId, null);
+    }
+
+    /**
+     * The lock of a strongbox standing in the world at {@code boxAt}: the same puzzle, kept on the box itself so it
+     * survives a restart, with the loot popping out of the box instead of going into the pack.
+     */
+    public LockpickPage(@Nonnull PlayerRef player, @Nonnull String tierId, @Nullable Vector3i boxAt) {
         super(player, CustomPageLifetime.CanDismiss, Data.CODEC);
         this.tierId = tierId;
+        this.boxAt = boxAt == null ? null : new Vector3i(boxAt);
+    }
+
+    /** The found box this page works, while it still stands locked; null for a held box or a box that is gone. */
+    @Nullable
+    private FoundStrongbox liveBox(@Nonnull Store<EntityStore> store) {
+        if (boxAt == null) {
+            return null;
+        }
+        FoundStrongbox box = FoundStrongboxService.boxAt(store.getExternalData().getWorld(), boxAt.x, boxAt.y, boxAt.z);
+        return box == null || box.opened || !tierId.equals(box.tier) ? null : box;
+    }
+
+    /** The lock being worked: the box's own for a found box, the player's for the tier in the hand. */
+    @Nullable
+    private LockPuzzle lockOf(@Nonnull Store<EntityStore> store, @Nonnull UUID player, @Nonnull StrongboxTier tier, int level) {
+        if (boxAt == null) {
+            return LockpickSessions.lockFor(player, tier, level);
+        }
+        FoundStrongbox box = liveBox(store);
+        return box == null ? null : FoundStrongboxService.lock(store.getExternalData().getWorld(), box, level);
+    }
+
+    @Override
+    public void onDismiss(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        if (boxAt != null) {
+            FoundStrongboxService.endPicking(store.getExternalData().getWorld(), boxAt.x, boxAt.y, boxAt.z, playerRef.getUuid());
+        }
+        super.onDismiss(ref, store);
     }
 
     @Override
@@ -105,7 +148,7 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         List<StrongboxTier.Drop> drops = loot;
         LockPuzzle open = finished;
         boolean done = drops != null && open != null;
-        if (!done && InventoryMaterials.count(pack, tier.itemId()) < 1) {
+        if (!done && (boxAt == null ? InventoryMaterials.count(pack, tier.itemId()) < 1 : liveBox(store) == null)) {
             close();
             return false;
         }
@@ -113,8 +156,13 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         LockpickSkill skill = catalog.skill();
         int experience = Math.max(knownExperience, LockpickService.experience(ref, store, player));
         int level = skill.level(experience);
-        LockPuzzle puzzle = done ? open : LockpickSessions.lockFor(player, tier, level);
-        int picks = InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM);
+        LockPuzzle puzzle = done ? open : lockOf(store, player, tier, level);
+        if (puzzle == null) {
+            close();
+            return false;
+        }
+        int finePicks = InventoryMaterials.count(pack, LockpickSpend.FINE_ITEM);
+        int picks = LockpickSpend.usable(InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM), finePicks);
         Flourish beat = flourish;
         flourish = null;
         boolean showLoot = done && revealed;
@@ -135,8 +183,8 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         b.set("#BoxIcon.ItemId", tier.itemId());
         b.set("#BoxName.Text", tier.name());
         b.set("#BoxTier.Text", puzzle.pins() + " PINS, HEIGHTS 1 TO " + puzzle.heights());
-        b.set("#PickIcon.ItemId", LockpickCatalog.LOCKPICK_ITEM);
-        b.set("#PickCount.Text", picks == 1 ? "1 lockpick" : picks + " lockpicks");
+        b.set("#PickIcon.ItemId", finePicks > 0 ? LockpickSpend.FINE_ITEM : LockpickCatalog.LOCKPICK_ITEM);
+        b.set("#PickCount.Text", (picks == 1 ? "1 lockpick" : picks + " lockpicks") + (finePicks > 0 ? ", " + finePicks + " fine" : ""));
         b.set("#PickBroken.Text", puzzle.brokenPicks() == 0 ? "None broken on this lock"
             : puzzle.brokenPicks() + " broken on this lock");
         b.clear("#BrokenTally");
@@ -232,7 +280,7 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
             b.append("#FlashFx", FX_FLASH);
         }
         b.set("#Status.Text", status != null ? status
-            : picks < 1 ? "You have no lockpicks. Craft five from 5 iron bars at the Town Planning Desk, or buy them from the Merchant."
+            : picks < 1 ? "You have no lockpicks. Craft three from an iron bar and linen scraps at the Town Planning Desk, or buy them from the Merchant."
             : puzzle.beats() > 0 ? "You pick up where you left off. The lock remembers every try."
             : "Every pin hides one height. Find them all to open the box.");
         b.set("#LootTitle.Text", showLoot && cleanOpen ? "INSIDE THE BOX, WITH A CLEAN OPEN BONUS"
@@ -292,8 +340,21 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         String[] parts = key == null ? new String[0] : key.split(":");
         if (tier == null || pack == null || playerEntity == null || parts.length != 2
             || !AetherhavenFeatures.isLoaded(AetherhavenPluginIds.LOCKPICKING)
-            || InventoryMaterials.count(pack, tier.itemId()) < 1) {
+            || (boxAt == null && InventoryMaterials.count(pack, tier.itemId()) < 1)) {
             return;
+        }
+        World world = store.getExternalData().getWorld();
+        FoundStrongbox box = liveBox(store);
+        if (boxAt != null) {
+            if (box == null) {
+                status = "This strongbox is already open.";
+                return;
+            }
+            // Asked again on every press: it renews this player's hold on the box and refuses anyone else.
+            if (FoundStrongboxService.beginPicking(world, box, playerRef.getUuid()) != FoundStrongboxRules.Refusal.NONE) {
+                status = "Someone else is working this lock.";
+                return;
+            }
         }
         int pin;
         int height;
@@ -303,24 +364,48 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         } catch (NumberFormatException ex) {
             return;
         }
-        if (InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM) < 1) {
+        if (LockpickSpend.usable(InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM),
+                InventoryMaterials.count(pack, LockpickSpend.FINE_ITEM)) < 1) {
             status = "You have no lockpicks left. The box keeps its lock until you come back with more.";
             return;
         }
         UUID player = playerRef.getUuid();
         LockpickSkill skill = catalog.skill();
         int level = skill.level(LockpickService.experience(ref, store, player));
-        LockPuzzle puzzle = LockpickSessions.lockFor(player, tier, level);
+        LockPuzzle puzzle = lockOf(store, player, tier, level);
+        if (puzzle == null) {
+            return;
+        }
         LockPuzzle.Beat beat = puzzle.probe(pin, height);
         if (beat.answer() == LockPuzzle.Answer.IGNORED) {
             return;
         }
+        if (box != null) {
+            // On disk before anything is shown, so a restart keeps every pin this press set.
+            FoundStrongboxService.recordPress(world, box, pin, height);
+        }
         // How the press looks and sounds; the rules above and below are untouched by it.
         pickPin = pin;
         flourish = new Flourish(pin, beat.answer(), beat.pickBroke(), beat.opened());
-        LockpickEffects.beat(ref, store, beat);
+        LockpickEffects.beat(ref, store, beat, box == null ? null : FoundStrongboxService.centre(box));
+        boolean fineBroke = false;
         if (beat.pickBroke()) {
-            pack.removeItemStack(new ItemStack(LockpickCatalog.LOCKPICK_ITEM, 1));
+            // A Fine pick that breaks is still good as a plain one: swap it before the slip is shown.
+            LockpickSpend.Change spend = LockpickSpend.onBreak(
+                InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM), InventoryMaterials.count(pack, LockpickSpend.FINE_ITEM));
+            fineBroke = spend.fineTaken() > 0;
+            if (spend.fineTaken() > 0) {
+                pack.removeItemStack(new ItemStack(LockpickSpend.FINE_ITEM, spend.fineTaken()));
+            }
+            if (spend.plainTaken() > 0) {
+                pack.removeItemStack(new ItemStack(LockpickCatalog.LOCKPICK_ITEM, spend.plainTaken()));
+            }
+            if (spend.plainGiven() > 0) {
+                ItemStack plain = new ItemStack(LockpickCatalog.LOCKPICK_ITEM, spend.plainGiven());
+                if (!pack.addItemStack(plain).succeeded()) {
+                    playerEntity.giveItem(plain, ref, store);
+                }
+            }
         }
         String heard = switch (beat.answer()) {
             case SET -> "Pin " + (pin + 1) + " clicks into place.";
@@ -332,12 +417,20 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
             heard += beat.slippedPin() >= 0
                 ? " The lockpick snapped and pin " + (beat.slippedPin() + 1) + " slipped loose."
                 : " The lockpick snapped.";
-            if (InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM) < 1) {
+            if (fineBroke) {
+                heard += " Your fine pick is still good as a plain one.";
+            }
+            if (LockpickSpend.usable(InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM),
+                    InventoryMaterials.count(pack, LockpickSpend.FINE_ITEM)) < 1) {
                 heard += " That was your last one.";
             }
         }
         status = heard;
         if (!beat.opened()) {
+            return;
+        }
+        if (box != null) {
+            openInPlace(ref, store, world, box, tier, puzzle, level, skill);
             return;
         }
         if (!pack.removeItemStack(new ItemStack(tier.itemId(), 1)).succeeded()) {
@@ -377,6 +470,33 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         scheduleReveal(store.getExternalData().getWorld());
     }
 
+    /** The lock of a box in the world gave: the lid lifts and the loot pops out of the box toward the picker. */
+    private void openInPlace(
+        Ref<EntityStore> ref, Store<EntityStore> store, World world, FoundStrongbox box, StrongboxTier tier, LockPuzzle puzzle,
+        int level, LockpickSkill skill
+    ) {
+        boolean clean = puzzle.clean();
+        TransformComponent transform = store.getComponent(ref, TransformComponent.getComponentType());
+        List<StrongboxTier.Drop> drops = FoundStrongboxService.open(
+            world, box, clean, transform == null ? null : new Vector3d(transform.getPosition()), new Random());
+        if (drops.isEmpty()) {
+            status = "This strongbox is already open.";
+            flourish = null;
+            return;
+        }
+        UUID player = playerRef.getUuid();
+        int total = LockpickService.recordOpened(ref, store, player, tier, clean);
+        knownExperience = total;
+        finished = puzzle;
+        loot = drops;
+        cleanOpen = clean;
+        int gained = tier.experience() + (clean ? tier.cleanExperience() : 0);
+        status = (clean ? "A clean open! Not one lockpick broke." : "The lock springs open.")
+            + " The loot spills out of the box. You gain " + gained + " lockpicking experience."
+            + (skill.level(total) > level ? " You reached level " + skill.level(total) + "." : "");
+        scheduleReveal(world);
+    }
+
     /** After the shackle has sprung: the lid sounds, the burst shows in the world, and the page reveals the loot. */
     private void scheduleReveal(@Nonnull World world) {
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
@@ -391,7 +511,7 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
                 return;
             }
             Store<EntityStore> store = ref.getStore();
-            LockpickEffects.lid(ref, store);
+            LockpickEffects.lid(ref, store, boxAt == null ? null : new Vector3d(boxAt.x + 0.5, boxAt.y + 0.6, boxAt.z + 0.5));
             revealed = true;
             revealing = true;
             Player player = store.getComponent(ref, Player.getComponentType());

@@ -7,4 +7,6 @@ items.Aetherhaven_Strongbox_Gilded.name=Gilded Strongbox
 items.Aetherhaven_Strongbox_Gilded.description=A rich locked box with five pins. Hold it and use it to pick the lock with a lockpick.
 items.Aetherhaven_Lockpick.name=Lockpick
 items.Aetherhaven_Lockpick.description=A thin pick for strongbox locks. It breaks when the tension in a lock gets too high.
-shop.title=Strongboxes and Lockpicks
+shop.title=Lockpicks
+items.Aetherhaven_Lockpick_Fine.name=Fine Lockpick
+items.Aetherhaven_Lockpick_Fine.description=A cobalt pick wrapped in leather. When it breaks it is still good as a plain lockpick, so it lasts two breaks.

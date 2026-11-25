@@ -8,8 +8,8 @@ import java.util.*;
 final class HuntSpoils {
     private HuntSpoils() {}
     static Map<String,Integer> roll(HuntFamily family) {
-        if(family.nativeDropList()==null)return family.drops();
-        return materials(ItemModule.get().getRandomItemDrops(family.nativeDropList()));
+        if(family.nativeDropList()==null)return com.hexvane.aetherhaven.lockpick.found.FoundStrongboxSources.withHuntBounty(family.id(),family.drops());
+        return com.hexvane.aetherhaven.lockpick.found.FoundStrongboxSources.withHuntBounty(family.id(),materials(ItemModule.get().getRandomItemDrops(family.nativeDropList())));
     }
     static boolean equipment(String id) {
         return id.startsWith("Weapon_")||id.startsWith("Armor_")||id.startsWith("Tool_");

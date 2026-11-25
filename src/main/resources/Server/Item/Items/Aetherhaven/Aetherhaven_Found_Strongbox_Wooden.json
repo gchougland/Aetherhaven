@@ -1,0 +1,157 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_found_strongbox.items.Aetherhaven_Found_Strongbox_Wooden.name",
+    "Description": "aetherhaven_found_strongbox.items.Aetherhaven_Found_Strongbox_Wooden.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Strongbox_Wooden.png",
+  "PlayerAnimationsId": "Block",
+  "MaxStack": 16,
+  "Quality": "Uncommon",
+  "Categories": [
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Camp.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Weight": 1,
+        "Texture": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Camp_Wooden.png"
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Aetherhaven_Found_Strongbox",
+    "InteractionHitboxType": "Aetherhaven_Found_Strongbox",
+    "VariantRotation": "NESW",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "ItemId": "Aetherhaven_Strongbox_Wooden",
+        "Quantity": 1
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "ParticleColor": "#5b3a26",
+    "TextureComputedColor": "#5b3a26",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenFoundStrongboxPick"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_found_strongbox.hint.pick",
+    "State": {
+      "Definitions": {
+        "Open": {
+          "CustomModel": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Camp_Open.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Weight": 1,
+              "Texture": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Camp_Wooden.png"
+            }
+          ],
+          "CustomModelAnimation": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Lid_Open.blockyanim",
+          "InteractionHint": "aetherhaven_found_strongbox.hint.open",
+          "Gathering": {
+            "Breaking": {
+              "GatherType": "Woods",
+              "ItemId": "Wood_Darkwood_Planks",
+              "Quantity": 2
+            }
+          }
+        },
+        "Washed": {
+          "CustomModel": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Washed.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Weight": 1,
+              "Texture": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Washed_Wooden.png"
+            }
+          ]
+        },
+        "Washed_Open": {
+          "CustomModel": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Washed_Open.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Weight": 1,
+              "Texture": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Washed_Wooden.png"
+            }
+          ],
+          "CustomModelAnimation": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Lid_Open.blockyanim",
+          "InteractionHint": "aetherhaven_found_strongbox.hint.open",
+          "Gathering": {
+            "Breaking": {
+              "GatherType": "Woods",
+              "ItemId": "Wood_Darkwood_Planks",
+              "Quantity": 2
+            }
+          }
+        },
+        "War": {
+          "CustomModel": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_War.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Weight": 1,
+              "Texture": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_War_Wooden.png"
+            }
+          ]
+        },
+        "War_Open": {
+          "CustomModel": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_War_Open.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Weight": 1,
+              "Texture": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_War_Wooden.png"
+            }
+          ],
+          "CustomModelAnimation": "Blocks/Aetherhaven/Strongbox/Found/Found_Strongbox_Lid_Open.blockyanim",
+          "InteractionHint": "aetherhaven_found_strongbox.hint.open",
+          "Gathering": {
+            "Breaking": {
+              "GatherType": "Woods",
+              "ItemId": "Wood_Darkwood_Planks",
+              "Quantity": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "IconProperties": {
+    "Scale": 0.55,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -15
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Strongbox"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

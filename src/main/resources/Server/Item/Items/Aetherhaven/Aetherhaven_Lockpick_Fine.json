@@ -1,0 +1,61 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_lockpick.items.Aetherhaven_Lockpick_Fine.name",
+    "Description": "aetherhaven_lockpick.items.Aetherhaven_Lockpick_Fine.description"
+  },
+  "Model": "Items/Aetherhaven/Lockpick/Lockpick_Fine.blockymodel",
+  "Texture": "Items/Aetherhaven/Lockpick/Lockpick_Fine.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Lockpick_Fine.png",
+  "PlayerAnimationsId": "Item",
+  "MaxStack": 100,
+  "Quality": "Uncommon",
+  "Categories": [
+    "Items.Utility",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "Recipe": {
+    "KnowledgeRequired": true,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Cobalt",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Leather_Medium",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Tools"
+        ]
+      }
+    ],
+    "OutputQuantity": 2
+  },
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -15
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Lockpick"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Items_Ingots"
+}

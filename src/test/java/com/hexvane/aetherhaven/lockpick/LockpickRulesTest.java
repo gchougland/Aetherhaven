@@ -232,15 +232,19 @@ class LockpickRulesTest {
         }
         JsonObject pick = JsonParser.parseString(Files.readString(ITEMS.resolve(LockpickCatalog.LOCKPICK_ITEM + ".json"))).getAsJsonObject();
         JsonObject recipe = pick.getAsJsonObject("Recipe");
-        assertEquals(5, recipe.get("OutputQuantity").getAsInt());
+        // The owner's ruling of 2026-11-25: one iron bar and one linen scraps make three picks.
+        assertEquals(3, recipe.get("OutputQuantity").getAsInt());
         JsonObject input = recipe.getAsJsonArray("Input").get(0).getAsJsonObject();
         assertEquals("Ingredient_Bar_Iron", input.get("ItemId").getAsString());
-        assertEquals(5, input.get("Quantity").getAsInt());
+        assertEquals(1, input.get("Quantity").getAsInt());
+        JsonObject wrap = recipe.getAsJsonArray("Input").get(1).getAsJsonObject();
+        assertEquals("Ingredient_Fabric_Scrap_Linen", wrap.get("ItemId").getAsString());
+        assertEquals(1, wrap.get("Quantity").getAsInt());
         assertEquals("Aetherhaven_TownPlanningDesk", recipe.getAsJsonArray("BenchRequirement").get(0).getAsJsonObject().get("Id").getAsString());
     }
 
     @Test
-    void theMerchantSellsBoxesAndPicksForGoldInFives() throws IOException {
+    void theMerchantSellsOnlyPicksForGoldInFives() throws IOException {
         JsonObject shop = JsonParser.parseString(Files.readString(
             RES.resolve("Server/BarterShops/" + LockpickCatalog.SHOP_ID + ".json"))).getAsJsonObject();
         java.util.Map<String, Integer> prices = new java.util.LinkedHashMap<>();
@@ -251,9 +255,8 @@ class LockpickRulesTest {
             assertEquals(0, input.get("Quantity").getAsInt() % 5);
             prices.put(trade.getAsJsonObject("Output").get("ItemId").getAsString(), input.get("Quantity").getAsInt());
         }
-        assertEquals(java.util.Map.of(
-            "Aetherhaven_Strongbox_Wooden", 25, "Aetherhaven_Strongbox_Iron", 60,
-            "Aetherhaven_Strongbox_Gilded", 150, "Aetherhaven_Lockpick", 5), prices);
+        // The owner's ruling of 2026-11-25: boxes are found in the world, no longer bought.
+        assertEquals(java.util.Map.of("Aetherhaven_Lockpick", 5), prices);
         String dialogue = Files.readString(RES.resolve("Server/Aetherhaven/Dialogue/aetherhaven_merchant.json"));
         assertTrue(dialogue.contains("\"shop\": \"" + LockpickCatalog.SHOP_ID + "\""));
         String lang = Files.readString(RES.resolve("Server/Languages/en-US/aetherhaven_dialogue_merchant.lang"));

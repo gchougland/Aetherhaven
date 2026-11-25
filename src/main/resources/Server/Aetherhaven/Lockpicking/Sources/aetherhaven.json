@@ -1,0 +1,42 @@
+{
+  "sources": {
+    "raid": {
+      "look": "war",
+      "reserveMinutes": 5,
+      "reserveRadius": 48,
+      "rules": [
+        { "keys": ["E", "D", "C"], "chance": 1.0, "tiers": { "wooden": 100 } },
+        { "keys": ["B", "A"], "chance": 1.0, "tiers": { "wooden": 30, "iron": 70 } },
+        { "keys": ["S", "SS", "SSS"], "chance": 1.0, "tiers": { "iron": 40, "gilded": 60 } }
+      ],
+      "entries": {
+        "feastmasters_horde": { "fixed": ["gilded", "iron"], "bossRole": "Goblin_Feastmaster" }
+      }
+    },
+    "washed": {
+      "look": "washed",
+      "rules": [
+        { "keys": ["*"], "chance": 0.35, "tiers": { "wooden": 80, "iron": 18, "gilded": 2 } }
+      ]
+    },
+    "rescue": {
+      "look": "camp",
+      "rules": [
+        { "keys": ["*"], "chance": 0.6, "tiers": { "wooden": 60, "iron": 35, "gilded": 5 } }
+      ]
+    },
+    "lootChest": {
+      "rules": [
+        { "keys": ["1"], "chance": 0.06, "tiers": { "wooden": 100 } },
+        { "keys": ["2"], "chance": 0.07, "tiers": { "wooden": 60, "iron": 40 } },
+        { "keys": ["3+"], "chance": 0.08, "tiers": { "iron": 70, "gilded": 30 } }
+      ]
+    },
+    "hunt": {
+      "rules": [
+        { "keys": ["voidspawn"], "chance": 0.15, "tiers": { "gilded": 100 } },
+        { "keys": ["cinder", "incandescent", "outlander", "void"], "chance": 0.25, "tiers": { "iron": 100 } }
+      ]
+    }
+  }
+}

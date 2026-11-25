@@ -115,6 +115,14 @@
       "dialogueNodeId": "rep_reward_50"
     },
     {
+      "rewardId": "rep_monster_hunter_50_lockpick",
+      "minReputation": 50,
+      "itemId": "",
+      "itemCount": 0,
+      "dialogueNodeId": "rep_reward_50_lockpick",
+      "learnRecipeItemId": "Aetherhaven_Lockpick_Fine"
+    },
+    {
       "rewardId": "rep_monster_hunter_75",
       "minReputation": 75,
       "itemId": "Aetherhaven_Hunt_Warding_Sigil",

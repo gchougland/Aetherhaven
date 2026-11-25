@@ -88,8 +88,11 @@ class HuntAssetsTest {
     }
     @Test void rewardsHaveOriginalModelsTexturesAndIcons()throws Exception {
         var resident=read(SERVER.resolve("Aetherhaven/Villagers/Aetherhaven_Monster_Hunter.json"));
-        assertEquals(3,resident.getAsJsonArray("reputationMilestones").size());
-        for(var reward:resident.getAsJsonArray("reputationMilestones")) {
+        // The arena rewards; a milestone that teaches a recipe (the Fine Lockpick at 50) gives no item.
+        var arena=new java.util.ArrayList<com.google.gson.JsonElement>();
+        for(var reward:resident.getAsJsonArray("reputationMilestones"))if(!reward.getAsJsonObject().get("itemId").getAsString().isBlank())arena.add(reward);
+        assertEquals(3,arena.size());
+        for(var reward:arena) {
             String id=reward.getAsJsonObject().get("itemId").getAsString();
             var item=read(SERVER.resolve("Item/Items/Aetherhaven/"+id+".json"));
             assertTrue(Files.isRegularFile(RES.resolve("Common").resolve(item.get("Icon").getAsString())));
