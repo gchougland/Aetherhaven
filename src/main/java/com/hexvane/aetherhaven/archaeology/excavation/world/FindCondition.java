@@ -48,7 +48,8 @@ public final class FindCondition {
         if (ItemStack.isEmpty(stack)) {
             return null;
         }
-        return stack.getFromMetadataOrNull(META_KEY, Codec.INTEGER);
+        Integer condition = stack.getFromMetadataOrNull(META_KEY, Codec.INTEGER);
+        return condition != null ? condition : stack.getFromMetadataOrNull(LEGACY_META_KEY, Codec.INTEGER);
     }
 
     /**
