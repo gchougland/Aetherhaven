@@ -14,6 +14,9 @@
 @ButtonBg = PatchStyle(TexturePath: "BoardsButton.png", Border: 8);
 @ButtonHoverBg = PatchStyle(TexturePath: "BoardsButtonHover.png", Border: 8);
 @ButtonOffBg = PatchStyle(TexturePath: "BoardsButtonOff.png", Border: 8);
+@PaperOff = PatchStyle(TexturePath: "BoardsPaperOff.png", Border: 10);
+@StepLess = PatchStyle(TexturePath: "BoardsStepLess.png");
+@StepMore = PatchStyle(TexturePath: "BoardsStepMore.png");
 
 @Ink = #3a2418;
 @InkSoft = #6b5444;
@@ -30,9 +33,14 @@
 
 // A plank button: maroon, lighter when hovered, faded brown when it cannot be pressed.
 @ButtonStyle = (Default: (Background: @ButtonBg), Hovered: (Background: @ButtonHoverBg), Pressed: (Background: @ButtonOffBg), Disabled: (Background: @ButtonOffBg));
-// A quieter button for the second choice: paper, hovered yellow.
-@QuietStyle = (Default: (Background: @Paper), Hovered: (Background: @PaperYellow), Pressed: (Background: @PaperBlue), Disabled: (Background: @PaperBlue));
+// A quieter button for the second choice: paper, hovered yellow, washed grey when it cannot be pressed.
+// Disabled never means chosen: a chosen choice stays pressable and shows @Chosen and a maroon bar instead.
+@QuietStyle = (Default: (Background: @Paper), Hovered: (Background: @PaperYellow), Pressed: (Background: @PaperBlue), Disabled: (Background: @PaperOff));
 @QuietLabel = LabelStyle(FontSize: 13, RenderBold: true, TextColor: #3a2418, HorizontalAlignment: Center, VerticalAlignment: Center);
+// The label of a quiet button that cannot be pressed: the same words, faded.
+@QuietLabelOff = LabelStyle(FontSize: 13, RenderBold: true, TextColor: #8a8076, HorizontalAlignment: Center, VerticalAlignment: Center);
+// Laid inside a quiet button behind its words to mark the chosen one.
+@Chosen = PatchStyle(TexturePath: "BoardsPaperYellow.png", Border: 10);
 
 // A thin maroon rule across a note.
 @Rule = Group { Anchor: (Height: 1, Top: 5, Bottom: 5); Background: #7a2430(0.45); };

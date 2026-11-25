@@ -1,13 +1,18 @@
 $C = "../Common.ui";
 $B = "BoardsTheme.ui";
-// A small paper button for the size and price steps.
+// A small paper button for the size and price steps, marked with chevrons instead of a minus or plus sign.
 @Step = Button { Anchor: (Width: 40, Height: 34); Style: $B.@QuietStyle; };
-@StepLabel = LabelStyle(FontSize: 18, RenderBold: true, TextColor: #3a2418, HorizontalAlignment: Center, VerticalAlignment: Center);
+@Less = Group { Anchor: (Width: 12, Height: 12); Background: $B.@StepLess; HitTestVisible: false; };
+@More = Group { Anchor: (Width: 12, Height: 12); Background: $B.@StepMore; HitTestVisible: false; };
+@Marks = Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false; };
 @RowLabel = LabelStyle(FontSize: 13, RenderBold: true, TextColor: #3a2418, VerticalAlignment: Center);
 @Value = LabelStyle(FontSize: 16, RenderBold: true, TextColor: #7a2430, HorizontalAlignment: Center, VerticalAlignment: Center);
+// A quiet button's words, in ink and in a faded twin shown while it cannot be pressed.
+@Words = Label { HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); };
+@WordsOff = Label { HitTestVisible: false; Visible: false; Style: (...$B.@QuietLabelOff, HorizontalAlignment: Start); };
 $C.@PageOverlay { LayoutMode: Middle;
  $C.@DecoratedContainer #LotsWindow { Anchor: (Width: 940, Height: 704);
-  #Title { Label { Text: "LOT SIGN"; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
+  #Title { Label #LotsTitle { Text: ""; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
   #Content { LayoutMode: Top; Padding: (Full: 18);
    // The sign itself: a plank with the lot's state painted on it and a price tag pinned beside it.
    Group { LayoutMode: Left; Anchor: (Height: 118, Bottom: 10); Background: $B.@Plank; Padding: (Left: 18, Right: 18, Top: 16, Bottom: 16);
@@ -37,78 +42,95 @@ $C.@PageOverlay { LayoutMode: Middle;
     Label #HolderLine { FlexWeight: 1; Style: (...$B.@InkLabel, FontSize: 14, VerticalAlignment: Center); }
    }
    // For a town manager: set the lot up.
-   Group #ManagePanel { LayoutMode: Top; Anchor: (Height: 360, Bottom: 10); Background: $B.@Paper; Padding: (Left: 20, Right: 20, Top: 16, Bottom: 16);
-    Label #ManageTitle { Text: "SET UP THIS LOT"; Anchor: (Height: 18, Bottom: 6); Style: $B.@NoteHead; }
+   Group #ManagePanel { LayoutMode: Top; Anchor: (Height: 316, Bottom: 10); Background: $B.@Paper; Padding: (Left: 20, Right: 20, Top: 16, Bottom: 16);
+    Label #ManageTitle { Text: ""; Anchor: (Height: 18, Bottom: 6); Style: $B.@NoteHead; }
     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 6);
-     ItemIcon #SizeIcon { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); ItemId: "Wood_Darkwood_Planks"; }
-     Label { Text: "Width"; Anchor: (Width: 80); Style: @RowLabel; }
-     @Step #WidthDown { Label { Text: "-"; Anchor: (Full: 0); HitTestVisible: false; Style: @StepLabel; } }
+     ItemIcon #SizeIcon { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); ItemId: "Wood_Softwood_Fence"; }
+     Label #WidthLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
+     @Step #WidthDown { @Marks { @Less {} } }
      Label #WidthValue { Anchor: (Width: 56); Style: @Value; }
-     @Step #WidthUp { Anchor: (Width: 40, Height: 34, Right: 40); Label { Text: "+"; Anchor: (Full: 0); HitTestVisible: false; Style: @StepLabel; } }
-     Label { Text: "Depth"; Anchor: (Width: 80); Style: @RowLabel; }
-     @Step #DepthDown { Label { Text: "-"; Anchor: (Full: 0); HitTestVisible: false; Style: @StepLabel; } }
+     @Step #WidthUp { Anchor: (Width: 40, Height: 34, Right: 40); @Marks { @More {} } }
+     Label #DepthLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
+     @Step #DepthDown { @Marks { @Less {} } }
      Label #DepthValue { Anchor: (Width: 56); Style: @Value; }
-     @Step #DepthUp { Label { Text: "+"; Anchor: (Full: 0); HitTestVisible: false; Style: @StepLabel; } }
+     @Step #DepthUp { @Marks { @More {} } }
     }
     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 8);
-     ItemIcon #HeightIcon { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); ItemId: "Ingredient_Stick"; }
-     Label { Text: "Up"; Anchor: (Width: 80); Style: @RowLabel; }
-     @Step #AboveDown { Label { Text: "-"; Anchor: (Full: 0); HitTestVisible: false; Style: @StepLabel; } }
+     ItemIcon #HeightIcon { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); ItemId: "Furniture_Village_Ladder"; }
+     Label #UpLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
+     @Step #AboveDown { @Marks { @Less {} } }
      Label #AboveValue { Anchor: (Width: 56); Style: @Value; }
-     @Step #AboveUp { Anchor: (Width: 40, Height: 34, Right: 40); Label { Text: "+"; Anchor: (Full: 0); HitTestVisible: false; Style: @StepLabel; } }
-     Label { Text: "Down"; Anchor: (Width: 80); Style: @RowLabel; }
-     @Step #BelowDown { Label { Text: "-"; Anchor: (Full: 0); HitTestVisible: false; Style: @StepLabel; } }
+     @Step #AboveUp { Anchor: (Width: 40, Height: 34, Right: 40); @Marks { @More {} } }
+     Label #DownLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
+     @Step #BelowDown { @Marks { @Less {} } }
      Label #BelowValue { Anchor: (Width: 56); Style: @Value; }
-     @Step #BelowUp { Label { Text: "+"; Anchor: (Full: 0); HitTestVisible: false; Style: @StepLabel; } }
+     @Step #BelowUp { @Marks { @More {} } }
     }
     $B.@Rule {}
     Group { LayoutMode: Left; Anchor: (Height: 50, Bottom: 8);
      Button #OfferPrivate { Anchor: (Width: 176, Right: 10); Style: $B.@QuietStyle;
+      Group #PrivateChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
        ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Furniture_Village_Door"; HitTestVisible: false; }
-       Label { Text: "Keep private"; HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); }
+       @Words #OfferPrivateText { Text: ""; }
+       @WordsOff #OfferPrivateTextOff { Text: ""; }
       }
       Group #PrivateMark { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 4); Background: #7a2430; Visible: false; HitTestVisible: false; }
      }
      Button #OfferSale { Anchor: (Width: 176, Right: 10); Style: $B.@QuietStyle;
+      Group #SaleChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
        ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Aetherhaven_Gold_Coin"; HitTestVisible: false; }
-       Label { Text: "For sale"; HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); }
+       @Words #OfferSaleText { Text: ""; }
+       @WordsOff #OfferSaleTextOff { Text: ""; }
       }
       Group #SaleMark { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 4); Background: #7a2430; Visible: false; HitTestVisible: false; }
      }
      Button #OfferRent { Anchor: (Width: 176, Right: 10); Style: $B.@QuietStyle;
+      Group #RentChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
        ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Aetherhaven_Calendar"; HitTestVisible: false; }
-       Label { Text: "For rent"; HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); }
+       @Words #OfferRentText { Text: ""; }
+       @WordsOff #OfferRentTextOff { Text: ""; }
       }
       Group #RentMark { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 4); Background: #7a2430; Visible: false; HitTestVisible: false; }
      }
      Button #Turn { FlexWeight: 1; Style: $B.@QuietStyle;
-      Label { Text: "Turn the lot"; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       ItemIcon { Anchor: (Width: 26, Height: 26, Right: 8); ItemId: "Aetherhaven_Lot_Sign"; HitTestVisible: false; }
+       @Words #TurnText { Text: ""; }
+       @WordsOff #TurnTextOff { Text: ""; }
+      }
      }
     }
     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 12);
      ItemIcon #AskCoin { Anchor: (Width: 30, Height: 30, Right: 10, Top: 5); ItemId: "Aetherhaven_Gold_Coin"; }
-     Label #AskLabel { Text: "Price"; Anchor: (Width: 130); Style: @RowLabel; }
-     @Step #PriceDownBig { Anchor: (Width: 56, Height: 34, Right: 6); Label { Text: "-50"; Anchor: (Full: 0); HitTestVisible: false; Style: (...@StepLabel, FontSize: 14); } }
-     @Step #PriceDown { Anchor: (Width: 50, Height: 34); Label { Text: "-5"; Anchor: (Full: 0); HitTestVisible: false; Style: (...@StepLabel, FontSize: 14); } }
-     Label #PriceValue { Anchor: (Width: 100); Style: @Value; }
-     @Step #PriceUp { Anchor: (Width: 50, Height: 34, Right: 6); Label { Text: "+5"; Anchor: (Full: 0); HitTestVisible: false; Style: (...@StepLabel, FontSize: 14); } }
-     @Step #PriceUpBig { Anchor: (Width: 56, Height: 34); Label { Text: "+50"; Anchor: (Full: 0); HitTestVisible: false; Style: (...@StepLabel, FontSize: 14); } }
+     Label #AskLabel { Text: ""; Anchor: (Width: 130); Style: @RowLabel; }
+     @Step #PriceDownBig { Anchor: (Width: 48, Height: 34, Right: 6); @Marks { @Less {} @Less { Anchor: (Width: 12, Height: 12, Left: -3); } } }
+     @Step #PriceDown { Anchor: (Width: 40, Height: 34); @Marks { @Less {} } }
+     Label #PriceValue { Anchor: (Width: 90); Style: @Value; }
+     @Step #PriceUp { Anchor: (Width: 40, Height: 34, Right: 6); @Marks { @More {} } }
+     @Step #PriceUpBig { Anchor: (Width: 48, Height: 34); @Marks { @More {} @More { Anchor: (Width: 12, Height: 12, Left: -3); } } }
+     Label #PriceStep { Text: ""; FlexWeight: 1; Anchor: (Left: 14); Style: (...$B.@InkSoftLabel, VerticalAlignment: Center); }
     }
     Group { LayoutMode: Left; Anchor: (Height: 44);
      Button #Save { Anchor: (Width: 260, Right: 12); Style: $B.@ButtonStyle;
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
        ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Aetherhaven_Lot_Sign"; HitTestVisible: false; }
-       Label { Text: "Save lot"; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
+       Label #SaveText { Text: ""; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
       }
      }
      Button #Evict { Anchor: (Width: 220, Right: 12); Style: $B.@QuietStyle;
-      Label { Text: "Evict the holder"; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       @Words #EvictText { Text: ""; }
+       @WordsOff #EvictTextOff { Text: ""; }
+      }
      }
      Button #Remove { FlexWeight: 1; Style: $B.@QuietStyle;
-      Label { Text: "Remove lot"; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       @Words #RemoveText { Text: ""; }
+       @WordsOff #RemoveTextOff { Text: ""; }
+      }
      }
     }
    }
@@ -117,37 +139,37 @@ $C.@PageOverlay { LayoutMode: Middle;
     Label #OfferTitle { Anchor: (Height: 30); Style: (...$B.@NoteTitle, FontSize: 20); }
     Label #OfferText { Anchor: (Height: 78, Bottom: 4); Style: (...$B.@InkLabel, FontSize: 14); }
     $B.@Rule {}
-    Label { Text: "Whoever holds this lot may"; Anchor: (Height: 18, Bottom: 4); Style: $B.@NoteHead; }
+    Label #PermHead { Text: ""; Anchor: (Height: 18, Bottom: 4); Style: $B.@NoteHead; }
     Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 2);
      Group { Anchor: (Width: 34, Height: 34, Right: 12); Background: $B.@Slot;
       ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Tool_Pickaxe_Iron"; }
      }
-     Label { Text: "Break blocks inside the lot"; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+     Label #PermBreak { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
     }
     Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 2);
      Group { Anchor: (Width: 34, Height: 34, Right: 12); Background: $B.@Slot;
       ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Wood_Darkwood_Planks"; }
      }
-     Label { Text: "Place blocks inside the lot"; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+     Label #PermPlace { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
     }
     Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 8);
      Group { Anchor: (Width: 34, Height: 34, Right: 12); Background: $B.@Slot;
       ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Furniture_Village_Chest_Small"; }
      }
-     Label { Text: "Use doors, chests and benches inside it, and nowhere else in town"; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+     Label #PermUse { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
     }
     Group { FlexWeight: 1; }
     Group { LayoutMode: Left; Anchor: (Height: 46);
      Button #Take { Anchor: (Width: 360, Right: 12); Style: $B.@ButtonStyle;
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
        ItemIcon { Anchor: (Width: 28, Height: 28, Right: 8); ItemId: "Aetherhaven_Gold_Coin"; HitTestVisible: false; }
-       Label #TakeText { Text: "Take this lot"; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
+       Label #TakeText { Text: ""; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
       }
      }
      Button #GiveBack { Anchor: (Width: 260); Style: $B.@QuietStyle;
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
        ItemIcon { Anchor: (Width: 26, Height: 26, Right: 8); ItemId: "Deco_Scroll"; HitTestVisible: false; }
-       Label { Text: "Give the lot back"; HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); }
+       @Words #GiveBackText { Text: ""; }
       }
      }
     }
@@ -156,7 +178,8 @@ $C.@PageOverlay { LayoutMode: Middle;
     Button #Bounds { Anchor: (Width: 210, Right: 14); Style: $B.@QuietStyle;
      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
       ItemIcon { Anchor: (Width: 24, Height: 24, Right: 8); ItemId: "Aetherhaven_Lot_Sign"; HitTestVisible: false; }
-      Label { Text: "Show bounds"; HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); }
+      @Words #BoundsText { Text: ""; }
+      @WordsOff #BoundsTextOff { Text: ""; }
      }
     }
     Label #Note { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #dec68d, VerticalAlignment: Center); }

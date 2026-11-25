@@ -2,7 +2,7 @@ $C = "../Common.ui";
 $B = "BoardsTheme.ui";
 $C.@PageOverlay { LayoutMode: Middle;
  $C.@DecoratedContainer #MailWindow { Anchor: (Width: 1080, Height: 740);
-  #Title { Label #MailTitle { Text: "MAILBOX"; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
+  #Title { Label #MailTitle { Text: ""; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
   #Content { LayoutMode: Left; Padding: (Full: 16);
    // The letters, pinned to a board on the left.
    Group { Anchor: (Width: 392, Right: 14); Background: $B.@Cork; LayoutMode: Top; Padding: (Left: 22, Right: 18, Top: 20, Bottom: 20);
@@ -10,27 +10,45 @@ $C.@PageOverlay { LayoutMode: Middle;
      ItemIcon #MailIcon { Anchor: (Width: 26, Height: 26, Right: 8, Top: 7); ItemId: "Deco_Scroll"; }
      Label #Summary { FlexWeight: 1; Style: $B.@PlankLabel; }
     }
+    // With no letters: one note pinned to the empty board.
+    Group #EmptyNote { Anchor: (Height: 132, Top: 30, Left: 24, Right: 24); Visible: false;
+     Group { Anchor: (Top: 6); Background: $B.@Paper; LayoutMode: Top; Padding: (Left: 16, Right: 16, Top: 18, Bottom: 14);
+      Group { LayoutMode: Center; Anchor: (Height: 50, Bottom: 6);
+       Group { Anchor: (Width: 50, Height: 50); Background: $B.@Slot;
+        ItemIcon #EmptyIcon { Anchor: (Left: 6, Top: 6, Width: 38, Height: 38); ItemId: "Deco_Scroll"; }
+       }
+      }
+      Label #Empty { Anchor: (Height: 40); Style: (...$B.@InkLabel, FontSize: 14, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); }
+     }
+     Group { Anchor: (Top: 0, Width: 16, Height: 16); Background: $B.@PinRed; }
+    }
     Group #LetterScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
      Group #Letters { LayoutMode: Top; }
     }
-    Label #Empty { Anchor: (Height: 60); Visible: false; Style: (...$B.@InkLabel, FontSize: 14, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #f5efde); }
     Label #TownName { Anchor: (Height: 20, Top: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 12, HorizontalAlignment: Center, TextColor: #f5efde); }
    }
    // The chosen letter, open on a sheet of paper.
    Group #Paper { FlexWeight: 1; LayoutMode: Top; Background: $B.@Letter; Padding: (Left: 30, Right: 30, Top: 26, Bottom: 24);
-    Group { LayoutMode: Left; Anchor: (Height: 76, Bottom: 6);
+    Group { LayoutMode: Left; Anchor: (Height: 84, Bottom: 6);
      Group #LetterFaceSlot { Anchor: (Width: 72, Height: 72, Right: 16); Background: $B.@Slot;
       AssetImage #LetterFace { Anchor: (Left: 5, Top: 5, Width: 62, Height: 62); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
       ItemIcon #LetterEnvelope { Anchor: (Left: 10, Top: 10, Width: 52, Height: 52); Visible: false; }
      }
      Group { FlexWeight: 1; LayoutMode: Top;
-      Label #Subject { Anchor: (Height: 32); Style: (...$B.@NoteTitle, FontSize: 21); }
-      Label #From { Anchor: (Height: 20); Style: (...$B.@InkBold, FontSize: 13); }
+      Label #Subject { Anchor: (Height: 48); Style: (...$B.@NoteTitle, FontSize: 19, Wrap: true, WrapMaxLines: 2, VerticalAlignment: Center); }
+      Label #From { Anchor: (Height: 18); Style: (...$B.@InkBold, FontSize: 13); }
       Label #Day { Anchor: (Height: 18); Style: $B.@InkSoftLabel; }
      }
-     Group #SealMark { Anchor: (Width: 34, Height: 34, Top: 4); Background: $B.@Seal; }
+     Group #SealMark { Anchor: (Width: 34, Height: 34, Top: 4, Left: 8); Background: $B.@Seal; }
     }
     Group { Anchor: (Height: 2, Top: 4, Bottom: 14); Background: #7a2430(0.5); }
+    // With no letters: a sealed envelope waiting on the paper.
+    Group #EmptyArt { LayoutMode: Center; Anchor: (Height: 200, Top: 40, Bottom: 16); Visible: false;
+     Group { Anchor: (Width: 168, Height: 168); Background: $B.@Slot;
+      ItemIcon #EmptyArtIcon { Anchor: (Left: 14, Top: 14, Width: 140, Height: 140); ItemId: "Deco_Scroll"; }
+      Group { Anchor: (Right: 10, Bottom: 10, Width: 40, Height: 40); Background: $B.@Seal; }
+     }
+    }
     Label #Body { FlexWeight: 1; Style: (...$B.@InkLabel, FontSize: 15); }
     Label #EnclosedTitle { Anchor: (Height: 20, Bottom: 4); Style: $B.@NoteHead; }
     Group #Tiles { LayoutMode: Left; Anchor: (Height: 62, Bottom: 12); }
@@ -38,11 +56,12 @@ $C.@PageOverlay { LayoutMode: Middle;
      Button #TakeAll { FlexWeight: 1; Anchor: (Right: 12); Style: $B.@ButtonStyle;
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
        ItemIcon #TakeAllIcon { Anchor: (Width: 26, Height: 26, Right: 8); ItemId: "Aetherhaven_Gold_Coin"; HitTestVisible: false; }
-       Label #TakeAllText { Text: "Take all"; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
+       Label #TakeAllText { Text: ""; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
       }
      }
      Button #Delete { Anchor: (Width: 200); Style: $B.@QuietStyle; TextTooltipStyle: $C.@DefaultTextTooltipStyle;
-      Label #DeleteText { Text: "Throw away"; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
+      Label #DeleteText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
+      Label #DeleteTextOff { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Visible: false; Style: $B.@QuietLabelOff; }
      }
     }
    }

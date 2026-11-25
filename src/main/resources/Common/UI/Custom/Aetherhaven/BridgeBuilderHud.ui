@@ -1,14 +1,19 @@
 $C = "../Common.ui";
 
-// Shown while the Bridge Builder is held: how the tool works and what is planned.
+// Shown while the Bridge Builder is held: what is marked and planned, then the tool's actions.
 // The rows name actions, never keys: the game lists the player's own keys at the bottom right.
+@Line = LabelStyle(...$C.@DefaultLabelStyle, TextColor: #c8d0d8, FontSize: 14, Wrap: true, VerticalAlignment: Center);
+@Row = Group { LayoutMode: Left; Anchor: (Bottom: 4); };
+@Icon = ItemIcon { Anchor: (Width: 22, Height: 22, Right: 8); };
+// The plan's length and look name no single material, so they get no picture, only the indent.
+@Gap = Group { Anchor: (Width: 22, Height: 22, Right: 8); };
 
 Group #BridgeHudRoot {
   LayoutMode: Top;
-  Anchor: (Top: 72, Left: 20, Width: 460);
+  Anchor: (Top: 72, Left: 20, Width: 400);
 
   $C.@DecoratedContainer {
-    Anchor: (Width: 460);
+    Anchor: (Width: 400);
 
     #Title {
       Label #BridgeHudTitle {
@@ -20,43 +25,39 @@ Group #BridgeHudRoot {
 
     #Content {
       LayoutMode: Top;
-      Padding: (Left: 14, Right: 14, Top: 10, Bottom: 14);
+      Padding: (Left: 14, Right: 14, Top: 10, Bottom: 12);
 
       Label #BridgeHelp {
         Text: " ";
-        Style: (...$C.@DefaultLabelStyle, TextColor: #dce4ec, FontSize: 14, Wrap: true);
-        Anchor: (Bottom: 10);
+        Style: (...$C.@DefaultLabelStyle, TextColor: #b7c9bb, FontSize: 13, Wrap: true);
+        Anchor: (Bottom: 8);
       }
 
-      Label #EndsLine {
-        Text: " ";
-        Style: (...$C.@DefaultLabelStyle, TextColor: #c8d0d8, FontSize: 15, Wrap: true);
-        Anchor: (Bottom: 6);
+      @Row #EndsRow {
+        @Icon { ItemId: "Aetherhaven_Bridge_Builder"; }
+        Label #EndsLine { Text: " "; FlexWeight: 1; Style: @Line; }
       }
-      Label #SpanLine {
-        Text: " ";
-        Style: (...$C.@DefaultLabelStyle, TextColor: #c8d0d8, FontSize: 15, Wrap: true);
-        Anchor: (Bottom: 6);
+      @Row #SpanRow {
+        @Gap {}
+        Label #SpanLine { Text: " "; FlexWeight: 1; Style: @Line; }
       }
-      Label #StyleLine {
-        Text: " ";
-        Style: (...$C.@DefaultLabelStyle, TextColor: #c8d0d8, FontSize: 15, Wrap: true);
-        Anchor: (Bottom: 6);
+      @Row #StyleRow {
+        @Gap {}
+        Label #StyleLine { Text: " "; FlexWeight: 1; Style: @Line; }
       }
-      Label #CostLine {
-        Text: " ";
-        Style: (...$C.@DefaultLabelStyle, TextColor: #c8d0d8, FontSize: 15, Wrap: true);
-        Anchor: (Bottom: 6);
+      @Row #CostRow {
+        @Icon { ItemId: "Furniture_Village_Chest_Small"; }
+        Label #CostLine { Text: " "; FlexWeight: 1; Style: @Line; }
       }
       Label #WarnLine {
         Text: " ";
-        Style: (...$C.@DefaultLabelStyle, TextColor: #e85c5c, FontSize: 14, Wrap: true);
-        Anchor: (Bottom: 6);
+        Style: (...$C.@DefaultLabelStyle, TextColor: #e85c5c, FontSize: 13, Wrap: true);
+        Anchor: (Bottom: 4);
       }
 
       Group #BridgeRows {
         LayoutMode: Top;
-        Anchor: (Top: 4);
+        Anchor: (Top: 6);
       }
     }
   }

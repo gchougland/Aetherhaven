@@ -55,7 +55,7 @@ public final class LotSignBreakSystem extends EntityEventSystem<EntityStore, Bre
         if (event.isCancelled() || !AetherhavenFeatures.isLoaded(AetherhavenPluginIds.DEEDED_LOTS)) {
             return;
         }
-        if (!LotsConstants.LOT_SIGN_ITEM_ID.equals(event.getBlockType().getId())) {
+        if (!LotsConstants.isLotSign(event.getBlockType())) {
             return;
         }
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);

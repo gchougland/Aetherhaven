@@ -46,6 +46,13 @@
         "Weight": 1
       }
     ],
+    "State": {
+      "Definitions": {
+        "Held": {
+          "CustomModel": "Blocks/Aetherhaven/Boards/Lot_Sign_Held.blockymodel"
+        }
+      }
+    },
     "HitboxType": "Aetherhaven_Lot_Sign",
     "InteractionHitboxType": "Aetherhaven_Lot_Sign",
     "Gathering": {

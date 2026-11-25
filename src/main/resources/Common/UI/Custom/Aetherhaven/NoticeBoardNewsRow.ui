@@ -1,8 +1,8 @@
 $B = "BoardsTheme.ui";
-Group { LayoutMode: Left; Anchor: (Height: 46, Bottom: 2);
+Group { LayoutMode: Left; Anchor: (Height: 52, Bottom: 4);
  ItemIcon #Pin { Anchor: (Width: 24, Height: 24, Right: 8, Top: 2); }
  Group { FlexWeight: 1; LayoutMode: Top;
-  Label #When { Anchor: (Height: 15); Style: (...$B.@NoteHead, FontSize: 10); }
-  Label #Line { Anchor: (Height: 30); Style: (...$B.@InkLabel, FontSize: 12, WrapMaxLines: 2); }
+  Label #When { Anchor: (Height: 15, Bottom: 1); Style: (...$B.@NoteHead, FontSize: 10); }
+  Label #Line { Anchor: (Height: 36); Style: (...$B.@InkLabel, FontSize: 12, WrapMaxLines: 2); }
  }
 }

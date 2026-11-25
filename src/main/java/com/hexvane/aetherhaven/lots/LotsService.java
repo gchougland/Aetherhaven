@@ -142,6 +142,7 @@ public final class LotsService {
                         .param("gold", Integer.toString(rent)).param("town", town.getDisplayName()));
                     case RETURNED -> {
                         log(town, today, LotsConstants.LOG_LAPSED, name, null);
+                        LotSignState.sync(world, lot.getSignX(), lot.getSignY(), lot.getSignZ(), false);
                         online.sendMessage(Message.translation(LotsConstants.KEY_RENT_RETURNED)
                             .param("town", town.getDisplayName()));
                     }

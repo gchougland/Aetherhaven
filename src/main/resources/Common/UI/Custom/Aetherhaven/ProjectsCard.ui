@@ -8,11 +8,13 @@ Group { Anchor: (Width: 262, Height: 104);
       ItemIcon #Icon { Anchor: (Left: 4, Top: 4, Width: 44, Height: 44); }
     }
     Label #Name { Anchor: (Left: 68, Top: 8, Right: 8, Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true); HitTestVisible: false; }
-    Label #Perk { Anchor: (Left: 68, Top: 30, Right: 8, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #9fd39a); HitTestVisible: false; }
+    Label #Perk { Anchor: (Left: 68, Top: 30, Right: 8, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); HitTestVisible: false; }
     $C.@ProgressBar #Bar { Anchor: (Left: 68, Right: 12, Top: 54, Height: 10); Value: 0.0; HitTestVisible: false; }
+    // A locked card is shaded over everything but the line that says when it opens.
+    Group #LockShade { Anchor: (Full: 0); Background: #0b1118(0.55); Visible: false; HitTestVisible: false; }
     Label #State { Anchor: (Left: 68, Top: 68, Right: 8, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7c9bb); HitTestVisible: false; }
-    Group #Stamp { Anchor: (Left: 6, Top: 66, Width: 58, Height: 22); Background: #3d6b3a; Visible: false; HitTestVisible: false;
-      Label { Text: "DONE"; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #e8f5d0); }
+    Group #Stamp { Anchor: (Left: 6, Top: 66, Width: 58, Height: 22); Background: #7a2430; Visible: false; HitTestVisible: false;
+      Label #StampText { Text: ""; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #f5efde); }
     }
   }
 }

@@ -208,7 +208,7 @@ public final class TownTerritoryGuard {
 
     /** True for the Lot Sign block, which anyone may use: its page decides what each player may do. */
     public static boolean isLotSign(@Nonnull BlockType blockType) {
-        return LotsConstants.LOT_SIGN_ITEM_ID.equals(blockType.getId())
+        return LotsConstants.isLotSign(blockType)
             && AetherhavenFeatures.isLoaded(AetherhavenPluginIds.DEEDED_LOTS);
     }
 

@@ -59,6 +59,8 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
     public void build(
         @Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store
     ) {
+        // A full build starts from an empty page, so the layout must be appended again.
+        appended = false;
         fill(ref, b, e, store);
     }
 
@@ -80,6 +82,10 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
             appended = true;
             e.addEventBinding(CustomUIEventBindingType.Activating, "#TakeAll", EventData.of("Action", "TakeAll"), false);
             e.addEventBinding(CustomUIEventBindingType.Activating, "#Delete", EventData.of("Action", "Delete"), false);
+            b.set("#MailTitle.TextSpans", Message.translation(LANG + "page.windowTitle"));
+            b.set("#TakeAllText.TextSpans", Message.translation(LANG + "page.takeAll"));
+            b.set("#DeleteText.TextSpans", Message.translation(LANG + "page.delete"));
+            b.set("#DeleteTextOff.TextSpans", Message.translation(LANG + "page.delete"));
         }
         b.clear("#Letters");
         b.clear("#Tiles");
@@ -104,15 +110,18 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
                 unread++;
             }
         }
+        if (letters.isEmpty()) {
+            b.set("#Summary.TextSpans", Message.translation(LANG + "page.summaryNone"));
+            showEmpty(b, Message.join(
+                Message.translation(LANG + "page.empty"), Message.raw(" "), Message.translation(LANG + "page.emptyHint")));
+            return;
+        }
         b.set(
             "#Summary.TextSpans",
             Message.translation(LANG + "page.summary").param("unread", String.valueOf(unread)).param("count", String.valueOf(letters.size()))
         );
-        if (letters.isEmpty()) {
-            showEmpty(b, Message.translation(LANG + "page.empty"));
-            return;
-        }
-        b.set("#Empty.Visible", false);
+        b.set("#EmptyNote.Visible", false);
+        b.set("#EmptyArt.Visible", false);
         b.set("#Paper.Visible", true);
         TownMail.Entry chosen = null;
         for (TownMail.Entry entry : letters) {
@@ -191,15 +200,19 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
         b.set("#TakeAll.Disabled", chosen.isClaimed());
         b.set("#TakeAllIcon.ItemId", tiles.isEmpty() ? ENVELOPE_ITEM : tiles.get(0)[0]);
         b.set("#Delete.Disabled", !chosen.isClaimed());
+        // A button style cannot fade its words, so a faded twin of the label shows while it cannot be pressed.
+        b.set("#DeleteText.Visible", chosen.isClaimed());
+        b.set("#DeleteTextOff.Visible", !chosen.isClaimed());
         // A tooltip's text is a string property; a Message must go to its Spans twin or the client disconnects.
         b.set("#Delete.TooltipTextSpans", chosen.isClaimed() ? Message.raw("") : Message.translation(LANG + "page.deleteLocked"));
     }
 
     private static void showEmpty(@Nonnull UICommandBuilder b, @Nonnull Message text) {
-        b.set("#Empty.Visible", true);
+        b.set("#EmptyNote.Visible", true);
         b.set("#Empty.TextSpans", Message.translation(LANG + "page.emptyList"));
+        b.set("#EmptyArt.Visible", true);
         b.set("#Paper.Visible", true);
-        b.set("#Subject.TextSpans", Message.translation(LANG + "page.title"));
+        b.set("#Subject.TextSpans", Message.translation(LANG + "page.emptySubject"));
         b.set("#From.TextSpans", Message.raw(""));
         b.set("#Day.TextSpans", Message.raw(""));
         b.set("#Body.TextSpans", text);

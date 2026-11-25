@@ -33,16 +33,17 @@ msg.built=Your bridge is finished, {length} blocks from bank to bank.
 
 # The panel shown while the Bridge Builder is held.
 hud.title=BRIDGE BUILDER
-hud.help=Mark a block on each bank, straight across. The bridge builds through ground, plants and water in its way.
+hud.helpShort=The two ends must be straight across. The bridge builds through ground, plants and water.
 hud.endsNone=Ends marked: none yet.
 hud.endsOne=Ends marked: one. Now mark the far bank.
 hud.endsBoth=Ends marked: both.
 hud.span=Span: {length} blocks.
+hud.spanStyle={length} blocks of {style}.
 hud.style=Style: {style}.
 hud.cost=Cost: {materials}.
 hud.costFree=Cost: free in Creative.
 hud.building=Building your bridge.
-hud.row.primary=Press on a block on the bank. The first press marks one end, the second the other.
-hud.row.ability1=Change the look of the bridge.
-hud.row.use=Build the planned bridge. Blocks come from your pack, then your town's stores.
-hud.row.secondary=Clear both ends and start over.
+hud.row.primary=Mark one bank, then the other.
+hud.row.ability1=Change the look.
+hud.row.use=Build it. Blocks come from your pack, then town stores.
+hud.row.secondary=Clear both ends.

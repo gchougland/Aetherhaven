@@ -8,8 +8,8 @@ Group { Anchor: (Height: 70, Bottom: 6);
     ItemIcon #Envelope { Anchor: (Left: 6, Top: 6, Width: 40, Height: 40); Visible: false; HitTestVisible: false; }
    }
    Group { FlexWeight: 1; LayoutMode: Top; HitTestVisible: false;
-    Label #RowSubject { Anchor: (Height: 24); HitTestVisible: false; Style: (...$B.@InkBold, FontSize: 14); }
-    Label #RowSender { Anchor: (Height: 18); HitTestVisible: false; Style: $B.@InkSoftLabel; }
+    Label #RowSubject { Anchor: (Height: 36); HitTestVisible: false; Style: (...$B.@InkBold, FontSize: 13, Wrap: true, WrapMaxLines: 2, VerticalAlignment: Center); }
+    Label #RowSender { Anchor: (Height: 16); HitTestVisible: false; Style: (...$B.@InkSoftLabel, FontSize: 11); }
    }
    Group { Anchor: (Width: 30); LayoutMode: Middle; HitTestVisible: false;
     Group #UnreadMark { Anchor: (Width: 26, Height: 26); Background: $B.@Seal; HitTestVisible: false; }

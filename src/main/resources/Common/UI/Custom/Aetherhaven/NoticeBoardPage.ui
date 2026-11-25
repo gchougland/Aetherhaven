@@ -2,7 +2,7 @@ $C = "../Common.ui";
 $B = "BoardsTheme.ui";
 $C.@PageOverlay { LayoutMode: Middle;
  $C.@DecoratedContainer #NoticeWindow { Anchor: (Width: 1180, Height: 840);
-  #Title { Label { Text: "TOWN NOTICE BOARD"; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
+  #Title { Label #NoticeTitle { Text: ""; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
   #Content { LayoutMode: Top; Padding: (Full: 16);
    Group #Board { FlexWeight: 1; LayoutMode: Top; Background: $B.@Cork; Padding: (Left: 26, Right: 26, Top: 22, Bottom: 22);
     // The town's name on a plank nailed across the top of the board.
@@ -26,7 +26,7 @@ $C.@PageOverlay { LayoutMode: Middle;
         }
        }
        $B.@Rule {}
-       Label { Text: "Next festival"; Anchor: (Height: 16); Style: $B.@NoteHead; }
+       Label #FestivalHead { Text: ""; Anchor: (Height: 16); Style: $B.@NoteHead; }
        Group { LayoutMode: Left; Anchor: (Height: 52);
         Group { Anchor: (Width: 40, Height: 40, Right: 10); Background: $B.@Slot;
          ItemIcon #FestivalIcon { Anchor: (Left: 4, Top: 4, Width: 32, Height: 32); }
@@ -34,7 +34,7 @@ $C.@PageOverlay { LayoutMode: Middle;
         Label #FestivalText { FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
        }
        $B.@Rule {}
-       Label { Text: "Birthdays soon"; Anchor: (Height: 16, Bottom: 2); Style: $B.@NoteHead; }
+       Label #BirthdayHead { Text: ""; Anchor: (Height: 16, Bottom: 2); Style: $B.@NoteHead; }
        Group #Birthdays { LayoutMode: Top; FlexWeight: 1; }
       }
       Group { Anchor: (Top: 0, Width: 16, Height: 16); Background: $B.@PinRed; }
@@ -42,7 +42,7 @@ $C.@PageOverlay { LayoutMode: Middle;
      // Town at a glance
      Group { Anchor: (Width: 236, Right: 16, Top: 10);
       Group { Anchor: (Top: 6); Background: $B.@PaperYellow; LayoutMode: Top; Padding: (Left: 16, Right: 18, Top: 18, Bottom: 16);
-       Label { Text: "The town"; Anchor: (Height: 16, Bottom: 4); Style: $B.@NoteHead; }
+       Label #TownHead { Text: ""; Anchor: (Height: 16, Bottom: 4); Style: $B.@NoteHead; }
        Group { LayoutMode: Left; Anchor: (Height: 46, Bottom: 4);
         Group { Anchor: (Width: 42, Height: 42, Right: 10); Background: $B.@Slot;
          ItemIcon #LevelIcon { Anchor: (Left: 5, Top: 5, Width: 32, Height: 32); }
@@ -74,7 +74,7 @@ $C.@PageOverlay { LayoutMode: Middle;
      // Latest news
      Group { FlexWeight: 1; Anchor: (Top: 4);
       Group { Anchor: (Top: 6); Background: $B.@PaperBlue; LayoutMode: Top; Padding: (Left: 18, Right: 20, Top: 18, Bottom: 14);
-       Label { Text: "Latest news"; Anchor: (Height: 16, Bottom: 6); Style: $B.@NoteHead; }
+       Label #NewsHead { Text: ""; Anchor: (Height: 16, Bottom: 6); Style: $B.@NoteHead; }
        Group #News { LayoutMode: Top; FlexWeight: 1; }
       }
       Group { Anchor: (Top: 0, Width: 16, Height: 16); Background: $B.@PinGreen; }
@@ -83,7 +83,7 @@ $C.@PageOverlay { LayoutMode: Middle;
     // Daily requests
     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 8);
      Group { Anchor: (Width: 300, Right: 16); Background: $B.@Plank; LayoutMode: Left; Padding: (Left: 22, Right: 22);
-      Label { Text: "Daily requests"; FlexWeight: 1; Style: (...$B.@PlankLabel, HorizontalAlignment: Center); }
+      Label #RequestsHead { Text: ""; FlexWeight: 1; Style: (...$B.@PlankLabel, HorizontalAlignment: Center); }
      }
      Group { FlexWeight: 1; Background: $B.@Paper; Padding: (Left: 14, Right: 14);
       Label #BonusText { Anchor: (Full: 0); Style: (...$B.@InkLabel, VerticalAlignment: Center); }
@@ -91,7 +91,7 @@ $C.@PageOverlay { LayoutMode: Middle;
     }
     Group #Requests { LayoutMode: Left; FlexWeight: 1; }
    }
-   Label #Note { Anchor: (Height: 26, Top: 8); Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #dec68d, VerticalAlignment: Center); }
+   Label #Note { Anchor: (Height: 40, Top: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #dec68d, Wrap: true, WrapMaxLines: 2, VerticalAlignment: Center); }
   }
  }
 }

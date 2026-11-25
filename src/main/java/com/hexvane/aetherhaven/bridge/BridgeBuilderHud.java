@@ -49,7 +49,12 @@ final class BridgeBuilderHud extends CustomUIHud {
     /** Every command the panel's refresh sends. Kept apart so a check can render exactly what the client gets. */
     static void commands(@Nonnull UICommandBuilder b, @Nonnull View view) {
         b.set("#BridgeHudTitle.TextSpans", Message.translation(LANG + "title"));
-        b.set("#BridgeHelp.TextSpans", Message.translation(LANG + "help"));
+        // The steps are the rows below; the help line only adds what they do not say, and only before anything is marked.
+        boolean fresh = view.endsMarked() == 0 && !view.building();
+        b.set("#BridgeHelp.Visible", fresh);
+        if (fresh) {
+            b.set("#BridgeHelp.TextSpans", Message.translation(LANG + "helpShort"));
+        }
         String ends = switch (view.endsMarked()) {
             case 0 -> "endsNone";
             case 1 -> "endsOne";
@@ -57,16 +62,19 @@ final class BridgeBuilderHud extends CustomUIHud {
         };
         b.set("#EndsLine.TextSpans", Message.translation(LANG + (view.building() ? "building" : ends)));
         boolean planned = view.span() > 0;
-        b.set("#SpanLine.Visible", planned);
+        // Planned: one line for length and look. Not yet planned: the look alone, so Next style still shows its effect.
+        b.set("#SpanRow.Visible", planned);
         if (planned) {
-            b.set("#SpanLine.TextSpans", Message.translation(LANG + "span").param("length", Integer.toString(view.span())));
+            b.set("#SpanLine.TextSpans", view.styleName() != null
+                ? Message.translation(LANG + "spanStyle").param("length", Integer.toString(view.span())).param("style", view.styleName())
+                : Message.translation(LANG + "span").param("length", Integer.toString(view.span())));
         }
-        b.set("#StyleLine.Visible", view.styleName() != null);
-        if (view.styleName() != null) {
+        b.set("#StyleRow.Visible", !planned && view.styleName() != null);
+        if (!planned && view.styleName() != null) {
             b.set("#StyleLine.TextSpans", Message.translation(LANG + "style").param("style", view.styleName()));
         }
         boolean showCost = planned && (view.free() || view.cost() != null);
-        b.set("#CostLine.Visible", showCost);
+        b.set("#CostRow.Visible", showCost);
         if (showCost) {
             b.set("#CostLine.TextSpans", view.free()
                 ? Message.translation(LANG + "costFree")

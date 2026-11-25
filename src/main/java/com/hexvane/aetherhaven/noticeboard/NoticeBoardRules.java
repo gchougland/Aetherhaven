@@ -179,6 +179,23 @@ public final class NoticeBoardRules {
         return sb.toString();
     }
 
+    /**
+     * The lines of the thank-you note, as keys under {@code aetherhaven_noticeboard.page.}: the same choices as
+     * {@link #thanks}, which is the English wording kept for tests. Each line takes {@code {gold}} and {@code {bonus}}.
+     */
+    @Nonnull
+    public static List<String> thanksLines(int bonus, boolean villagerPresent, boolean goldToTreasury) {
+        List<String> out = new ArrayList<>(3);
+        out.add(bonus > 0 ? "thanks.withBonus" : "thanks.plain");
+        if (!villagerPresent) {
+            out.add("thanks.away");
+        }
+        if (goldToTreasury) {
+            out.add("thanks.treasury");
+        }
+        return out;
+    }
+
     /** Whole days from {@code today} until the first of the next {@code limit} days that matches, or -1. */
     public static int daysUntil(int limit, @Nonnull java.util.function.IntPredicate matchesDaysAhead) {
         for (int d = 0; d <= limit; d++) {

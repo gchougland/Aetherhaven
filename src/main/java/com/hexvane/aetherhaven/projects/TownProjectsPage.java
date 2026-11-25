@@ -36,12 +36,14 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
     static final String CARD = "Aetherhaven/ProjectsCard.ui";
     static final String CARD_ROW = "Aetherhaven/ProjectsCardRow.ui";
     static final String NEED = "Aetherhaven/ProjectsNeed.ui";
+    /** The page's own lines. */
+    static final String LANG = "aetherhaven_projects.page.";
 
     private record Context(TownManager manager, TownRecord town, CombinedItemContainer inventory, int level) {}
 
     private final UUID townId;
     private String selected;
-    private String note;
+    private Message note;
     private boolean appended;
 
     public TownProjectsPage(@Nonnull PlayerRef player, @Nonnull UUID townId) {
@@ -65,7 +67,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         var c = current(ref, store);
         if (c != null) {
             int gift = TownProjectsService.deliverGifts(c.manager(), c.town(), playerRef.getUuid(), c.inventory());
-            if (gift > 0) note = "The town thanks you for your help with " + gift + " gold coins.";
+            if (gift > 0) note = text("giftThanks").param("gold", Integer.toString(gift));
         }
         fill(ref, b, e, store);
     }
@@ -76,6 +78,8 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         if (!appended) {
             b.append(PAGE);
             appended = true;
+            b.set("#ProjectsTitle.TextSpans", text("title"));
+            b.set("#Intro.TextSpans", text("intro"));
         }
         List<ProjectDefinition> projects = TownProjectCatalog.get().all();
         @Nullable TownProjects state = c.town().peekProjects();
@@ -83,8 +87,8 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
 
         int done = 0;
         for (ProjectDefinition def : projects) if (state != null && state.isCompleted(def.id)) done++;
-        b.set("#Summary.Text", "FINISHED " + done + " / " + projects.size());
-        b.set("#Perks.Text", perkSummary(state));
+        b.set("#Summary.TextSpans", text("summary").param("done", Integer.toString(done)).param("total", Integer.toString(projects.size())));
+        b.set("#Perks.TextSpans", perkMessageSummary(state));
 
         b.clear("#Grid");
         for (int index = 0; index < projects.size(); index++) {
@@ -94,20 +98,25 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
             b.append(row, CARD);
             String card = row + "[" + index % COLUMNS + "] #Card";
             boolean finished = state != null && state.isCompleted(def.id);
-            String locked = TownProjectRules.lockedReason(def, c.level());
+            boolean locked = !finished && TownProjectRules.lockedReason(def, c.level()) != null;
             float fraction = TownProjectRules.fraction(state, def);
             b.set(card + " #Icon.ItemId", def.iconItemId == null ? "" : def.iconItemId);
             b.set(card + " #Name.TextSpans", Message.translation(def.nameLangKey));
             b.set(card + " #Perk.TextSpans", perkMessage(def));
             b.set(card + " #Bar.Value", fraction);
-            b.set(card + " #State.Text", finished ? "Finished" : locked != null ? locked : Math.round(fraction * 100) + "% gathered");
+            b.set(card + " #State.TextSpans", finished ? text("finished")
+                : locked ? text("opensAt").param("level", Integer.toString(def.minimumTownLevel))
+                : text("gathered").param("percent", Integer.toString(Math.round(fraction * 100))));
             b.set(card + " #Stamp.Visible", finished);
+            b.set(card + " #StampText.TextSpans", text("stamp"));
+            // A locked card cannot be chosen: it is greyed, shaded and says when it opens.
+            b.set(card + ".Disabled", locked);
+            b.set(card + " #LockShade.Visible", locked);
             b.set(card + " #Chosen.Visible", def.id.equals(selected));
             e.addEventBinding(CustomUIEventBindingType.Activating, card, EventData.of("Action", "Select").append("Key", def.id), false);
         }
         drawDetail(b, e, c, state);
-        b.set("#Note.Text", note != null ? note
-            : projects.isEmpty() ? "No projects are available in this world." : "Pick a project, then give what you carry. Every bit counts.");
+        b.set("#Note.TextSpans", note != null ? note : text(projects.isEmpty() ? "noProjects" : "hint"));
         return true;
     }
 
@@ -115,10 +124,10 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         ProjectDefinition def = TownProjectCatalog.get().byId(selected);
         b.clear("#Needs");
         if (def == null) {
-            b.set("#DetailName.Text", "No project chosen");
-            b.set("#DetailDesc.Text", "");
-            b.set("#DetailPerk.Text", "");
-            b.set("#Helpers.Text", "");
+            b.set("#DetailName.TextSpans", text("noneChosen"));
+            b.set("#DetailDesc.TextSpans", Message.raw(""));
+            b.set("#DetailPerk.TextSpans", Message.raw(""));
+            b.set("#Helpers.TextSpans", Message.raw(""));
             return;
         }
         boolean finished = state != null && state.isCompleted(def.id);
@@ -127,9 +136,12 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         b.set("#DetailName.TextSpans", Message.translation(def.nameLangKey));
         b.set("#DetailDesc.TextSpans", def.descriptionLangKey == null ? Message.raw("") : Message.translation(def.descriptionLangKey));
         b.set("#DetailPerk.TextSpans", perkMessage(def));
-        b.set("#DetailState.Text", finished ? "FINISHED" : locked != null ? locked.toUpperCase(java.util.Locale.ROOT) : "WHAT IT NEEDS");
+        b.set("#DetailState.TextSpans", finished ? text("detailFinished")
+            : locked != null ? text("detailOpensAt").param("level", Integer.toString(def.minimumTownLevel)) : text("detailNeeds"));
         TownProjects.Progress progress = state == null ? null : state.peek(def.id);
         int line = 0;
+        String giveWord = com.hexvane.aetherhaven.ui.AetherhavenLanguage.message(playerRef, LANG + "give");
+        if (giveWord == null || giveWord.isBlank()) giveWord = "Give";
         for (Map.Entry<String, Integer> need : def.needs().entrySet()) {
             String key = need.getKey();
             int delivered = progress == null ? 0 : Math.min(need.getValue(), progress.delivered().getOrDefault(key, 0));
@@ -143,12 +155,13 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
             b.set(path + " #NeedIcon.ItemId", icon);
             b.set(path + " #NeedName.TextSpans", rowName(req, icon));
             b.set(path + " #NeedCount.Text", delivered + " / " + need.getValue());
-            b.set(path + " #NeedCarried.Text", remaining > 0 ? "You carry " + have : "Covered");
+            b.set(path + " #NeedCarried.TextSpans", remaining > 0 ? text("carry").param("count", Integer.toString(have)) : text("covered"));
+            b.set(path + " #Give.Text", giveWord);
             b.set(path + " #Give.Disabled", remaining <= 0 || have <= 0 || locked != null);
             e.addEventBinding(CustomUIEventBindingType.Activating, path + " #Give",
                 EventData.of("Action", "Give").append("Key", def.id + "|" + key), false);
         }
-        b.set("#Helpers.Text", helpers(progress));
+        b.set("#Helpers.TextSpans", helpersMessage(progress));
     }
 
     @Nullable
@@ -174,6 +187,29 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
     }
 
     @Nonnull
+    static Message text(@Nonnull String key) {
+        return Message.translation(LANG + key);
+    }
+
+    /** The town perks line. */
+    @Nonnull
+    static Message perkMessageSummary(@Nullable TownProjects state) {
+        List<Message> parts = new ArrayList<>();
+        if (TownPerks.foodBonus(state) > 0) parts.add(text("perk.food").param("amount", Integer.toString(TownPerks.foodBonus(state))));
+        if (TownPerks.tithePercent(state) > 0) parts.add(text("perk.tithe").param("amount", Integer.toString(TownPerks.tithePercent(state))));
+        if (TownPerks.productionPercent(state) > 0) parts.add(text("perk.production").param("amount", Integer.toString(TownPerks.productionPercent(state))));
+        if (parts.isEmpty()) return text("perksNone");
+        List<Message> joined = new ArrayList<>();
+        joined.add(text("perksLead"));
+        for (int i = 0; i < parts.size(); i++) {
+            joined.add(Message.raw(i == 0 ? " " : ", "));
+            joined.add(parts.get(i));
+        }
+        return Message.join(joined.toArray(Message[]::new));
+    }
+
+    /** The perks line in plain English, for the console check ({@code /ah test projects}); the page uses lang. */
+    @Nonnull
     static String perkSummary(@Nullable TownProjects state) {
         List<String> parts = new ArrayList<>();
         if (TownPerks.foodBonus(state) > 0) parts.add("+" + TownPerks.foodBonus(state) + " food");
@@ -183,15 +219,17 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
     }
 
     @Nonnull
-    static String helpers(@Nullable TownProjects.Progress progress) {
-        if (progress == null || progress.contributors().isEmpty()) return "Nobody has helped yet. Be the first!";
+    static Message helpersMessage(@Nullable TownProjects.Progress progress) {
+        if (progress == null || progress.contributors().isEmpty()) return text("helpersNone");
         List<String> parts = new ArrayList<>();
         progress.contributors().entrySet().stream()
             .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
             .limit(8)
-            .forEach(entry -> parts.add(progress.names().getOrDefault(entry.getKey(), "A neighbour") + " (" + entry.getValue() + ")"));
-        String more = progress.contributors().size() > 8 ? " and " + (progress.contributors().size() - 8) + " more" : "";
-        return "Helped so far: " + String.join(", ", parts) + more;
+            .forEach(entry -> parts.add(progress.names().getOrDefault(entry.getKey(), "?") + " (" + entry.getValue() + ")"));
+        int more = progress.contributors().size() - 8;
+        return more > 0
+            ? text("helpersMore").param("names", String.join(", ", parts)).param("more", Integer.toString(more))
+            : text("helpers").param("names", String.join(", ", parts));
     }
 
     @Override
@@ -205,11 +243,11 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
                 int bar = data.key == null ? -1 : data.key.indexOf('|');
                 ProjectDefinition def = bar < 0 ? null : TownProjectCatalog.get().byId(data.key.substring(0, bar));
                 if (def != null) {
-                    note = TownProjectsService.contribute(store.getExternalData().getWorld(), store, c.manager(), c.town(),
+                    note = Message.raw(TownProjectsService.contribute(store.getExternalData().getWorld(), store, c.manager(), c.town(),
                         playerRef.getUuid(), playerRef.getUsername() == null ? "" : playerRef.getUsername(), c.inventory(), def,
-                        data.key.substring(bar + 1));
+                        data.key.substring(bar + 1)));
                     int gift = TownProjectsService.deliverGifts(c.manager(), c.town(), playerRef.getUuid(), c.inventory());
-                    if (gift > 0) note = note + " The town thanks you with " + gift + " gold coins.";
+                    if (gift > 0) note = Message.join(note, Message.raw(" "), text("giftThanks").param("gold", Integer.toString(gift)));
                 }
             }
             default -> {}

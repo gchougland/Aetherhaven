@@ -26,6 +26,8 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.modules.debug.DebugUtils;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
+import com.hypixel.hytale.server.core.ui.Anchor;
+import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
@@ -47,6 +49,11 @@ import org.joml.Vector3f;
 public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsSignPage.Data> {
     private static final double MAX_REACH_SQUARED = 144.0;
     private static final float BOUNDS_SECONDS = 15.0F;
+    /** Every line on this page comes from this bundle. */
+    static final String LANG = "aetherhaven_lots.page.";
+    private static final int WINDOW_WIDTH = 940;
+    private static final int WINDOW_HEIGHT_MANAGER = 660;
+    private static final int WINDOW_HEIGHT_VISITOR = 704;
 
     private record Context(
         AetherhavenPlugin plugin, World world, TownManager tm, TownRecord town, @Nullable Lot saved, UUID uuid,
@@ -59,7 +66,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
     private final int defaultFacing;
     /** What a manager is editing; saved only by the Save button. */
     private Lot draft;
-    private String note = "";
+    private Message note = Message.raw("");
     /** The offer this player was last shown ({@link LotRules#offerKey}); a press on anything else is refused. */
     private String shownOffer = "";
     private boolean appended;
@@ -82,7 +89,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
         Store<EntityStore> store = ref.getStore();
         World world = store.getExternalData().getWorld();
         BlockType bt = ChunkSectionBlockUtil.blockType(world, x, y, z);
-        if (bt == null || !LotsConstants.LOT_SIGN_ITEM_ID.equals(bt.getId())) {
+        if (bt == null || !LotsConstants.isLotSign(bt)) {
             return null;
         }
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
@@ -111,7 +118,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
         BlockType bt = ChunkSectionBlockUtil.blockType(world, x, y, z);
         TransformComponent here = store.getComponent(ref, TransformComponent.getComponentType());
         UUID uuid = playerRef.getUuid();
-        if (bt == null || !LotsConstants.LOT_SIGN_ITEM_ID.equals(bt.getId()) || here == null || uuid == null) {
+        if (bt == null || !LotsConstants.isLotSign(bt) || here == null || uuid == null) {
             return null;
         }
         double dx = x + 0.5 - here.getPosition().x;
@@ -163,6 +170,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
                 "Save", "Evict", "Remove", "Take", "GiveBack", "Bounds")) {
                 e.addEventBinding(CustomUIEventBindingType.Activating, "#" + action, EventData.of("Action", action), false);
             }
+            fixedWords(b);
         }
         Lot saved = c.saved();
         boolean held = saved != null && saved.hasHolder();
@@ -174,76 +182,153 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
 
         boolean rentOffer = view != null && Lot.OFFER_RENT.equals(view.getOffer());
         boolean privateOffer = view == null || Lot.OFFER_PRIVATE.equals(view.getOffer());
+        // The sign in the world shows a held lot, too; a sign left stale by a restart or an unloaded chunk is put right here.
+        LotSignState.sync(c.world(), x, y, z, held);
         String state;
         if (view == null) {
-            state = "NOT SET UP";
+            state = "state.notSetUp";
         } else if (held) {
-            state = saved.isRented() ? "RENTED" : "SOLD";
+            state = saved.isRented() ? "state.rented" : "state.sold";
         } else if (privateOffer) {
-            state = "PRIVATE";
+            state = "state.private";
         } else {
-            state = rentOffer ? "FOR RENT" : "FOR SALE";
+            state = rentOffer ? "state.forRent" : "state.forSale";
         }
-        b.set("#LotState.Text", state);
-        b.set("#LotSize.Text", view == null
-            ? "A lot in " + townName + ". It has not been set up yet."
-            : view.getWidth() + " wide and " + view.getDepth() + " deep, from " + view.getDown() + " below the sign to "
-                + view.getUp() + " above it. Part of " + townName + ".");
+        b.set("#LotState.TextSpans", text(state));
+        b.set("#LotSize.TextSpans", view == null
+            ? text("size.none").param("town", townName)
+            : text("size").param("width", Integer.toString(view.getWidth())).param("depth", Integer.toString(view.getDepth()))
+                .param("down", Integer.toString(view.getDown())).param("up", Integer.toString(view.getUp())).param("town", townName));
         b.set("#PriceBox.Visible", !privateOffer);
         b.set("#PriceText.Text", view == null ? "" : Integer.toString(view.getPrice()));
-        b.set("#PriceKind.Text", rentOffer ? "gold each game week" : "gold coins");
+        b.set("#PriceKind.TextSpans", text(rentOffer ? "priceKind.rent" : "priceKind.sale"));
 
-        String holderLine = "";
+        Message holderLine = Message.raw("");
         if (held) {
-            holderLine = "Held by " + saved.getHolderName() + ".";
+            List<Message> parts = new java.util.ArrayList<>();
+            parts.add(text("holder.heldBy").param("name", saved.getHolderName()));
             if (saved.isRented()) {
                 long days = LotRules.paidDaysLeft(saved, today);
-                holderLine += days > 0 ? " Rent is paid for " + days + (days == 1 ? " more day." : " more days.")
-                    : " Rent is due.";
+                parts.add(days > 1 ? text("holder.paidDays").param("days", Long.toString(days))
+                    : days == 1 ? text("holder.paidDay") : text("holder.due"));
                 if (saved.getMissedWeeks() > 0) {
-                    holderLine += " One missed week is owed with the next rent.";
+                    parts.add(text("holder.missed"));
                 }
             }
+            holderLine = spaced(parts);
         } else if (view != null) {
-            holderLine = "Nobody holds this lot.";
+            holderLine = text("holder.nobody");
         }
-        b.set("#HolderLine.Text", holderLine);
+        b.set("#HolderLine.TextSpans", holderLine);
 
         b.set("#ManagePanel.Visible", c.manager());
         b.set("#OfferPanel.Visible", !c.manager());
+        Anchor window = new Anchor();
+        window.setWidth(Value.of(WINDOW_WIDTH));
+        window.setHeight(Value.of(c.manager() ? WINDOW_HEIGHT_MANAGER : WINDOW_HEIGHT_VISITOR));
+        b.setObject("#LotsWindow.Anchor", window);
         if (c.manager()) {
             Lot shown = view != null ? view : draft;
             boolean priced = editing && !Lot.OFFER_PRIVATE.equals(shown.getOffer());
-            b.set("#ManageTitle.Text", held ? "THIS LOT IS HELD. EVICT THE HOLDER TO CHANGE IT." : "SET UP THIS LOT");
+            b.set("#ManageTitle.TextSpans", text(held ? "manage.held" : "manage.title"));
             b.set("#WidthValue.Text", Integer.toString(shown.getWidth()));
             b.set("#DepthValue.Text", Integer.toString(shown.getDepth()));
             b.set("#AboveValue.Text", Integer.toString(shown.getUp()));
             b.set("#BelowValue.Text", Integer.toString(shown.getDown()));
             b.set("#PriceValue.Text", Integer.toString(shown.getPrice()));
-            b.set("#AskLabel.Text", Lot.OFFER_RENT.equals(shown.getOffer()) ? "Rent each week" : "Price");
+            b.set("#AskLabel.TextSpans", text(Lot.OFFER_RENT.equals(shown.getOffer()) ? "ask.rent" : "ask.sale"));
             for (String id : List.of(
-                "WidthDown", "WidthUp", "DepthDown", "DepthUp", "AboveDown", "AboveUp", "BelowDown", "BelowUp", "Turn",
-                "Save")) {
+                "WidthDown", "WidthUp", "DepthDown", "DepthUp", "AboveDown", "AboveUp", "BelowDown", "BelowUp", "Save")) {
                 b.set("#" + id + ".Disabled", !editing);
             }
+            b.set("#Turn.Disabled", !editing);
+            b.set("#TurnText.Visible", editing);
+            b.set("#TurnTextOff.Visible", !editing);
             for (String id : List.of("PriceDownBig", "PriceDown", "PriceUp", "PriceUpBig")) {
                 b.set("#" + id + ".Disabled", !priced);
             }
-            b.set("#OfferPrivate.Disabled", !editing || Lot.OFFER_PRIVATE.equals(shown.getOffer()));
-            b.set("#OfferSale.Disabled", !editing || Lot.OFFER_SALE.equals(shown.getOffer()));
-            b.set("#OfferRent.Disabled", !editing || Lot.OFFER_RENT.equals(shown.getOffer()));
-            // A maroon bar under the chosen offer, so the choice still shows while the buttons are locked.
-            b.set("#PrivateMark.Visible", Lot.OFFER_PRIVATE.equals(shown.getOffer()));
-            b.set("#SaleMark.Visible", Lot.OFFER_SALE.equals(shown.getOffer()));
-            b.set("#RentMark.Visible", Lot.OFFER_RENT.equals(shown.getOffer()));
+            // Disabled means "cannot press" only. The chosen offer stays pressable (pressing it changes nothing) and
+            // is shown by yellow paper and a maroon bar, which still show while the buttons are locked.
+            b.set("#OfferPrivate.Disabled", !editing);
+            b.set("#OfferPrivateText.Visible", editing);
+            b.set("#OfferPrivateTextOff.Visible", !editing);
+            b.set("#OfferSale.Disabled", !editing);
+            b.set("#OfferSaleText.Visible", editing);
+            b.set("#OfferSaleTextOff.Visible", !editing);
+            b.set("#OfferRent.Disabled", !editing);
+            b.set("#OfferRentText.Visible", editing);
+            b.set("#OfferRentTextOff.Visible", !editing);
+            boolean chosePrivate = Lot.OFFER_PRIVATE.equals(shown.getOffer());
+            boolean choseSale = Lot.OFFER_SALE.equals(shown.getOffer());
+            boolean choseRent = Lot.OFFER_RENT.equals(shown.getOffer());
+            b.set("#PrivateMark.Visible", chosePrivate);
+            b.set("#PrivateChosen.Visible", chosePrivate);
+            b.set("#SaleMark.Visible", choseSale);
+            b.set("#SaleChosen.Visible", choseSale);
+            b.set("#RentMark.Visible", choseRent);
+            b.set("#RentChosen.Visible", choseRent);
             b.set("#Evict.Disabled", !held);
-            b.set("#Remove.Disabled", saved == null || held);
+            b.set("#EvictText.Visible", held);
+            b.set("#EvictTextOff.Visible", !held);
+            b.set("#Remove.Disabled", !(saved != null && !held));
+            b.set("#RemoveText.Visible", saved != null && !held);
+            b.set("#RemoveTextOff.Visible", !(saved != null && !held));
         } else {
             fillOffer(b, c, ref, store, saved, held, townName);
         }
         b.set("#Bounds.Disabled", view == null);
-        b.set("#Note.Text", note);
+        b.set("#BoundsText.Visible", view != null);
+        b.set("#BoundsTextOff.Visible", view == null);
+        b.set("#Note.TextSpans", note);
         return true;
+    }
+
+    /** The words that never change, sent once with the layout. */
+    private static void fixedWords(@Nonnull UICommandBuilder b) {
+        b.set("#LotsTitle.TextSpans", text("title"));
+        b.set("#WidthLabel.TextSpans", text("width"));
+        b.set("#DepthLabel.TextSpans", text("depth"));
+        b.set("#UpLabel.TextSpans", text("up"));
+        b.set("#DownLabel.TextSpans", text("down"));
+        b.set("#PriceStep.TextSpans", text("priceStep"));
+        b.set("#SaveText.TextSpans", text("save"));
+        b.set("#GiveBackText.TextSpans", text("giveBack"));
+        b.set("#PermHead.TextSpans", text("perm.head"));
+        b.set("#PermBreak.TextSpans", text("perm.break"));
+        b.set("#PermPlace.TextSpans", text("perm.place"));
+        b.set("#PermUse.TextSpans", text("perm.use"));
+        // Each quiet button has its words twice: in ink, and faded for when it cannot be pressed.
+        b.set("#OfferPrivateText.TextSpans", text("offer.private"));
+        b.set("#OfferPrivateTextOff.TextSpans", text("offer.private"));
+        b.set("#OfferSaleText.TextSpans", text("offer.sale"));
+        b.set("#OfferSaleTextOff.TextSpans", text("offer.sale"));
+        b.set("#OfferRentText.TextSpans", text("offer.rent"));
+        b.set("#OfferRentTextOff.TextSpans", text("offer.rent"));
+        b.set("#TurnText.TextSpans", text("turn"));
+        b.set("#TurnTextOff.TextSpans", text("turn"));
+        b.set("#EvictText.TextSpans", text("evict"));
+        b.set("#EvictTextOff.TextSpans", text("evict"));
+        b.set("#RemoveText.TextSpans", text("remove"));
+        b.set("#RemoveTextOff.TextSpans", text("remove"));
+        b.set("#BoundsText.TextSpans", text("bounds"));
+        b.set("#BoundsTextOff.TextSpans", text("bounds"));
+    }
+
+    @Nonnull
+    static Message text(@Nonnull String key) {
+        return Message.translation(LANG + key);
+    }
+
+    @Nonnull
+    private static Message spaced(@Nonnull List<Message> parts) {
+        List<Message> out = new java.util.ArrayList<>();
+        for (Message part : parts) {
+            if (!out.isEmpty()) {
+                out.add(Message.raw(" "));
+            }
+            out.add(part);
+        }
+        return Message.join(out.toArray(Message[]::new));
     }
 
     private void fillOffer(
@@ -252,49 +337,45 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
     ) {
         shownOffer = LotRules.offerKey(saved);
         String title;
-        String text;
+        Message text;
         boolean canTake = false;
         boolean mine = held && LotRules.isHolder(saved, c.uuid());
-        String takeText = "Take this lot";
+        Message takeText = text("take");
         boolean afford = false;
         if (saved == null) {
-            title = "Not ready yet";
-            text = "Someone who manages " + townName + " needs to set this lot up before it can be offered.";
+            title = "offer.notReady";
+            text = text("offer.notReadyText").param("town", townName);
         } else if (mine) {
-            title = "This lot is yours";
-            text = "Show bounds marks its edges."
-                + (saved.isRented() ? " Rent of " + saved.getPrice() + " gold is collected from your pack at dawn each"
-                    + " game week while you are here. A missed week is owed with the next one, and two missed weeks in a row"
-                    + " return the lot to the town." : "")
-                + " If you give the lot back, what you built stays and nothing is refunded.";
+            title = "offer.yours";
+            text = saved.isRented()
+                ? text("offer.yoursRented").param("gold", Integer.toString(saved.getPrice()))
+                : text("offer.yoursSold");
         } else if (held) {
-            title = "This lot is taken";
-            text = saved.getHolderName() + " holds this lot.";
+            title = "offer.taken";
+            text = text("offer.takenText").param("name", saved.getHolderName());
         } else if (!LotRules.isOnOffer(saved)) {
-            title = "Not on offer";
-            text = townName + " keeps this lot for itself.";
+            title = "offer.notOffered";
+            text = text("offer.privateText").param("town", townName);
         } else {
             var inventory = InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING);
             long carried = inventory == null ? 0L : InventoryMaterials.count(inventory, GoldCoinPayment.coinItemId());
             afford = carried >= saved.getPrice();
             canTake = true;
+            String gold = Integer.toString(saved.getPrice());
             if (Lot.OFFER_RENT.equals(saved.getOffer())) {
-                title = "For rent";
-                text = "Rent this lot for " + saved.getPrice() + " gold each game week. The first week is paid now from"
-                    + " your pack, and each later week is collected at dawn while you are here. Two missed weeks in a"
-                    + " row return the lot to the town. You carry " + carried + " gold.";
-                takeText = "Rent for " + saved.getPrice() + " gold a week";
+                title = "offer.forRent";
+                text = text("offer.forRentText").param("gold", gold).param("carried", Long.toString(carried));
+                takeText = text("take.rent").param("gold", gold);
             } else {
-                title = "For sale";
-                text = "Buy this lot for " + saved.getPrice() + " gold from your pack. The gold goes to the treasury of "
-                    + townName + ". You carry " + carried + " gold.";
-                takeText = "Buy for " + saved.getPrice() + " gold";
+                title = "offer.forSale";
+                text = text("offer.forSaleText").param("gold", gold).param("town", townName).param("carried", Long.toString(carried));
+                takeText = text("take.buy").param("gold", gold);
             }
         }
-        b.set("#OfferTitle.Text", title);
-        b.set("#OfferText.Text", text);
+        b.set("#OfferTitle.TextSpans", text(title));
+        b.set("#OfferText.TextSpans", text);
         b.set("#Take.Visible", canTake);
-        b.set("#TakeText.Text", takeText);
+        b.set("#TakeText.TextSpans", takeText);
         b.set("#Take.Disabled", !afford);
         b.set("#GiveBack.Visible", mine);
     }
@@ -309,7 +390,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
         Lot saved = c.saved();
         boolean editing = c.manager() && (saved == null || !saved.hasHolder());
         ensureDraft(saved);
-        note = "";
+        note = Message.raw("");
         switch (data.action) {
             case "WidthDown" -> edit(editing, d -> d.setWidth(LotRules.clampSize(d.getWidth() - 1)));
             case "WidthUp" -> edit(editing, d -> d.setWidth(LotRules.clampSize(d.getWidth() + 1)));
@@ -347,7 +428,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             return;
         }
         change.accept(draft);
-        note = "Not saved yet. Show bounds to check it, then press Save lot.";
+        note = text("note.unsaved");
     }
 
     private void save(@Nonnull Context c) {
@@ -367,27 +448,26 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             },
             LotsService.plotBoxes(c.town()));
         if (problem != LotRules.Problem.NONE) {
-            note = problemText(problem);
+            note = text(problemKey(problem)).param("max", Integer.toString(LotRules.MAX_LOTS_PER_TOWN));
             return;
         }
         lots.put(candidate);
         c.tm().updateTown(c.town());
         draft = LotRules.draftOf(candidate);
-        note = "Saved. " + (Lot.OFFER_PRIVATE.equals(candidate.getOffer())
-            ? "The lot is private until you offer it." : "Anyone who uses this sign can now take the lot.");
+        note = text(Lot.OFFER_PRIVATE.equals(candidate.getOffer()) ? "note.savedPrivate" : "note.savedOffered");
     }
 
     @Nonnull
-    private static String problemText(@Nonnull LotRules.Problem problem) {
+    private static String problemKey(@Nonnull LotRules.Problem problem) {
         return switch (problem) {
-            case SIZE -> "That size is not allowed. Width and depth go from 5 to 25.";
-            case PRICE -> "The price must be a multiple of five.";
-            case TOO_MANY -> "This town already has " + LotRules.MAX_LOTS_PER_TOWN + " lots, the most it can hold.";
-            case OUTSIDE_TOWN -> "Part of this lot lies outside the town's land. Make it smaller or turn it.";
-            case OVERLAPS_PLOT -> "This lot would cover a building plot. Make it smaller, turn it or move the sign.";
-            case OVERLAPS_LOT -> "This lot would cover another lot. Make it smaller, turn it or move the sign.";
-            case HELD -> "Someone holds this lot. Evict them before changing it.";
-            case NONE -> "";
+            case SIZE -> "problem.size";
+            case PRICE -> "problem.price";
+            case TOO_MANY -> "problem.tooMany";
+            case OUTSIDE_TOWN -> "problem.outside";
+            case OVERLAPS_PLOT -> "problem.plot";
+            case OVERLAPS_LOT -> "problem.lot";
+            case HELD -> "problem.held";
+            case NONE -> "note.unsaved";
         };
     }
 
@@ -398,7 +478,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
         }
         c.town().getLots().remove(saved.getId());
         c.tm().updateTown(c.town());
-        note = "The lot is removed. The sign can be set up again or broken.";
+        note = text("note.removed");
     }
 
     private void evict(@Nonnull Context c, @Nonnull Store<EntityStore> store) {
@@ -409,6 +489,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
         UUID holder = saved.getHolder();
         String name = saved.getHolderName();
         LotRules.release(saved, false);
+        LotSignState.sync(c.world(), x, y, z, false);
         LotsService.log(c.town(), VillagerReputationService.currentGameEpochDay(store), LotsConstants.LOG_EVICTED, name, null);
         c.tm().updateTown(c.town());
         PlayerRef online = holder == null ? null : LotsService.findInWorld(c.world(), store, holder);
@@ -416,7 +497,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             online.sendMessage(Message.translation(LotsConstants.KEY_EVICTED).param("town", c.town().getDisplayName()));
         }
         draft = LotRules.draftOf(saved);
-        note = name + " no longer holds this lot. It is private until you offer it again.";
+        note = text("note.evicted").param("name", name == null ? "" : name);
     }
 
     private void giveBack(@Nonnull Context c, @Nonnull Store<EntityStore> store) {
@@ -426,20 +507,21 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
         }
         String name = saved.getHolderName();
         LotRules.release(saved, true);
+        LotSignState.sync(c.world(), x, y, z, false);
         LotsService.log(c.town(), VillagerReputationService.currentGameEpochDay(store), LotsConstants.LOG_RETURNED, name, null);
         c.tm().updateTown(c.town());
-        note = "You gave the lot back to " + c.town().getDisplayName() + ".";
+        note = text("note.gaveBack").param("town", c.town().getDisplayName());
     }
 
     private void take(@Nonnull Context c, @Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
         Lot saved = c.saved();
         if (saved == null || !LotRules.isOnOffer(saved)) {
-            note = "This lot is not on offer.";
+            note = text("note.notOffered");
             return;
         }
         if (!LotRules.offerIsAsShown(shownOffer, saved)) {
             // Nothing is charged for an offer the player has not read; the page refills with the new one.
-            note = "This offer has changed. Read it again before you take it.";
+            note = text("note.changed");
             return;
         }
         int price = saved.getPrice();
@@ -447,7 +529,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
         GoldCoinPayment.SpendBreakdown paid =
             inventory == null ? null : GoldCoinPayment.trySpendReturningBreakdown(null, inventory, price, false);
         if (paid == null) {
-            note = "You need " + price + " gold coins in your pack.";
+            note = text("note.needGold").param("gold", Integer.toString(price));
             return;
         }
         boolean rent = Lot.OFFER_RENT.equals(saved.getOffer());
@@ -458,10 +540,11 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             if (player != null) {
                 GoldCoinPayment.refund(null, player, ref, store, paid);
             }
-            note = "This lot is not on offer.";
+            note = text("note.notOffered");
             return;
         }
         c.town().addTreasuryGoldCoins(price);
+        LotSignState.sync(c.world(), x, y, z, true);
         LotsService.log(c.town(), today, rent ? LotsConstants.LOG_RENTED : LotsConstants.LOG_SOLD, name, price);
         c.tm().updateTown(c.town());
         CuriosityEvents.post(
@@ -469,8 +552,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             c.town().getTownId(),
             c.uuid(),
             Map.of("lotId", saved.getId(), rent ? "rent" : "price", Integer.toString(price)));
-        note = rent ? "The lot is yours for a game week. Rent is collected at dawn each week."
-            : "The lot is yours. You can build inside it now.";
+        note = text(rent ? "note.rented" : "note.bought");
     }
 
     private void showBounds(@Nonnull Context c) {
@@ -497,7 +579,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             line(xs[0], ground, zs[a], xs[1], ground, zs[a], DebugUtils.COLOR_YELLOW);
             line(xs[a], ground, zs[0], xs[a], ground, zs[1], DebugUtils.COLOR_YELLOW);
         }
-        note = "The lot's edges are marked for a few moments. Close this page to look.";
+        note = text("note.bounds");
     }
 
     private void line(double ax, double ay, double az, double bx, double by, double bz, @Nonnull Vector3f color) {

@@ -4,8 +4,8 @@ Group { Anchor: (Width: 338, Right: 16);
  Group #PaperA { Anchor: (Top: 6); Background: $B.@Paper; }
  Group #PaperB { Anchor: (Top: 6); Background: $B.@PaperYellow; Visible: false; }
  Group #PaperC { Anchor: (Top: 6); Background: $B.@PaperBlue; Visible: false; }
- Group #CardPaper { Anchor: (Top: 6); LayoutMode: Top; Padding: (Left: 16, Right: 18, Top: 18, Bottom: 18);
-  Group { LayoutMode: Left; Anchor: (Height: 56, Bottom: 8);
+ Group #CardPaper { Anchor: (Top: 6); LayoutMode: Top; Padding: (Left: 16, Right: 18, Top: 16, Bottom: 12);
+  Group { LayoutMode: Left; Anchor: (Height: 56, Bottom: 4);
    Group { Anchor: (Width: 54, Height: 54, Right: 10); Background: $B.@Slot;
     AssetImage #ReqFace { Anchor: (Left: 4, Top: 4, Width: 46, Height: 46); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
    }
@@ -14,21 +14,21 @@ Group { Anchor: (Width: 338, Right: 16);
     Label #Ask { Anchor: (Height: 32); Style: (...$B.@InkSoftLabel, WrapMaxLines: 2); }
    }
   }
-  Group { LayoutMode: Left; Anchor: (Height: 56, Bottom: 6);
+  Group { LayoutMode: Left; Anchor: (Height: 58, Bottom: 6);
    Group { Anchor: (Width: 54, Height: 54, Right: 10); Background: $B.@Slot;
     ItemIcon #Item { Anchor: (Left: 5, Top: 5, Width: 44, Height: 44); }
    }
    Group { FlexWeight: 1; LayoutMode: Top;
-    Label #ItemName { Anchor: (Height: 34); Style: (...$B.@InkBold, Wrap: true); }
-    Label #Carry { Anchor: (Height: 18); Style: $B.@InkSoftLabel; }
+    Label #ItemName { Anchor: (Height: 38); Style: (...$B.@InkBold, FontSize: 13, Wrap: true, WrapMaxLines: 2, VerticalAlignment: Center); }
+    Label #Carry { Anchor: (Height: 18, Top: 2); Style: $B.@InkSoftLabel; }
    }
   }
-  Group { LayoutMode: Left; Anchor: (Height: 28, Bottom: 10);
+  Group { LayoutMode: Left; Anchor: (Height: 28, Bottom: 6);
    ItemIcon #Coin { Anchor: (Width: 24, Height: 24, Right: 8, Top: 2); }
    Label #Reward { FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
   }
   Button #Give { Anchor: (Height: 38); Style: $B.@ButtonStyle;
-   Label #GiveText { Anchor: (Full: 0); HitTestVisible: false; Text: "Hand over"; Style: $B.@ButtonLabel; }
+   Label #GiveText { Anchor: (Full: 0); HitTestVisible: false; Text: "";Style: $B.@ButtonLabel; }
   }
  }
  Group #PinA { Anchor: (Top: 0, Width: 16, Height: 16); Background: $B.@PinRed; }

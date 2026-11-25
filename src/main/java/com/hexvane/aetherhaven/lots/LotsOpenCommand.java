@@ -37,7 +37,7 @@ final class LotsOpenCommand extends AbstractPlayerCommand {
         int y = (int) Math.floor(at.getPosition().y);
         int z = (int) Math.floor(at.getPosition().z);
         var here = ChunkSectionBlockUtil.blockType(world, x, y, z);
-        if (here == null || !LotsConstants.LOT_SIGN_ITEM_ID.equals(here.getId())) {
+        if (!LotsConstants.isLotSign(here)) {
             if (!ChunkSectionBlockUtil.setBlockByKey(world, x, y, z, LotsConstants.LOT_SIGN_ITEM_ID, 0)) {
                 context.sendMessage(Message.raw("Could not place a Lot Sign at " + x + " " + y + " " + z + "."));
                 return;

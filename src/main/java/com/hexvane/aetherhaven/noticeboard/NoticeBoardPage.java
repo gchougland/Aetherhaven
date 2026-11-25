@@ -24,6 +24,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
@@ -33,7 +34,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.time.LocalDateTime;
-import java.time.format.TextStyle;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -59,11 +60,13 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
     static final int NEWS_LINES = 5;
     static final int BIRTHDAY_DAYS = 7;
     static final int BIRTHDAY_ROWS = 3;
+    /** Every line on this page comes from this bundle. */
+    static final String LANG = "aetherhaven_noticeboard.page.";
 
     private final UUID townId;
     private boolean appended;
     @Nullable
-    private String note;
+    private Message note;
 
     public NoticeBoardPage(@Nonnull PlayerRef player, @Nonnull UUID townId) {
         super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
@@ -103,40 +106,53 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
     }
 
     @Nonnull
-    private String give(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull String key) {
+    private Message give(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull String key) {
         int index;
         Long shownDay;
         try {
             int sep = key.indexOf(':');
             if (sep < 0) {
-                return "";
+                return null;
             }
             index = Integer.parseInt(key.substring(0, sep));
             shownDay = Long.parseLong(key.substring(sep + 1));
         } catch (NumberFormatException ex) {
-            return "";
+            return null;
         }
         TownManager[] tm = new TownManager[1];
         TownRecord town = town(store, tm);
         UUID playerUuid = playerRef.getUuid();
         if (town == null || playerUuid == null || !town.hasMemberOrOwner(playerUuid)) {
-            return "Only members of this town can answer its requests.";
+            return text("refuse.notMember");
         }
         World world = store.getExternalData().getWorld();
         var result = NoticeBoardService.handOver(world, store, ref, playerUuid,
             playerRef.getUsername() != null ? playerRef.getUsername() : "A neighbour", tm[0], town, index, shownDay);
         return switch (result.refusal()) {
             case OK -> thanks(result);
-            case STALE -> "A new day has begun. Take a look at today's requests.";
-            case ALREADY_DONE -> "Someone has already helped with that one today.";
-            case NOT_ENOUGH -> "You are not carrying enough of that yet.";
-            case UNKNOWN -> "";
+            case STALE -> text("refuse.stale");
+            case ALREADY_DONE -> text("refuse.done");
+            case NOT_ENOUGH -> text("refuse.notEnough");
+            case UNKNOWN -> null;
         };
     }
 
     @Nonnull
-    private static String thanks(@Nonnull NoticeBoardService.HandOver result) {
-        return NoticeBoardRules.thanks(result.gold(), result.bonus(), result.reputation(), result.goldToTreasury());
+    private static Message thanks(@Nonnull NoticeBoardService.HandOver result) {
+        List<Message> parts = new ArrayList<>();
+        for (String line : NoticeBoardRules.thanksLines(result.bonus(), result.reputation(), result.goldToTreasury())) {
+            if (!parts.isEmpty()) {
+                parts.add(Message.raw(" "));
+            }
+            parts.add(Message.translation(LANG + line)
+                .param("gold", Integer.toString(result.gold())).param("bonus", Integer.toString(result.bonus())));
+        }
+        return Message.join(parts.toArray(Message[]::new));
+    }
+
+    @Nonnull
+    static Message text(@Nonnull String key) {
+        return Message.translation(LANG + key);
     }
 
     @Nonnull
@@ -151,6 +167,12 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
         if (!appended) {
             b.append(LAYOUT);
             appended = true;
+            b.set("#NoticeTitle.TextSpans", text("title"));
+            b.set("#FestivalHead.TextSpans", text("festivalHead"));
+            b.set("#BirthdayHead.TextSpans", text("birthdayHead"));
+            b.set("#TownHead.TextSpans", text("townHead"));
+            b.set("#NewsHead.TextSpans", text("newsHead"));
+            b.set("#RequestsHead.TextSpans", text("requestsHead"));
         }
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
         TownManager[] tm = new TownManager[1];
@@ -159,19 +181,19 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
         b.clear("#News");
         b.clear("#Requests");
         if (plugin == null || town == null) {
-            b.set("#TownName.Text", "This town is gone.");
+            b.set("#TownName.TextSpans", text("townGone"));
             return;
         }
         long today = VillagerReputationService.currentGameEpochDay(store);
         if (NoticeBoardService.ensureToday(plugin, town, today)) {
             tm[0].updateTown(town);
         }
-        b.set("#TownName.Text", town.getDisplayName());
+        b.set("#TownName.TextSpans", Message.raw(town.getDisplayName() == null ? "" : town.getDisplayName()));
         fillToday(b, plugin, town, store);
         fillTown(b, plugin, town);
         fillNews(b, town);
         fillRequests(ref, b, e, store, town);
-        b.set("#Note.Text", note == null ? "" : note);
+        b.set("#Note.TextSpans", note == null ? Message.raw("") : note);
     }
 
     private void fillToday(
@@ -181,15 +203,15 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
         b.set("#FestivalIcon.ItemId", ICON_FESTIVAL);
         WorldTimeResource wtr = store.getResource(WorldTimeResource.getResourceType());
         if (wtr == null) {
-            b.set("#TodayDate.Text", "");
-            b.set("#TodayWeekday.Text", "");
-            b.set("#FestivalText.Text", "");
+            b.set("#TodayDate.TextSpans", Message.raw(""));
+            b.set("#TodayWeekday.TextSpans", Message.raw(""));
+            b.set("#FestivalText.TextSpans", Message.raw(""));
             return;
         }
         LocalDateTime now = wtr.getGameDateTime();
         AetherhavenCalendar.CalendarDate date = AetherhavenCalendar.from(now);
-        b.set("#TodayDate.Text", date.displayText());
-        b.set("#TodayWeekday.Text", now.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH));
+        b.set("#TodayDate.TextSpans", Message.raw(date.displayText()));
+        b.set("#TodayWeekday.TextSpans", text("weekday." + now.getDayOfWeek().name().toLowerCase(Locale.ROOT)));
         var festivals = plugin.getFestivalCatalog();
         FestivalDefinition[] found = new FestivalDefinition[1];
         int days = NoticeBoardRules.daysUntil(AetherhavenCalendar.DAYS_PER_YEAR, d -> {
@@ -198,11 +220,11 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
             return found[0] != null;
         });
         if (days < 0 || found[0] == null) {
-            b.set("#FestivalText.Text", "No festival on the calendar.");
+            b.set("#FestivalText.TextSpans", text("festivalNone"));
         } else {
             String name = found[0].getDisplayName();
-            b.set("#FestivalText.Text", days == 0 ? name + " is today!"
-                : days == 1 ? name + " is tomorrow." : name + " is in " + days + " days.");
+            b.set("#FestivalText.TextSpans", text(days == 0 ? "festivalToday" : days == 1 ? "festivalTomorrow" : "festivalInDays")
+                .param("name", name == null ? "" : name).param("days", Integer.toString(days)));
         }
         Set<String> living = new HashSet<>();
         for (var r : NoticeBoardService.coreResidents(plugin, town)) {
@@ -223,15 +245,17 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
                 List<String> known = NoticeBoardRules.discoveredLoves(
                     town.getVillagerGiftLogByRoleId().get(def.getNpcRoleId()), def.getGiftLoves());
                 String gift = known.isEmpty() ? null : known.get(0);
-                String when = d == 0 ? "Today" : d == 1 ? "Tomorrow" : "In " + d + " days";
-                b.set(row + " #Who.Text", nameOf(def, "A neighbour"));
+                String when = d == 0 ? "bdayToday" : d == 1 ? "bdayTomorrow" : "bdayInDays";
+                b.set(row + " #Who.TextSpans", def.getDisplayName() == null || def.getDisplayName().isBlank()
+                    ? text("neighbour") : Message.raw(def.getDisplayName()));
                 if (gift != null) {
                     b.set(row + " #Gift.ItemId", gift);
-                    b.set(row + " #Love.Text", when + ". Loves " + UiMaterialLabels.itemLabelForPlayer(playerRef, gift));
+                    b.set(row + " #Love.TextSpans", text(when + "Loves").param("days", Integer.toString(d))
+                        .param("item", UiMaterialLabels.itemLabelForPlayer(playerRef, gift)));
                 } else {
                     b.set(row + " #Gift.Visible", false);
                     b.set(row + " #GiftUnknown.Visible", true);
-                    b.set(row + " #Love.Text", when + ". Give gifts to learn what they love.");
+                    b.set(row + " #Love.TextSpans", text(when + "Unknown").param("days", Integer.toString(d)));
                 }
                 rows++;
             }
@@ -240,8 +264,8 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
             b.append("#Birthdays", BIRTHDAY_ROW);
             b.set("#Birthdays[0] #BdayFace.Visible", false);
             b.set("#Birthdays[0] #Gift.ItemId", ICON_TODAY);
-            b.set("#Birthdays[0] #Who.Text", "No birthdays this week.");
-            b.set("#Birthdays[0] #Love.Text", "");
+            b.set("#Birthdays[0] #Who.TextSpans", text("bdayNone"));
+            b.set("#Birthdays[0] #Love.TextSpans", Message.raw(""));
         }
     }
 
@@ -251,13 +275,14 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
         b.set("#ResidentsIcon.ItemId", ICON_RESIDENTS);
         b.set("#FoodIcon.ItemId", ICON_FOOD);
         b.set("#TreasuryIcon.ItemId", GoldCoinPayment.coinItemId());
-        b.set("#LevelText.Text", snap.nextLevelPopulation() > 0
-            ? "Level " + snap.level() + ". Next at " + snap.nextLevelPopulation() + " residents."
-            : "Level " + snap.level() + ". The highest level!");
+        b.set("#LevelText.TextSpans", text(snap.nextLevelPopulation() > 0 ? "level" : "levelTop")
+            .param("level", Integer.toString(snap.level())).param("next", Integer.toString(snap.nextLevelPopulation())));
         b.set("#LevelBar.Value", snap.levelProgress());
-        b.set("#ResidentsText.Text", snap.residents() == 1 ? "1 resident" : snap.residents() + " residents");
-        b.set("#FoodText.Text", "Food " + snap.foodPoints() + ", enough for " + snap.capacity() + " residents");
-        b.set("#TreasuryText.Text", town.getTreasuryGoldCoinCount() + " gold in the treasury");
+        b.set("#ResidentsText.TextSpans", text(snap.residents() == 1 ? "residentsOne" : "residents")
+            .param("count", Integer.toString(snap.residents())));
+        b.set("#FoodText.TextSpans", text("food")
+            .param("food", Integer.toString(snap.foodPoints())).param("capacity", Integer.toString(snap.capacity())));
+        b.set("#TreasuryText.TextSpans", text("treasury").param("gold", Long.toString(town.getTreasuryGoldCoinCount())));
     }
 
     private static void fillNews(@Nonnull UICommandBuilder b, @Nonnull TownRecord town) {
@@ -270,7 +295,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
             b.append("#News", NEWS_ROW);
             b.set("#News[0] #Pin.ItemId", ICON_NEWS);
             b.set("#News[0] #When.Text", "");
-            b.set("#News[0] #Line.Text", "Nothing has happened yet. Quiet days are nice too.");
+            b.set("#News[0] #Line.TextSpans", text("newsNone"));
             return;
         }
         for (int i = 0; i < latest.size(); i++) {
@@ -308,37 +333,39 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
             }
             b.set(card + " #ReqFace.AssetPath", NpcPortraitProvider.portraitPathForRoleId(r.getVillagerRoleId()));
             b.set(card + " #Villager.Text", nameOf(def, r.getKind()));
-            b.set(card + " #Ask.Text", r.isDone() ? "All sorted, thank you!" : "Could anyone spare a few of these?");
+            b.set(card + " #Ask.TextSpans", text(r.isDone() ? "askDone" : "ask"));
             b.set(card + " #Item.ItemId", r.getItemId());
-            b.set(card + " #ItemName.Text", r.getCount() + " x " + UiMaterialLabels.itemLabelForPlayer(playerRef, r.getItemId()));
+            b.set(card + " #ItemName.TextSpans", text("itemCount").param("count", Integer.toString(r.getCount()))
+                .param("item", UiMaterialLabels.itemLabelForPlayer(playerRef, r.getItemId())));
             int carried = InventoryMaterials.count(pack, r.getItemId());
-            b.set(card + " #Carry.Text", r.isDone() ? "" : "You carry " + carried);
+            b.set(card + " #Carry.TextSpans", r.isDone() ? Message.raw("") : text("carry").param("count", Integer.toString(carried)));
             b.set(card + " #Coin.ItemId", GoldCoinPayment.coinItemId());
-            b.set(card + " #Reward.Text", r.getGold() + " gold and a little friendship");
-            b.set(card + " #GiveText.Text", r.isDone() ? "Done" : "Hand over");
+            b.set(card + " #Reward.TextSpans", text("reward").param("gold", Integer.toString(r.getGold())));
+            b.set(card + " #GiveText.TextSpans", text(r.isDone() ? "giveDone" : "give"));
             b.set(card + " #Give.Disabled", r.isDone() || carried < r.getCount());
             e.addEventBinding(CustomUIEventBindingType.Activating, card + " #Give",
                 EventData.of("Action", "Give").append("Key", i + ":" + board.getDay()), false);
         }
         if (requests.isEmpty()) {
             b.append("#Requests", REQUEST_CARD);
-            b.set("#Requests[0] #Villager.Text", "Nothing pinned yet");
-            b.set("#Requests[0] #Ask.Text", "Villagers who move in will pin requests here each morning.");
+            b.set("#Requests[0] #Villager.TextSpans", text("emptyTitle"));
+            b.set("#Requests[0] #Ask.TextSpans", text("emptyAsk"));
             b.set("#Requests[0] #ReqFace.Visible", false);
             b.set("#Requests[0] #Item.ItemId", ICON_NEWS);
-            b.set("#Requests[0] #ItemName.Text", "Check back tomorrow");
-            b.set("#Requests[0] #Carry.Text", "");
+            b.set("#Requests[0] #ItemName.TextSpans", text("emptyItem"));
+            b.set("#Requests[0] #Carry.TextSpans", Message.raw(""));
             b.set("#Requests[0] #Coin.ItemId", GoldCoinPayment.coinItemId());
-            b.set("#Requests[0] #Reward.Text", "Requests pay gold and friendship");
+            b.set("#Requests[0] #Reward.TextSpans", text("emptyReward"));
             b.set("#Requests[0] #Give.Visible", false);
-            b.set("#BonusText.Text", "No core villagers live here yet, so nobody is asking for help.");
+            b.set("#BonusText.TextSpans", text("bonusNoVillagers"));
         } else if (board.isBonusPaid()) {
-            b.set("#BonusText.Text", "Every request is done today. The town thanks you!");
+            b.set("#BonusText.TextSpans", text("bonusPaid"));
         } else if (requests.size() < NoticeBoardRules.REQUESTS_PER_DAY) {
-            b.set("#BonusText.Text", done + " of " + requests.size() + " done. New requests come each morning.");
+            b.set("#BonusText.TextSpans", text("bonusFew")
+                .param("done", Integer.toString(done)).param("count", Integer.toString(requests.size())));
         } else {
-            b.set("#BonusText.Text", done + " of " + requests.size() + " done. Finish all three for "
-                + NoticeBoardRules.ALL_DONE_BONUS_GOLD + " bonus gold.");
+            b.set("#BonusText.TextSpans", text("bonusAll").param("done", Integer.toString(done))
+                .param("count", Integer.toString(requests.size())).param("gold", Integer.toString(NoticeBoardRules.ALL_DONE_BONUS_GOLD)));
         }
     }
 
