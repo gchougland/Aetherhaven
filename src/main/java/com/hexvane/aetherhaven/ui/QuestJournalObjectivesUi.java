@@ -48,6 +48,21 @@ public final class QuestJournalObjectivesUi {
         @Nonnull Store<EntityStore> store,
         @Nonnull AetherhavenPlugin plugin
     ) {
+        applyStoryQuest(commandBuilder, quests, questId, town, worldProgress, playerProgress, store, plugin, null);
+    }
+
+    /** @param viewer the player reading the journal, for the count of a step an addon counts */
+    public static void applyStoryQuest(
+        @Nonnull UICommandBuilder commandBuilder,
+        @Nonnull QuestCatalog quests,
+        @Nonnull String questId,
+        @Nullable TownRecord town,
+        @Nullable WorldNpcPlayerProgress worldProgress,
+        @Nullable PlayerQuestProgress playerProgress,
+        @Nonnull Store<EntityStore> store,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nullable Ref<EntityStore> viewer
+    ) {
         commandBuilder.clear(STEPS_LIST);
         QuestDefinition def = quests.get(questId);
         if (def == null) {
@@ -66,12 +81,19 @@ public final class QuestJournalObjectivesUi {
         }
         for (int i = 0; i < objectives.size(); i++) {
             QuestObjective objective = objectives.get(i);
-            boolean complete = isStoryObjectiveComplete(questId, objective, town, worldProgress, playerProgress);
+            boolean written = isStoryObjectiveComplete(questId, objective, town, worldProgress, playerProgress);
+            // A step an addon counts shows this reader's own count, and reads as done once the count is reached.
+            boolean complete = written
+                || (town != null && com.hexvane.aetherhaven.quest.AddonObjectives.liveComplete(objective, viewer, store));
             Message label =
                 Message.raw(String.valueOf(i + 1))
                     .insert(Message.raw(". "))
                     .insert(quests.formatObjectiveLine(objective, targetName, town, store, plugin, questId))
                     .insert(killProgressSuffix(questId, objective, town, worldProgress, playerProgress));
+            Message counted = com.hexvane.aetherhaven.quest.AddonObjectives.suffix(objective, written, viewer, store);
+            if (counted != null) {
+                label = label.insert(counted);
+            }
             appendRow(
                 commandBuilder,
                 i,

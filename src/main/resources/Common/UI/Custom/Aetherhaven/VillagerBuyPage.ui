@@ -1,0 +1,44 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+// Selling to a villager (api.VillagerBuyers). One row per stack the villager buys; rows are VillagerBuyRow.ui.
+// Text colours are the mod's own: parchment #e8dcc8, walnut #c9a27a, iron #b9bec6, oxblood #d98a80 for a refusal.
+$C.@PageOverlay { LayoutMode: Middle;
+ $C.@DecoratedContainer { Anchor: (Width: 760, Height: 640);
+  #Title { Label #BuyerTitle { Text: ""; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
+  #Content { LayoutMode: Top; Padding: (Full: 18);
+   Group { LayoutMode: Left; Anchor: (Height: 92, Bottom: 12); Padding: (Full: 10); Background: $T.@Panel;
+    Group { Anchor: (Width: 72, Height: 72, Right: 14); Background: $T.@Slot;
+     AssetImage #BuyerPortrait { Anchor: (Left: 4, Top: 4, Width: 64, Height: 64); }
+    }
+    Group { LayoutMode: Top; FlexWeight: 1;
+     Label #BuyerName { Anchor: (Height: 28); Style: (...$C.@DefaultLabelStyle, FontSize: 19, RenderBold: true, TextColor: #e8dcc8); }
+     Label #BuyerNote { Anchor: (Height: 40); Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #b9bec6); }
+    }
+    Group { LayoutMode: Left; Anchor: (Width: 190, Height: 56, Top: 8, Left: 12); Padding: (Horizontal: 10, Vertical: 6); Background: $T.@Inset;
+     ItemIcon #PurseIcon { Anchor: (Width: 40, Height: 40, Right: 10); }
+     Group { LayoutMode: Top; FlexWeight: 1;
+      Label #PurseLabel { Anchor: (Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #c9a27a); }
+      Label #PurseValue { Anchor: (Height: 24); Style: (...$C.@DefaultLabelStyle, FontSize: 18, RenderBold: true, TextColor: #e8dcc8); }
+     }
+    }
+   }
+   Group { LayoutMode: TopScrolling; FlexWeight: 1; ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Group #SellRows { LayoutMode: Top; }
+    Group #EmptyBox { LayoutMode: Top; Anchor: (Height: 150); Padding: (Full: 16); Background: $T.@Inset; Visible: false;
+     Group { LayoutMode: Center; Anchor: (Height: 60);
+      ItemIcon #EmptyIcon { Anchor: (Width: 48, Height: 48); }
+     }
+     Label #EmptyNote { Anchor: (Height: 50); Style: (...$C.@DefaultLabelStyle, FontSize: 15, Wrap: true, HorizontalAlignment: Center, TextColor: #b9bec6); }
+    }
+   }
+   Label #SellStatus { Anchor: (Height: 26, Top: 8); Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #e8dcc8); }
+   Group { LayoutMode: Left; Anchor: (Height: 44, Top: 6);
+    ItemIcon #TotalIcon { Anchor: (Width: 36, Height: 36, Top: 4, Right: 10); }
+    Label #TotalLine { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 15, VerticalAlignment: Center, TextColor: #c9a27a); }
+    $C.@TextButton #SellEverything { Text: ""; Anchor: (Width: 230, Right: 10); }
+    $C.@SecondaryTextButton #CloseBuy { Text: ""; Anchor: (Width: 130); }
+   }
+  }
+ }
+}
+$C.@BackButton {}

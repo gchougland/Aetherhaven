@@ -17,6 +17,7 @@ import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.tourist.TouristMoveInRequirements;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.io.InputStream;
@@ -133,7 +134,7 @@ public final class QuestCatalog {
         @Nonnull Map<String, QuestDefinition> map,
         @Nonnull String resourcePath
     ) {
-        QuestDefinition def = gson.fromJson(o, QuestDefinition.class);
+        QuestDefinition def = parse(gson, o);
         if (def == null || def.idOrEmpty().isBlank()) {
             LOGGER.atWarning().log("Skipping quest JSON without id: %s", resourcePath);
             return;
@@ -153,6 +154,29 @@ public final class QuestCatalog {
             LOGGER.atInfo().log("Quest id %s overridden by later asset (%s)", id, resourcePath);
         }
         map.put(id, def);
+    }
+
+    /**
+     * Reads one quest and gives each objective its own JSON object, so an objective counted by an addon
+     * ({@code kind: addon}) can hand the addon any fields the file wrote.
+     */
+    @Nullable
+    public static QuestDefinition parse(@Nonnull Gson gson, @Nonnull JsonObject questJson) {
+        QuestDefinition def = gson.fromJson(questJson, QuestDefinition.class);
+        if (def == null) {
+            return null;
+        }
+        JsonElement raw = questJson.get("objectives");
+        List<QuestObjective> objectives = def.objectivesOrEmpty();
+        if (raw != null && raw.isJsonArray()) {
+            JsonArray array = raw.getAsJsonArray();
+            for (int i = 0; i < objectives.size() && i < array.size(); i++) {
+                if (objectives.get(i) != null && array.get(i).isJsonObject()) {
+                    objectives.get(i).attachRaw(array.get(i).getAsJsonObject().deepCopy());
+                }
+            }
+        }
+        return def;
     }
 
     private static void validateQuest(@Nonnull QuestDefinition def, @Nonnull String resourcePath) {
@@ -178,6 +202,15 @@ public final class QuestCatalog {
             String kind = k.trim();
             if (!isKnownObjectiveKind(kind)) {
                 LOGGER.atWarning().log("Unknown objective kind %s in quest %s", kind, def.idOrEmpty());
+            }
+            if (AddonObjectives.is(o)) {
+                // Whether the type is registered cannot be told here: addons register after quests are read.
+                if (o.addonType() == null) {
+                    LOGGER.atWarning().log("Quest %s addon objective needs a type (%s)", def.idOrEmpty(), resourcePath);
+                }
+                if (o.id() == null || o.id().isBlank()) {
+                    LOGGER.atWarning().log("Quest %s addon objective needs an id (%s)", def.idOrEmpty(), resourcePath);
+                }
             }
             if ("entity_kills".equalsIgnoreCase(kind)) {
                 if (o.killCount() <= 0) {
@@ -223,6 +256,7 @@ public final class QuestCatalog {
                 "workplace_bench_placed",
                 "workplace_food_tended",
                 "custom",
+                "addon",
                 "entity_kills" -> true;
             default -> false;
         };
@@ -409,6 +443,18 @@ public final class QuestCatalog {
         @Nullable Store<EntityStore> store,
         @Nullable AetherhavenPlugin plugin
     ) {
+        return objectivesMessage(questId, town, store, plugin, null);
+    }
+
+    /** @param viewer the player reading, for the count of a step an addon counts; null shows that count as 0 */
+    @Nonnull
+    public Message objectivesMessage(
+        @Nonnull String questId,
+        @Nullable TownRecord town,
+        @Nullable Store<EntityStore> store,
+        @Nullable AetherhavenPlugin plugin,
+        @Nullable Ref<EntityStore> viewer
+    ) {
         QuestDefinition def = get(questId);
         if (def == null) {
             return Message.raw("");
@@ -432,12 +478,17 @@ public final class QuestCatalog {
             }
             QuestObjective o = lines.get(i);
             Message lineMsg = formatObjectiveLine(o, targetName, town, store, plugin, qid);
-            boolean complete = town != null && QuestProgressionService.isObjectiveComplete(town, qid, o);
+            boolean written = town != null && QuestProgressionService.isObjectiveComplete(town, qid, o);
+            boolean complete = written || (town != null && AddonObjectives.liveComplete(o, viewer, store));
             out = out
                 .insert(Message.raw(objectiveStatusMarker(complete)))
                 .insert(Message.raw(String.valueOf(i + 1)))
                 .insert(Message.raw(". "))
                 .insert(lineMsg);
+            Message counted = AddonObjectives.suffix(o, written, viewer, store);
+            if (counted != null) {
+                out = out.insert(counted);
+            }
             if (town != null
                 && o.kind() != null
                 && "entity_kills".equalsIgnoreCase(o.kind().trim())
@@ -467,15 +518,27 @@ public final class QuestCatalog {
         @Nullable Store<EntityStore> store,
         @Nullable AetherhavenPlugin plugin
     ) {
+        return currentObjectiveMessage(questId, town, store, plugin, null);
+    }
+
+    /** @param viewer the player whose tracker this is, for a step an addon counts; null shows that count as 0 */
+    @Nonnull
+    public Message currentObjectiveMessage(
+        @Nonnull String questId,
+        @Nonnull TownRecord town,
+        @Nullable Store<EntityStore> store,
+        @Nullable AetherhavenPlugin plugin,
+        @Nullable Ref<EntityStore> viewer
+    ) {
         if (plugin == null) {
-            return objectivesMessage(questId, town, store, null);
+            return objectivesMessage(questId, town, store, null, viewer);
         }
         QuestProgressionService.reconcile(plugin, town, questId);
         QuestDefinition def = get(questId);
-        QuestObjective objective = QuestProgressionService.currentObjective(plugin, town, questId);
         if (def == null) {
             return Message.raw("");
         }
+        QuestObjective objective = QuestProgressionService.currentObjective(def, town, questId, viewer, store);
         if (objective == null) {
             return hudObjectiveWhenAllGameplayComplete(questId, def, town, store, plugin);
         }
@@ -491,6 +554,10 @@ public final class QuestCatalog {
             int required = Math.max(1, objective.killCount());
             out = out.insert(Message.raw(" (" + Math.min(current, required) + "/" + required + ")"));
         }
+        Message counted = AddonObjectives.suffix(objective, false, viewer, store);
+        if (counted != null) {
+            out = out.insert(counted);
+        }
         return out;
     }
 
@@ -504,6 +571,18 @@ public final class QuestCatalog {
         @Nonnull TownRecord town,
         @Nullable AetherhavenPlugin plugin
     ) {
+        return hudPinnedObjectiveKey(questId, town, plugin, null, null);
+    }
+
+    /** @param viewer the player whose tracker this is: the count of a step an addon counts is part of the key */
+    @Nonnull
+    public String hudPinnedObjectiveKey(
+        @Nonnull String questId,
+        @Nonnull TownRecord town,
+        @Nullable AetherhavenPlugin plugin,
+        @Nullable Ref<EntityStore> viewer,
+        @Nullable Store<EntityStore> store
+    ) {
         if (plugin == null) {
             return "";
         }
@@ -512,11 +591,14 @@ public final class QuestCatalog {
         if (def == null) {
             return "";
         }
-        QuestObjective current = QuestProgressionService.currentObjective(def, town, questId);
+        QuestObjective current = QuestProgressionService.currentObjective(def, town, questId, viewer, store);
         if (current != null) {
             // A line that names things in the town changes when the town does, while the step stays the same.
             String words = WorkplaceObjectiveText.signature(current, town, plugin);
             String key = objectiveProgressKey(questId, town, current);
+            if (AddonObjectives.is(current)) {
+                key = key + ':' + AddonObjectives.key(current, viewer, store);
+            }
             return words.isEmpty() ? key : key + '|' + words;
         }
         for (QuestObjective objective : def.objectivesOrEmpty()) {

@@ -86,7 +86,7 @@ public final class AetherhavenHudSnapshotService {
         long treasuryCoins = town != null ? Math.max(0L, town.getTreasuryGoldCoinCount()) : 0L;
         List<HudQuestEntry> quests =
             preferences.isHudShowQuests()
-                ? pinnedQuests(town, worldProgress, playerProgress, store, preferences.getPinnedQuestIds())
+                ? pinnedQuests(town, worldProgress, playerProgress, store, preferences.getPinnedQuestIds(), playerEntity)
                 : List.of();
         return new AetherhavenHudSnapshot(
             preferences.isHudShowTime(),
@@ -114,6 +114,22 @@ public final class AetherhavenHudSnapshotService {
         @Nullable PlayerQuestProgress playerProgress,
         @Nonnull Store<EntityStore> store,
         @Nonnull List<String> pinnedQuestIds
+    ) {
+        return pinnedQuests(town, worldProgress, playerProgress, store, pinnedQuestIds, null);
+    }
+
+    /**
+     * @param viewer the player whose tracker this is. A step counted by an addon shows this player's count; with no
+     *     viewer it shows 0. Reading it never writes.
+     */
+    @Nonnull
+    public List<HudQuestEntry> pinnedQuests(
+        @Nullable TownRecord town,
+        @Nullable WorldNpcPlayerProgress worldProgress,
+        @Nullable PlayerQuestProgress playerProgress,
+        @Nonnull Store<EntityStore> store,
+        @Nonnull List<String> pinnedQuestIds,
+        @Nullable Ref<EntityStore> viewer
     ) {
         List<HudQuestEntry> entries = new ArrayList<>(MAX_QUESTS);
         QuestCatalog storyCatalog = plugin.getQuestCatalog();
@@ -189,8 +205,8 @@ public final class AetherhavenHudSnapshotService {
                         HudQuestEntry.Source.STORY,
                         questId,
                         storyCatalog.journalTitle(questId, town, store, plugin),
-                        storyCatalog.currentObjectiveMessage(questId, town, store, plugin),
-                        storyCatalog.hudPinnedObjectiveKey(questId, town, plugin)
+                        storyCatalog.currentObjectiveMessage(questId, town, store, plugin, viewer),
+                        storyCatalog.hudPinnedObjectiveKey(questId, town, plugin, viewer, store)
                     )
                 );
             }

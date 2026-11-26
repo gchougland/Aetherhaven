@@ -60,6 +60,77 @@ class AddonDialogueTest {
     }
 
     @Test
+    void handlersTypedWithApiInterfacesAreUsedAndGetAnOutcome() {
+        DialogueConditionRegistry conditions = new DialogueConditionRegistry();
+        DialogueActionRegistry actions = new DialogueActionRegistry();
+        DialogueCondition rank = (c, player, store, npc) -> c.get("rank").getAsInt() <= 3;
+        DialogueAction leave = (a, player, store, out, npc) -> {
+            out.setCloseDialogue(true);
+            out.goTo(" fined ");
+            out.setAfterClose(() -> {});
+        };
+        AddonRegistration condition = AddonDialogue.registerCondition(conditions, "magpies.rank_at_least", rank);
+        AddonRegistration action = AddonDialogue.registerAction(actions, "magpies.pay_fine", leave);
+
+        assertEquals(Boolean.TRUE, conditions.tryEvaluate("magpies.rank_at_least", condition("magpies.rank_at_least", 2), null, null, null));
+        com.hexvane.aetherhaven.dialogue.DialogueActionBatchResult out = new com.hexvane.aetherhaven.dialogue.DialogueActionBatchResult();
+        assertTrue(actions.dispatch("magpies.pay_fine", new JsonObject(), null, null, out, null));
+        assertTrue(out.isCloseDialogue());
+        assertEquals("fined", out.getGotoNodeId());
+        assertTrue(out.hasAfterClose());
+
+        condition.unregister();
+        action.unregister();
+        assertNull(conditions.tryEvaluate("magpies.rank_at_least", condition("magpies.rank_at_least", 2), null, null, null));
+        assertFalse(actions.dispatch("magpies.pay_fine", new JsonObject(), null, null, out, null));
+    }
+
+    @Test
+    void aThrowingApiHandlerCountsAsFalseOrNothing() {
+        DialogueConditionRegistry conditions = new DialogueConditionRegistry();
+        DialogueActionRegistry actions = new DialogueActionRegistry();
+        DialogueCondition broken = (c, p, s, n) -> { throw new IllegalStateException("x"); };
+        DialogueAction brokenAct = (a, p, s, o, n) -> { throw new NoClassDefFoundError("gone"); };
+        AddonDialogue.registerCondition(conditions, "broken.check", broken);
+        AddonDialogue.registerAction(actions, "broken.act", brokenAct);
+        assertEquals(Boolean.FALSE, conditions.tryEvaluate("broken.check", new JsonObject(), null, null, null));
+        assertDoesNotThrow(() -> actions.dispatch("broken.act", new JsonObject(), null, null,
+            new com.hexvane.aetherhaven.dialogue.DialogueActionBatchResult(), null));
+    }
+
+    /** The Bug Catching addon was built against these two methods. Their descriptors must not move. */
+    @Test
+    void theOverloadsAnAddonAlreadyLinksToAreStillThere() throws Exception {
+        assertEquals(AddonRegistration.class,
+            AddonDialogue.class.getMethod("registerCondition", String.class, DialogueConditionRegistry.Handler.class).getReturnType());
+        assertEquals(AddonRegistration.class,
+            AddonDialogue.class.getMethod("registerAction", String.class, DialogueActionRegistry.Handler.class).getReturnType());
+        assertEquals(AddonRegistration.class,
+            AddonDialogue.class.getMethod("registerCondition", String.class, DialogueCondition.class).getReturnType());
+        assertEquals(AddonRegistration.class,
+            AddonDialogue.class.getMethod("registerAction", String.class, DialogueAction.class).getReturnType());
+        // The old handler's one abstract method keeps the shape a compiled lambda implements.
+        assertEquals(void.class, DialogueActionRegistry.Handler.class.getMethod("run", JsonObject.class,
+            com.hypixel.hytale.component.Ref.class, com.hypixel.hytale.component.Store.class,
+            com.hexvane.aetherhaven.dialogue.DialogueActionBatchResult.class, com.hypixel.hytale.component.Ref.class).getReturnType());
+        assertTrue(DialogueCondition.class.isAssignableFrom(DialogueConditionRegistry.Handler.class));
+        assertTrue(DialogueAction.class.isAssignableFrom(DialogueActionRegistry.Handler.class));
+        assertTrue(DialogueOutcome.class.isAssignableFrom(com.hexvane.aetherhaven.dialogue.DialogueActionBatchResult.class));
+    }
+
+    /** A lambda written in place, as the addon writes them, must still pick one overload. This test is the compile. */
+    @Test
+    void lambdasWrittenInPlaceAreNotAmbiguous() {
+        DialogueConditionRegistry conditions = new DialogueConditionRegistry();
+        DialogueActionRegistry actions = new DialogueActionRegistry();
+        AddonDialogue.registerCondition(conditions, "cozybugs.jars_held", (condition, player, store, npc) -> true);
+        AddonDialogue.registerAction(actions, "cozybugs.take_jars", (action, player, store, out, npc) -> out.setCloseDialogue(true));
+        com.hexvane.aetherhaven.dialogue.DialogueActionBatchResult out = new com.hexvane.aetherhaven.dialogue.DialogueActionBatchResult();
+        assertTrue(actions.dispatch("cozybugs.take_jars", new JsonObject(), null, null, out, null));
+        assertTrue(out.isCloseDialogue());
+    }
+
+    @Test
     void addonTypesCannotReplaceBaseTypesOrEachOther() {
         DialogueActionRegistry actions = new DialogueActionRegistry();
         assertThrows(IllegalArgumentException.class, () -> AddonDialogue.registerAction(actions, "start_quest", (a, p, s, o, n) -> {}));

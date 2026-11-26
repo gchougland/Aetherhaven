@@ -806,7 +806,7 @@ public final class AetherhavenDialogueWorldView implements DialogueWorldView {
         if (town == null) {
             return false;
         }
-        return QuestProgressionService.isQuestObjectiveIncomplete(plugin, town, questId, objectiveId);
+        return QuestProgressionService.isQuestObjectiveIncomplete(plugin, town, questId, objectiveId, playerRef, store);
     }
 
     @Override
@@ -820,7 +820,7 @@ public final class AetherhavenDialogueWorldView implements DialogueWorldView {
         if (town == null) {
             return false;
         }
-        return QuestProgressionService.isQuestObjectiveComplete(plugin, town, questId, objectiveId);
+        return QuestProgressionService.isQuestObjectiveComplete(plugin, town, questId, objectiveId, playerRef, store);
     }
 
     @Override

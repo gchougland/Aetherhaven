@@ -2439,7 +2439,8 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
                 worldProgress,
                 null,
                 entityStore,
-                plugin
+                plugin,
+                viewerRef
             );
         } else {
             QuestJournalObjectivesUi.clear(commandBuilder);

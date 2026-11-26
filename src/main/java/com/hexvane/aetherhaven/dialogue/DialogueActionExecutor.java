@@ -132,6 +132,19 @@ public final class DialogueActionExecutor {
                     if(player!=null&&pr!=null)player.getPageManager().openCustomPage(playerRef,store,new com.hexvane.aetherhaven.workplace.RancherHerdPage(pr,townId,plotId,true));
                 });
             }
+            case "open_buy_page" -> {
+                // The villager buys from the player. What it buys and for how much comes from api.VillagerBuyers.
+                NPCComponent buyer = npcRef == null || !npcRef.isValid() ? null : store.getComponent(npcRef, NPCComponent.getComponentType());
+                String role = buyer == null || buyer.getRoleName() == null ? "" : buyer.getRoleName().trim();
+                if (role.isEmpty()) return;
+                if (!com.hexvane.aetherhaven.api.VillagerBuyers.hasBuyer(role)) {
+                    var pr = store.getComponent(playerRef, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
+                    if (pr != null) pr.sendMessage(Message.translation(com.hexvane.aetherhaven.ui.VillagerBuyPage.KEY_NOT_BUYING));
+                    return;
+                }
+                out.setCloseDialogue(true);
+                out.setAfterClose(() -> com.hexvane.aetherhaven.ui.VillagerBuyPage.open(playerRef, store, role, npcRef));
+            }
             case "open_hunts" -> {
                 if(plugin==null||npcRef==null||!npcRef.isValid())return;
                 var binding=store.getComponent(npcRef,TownVillagerBinding.getComponentType());
@@ -608,6 +621,16 @@ public final class DialogueActionExecutor {
             QuestProgressionService.initialize(plugin, town, qid);
             QuestLifecycleEffects.runOnStart(world, plugin, town, tm, precheck, npcUuidForStart);
             tm.updateTown(town);
+        }
+        if (precheck != null) {
+            // Steps an addon counts are written down here, for the player who is finishing the quest. One that is
+            // short, or whose addon is not installed, keeps the quest open.
+            QuestProgressionService.reconcile(plugin, town, qid);
+            com.hexvane.aetherhaven.quest.AddonObjectives.latch(precheck, town, qid, playerRef, store);
+            if (com.hexvane.aetherhaven.quest.AddonObjectives.anyOpen(precheck, town, qid)) {
+                tm.updateTown(town);
+                return;
+            }
         }
         if (precheck != null && !QuestProgressionService.advanceDialogueTurnIn(plugin, town, qid)) {
             tm.updateTown(town);

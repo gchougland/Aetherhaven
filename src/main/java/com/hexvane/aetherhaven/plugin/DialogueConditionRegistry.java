@@ -11,8 +11,10 @@ import javax.annotation.Nullable;
 
 /** Extensible dialogue condition dispatch keyed by JSON {@code "type"} field. */
 public final class DialogueConditionRegistry {
+    /** The registry's own handler type. Addons name {@link com.hexvane.aetherhaven.api.DialogueCondition} instead. */
     @FunctionalInterface
-    public interface Handler {
+    public interface Handler extends com.hexvane.aetherhaven.api.DialogueCondition {
+        @Override
         boolean test(
             @Nonnull JsonObject condition,
             @Nonnull Ref<EntityStore> playerRef,

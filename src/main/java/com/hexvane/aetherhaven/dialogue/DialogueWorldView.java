@@ -19,6 +19,18 @@ public interface DialogueWorldView {
 
     boolean hasItem(@Nonnull Ref<EntityStore> playerRef, @Nonnull Store<EntityStore> store, @Nonnull String itemId, int minCount);
 
+    /**
+     * How many items the player carries whose item has this tag ({@code Family=CozyBugs}, or {@code Family} for the
+     * key alone). For the condition {@code item_tag}.
+     */
+    default int countItemsWithTag(@Nonnull Ref<EntityStore> playerRef, @Nonnull Store<EntityStore> store, @Nonnull String tag) {
+        if (store.getComponent(playerRef, Player.getComponentType()) == null) {
+            return 0;
+        }
+        CombinedItemContainer inv = InventoryComponent.getCombined(store, playerRef, InventoryComponent.EVERYTHING);
+        return com.hexvane.aetherhaven.inventory.ItemTags.count(inv, tag);
+    }
+
     boolean isVillagerInTown(@Nonnull String villagerId);
 
     /** Town-scoped quest active (Aetherhaven towns). Default: false. */

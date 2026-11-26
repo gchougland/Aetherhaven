@@ -1,0 +1,23 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+// One stack the villager buys: its picture, name and what it carries, the price, and the two sell buttons.
+Group { LayoutMode: Left; Anchor: (Height: 64, Bottom: 4); Padding: (Horizontal: 8, Vertical: 6); Background: $T.@Card;
+  Button #Tile { Anchor: (Width: 52, Height: 52, Right: 12); TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+    Style: (Default: (Background: $T.@Slot), Hovered: (Background: $T.@CardHovered), Pressed: (Background: $T.@CardHovered), Disabled: (Background: $T.@Slot));
+    ItemIcon #Icon { Anchor: (Left: 6, Top: 6, Width: 40, Height: 40); }
+    AssetImage #Art { Anchor: (Left: 6, Top: 6, Width: 40, Height: 40); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; HitTestVisible: false; Visible: false; }
+  }
+  Group { LayoutMode: Top; FlexWeight: 1;
+    Label #RowName { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #e8dcc8); }
+    Label #RowDetail { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b9bec6); }
+  }
+  Group { LayoutMode: Top; Anchor: (Width: 170, Right: 10);
+    Group { LayoutMode: Left; Anchor: (Height: 26);
+      ItemIcon #CoinIcon { Anchor: (Width: 22, Height: 22, Top: 2, Right: 6); }
+      Label #RowEach { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #e8dcc8); }
+    }
+    Label #RowTotal { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #c9a27a); }
+  }
+  $C.@SecondaryTextButton #SellOne { Padding: (Horizontal: 8); Text: ""; Anchor: (Width: 96, Height: 40, Top: 6, Right: 6); }
+  $C.@TextButton #SellStack { Padding: (Horizontal: 8); Text: ""; Anchor: (Width: 132, Height: 40, Top: 6); }
+}

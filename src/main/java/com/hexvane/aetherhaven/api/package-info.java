@@ -17,6 +17,12 @@
  *   <li>H11 {@link com.hexvane.aetherhaven.api.VillagerActivity}: what a villager is doing, read only.</li>
  *   <li>H13 {@link com.hexvane.aetherhaven.api.AddonDialogue}: dialogue conditions and actions.</li>
  *   <li>A1 {@link com.hexvane.aetherhaven.api.CritterCatchService}: one critter net swing with every base rule.</li>
+ *   <li>{@link com.hexvane.aetherhaven.api.AddonAssetPacks}: a second asset pack inside an addon's jar.</li>
+ *   <li>{@link com.hexvane.aetherhaven.api.DialogueCondition}, {@link com.hexvane.aetherhaven.api.DialogueAction} and
+ *       {@link com.hexvane.aetherhaven.api.DialogueOutcome}: H13 handlers that name no internal type.</li>
+ *   <li>{@link com.hexvane.aetherhaven.api.AddonQuestObjectives}: quest steps counted by an addon.</li>
+ *   <li>{@link com.hexvane.aetherhaven.api.VillagerBuyers}: a villager who buys from the player, on the base's page.</li>
+ *   <li>{@link com.hexvane.aetherhaven.api.CalendarDates}: the base's calendar (season, day, year).</li>
  * </ul>
  *
  * <p>General rules: never write the entity store from a listener, a provider or a condition; defer with

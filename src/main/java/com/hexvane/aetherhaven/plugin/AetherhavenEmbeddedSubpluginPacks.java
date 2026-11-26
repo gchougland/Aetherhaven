@@ -57,9 +57,8 @@ public final class AetherhavenEmbeddedSubpluginPacks {
             new EmbeddedPack(AetherhavenPluginIds.WORLD_NPCS, "WorldNpcs")
         );
 
-    /** Kept open for the process lifetime so in-archive pack paths remain readable. */
-    @Nullable
-    private static volatile FileSystem modArchiveFileSystem;
+    /** Kept open for the process lifetime so in-archive pack paths remain readable. One per mod archive. */
+    private static final java.util.Map<Path, FileSystem> MOD_ARCHIVE_FILE_SYSTEMS = new java.util.HashMap<>();
 
     private AetherhavenEmbeddedSubpluginPacks() {}
 
@@ -77,28 +76,76 @@ public final class AetherhavenEmbeddedSubpluginPacks {
             if (!AetherhavenFeatures.isEnabledInServerConfig(pack.subplugin())) {
                 continue;
             }
+            String packId = pack.subplugin().toString();
             try {
-                Path packRoot = resolvePackRoot(modFile, pack.folderName());
-                if (packRoot == null) {
-                    LOGGER.atWarning().log("Embedded subplugin pack '%s' not found under %s", pack.folderName(), PACKS_ROOT);
-                    continue;
+                Registered result = registerFolder(
+                    assetModule, packId, modFile, AetherhavenEmbeddedSubpluginPacks.class.getClassLoader(),
+                    PACKS_ROOT + "/" + pack.folderName(), null);
+                switch (result.outcome()) {
+                    case NOT_FOUND ->
+                        LOGGER.atWarning().log("Embedded subplugin pack '%s' not found under %s", pack.folderName(), PACKS_ROOT);
+                    case NO_MANIFEST ->
+                        LOGGER.atWarning().log("Embedded subplugin pack '%s' has no %s", pack.folderName(), PACK_MANIFEST_FILE);
+                    case REFUSED ->
+                        LOGGER.atWarning().log("Failed to register embedded asset pack %s from %s", packId, result.root());
+                    case REGISTERED -> LOGGER.atInfo().log("Registered embedded asset pack %s from %s", packId, result.root());
                 }
-                PluginManifest manifest = loadPackManifest(packRoot);
-                if (manifest == null) {
-                    LOGGER.atWarning().log("Embedded subplugin pack '%s' has no %s", pack.folderName(), PACK_MANIFEST_FILE);
-                    continue;
-                }
-                String packId = pack.subplugin().toString();
-                if (!assetModule.registerPack(packId, packRoot, manifest, AssetPack.PackSource.RUNTIME)) {
-                    LOGGER.atWarning().log("Failed to register embedded asset pack %s from %s", packId, packRoot);
-                    continue;
-                }
-                markImmutableIfNotDefaultFilesystem(assetModule, packId, packRoot);
-                LOGGER.atInfo().log("Registered embedded asset pack %s from %s", packId, packRoot);
             } catch (Exception e) {
                 LOGGER.atWarning().withCause(e).log("Failed to prepare embedded asset pack %s", pack.folderName());
             }
         }
+    }
+
+    /** How one attempt to register a folder as a pack ended. */
+    public enum Outcome {
+        /** No folder of that name with a {@code Server} folder inside: not in the mod's folder, class path or archive. */
+        NOT_FOUND,
+        /** The folder has no {@code asset-pack.json}. */
+        NO_MANIFEST,
+        /** The engine refused the pack (for example a second pack of the same name and source). */
+        REFUSED,
+        REGISTERED
+    }
+
+    /** @param root the pack's folder when one was found, else null */
+    public record Registered(@Nonnull Outcome outcome, @Nullable Path root) {}
+
+    /**
+     * Registers one folder of a mod as an asset pack of its own, read in place: the one code path for the base's
+     * optional packs and for addon packs ({@code api.AddonAssetPacks}). Call before assets load (a plugin's
+     * {@code setup()}).
+     *
+     * @param packId the pack's name, {@code Group:Name}
+     * @param modFile the mod's jar, or its folder in a dev run
+     * @param loader the mod's own class loader, for a dev run whose resources sit on the class path as plain files
+     * @param relativeFolder the folder inside the mod, with forward slashes and no slash at either end
+     * @param versionFrom when not null, the pack takes this manifest's version instead of the one in its own file
+     */
+    @Nonnull
+    public static Registered registerFolder(
+        @Nonnull AssetModule assetModule,
+        @Nonnull String packId,
+        @Nonnull Path modFile,
+        @Nonnull ClassLoader loader,
+        @Nonnull String relativeFolder,
+        @Nullable PluginManifest versionFrom
+    ) throws IOException {
+        Path packRoot = resolvePackRoot(modFile, loader, relativeFolder);
+        if (packRoot == null) {
+            return new Registered(Outcome.NOT_FOUND, null);
+        }
+        PluginManifest manifest = loadPackManifest(packRoot);
+        if (manifest == null) {
+            return new Registered(Outcome.NO_MANIFEST, packRoot);
+        }
+        if (versionFrom != null && versionFrom.getVersion() != null) {
+            manifest.setVersion(versionFrom.getVersion());
+        }
+        if (!assetModule.registerPack(packId, packRoot, manifest, AssetPack.PackSource.RUNTIME)) {
+            return new Registered(Outcome.REFUSED, packRoot);
+        }
+        markImmutableIfNotDefaultFilesystem(assetModule, packId, packRoot);
+        return new Registered(Outcome.REGISTERED, packRoot);
     }
 
     /**
@@ -136,14 +183,19 @@ public final class AetherhavenEmbeddedSubpluginPacks {
         }
     }
 
+    /**
+     * Where a pack folder of a mod is, without registering anything: the folder beside the mod's files (a dev run from
+     * a folder), the same folder on the class path as plain files (a dev run from build output), or a directory
+     * inside the mod's jar, which is read in place. Null when none of the three has it with a {@code Server} folder.
+     */
     @Nullable
-    private static Path resolvePackRoot(@Nonnull Path modFile, @Nonnull String folderName) throws IOException {
-        String relative = PACKS_ROOT + "/" + folderName;
+    public static Path resolvePackRoot(@Nonnull Path modFile, @Nonnull ClassLoader loader, @Nonnull String relative)
+        throws IOException {
         Path direct = modFile.resolve(relative);
         if (isPackRoot(direct)) {
             return direct.normalize();
         }
-        Path fromClasspath = resolveFromClasspathResource(relative);
+        Path fromClasspath = resolveFromClasspathResource(loader, relative);
         if (fromClasspath != null) {
             return fromClasspath;
         }
@@ -154,9 +206,9 @@ public final class AetherhavenEmbeddedSubpluginPacks {
     }
 
     @Nullable
-    private static Path resolveFromClasspathResource(@Nonnull String relativePackPath) {
+    private static Path resolveFromClasspathResource(@Nonnull ClassLoader loader, @Nonnull String relativePackPath) {
         String marker = relativePackPath + "/Server";
-        var url = AetherhavenEmbeddedSubpluginPacks.class.getClassLoader().getResource(marker);
+        var url = loader.getResource(marker);
         if (url == null || !"file".equals(url.getProtocol())) {
             return null;
         }
@@ -171,20 +223,19 @@ public final class AetherhavenEmbeddedSubpluginPacks {
     }
 
     /**
-     * Resolves a pack directory inside the parent mod archive without copying it to disk. The archive
-     * {@link FileSystem} is retained so asset reads keep working.
+     * Resolves a pack directory inside a mod archive without copying it to disk. The archive's {@link FileSystem} is
+     * retained, one per archive, so asset reads keep working.
      */
     @Nullable
     private static Path resolveFromModArchive(@Nonnull Path archivePath, @Nonnull String relativePackPath)
         throws IOException {
-        FileSystem fileSystem = modArchiveFileSystem();
-        if (fileSystem == null) {
-            synchronized (AetherhavenEmbeddedSubpluginPacks.class) {
-                fileSystem = modArchiveFileSystem();
-                if (fileSystem == null) {
-                    fileSystem = openModArchive(archivePath);
-                    modArchiveFileSystem = fileSystem;
-                }
+        Path key = archivePath.toAbsolutePath().normalize();
+        FileSystem fileSystem;
+        synchronized (MOD_ARCHIVE_FILE_SYSTEMS) {
+            fileSystem = MOD_ARCHIVE_FILE_SYSTEMS.get(key);
+            if (fileSystem == null || !fileSystem.isOpen()) {
+                fileSystem = openModArchive(archivePath);
+                MOD_ARCHIVE_FILE_SYSTEMS.put(key, fileSystem);
             }
         }
         Path packInArchive = fileSystem.getPath(relativePackPath);
@@ -193,6 +244,20 @@ public final class AetherhavenEmbeddedSubpluginPacks {
             packInArchive = fileSystem.getPath("/" + relativePackPath);
         }
         return isPackRoot(packInArchive) ? packInArchive : null;
+    }
+
+    /** Tests only: closes the archives opened so far, so a temporary jar can be deleted. */
+    static void closeArchivesForTests() {
+        synchronized (MOD_ARCHIVE_FILE_SYSTEMS) {
+            for (FileSystem fileSystem : MOD_ARCHIVE_FILE_SYSTEMS.values()) {
+                try {
+                    fileSystem.close();
+                } catch (IOException | RuntimeException ignored) {
+                    // A test jar that will not close is the test's problem to report when it deletes it.
+                }
+            }
+            MOD_ARCHIVE_FILE_SYSTEMS.clear();
+        }
     }
 
     @Nonnull
@@ -205,18 +270,12 @@ public final class AetherhavenEmbeddedSubpluginPacks {
         }
     }
 
-    @Nullable
-    private static FileSystem modArchiveFileSystem() {
-        FileSystem fs = modArchiveFileSystem;
-        return fs != null && fs.isOpen() ? fs : null;
-    }
-
     private static boolean isPackRoot(@Nonnull Path packRoot) {
         return Files.isDirectory(packRoot) && Files.isDirectory(packRoot.resolve("Server"));
     }
 
     @Nullable
-    private static PluginManifest loadPackManifest(@Nonnull Path packRoot) throws IOException {
+    public static PluginManifest loadPackManifest(@Nonnull Path packRoot) throws IOException {
         Path manifestPath = packRoot.resolve(PACK_MANIFEST_FILE);
         if (!Files.isRegularFile(manifestPath)) {
             return null;

@@ -4,7 +4,7 @@ import java.util.UUID;
 import javax.annotation.Nullable;
 
 /** Aggregated outcome from running a list of dialogue actions in order. */
-public final class DialogueActionBatchResult {
+public final class DialogueActionBatchResult implements com.hexvane.aetherhaven.api.DialogueOutcome {
     private boolean closeDialogue;
     @Nullable
     private String gotoNodeId;
@@ -39,6 +39,7 @@ public final class DialogueActionBatchResult {
         return closeDialogue;
     }
 
+    @Override
     public void setCloseDialogue(boolean closeDialogue) {
         this.closeDialogue = closeDialogue;
     }
@@ -50,6 +51,11 @@ public final class DialogueActionBatchResult {
 
     public void setGotoNodeId(@Nullable String gotoNodeId) {
         this.gotoNodeId = gotoNodeId;
+    }
+
+    @Override
+    public void goTo(@Nullable String nodeId) {
+        setGotoNodeId(nodeId == null || nodeId.isBlank() ? null : nodeId.trim());
     }
 
     @Nullable
@@ -151,6 +157,7 @@ public final class DialogueActionBatchResult {
         return afterClose;
     }
 
+    @Override
     public void setAfterClose(@Nullable Runnable afterClose) {
         this.afterClose = afterClose;
     }

@@ -1,5 +1,7 @@
 package com.hexvane.aetherhaven.quest.data;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.annotations.SerializedName;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -71,6 +73,69 @@ public final class QuestObjective {
     @SerializedName("excludeTagsAny")
     @Nullable
     private List<String> excludeTagsAny;
+
+    /** For {@code kind: addon}: the objective type an addon registered ({@code api.AddonQuestObjectives}). */
+    @SerializedName("type")
+    @Nullable
+    private JsonElement type;
+
+    /**
+     * For {@code kind: addon}: the count to reach. Left out, it is 1. Kept as written, like {@code type}: a pack
+     * that already used either word for something else on another kind of objective must still load.
+     */
+    @SerializedName("required")
+    @Nullable
+    private JsonElement required;
+
+    /** The objective exactly as its file wrote it, kept so an addon's provider can read fields of its own. */
+    @Nullable
+    private transient JsonObject raw;
+
+    /** The addon objective type, or null. */
+    @Nullable
+    public String addonType() {
+        if (type == null || !type.isJsonPrimitive() || !type.getAsJsonPrimitive().isString()) {
+            return null;
+        }
+        String value = type.getAsString().trim();
+        return value.isEmpty() ? null : value;
+    }
+
+    /** The count an addon objective asks for, at least 1. Anything that is not a number reads as 1. */
+    public int required() {
+        if (required == null || !required.isJsonPrimitive() || !required.getAsJsonPrimitive().isNumber()) {
+            return 1;
+        }
+        return Math.max(1, required.getAsInt());
+    }
+
+    /** Called by the quest loader with this objective's own JSON object. */
+    public void attachRaw(@Nullable JsonObject json) {
+        this.raw = json;
+    }
+
+    /**
+     * This objective as JSON for an addon's provider: the file's own object when the quest loader kept it, otherwise
+     * the fields the base knows (id, kind, type, required).
+     */
+    @Nonnull
+    public JsonObject rawOrBuilt() {
+        if (raw != null) {
+            return raw;
+        }
+        JsonObject built = new JsonObject();
+        if (id != null) {
+            built.addProperty("id", id);
+        }
+        if (kind != null) {
+            built.addProperty("kind", kind);
+        }
+        if (addonType() != null) {
+            built.addProperty("type", addonType());
+        }
+        built.addProperty("required", required());
+        return built;
+    }
 
     @Nullable
     public String id() {

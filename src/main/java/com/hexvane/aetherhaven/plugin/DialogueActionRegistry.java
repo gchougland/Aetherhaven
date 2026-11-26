@@ -13,8 +13,21 @@ import javax.annotation.Nullable;
 
 /** Extensible dialogue action dispatch keyed by JSON {@code "type"} field. */
 public final class DialogueActionRegistry {
+    /** The registry's own handler type. Addons name {@link com.hexvane.aetherhaven.api.DialogueAction} instead. */
     @FunctionalInterface
-    public interface Handler {
+    public interface Handler extends com.hexvane.aetherhaven.api.DialogueAction {
+        /** The addon form of the call. The base only ever hands out its own batch result, so the cast holds. */
+        @Override
+        default void run(
+            @Nonnull JsonObject action,
+            @Nonnull Ref<EntityStore> playerRef,
+            @Nonnull Store<EntityStore> store,
+            @Nonnull com.hexvane.aetherhaven.api.DialogueOutcome out,
+            @Nullable Ref<EntityStore> npcRef
+        ) {
+            run(action, playerRef, store, (DialogueActionBatchResult) out, npcRef);
+        }
+
         void run(
             @Nonnull JsonObject action,
             @Nonnull Ref<EntityStore> playerRef,

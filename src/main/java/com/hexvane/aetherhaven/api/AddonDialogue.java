@@ -40,9 +40,62 @@ public final class AddonDialogue {
         return registerAction(plugin().getDialogueActionRegistry(), type, handler);
     }
 
+    /**
+     * Registers a condition type from a handler that names only {@code api} types. Same rules as the other overload.
+     * A lambda written in place still compiles as before; this overload is what lets you keep a handler in a field
+     * or pass a method reference typed as {@link DialogueCondition}.
+     */
+    @Nonnull
+    public static AddonRegistration registerCondition(@Nonnull String type, @Nonnull DialogueCondition handler) {
+        return registerCondition(plugin().getDialogueConditionRegistry(), type, handler);
+    }
+
+    /**
+     * Registers an action type from a handler that names only {@code api} types; it receives a
+     * {@link DialogueOutcome}. Same rules as the other overload.
+     */
+    @Nonnull
+    public static AddonRegistration registerAction(@Nonnull String type, @Nonnull DialogueAction handler) {
+        return registerAction(plugin().getDialogueActionRegistry(), type, handler);
+    }
+
+    @Nonnull
+    static AddonRegistration registerCondition(
+        @Nonnull DialogueConditionRegistry registry, @Nonnull String type, @Nonnull DialogueCondition handler
+    ) {
+        Objects.requireNonNull(handler, "handler");
+        DialogueConditionRegistry.Handler asBase = handler::test;
+        return registerCondition(registry, type, asBase, handler);
+    }
+
+    @Nonnull
+    static AddonRegistration registerAction(
+        @Nonnull DialogueActionRegistry registry, @Nonnull String type, @Nonnull DialogueAction handler
+    ) {
+        Objects.requireNonNull(handler, "handler");
+        DialogueActionRegistry.Handler asBase = (action, player, store, out, npc) -> handler.run(action, player, store, (DialogueOutcome) out, npc);
+        return registerAction(registry, type, asBase, handler);
+    }
+
     @Nonnull
     static AddonRegistration registerCondition(
         @Nonnull DialogueConditionRegistry registry, @Nonnull String type, @Nonnull DialogueConditionRegistry.Handler handler
+    ) {
+        return registerCondition(registry, type, handler, handler);
+    }
+
+    @Nonnull
+    static AddonRegistration registerAction(
+        @Nonnull DialogueActionRegistry registry, @Nonnull String type, @Nonnull DialogueActionRegistry.Handler handler
+    ) {
+        return registerAction(registry, type, handler, handler);
+    }
+
+    /** @param owner the addon's own object, named in the log when the handler fails */
+    @Nonnull
+    private static AddonRegistration registerCondition(
+        @Nonnull DialogueConditionRegistry registry, @Nonnull String type, @Nonnull DialogueConditionRegistry.Handler handler,
+        @Nonnull Object owner
     ) {
         String id = checkType(type);
         Objects.requireNonNull(handler, "handler");
@@ -50,7 +103,7 @@ public final class AddonDialogue {
             try {
                 return handler.test(condition, player, store, npc);
             } catch (RuntimeException | LinkageError e) {
-                AddonSafety.failed("dialogue condition " + id, handler, e);
+                AddonSafety.failed("dialogue condition " + id, owner, e);
                 return false;
             }
         };
@@ -61,8 +114,9 @@ public final class AddonDialogue {
     }
 
     @Nonnull
-    static AddonRegistration registerAction(
-        @Nonnull DialogueActionRegistry registry, @Nonnull String type, @Nonnull DialogueActionRegistry.Handler handler
+    private static AddonRegistration registerAction(
+        @Nonnull DialogueActionRegistry registry, @Nonnull String type, @Nonnull DialogueActionRegistry.Handler handler,
+        @Nonnull Object owner
     ) {
         String id = checkType(type);
         Objects.requireNonNull(handler, "handler");
@@ -70,7 +124,7 @@ public final class AddonDialogue {
             try {
                 handler.run(action, player, store, out, npc);
             } catch (RuntimeException | LinkageError e) {
-                AddonSafety.failed("dialogue action " + id, handler, e);
+                AddonSafety.failed("dialogue action " + id, owner, e);
             }
         };
         if (!registry.registerIfAbsent(id, guarded)) {

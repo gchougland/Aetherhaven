@@ -114,7 +114,12 @@ public final class DialogueConditionEvaluator {
                 int count = o.has("count") && o.get("count").isJsonPrimitive() ? o.get("count").getAsInt() : 1;
                 yield worldView.hasItem(playerRef, store, itemId, Math.max(1, count));
             }
-            case "villagerInTown" -> worldView.isVillagerInTown(stringOrEmpty(o, "id"));
+            case "item_tag" -> {
+                String tag = stringOrEmpty(o, "tag");
+                int count = o.has("count") && o.get("count").isJsonPrimitive() ? o.get("count").getAsInt() : 1;
+                yield !tag.isEmpty() && worldView.countItemsWithTag(playerRef, store, tag) >= Math.max(1, count);
+            }
+            case "villagerInTown" ->worldView.isVillagerInTown(stringOrEmpty(o, "id"));
             case "town_quest_active" -> worldView.townQuestActive(playerRef, store, stringOrEmpty(o, "questId"));
             case "town_quest_completed" -> worldView.townQuestCompleted(playerRef, store, stringOrEmpty(o, "questId"));
             case "world_quest_active" -> worldView.worldQuestActive(playerRef, store, stringOrEmpty(o, "questId"));

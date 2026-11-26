@@ -6,6 +6,7 @@
 aetherhaven.quest.started=Quest started: {name}
 aetherhaven.quest.completed=Quest completed: {name}
 aetherhaven.quest.abandoned=Quest abandoned: {name}
+aetherhaven.quest.addonObjectiveMissing=This step needs a mod that is not installed.
 aetherhaven.quest.entityKillProgress={current}/{need} {label}
 aetherhaven.questdebug.granted=Granted active quest: {name}
 aetherhaven.questdebug.completed=Completed quest: {name}

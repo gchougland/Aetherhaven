@@ -179,6 +179,10 @@ public final class QuestProgressionService {
         if (isWorkplaceKind(objective)) {
             return false;
         }
+        // Only the addon that counts it can say an addon step is done.
+        if (AddonObjectives.is(objective)) {
+            return false;
+        }
         return true;
     }
 
@@ -265,6 +269,89 @@ public final class QuestProgressionService {
                 continue;
             }
             if (!isObjectiveComplete(town, questId, objective)) {
+                return objective;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * The step a player is on, as that player sees it: an addon step the player meets right now counts as passed
+     * even before it is written down. With no viewer this is {@link #currentObjective(QuestDefinition, TownRecord, String)}.
+     */
+    @Nullable
+    public static QuestObjective currentObjective(
+        @Nonnull QuestDefinition def,
+        @Nonnull TownRecord town,
+        @Nonnull String questId,
+        @Nullable com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> viewer,
+        @Nullable com.hypixel.hytale.component.Store<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> store
+    ) {
+        for (QuestObjective objective : def.objectivesOrEmpty()) {
+            if (isJournalObjective(objective)) {
+                continue;
+            }
+            if (!isObjectiveComplete(town, questId, objective, viewer, store)) {
+                return objective;
+            }
+        }
+        return null;
+    }
+
+    /** Done for this viewer: written down as done, or an addon step the viewer meets right now. Never writes. */
+    public static boolean isObjectiveComplete(
+        @Nonnull TownRecord town,
+        @Nonnull String questId,
+        @Nonnull QuestObjective objective,
+        @Nullable com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> viewer,
+        @Nullable com.hypixel.hytale.component.Store<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> store
+    ) {
+        return isObjectiveComplete(town, questId, objective) || AddonObjectives.liveComplete(objective, viewer, store);
+    }
+
+    /** {@link #isQuestObjectiveComplete(AetherhavenPlugin, TownRecord, String, String)} as one player sees it. */
+    public static boolean isQuestObjectiveComplete(
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull TownRecord town,
+        @Nonnull String questId,
+        @Nonnull String objectiveId,
+        @Nullable com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> viewer,
+        @Nullable com.hypixel.hytale.component.Store<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> store
+    ) {
+        if (isQuestObjectiveComplete(plugin, town, questId, objectiveId)) {
+            return true;
+        }
+        QuestObjective objective = addonObjective(plugin, town, questId, objectiveId);
+        return objective != null && AddonObjectives.liveComplete(objective, viewer, store);
+    }
+
+    /** {@link #isQuestObjectiveIncomplete(AetherhavenPlugin, TownRecord, String, String)} as one player sees it. */
+    public static boolean isQuestObjectiveIncomplete(
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull TownRecord town,
+        @Nonnull String questId,
+        @Nonnull String objectiveId,
+        @Nullable com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> viewer,
+        @Nullable com.hypixel.hytale.component.Store<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> store
+    ) {
+        if (!isQuestObjectiveIncomplete(plugin, town, questId, objectiveId)) {
+            return false;
+        }
+        QuestObjective objective = addonObjective(plugin, town, questId, objectiveId);
+        return objective == null || !AddonObjectives.liveComplete(objective, viewer, store);
+    }
+
+    /** The addon objective of that id in an active quest, or null. */
+    @Nullable
+    private static QuestObjective addonObjective(
+        @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull String questId, @Nonnull String objectiveId
+    ) {
+        QuestDefinition def = plugin.getQuestCatalog().get(questId);
+        if (def == null || !town.hasQuestActive(questId)) {
+            return null;
+        }
+        for (QuestObjective objective : def.objectivesOrEmpty()) {
+            if (AddonObjectives.is(objective) && hasId(objective) && objectiveId.trim().equalsIgnoreCase(objective.id().trim())) {
                 return objective;
             }
         }
