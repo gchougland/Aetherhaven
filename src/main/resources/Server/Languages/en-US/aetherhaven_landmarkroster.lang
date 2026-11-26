@@ -1,1 +1,27 @@
 # Landmark guardians and clearing text.
+cmd.desc = Admin: see a Landmark's guardians and the clearing setting
+cmd.show.desc = Show the guardians of the Landmark you stand in, or the nearest one
+cmd.kill.desc = Test: strike down the loaded guardians of a Landmark
+cmd.policySet.desc = Set how cleared Landmarks refill until the server restarts (Never, AfterGameDays, Always, or server)
+cmd.advance.desc = Test: move this world's clock forward by whole days
+cmd.id.desc = The Landmark's id, or the start of it
+cmd.count.desc = How many guardians at most
+cmd.policyArg.desc = Never, AfterGameDays, Always, or server to drop the override
+cmd.days.desc = A number of game days
+cmd.off = Landmarks are switched off on this server.
+cmd.notFound = No Landmark has an id starting with {id}.
+cmd.ambiguous = More than one Landmark has an id starting with {id}. Give more of it.
+cmd.nothingHere = You are not standing in a Landmark and none is within {radius} blocks.
+cmd.notClearable = {name} has no guardians to clear.
+cmd.header = {name} ({id}) is {state}: {slots} guardian markers, {kills} guardians killed in all.
+cmd.complete = Every part of this Landmark has been seen ({seen} of {all} chunk columns), so it can be cleared.
+cmd.incomplete = Only {seen} of {all} chunk columns of this Landmark have been seen with a player near. It cannot be cleared until all have.
+cmd.policy = Refill setting: {policy}, after {days} game days. Clearing round {cycle}.
+cmd.refillIn = Its guardians come back in {days} game days if nobody goes inside.
+cmd.slot = {n}. {marker} {uuid} at {x}, {y}, {z}: {status}, {loaded}. Spawned {spawned}, killed {killed}, left {gone}, alive by the marker {count}.
+cmd.noSlots = No guardian markers have been seen here yet.
+cmd.census = Inside its footprint right now: {markers} spawn markers, {npcs} creatures, {linked} of them from a marker.
+cmd.killed = Struck down {count} guardians of {name}.
+cmd.badPolicy = {policy} is not a refill setting. Use Never, AfterGameDays, Always or server.
+cmd.policyNow = Cleared Landmarks now refill: {policy}, after {days} game days.
+cmd.advanced = Moved this world's clock forward {days} game days.
