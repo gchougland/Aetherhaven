@@ -468,7 +468,19 @@ public final class TownManager {
                 return other;
             }
         }
-        return null;
+        return outpostRingOverlap(worldName, candidate);
+    }
+
+    /**
+     * The town whose outpost ring has a block column inside any of the chunks, or null. Every town's rings are
+     * tested, the asking town's own included: a town may not be founded, moved or grown over an outpost, or the
+     * outpost would vanish into the town (design 5 and 8.3).
+     */
+    @Nullable
+    private TownRecord outpostRingOverlap(@Nonnull String worldName, @Nonnull LongSet candidateChunks) {
+        com.hexvane.aetherhaven.outpost.OutpostTerritory.Hit hit =
+            com.hexvane.aetherhaven.outpost.OutpostTerritory.findRingTouching(byTownId.values(), worldName, candidateChunks);
+        return hit == null ? null : hit.town();
     }
 
     /**
@@ -494,7 +506,7 @@ public final class TownManager {
                 return other;
             }
         }
-        return null;
+        return outpostRingOverlap(town.getWorldName(), shifted);
     }
 
     /**
@@ -518,7 +530,9 @@ public final class TownManager {
                 for (int z = fp.getMinZ(); z <= fp.getMaxZ(); z++) {
                     int bx = ChunkUtil.chunkCoordinate(x);
                     int bz = ChunkUtil.chunkCoordinate(z);
-                    if (!TownTerritoryClaims.contains(town, bx - deltaChunkX, bz - deltaChunkZ)) {
+                    // Claimed chunks move with the charter; an outpost ring stays where it is.
+                    if (!TownTerritoryClaims.containsClaimedChunk(town, bx - deltaChunkX, bz - deltaChunkZ)
+                        && !com.hexvane.aetherhaven.outpost.OutpostTerritory.containsBlock(town, x, z)) {
                         return false;
                     }
                 }

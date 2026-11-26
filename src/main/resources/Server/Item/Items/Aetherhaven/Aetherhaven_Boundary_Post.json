@@ -1,0 +1,35 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_outposts.items.Aetherhaven_Boundary_Post.name",
+    "Description": "aetherhaven_outposts.items.Aetherhaven_Boundary_Post.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Boundary_Post.png",
+  "Categories": [
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Outpost/Boundary_Post.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Outpost/Boundary_Post.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Aetherhaven_Boundary_Post",
+    "VariantRotation": "NESW",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "ParticleColor": "#5c3c28"
+  },
+  "PlayerAnimationsId": "Block",
+  "MaxStack": 10
+}

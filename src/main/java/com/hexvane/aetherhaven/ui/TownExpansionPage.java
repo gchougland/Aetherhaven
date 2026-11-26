@@ -367,7 +367,7 @@ public final class TownExpansionPage extends AetherhavenInteractiveCustomUIPage<
     private static boolean blockFullyOwned(@Nonnull TownRecord town, int anchorChunkX, int anchorChunkZ) {
         for (int dx = 0; dx < CHUNK_GROUP; dx++) {
             for (int dz = 0; dz < CHUNK_GROUP; dz++) {
-                if (!TownTerritoryClaims.contains(town, anchorChunkX + dx, anchorChunkZ + dz)) {
+                if (!TownTerritoryClaims.containsClaimedChunk(town, anchorChunkX + dx, anchorChunkZ + dz)) {
                     return false;
                 }
             }

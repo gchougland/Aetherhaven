@@ -61,6 +61,8 @@ public final class TownExpansionClaimService {
             return "aetherhaven_town.aetherhaven.ui.expansion.err.notClaimable";
         }
         tm.updateTown(town);
+        // A wild landmark the new land covers now counts as town land (design 5).
+        com.hexvane.aetherhaven.outpost.OutpostClaimService.markLandmarksInsideTowns(world, plugin);
         TownBorderMapOverlayService.invalidateOverlaysForWorld(world);
         TownBorderMapOverlayService.refreshPlayer(world, playerUuid);
         return null;
@@ -98,6 +100,8 @@ public final class TownExpansionClaimService {
         }
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         tm.updateTown(town);
+        // A landmark the sold land covered is wild land again.
+        com.hexvane.aetherhaven.outpost.OutpostClaimService.markLandmarksInsideTowns(world, plugin);
         TownBorderMapOverlayService.invalidateOverlaysForWorld(world);
         TownBorderMapOverlayService.refreshPlayer(world, playerUuid);
         return null;

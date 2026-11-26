@@ -640,6 +640,14 @@ public final class TownBorderMapOverlayService {
         hash = 31L * hash + c.getChunkX();
         hash = 31L * hash + c.getChunkZ();
       }
+      var outposts = town.peekOutposts();
+      if (outposts != null) {
+        for (var outpost : outposts) {
+          hash = 31L * hash + outpost.centreX();
+          hash = 31L * hash + outpost.centreZ();
+          hash = 31L * hash + outpost.radius();
+        }
+      }
       hash = 31L * hash + TownPortalTravelColor.resolveHex(town).hashCode();
     }
     return hash;

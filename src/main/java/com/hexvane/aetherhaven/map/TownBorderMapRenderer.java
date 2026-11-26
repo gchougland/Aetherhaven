@@ -76,6 +76,8 @@ public final class TownBorderMapRenderer {
                 out.add(ChunkUtil.indexChunk(cx, cz));
             }
         }
+        // Outposts: the chunks each ring's circle passes through (nothing for a town with none).
+        com.hexvane.aetherhaven.outpost.OutpostBorderRasterizer.addRingChunks(town, out);
     }
 
     /**
@@ -161,25 +163,34 @@ public final class TownBorderMapRenderer {
             float east = ChunkUtil.maxBlock(cx);
             float north = ChunkUtil.minBlock(cz);
             float south = ChunkUtil.maxBlock(cz);
-            if (!TownTerritoryClaims.contains(town, cx, cz - 1)) {
+            if (!TownTerritoryClaims.containsClaimedChunk(town, cx, cz - 1)) {
                 rasterizeHorizontalEdge(
                     north, west, east, chunkMinX, chunkMinZ, chunkMaxX, chunkMaxZ,
                     width, height, scaleX, scaleZ, halfThickness, townIndex, claimed, pixelOwner, pixels, owners);
             }
-            if (!TownTerritoryClaims.contains(town, cx, cz + 1)) {
+            if (!TownTerritoryClaims.containsClaimedChunk(town, cx, cz + 1)) {
                 rasterizeHorizontalEdge(
                     south, west, east, chunkMinX, chunkMinZ, chunkMaxX, chunkMaxZ,
                     width, height, scaleX, scaleZ, halfThickness, townIndex, claimed, pixelOwner, pixels, owners);
             }
-            if (!TownTerritoryClaims.contains(town, cx - 1, cz)) {
+            if (!TownTerritoryClaims.containsClaimedChunk(town, cx - 1, cz)) {
                 rasterizeVerticalEdge(
                     west, north, south, chunkMinX, chunkMinZ, chunkMaxX, chunkMaxZ,
                     width, height, scaleX, scaleZ, halfThickness, townIndex, claimed, pixelOwner, pixels, owners);
             }
-            if (!TownTerritoryClaims.contains(town, cx + 1, cz)) {
+            if (!TownTerritoryClaims.containsClaimedChunk(town, cx + 1, cz)) {
                 rasterizeVerticalEdge(
                     east, north, south, chunkMinX, chunkMinZ, chunkMaxX, chunkMaxZ,
                     width, height, scaleX, scaleZ, halfThickness, townIndex, claimed, pixelOwner, pixels, owners);
+            }
+        }
+        if (town.peekOutposts() != null) {
+            // Outpost rings are circles in the same colour, painted into the same tile.
+            int mapChunkX = ChunkUtil.chunkCoordinate(chunkMinX);
+            int mapChunkZ = ChunkUtil.chunkCoordinate(chunkMinZ);
+            for (int index : com.hexvane.aetherhaven.outpost.OutpostBorderRasterizer.ringPixels(
+                town, mapChunkX, mapChunkZ, width, height)) {
+                claimPixel(index % width, index / width, width, townIndex, claimed, pixelOwner, pixels, owners);
             }
         }
     }

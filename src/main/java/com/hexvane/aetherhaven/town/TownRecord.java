@@ -1208,6 +1208,40 @@ public final class TownRecord {
         return supersededEntityUuids != null && supersededEntityUuids.contains(entityUuid.toString());
     }
 
+    /**
+     * The town's outposts (design 9.1): the ownership record of every claimed landmark. Null, and absent from the
+     * save, while the town has none. Outpost land is never part of {@link #claimedTerritoryChunks}.
+     */
+    @Nullable
+    @SerializedName("outposts")
+    private List<com.hexvane.aetherhaven.outpost.OutpostRecord> outposts;
+
+    /** The town's outposts, or null when it has none. Never creates the list; the territory lookups read this. */
+    @Nullable
+    public List<com.hexvane.aetherhaven.outpost.OutpostRecord> peekOutposts() {
+        return outposts == null || outposts.isEmpty() ? null : outposts;
+    }
+
+    /** Adds an outpost. World thread; save the town afterwards. */
+    public void addOutpost(@Nonnull com.hexvane.aetherhaven.outpost.OutpostRecord outpost) {
+        if (outposts == null) {
+            outposts = new ArrayList<>();
+        }
+        outposts.add(outpost);
+    }
+
+    /** Removes the outpost with this id and drops the list when it empties, so a town with none saves no field. */
+    public boolean removeOutpost(@Nonnull String outpostId) {
+        if (outposts == null) {
+            return false;
+        }
+        boolean removed = outposts.removeIf(o -> o == null || outpostId.equals(o.id()));
+        if (outposts.isEmpty()) {
+            outposts = null;
+        }
+        return removed;
+    }
+
     /** The saved postings, or null when no NPC of this town has ever been posted. Never creates the map. */
     @Nullable
     public Map<String, com.hexvane.aetherhaven.posting.NpcPosting> getPostingsOrNull() {

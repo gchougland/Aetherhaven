@@ -1,0 +1,35 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_outposts.items.Aetherhaven_Outpost_Test_Socket.name",
+    "Description": "aetherhaven_outposts.items.Aetherhaven_Outpost_Test_Socket.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Outpost_Test_Socket.png",
+  "Categories": [
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Outpost/Outpost_Test_Socket.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Outpost/Outpost_Test_Socket.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Aetherhaven_Outpost_Test_Socket",
+    "VariantRotation": "NESW",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Rocks"
+      }
+    },
+    "BlockParticleSetId": "Stone",
+    "BlockSoundSetId": "Stone",
+    "ParticleColor": "#807c74"
+  },
+  "PlayerAnimationsId": "Block",
+  "MaxStack": 10
+}

@@ -76,7 +76,11 @@ public final class TownDissolutionService {
         com.hexvane.aetherhaven.festival.FestivalHeldItemsService.releaseAll(world, entityStore, town);
         // Its addon data (hook H6) goes with the record, after addons heard town.dissolved above.
         town.clearAddonData();
+        // Outposts (design 8.5): each standard comes down, its posts go and its landmark is abandoned.
+        com.hexvane.aetherhaven.outpost.OutpostClaimService.onTownDissolving(world, plugin, town);
         tm.removeTown(townId);
+        // Landmarks the town's land or rings covered are wild land again.
+        com.hexvane.aetherhaven.outpost.OutpostClaimService.markLandmarksInsideTowns(world, plugin);
         com.hexvane.aetherhaven.museum.MuseumInteriorLifecycle.onTownDissolved(townId);
         TownBorderMapOverlayService.onWorldTownsChanged(world);
         TownMapMarkerProvider.removeTownMarkerFromAllPlayers(world, townId);

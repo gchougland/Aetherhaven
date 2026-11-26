@@ -1,1 +1,58 @@
 # Outposts: claiming, the Town Standard and boundary posts.
+
+items.Aetherhaven_Town_Standard.name = Town Standard
+items.Aetherhaven_Town_Standard.description = Raise it on the stone footing of a cleared Landmark to claim the place as an outpost of your town.
+items.Aetherhaven_Town_Standard_Raised.name = Raised Town Standard
+items.Aetherhaven_Town_Standard_Raised.description = Marks a Landmark your town has claimed. The land around it is protected like town land.
+items.Aetherhaven_Boundary_Post.name = Boundary Post
+items.Aetherhaven_Boundary_Post.description = Marks the edge of an outpost's protected land.
+items.Aetherhaven_Outpost_Test_Socket.name = Test Standard Footing
+items.Aetherhaven_Outpost_Test_Socket.description = A stand in for a Landmark's footing, placed only by a test command.
+
+# The name of the Town Standard's action. The game shows it beside the player's own key for it.
+toolKeys.standard.raise = Raise the standard
+
+standard.hint = Press [{key}] to lower the Town Standard
+
+claimed = Your Town Standard now stands over {name}. {posts} boundary posts mark its land.
+
+refuse.feature_off = Landmarks are switched off on this server.
+refuse.not_a_socket = Raise your Town Standard on the stone footing of a cleared Landmark.
+refuse.no_landmark = This footing does not belong to any Landmark.
+refuse.no_standard = You need a Town Standard to claim this place.
+refuse.not_claimable = This place cannot be claimed.
+refuse.already_claimed = Already claimed by {town}.
+refuse.already_claimed_unknown = This place is already claimed.
+refuse.not_cleared = Something still guards this place.
+refuse.inside_town = This is already town land.
+refuse.no_town = You need a town to claim an outpost.
+refuse.no_permission = You need permission to place plots to claim an outpost.
+refuse.level_too_low = Your town must reach level {level} to hold an outpost.
+refuse.cap_reached = Your town can hold {count} outposts at level {level}.
+refuse.too_close_town = Too close to {town}.
+refuse.too_close_outpost = Too close to an outpost of {town}.
+refuse.not_loaded = Part of this place is not loaded yet. Walk around it and try again.
+
+lower.confirm = Use the standard again to lower it and give up this outpost.
+lower.not_owner = Only the owner of {town} can lower this standard.
+lower.not_an_outpost = This standard belongs to no outpost.
+lower.done = You lowered the standard. {name} is abandoned.
+outpost.unnamed = The outpost
+
+cmd.desc = Admin: see and test the outposts of this world
+cmd.list = List every outpost of this world
+cmd.socket = Test: put a stand in footing at the nearest Landmark
+cmd.raise = Raise a standard for your town on the nearest Landmark
+cmd.lower = Lower the nearest standard as an admin
+cmd.reconcile = Bring Landmarks back in step with the towns' outposts
+cmd.raiseitem = Raise a standard as the item does, taking one from your pack
+cmd.use = Use the nearest standard as yourself
+cmd.posts = Test: show where boundary posts would stand around you
+cmd.assets = Show how the Town Standard and the raised standard loaded
+cmd.testdissolve = Test: dissolve the town that holds an outpost in this world
+cmd.level = Test: count every town as this level for the outpost limit
+cmd.level.arg = A town level from 1 to 6, or 0 for the real level
+cmd.block = Print the block in a loaded cell
+cmd.probe = Test whether a player may break, place and use at a cell
+cmd.probe.player = The name of a player in this world
+cmd.coord.arg = A block coordinate

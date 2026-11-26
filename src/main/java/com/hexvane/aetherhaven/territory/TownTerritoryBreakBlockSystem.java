@@ -56,6 +56,13 @@ public final class TownTerritoryBreakBlockSystem extends EntityEventSystem<Entit
         if (town == null) {
             return;
         }
+        // An outpost standard and its boundary posts are never broken by hand, not even by the owner or an admin:
+        // the standard is lowered through its own use, which takes the posts with it.
+        if (town.peekOutposts() != null
+            && com.hexvane.aetherhaven.outpost.OutpostClaimService.isFixtureCell(town, pos.x, pos.y, pos.z)) {
+            event.setCancelled(true);
+            return;
+        }
         if (TownTerritoryGuard.shouldBypassPlayer(player, playerUuid, pos, store, ref)) {
             return;
         }

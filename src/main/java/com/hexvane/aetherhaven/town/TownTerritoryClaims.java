@@ -1,6 +1,7 @@
 package com.hexvane.aetherhaven.town;
 
 import com.hexvane.aetherhaven.config.AetherhavenPluginConfig;
+import com.hexvane.aetherhaven.outpost.OutpostTerritory;
 import com.hypixel.hytale.math.util.ChunkUtil;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
@@ -75,7 +76,11 @@ public final class TownTerritoryClaims {
         return side * side;
     }
 
-    public static boolean contains(@Nonnull TownRecord town, int chunkX, int chunkZ) {
+    /**
+     * True when the chunk is one of the town's claimed chunks. Outposts never count here: use this for everything
+     * about the claimed chunk set itself (buying, selling, adjacency, connectivity, the border on the map).
+     */
+    public static boolean containsClaimedChunk(@Nonnull TownRecord town, int chunkX, int chunkZ) {
         migrateIfNeeded(town);
         long key = ChunkUtil.indexChunk(chunkX, chunkZ);
         for (ClaimedTerritoryChunkRecord c : town.getClaimedTerritoryChunks()) {
@@ -86,8 +91,24 @@ public final class TownTerritoryClaims {
         return false;
     }
 
+    /**
+     * True when the chunk is the town's land: a claimed chunk, or a chunk with any block column inside one of the
+     * town's outpost rings. The ring answer is generous on purpose (a crew's work cell is gated per chunk); anything
+     * that grants protection or land rights asks {@link #containsBlock}, which is exact.
+     */
+    public static boolean contains(@Nonnull TownRecord town, int chunkX, int chunkZ) {
+        if (containsClaimedChunk(town, chunkX, chunkZ)) {
+            return true;
+        }
+        return town.peekOutposts() != null && OutpostTerritory.touchesChunk(town, chunkX, chunkZ);
+    }
+
+    /** True when the block column is the town's land: in a claimed chunk, or inside one of its outpost rings. */
     public static boolean containsBlock(@Nonnull TownRecord town, int blockX, int blockZ) {
-        return contains(town, ChunkUtil.chunkCoordinate(blockX), ChunkUtil.chunkCoordinate(blockZ));
+        if (containsClaimedChunk(town, ChunkUtil.chunkCoordinate(blockX), ChunkUtil.chunkCoordinate(blockZ))) {
+            return true;
+        }
+        return town.peekOutposts() != null && OutpostTerritory.containsBlock(town, blockX, blockZ);
     }
 
     public static int countExpansionChunks(@Nonnull TownRecord town) {
@@ -255,7 +276,7 @@ public final class TownTerritoryClaims {
                 return true;
             }
         }
-        return false;
+        return other.peekOutposts() != null && OutpostTerritory.touchesAnyChunk(other, candidateChunks);
     }
 
     @Nullable
@@ -267,6 +288,7 @@ public final class TownTerritoryClaims {
         @Nullable UUID excludeTownId
     ) {
         long key = ChunkUtil.indexChunk(chunkX, chunkZ);
+        boolean anyOutposts = false;
         for (TownRecord t : towns) {
             if (!worldName.equals(t.getWorldName())) {
                 continue;
@@ -280,6 +302,22 @@ public final class TownTerritoryClaims {
                     return t;
                 }
             }
+            anyOutposts |= t.peekOutposts() != null;
+        }
+        if (!anyOutposts) {
+            return null;
+        }
+        // Outpost rings, after every town's claimed chunks: a chunk with any column inside a ring (see contains).
+        for (TownRecord t : towns) {
+            if (t.peekOutposts() == null || !worldName.equals(t.getWorldName())) {
+                continue;
+            }
+            if (excludeTownId != null && excludeTownId.equals(t.getTownId())) {
+                continue;
+            }
+            if (OutpostTerritory.touchesChunk(t, chunkX, chunkZ)) {
+                return t;
+            }
         }
         return null;
     }
@@ -291,21 +329,39 @@ public final class TownTerritoryClaims {
         int blockX,
         int blockZ
     ) {
-        return findTownOwningChunk(
-            towns,
-            worldName,
-            ChunkUtil.chunkCoordinate(blockX),
-            ChunkUtil.chunkCoordinate(blockZ),
-            null
-        );
+        long key = ChunkUtil.indexChunk(ChunkUtil.chunkCoordinate(blockX), ChunkUtil.chunkCoordinate(blockZ));
+        boolean anyOutposts = false;
+        for (TownRecord t : towns) {
+            if (!worldName.equals(t.getWorldName())) {
+                continue;
+            }
+            migrateIfNeeded(t);
+            for (ClaimedTerritoryChunkRecord c : t.getClaimedTerritoryChunks()) {
+                if (ChunkUtil.indexChunk(c.getChunkX(), c.getChunkZ()) == key) {
+                    return t;
+                }
+            }
+            anyOutposts |= t.peekOutposts() != null;
+        }
+        if (!anyOutposts) {
+            return null;
+        }
+        // Outpost rings are exact per block column here: this is the lookup protection goes through.
+        for (TownRecord t : towns) {
+            if (t.peekOutposts() != null && worldName.equals(t.getWorldName())
+                && OutpostTerritory.containsBlock(t, blockX, blockZ)) {
+                return t;
+            }
+        }
+        return null;
     }
 
     public static boolean isAdjacentToClaim(@Nonnull TownRecord town, int chunkX, int chunkZ) {
         migrateIfNeeded(town);
-        return contains(town, chunkX - 1, chunkZ)
-            || contains(town, chunkX + 1, chunkZ)
-            || contains(town, chunkX, chunkZ - 1)
-            || contains(town, chunkX, chunkZ + 1);
+        return containsClaimedChunk(town, chunkX - 1, chunkZ)
+            || containsClaimedChunk(town, chunkX + 1, chunkZ)
+            || containsClaimedChunk(town, chunkX, chunkZ - 1)
+            || containsClaimedChunk(town, chunkX, chunkZ + 1);
     }
 
     public static boolean canClaimChunk(
@@ -353,7 +409,11 @@ public final class TownTerritoryClaims {
             for (int dz = 0; dz < CLAIM_BLOCK_CHUNK_SIZE; dz++) {
                 int cx = ax + dx;
                 int cz = az + dz;
-                if (contains(town, cx, cz)) {
+                if (containsClaimedChunk(town, cx, cz)) {
+                    return false;
+                }
+                // Land never grows over an outpost ring: not another town's, and not this town's own.
+                if (town.peekOutposts() != null && OutpostTerritory.touchesChunk(town, cx, cz)) {
                     return false;
                 }
                 if (findTownOwningChunk(allTownsInWorld, town.getWorldName(), cx, cz, town.getTownId()) != null) {
@@ -378,7 +438,7 @@ public final class TownTerritoryClaims {
             for (int dz = 0; dz < CLAIM_BLOCK_CHUNK_SIZE; dz++) {
                 int cx = ax + dx;
                 int cz = az + dz;
-                if (contains(town, cx, cz)) {
+                if (containsClaimedChunk(town, cx, cz)) {
                     return false;
                 }
             }
@@ -397,7 +457,7 @@ public final class TownTerritoryClaims {
         migrateIfNeeded(town);
         for (int dx = 0; dx < CLAIM_BLOCK_CHUNK_SIZE; dx++) {
             for (int dz = 0; dz < CLAIM_BLOCK_CHUNK_SIZE; dz++) {
-                if (!contains(town, anchorChunkX + dx, anchorChunkZ + dz)) {
+                if (!containsClaimedChunk(town, anchorChunkX + dx, anchorChunkZ + dz)) {
                     return false;
                 }
             }

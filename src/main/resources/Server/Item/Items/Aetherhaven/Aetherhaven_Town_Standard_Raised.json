@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_outposts.items.Aetherhaven_Town_Standard_Raised.name",
+    "Description": "aetherhaven_outposts.items.Aetherhaven_Town_Standard_Raised.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Town_Standard_Raised.png",
+  "Categories": [
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Outpost/Town_Standard_Raised.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Outpost/Town_Standard_Raised.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Aetherhaven_Town_Standard_Raised",
+    "VariantRotation": "NESW",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "ItemId": "Aetherhaven_Town_Standard"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "ParticleColor": "#5c3c28",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenLowerStandard"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_outposts.standard.hint"
+  },
+  "PlayerAnimationsId": "Block",
+  "MaxStack": 10
+}
