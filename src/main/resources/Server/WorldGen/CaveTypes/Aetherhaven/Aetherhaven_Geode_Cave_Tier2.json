@@ -1,0 +1,63 @@
+{
+  "$Comment": "Rarity knobs: EntryPoints.Scale (lower = rarer), EntryPoints.Density (lower = rarer).",
+  "Name": "Aetherhaven_Geode_Cave",
+  "SeedName": "Aetherhaven_Geode_Cave",
+  "Entry": "Aetherhaven_Geode_Entry_Tier2",
+  "EntryPoints": {
+    "Seed": "Aetherhaven-Geode-Cave",
+    "Scale": 0.008,
+    "Density": 0.35,
+    "Jitter": 0.5
+  },
+  "Yaw": [
+    0,
+    360
+  ],
+  "Pitch": 90,
+  "Depth": 200,
+  "HeightRadiusFactor": {
+    "Type": "Basic",
+    "Positions": [
+      0,
+      255
+    ],
+    "Values": [
+      1,
+      1
+    ]
+  },
+  "BlockMask": "Protect_Soils_And_Rocks_With_Gravel_And_Water_Source",
+  "NoiseMask": {
+    "Noise": {
+      "Type": "MIN",
+      "Noise": [
+        {
+          "Type": "CELL",
+          "Seed": "Pattern_Monuments",
+          "Formula": "INVERTED_SQRT",
+          "CellMode": "DISTANCE",
+          "Scale": 0.004,
+          "Jitter": 0.75
+        }
+      ]
+    },
+    "Threshold": [
+      0,
+      0.7
+    ]
+  },
+  "FixedEntryHeight": [
+    88,
+    98
+  ],
+  "FluidLevel": {
+    "Fluid": "Lava_Source",
+    "Height": 24
+  },
+  "Environment": "Env_Zone1_Caves_Plains",
+  "CaveConfigs": [
+    {
+      "CaveConfig": "Zone1_Tier2"
+    }
+  ]
+}

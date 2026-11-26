@@ -1,0 +1,39 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Aetherhaven_Geode.Line3",
+  "Children": [
+    {
+      "Node": [
+        "Aetherhaven_Geode_Straight1_Tier2"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1,
+      "SeedIndex": 0
+    },
+    {
+      "Node": [
+        "Aetherhaven_Geode_Straight1_Tier2"
+      ],
+      "PitchSet": [
+        90
+      ],
+      "YawAdd": [
+        0
+      ],
+      "Chance": 1,
+      "SeedIndex": 1
+    }
+  ],
+  "ChildCountBounds": 1,
+  "Radius": [
+    0
+  ],
+  "Length": [
+    10
+  ]
+}

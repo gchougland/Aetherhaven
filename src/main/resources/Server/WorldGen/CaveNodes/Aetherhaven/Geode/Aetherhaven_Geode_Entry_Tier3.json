@@ -1,0 +1,71 @@
+{
+  "Type": "PREFAB",
+  "SeedName": "Aetherhaven_Geode.Entry",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Aetherhaven_Geode_Line1_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        80
+      ],
+      "YawAdd": [
+        282
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Aetherhaven_Geode_Line2_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        90
+      ],
+      "YawAdd": [
+        173
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 2,
+      "Node": [
+        "Aetherhaven_Geode_Line3_Tier3"
+      ],
+      "Weights": [
+        100
+      ],
+      "ChildrenLimit": [
+        15,
+        21
+      ],
+      "PitchAdd": [
+        105
+      ],
+      "YawAdd": [
+        70
+      ],
+      "Chance": 1
+    }
+  ],
+  "Priority": 1,
+  "Environment": "Env_Zone1_Caves_Plains",
+  "Prefab": [
+    "Geode_Cave"
+  ]
+}

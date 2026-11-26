@@ -1,0 +1,408 @@
+{
+  "Type": "PIPE",
+  "SeedName": "Aetherhaven_Geode.Straight1",
+  "Children": [
+    {
+      "SeedIndex": 0,
+      "Node": [
+        "Aetherhaven_Geode_Straight1_Tier2"
+      ],
+      "PitchAdd": [
+        -10,
+        -5
+      ],
+      "YawAdd": [
+        -55,
+        -5
+      ],
+      "Chance": 1
+    },
+    {
+      "SeedIndex": 1,
+      "Node": [
+        "Aetherhaven_Geode_Straight1_Tier2"
+      ],
+      "PitchAdd": [
+        5,
+        10
+      ],
+      "YawAdd": [
+        5,
+        55
+      ],
+      "Chance": 1
+    }
+  ],
+  "Prefabs": {
+    "Entries": [
+      {
+        "SeedIndex": 0,
+        "Prefab": [
+          "Cave.Stalagmites.Rock_Stone.Ceiling.*",
+          "Rock_Formations.Rocks.Empty.Large.*"
+        ],
+        "Weight": [
+          70,
+          30
+        ],
+        "Config": {
+          "Rotations": [
+            "ROTATION_0",
+            "ROTATION_90",
+            "ROTATION_180",
+            "ROTATION_270"
+          ],
+          "Placement": "CEILING",
+          "Mask": "Protect_Rocks_And_Soils_For_Stone_Rocks",
+          "Iterations": 2,
+          "HeightThreshold": {
+            "Type": "Basic",
+            "Positions": [
+              45,
+              46,
+              100,
+              101
+            ],
+            "Values": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "ChildCountBounds": 1,
+  "Covers": [
+    {
+      "SeedIndex": 0,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Flatcap_Green",
+          "Weight": 30,
+          "Offset": 1
+        },
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "Weight": 70,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          70,
+          80,
+          120,
+          130
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "Cave_Shallow_Lightsources",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.2
+        },
+        "Threshold": [
+          0,
+          0.3
+        ]
+      },
+      "Density": 0.5
+    },
+    {
+      "SeedIndex": 1,
+      "Blocks": [
+        {
+          "Block": "Soil_Grass",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          108,
+          111,
+          114
+        ],
+        "Values": [
+          0,
+          0.5,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "SUM",
+          "Noise": [
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 3,
+              "Persistence": 0.4,
+              "Scale": 0.002
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base-2",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 4,
+              "Persistence": 0.8,
+              "Scale": 0.004
+            },
+            {
+              "Type": "OLD_SIMPLEX",
+              "Seed": "Grasslands-Base-3",
+              "FractalMode": "OLDSCHOOL",
+              "Formula": "INVERTED",
+              "Octaves": 5,
+              "Persistence": 0.6,
+              "Scale": 0.011
+            }
+          ],
+          "Factors": [
+            0.5,
+            0.25,
+            0.25
+          ]
+        },
+        "Threshold": [
+          0.392,
+          1
+        ]
+      },
+      "Parent": "Match_Rock_Stone_And_Dirt"
+    },
+    {
+      "SeedIndex": 2,
+      "Blocks": [
+        {
+          "Block": "Rock_Stone_Mossy",
+          "Weight": 100
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.2,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.2
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Parent": "Match_Rock_Stone"
+    },
+    {
+      "SeedIndex": 3,
+      "Blocks": [
+        {
+          "Block": "Rubble_Basalt",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          77,
+          78,
+          98,
+          99
+        ],
+        "Values": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Density": 0.2
+    },
+    {
+      "SeedIndex": 4,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Rug_Green",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.1,
+          0.3,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "Density": 0.2
+    },
+    {
+      "SeedIndex": 5,
+      "Blocks": [
+        {
+          "Block": "Plant_Crop_Mushroom_Cap_Brown",
+          "Weight": 20,
+          "Offset": 1
+        },
+        {
+          "Block": "Rubble_Stone_Mossy",
+          "Weight": 80,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          85,
+          98,
+          104,
+          106,
+          108,
+          110
+        ],
+        "Values": [
+          0,
+          0.5,
+          1,
+          1,
+          0.5,
+          0
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.55
+        ]
+      },
+      "Density": 0.2
+    },
+    {
+      "SeedIndex": 6,
+      "Blocks": [
+        {
+          "Block": "Plant_Moss_Cave_Green|Pitch=180",
+          "Weight": 100,
+          "Offset": 1
+        }
+      ],
+      "HeightThreshold": {
+        "Type": "Basic",
+        "Positions": [
+          99,
+          100,
+          113
+        ],
+        "Values": [
+          0,
+          0.5,
+          1
+        ]
+      },
+      "NoiseMask": {
+        "Noise": {
+          "Type": "OLD_SIMPLEX",
+          "Seed": "4743777",
+          "FractalMode": "OLDSCHOOL",
+          "Formula": "NORMAL",
+          "Octaves": 3,
+          "Persistence": 0.5,
+          "Scale": 0.35
+        },
+        "Threshold": [
+          0,
+          0.5
+        ]
+      },
+      "Density": 0.75,
+      "Parent": "Match_Rock_Stone",
+      "AnchorType": "CEILING"
+    }
+  ],
+  "Priority": 2,
+  "Environment": "Env_Zone1_Caves_Forests",
+  "Radius": [
+    1.5,
+    3
+  ],
+  "Length": [
+    4,
+    6
+  ]
+}
