@@ -2,7 +2,7 @@
 
 Usage:
     python museum_pack_check.py <pack folder or .zip> [--core <Aetherhaven jar or resources folder>]
-                                [--prefix <id prefix>] [--self] [--zip <out.zip>]
+                                [--overlay <folder>]... [--prefix <id prefix>] [--self] [--zip <out.zip>]
 
 A pack is a folder (or zip) with manifest.json at its root and the Museum files under
 Server/Aetherhaven/Museum/{Wings,Exhibits,Rooms,Fixtures,SetPieces}. The guide is docs/museum_packs.md.
@@ -10,6 +10,10 @@ Server/Aetherhaven/Museum/{Wings,Exhibits,Rooms,Fixtures,SetPieces}. The guide i
 --core   the Aetherhaven jar (or a src/main/resources folder). The core's wings, exhibits and fixture kinds are
          read from it, so the duplicate rule and the core kinds are checked against the version you run. Without
          it the checker uses the fixture kinds built in below and cannot check duplicates against core wings.
+--overlay a second pack root laid over the first, as a server that registers both packs sees them (for example
+         an addon's Aetherhaven-only pack kept in its own folder in the jar). Repeatable; later overlays win. Its
+         root manifest.json and asset-pack.json are not read; the pack's own manifest is checked. Files of the first
+         pack that lie inside the overlay folder are not read twice. A file at the same path in both is reported.
 --prefix the prefix every id of the pack must start with. Default: the first word of the manifest's Name in lower
          case plus an underscore (MachinariaMuseum -> machinaria_).
 --self   the folder IS the core (or a core room role's checkout): skip the prefix, duplicate and
@@ -102,11 +106,16 @@ CORE_KINDS["picture_frame"]["blockSeat"] = [0, 0.5, 1.0]
 
 
 class Source:
-    """A pack or core tree, read from a folder or a zip, with forward-slash relative paths."""
+    """A pack or core tree, read from a folder or a zip, with forward-slash relative paths.
 
-    def __init__(self, path):
+    `overlays` are further folders laid over it (see --overlay); `overlapped` lists the paths they replaced.
+    """
+
+    def __init__(self, path, overlays=()):
         self.path = path
         self.files = {}
+        self.disk = {}
+        self.overlapped = []
         if os.path.isdir(path):
             for root, _, names in os.walk(path):
                 for name in names:
@@ -120,8 +129,29 @@ class Source:
                     self.files[name.replace("\\", "/")] = name
         else:
             raise SystemExit("Not a folder or a zip: %s" % path)
+        for overlay in overlays:
+            if not os.path.isdir(overlay):
+                raise SystemExit("Not a folder: %s" % overlay)
+            if os.path.isdir(path):
+                inside = os.path.relpath(os.path.abspath(overlay), os.path.abspath(path)).replace(os.sep, "/")
+                if not inside.startswith(".."):
+                    for rel in [r for r in self.files if r.startswith(inside.rstrip("/") + "/")]:
+                        del self.files[rel]
+            for root, _, names in os.walk(overlay):
+                for name in names:
+                    full = os.path.join(root, name)
+                    rel = os.path.relpath(full, overlay).replace(os.sep, "/")
+                    if rel in ("manifest.json", "asset-pack.json"):
+                        continue
+                    if rel in self.files:
+                        self.overlapped.append(rel)
+                    self.files[rel] = full
+                    self.disk[rel] = full
 
     def read(self, rel):
+        if rel in self.disk:
+            with open(self.disk[rel], "rb") as handle:
+                return handle.read()
         if self.zip is not None:
             return self.zip.read(self.files[rel])
         with open(self.files[rel], "rb") as handle:
@@ -182,6 +212,7 @@ def read_core(path):
     src = Source(path)
     report = Report()
     core["files"] = set(src.files)
+    core["langs"] = lang_tables(src)
     for rel in src.under(MUSEUM + "Wings/"):
         data = load_json(src, rel, report)
         if isinstance(data, dict) and data.get("id"):
@@ -264,20 +295,59 @@ def turn(rotation, r, f):
     return x, z
 
 
-def lang_keys(src, report):
-    keys = {}
-    for rel in src.under("Server/Languages/en-US/", ".lang"):
-        stem = rel.rsplit("/", 1)[1][:-5]
+LANGUAGES = "Server/Languages/"
+
+
+def lang_prefix(rel):
+    """The key prefix the server gives a .lang file (I18nModule.getPrefix, 0.8): its folder path under the locale,
+    dotted, then its file name. Server/Languages/en-US/games/skywars.lang -> games.skywars"""
+    inner = rel[len(LANGUAGES):].split("/", 1)[1]
+    return inner[:-len(".lang")].replace("/", ".")
+
+
+def lang_tables(src, report=None):
+    """{locale: {full key: (text, file)}} over every .lang file, subfolders included. Within one tree the first file
+    read keeps a key, as the server does."""
+    tables = {}
+    for rel in src.under(LANGUAGES, ".lang"):
+        parts = rel[len(LANGUAGES):].split("/")
+        if len(parts) < 2:
+            continue
+        table = tables.setdefault(parts[0], {})
+        prefix = lang_prefix(rel)
         for number, line in enumerate(src.text(rel).splitlines(), 1):
             line = line.strip()
             if not line or line.startswith("#"):
                 continue
             if "=" not in line:
-                report.warn(rel, "line %d has no '=': %s" % (number, line[:60]))
+                if report is not None:
+                    report.warn(rel, "line %d has no '=': %s" % (number, line[:60]))
                 continue
             key, value = line.split("=", 1)
-            keys[stem + "." + key.strip()] = value.strip()
-    return keys
+            table.setdefault(prefix + "." + key.strip(), (value.strip(), rel))
+    return tables
+
+
+def lang_keys(src, report):
+    return {key: text for key, (text, _) in lang_tables(src, report).get("en-US", {}).items()}
+
+
+def check_lang_against_core(tables, core_tables, report):
+    """Language files never replace each other: every pack's lines go into one table per language, and a key that
+    is already there keeps its first text (the first pack loaded). So a shared path is fine; a shared KEY with a
+    different text is not, because one of the two texts is never shown."""
+    by_file = {}
+    for locale, table in tables.items():
+        core = core_tables.get(locale, {})
+        for key, (text, rel) in table.items():
+            if key in core and core[key][0] != text:
+                by_file.setdefault(rel, []).append((key, core[key][1]))
+    for rel, clashes in sorted(by_file.items()):
+        names = ", ".join(key for key, _ in clashes[:8]) + (" and %d more" % (len(clashes) - 8) if len(clashes) > 8 else "")
+        report.error(rel, "%d key(s) are also in Aetherhaven's language files with a different text (%s, first in %s); "
+                          ".lang files merge by key and the first pack loaded keeps its text, so one of the two is never "
+                          "shown. Use keys of your own: lines in Server/Languages/<locale>/<folder>/<name>.lang get keys "
+                          "<folder>.<name>.<key>" % (len(clashes), names, clashes[0][1]))
 
 
 class Prefab:
@@ -315,9 +385,12 @@ def where_cell(cell):
     return ",".join(str(int(c)) if float(c).is_integer() else str(c) for c in cell)
 
 
-def check_pack(pack_path, core_path=None, prefix=None, self_mode=False):
+def check_pack(pack_path, core_path=None, prefix=None, self_mode=False, overlays=()):
     report = Report()
-    src = Source(pack_path)
+    src = Source(pack_path, overlays)
+    for rel in sorted(set(src.overlapped)):
+        if rel.startswith("Server/"):
+            report.warn(rel, "is in the pack and in an overlay; the overlay's file is the one checked")
     core = read_core(core_path)
     kinds = kind_table(core)
 
@@ -353,6 +426,8 @@ def check_pack(pack_path, core_path=None, prefix=None, self_mode=False):
                        "Server/Aetherhaven/Museum/Rooms/", "Server/Aetherhaven/Museum/SetPieces/")
         for rel in sorted(src.files):
             if rel in core["files"] and rel.startswith("Server/") and rel != "manifest.json":
+                if rel.startswith(LANGUAGES) and rel.endswith(".lang"):
+                    continue  # language files merge by key; shared keys are checked below
                 if rel.startswith(museum_dirs):
                     # The server's own words, and like the server the file is then left out of every other check.
                     report.error(rel, "%s of pack %s has the same path as a file of Aetherhaven and would replace it; rename it (left out)"
@@ -362,6 +437,8 @@ def check_pack(pack_path, core_path=None, prefix=None, self_mode=False):
                     report.error(rel, "has the same path as a file of Aetherhaven and would replace it; rename it")
 
     langs = lang_keys(src, report)
+    if not self_mode:
+        check_lang_against_core(lang_tables(src), core["langs"], report)
 
     def lang(rel, key, what, needs_key=False):
         if not key:
@@ -992,6 +1069,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Check an Aetherhaven Museum pack (no server needed).")
     parser.add_argument("pack")
     parser.add_argument("--core")
+    parser.add_argument("--overlay", action="append", default=[])
     parser.add_argument("--prefix")
     parser.add_argument("--self", action="store_true", dest="self_mode")
     parser.add_argument("--zip")
@@ -1002,11 +1080,16 @@ def main(argv=None):
     if args.core and not os.path.exists(args.core):
         print("No such core: %s" % args.core)
         return 2
-    report = check_pack(args.pack, args.core, args.prefix.lower() if args.prefix else None, args.self_mode)
+    for overlay in args.overlay:
+        if not os.path.isdir(overlay):
+            print("No such overlay folder: %s" % overlay)
+            return 2
+    report = check_pack(args.pack, args.core, args.prefix.lower() if args.prefix else None, args.self_mode, args.overlay)
     for line in report.lines:
         print(line)
     if not args.core:
-        print("NOTE: no --core given; core kinds are the built-in list and duplicates against core wings were not checked.")
+        print("NOTE: no --core given; core kinds are the built-in list, and duplicates against core wings, files that "
+              "would replace core files and language keys shared with core were not checked.")
     if report.errors:
         print("museum_pack_check: FAIL, %d errors, %d warnings" % (report.errors, report.warnings))
         return 1

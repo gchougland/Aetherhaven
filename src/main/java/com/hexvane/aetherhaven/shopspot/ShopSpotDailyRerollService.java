@@ -15,6 +15,7 @@ import java.util.LinkedHashSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 
 /**
  * NPC shops are stocked when first placed, then reroll at most once per in-game day during the morning window (dawn).
@@ -101,10 +102,10 @@ public final class ShopSpotDailyRerollService {
             if (record.getStockEpochDay() == epochDay) {
                 continue;
             }
-            rerollNpcStock(record, plugin, prices);
+            TownRecord town = tm.getTown(record.getTownId());
+            rerollNpcStock(record, plugin, prices, town);
             record.setStockEpochDay(epochDay);
             changed = true;
-            TownRecord town = tm.getTown(record.getTownId());
             if (town != null) {
                 ShopSpotDisplayService.syncDisplay(world, store, plugin, registry, record, town);
             }
@@ -115,6 +116,16 @@ public final class ShopSpotDailyRerollService {
     }
 
     public static void rerollNpcStock(@Nonnull ShopSpotRecord record, @Nonnull AetherhavenPlugin plugin, @Nonnull ShopPriceCatalog prices) {
+        rerollNpcStock(record, plugin, prices, null);
+    }
+
+    /** @param town the stall's town, for loot rows gated by town level or reputation; null closes those rows */
+    public static void rerollNpcStock(
+        @Nonnull ShopSpotRecord record,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull ShopPriceCatalog prices,
+        @Nullable TownRecord town
+    ) {
         if (record.isPlayerControlled()) {
             return;
         }
@@ -126,7 +137,7 @@ public final class ShopSpotDailyRerollService {
             return;
         }
         ShopLootTable table = ShopLootFiles.loadTable(plugin, tableId);
-        ShopLootTable.Entry loot = table.rollEntryWithRetries(32);
+        ShopLootTable.Entry loot = table.rollEntryWithRetries(32, town == null ? null : ShopLootGates.of(town));
         if (loot == null) {
             record.setItemId(null);
             record.setStock(0);
@@ -161,11 +172,21 @@ public final class ShopSpotDailyRerollService {
         @Nonnull AetherhavenPlugin plugin,
         long epochDay
     ) {
+        initialRollIfNeeded(record, plugin, epochDay, null);
+    }
+
+    /** @param town the stall's town, for gated loot rows; null closes them */
+    public static void initialRollIfNeeded(
+        @Nonnull ShopSpotRecord record,
+        @Nonnull AetherhavenPlugin plugin,
+        long epochDay,
+        @Nullable TownRecord town
+    ) {
         if (record.isPlayerControlled() || record.hasStock()) {
             return;
         }
         ShopPriceCatalog prices = plugin.getShopPriceCatalog();
-        rerollNpcStock(record, plugin, prices);
+        rerollNpcStock(record, plugin, prices, town);
         record.setStockEpochDay(epochDay);
     }
 }

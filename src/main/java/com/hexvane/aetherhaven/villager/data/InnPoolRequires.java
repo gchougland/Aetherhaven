@@ -21,6 +21,11 @@ public final class InnPoolRequires {
     @Nullable
     private List<String> completeConstructionIds;
 
+    /** At least one of these is built (a museum OR a farm). Absent or empty asks nothing. */
+    @SerializedName("anyCompleteConstructionIds")
+    @Nullable
+    private List<String> anyCompleteConstructionIds;
+
     @Nonnull
     public List<String> completedQuestIdsOrEmpty() {
         return completedQuestIds != null ? completedQuestIds : Collections.emptyList();
@@ -31,11 +36,30 @@ public final class InnPoolRequires {
         return completeConstructionIds != null ? completeConstructionIds : Collections.emptyList();
     }
 
-    public boolean isEmpty() {
-        return completedQuestIdsOrEmpty().isEmpty() && completeConstructionIdsOrEmpty().isEmpty();
+    @Nonnull
+    public List<String> anyCompleteConstructionIdsOrEmpty() {
+        return anyCompleteConstructionIds != null ? anyCompleteConstructionIds : Collections.emptyList();
     }
 
-    /** True when every listed quest is completed and every listed construction plot is built. */
+    public boolean isEmpty() {
+        return completedQuestIdsOrEmpty().isEmpty() && completeConstructionIdsOrEmpty().isEmpty()
+            && !asksForAny();
+    }
+
+    /** Whether {@code anyCompleteConstructionIds} names at least one id. */
+    private boolean asksForAny() {
+        for (String id : anyCompleteConstructionIdsOrEmpty()) {
+            if (id != null && !id.isBlank()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * True when every listed quest is completed, every {@code completeConstructionIds} plot is built and, when
+     * {@code anyCompleteConstructionIds} names any, at least one of those is built.
+     */
     public boolean satisfiedBy(@Nonnull TownRecord town, @Nonnull ConstructionCatalog constructionCatalog) {
         for (String id : completedQuestIdsOrEmpty()) {
             if (id == null || id.isBlank()) {
@@ -52,6 +76,14 @@ public final class InnPoolRequires {
             if (!town.hasCompletePlotWithConstruction(constructionCatalog, id.trim())) {
                 return false;
             }
+        }
+        if (asksForAny()) {
+            for (String id : anyCompleteConstructionIdsOrEmpty()) {
+                if (id != null && !id.isBlank() && town.hasCompletePlotWithConstruction(constructionCatalog, id.trim())) {
+                    return true;
+                }
+            }
+            return false;
         }
         return true;
     }

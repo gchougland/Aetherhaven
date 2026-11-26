@@ -96,6 +96,12 @@ public final class PlotBuildingRelocation {
             sendError(store, ref, "Prefab not found for construction: " + def.getId());
             return false;
         }
+        // On the world thread: the engine's prefab reader would stop the world on a block that is not loaded.
+        java.util.List<String> unloaded = com.hexvane.aetherhaven.prefab.PrefabBlockCheck.missing(prefabPath);
+        if (!unloaded.isEmpty()) {
+            sendError(store, ref, "This building cannot be moved: its prefab names blocks that do not exist: " + unloaded);
+            return false;
+        }
         IPrefabBuffer buffer = PrefabBufferUtil.getCached(prefabPath);
         PlotPlacementHeights.ResolvedPlacement resolved =
             PlotPlacementHeights.resolve(world, previewAnchor, def, session.getPrefabYaw(), buffer);

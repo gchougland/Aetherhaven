@@ -162,7 +162,7 @@ public final class ShopSpotExtractor {
                 blockComp.applyToRecord(record);
             }
             if (!record.isPlayerControlled()) {
-                ShopSpotDailyRerollService.initialRollIfNeeded(record, plugin, epochDay);
+                ShopSpotDailyRerollService.initialRollIfNeeded(record, plugin, epochDay, town);
             }
         }
         record.setWorldName(world.getName());

@@ -655,6 +655,8 @@ public final class AetherhavenPlugin extends JavaPlugin {
         if (this.propCatalog != null) {
             PropPrefabCache.invalidateCatalog(this.propCatalog);
         }
+        // Warn only: item ids in quest rewards, shop loot rows and shop prices that this server has not loaded.
+        com.hexvane.aetherhaven.asset.MissingItemIdWarnings.warnAll(this);
         loaded.accept("Resource caches refreshed");
     }
 

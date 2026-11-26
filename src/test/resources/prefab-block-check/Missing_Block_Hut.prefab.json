@@ -1,0 +1,18 @@
+{
+  "version": 8,
+  "blockIdVersion": 11,
+  "anchorX": 0,
+  "anchorY": 0,
+  "anchorZ": 0,
+  "blocks": [
+    { "x": 0, "y": 0, "z": 0, "name": "Rock_Stone_Cobble" },
+    { "x": 1, "y": 0, "z": 0, "name": "Wood_Softwood_Planks" },
+    { "x": 0, "y": 1, "z": 0, "name": "Test_Missing_Moth_Lamp", "rotation": 1 },
+    { "x": 1, "y": 1, "z": 0, "name": "40%Test_Missing_Light_Sheet" },
+    { "x": 0, "y": 2, "z": 0, "name": "Test_Missing_Moth_Lamp" },
+    { "x": 1, "y": 2, "z": 0, "name": "Empty" }
+  ],
+  "fluids": [
+    { "x": 0, "y": 3, "z": 0, "name": "Test_Missing_Honey", "level": 8 }
+  ]
+}

@@ -167,7 +167,9 @@ public final class ShopSpotConfigPage extends AetherhavenInteractiveCustomUIPage
             if (wtr != null) {
                 epochDay = wtr.getGameDateTime().toLocalDate().toEpochDay();
             }
-            ShopSpotDailyRerollService.initialRollIfNeeded(record, plugin, epochDay);
+            ShopSpotDailyRerollService.initialRollIfNeeded(record, plugin, epochDay,
+                record.getTownId() == null ? null
+                    : AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin).getTown(record.getTownId()));
         } else {
             record.setItemId(null);
             record.setStock(0);

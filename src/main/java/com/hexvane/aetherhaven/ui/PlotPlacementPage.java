@@ -22,6 +22,7 @@ import com.hexvane.aetherhaven.construction.assembly.PlotAssemblyPreviewSystem;
 import com.hexvane.aetherhaven.placement.PlotPlacementClientPrefabPreview;
 import com.hexvane.aetherhaven.placement.PlotPlacementPreviewSync;
 import com.hexvane.aetherhaven.placement.PlotPlacementWireframeOverlay;
+import com.hexvane.aetherhaven.prefab.PrefabBlockCheck;
 import com.hexvane.aetherhaven.prefab.PrefabResolveUtil;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.PlotFootprintRecord;
@@ -694,6 +695,11 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
             sendError(store, ref, "This building now comes from the marketplace.");
             return false;
         }
+        String unloaded = unloadedBlocksError(def);
+        if (unloaded != null) {
+            sendError(store, ref, unloaded);
+            return false;
+        }
         Player player = store.getComponent(ref, Player.getComponentType());
         CombinedItemContainer inv =
             player != null ? InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING) : null;
@@ -929,6 +935,18 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
             }
             return;
         }
+        String unloaded = unloadedBlocksError(def);
+        if (unloaded != null) {
+            if (pr != null) {
+                clearClientPrefabPreview(pr);
+                PlotPlacementWireframeOverlay.clearFor(pr);
+            }
+            if (!unloaded.equals(placementError)) {
+                sendError(store, ref, unloaded);
+                rebuild();
+            }
+            return;
+        }
         IPrefabBuffer buf = resolvePrefabBuffer(def.getPrefabPath());
         if (buf == null) {
             if (pr != null) {
@@ -1140,14 +1158,27 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
         return option != null ? option.getConstructionId() : null;
     }
 
+    /**
+     * The prefab file, or null when it is missing or names a block or fluid that is not loaded. Everything this page
+     * reads runs on the world thread, where the engine's reader would stop the world on such a name (see
+     * {@link PrefabBlockCheck}); the file is checked as it is now, not as it was when the catalog loaded.
+     */
     @Nullable
     private static Path resolvePrefabAssetPath(@Nullable String key) {
-        return PrefabResolveUtil.resolvePrefabPath(key);
+        Path path = PrefabResolveUtil.resolvePrefabPath(key);
+        return path != null && PrefabBlockCheck.missing(path).isEmpty() ? path : null;
     }
 
     @Nullable
     private static IPrefabBuffer resolvePrefabBuffer(@Nullable String key) {
-        return PrefabResolveUtil.resolvePrefabBuffer(key);
+        return resolvePrefabAssetPath(key) != null ? PrefabResolveUtil.resolvePrefabBuffer(key) : null;
+    }
+
+    /** The player-facing refusal for a prefab that names blocks that are not loaded, or null when it names none. */
+    @Nullable
+    private static String unloadedBlocksError(@Nonnull ConstructionDefinition def) {
+        List<String> missing = PrefabBlockCheck.missing(PrefabResolveUtil.resolvePrefabPath(def.getPrefabPath()));
+        return missing.isEmpty() ? null : "This building cannot be placed: its prefab names blocks that do not exist: " + missing;
     }
 
     public static final class PageData {

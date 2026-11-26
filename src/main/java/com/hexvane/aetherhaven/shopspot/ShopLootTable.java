@@ -18,13 +18,45 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public final class ShopLootTable {
+    /**
+     * What a gated row asks of the town whose stall is being stocked. A row without gates never asks.
+     *
+     * <p>{@link #bestReputation} is the highest reputation any member of the town has with a resident of that role
+     * (stock is the town's, not one player's).
+     */
+    public interface TownGates {
+        int townLevel();
+
+        int bestReputation(@Nonnull String npcRoleId);
+    }
+
+    /** {@code "minReputation": {"npcRoleId": "...", "amount": n}} on a loot row. */
+    public record ReputationGate(@Nonnull String npcRoleId, int amount) {}
+
     public static final class Entry {
         private final String itemId;
         private final int weight;
         private final int stockMin;
         private final int stockMax;
+        @Nullable
+        private final Integer minTownLevel;
+        @Nullable
+        private final ReputationGate minReputation;
 
         public Entry(@Nonnull String itemId, int weight, int stockMin, int stockMax) {
+            this(itemId, weight, stockMin, stockMax, null, null);
+        }
+
+        public Entry(
+            @Nonnull String itemId,
+            int weight,
+            int stockMin,
+            int stockMax,
+            @Nullable Integer minTownLevel,
+            @Nullable ReputationGate minReputation
+        ) {
+            this.minTownLevel = minTownLevel;
+            this.minReputation = minReputation;
             this.itemId = itemId;
             this.weight = Math.max(0, weight);
             int min = Math.max(1, stockMin);
@@ -54,18 +86,50 @@ public final class ShopLootTable {
         public int getStockMax() {
             return stockMax;
         }
+
+        @Nullable
+        public Integer getMinTownLevel() {
+            return minTownLevel;
+        }
+
+        @Nullable
+        public ReputationGate getMinReputation() {
+            return minReputation;
+        }
+
+        public boolean isGated() {
+            return minTownLevel != null || minReputation != null;
+        }
+
+        /** Whether this row may be stocked in that town. A gated row with no town to ask is closed. */
+        public boolean opensFor(@Nullable TownGates town) {
+            if (!isGated()) {
+                return true;
+            }
+            if (town == null) {
+                return false;
+            }
+            if (minTownLevel != null && town.townLevel() < minTownLevel) {
+                return false;
+            }
+            return minReputation == null || town.bestReputation(minReputation.npcRoleId()) >= minReputation.amount();
+        }
     }
 
     private final List<Entry> entries;
     private final int totalWeight;
+    private final boolean anyGated;
 
     private ShopLootTable(@Nonnull List<Entry> entries) {
         this.entries = entries;
         int sum = 0;
+        boolean gated = false;
         for (Entry e : entries) {
             sum += e.weight;
+            gated |= e.isGated();
         }
         this.totalWeight = sum;
+        this.anyGated = gated;
     }
 
     @Nonnull
@@ -109,10 +173,32 @@ public final class ShopLootTable {
             int stockMin = row.has("stockMin") ? row.get("stockMin").getAsInt() : defaultMin;
             int stockMax = row.has("stockMax") ? row.get("stockMax").getAsInt() : defaultMax;
             if (itemId != null && !itemId.isBlank() && weight > 0) {
-                list.add(new Entry(itemId.trim(), weight, stockMin, stockMax));
+                list.add(new Entry(itemId.trim(), weight, stockMin, stockMax, minTownLevel(row), minReputation(row)));
             }
         }
         return new Parsed(new ShopLootTable(list), replace);
+    }
+
+    @Nullable
+    private static Integer minTownLevel(@Nonnull JsonObject row) {
+        JsonElement v = row.get("minTownLevel");
+        return v != null && v.isJsonPrimitive() && v.getAsJsonPrimitive().isNumber() ? v.getAsInt() : null;
+    }
+
+    @Nullable
+    private static ReputationGate minReputation(@Nonnull JsonObject row) {
+        JsonElement v = row.get("minReputation");
+        if (v == null || !v.isJsonObject()) {
+            return null;
+        }
+        JsonObject o = v.getAsJsonObject();
+        JsonElement role = o.get("npcRoleId");
+        JsonElement amount = o.get("amount");
+        if (role == null || !role.isJsonPrimitive() || role.getAsString().isBlank()) {
+            return null;
+        }
+        int n = amount != null && amount.isJsonPrimitive() && amount.getAsJsonPrimitive().isNumber() ? amount.getAsInt() : 0;
+        return new ReputationGate(role.getAsString().trim(), n);
     }
 
     /** Append another table's entries (pack merge without replace). */
@@ -173,6 +259,30 @@ public final class ShopLootTable {
             }
         }
         return null;
+    }
+
+    /**
+     * {@link #rollEntryWithRetries(int)} for a stall of {@code town}: rows whose gates that town does not meet are left
+     * out before the weighted roll, so they never use up a retry. A table without gated rows rolls exactly as before.
+     */
+    @Nullable
+    public Entry rollEntryWithRetries(int maxAttempts, @Nullable TownGates town) {
+        return openFor(town).rollEntryWithRetries(maxAttempts);
+    }
+
+    /** The rows a stall of {@code town} may roll: this same table when no row is gated. */
+    @Nonnull
+    public ShopLootTable openFor(@Nullable TownGates town) {
+        if (!anyGated) {
+            return this;
+        }
+        List<Entry> open = new ArrayList<>(entries.size());
+        for (Entry e : entries) {
+            if (e.opensFor(town)) {
+                open.add(e);
+            }
+        }
+        return new ShopLootTable(open);
     }
 
     private static boolean isValidItem(@Nonnull String itemId) {

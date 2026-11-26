@@ -10,6 +10,7 @@ import com.hexvane.aetherhaven.community.CommunityBuildingsLoader;
 import com.hexvane.aetherhaven.plotcreator.CustomBuildingsLoader;
 import com.hexvane.aetherhaven.poi.BuildingPoisDefinition;
 import com.hexvane.aetherhaven.poi.PoiDualCellNormalize;
+import com.hexvane.aetherhaven.prefab.PrefabBlockCheck;
 import com.hexvane.aetherhaven.prefab.PrefabResolveUtil;
 import com.hypixel.hytale.logger.HytaleLogger;
 import java.io.InputStream;
@@ -25,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -36,6 +38,14 @@ public final class ConstructionCatalog {
 
     private final Map<String, ConstructionDefinition> byId;
     private final Set<String> customConstructionIds;
+    /**
+     * Buildings left out because their prefab names blocks (or fluids) this server has not loaded, with those names.
+     * Their definitions are kept here only so plots already placed still count as what their aliases say.
+     */
+    private final Map<String, LeftOut> leftOut;
+
+    /** A building left out of the catalog: its definition and the prefab names that are not loaded. */
+    public record LeftOut(@Nonnull ConstructionDefinition definition, @Nonnull List<String> missingNames) {}
     // Only known catalog keys are cached, so arbitrary saved/queried IDs cannot grow this map.
     private final Map<String, GameplayResolution> gameplayResolutions = new ConcurrentHashMap<>();
 
@@ -51,8 +61,17 @@ public final class ConstructionCatalog {
     }
 
     private ConstructionCatalog(Map<String, ConstructionDefinition> byId, Set<String> customConstructionIds) {
+        this(byId, customConstructionIds, Map.of());
+    }
+
+    private ConstructionCatalog(
+        Map<String, ConstructionDefinition> byId,
+        Set<String> customConstructionIds,
+        Map<String, LeftOut> leftOut
+    ) {
         this.byId = byId;
         this.customConstructionIds = customConstructionIds;
+        this.leftOut = leftOut;
     }
 
     @Nonnull
@@ -66,6 +85,21 @@ public final class ConstructionCatalog {
         Map<String, ConstructionDefinition> map = new LinkedHashMap<>(byId);
         validateCountsAsAliases(map);
         return new ConstructionCatalog(Collections.unmodifiableMap(map), Set.of());
+    }
+
+    /**
+     * Builds a catalog from explicit definitions with the prefab check run through {@code missingNames} (unit tests):
+     * a definition whose answer is not empty is left out, as on a server.
+     */
+    @Nonnull
+    public static ConstructionCatalog forTests(
+        @Nonnull Map<String, ConstructionDefinition> byId,
+        @Nonnull Function<ConstructionDefinition, List<String>> missingNames
+    ) {
+        Map<String, ConstructionDefinition> map = new LinkedHashMap<>(byId);
+        Map<String, LeftOut> left = leaveOutUnloadedPrefabs(map, missingNames);
+        validateCountsAsAliases(map);
+        return new ConstructionCatalog(Collections.unmodifiableMap(map), Set.of(), Collections.unmodifiableMap(left));
     }
 
     @Nonnull
@@ -108,8 +142,65 @@ public final class ConstructionCatalog {
             customIds = CustomBuildingsLoader.overlayBuildingsFromDataDirectory(gson, dataDirectory, map);
             CommunityBuildingsLoader.overlayBuildingsFromCommunityDirectory(gson, dataDirectory, map);
         }
+        Map<String, LeftOut> left = Map.of();
+        if (PrefabBlockCheck.assetsLoaded()) {
+            // Every building of every pack, plot creator and community folder alike. Read from the prefab files,
+            // never through the engine's prefab reader (see PrefabBlockCheck): a building whose prefab names a
+            // block that is not loaded would stop the world thread that first reads it.
+            left = leaveOutUnloadedPrefabs(
+                map,
+                def -> def.isLegacyPlotSupport() ? List.of() : PrefabBlockCheck.missingForKey(def.getPrefabPath(), dataDirectory)
+            );
+        }
         validateCountsAsAliases(map);
-        return new ConstructionCatalog(Collections.unmodifiableMap(map), customIds);
+        return new ConstructionCatalog(Collections.unmodifiableMap(map), customIds, Collections.unmodifiableMap(left));
+    }
+
+    /**
+     * Takes every definition whose prefab names something not loaded out of {@code map}, with one log line each, and
+     * returns them by id.
+     */
+    @Nonnull
+    static Map<String, LeftOut> leaveOutUnloadedPrefabs(
+        @Nonnull Map<String, ConstructionDefinition> map,
+        @Nonnull Function<ConstructionDefinition, List<String>> missingNames
+    ) {
+        Map<String, LeftOut> left = new LinkedHashMap<>();
+        for (var it = map.entrySet().iterator(); it.hasNext(); ) {
+            var e = it.next();
+            List<String> missing;
+            try {
+                missing = missingNames.apply(e.getValue());
+            } catch (RuntimeException ex) {
+                missing = List.of();
+            }
+            if (missing == null || missing.isEmpty()) {
+                continue;
+            }
+            LOGGER.atWarning().log("Building %s left out: its prefab names blocks that do not exist: %s", e.getKey(), missing);
+            left.put(e.getKey(), new LeftOut(e.getValue(), List.copyOf(missing)));
+            it.remove();
+        }
+        return left;
+    }
+
+    /**
+     * Why a building is not in this catalog because of its prefab: the block and fluid names it uses that are not
+     * loaded. Empty when the building is in the catalog, or unknown.
+     */
+    @Nonnull
+    public List<String> leftOutMissingNames(@Nullable String id) {
+        if (id == null) {
+            return List.of();
+        }
+        LeftOut l = leftOut.get(id.trim());
+        return l != null ? l.missingNames() : List.of();
+    }
+
+    /** Every building left out because of its prefab, by id. */
+    @Nonnull
+    public Map<String, LeftOut> leftOut() {
+        return leftOut;
     }
 
     public boolean isCustomConstruction(@Nullable String id) {
@@ -267,7 +358,7 @@ public final class ConstructionCatalog {
             return List.of();
         }
         String start = plotStoredConstructionId.trim();
-        ConstructionDefinition def = byId.get(start);
+        ConstructionDefinition def = definitionForAliases(start);
         if (def == null) {
             return List.of(start);
         }
@@ -326,7 +417,7 @@ public final class ConstructionCatalog {
             if (!visited.add(current)) {
                 return current;
             }
-            ConstructionDefinition def = byId.get(current);
+            ConstructionDefinition def = definitionForAliases(current);
             if (def == null) {
                 return current;
             }
@@ -338,6 +429,20 @@ public final class ConstructionCatalog {
             current = aliases.get(0);
         }
         return startId.trim();
+    }
+
+    /**
+     * The definition whose aliases a stored plot id follows. A building left out for its prefab still says what it
+     * counts as, so a plot of it placed before keeps counting as a house or workplace.
+     */
+    @Nullable
+    private ConstructionDefinition definitionForAliases(@Nonnull String id) {
+        ConstructionDefinition def = byId.get(id);
+        if (def != null) {
+            return def;
+        }
+        LeftOut l = leftOut.get(id);
+        return l != null ? l.definition() : null;
     }
 
     /** True when the canonical definition for {@code gameplayConstructionId} opts into random multi-plot schedule picks. */
