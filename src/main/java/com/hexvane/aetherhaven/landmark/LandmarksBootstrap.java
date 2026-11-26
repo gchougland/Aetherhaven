@@ -20,6 +20,19 @@ public final class LandmarksBootstrap {
 
     public static void register(@Nonnull AetherhavenPlugin core, @Nonnull JavaPlugin host) {
         LandmarkDiscovery.register(host.getEntityStoreRegistry());
+        // The two clearing settings come from the mod's config file, read live so a Save or a reload takes effect.
+        com.hexvane.aetherhaven.landmark.roster.LandmarkRosterSettings.setSource(
+            new com.hexvane.aetherhaven.landmark.roster.LandmarkRosterSettings.Source() {
+                @Override
+                public String respawnPolicy() {
+                    return core.getConfig().get().getLandmarkRespawnPolicy();
+                }
+
+                @Override
+                public int respawnDays() {
+                    return core.getConfig().get().getLandmarkRespawnDays();
+                }
+            });
         core.registerAetherhavenSubcommand(new LandmarkCommand());
         com.hexvane.aetherhaven.landmark.recognise.LandmarkRecogniseBootstrap.register(core, host);
         com.hexvane.aetherhaven.landmark.map.LandmarkMapBootstrap.register(core, host);

@@ -441,6 +441,22 @@ public final class AetherhavenPluginConfig {
         )
         .add()
         .append(
+            new KeyedCodec<>("LandmarkRespawnPolicy", Codec.STRING),
+            (o, v) -> o.landmarkRespawnPolicy = v,
+            o -> o.landmarkRespawnPolicy
+        )
+        .documentation(
+            "What happens to a cleared Landmark's guardians: Never (default, it stays cleared), AfterGameDays (they return after LandmarkRespawnDays with no player inside) or Always (they return on their own timers). Claimed outposts never refill."
+        )
+        .add()
+        .append(
+            new KeyedCodec<>("LandmarkRespawnDays", Codec.INTEGER),
+            (o, v) -> o.landmarkRespawnDays = v != null ? v : 30,
+            o -> o.landmarkRespawnDays
+        )
+        .documentation("Game days before a cleared Landmark refills when LandmarkRespawnPolicy is AfterGameDays (1 to 3650, default 30).")
+        .add()
+        .append(
             new KeyedCodec<>("PathToolNodeBlockYOffset", Codec.DOUBLE),
             (o, v) -> o.pathToolNodeBlockYOffset = v != null ? v : 1.0,
             o -> o.pathToolNodeBlockYOffset
@@ -785,6 +801,10 @@ public final class AetherhavenPluginConfig {
     private int productionOfflineCatchUpMaxMinutes = 10080;
     /** Buyer price at player shop spots as percent of catalog price (1-100). Default 60. */
     private int shopSpotPlayerListingPricePercent = 60;
+    /** Landmark clearing (design 7.3): Never, AfterGameDays or Always. Read through LandmarkRosterSettings. */
+    private String landmarkRespawnPolicy = "Never";
+    /** Game days before an AfterGameDays Landmark refills. */
+    private int landmarkRespawnDays = 30;
 
     private double pathToolNodeBlockYOffset = 1.0;
     private int pathToolSamplesPerBlock = 2;
@@ -1200,6 +1220,30 @@ public final class AetherhavenPluginConfig {
     @Nonnull
     public String getBuildingEditorWriteRoot() {
         return buildingEditorWriteRoot != null ? buildingEditorWriteRoot : "";
+    }
+
+    /** The stored Landmark respawn policy name; LandmarkRosterSettings parses it and falls back to Never. */
+    public String getLandmarkRespawnPolicy() {
+        return landmarkRespawnPolicy == null || landmarkRespawnPolicy.isBlank() ? "Never" : landmarkRespawnPolicy.trim();
+    }
+
+    /** Game days before an AfterGameDays Landmark refills, 1 to 3650 (30 for a value below 1). */
+    public int getLandmarkRespawnDays() {
+        return landmarkRespawnDays < 1 ? 30 : Math.min(landmarkRespawnDays, 3650);
+    }
+
+    /** Applies the two Landmark rows of the Town Journal Settings page. An unknown policy name is ignored. */
+    public void applyTownJournalLandmarkRespawn(String policyName, int daysRaw) {
+        if (policyName != null) {
+            for (String known : new String[] {"Never", "AfterGameDays", "Always"}) {
+                if (known.equalsIgnoreCase(policyName.trim())) {
+                    this.landmarkRespawnPolicy = known;
+                }
+            }
+        }
+        if (daysRaw >= 1) {
+            this.landmarkRespawnDays = Math.min(daysRaw, 3650);
+        }
     }
 
     public int getShopSpotPlayerListingPricePercent() {
@@ -1788,6 +1832,8 @@ public final class AetherhavenPluginConfig {
         this.productionOfflineMultiplier = o.productionOfflineMultiplier;
         this.productionOfflineCatchUpMaxMinutes = o.productionOfflineCatchUpMaxMinutes;
         this.shopSpotPlayerListingPricePercent = o.shopSpotPlayerListingPricePercent;
+        this.landmarkRespawnPolicy = o.landmarkRespawnPolicy;
+        this.landmarkRespawnDays = o.landmarkRespawnDays;
         this.pathToolNodeBlockYOffset = o.pathToolNodeBlockYOffset;
         this.pathToolSamplesPerBlock = o.pathToolSamplesPerBlock;
         this.pathToolHalfWidth = o.pathToolHalfWidth;

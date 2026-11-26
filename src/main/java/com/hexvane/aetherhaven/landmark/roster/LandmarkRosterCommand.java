@@ -32,11 +32,8 @@ import javax.annotation.Nullable;
 import org.joml.Vector3d;
 
 /**
- * {@code /ah landmarkroster show|kill|policy|advance}: admin view of a landmark's guardians and the clearing setting.
- *
- * <p>Meant to sit under {@code /ah landmark roster}; the core command tree gives no way to add to
- * {@code /ah landmark} from outside its class, so it is registered beside it until the coordinator moves it (one
- * {@code addSubCommand} line in {@code LandmarkCommand}, with this class renamed to {@code roster}).
+ * {@code /ah landmark roster show|kill|policy|advance}: admin view of a landmark's guardians and the clearing
+ * setting. {@code LandmarkCommand} adds it as its {@code roster} subcommand.
  *
  * <ul>
  *   <li>{@code show [--id=]}: every slot with its marker, counts and state; the landmark the player stands in, else
@@ -51,10 +48,9 @@ public final class LandmarkRosterCommand extends AbstractCommandCollection {
     static final int NEAR_RADIUS = 64;
 
     public LandmarkRosterCommand() {
-        this("landmarkroster");
+        this("roster");
     }
 
-    /** {@code name} lets the coordinator mount the same tree as {@code roster} under {@code /ah landmark}. */
     public LandmarkRosterCommand(@Nonnull String name) {
         super(name, LANG + "cmd.desc");
         this.setPermissionGroups("hytale:WorldEditor");

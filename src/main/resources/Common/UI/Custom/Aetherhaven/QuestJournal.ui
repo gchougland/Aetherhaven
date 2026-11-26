@@ -1162,6 +1162,46 @@ $C.@PageOverlay {
                       }
                     }
 
+                    Group #SettingsLandmarkSection {
+                      LayoutMode: Top;
+
+                      Label #SettingsLandmarkHeading {
+                        Anchor: (Top: 8, Bottom: 6);
+                        Style: (...$C.@DefaultLabelStyle, RenderBold: true, TextColor: #c8c2b0, FontSize: 13);
+                        Text: "";
+                      }
+
+                      Group #SettingsLandmarkRespawnRow {
+                        LayoutMode: Left;
+                        Anchor: (Bottom: 8);
+                        Label #SettingsLandmarkRespawnLabel {
+                          Anchor: (Top: 8, Right: 12, Width: 170);
+                          Style: $C.@DefaultLabelStyle;
+                          Text: "";
+                        }
+                        Group #SettingsLandmarkRespawnDropdown {
+                          LayoutMode: Left;
+                          Anchor: (Width: 280);
+                          $C.@DropdownBox #Input { @Anchor = (Left: 0, Right: 0); }
+                        }
+                      }
+
+                      Group #SettingsLandmarkDaysRow {
+                        LayoutMode: Left;
+                        Anchor: (Bottom: 14);
+                        Label #SettingsLandmarkDaysLabel {
+                          Anchor: (Top: 8, Right: 12, Width: 170);
+                          Style: $C.@DefaultLabelStyle;
+                          Text: "";
+                        }
+                        Group #SettingsLandmarkDaysDropdown {
+                          LayoutMode: Left;
+                          Anchor: (Width: 280);
+                          $C.@DropdownBox #Input { @Anchor = (Left: 0, Right: 0); }
+                        }
+                      }
+                    }
+
                     Group #SettingsSaveRow {
                       LayoutMode: Left;
                       Anchor: (Bottom: 16);

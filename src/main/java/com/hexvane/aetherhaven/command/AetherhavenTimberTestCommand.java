@@ -104,8 +104,7 @@ final class AetherhavenTimberTestCommand extends AbstractCommandCollection {
             if (town == null || !town.hasMemberOrOwner(player.getUuid()) || !town.playerCanManageConstructions(player.getUuid())) {
                 report(ctx, "Choose a root inside a town you can manage."); return;
             }
-            var result = NativeTimberGrowth.capture(ctx.get(output), root, 0, p -> p.y() >= ChunkUtil.MIN_Y && TownTerritoryClaims.contains(town,
-                        ChunkUtil.chunkCoordinate(p.x()), ChunkUtil.chunkCoordinate(p.z())));
+            var result = NativeTimberGrowth.capture(ctx.get(output), root, 0, p -> p.y() >= ChunkUtil.MIN_Y && TownTerritoryClaims.containsBlock(town, p.x(), p.z()));
             if (!result.ready()) { report(ctx, result.issue()); return; }
             var receipt = result.receipt();
             report(ctx, "Tree plan only: " + receipt.sapling() + ", " + receipt.stages().size()

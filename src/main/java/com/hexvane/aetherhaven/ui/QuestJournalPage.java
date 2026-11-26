@@ -1308,6 +1308,39 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             "#SettingsShopMemberPriceField.Value",
             String.valueOf(cfg.getShopSpotPlayerListingPricePercent())
         );
+        // Landmark clearing (design 7.3): two rows, shown only while the Landmarks feature is on.
+        boolean landmarksOn = com.hexvane.aetherhaven.landmark.LandmarksFeature.enabled();
+        commandBuilder.set("#SettingsLandmarkSection.Visible", landmarksOn);
+        if (landmarksOn) {
+            String lm = "aetherhaven_landmarkroster.settings.";
+            commandBuilder.set("#SettingsLandmarkHeading.TextSpans", Message.translation(lm + "heading"));
+            commandBuilder.set("#SettingsLandmarkRespawnLabel.TextSpans", Message.translation(lm + "respawnLabel"));
+            commandBuilder.set("#SettingsLandmarkDaysLabel.TextSpans", Message.translation(lm + "daysLabel"));
+            ObjectArrayList<DropdownEntryInfo> policies = new ObjectArrayList<>();
+            for (com.hexvane.aetherhaven.landmark.roster.LandmarkRespawnPolicy p
+                : com.hexvane.aetherhaven.landmark.roster.LandmarkRespawnPolicy.values()) {
+                policies.add(new DropdownEntryInfo(LocalizableString.fromMessageId(lm + "policy." + p.configName()), p.configName()));
+            }
+            com.hexvane.aetherhaven.landmark.roster.LandmarkRespawnPolicy current =
+                com.hexvane.aetherhaven.landmark.roster.LandmarkRespawnPolicy.parse(cfg.getLandmarkRespawnPolicy());
+            commandBuilder.set("#SettingsLandmarkRespawnDropdown #Input.Entries", policies);
+            commandBuilder.set(
+                "#SettingsLandmarkRespawnDropdown #Input.Value",
+                (current != null ? current : com.hexvane.aetherhaven.landmark.roster.LandmarkRosterSettings.DEFAULT_POLICY).configName()
+            );
+            // The offered day counts, plus the stored one when the config file holds another number.
+            java.util.TreeSet<Integer> dayChoices = new java.util.TreeSet<>();
+            for (int d : com.hexvane.aetherhaven.landmark.roster.LandmarkRosterSettings.OFFERED_DAYS) {
+                dayChoices.add(d);
+            }
+            dayChoices.add(cfg.getLandmarkRespawnDays());
+            ObjectArrayList<DropdownEntryInfo> days = new ObjectArrayList<>();
+            for (int d : dayChoices) {
+                days.add(new DropdownEntryInfo(LocalizableString.fromString(String.valueOf(d)), String.valueOf(d)));
+            }
+            commandBuilder.set("#SettingsLandmarkDaysDropdown #Input.Entries", days);
+            commandBuilder.set("#SettingsLandmarkDaysDropdown #Input.Value", String.valueOf(cfg.getLandmarkRespawnDays()));
+        }
 
         TownRecord town = uc != null ? journalTown(world, store, ref, plugin, uc.getUuid()) : null;
         boolean tools = town != null;
@@ -1340,7 +1373,9 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
                 .append("@GiftEn", "#SettingsGiftEnabledCheck #CheckBox.Value")
                 .append("@GiftMinDays", "#SettingsGiftDaysMinField.Value")
                 .append("@GiftMaxDays", "#SettingsGiftDaysMaxField.Value")
-                .append("@ShopMemberPct", "#SettingsShopMemberPriceField.Value"),
+                .append("@ShopMemberPct", "#SettingsShopMemberPriceField.Value")
+                .append("@LandmarkRespawn", "#SettingsLandmarkRespawnDropdown #Input.Value")
+                .append("@LandmarkDays", "#SettingsLandmarkDaysDropdown #Input.Value"),
             false
         );
         eventBuilder.addEventBinding(
@@ -3590,6 +3625,10 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
                 giftMaxDays,
                 shopMemberPct
             );
+            if (com.hexvane.aetherhaven.landmark.LandmarksFeature.enabled()) {
+                cfg.applyTownJournalLandmarkRespawn(
+                    data.landmarkRespawn, parseIntSafe(data.landmarkDays, 1, 3650, parseSrc.getLandmarkRespawnDays()));
+            }
             try {
                 plugin.getConfig().save().join();
                 PluginConfigMerge.rewritePrettyJson(plugin.getDataDirectory().resolve("config.json"));
@@ -4140,6 +4179,10 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             .add()
             .append(new KeyedCodec<>("@ShopMemberPct", Codec.STRING), (d, v) -> d.shopMemberPct = v, d -> d.shopMemberPct)
             .add()
+            .append(new KeyedCodec<>("@LandmarkRespawn", Codec.STRING), (d, v) -> d.landmarkRespawn = v, d -> d.landmarkRespawn)
+            .add()
+            .append(new KeyedCodec<>("@LandmarkDays", Codec.STRING), (d, v) -> d.landmarkDays = v, d -> d.landmarkDays)
+            .add()
             .append(new KeyedCodec<>("@PlotPick", Codec.STRING), (d, v) -> d.plotPick = v, d -> d.plotPick)
             .add()
             .append(new KeyedCodec<>("@VillagerPick", Codec.STRING), (d, v) -> d.villagerPick = v, d -> d.villagerPick)
@@ -4261,6 +4304,8 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
         private String giftMaxDays;
         @Nullable
         private String shopMemberPct;
+        private String landmarkRespawn;
+        private String landmarkDays;
         @Nullable
         private String plotPick;
         @Nullable

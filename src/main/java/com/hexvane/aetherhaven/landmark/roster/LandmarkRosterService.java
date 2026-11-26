@@ -275,6 +275,13 @@ public final class LandmarkRosterService {
                 }
             }
         }
+        // A guardian that spawned while this world had no landmark was never reported by the systems (they hand over
+        // nothing until a landmark exists): its marker still names it, so take it from there.
+        for (LandmarkRoster.MarkerFact f : facts) {
+            for (UUID npc : f.npcReferences()) {
+                st.liveMembers.putIfAbsent(npc, f.uuid());
+            }
+        }
         // 2. NPCs loaded now whose marker is a roster marker (a roster built after they spawned).
         for (Map.Entry<UUID, UUID> e : st.liveMembers.entrySet()) {
             roster.attachMember(e.getValue(), e.getKey());

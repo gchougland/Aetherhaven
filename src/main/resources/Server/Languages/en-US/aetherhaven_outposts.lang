@@ -47,6 +47,7 @@ cmd.lower = Lower the nearest standard as an admin
 cmd.reconcile = Bring Landmarks back in step with the towns' outposts
 cmd.raiseitem = Raise a standard as the item does, taking one from your pack
 cmd.use = Use the nearest standard as yourself
+cmd.usesocket = Test: use the footing of the nearest Landmark as yourself
 cmd.posts = Test: show where boundary posts would stand around you
 cmd.assets = Show how the Town Standard and the raised standard loaded
 cmd.testdissolve = Test: dissolve the town that holds an outpost in this world

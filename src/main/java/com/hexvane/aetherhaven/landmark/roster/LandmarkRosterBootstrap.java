@@ -20,7 +20,6 @@ public final class LandmarkRosterBootstrap {
         registry.registerSystem(new RosterSystems.FreshSpawnTagger());
         registry.registerSystem(new RosterSystems.LoadedMemberTagger());
         registry.registerSystem(new RosterSystems.MemberDeathSystem());
-        core.registerAetherhavenSubcommand(new LandmarkRosterCommand());
         // One line per clearing, so a server log shows how often the event went out.
         com.hexvane.aetherhaven.plugin.CuriosityEvents.subscribe(com.hexvane.aetherhaven.plugin.CuriosityEvents.LANDMARK_CLEARED,
             e -> LOG.atInfo().log("Event %s landmark=%s player=%s", e.type(), e.get("landmarkId"), e.playerUuid()));

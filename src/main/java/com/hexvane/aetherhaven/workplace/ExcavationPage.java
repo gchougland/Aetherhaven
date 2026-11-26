@@ -34,7 +34,7 @@ public final class ExcavationPage extends AetherhavenInteractiveCustomUIPage<Exc
         if(town==null||!town.hasMemberOrOwner(playerRef.getUuid())||!town.playerCanManageConstructions(playerRef.getUuid())||!town.playerCanBreakBlocks(playerRef.getUuid()))return null;
         var site=town.getApprenticeWorkplaces().find(siteId);var transform=store.getComponent(ref,TransformComponent.getComponentType());
         if(site==null||site.type()!=TownsfolkWorkType.MINING||transform==null)return null;
-        var p=transform.getPosition();if(!TownTerritoryClaims.contains(town,com.hypixel.hytale.math.util.ChunkUtil.chunkCoordinate((int)Math.floor(p.x)),com.hypixel.hytale.math.util.ChunkUtil.chunkCoordinate((int)Math.floor(p.z))))return null;
+        var p=transform.getPosition();if(!TownTerritoryClaims.containsBlock(town, (int)Math.floor(p.x), (int)Math.floor(p.z)))return null;
         if(openedArea==null){openedArea=site.area();openedEntrance=site.mineshaftEntrance();openedLayout=site.mineshaftLayout();}
         if(!openedArea.equals(site.area())||openedEntrance!=site.mineshaftEntrance()||openedLayout!=site.mineshaftLayout())return null;
         if(entrance==null)entrance=site.mineshaftEntrance();if(layout==null)layout=site.mineshaftLayout();if(fittings==null)fittings=site.excavation().fittingsMode();return new Context(manager,town,site);

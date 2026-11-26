@@ -23,8 +23,10 @@ public final class LandmarkRecogniseBootstrap {
         host.getChunkStoreRegistry().registerSystem(new RuinSectionWatchSystem());
         host.getChunkStoreRegistry().registerSystem(new RuinRecognitionTickSystem());
         LandmarkRegistry.addForgetListener((world, record) -> {
-            SocketPlacer.restore(world, record);
             RuinRecognition.forgotten(world, record);
+            // One world task later: a claimed landmark's outpost is given up on the forgotten event, which puts the
+            // socket back in its cell. Only then can the floor block the socket replaced be put back too.
+            world.execute(() -> SocketPlacer.restore(world, record));
         });
     }
 }

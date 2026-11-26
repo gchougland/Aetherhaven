@@ -60,8 +60,7 @@ public final class MineshaftSetupPage extends AetherhavenInteractiveCustomUIPage
         var transform = store.getComponent(ref, TransformComponent.getComponentType());
         if (transform == null) return null;
         var position = transform.getPosition();
-        if (!TownTerritoryClaims.contains(town, ChunkUtil.chunkCoordinate((int) Math.floor(position.x)),
-                ChunkUtil.chunkCoordinate((int) Math.floor(position.z)))) return null;
+        if (!TownTerritoryClaims.containsBlock(town, (int) Math.floor(position.x), (int) Math.floor(position.z))) return null;
         var site = editing == null ? null : town.getApprenticeWorkplaces().find(editing);
         if (editing != null && (site == null || site.type() != TownsfolkWorkType.MINING)) return null;
         return new Context(manager, town, site);

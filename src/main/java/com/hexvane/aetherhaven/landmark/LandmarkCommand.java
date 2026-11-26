@@ -23,7 +23,8 @@ import javax.annotation.Nullable;
 import org.joml.Vector3d;
 
 /**
- * {@code /ah landmark list|info|clear|forget|reveal|register}: admin view and control of the world's landmarks.
+ * {@code /ah landmark list|info|clear|forget|reveal|register|roster}: admin view and control of the world's
+ * landmarks. {@code roster} is {@code LandmarkRosterCommand}: the guardians and the clearing setting.
  *
  * <p>{@code info}, {@code clear}, {@code forget} and {@code reveal} take {@code --id=<id or its start>}; without it
  * they use the landmark the player stands in, else the nearest within {@link #NEAR_RADIUS} blocks.
@@ -44,6 +45,7 @@ public final class LandmarkCommand extends AbstractCommandCollection {
         this.addSubCommand(new TargetSub("forget", Action.FORGET));
         this.addSubCommand(new TargetSub("reveal", Action.REVEAL));
         this.addSubCommand(new RegisterSub());
+        this.addSubCommand(new com.hexvane.aetherhaven.landmark.roster.LandmarkRosterCommand());
     }
 
     private enum Action {

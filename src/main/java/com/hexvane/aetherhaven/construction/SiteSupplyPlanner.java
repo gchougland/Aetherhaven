@@ -101,7 +101,7 @@ public final class SiteSupplyPlanner {
             if (!supplied(town, plot) || town.getWarehouse().workplaceBatch(plot.getPlotId()) != null) continue;
             var sign = sign(plot);
             // Like every other delivery, nothing is reserved for a place that is not in live terrain right now.
-            if (!TownTerritoryClaims.contains(town, ChunkUtil.chunkCoordinate(sign.x()), ChunkUtil.chunkCoordinate(sign.z()))
+            if (!TownTerritoryClaims.containsBlock(town, sign.x(), sign.z())
                 || ChunkSectionBlockUtil.worldChunkIfTicking(world, sign.x(), sign.z()) == null) continue;
             changed |= reserveNext(town, plot, required(town, plugin, plot), courierStacks) != null;
         }

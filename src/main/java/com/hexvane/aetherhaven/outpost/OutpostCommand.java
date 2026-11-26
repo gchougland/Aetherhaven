@@ -55,6 +55,7 @@ import org.joml.Vector3i;
  * /ah outpost probe &lt;player&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;  raise real break, place and use events for that player at a cell
  * /ah outpost raiseitem                 as raise, but takes a Town Standard from your pack as the item does
  * /ah outpost use                       use the nearest standard as yourself, as pressing the use key on it does
+ * /ah outpost usesocket                 use the nearest landmark's socket as yourself, as pressing the use key on it does
  * /ah outpost posts                     dry run: where boundary posts would stand around you, placing nothing
  * /ah outpost assets                    print how the Town Standard and the raised standard loaded
  * /ah outpost testdissolve              TEST: dissolve the town that holds an outpost in this world (destroys it)
@@ -75,6 +76,7 @@ public final class OutpostCommand extends AbstractCommandCollection {
         this.addSubCommand(new Simple("reconcile", Action.RECONCILE));
         this.addSubCommand(new Simple("raiseitem", Action.RAISE_ITEM));
         this.addSubCommand(new Simple("use", Action.USE));
+        this.addSubCommand(new Simple("usesocket", Action.USE_SOCKET));
         this.addSubCommand(new Simple("posts", Action.POSTS));
         this.addSubCommand(new Simple("assets", Action.ASSETS));
         this.addSubCommand(new Simple("testdissolve", Action.TEST_DISSOLVE));
@@ -91,6 +93,7 @@ public final class OutpostCommand extends AbstractCommandCollection {
         RECONCILE,
         RAISE_ITEM,
         USE,
+        USE_SOCKET,
         POSTS,
         ASSETS,
         TEST_DISSOLVE
@@ -169,6 +172,17 @@ public final class OutpostCommand extends AbstractCommandCollection {
                 case RAISE_ITEM -> raise(ctx, world, plugin, store, ref, playerRef, at, true);
                 case LOWER -> lower(ctx, world, plugin, store, ref, playerRef, at);
                 case USE -> use(ctx, world, plugin, store, ref, playerRef, at);
+                case USE_SOCKET -> {
+                    int[] cell = socketOf(world, at);
+                    if (cell == null) {
+                        say(ctx, "No landmark with a socket within " + NEAR + " blocks.");
+                    } else {
+                        String before = describeBlock(world, cell[0], cell[1], cell[2]);
+                        com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.useAsPlayer(world, ref, cell[0], cell[1], cell[2]);
+                        say(ctx, "socket use at " + cell[0] + "," + cell[1] + "," + cell[2] + " by " + playerRef.getUsername()
+                            + ": the cell held " + before + " and now holds " + describeBlock(world, cell[0], cell[1], cell[2]));
+                    }
+                }
                 case POSTS -> {
                     for (String line : OutpostBorderPosts.dryRun(world, at[0], at[2], 24)) {
                         say(ctx, "posts dry run: " + line);
@@ -331,6 +345,12 @@ public final class OutpostCommand extends AbstractCommandCollection {
             LandmarkRecord r = nearestLandmark(world, at);
             if (r == null) {
                 return null;
+            }
+            // The cell the socket was really placed in comes first: on rough ground it is not the type's own cell.
+            com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.Placed saved =
+                com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.of(r);
+            if (saved != null) {
+                return new int[] {saved.x(), saved.y(), saved.z()};
             }
             List<int[]> cells = OutpostClaimService.socketCells(r);
             for (int[] cell : cells) {

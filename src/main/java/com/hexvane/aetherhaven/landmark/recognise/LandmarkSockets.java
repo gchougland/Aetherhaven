@@ -74,6 +74,14 @@ public final class LandmarkSockets {
         return useHandler;
     }
 
+    /**
+     * What pressing the use key on the socket block at this cell does, for the player: the same code the block's
+     * interaction runs. World thread only. For admin test commands; a headless test player cannot use a block.
+     */
+    public static void useAsPlayer(@Nonnull World world, @Nonnull Ref<EntityStore> player, int x, int y, int z) {
+        LandmarkSocketUseInteraction.use(world, player, x, y, z);
+    }
+
     /** The socket saved on the record, or null when the ruin has none (not placed yet, or inside a town's land). */
     @Nullable
     public static Placed of(@Nonnull LandmarkRecord record) {

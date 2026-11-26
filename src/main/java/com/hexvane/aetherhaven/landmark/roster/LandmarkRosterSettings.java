@@ -7,10 +7,9 @@ import javax.annotation.Nullable;
 /**
  * The server settings of landmark clearing (design 7.3), read through this class and nowhere else.
  *
- * <p>The mod's config file ({@code AetherhavenPluginConfig}) and the settings page belong to the coordinator, so this
- * follows the {@code MuseumSettings} pattern: the keys and defaults live here, and wiring them to the config is one
- * call to {@link #setSource} (no caller changes). An admin may also set a runtime override with
- * {@code /ah landmarkroster policy}; it lasts until the server restarts.
+ * <p>The keys and defaults live here. {@code LandmarksBootstrap} points {@link #setSource} at the mod's config file
+ * ({@code AetherhavenPluginConfig}), which the Settings page of the journal edits. An admin may also set a runtime
+ * override with {@code /ah landmark roster policy}; it lasts until the server restarts.
  *
  * <p>A landmark type's {@code respawn} field, when it names a policy, wins over the server setting for that type.
  */

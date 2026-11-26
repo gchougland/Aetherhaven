@@ -31,7 +31,7 @@ public final class BuildingProjectsPage extends AetherhavenInteractiveCustomUIPa
         if(town==null||!town.hasMemberOrOwner(playerRef.getUuid())||!town.playerCanManageConstructions(playerRef.getUuid()))return null;
         var site=town.getApprenticeWorkplaces().find(siteId);var transform=store.getComponent(ref,TransformComponent.getComponentType());
         if(site==null||site.type()!=TownsfolkWorkType.BUILDING||transform==null)return null;
-        var p=transform.getPosition();if(!TownTerritoryClaims.contains(town,com.hypixel.hytale.math.util.ChunkUtil.chunkCoordinate((int)Math.floor(p.x)),com.hypixel.hytale.math.util.ChunkUtil.chunkCoordinate((int)Math.floor(p.z))))return null;
+        var p=transform.getPosition();if(!TownTerritoryClaims.containsBlock(town, (int)Math.floor(p.x), (int)Math.floor(p.z)))return null;
         if(openedArea==null)openedArea=site.area();if(!openedArea.equals(site.area()))return null;
         if(BuildingProjectCleanup.reconcile(town)|BuildingProjectAutoQueue.offerWaiting(town))manager.updateTown(town);
         return new Context(manager,town,site);

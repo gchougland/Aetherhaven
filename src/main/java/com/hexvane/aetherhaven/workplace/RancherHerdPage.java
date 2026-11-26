@@ -38,7 +38,7 @@ public final class RancherHerdPage extends AetherhavenInteractiveCustomUIPage<Ra
         var position=store.getComponent(ref,TransformComponent.getComponentType());
         if(town==null||position==null||!town.hasMemberOrOwner(playerRef.getUuid())||!town.playerCanManageConstructions(playerRef.getUuid()))return null;
         var p=position.getPosition();
-        if(!TownTerritoryClaims.contains(town,com.hypixel.hytale.math.util.ChunkUtil.chunkCoordinate((int)Math.floor(p.x)),com.hypixel.hytale.math.util.ChunkUtil.chunkCoordinate((int)Math.floor(p.z))))return null;
+        if(!TownTerritoryClaims.containsBlock(town, (int)Math.floor(p.x), (int)Math.floor(p.z)))return null;
         var plot=town.findPlotById(plotId);if(!NativeHerdService.barn(plugin,plot))return null;
         return new Context(manager,town,plot,town.getOrCreatePlotProduction(plotId));
     }

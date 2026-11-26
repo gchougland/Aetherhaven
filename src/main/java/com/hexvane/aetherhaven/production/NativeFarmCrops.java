@@ -82,7 +82,7 @@ public final class NativeFarmCrops {
     }
     public static boolean usable(World world,TownRecord town,PlotInstance plot,FieldProductionState.Bed bed) {
         var p=bed.point();
-        if(!plot.containsWorldBlock(p.x(),p.y(),p.z())||!TownTerritoryClaims.contains(town,ChunkUtil.chunkCoordinate(p.x()),ChunkUtil.chunkCoordinate(p.z()))
+        if(!plot.containsWorldBlock(p.x(),p.y(),p.z())||!TownTerritoryClaims.containsBlock(town, p.x(), p.z())
                 ||excluded(town,p)||ChunkSectionBlockUtil.worldChunkIfTicking(world,p.x(),p.z())==null)return false;
         var section=ChunkSectionBlockUtil.blockSectionAt(world,p.x(),p.y(),p.z());
         if(section==null||section.getFiller(p.x(),p.y(),p.z())!=0)return false;

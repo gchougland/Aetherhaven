@@ -79,6 +79,11 @@ public final class LowerStandardInteraction extends SimpleBlockInteraction {
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull Store<EntityStore> store,
         @Nonnull Ref<EntityStore> ref, @Nonnull UUID playerUuid, int x, int y, int z, long nowMs
     ) {
+        // With the Landmarks feature off the standard is a plain block: a player's use changes nothing. (Lowering
+        // would take the posts away and set the socket block down again.) Admin lowering and dissolution still work.
+        if (!com.hexvane.aetherhaven.landmark.LandmarksFeature.enabled()) {
+            return OutpostClaimService.text("refuse.feature_off");
+        }
         OutpostClaimService.Found found = OutpostClaimService.findByStandard(world, plugin, x, y, z);
         if (found == null) {
             return OutpostClaimService.text("lower.not_an_outpost");

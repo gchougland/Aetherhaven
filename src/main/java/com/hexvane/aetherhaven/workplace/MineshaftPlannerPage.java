@@ -43,7 +43,7 @@ public final class MineshaftPlannerPage extends AetherhavenInteractiveCustomUIPa
         if(town==null||!town.hasMemberOrOwner(playerRef.getUuid())||!town.playerCanManageConstructions(playerRef.getUuid())||!town.playerCanBreakBlocks(playerRef.getUuid()))return null;
         var sites=town.getApprenticeWorkplaces();var base=sites.mineBase(sites.find(siteId));var transform=store.getComponent(ref,TransformComponent.getComponentType());
         if(base==null||base.type()!=TownsfolkWorkType.MINING||transform==null)return null;
-        var p=transform.getPosition();if(!TownTerritoryClaims.contains(town,com.hypixel.hytale.math.util.ChunkUtil.chunkCoordinate((int)Math.floor(p.x)),com.hypixel.hytale.math.util.ChunkUtil.chunkCoordinate((int)Math.floor(p.z))))return null;
+        var p=transform.getPosition();if(!TownTerritoryClaims.containsBlock(town, (int)Math.floor(p.x), (int)Math.floor(p.z)))return null;
         if(!initialized){home(base);var prefs=base.minePreferences();if(prefs!=null){if(prefs.direction()!=null)direction=prefs.direction();if(prefs.layout()!=null)layout=prefs.layout();length=Math.clamp(prefs.length(),minimumLength(),30);if(prefs.fittings()!=null)fittings=prefs.fittings();}initialized=true;}return new Context(manager,town,base);
     }
     private void home(ApprenticeWorkplace base){var a=base.area();centerX=x=a.minX()+(a.maxX()-a.minX())/2;centerZ=z=a.minZ()+(a.maxZ()-a.minZ())/2;floor=startY=a.floorY();}

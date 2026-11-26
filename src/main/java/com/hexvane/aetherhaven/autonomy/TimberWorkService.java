@@ -41,7 +41,7 @@ public final class TimberWorkService {
     public static boolean active(Ref<EntityStore> ref) {var v=VISITS.get(ref);return v!=null&&v.active;}
     public static Predicate<Position> bounds(TownRecord town) {
         return p->p.y()>=ChunkUtil.MIN_Y
-            &&TownTerritoryClaims.contains(town,ChunkUtil.chunkCoordinate(p.x()),ChunkUtil.chunkCoordinate(p.z()));
+            &&TownTerritoryClaims.containsBlock(town, p.x(), p.z());
     }
     public static boolean tick(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
             NPCComponent npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,

@@ -56,7 +56,7 @@ public final class LandmarkSocketUseInteraction extends SimpleBlockInteraction {
         world.execute(() -> use(world, player, x, y, z));
     }
 
-    private static void use(@Nonnull World world, @Nonnull Ref<EntityStore> player, int x, int y, int z) {
+    static void use(@Nonnull World world, @Nonnull Ref<EntityStore> player, int x, int y, int z) {
         if (!player.isValid() || !LandmarksFeature.enabled()) {
             return;
         }

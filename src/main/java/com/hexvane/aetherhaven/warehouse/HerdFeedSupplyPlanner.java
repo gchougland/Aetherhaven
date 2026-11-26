@@ -36,7 +36,7 @@ public final class HerdFeedSupplyPlanner {
         if(!herd.requestedFoods(com.hexvane.aetherhaven.production.WorkplaceProductionUpgrades.slotCount(state)).contains(food(batch)))return true;
         var plot=town.findPlotById(batch.workplaceId());
         if(!plot.containsWorldBlock(point.x(),point.y(),point.z())
-            ||!TownTerritoryClaims.contains(town,ChunkUtil.chunkCoordinate(point.x()),ChunkUtil.chunkCoordinate(point.z())))return true;
+            ||!TownTerritoryClaims.containsBlock(town, point.x(), point.z()))return true;
         return ChunkSectionBlockUtil.worldChunkIfTicking(world,point.x(),point.z())!=null
             &&!ProductionStorageLocator.valid(world,plot,point);
     }
@@ -58,7 +58,7 @@ public final class HerdFeedSupplyPlanner {
             var herd=herd(town,plugin,plot.getPlotId());
             if(herd==null||stock.workplaceBatch(plot.getPlotId())!=null)continue;
             var destination=ProductionStorageLocator.find(world,plot,now);
-            if(destination==null||!TownTerritoryClaims.contains(town,ChunkUtil.chunkCoordinate(destination.x()),ChunkUtil.chunkCoordinate(destination.z())))continue;
+            if(destination==null||!TownTerritoryClaims.containsBlock(town, destination.x(), destination.z()))continue;
             // A barn is never sent feed out of its own store: the courier would carry it out and straight back in.
             var elsewhere=sources.stream().filter(source->!plot.getPlotId().equals(source.plot())).toList();
             for(String food:herd.requestedFoods(com.hexvane.aetherhaven.production.WorkplaceProductionUpgrades.slotCount(town.peekPlotProduction(plot.getPlotId())))) {

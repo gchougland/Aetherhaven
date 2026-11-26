@@ -76,7 +76,7 @@ public final class GrovePage extends AetherhavenInteractiveCustomUIPage<GrovePag
     }
     public static Predicate<Position> bounds(TownRecord town) {
         return p->p.y()>=ChunkUtil.MIN_Y
-            &&TownTerritoryClaims.contains(town,ChunkUtil.chunkCoordinate(p.x()),ChunkUtil.chunkCoordinate(p.z()));
+            &&TownTerritoryClaims.containsBlock(town, p.x(), p.z());
     }
     private static String otherGroveIssue(Context c,TimberPlantingReceipt tree) {
         for(var plot:c.town().getPlotInstances()) {
@@ -93,7 +93,7 @@ public final class GrovePage extends AetherhavenInteractiveCustomUIPage<GrovePag
         var manager=AetherhavenWorldRegistries.getOrCreateTownManager(world,plugin);
         var town=manager.getTown(townId);var p=pos.getPosition();
         if(town==null||!town.hasMemberOrOwner(pr.getUuid())||!town.playerCanManageConstructions(pr.getUuid())
-            ||!TownTerritoryClaims.contains(town,ChunkUtil.chunkCoordinate((int)Math.floor(p.x)),ChunkUtil.chunkCoordinate((int)Math.floor(p.z))))return null;
+            ||!TownTerritoryClaims.containsBlock(town, (int)Math.floor(p.x), (int)Math.floor(p.z)))return null;
         var plot=town.findPlotById(plotId);
         if(plot==null||plot.getState()!=PlotInstanceState.COMPLETE
             ||!plugin.getConstructionCatalog().matchesGameplayConstruction(plot.getConstructionId(),AetherhavenConstants.CONSTRUCTION_PLOT_LUMBERMILL))return null;

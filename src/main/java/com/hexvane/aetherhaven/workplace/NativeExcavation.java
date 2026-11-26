@@ -78,7 +78,7 @@ public final class NativeExcavation {
     public static TimberProductionState.Ground observe(World world,WarehouseBatch.Point p){return NativeTimberPlanting.observe(world,new TimberHarvestPlan.Position(p.x(),p.y(),p.z()));}
     private static boolean allowed(World world,TownRecord town,ApprenticeWorkplace site,WarehouseBatch.Point p) {
         return site.type()==TownsfolkWorkType.MINING&&site.area().contains(p.x(),p.y(),p.z())
-            &&TownTerritoryClaims.contains(town,ChunkUtil.chunkCoordinate(p.x()),ChunkUtil.chunkCoordinate(p.z()))
+            &&TownTerritoryClaims.containsBlock(town, p.x(), p.z())
             &&town.getPlotInstances().stream().noneMatch(plot->plot.toFootprint().containsBlock(p.x(),p.y(),p.z()))
             &&PROTECTIONS.stream().allMatch(rule->rule.permits(world,town,p));
     }
@@ -126,7 +126,7 @@ public final class NativeExcavation {
     }
     private static String protection(TownRecord town,ApprenticeWorkplace site,WarehouseBatch.Point p) {
         if(!site.area().contains(p.x(),p.y(),p.z()))return "Ground outside this tunnel";
-        if(!TownTerritoryClaims.contains(town,ChunkUtil.chunkCoordinate(p.x()),ChunkUtil.chunkCoordinate(p.z())))return "Ground outside the town border";
+        if(!TownTerritoryClaims.containsBlock(town, p.x(), p.z()))return "Ground outside the town border";
         if(town.getPlotInstances().stream().anyMatch(plot->plot.toFootprint().containsBlock(p.x(),p.y(),p.z())))return "A building plot";
         return "Protected ground";
     }

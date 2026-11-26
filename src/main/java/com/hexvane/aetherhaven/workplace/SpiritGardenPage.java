@@ -76,7 +76,7 @@ public final class SpiritGardenPage extends AetherhavenInteractiveCustomUIPage<S
         var manager = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         var town = manager.getTown(townId); var p = pos.getPosition();
         if (town == null || !town.hasMemberOrOwner(pr.getUuid())
-            || !TownTerritoryClaims.contains(town, ChunkUtil.chunkCoordinate((int) Math.floor(p.x)), ChunkUtil.chunkCoordinate((int) Math.floor(p.z)))) return null;
+            || !TownTerritoryClaims.containsBlock(town, (int) Math.floor(p.x), (int) Math.floor(p.z))) return null;
         var plot = town.findPlotById(plotId);
         if (plot == null || plot.getState() != PlotInstanceState.COMPLETE
             || !plugin.getConstructionCatalog().matchesGameplayConstruction(plot.getConstructionId(), SpiritGarden.CONSTRUCTION)) return null;

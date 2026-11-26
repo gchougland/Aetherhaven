@@ -98,7 +98,7 @@ public final class FarmFieldWorld {
         requireWorldThread(world);
         if (anchor != null && anchor.x() == x && anchor.z() == z) return Spot.no(Ground.SCARECROW);
         if (ChunkSectionBlockUtil.worldChunkIfTicking(world, x, z) == null) return Spot.no(Ground.FAR);
-        if (!TownTerritoryClaims.contains(town, ChunkUtil.chunkCoordinate(x), ChunkUtil.chunkCoordinate(z))) return Spot.no(Ground.OUTSIDE_TOWN);
+        if (!TownTerritoryClaims.containsBlock(town, x, z)) return Spot.no(Ground.OUTSIDE_TOWN);
         if (!home) for (var plot : town.getPlotInstances()) {
             var f = plot.toFootprint();
             if (x >= f.getMinX() && x <= f.getMaxX() && z >= f.getMinZ() && z <= f.getMaxZ())
@@ -125,7 +125,7 @@ public final class FarmFieldWorld {
     public static boolean workable(World world, TownRecord town, Point cell) {
         requireWorldThread(world);
         return loaded(world, cell.x(), cell.y(), cell.z()) && loaded(world, cell.x(), cell.y() - 1, cell.z())
-            && TownTerritoryClaims.contains(town, ChunkUtil.chunkCoordinate(cell.x()), ChunkUtil.chunkCoordinate(cell.z()))
+            && TownTerritoryClaims.containsBlock(town, cell.x(), cell.z())
             && !excluded(town, cell.x(), cell.y(), cell.z());
     }
 
