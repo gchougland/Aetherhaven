@@ -1,0 +1,12 @@
+package com.hexvane.aetherhaven.outpost;
+
+import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hypixel.hytale.server.core.plugin.JavaPlugin;
+import javax.annotation.Nonnull;
+
+/** Claiming, outpost land and boundary posts. Called once from {@code LandmarksBootstrap.register}; owned by one stage 3 role. */
+public final class OutpostBootstrap {
+    private OutpostBootstrap() {}
+
+    public static void register(@Nonnull AetherhavenPlugin core, @Nonnull JavaPlugin host) {}
+}

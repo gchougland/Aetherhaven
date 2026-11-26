@@ -21,6 +21,10 @@ public final class LandmarksBootstrap {
     public static void register(@Nonnull AetherhavenPlugin core, @Nonnull JavaPlugin host) {
         LandmarkDiscovery.register(host.getEntityStoreRegistry());
         core.registerAetherhavenSubcommand(new LandmarkCommand());
+        com.hexvane.aetherhaven.landmark.recognise.LandmarkRecogniseBootstrap.register(core, host);
+        com.hexvane.aetherhaven.landmark.map.LandmarkMapBootstrap.register(core, host);
+        com.hexvane.aetherhaven.landmark.roster.LandmarkRosterBootstrap.register(core, host);
+        com.hexvane.aetherhaven.outpost.OutpostBootstrap.register(core, host);
     }
 
     /** Landmarks need no game-time listener in this stage. */
