@@ -1,13 +1,13 @@
 {
   "about": "Which properties each Custom UI element type has. Written by UiTypeTable.generate; do not edit by hand. Run the tests once with AETHERHAVEN_WRITE_UI_TABLE set after a game update.",
   "game": {
-    "version": "0.8.0-pre.6",
+    "version": "0.8.0-pre.7",
     "patchline": "pre-release",
-    "revision": "7dcff5506cc0743fae9ccc09f624cd6058547fef"
+    "revision": "6101966d386a72efe7096898906a4635ae4d651b"
   },
   "sources": {
     "docs": "The official Custom UI type documentation (Hypixel Studios), as read through its mirror at hytalemodding.dev/en/docs/official-documentation/custom-ui/type-documentation on 2026-10-10 for game 0.6.8 and recorded, table by table, in the hytale-modding skill (references/research/custom-ui-format.md, sections 2.1 to 2.4). A property marked documented false is one that file measured in the release game's documents but the documentation leaves out. Converted by a script, not retyped. This is the only part of the property table that is not read from the installed game.",
-    "files": "402 documents shipped with the game: 166 in Assets.zip Common/UI/Custom, 195 in Client/Data/Game/Interface, 41 in Client/Data/Editor/Interface. A number is how many elements of that type have the property written on them, templates resolved. The client refuses a document that writes an unknown property, so each is proof.",
+    "files": "397 documents shipped with the game: 166 in Assets.zip Common/UI/Custom, 190 in Client/Data/Game/Interface, 41 in Client/Data/Editor/Interface. A number is how many elements of that type have the property written on them, templates resolved. The client refuses a document that writes an unknown property, so each is proof.",
     "server": "52 classes of Server/HytaleServer.jar that name a game document: each text constant shaped like #Id.Property, counted for the element type #Id has in the documents that class names, when that is one type only.",
     "client": "Client/HytaleClient.exe: true when the program's member names include exactly this name. It says the name exists, not on which type."
   },
@@ -15,7 +15,7 @@
     "Visible": {
       "type": "Boolean",
       "docs": true,
-      "files": 576,
+      "files": 567,
       "server": 135,
       "client": true
     },
@@ -28,7 +28,7 @@
     "TooltipText": {
       "type": "String",
       "docs": true,
-      "files": 158,
+      "files": 151,
       "server": 12,
       "client": true
     },
@@ -42,7 +42,7 @@
     "TextTooltipStyle": {
       "type": "TextTooltipStyle",
       "docs": true,
-      "files": 261,
+      "files": 254,
       "client": true
     },
     "TextTooltipShowDelay": {
@@ -54,19 +54,19 @@
     "Anchor": {
       "type": "Anchor",
       "docs": true,
-      "files": 5497,
+      "files": 5459,
       "client": true
     },
     "Padding": {
       "type": "Padding",
       "docs": true,
-      "files": 2489,
+      "files": 2478,
       "client": true
     },
     "FlexWeight": {
       "type": "Integer",
       "docs": true,
-      "files": 1127,
+      "files": 1123,
       "client": true
     },
     "ContentWidth": {
@@ -100,14 +100,14 @@
     "Background": {
       "type": "PatchStyle / String",
       "docs": true,
-      "files": 2280,
+      "files": 2266,
       "server": 11,
       "client": true
     },
     "MaskTexturePath": {
       "type": "UI Path (String)",
       "docs": true,
-      "files": 35,
+      "files": 33,
       "client": true
     },
     "OutlineColor": {
@@ -137,13 +137,13 @@
         "LayoutMode": {
           "type": "LayoutMode",
           "docs": true,
-          "files": 3133,
+          "files": 3114,
           "client": true
         },
         "ScrollbarStyle": {
           "type": "ScrollbarStyle",
           "docs": true,
-          "files": 95,
+          "files": 94,
           "client": true
         },
         "NavExclude": {
@@ -173,7 +173,7 @@
         "Text": {
           "type": "String",
           "docs": true,
-          "files": 1718,
+          "files": 1708,
           "server": 105,
           "client": true
         },
@@ -187,7 +187,7 @@
         "Style": {
           "type": "LabelStyle",
           "docs": true,
-          "files": 2107,
+          "files": 2095,
           "server": 9,
           "client": true
         }
@@ -205,7 +205,7 @@
         "Text": {
           "type": "String",
           "docs": true,
-          "files": 406,
+          "files": 405,
           "server": 17,
           "client": true
         },
@@ -224,7 +224,7 @@
         "Style": {
           "type": "TextButtonStyle",
           "docs": true,
-          "files": 436,
+          "files": 435,
           "server": 9,
           "client": true
         }
@@ -245,20 +245,20 @@
         "LayoutMode": {
           "type": "LayoutMode",
           "docs": true,
-          "files": 68,
+          "files": 67,
           "client": true
         },
         "Disabled": {
           "type": "Boolean",
           "docs": true,
-          "files": 3,
+          "files": 2,
           "server": 1,
           "client": true
         },
         "Style": {
           "type": "ButtonStyle",
           "docs": true,
-          "files": 261,
+          "files": 260,
           "server": 1,
           "client": true
         },
@@ -291,7 +291,7 @@
         "PlaceholderText": {
           "type": "String",
           "docs": true,
-          "files": 69,
+          "files": 68,
           "server": 1,
           "client": true
         },
@@ -304,13 +304,13 @@
         "Style": {
           "type": "InputFieldStyle",
           "docs": true,
-          "files": 131,
+          "files": 130,
           "client": true
         },
         "PlaceholderStyle": {
           "type": "InputFieldStyle",
           "docs": true,
-          "files": 134,
+          "files": 133,
           "client": true
         },
         "Decoration": {
@@ -339,7 +339,7 @@
         "MaxLength": {
           "type": "Integer",
           "docs": true,
-          "files": 11,
+          "files": 10,
           "client": true
         }
       },
@@ -457,7 +457,7 @@
         "Style": {
           "type": "CheckBoxStyle",
           "docs": true,
-          "files": 83,
+          "files": 82,
           "client": true
         }
       },
@@ -606,7 +606,7 @@
         "ActionName": {
           "type": "String",
           "docs": true,
-          "files": 22,
+          "files": 16,
           "client": true
         },
         "KeyBindingLabel": {
@@ -650,7 +650,7 @@
         "Disabled": {
           "type": "Boolean",
           "docs": true,
-          "files": 78,
+          "files": 73,
           "client": true
         },
         "Style": {
@@ -1001,7 +1001,7 @@
         "CheckedStyle": {
           "type": "ToggleButtonStyle",
           "docs": true,
-          "files": 11,
+          "files": 7,
           "client": true
         },
         "Disabled": {
@@ -1012,7 +1012,7 @@
         "Style": {
           "type": "ToggleButtonStyle",
           "docs": true,
-          "files": 11,
+          "files": 7,
           "client": true
         }
       },

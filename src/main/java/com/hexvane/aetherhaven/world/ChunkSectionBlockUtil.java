@@ -29,6 +29,13 @@ import org.joml.Vector3ic;
  */
 public final class ChunkSectionBlockUtil {
 
+    /**
+     * Lowest block Y of the column worlds this mod runs in. The engine deprecated {@code ChunkUtil.MIN_Y} in
+     * 0.8.0-pre.7 with no replacement constant (a chunk grid may be cubic and has no fixed floor); the mod keeps its
+     * own floor so every "below the world" guard behaves as before.
+     */
+    public static final int MIN_Y = 0;
+
     private ChunkSectionBlockUtil() {}
 
     @Nullable
@@ -183,7 +190,7 @@ public final class ChunkSectionBlockUtil {
 
     @Nullable
     public static BlockSection blockSectionAt(@Nonnull World world, int worldX, int worldY, int worldZ) {
-        if (worldY < ChunkUtil.MIN_Y) {
+        if (worldY < MIN_Y) {
             return null;
         }
         Ref<ChunkStore> sectionRef = world.getChunkStore().getChunkSectionReferenceAtBlock(worldX, worldY, worldZ);
@@ -200,7 +207,7 @@ public final class ChunkSectionBlockUtil {
         int worldY,
         int worldZ
     ) {
-        if (worldY < ChunkUtil.MIN_Y) {
+        if (worldY < MIN_Y) {
             return null;
         }
         Ref<ChunkStore> sectionRef = world.getChunkStore().getChunkSectionReferenceAtBlock(worldX, worldY, worldZ);
@@ -332,14 +339,14 @@ public final class ChunkSectionBlockUtil {
     }
 
     /**
-     * Highest non-transparent block Y in the column, or {@link ChunkUtil#MIN_Y}{@code - 1} if empty.
+     * Highest non-transparent block Y in the column, or {@link #MIN_Y}{@code - 1} if empty.
      */
     public static int columnHeight(@Nonnull World world, int blockX, int blockZ) {
         if (loadBlockChunk(world, blockX, blockZ) == null) {
-            return ChunkUtil.MIN_Y - 1;
+            return MIN_Y - 1;
         }
         int height = surfaceHeightIfInMemory(world, blockX, blockZ);
-        return height != NO_SURFACE ? height : ChunkUtil.MIN_Y - 1;
+        return height != NO_SURFACE ? height : MIN_Y - 1;
     }
 
     /** Environment index at the cell, or {@link Environment#UNKNOWN_ID} when its section is not in memory. */
@@ -518,7 +525,7 @@ public final class ChunkSectionBlockUtil {
 
     @Nullable
     public static Ref<ChunkStore> sectionRefAt(@Nonnull World world, int worldX, int worldY, int worldZ) {
-        if (worldY < ChunkUtil.MIN_Y) {
+        if (worldY < MIN_Y) {
             return null;
         }
         Ref<ChunkStore> sectionRef = world.getChunkStore().getChunkSectionReferenceAtBlock(worldX, worldY, worldZ);

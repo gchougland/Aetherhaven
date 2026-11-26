@@ -23,6 +23,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -46,7 +47,7 @@ public final class StockChestUseInteraction extends SimpleBlockInteraction {
     @Override
     protected void interactWithBlock(@Nonnull World world, @Nonnull CommandBuffer<EntityStore> commandBuffer,
                                      @Nonnull InteractionType type, @Nonnull InteractionContext context,
-                                     @Nullable ItemStack itemInHand, @Nonnull Vector3i targetBlock,
+                                     @Nullable ItemStack itemInHand, @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i targetBlock,
                                      @Nonnull CooldownHandler cooldownHandler) {
         context.getState().state = InteractionState.Failed;
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
@@ -118,5 +119,5 @@ public final class StockChestUseInteraction extends SimpleBlockInteraction {
 
     @Override
     protected void simulateInteractWithBlock(@Nonnull InteractionType interactionType, @Nonnull InteractionContext context,
-                                             @Nullable ItemStack itemStack, @Nonnull World world, @Nonnull Vector3i block) {}
+                                             @Nullable ItemStack itemStack, @Nonnull World world, @Nonnull ChunkGrid chunkGrid, @Nonnull Vector3i block) {}
 }

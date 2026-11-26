@@ -1,5 +1,6 @@
 package com.hexvane.aetherhaven.scaffold;
 
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.math.util.ChunkUtil;
@@ -34,7 +35,7 @@ public final class ScaffoldBlockSync {
         int worldY,
         int worldZ
     ) {
-        if (worldY < ChunkUtil.MIN_Y) {
+        if (worldY < ChunkSectionBlockUtil.MIN_Y) {
             return null;
         }
         Ref<ChunkStore> sectionRef = world.getChunkStore().getChunkSectionReferenceAtBlock(worldX, worldY, worldZ);
@@ -63,7 +64,7 @@ public final class ScaffoldBlockSync {
         int blockId = section.get(blockIdx);
         int filler = section.getFiller(blockIdx);
         int rotationIndex = section.getRotationIndex(blockIdx);
-        ServerSetBlock packet = new ServerSetBlock(worldX, worldY, worldZ, blockId, (short) filler, (byte) rotationIndex);
+        ServerSetBlock packet = new ServerSetBlock(world.getChunkStore().getNetworkId(), worldX, worldY, worldZ, blockId, (short) filler, (byte) rotationIndex);
         long chunkIndex = ChunkUtil.indexChunkFromBlock(worldX, worldZ);
         for (PlayerRef player : world.getPlayerRefs()) {
             Ref<EntityStore> playerEntityRef = player.getReference();

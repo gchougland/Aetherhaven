@@ -64,7 +64,8 @@ public final class PlotCreatorSpawnMarkerOverlay {
                 MARKER_HOLD_SECONDS,
                 (byte) PathDebugPreviewUtil.FLAG_SOLID_OVERLAY,
                 null,
-                OPACITY
+                OPACITY,
+                null
             );
         playerRef.getPacketHandler().write(packet);
     }

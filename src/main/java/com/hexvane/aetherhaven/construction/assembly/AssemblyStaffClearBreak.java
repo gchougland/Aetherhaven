@@ -45,7 +45,7 @@ final class AssemblyStaffClearBreak {
             return false;
         }
         Store<ChunkStore> chunkStore = world.getChunkStore().getStore();
-        if (cellWorld.y < ChunkUtil.MIN_Y) {
+        if (cellWorld.y < ChunkSectionBlockUtil.MIN_Y) {
             return false;
         }
         Ref<ChunkStore> sectionRef =

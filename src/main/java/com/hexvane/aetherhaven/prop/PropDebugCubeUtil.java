@@ -77,7 +77,8 @@ public final class PropDebugCubeUtil {
                 seconds,
                 (byte) PathDebugPreviewUtil.FLAG_SOLID_OVERLAY,
                 null,
-                a
+                a,
+                null
             );
         player.getPacketHandler().write(packet);
     }

@@ -4,6 +4,7 @@ import com.hexvane.aetherhaven.plugin.AetherhavenPluginIds;
 import com.hexvane.aetherhaven.plugin.SubpluginInteractionGuard;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import org.joml.Vector3i;
 import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.protocol.InteractionType;
@@ -35,6 +36,7 @@ public final class SprinklerActivateInteraction extends SimpleBlockInteraction {
         @Nonnull InteractionType type,
         @Nonnull InteractionContext context,
         @Nullable ItemStack itemInHand,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i targetBlock,
         @Nonnull CooldownHandler cooldownHandler
     ) {
@@ -60,6 +62,7 @@ public final class SprinklerActivateInteraction extends SimpleBlockInteraction {
         @Nonnull InteractionContext interactionContext,
         @Nullable ItemStack itemStack,
         @Nonnull World world,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i vector3i
     ) {}
 }

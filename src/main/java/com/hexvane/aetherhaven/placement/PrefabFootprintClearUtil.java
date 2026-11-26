@@ -23,7 +23,6 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import org.joml.Vector3d;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.BlockEntity;
@@ -407,7 +406,7 @@ public final class PrefabFootprintClearUtil {
     @Nonnull
     private static BlockPosition productionStorageBaseBlock(@Nonnull World world, int wx, int y, int wz) {
         BlockPosition position = new BlockPosition(wx, y, wz);
-        if (y < ChunkUtil.MIN_Y) {
+        if (y < ChunkSectionBlockUtil.MIN_Y) {
             return position;
         }
         Ref<ChunkStore> sectionRef = world.getChunkStore().getChunkSectionReferenceAtBlock(wx, y, wz);

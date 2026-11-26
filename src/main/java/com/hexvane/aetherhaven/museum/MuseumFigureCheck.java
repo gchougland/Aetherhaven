@@ -170,7 +170,7 @@ public final class MuseumFigureCheck extends AbstractAsyncCommand {
             return new com.hypixel.hytale.server.core.asset.type.model.config.Model(
                 "Aetherhaven_Exhibit_" + item.getId(), scale, none(t.getRandomAttachmentIds()), none(t.getAttachments()),
                 com.hypixel.hytale.math.shape.Box.horizontallyCentered(0.5, 0.5, 0.5), item.getModel(), item.getTexture(), none(t.getGradientSet()), none(t.getGradientId()),
-                0f, 0f, 0f, 0f, java.util.Map.of(), none(t.getCamera()), none(t.getLight()), none(t.getParticles()), none(t.getTrails()),
+                0f, 0f, 0f, 0f, java.util.Map.of(), none(t.getCamera()), none(t.getLight()), none(t.getParticles()), none(t.getTrails()), none(t.getBlockCollisionEffects()),
                 none(t.getPhysicsValues()), none(t.getDetailBoxes()), none(t.getPhobia()), none(t.getPhobiaModelAssetId()));
         }
 

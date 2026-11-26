@@ -31,6 +31,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.ArrayList;
 import java.util.List;
@@ -516,7 +517,7 @@ public final class MuseumPatronsBox {
         @Override
         protected void interactWithBlock(
             @Nonnull World world, @Nonnull CommandBuffer<EntityStore> commandBuffer, @Nonnull InteractionType type, @Nonnull InteractionContext context,
-            @Nullable ItemStack itemInHand, @Nonnull org.joml.Vector3i targetBlock, @Nonnull CooldownHandler cooldownHandler
+            @Nullable ItemStack itemInHand, @Nonnull ChunkGrid chunkGrid, @Nonnull org.joml.Vector3i targetBlock, @Nonnull CooldownHandler cooldownHandler
         ) {
             if (SubpluginInteractionGuard.failIfDisabled(context, AetherhavenPluginIds.MUSEUM)) {
                 return;
@@ -552,7 +553,7 @@ public final class MuseumPatronsBox {
         @Override
         protected void simulateInteractWithBlock(
             @Nonnull InteractionType interactionType, @Nonnull InteractionContext interactionContext, @Nullable ItemStack itemStack,
-            @Nonnull World world, @Nonnull org.joml.Vector3i vector3i
+            @Nonnull World world, @Nonnull ChunkGrid chunkGrid, @Nonnull org.joml.Vector3i vector3i
         ) {}
     }
 }

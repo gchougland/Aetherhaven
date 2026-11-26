@@ -101,7 +101,8 @@ public final class WallPlacementWireframeOverlay {
                 OUTLINE_DISPLAY_SECONDS,
                 (byte) LINE_FLAGS,
                 null,
-                DebugUtils.DEFAULT_OPACITY
+                DebugUtils.DEFAULT_OPACITY,
+                null
             );
         player.getPacketHandler().write(packet);
     }

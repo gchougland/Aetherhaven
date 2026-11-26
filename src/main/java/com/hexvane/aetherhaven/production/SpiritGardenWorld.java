@@ -2,7 +2,6 @@ package com.hexvane.aetherhaven.production;
 
 import com.hexvane.aetherhaven.warehouse.WarehouseBatch.Point;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.modules.item.ItemModule;
@@ -28,7 +27,7 @@ public final class SpiritGardenWorld {
         if (!world.isInThread()) throw new IllegalStateException("The Spirit Garden must be read on the world thread");
     }
     private static boolean loaded(World world, Point p) {
-        return p.y() >= ChunkUtil.MIN_Y && ChunkSectionBlockUtil.worldChunkIfTicking(world, p.x(), p.z()) != null
+        return p.y() >= ChunkSectionBlockUtil.MIN_Y && ChunkSectionBlockUtil.worldChunkIfTicking(world, p.x(), p.z()) != null
             && ChunkSectionBlockUtil.blockSectionAt(world, p.x(), p.y(), p.z()) != null;
     }
     /** Whole game seconds on the world's clock. Growth is measured against this and nothing else. */

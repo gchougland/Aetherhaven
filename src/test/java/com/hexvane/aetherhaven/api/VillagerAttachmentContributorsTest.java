@@ -26,7 +26,7 @@ class VillagerAttachmentContributorsTest {
 
     private static Model model(ModelAttachment... attachments) {
         return new Model("Aetherhaven_Test", 1f, null, attachments, null, null, null, null, null, 0f, 0f, 0f, 0f,
-            null, null, null, null, null, null, null, null, null);
+            null, null, null, null, null, null, null, null, null, null);
     }
 
     @Test

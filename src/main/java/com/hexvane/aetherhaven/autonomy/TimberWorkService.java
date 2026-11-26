@@ -7,8 +7,8 @@ import com.hexvane.aetherhaven.production.*;
 import com.hexvane.aetherhaven.town.*;
 import com.hexvane.aetherhaven.villager.*;
 import com.hexvane.aetherhaven.warehouse.*;
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.component.*;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.server.core.entity.AnimationUtils;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
@@ -40,7 +40,7 @@ public final class TimberWorkService {
     }
     public static boolean active(Ref<EntityStore> ref) {var v=VISITS.get(ref);return v!=null&&v.active;}
     public static Predicate<Position> bounds(TownRecord town) {
-        return p->p.y()>=ChunkUtil.MIN_Y
+        return p->p.y()>=ChunkSectionBlockUtil.MIN_Y
             &&TownTerritoryClaims.containsBlock(town, p.x(), p.z());
     }
     public static boolean tick(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,

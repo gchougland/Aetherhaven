@@ -47,7 +47,8 @@ public final class PoiDebugLineHelper {
             timeSeconds,
             (byte) renderFlags,
             null,
-            DebugUtils.DEFAULT_OPACITY
+            DebugUtils.DEFAULT_OPACITY,
+            null
         );
         playerRef.getPacketHandler().write(packet);
     }

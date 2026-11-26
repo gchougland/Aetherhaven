@@ -95,7 +95,7 @@ public final class RootstoneGrowingSpaceOverlay extends TickingSystem<EntityStor
         var matrix = new Matrix4d().translate((b.minX()+b.maxX())/2, (b.minY()+b.maxY())/2, (b.minZ()+b.maxZ())/2)
             .scale(b.maxX()-b.minX(), b.maxY()-b.minY(), b.maxZ()-b.minZ());
         player.getPacketHandler().write(new DisplayDebug(DebugShape.Cube, Matrix4dUtil.asFloatData(matrix),
-            DebugUtils.COLOR_RED, LIFETIME, (byte)DebugUtils.FLAG_NO_WIREFRAME, null, .38f));
+            DebugUtils.COLOR_RED, LIFETIME, (byte)DebugUtils.FLAG_NO_WIREFRAME, null, .38f, null));
     }
     private static void box(PlayerRef player, TimberGrowingSpace.Box b, Vector3f color) {
         double[] x = {b.minX(), b.maxX()}, y = {b.minY(), b.maxY()}, z = {b.minZ(), b.maxZ()};

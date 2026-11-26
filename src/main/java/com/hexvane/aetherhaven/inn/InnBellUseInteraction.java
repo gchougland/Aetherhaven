@@ -26,6 +26,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.cli
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.WorldChunk;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -50,6 +51,7 @@ public final class InnBellUseInteraction extends SimpleBlockInteraction {
         @Nonnull InteractionType type,
         @Nonnull InteractionContext context,
         @Nullable ItemStack itemInHand,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i targetBlock,
         @Nonnull CooldownHandler cooldownHandler
     ) {
@@ -162,6 +164,7 @@ public final class InnBellUseInteraction extends SimpleBlockInteraction {
         @Nonnull InteractionContext interactionContext,
         @Nullable ItemStack itemStack,
         @Nonnull World world,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i vector3i
     ) {}
 }

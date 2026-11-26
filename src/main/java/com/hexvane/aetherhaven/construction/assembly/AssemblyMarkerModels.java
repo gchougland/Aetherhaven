@@ -98,6 +98,7 @@ public final class AssemblyMarkerModels {
             template.getLight(),
             template.getParticles(),
             template.getTrails(),
+            template.getBlockCollisionEffects(),
             template.getPhysicsValues(),
             template.getDetailBoxes(),
             template.getPhobia(),

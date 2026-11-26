@@ -121,7 +121,7 @@ public final class PlacedMineUpgradePage extends AetherhavenInteractiveCustomUIP
                 var p=point(n);var m=new Matrix4d().translation(p.x+.5,p.y+.5,p.z+.5).scale(.51);
                 playerRef.getPacketHandler().write(new com.hypixel.hytale.protocol.packets.player.DisplayDebug(
                     com.hypixel.hytale.protocol.DebugShape.Cube,com.hypixel.hytale.math.matrix.Matrix4dUtil.asFloatData(m),
-                    new Vector3f(.9f,.65f,.25f),20f,(byte)com.hypixel.hytale.protocol.DebugFlags.Fade,null,.35f));
+                    new Vector3f(.9f,.65f,.25f),20f,(byte)com.hypixel.hytale.protocol.DebugFlags.Fade,null,.35f, null));
             }
             playerRef.sendMessage(com.hypixel.hytale.server.core.Message.raw("Node locations are marked for 20 seconds. Use the Building Editor Staff on the mine again to return to the review."));
             close();return;

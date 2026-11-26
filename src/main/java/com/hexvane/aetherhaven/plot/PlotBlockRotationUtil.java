@@ -1,8 +1,8 @@
 package com.hexvane.aetherhaven.plot;
 
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import org.joml.Vector3i;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
@@ -18,7 +18,7 @@ public final class PlotBlockRotationUtil {
     @Nonnull
     public static Rotation readBlockYaw(@Nonnull World world, @Nonnull Vector3i blockWorldPos) {
         int y = blockWorldPos.y;
-        if (y < ChunkUtil.MIN_Y) {
+        if (y < ChunkSectionBlockUtil.MIN_Y) {
             return Rotation.None;
         }
         ChunkStore chunkStore = world.getChunkStore();
@@ -40,7 +40,7 @@ public final class PlotBlockRotationUtil {
      */
     public static int readBlockRotationIndex(@Nonnull World world, @Nonnull Vector3i blockWorldPos) {
         int y = blockWorldPos.y;
-        if (y < ChunkUtil.MIN_Y) {
+        if (y < ChunkSectionBlockUtil.MIN_Y) {
             return 0;
         }
         ChunkStore chunkStore = world.getChunkStore();

@@ -3,7 +3,6 @@ package com.hexvane.aetherhaven.scaffold;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hexvane.aetherhaven.AetherhavenConstants;
 import com.hypixel.hytale.math.shape.Box;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.util.TrigMathUtil;
 import org.joml.Vector3i;
 import com.hypixel.hytale.protocol.BlockFace;
@@ -108,7 +107,7 @@ public final class ScaffoldPlacementResolver {
      * only the topmost stack in the column.
      */
     public static int scaffoldSegmentTopY(@Nonnull World world, int x, int ySeed, int z) {
-        if (ySeed < ChunkUtil.MIN_Y) {
+        if (ySeed < ChunkSectionBlockUtil.MIN_Y) {
             return -1;
         }
         BlockType at = ChunkSectionBlockUtil.blockType(world, x, ySeed, z);

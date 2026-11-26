@@ -24,6 +24,7 @@ import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.BlockOperations;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.Map;
@@ -55,6 +56,7 @@ public final class OpenFloatingGiftChestInteraction extends SimpleBlockInteracti
         @Nonnull InteractionType type,
         @Nonnull InteractionContext context,
         @Nullable ItemStack itemInHand,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i pos,
         @Nonnull CooldownHandler cooldownHandler
     ) {
@@ -225,6 +227,7 @@ public final class OpenFloatingGiftChestInteraction extends SimpleBlockInteracti
         @Nonnull InteractionContext context,
         @Nullable ItemStack itemInHand,
         @Nonnull World world,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i targetBlock
     ) {}
 }

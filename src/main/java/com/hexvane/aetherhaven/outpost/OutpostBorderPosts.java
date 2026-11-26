@@ -134,7 +134,7 @@ public final class OutpostBorderPosts {
         if (top == ChunkSectionBlockUtil.NO_SURFACE) {
             return Integer.MIN_VALUE;
         }
-        for (int y = top; y >= Math.max(ChunkUtil.MIN_Y, top - GROUND_SEARCH_DEPTH); y--) {
+        for (int y = top; y >= Math.max(ChunkSectionBlockUtil.MIN_Y, top - GROUND_SEARCH_DEPTH); y--) {
             BlockType type = ChunkSectionBlockUtil.blockType(world, x, y, z);
             if (!isGround(type)) {
                 continue;

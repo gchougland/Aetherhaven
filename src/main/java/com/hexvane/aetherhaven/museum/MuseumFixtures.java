@@ -1439,7 +1439,7 @@ public final class MuseumFixtures {
      * write, nor writes one, in a section that is not awake: it waits for the next reconcile after a wake instead.
      */
     private static boolean awake(@Nonnull World world, int x, int y, int z) {
-        if (y < com.hypixel.hytale.math.util.ChunkUtil.MIN_Y) {
+        if (y < ChunkSectionBlockUtil.MIN_Y) {
             return false;
         }
         var chunks = world.getChunkStore();

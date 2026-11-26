@@ -62,7 +62,7 @@ public final class FarmFieldWorld {
         if (!world.isInThread()) throw new IllegalStateException("A field must be read on the world thread");
     }
     private static boolean loaded(World world, int x, int y, int z) {
-        return y >= ChunkUtil.MIN_Y && ChunkSectionBlockUtil.worldChunkIfTicking(world, x, z) != null
+        return y >= ChunkSectionBlockUtil.MIN_Y && ChunkSectionBlockUtil.worldChunkIfTicking(world, x, z) != null
             && ChunkSectionBlockUtil.blockSectionAt(world, x, y, z) != null;
     }
     /** A block's own id, whichever of its states it is in: watered farmland is still farmland. */

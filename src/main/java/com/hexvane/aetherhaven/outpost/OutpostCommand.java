@@ -507,11 +507,11 @@ public final class OutpostCommand extends AbstractCommandCollection {
                 return;
             }
             Vector3i cell = new Vector3i(x, y, z);
-            BreakBlockEvent breaking = new BreakBlockEvent(ItemStack.EMPTY, new Vector3i(cell), subject);
+            BreakBlockEvent breaking = new BreakBlockEvent(world.getChunkStore(), ItemStack.EMPTY, new Vector3i(cell), subject);
             store.invoke(targetRef, breaking);
-            PlaceBlockEvent placing = new PlaceBlockEvent(new ItemStack("Rock_Stone", 1), new Vector3i(cell), RotationTuple.NONE);
+            PlaceBlockEvent placing = new PlaceBlockEvent(world.getChunkStore(), new ItemStack("Rock_Stone", 1), new Vector3i(cell), RotationTuple.NONE);
             store.invoke(targetRef, placing);
-            UseBlockEvent.Pre using = new UseBlockEvent.Pre(InteractionType.Use, null, new Vector3i(cell), subject);
+            UseBlockEvent.Pre using = new UseBlockEvent.Pre(world.getChunkStore(), InteractionType.Use, null, new Vector3i(cell), subject);
             store.invoke(targetRef, using);
             say(ctx, "probe " + target.getUsername() + " at " + x + "," + y + "," + z
                 + " block=" + (subject.getId())

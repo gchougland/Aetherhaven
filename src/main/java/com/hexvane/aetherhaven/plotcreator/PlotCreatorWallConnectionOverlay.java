@@ -94,7 +94,8 @@ final class PlotCreatorWallConnectionOverlay {
                 SECONDS,
                 (byte) PathDebugPreviewUtil.FLAG_SOLID_OVERLAY,
                 null,
-                0.7f
+                0.7f,
+                null
             );
         playerRef.getPacketHandler().write(packet);
     }

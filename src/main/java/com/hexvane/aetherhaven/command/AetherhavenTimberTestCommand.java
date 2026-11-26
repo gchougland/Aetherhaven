@@ -3,8 +3,8 @@ package com.hexvane.aetherhaven.command;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.production.*;
 import com.hexvane.aetherhaven.town.*;
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.component.*;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.arguments.system.RequiredArg;
@@ -35,7 +35,7 @@ final class AetherhavenTimberTestCommand extends AbstractCommandCollection {
                 for (int offset = 0; offset < 4; offset++) {
                     var root = new TimberHarvestPlan.Position(-33 + offset * 17, 128 + offset, 31 - offset * 17);
                     var result = NativeTimberGrowth.capture(species.output(), root, 0, p ->
-                            p.y() >= ChunkUtil.MIN_Y);
+                            p.y() >= ChunkSectionBlockUtil.MIN_Y);
                     if (!result.ready()) { failed++; report(ctx, wood + " at " + root + ": " + result.issue()); }
                     else {
                         String harvestIssue = harvestFixture(result.receipt());
@@ -104,7 +104,7 @@ final class AetherhavenTimberTestCommand extends AbstractCommandCollection {
             if (town == null || !town.hasMemberOrOwner(player.getUuid()) || !town.playerCanManageConstructions(player.getUuid())) {
                 report(ctx, "Choose a root inside a town you can manage."); return;
             }
-            var result = NativeTimberGrowth.capture(ctx.get(output), root, 0, p -> p.y() >= ChunkUtil.MIN_Y && TownTerritoryClaims.containsBlock(town, p.x(), p.z()));
+            var result = NativeTimberGrowth.capture(ctx.get(output), root, 0, p -> p.y() >= ChunkSectionBlockUtil.MIN_Y && TownTerritoryClaims.containsBlock(town, p.x(), p.z()));
             if (!result.ready()) { report(ctx, result.issue()); return; }
             var receipt = result.receipt();
             report(ctx, "Tree plan only: " + receipt.sapling() + ", " + receipt.stages().size()

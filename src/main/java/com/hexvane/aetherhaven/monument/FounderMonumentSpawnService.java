@@ -495,6 +495,7 @@ public final class FounderMonumentSpawnService {
             dynamic.getLight(),
             dynamic.getParticles(),
             dynamic.getTrails(),
+            dynamic.getBlockCollisionEffects(),
             dynamic.getPhysicsValues(),
             dynamic.getDetailBoxes(),
             dynamic.getPhobia(),

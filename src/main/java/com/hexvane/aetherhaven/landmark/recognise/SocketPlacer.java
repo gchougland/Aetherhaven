@@ -206,7 +206,7 @@ final class SocketPlacer {
         @Nullable
         @Override
         public String blockName(int x, int y, int z) {
-            if (y < ChunkUtil.MIN_Y) {
+            if (y < ChunkSectionBlockUtil.MIN_Y) {
                 return null;
             }
             int id = view.blockId(x, y, z);

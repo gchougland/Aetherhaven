@@ -132,7 +132,7 @@ public final class TenancyGuardCheck extends AbstractAsyncCommand {
                     facts.add(probe[0] + "=outside the fixture claim");
                     continue;
                 }
-                UseBlockEvent.Pre use = new UseBlockEvent.Pre(InteractionType.Use, null, new Vector3i(pos), block);
+                UseBlockEvent.Pre use = new UseBlockEvent.Pre(world.getChunkStore(), InteractionType.Use, null, new Vector3i(pos), block);
                 store.invoke(ref, use);
                 refused.put(probe[0], use.isCancelled());
                 if (!use.isCancelled() && "Aetherhaven_Shop_Safe".equals(probe[1])) {

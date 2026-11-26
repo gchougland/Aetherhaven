@@ -5,7 +5,6 @@ import com.hexvane.aetherhaven.autonomy.VillagerBlockUtil;
 import com.hexvane.aetherhaven.stables.StablesPaddock;
 import com.hexvane.aetherhaven.stables.StablesPolicy;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.FluidSection;
 import com.hypixel.hytale.component.Ref;
@@ -142,7 +141,7 @@ public final class PlotCreatorStablesPaddock {
 
     /** Air with no fluid, read without the farm reader's world-thread guard (the creator's click and save paths). */
     private static boolean emptyCell(@Nonnull World world, int x, int y, int z) {
-        if (y < ChunkUtil.MIN_Y || ChunkSectionBlockUtil.worldChunkIfTicking(world, x, z) == null) return false;
+        if (y < ChunkSectionBlockUtil.MIN_Y || ChunkSectionBlockUtil.worldChunkIfTicking(world, x, z) == null) return false;
         BlockType type = ChunkSectionBlockUtil.blockType(world, x, y, z);
         if (type == null || !BlockType.EMPTY.getId().equals(type.getId())) return false;
         var section = ChunkSectionBlockUtil.sectionRefAt(world, x, y, z);

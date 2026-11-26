@@ -10,7 +10,6 @@ import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.codec.*;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.*;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.protocol.packets.interface_.*;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
@@ -75,7 +74,7 @@ public final class GrovePage extends AetherhavenInteractiveCustomUIPage<GrovePag
         return spare!=null?spare:any;
     }
     public static Predicate<Position> bounds(TownRecord town) {
-        return p->p.y()>=ChunkUtil.MIN_Y
+        return p->p.y()>=ChunkSectionBlockUtil.MIN_Y
             &&TownTerritoryClaims.containsBlock(town, p.x(), p.z());
     }
     private static String otherGroveIssue(Context c,TimberPlantingReceipt tree) {

@@ -1,5 +1,6 @@
 package com.hexvane.aetherhaven.mobprobe;
 
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.vector.Transform;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
@@ -67,7 +68,7 @@ public final class MobProbeWorld {
         for (Vector3d place : places) {
             int minX = ChunkUtil.chunkCoordinate((int) Math.floor(place.x) - marginBlocks), maxX = ChunkUtil.chunkCoordinate((int) Math.floor(place.x) + marginBlocks);
             int minZ = ChunkUtil.chunkCoordinate((int) Math.floor(place.z) - marginBlocks), maxZ = ChunkUtil.chunkCoordinate((int) Math.floor(place.z) + marginBlocks);
-            int minY = ChunkUtil.chunkCoordinate(Math.max(ChunkUtil.MIN_Y, (int) Math.floor(place.y) - 34)), maxY = ChunkUtil.chunkCoordinate((int) Math.floor(place.y) + 34);
+            int minY = ChunkUtil.chunkCoordinate(Math.max(ChunkSectionBlockUtil.MIN_Y, (int) Math.floor(place.y) - 34)), maxY = ChunkUtil.chunkCoordinate((int) Math.floor(place.y) + 34);
             for (int cx = minX; cx <= maxX; cx++) {
                 for (int cz = minZ; cz <= maxZ; cz++) {
                     if (!columns.add(ChunkUtil.indexChunk(cx, cz))) continue;

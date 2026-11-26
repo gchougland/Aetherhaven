@@ -266,7 +266,7 @@ final class AetherhavenWorkUiTestCommand extends AbstractCommandCollection {
             for(var other:states)require(other!=state,"Two rows share one furnace");
             // The screen the button builds: the base game's own, bound to this furnace's block and contents.
             var window=new ProcessingBenchWindow(state,bench,cs.getComponent(entity,BlockModule.BlockStateInfo.getComponentType()),
-                at.x,at.y,at.z,ChunkSectionBlockUtil.rotationIndex(world,at.x,at.y,at.z),block);
+                world.getChunkStore(),at.x,at.y,at.z,ChunkSectionBlockUtil.rotationIndex(world,at.x,at.y,at.z),block);
             require(window.getX()==at.x&&window.getY()==at.y&&window.getZ()==at.z,"The screen of furnace "+row.number()+" points at another block");
             states.add(state);windows.add(window);
         }

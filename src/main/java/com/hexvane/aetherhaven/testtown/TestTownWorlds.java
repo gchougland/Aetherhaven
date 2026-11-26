@@ -4,6 +4,7 @@ import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownSaveCoordinator;
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.math.vector.Transform;
@@ -107,7 +108,7 @@ public final class TestTownWorlds {
         for (int cx = ChunkUtil.chunkCoordinate(minX); cx <= ChunkUtil.chunkCoordinate(maxX); cx++) {
             for (int cz = ChunkUtil.chunkCoordinate(minZ); cz <= ChunkUtil.chunkCoordinate(maxZ); cz++) {
                 loads.add(chunks.getChunkReferenceAsync(ChunkUtil.indexChunk(cx, cz), GetChunkFlags.SET_TICKING));
-                for (int cy = ChunkUtil.chunkCoordinate(Math.max(ChunkUtil.MIN_Y, minY)); cy <= ChunkUtil.chunkCoordinate(maxY); cy++)
+                for (int cy = ChunkUtil.chunkCoordinate(Math.max(ChunkSectionBlockUtil.MIN_Y, minY)); cy <= ChunkUtil.chunkCoordinate(maxY); cy++)
                     loads.add(chunks.getChunkSectionReferenceAsync(cx, cy, cz, GetChunkFlags.SET_TICKING));
             }
         }

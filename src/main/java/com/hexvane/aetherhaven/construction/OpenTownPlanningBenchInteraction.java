@@ -17,6 +17,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHa
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.section.BlockSection;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -43,6 +44,7 @@ public final class OpenTownPlanningBenchInteraction extends SimpleBlockInteracti
         @Nonnull InteractionType type,
         @Nonnull InteractionContext context,
         @Nullable ItemStack itemInHand,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i targetBlock,
         @Nonnull CooldownHandler cooldownHandler
     ) {
@@ -92,6 +94,7 @@ public final class OpenTownPlanningBenchInteraction extends SimpleBlockInteracti
         }
 
         final var benchWindow = new TownPlanningCraftingWindow(
+            chunkGrid,
             targetBlock.x,
             targetBlock.y,
             targetBlock.z,
@@ -119,6 +122,7 @@ public final class OpenTownPlanningBenchInteraction extends SimpleBlockInteracti
         @Nonnull InteractionContext context,
         @Nullable ItemStack itemInHand,
         @Nonnull World world,
+        @Nonnull ChunkGrid chunkGrid,
         @Nonnull Vector3i targetBlock
     ) {}
 }

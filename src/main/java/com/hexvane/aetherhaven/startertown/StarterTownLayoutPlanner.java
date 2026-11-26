@@ -9,7 +9,6 @@ import com.hexvane.aetherhaven.prefab.PrefabResolveUtil;
 import com.hexvane.aetherhaven.town.PlotFootprintRecord;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
-import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
 import com.hypixel.hytale.server.core.prefab.selection.buffer.impl.IPrefabBuffer;
 import com.hypixel.hytale.server.core.universe.world.World;
@@ -155,7 +154,7 @@ public final class StarterTownLayoutPlanner {
                     return null;
                 }
                 int columnHeight = ChunkSectionBlockUtil.columnHeight(world, x, z);
-                if (columnHeight < ChunkUtil.MIN_Y) {
+                if (columnHeight < ChunkSectionBlockUtil.MIN_Y) {
                     return null;
                 }
                 int h = columnHeight + 1;

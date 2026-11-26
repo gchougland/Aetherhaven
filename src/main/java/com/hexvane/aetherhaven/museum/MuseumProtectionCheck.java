@@ -99,15 +99,15 @@ final class MuseumProtectionCheck extends AbstractAsyncCommand {
                 continue;
             }
             guarded++;
-            BreakBlockEvent breaking = new BreakBlockEvent(ItemStack.EMPTY, new Vector3i(at), block);
+            BreakBlockEvent breaking = new BreakBlockEvent(world.getChunkStore(), ItemStack.EMPTY, new Vector3i(at), block);
             store.invoke(player, breaking);
-            DamageBlockEvent digging = new DamageBlockEvent(ItemStack.EMPTY, new Vector3i(at), block, 0f, 1f);
+            DamageBlockEvent digging = new DamageBlockEvent(world.getChunkStore(), ItemStack.EMPTY, new Vector3i(at), block, 0f, 1f);
             store.invoke(player, digging);
             if (breaking.isCancelled() != ruleBlocks || digging.isCancelled() != ruleBlocks) {
                 wrong.add(id + " break cancelled=" + breaking.isCancelled() + " dig cancelled=" + digging.isCancelled());
             }
         }
-        PlaceBlockEvent building = new PlaceBlockEvent(new ItemStack("Rock_Stone", 1), new Vector3i(at.x, at.y + 3, at.z), RotationTuple.NONE);
+        PlaceBlockEvent building = new PlaceBlockEvent(world.getChunkStore(), new ItemStack("Rock_Stone", 1), new Vector3i(at.x, at.y + 3, at.z), RotationTuple.NONE);
         store.invoke(player, building);
         if (building.isCancelled() != ruleBlocks) {
             wrong.add("build cancelled=" + building.isCancelled());
@@ -119,14 +119,14 @@ final class MuseumProtectionCheck extends AbstractAsyncCommand {
         if (flower == null) {
             wrong.add("no pickable plant block in this game to raise a Use on");
         } else {
-            UseBlockEvent.Pre picking = new UseBlockEvent.Pre(InteractionType.Use, null, new Vector3i(at), flower);
+            UseBlockEvent.Pre picking = new UseBlockEvent.Pre(world.getChunkStore(), InteractionType.Use, null, new Vector3i(at), flower);
             store.invoke(player, picking);
             if (picking.isCancelled() != ruleBlocks) {
                 wrong.add("pick " + flower.getId() + " cancelled=" + picking.isCancelled());
             }
             BlockType fixture = BlockType.getAssetMap().getAsset("Aetherhaven_Museum_Keepers_Hatch");
             if (fixture != null) {
-                UseBlockEvent.Pre using = new UseBlockEvent.Pre(InteractionType.Use, null, new Vector3i(at), fixture);
+                UseBlockEvent.Pre using = new UseBlockEvent.Pre(world.getChunkStore(), InteractionType.Use, null, new Vector3i(at), fixture);
                 store.invoke(player, using);
                 if (using.isCancelled()) {
                     wrong.add("Use on the Keeper's Hatch was cancelled: museum fixtures must stay usable");

@@ -15,6 +15,7 @@ import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import java.util.UUID;
 import org.joml.Vector3d;
 import com.hypixel.hytale.protocol.InteractionState;
@@ -159,6 +160,7 @@ public final class MuseumScreenUse {
             @Nonnull InteractionType type,
             @Nonnull InteractionContext context,
             @Nullable ItemStack itemInHand,
+            @Nonnull ChunkGrid chunkGrid,
             @Nonnull Vector3i targetBlock,
             @Nonnull CooldownHandler cooldownHandler
         ) {
@@ -184,6 +186,7 @@ public final class MuseumScreenUse {
             @Nonnull InteractionContext interactionContext,
             @Nullable ItemStack itemStack,
             @Nonnull World world,
+            @Nonnull ChunkGrid chunkGrid,
             @Nonnull Vector3i vector3i
         ) {}
     }

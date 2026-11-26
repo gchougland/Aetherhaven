@@ -134,6 +134,7 @@ public final class PlotCreatorSpotMarkerSpawner {
             template.getLight(),
             template.getParticles(),
             template.getTrails(),
+            template.getBlockCollisionEffects(),
             template.getPhysicsValues(),
             template.getDetailBoxes(),
             template.getPhobia(),

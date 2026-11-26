@@ -220,12 +220,12 @@ public final class WorkplaceNativeBench {
         UUID uuid=player.getUuid();
         var link=supplyLink(ref,buffer,world,uuid,pos,rotation,block);
         BenchWindow window=switch(block.getBench().getType()) {
-            case Crafting -> link==null?new SimpleCraftingWindow(pos.x,pos.y,pos.z,rotation,block,bench)
-                :new WarehouseLinkedWindow.Simple(pos.x,pos.y,pos.z,rotation,block,bench,link);
-            case DiagramCrafting -> link==null?new DiagramCraftingWindow(ref,buffer,pos.x,pos.y,pos.z,rotation,block,bench)
-                :new WarehouseLinkedWindow.Diagram(ref,buffer,pos.x,pos.y,pos.z,rotation,block,bench,link);
-            case StructuralCrafting -> link==null?new StructuralCraftingWindow(pos.x,pos.y,pos.z,rotation,block,bench)
-                :new WarehouseLinkedWindow.Structural(pos.x,pos.y,pos.z,rotation,block,bench,link);
+            case Crafting -> link==null?new SimpleCraftingWindow(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench)
+                :new WarehouseLinkedWindow.Simple(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench,link);
+            case DiagramCrafting -> link==null?new DiagramCraftingWindow(ref,buffer,world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench)
+                :new WarehouseLinkedWindow.Diagram(ref,buffer,world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench,link);
+            case StructuralCrafting -> link==null?new StructuralCraftingWindow(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench)
+                :new WarehouseLinkedWindow.Structural(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench,link);
             case Processing -> throw new IllegalStateException("A processing bench has its own window");
         };
         reach(window,ref,buffer);
@@ -252,7 +252,7 @@ public final class WorkplaceNativeBench {
         var cs=world.getChunkStore().getStore();
         var state=cs.getComponent(benchRef,ProcessingBenchBlock.getComponentType());if(state==null)return Outcome.NO_SCREEN;
         var info=cs.getComponent(benchRef,BlockModule.BlockStateInfo.getComponentType());
-        var window=new ProcessingBenchWindow(state,bench,info,pos.x,pos.y,pos.z,rotation,block);
+        var window=new ProcessingBenchWindow(state,bench,info,world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block);
         reach(window,ref,buffer);
         UUID uuid=player.getUuid();var windows=bench.getWindows();
         if(windows.putIfAbsent(uuid,window)!=null)return Outcome.BUSY;

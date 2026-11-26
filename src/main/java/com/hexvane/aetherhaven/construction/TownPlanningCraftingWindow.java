@@ -9,6 +9,7 @@ import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.Comparator;
 import java.util.List;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import javax.annotation.Nonnull;
 
 /** Town planning desk crafting window with pinned starter recipes in the misc tab. */
@@ -19,6 +20,7 @@ public final class TownPlanningCraftingWindow extends SimpleCraftingWindow {
     private static final String PLOT_BENCH_RECIPE_ID = "Aetherhaven_Plot_Crafting_Bench";
 
     public TownPlanningCraftingWindow(
+        @Nonnull ChunkGrid chunkGrid,
         int x,
         int y,
         int z,
@@ -26,7 +28,7 @@ public final class TownPlanningCraftingWindow extends SimpleCraftingWindow {
         @Nonnull BlockType blockType,
         @Nonnull BenchBlock benchBlock
     ) {
-        super(x, y, z, rotationIndex, blockType, benchBlock);
+        super(chunkGrid, x, y, z, rotationIndex, blockType, benchBlock);
         sortMiscRecipes(windowData);
     }
 

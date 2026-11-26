@@ -338,7 +338,7 @@ public final class PathDebugPreviewUtil {
         int flags,
         float lifetimeSeconds
     ) {
-        DisplayDebug p = new DisplayDebug(shape, Matrix4dUtil.asFloatData(matrix), color, lifetimeSeconds, (byte) flags, null, opacity);
+        DisplayDebug p = new DisplayDebug(shape, Matrix4dUtil.asFloatData(matrix), color, lifetimeSeconds, (byte) flags, null, opacity, null);
         player.getPacketHandler().write(p);
     }
 }

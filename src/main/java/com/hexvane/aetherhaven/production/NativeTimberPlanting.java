@@ -46,7 +46,7 @@ public final class NativeTimberPlanting {
 
     public static TimberProductionState.Ground observe(World world, Position p) {
         requireWorldThread(world);
-        if (p.y() < ChunkUtil.MIN_Y
+        if (p.y() < ChunkSectionBlockUtil.MIN_Y
                 || ChunkSectionBlockUtil.worldChunkIfTicking(world, p.x(), p.z()) == null)
             return new TimberProductionState.Ground(false, null, 0, 0, false, false, false, true);
         var section = ChunkSectionBlockUtil.sectionRefAt(world, p.x(), p.y(), p.z());

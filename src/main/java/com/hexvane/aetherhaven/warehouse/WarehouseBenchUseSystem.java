@@ -51,9 +51,9 @@ public final class WarehouseBenchUseSystem extends EntityEventSystem<EntityStore
         BenchBlock.refreshGrantedAugmentTags(cs,entity,pos);
         if(!BenchBlock.tryOpen(ref,buffer,entity,pos))return;
         BenchWindow window=switch(block.getBench().getType()) {
-            case Crafting->new WarehouseLinkedWindow.Simple(pos.x,pos.y,pos.z,rotation,block,bench,link);
-            case DiagramCrafting->new WarehouseLinkedWindow.Diagram(ref,buffer,pos.x,pos.y,pos.z,rotation,block,bench,link);
-            case StructuralCrafting->new WarehouseLinkedWindow.Structural(pos.x,pos.y,pos.z,rotation,block,bench,link);
+            case Crafting->new WarehouseLinkedWindow.Simple(event.getChunkGrid(),pos.x,pos.y,pos.z,rotation,block,bench,link);
+            case DiagramCrafting->new WarehouseLinkedWindow.Diagram(ref,buffer,event.getChunkGrid(),pos.x,pos.y,pos.z,rotation,block,bench,link);
+            case StructuralCrafting->new WarehouseLinkedWindow.Structural(event.getChunkGrid(),pos.x,pos.y,pos.z,rotation,block,bench,link);
             default->throw new IllegalStateException();
         };
         if(bench.getWindows().putIfAbsent(player.getUuid(),window)==null)
