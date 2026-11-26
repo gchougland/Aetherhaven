@@ -12,10 +12,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Outpost/Boundary_Post.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Landmarks/Boundary_Post.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Outpost/Boundary_Post.png",
+        "Texture": "Blocks/Aetherhaven/Landmarks/Boundary_Post.png",
         "Weight": 1
       }
     ],

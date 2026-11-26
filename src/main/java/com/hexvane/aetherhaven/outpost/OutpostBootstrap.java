@@ -47,6 +47,24 @@ public final class OutpostBootstrap {
             .register(LowerStandardInteraction.TYPE_ID, LowerStandardInteraction.class, LowerStandardInteraction.CODEC);
         core.registerAetherhavenSubcommand(new OutpostCommand());
         PostingPlaceResolver.register(PostingPlace.Kind.OUTPOST, new OutpostResolver());
+        // Using a landmark's socket raises a Town Standard there. Every answer, a refusal included, is ours to give.
+        com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.setUseHandler((world, player, landmark, socket) -> {
+            AetherhavenPlugin plugin = AetherhavenPlugin.get();
+            if (plugin == null || !player.isValid()) {
+                return false;
+            }
+            com.hypixel.hytale.component.Store<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> store = player.getStore();
+            com.hypixel.hytale.server.core.entity.UUIDComponent uuid =
+                store.getComponent(player, com.hypixel.hytale.server.core.entity.UUIDComponent.getComponentType());
+            com.hypixel.hytale.server.core.universe.PlayerRef identity =
+                store.getComponent(player, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
+            if (uuid == null || identity == null) {
+                return false;
+            }
+            identity.sendMessage(OutpostClaimService
+                .raise(world, plugin, store, player, uuid.getUuid(), socket.x(), socket.y(), socket.z(), true).message());
+            return true;
+        });
 
         // A new town may be founded over a wild landmark: the landmark then counts as town land (design 5).
         CuriosityEvents.subscribe(CuriosityEvents.TOWN_CREATED, event -> onTownLandGrew(event.townId()));

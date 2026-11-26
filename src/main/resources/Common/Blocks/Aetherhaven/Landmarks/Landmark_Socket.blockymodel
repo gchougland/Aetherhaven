@@ -2,7 +2,7 @@
   "nodes": [
     {
       "id": "1",
-      "name": "Town_Standard_Raised",
+      "name": "Landmark_Socket",
       "position": {
         "x": 0,
         "y": 0,
@@ -38,10 +38,10 @@
       "children": [
         {
           "id": "2",
-          "name": "Footing",
+          "name": "Footing-Slab",
           "position": {
             "x": 0,
-            "y": 2,
+            "y": 3.5,
             "z": 0
           },
           "orientation": {
@@ -65,38 +65,27 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 20,
-                "y": 4,
-                "z": 20
+                "x": 30,
+                "y": 7,
+                "z": 30
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 1,
-                  "y": 1
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "back": {
-                "offset": {
-                  "x": 22,
-                  "y": 1
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "left": {
                 "offset": {
-                  "x": 43,
-                  "y": 1
+                  "x": 9,
+                  "y": 2
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 90
+              },
+              "top": {
+                "offset": {
+                  "x": 9,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -106,30 +95,41 @@
               },
               "right": {
                 "offset": {
-                  "x": 64,
-                  "y": 1
+                  "x": 39,
+                  "y": 32
                 },
                 "mirror": {
                   "x": false,
                   "y": false
                 },
-                "angle": 0
-              },
-              "top": {
-                "offset": {
-                  "x": 85,
-                  "y": 1
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
+                "angle": 270
               },
               "bottom": {
                 "offset": {
-                  "x": 106,
-                  "y": 1
+                  "x": 76,
+                  "y": 32
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 180
+              },
+              "front": {
+                "offset": {
+                  "x": 9,
+                  "y": 32
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "back": {
+                "offset": {
+                  "x": 46,
+                  "y": 32
                 },
                 "mirror": {
                   "x": false,
@@ -146,11 +146,11 @@
         },
         {
           "id": "3",
-          "name": "Collar",
+          "name": "Footing-Block",
           "position": {
             "x": 0,
-            "y": 5.5,
-            "z": 0
+            "y": 10,
+            "z": -1.5
           },
           "orientation": {
             "x": 0,
@@ -173,38 +173,27 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 6,
-                "y": 3,
-                "z": 6
+                "x": 22,
+                "y": 6,
+                "z": 19
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 1,
-                  "y": 22
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "back": {
-                "offset": {
-                  "x": 8,
-                  "y": 22
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "left": {
                 "offset": {
-                  "x": 15,
-                  "y": 22
+                  "x": 106,
+                  "y": 2
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 90
+              },
+              "top": {
+                "offset": {
+                  "x": 78,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -214,8 +203,19 @@
               },
               "right": {
                 "offset": {
-                  "x": 22,
-                  "y": 22
+                  "x": 106,
+                  "y": 21
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 270
+              },
+              "front": {
+                "offset": {
+                  "x": 78,
+                  "y": 21
                 },
                 "mirror": {
                   "x": false,
@@ -223,21 +223,10 @@
                 },
                 "angle": 0
               },
-              "top": {
+              "back": {
                 "offset": {
-                  "x": 29,
-                  "y": 22
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "bottom": {
-                "offset": {
-                  "x": 36,
-                  "y": 22
+                  "x": 78,
+                  "y": 27
                 },
                 "mirror": {
                   "x": false,
@@ -254,11 +243,11 @@
         },
         {
           "id": "4",
-          "name": "Pole",
+          "name": "Footing-Block-Front",
           "position": {
-            "x": 0,
-            "y": 34,
-            "z": 0
+            "x": -1.5,
+            "y": 9,
+            "z": 8
           },
           "orientation": {
             "x": 0,
@@ -281,38 +270,27 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 2,
-                "y": 54,
-                "z": 2
+                "x": 17,
+                "y": 4,
+                "z": 6
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 43,
-                  "y": 22
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "back": {
-                "offset": {
-                  "x": 46,
-                  "y": 22
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "left": {
                 "offset": {
-                  "x": 49,
-                  "y": 22
+                  "x": 2,
+                  "y": 51
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 2,
+                  "y": 47
                 },
                 "mirror": {
                   "x": false,
@@ -322,8 +300,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 52,
-                  "y": 22
+                  "x": 8,
+                  "y": 51
                 },
                 "mirror": {
                   "x": false,
@@ -333,19 +311,8 @@
               },
               "top": {
                 "offset": {
-                  "x": 55,
-                  "y": 22
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "bottom": {
-                "offset": {
-                  "x": 58,
-                  "y": 22
+                  "x": 2,
+                  "y": 41
                 },
                 "mirror": {
                   "x": false,
@@ -362,17 +329,17 @@
         },
         {
           "id": "5",
-          "name": "Crossbar",
+          "name": "Footing-Chip-A",
           "position": {
-            "x": 0,
-            "y": 57,
-            "z": 0
+            "x": 13,
+            "y": 2.5,
+            "z": 13
           },
           "orientation": {
             "x": 0,
-            "y": 0,
+            "y": 0.15643,
             "z": 0,
-            "w": 1
+            "w": 0.98769
           },
           "shape": {
             "type": "box",
@@ -389,38 +356,27 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 18,
-                "y": 2,
-                "z": 2
+                "x": 5,
+                "y": 4,
+                "z": 4
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 61,
-                  "y": 22
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "back": {
-                "offset": {
-                  "x": 80,
-                  "y": 22
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "left": {
                 "offset": {
-                  "x": 99,
-                  "y": 22
+                  "x": 26,
+                  "y": 45
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 21,
+                  "y": 41
                 },
                 "mirror": {
                   "x": false,
@@ -430,8 +386,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 102,
-                  "y": 22
+                  "x": 30,
+                  "y": 45
                 },
                 "mirror": {
                   "x": false,
@@ -441,8 +397,8 @@
               },
               "top": {
                 "offset": {
-                  "x": 105,
-                  "y": 22
+                  "x": 26,
+                  "y": 41
                 },
                 "mirror": {
                   "x": false,
@@ -452,8 +408,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 1,
-                  "y": 77
+                  "x": 21,
+                  "y": 45
                 },
                 "mirror": {
                   "x": false,
@@ -470,11 +426,108 @@
         },
         {
           "id": "6",
-          "name": "Cloth",
+          "name": "Footing-Chip-B",
+          "position": {
+            "x": -13,
+            "y": 2,
+            "z": -12.5
+          },
+          "orientation": {
+            "x": 0,
+            "y": -0.10453,
+            "z": 0,
+            "w": 0.99452
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 5,
+                "y": 3,
+                "z": 5
+              }
+            },
+            "textureLayout": {
+              "left": {
+                "offset": {
+                  "x": 49,
+                  "y": 41
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 90
+              },
+              "top": {
+                "offset": {
+                  "x": 36,
+                  "y": 41
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 46,
+                  "y": 46
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 180
+              },
+              "front": {
+                "offset": {
+                  "x": 36,
+                  "y": 46
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "back": {
+                "offset": {
+                  "x": 41,
+                  "y": 46
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          }
+        },
+        {
+          "id": "7",
+          "name": "Collar-N",
           "position": {
             "x": 0,
-            "y": 45,
-            "z": 1.5
+            "y": 14.5,
+            "z": -4.5
           },
           "orientation": {
             "x": 0,
@@ -497,38 +550,27 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 16,
-                "y": 22,
-                "z": 1
+                "x": 12,
+                "y": 7,
+                "z": 3
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 20,
-                  "y": 77
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "back": {
-                "offset": {
-                  "x": 37,
-                  "y": 77
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "left": {
                 "offset": {
-                  "x": 54,
-                  "y": 77
+                  "x": 114,
+                  "y": 16
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 114,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -538,8 +580,19 @@
               },
               "right": {
                 "offset": {
-                  "x": 56,
-                  "y": 77
+                  "x": 117,
+                  "y": 16
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "back": {
+                "offset": {
+                  "x": 114,
+                  "y": 9
                 },
                 "mirror": {
                   "x": false,
@@ -549,19 +602,8 @@
               },
               "top": {
                 "offset": {
-                  "x": 58,
-                  "y": 77
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "bottom": {
-                "offset": {
-                  "x": 75,
-                  "y": 77
+                  "x": 114,
+                  "y": 23
                 },
                 "mirror": {
                   "x": false,
@@ -577,11 +619,108 @@
           }
         },
         {
-          "id": "7",
-          "name": "Finial",
+          "id": "8",
+          "name": "Collar-S",
           "position": {
             "x": 0,
-            "y": 63,
+            "y": 14.5,
+            "z": 4.5
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 12,
+                "y": 7,
+                "z": 3
+              }
+            },
+            "textureLayout": {
+              "left": {
+                "offset": {
+                  "x": 128,
+                  "y": 16
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 128,
+                  "y": 2
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 131,
+                  "y": 16
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "back": {
+                "offset": {
+                  "x": 128,
+                  "y": 9
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 128,
+                  "y": 23
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          }
+        },
+        {
+          "id": "9",
+          "name": "Collar-W",
+          "position": {
+            "x": -4.5,
+            "y": 14.5,
             "z": 0
           },
           "orientation": {
@@ -605,38 +744,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 4,
-                "y": 4,
-                "z": 4
+                "x": 3,
+                "y": 7,
+                "z": 6
               }
             },
             "textureLayout": {
-              "front": {
-                "offset": {
-                  "x": 92,
-                  "y": 77
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
-              "back": {
-                "offset": {
-                  "x": 97,
-                  "y": 77
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 0
-              },
               "left": {
                 "offset": {
-                  "x": 102,
-                  "y": 77
+                  "x": 150,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -646,8 +763,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 107,
-                  "y": 77
+                  "x": 150,
+                  "y": 9
                 },
                 "mirror": {
                   "x": false,
@@ -657,8 +774,61 @@
               },
               "top": {
                 "offset": {
-                  "x": 112,
-                  "y": 77
+                  "x": 150,
+                  "y": 19
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 270
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          }
+        },
+        {
+          "id": "10",
+          "name": "Collar-E",
+          "position": {
+            "x": 4.5,
+            "y": 14.5,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 3,
+                "y": 7,
+                "z": 6
+              }
+            },
+            "textureLayout": {
+              "left": {
+                "offset": {
+                  "x": 142,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -666,10 +836,107 @@
                 },
                 "angle": 0
               },
-              "bottom": {
+              "right": {
                 "offset": {
-                  "x": 117,
-                  "y": 77
+                  "x": 142,
+                  "y": 9
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 142,
+                  "y": 19
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 270
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          }
+        },
+        {
+          "id": "11",
+          "name": "Collar-Lug",
+          "position": {
+            "x": 6.5,
+            "y": 15,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 3,
+                "y": 4,
+                "z": 2
+              }
+            },
+            "textureLayout": {
+              "front": {
+                "offset": {
+                  "x": 51,
+                  "y": 41
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 51,
+                  "y": 45
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "back": {
+                "offset": {
+                  "x": 54,
+                  "y": 41
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 53,
+                  "y": 45
                 },
                 "mirror": {
                   "x": false,

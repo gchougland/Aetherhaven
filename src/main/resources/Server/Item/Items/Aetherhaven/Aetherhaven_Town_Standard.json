@@ -6,7 +6,7 @@
   "Model": "Items/Aetherhaven/Town_Standard/Town_Standard.blockymodel",
   "Texture": "Items/Aetherhaven/Town_Standard/Town_Standard.png",
   "Icon": "Icons/ItemsGenerated/Aetherhaven_Town_Standard.png",
-  "PlayerAnimationsId": "Item",
+  "PlayerAnimationsId": "Staff",
   "MaxStack": 1,
   "Quality": "Common",
   "Categories": [

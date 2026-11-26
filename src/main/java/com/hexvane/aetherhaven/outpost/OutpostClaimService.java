@@ -117,6 +117,11 @@ public final class OutpostClaimService {
      */
     @Nullable
     public static LandmarkRecord landmarkForSocket(@Nonnull World world, int x, int y, int z) {
+        // The cell the recognition stage saved wins: a yard socket can sit a few blocks from where the type puts it.
+        LandmarkRecord saved = com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.landmarkAt(world, x, y, z);
+        if (saved != null) {
+            return saved;
+        }
         List<LandmarkRecord> all = LandmarkRegistry.all(world);
         for (LandmarkRecord r : all) {
             for (int[] cell : socketCells(r)) {

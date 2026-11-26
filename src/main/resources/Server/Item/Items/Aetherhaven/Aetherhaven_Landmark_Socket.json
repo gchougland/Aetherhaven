@@ -22,13 +22,14 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Landmark/Landmark_Socket.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Landmarks/Landmark_Socket.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Landmark/Landmark_Socket.png",
+        "Texture": "Blocks/Aetherhaven/Landmarks/Landmark_Socket.png",
         "Weight": 1
       }
     ],
+    "HitboxType": "Aetherhaven_Landmark_Socket",
     "Group": "Stone",
     "Flags": {},
     "VariantRotation": "NESW",

@@ -12,10 +12,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Outpost/Town_Standard_Raised.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Landmarks/Town_Standard_Raised.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Outpost/Town_Standard_Raised.png",
+        "Texture": "Blocks/Aetherhaven/Landmarks/Town_Standard_Raised.png",
         "Weight": 1
       }
     ],
