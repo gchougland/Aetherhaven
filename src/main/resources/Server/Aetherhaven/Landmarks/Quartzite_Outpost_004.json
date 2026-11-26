@@ -21,19 +21,19 @@
   "sockets": [
     {
       "localPos": [
-        0,
         1,
-        2
+        0,
+        -4
       ],
       "yaw": 0
     },
     {
       "localPos": [
-        5,
-        12,
-        2
+        -6,
+        0,
+        4
       ],
-      "yaw": 90
+      "yaw": 0
     }
   ],
   "footprint": {

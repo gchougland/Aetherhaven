@@ -111,16 +111,17 @@ class LandmarkRegistryTest {
     @Test
     void theRotationRuleMatchesRealSitesFromSpikeS7() {
         // Lines of _notes/v5/landmarks/spikes/worldgen/s7/yaw_origin_check_boot3.txt: socket block, block yaw, site.
-        LandmarkType t3 = catalog.byId("aetherhaven:quartzite_outpost_003");
-        assertEquals(new LandmarkRotation.Placement(-482, 114, -79, 0),
-            LandmarkRegistry.placementFromSocket(t3, 0, -482, 121, -79, 0));
-        assertEquals(new LandmarkRotation.Placement(-482, 114, -79, 0),
-            LandmarkRegistry.placementFromSocket(t3, 1, -477, 124, -77, 1));
+        // The sockets are the spike's own (worldgen/sockets.json), authored into copies of the prefabs for that
+        // test; the shipped types now carry the cells the recognition places a socket at instead.
+        LandmarkType.Socket a3 = new LandmarkType.Socket(0, 7, 0, 0);
+        LandmarkType.Socket b3 = new LandmarkType.Socket(5, 10, 2, 1);
+        assertEquals(new LandmarkRotation.Placement(-482, 114, -79, 0), LandmarkRotation.originFromSocket(a3, -482, 121, -79, 0));
+        assertEquals(new LandmarkRotation.Placement(-482, 114, -79, 0), LandmarkRotation.originFromSocket(b3, -477, 124, -77, 1));
+        LandmarkType.Socket a2 = new LandmarkType.Socket(-2, 1, 0, 0);
+        LandmarkType.Socket b2 = new LandmarkType.Socket(5, 7, 2, 1);
+        assertEquals(new LandmarkRotation.Placement(-486, 120, 33, 3), LandmarkRotation.originFromSocket(a2, -486, 121, 31, 3));
+        assertEquals(new LandmarkRotation.Placement(-486, 120, 33, 3), LandmarkRotation.originFromSocket(b2, -488, 127, 38, 0));
         LandmarkType t2 = catalog.byId("aetherhaven:quartzite_outpost_002");
-        assertEquals(new LandmarkRotation.Placement(-486, 120, 33, 3),
-            LandmarkRegistry.placementFromSocket(t2, 0, -486, 121, 31, 3));
-        assertEquals(new LandmarkRotation.Placement(-486, 120, 33, 3),
-            LandmarkRegistry.placementFromSocket(t2, 1, -488, 127, 38, 0));
         assertNull(LandmarkRegistry.placementFromSocket(t2, 2, 0, 0, 0, 0), "no third socket");
     }
 

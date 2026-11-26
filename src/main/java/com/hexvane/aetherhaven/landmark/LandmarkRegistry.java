@@ -46,6 +46,20 @@ public final class LandmarkRegistry {
     static final long SAVE_DEBOUNCE_MS = 3_000L;
 
     private static final ConcurrentHashMap<String, WorldLandmarks> WORLDS = new ConcurrentHashMap<>();
+    private static final java.util.concurrent.CopyOnWriteArrayList<ForgetListener> FORGET_LISTENERS =
+        new java.util.concurrent.CopyOnWriteArrayList<>();
+
+    /** Told when a record is deleted, while its data can still be read (the event that follows carries none). */
+    @FunctionalInterface
+    public interface ForgetListener {
+        /** World thread. The record is already out of the registry; {@code record} is its last state. */
+        void forgotten(@Nonnull World world, @Nonnull LandmarkRecord record);
+    }
+
+    /** Adds a listener for {@link #forget}: the way a feature undoes what it put into the world for a landmark. */
+    public static void addForgetListener(@Nonnull ForgetListener listener) {
+        FORGET_LISTENERS.addIfAbsent(listener);
+    }
 
     private LandmarkRegistry() {}
 
@@ -312,6 +326,13 @@ public final class LandmarkRegistry {
         }
         requestSave(world, h);
         LOG.atInfo().log("Forgot landmark %s", r);
+        for (ForgetListener listener : FORGET_LISTENERS) {
+            try {
+                listener.forgotten(world, r);
+            } catch (RuntimeException e) {
+                LOG.atWarning().withCause(e).log("A forget listener failed for landmark %s", r);
+            }
+        }
         post(CuriosityEvents.LANDMARK_FORGOTTEN, r, null, null);
         return r;
     }
@@ -438,6 +459,15 @@ public final class LandmarkRegistry {
             // The plugin is stopping: the shutdown save writes it. Do not stay stuck as pending.
             h.savePending = false;
         }
+    }
+
+    /**
+     * Whether the box lies in a town's land right now: the test a new record's {@code insideTown} is set from. A
+     * record keeps the answer it was registered with, so anything that writes blocks later asks again. World thread.
+     */
+    public static boolean liesInTownLand(@Nonnull World world, @Nonnull LandmarkBox box) {
+        requireWorldThread(world);
+        return insideAnyTown(world, box);
     }
 
     private static boolean insideAnyTown(@Nonnull World world, @Nonnull LandmarkBox box) {

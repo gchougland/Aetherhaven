@@ -91,8 +91,11 @@ class LandmarkTypeCatalogTest {
             assertNotNull(t.outpost());
             assertEquals(beds[i - 1], t.outpost().beds());
             assertEquals(List.of("camp", "hold", "stronghold"), t.outpost().stages().stream().map(OutpostPlan.Stage::id).toList());
-            // The socket cells are the Stage 0 spike's placements, kept until the owner settles the registration route;
-            // spike socket B of _003 sits one cell above the prefab's top, so they are not checked against the footprint.
+            // The socket cells are where the recognition swaps a floor block for the socket: a first choice and a
+            // fallback, both inside the ruin (SocketPlannerTest checks them against the real prefab files).
+            for (LandmarkType.Socket socket : t.sockets()) {
+                assertTrue(t.footprint().contains(socket.localX(), socket.localY(), socket.localZ()), n + " socket outside the footprint");
+            }
             String nameKey = t.nameKey().substring(LandmarkCommand.LANG.length());
             String name = lang.getProperty(nameKey);
             assertNotNull(name, nameKey);

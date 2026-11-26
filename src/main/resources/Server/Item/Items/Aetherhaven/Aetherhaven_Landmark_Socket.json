@@ -1,0 +1,58 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_landmarks.items.Aetherhaven_Landmark_Socket.name",
+    "Description": "aetherhaven_landmarks.items.Aetherhaven_Landmark_Socket.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Landmark_Socket.png",
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -13.5
+    ]
+  },
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Landmark/Landmark_Socket.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Landmark/Landmark_Socket.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Stone",
+    "Flags": {},
+    "VariantRotation": "NESW",
+    "BlockParticleSetId": "Stone",
+    "BlockSoundSetId": "Stone",
+    "ParticleColor": "#a89d84",
+    "TextureComputedColor": "#a89d84",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenLandmarkSocketUse"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_landmarks.socket.hint"
+  },
+  "Tags": {
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 1,
+  "Quality": "Uncommon",
+  "ItemSoundSetId": "ISS_Blocks_Stone"
+}
