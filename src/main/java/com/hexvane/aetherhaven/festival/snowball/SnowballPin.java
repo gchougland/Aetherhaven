@@ -7,7 +7,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import org.joml.Vector3d;
 
@@ -19,7 +19,7 @@ final class SnowballPin {
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull SnowballSession.StartPad pad
     ) {
         NpcStandStill.maintainHold(
@@ -33,7 +33,7 @@ final class SnowballPin {
     static void start(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull SnowballSession.StartPad pad
     ) {
@@ -49,7 +49,7 @@ final class SnowballPin {
 
     static void unpin(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         NpcStandStill.release(ref, npc, commandBuffer);

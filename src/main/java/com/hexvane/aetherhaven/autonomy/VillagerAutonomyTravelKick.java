@@ -26,7 +26,7 @@ import com.hypixel.hytale.server.core.modules.time.TimeModule;
 import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -78,14 +78,14 @@ public final class VillagerAutonomyTravelKick {
                     Ref<EntityStore> ref = chunk.getReferenceTo(i);
                     TownVillagerBinding binding = chunk.getComponent(i, TownVillagerBinding.getComponentType());
                     VillagerNeeds needs = chunk.getComponent(i, VillagerNeeds.getComponentType());
-                    NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                     if (binding == null || needs == null || npc == null || npc.getRole() == null) {
                         return true;
                     }
                     if (TownVillagerBinding.isScheduleSuppressedKind(binding.getKind())) {
                         return true;
                     }
-                    if (VillagerAutonomySystem.skipsPoiAutonomy(binding, npc)) {
+                    if (VillagerAutonomySystem.skipsPoiAutonomy(binding, ref, npc)) {
                         return true;
                     }
                     long now = resolveNowMs(store);
@@ -224,9 +224,9 @@ public final class VillagerAutonomyTravelKick {
                     npc.setLeashPoint(new Vector3d(tx, leashY, tz));
                     autonomy.setNextDecisionEpochMs(now + 120_000L);
                     commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-                    commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                    commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                     NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_AUTONOMY_POI, null, commandBuffer);
-                    commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                    commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                     return true;
                 }
                 return false;

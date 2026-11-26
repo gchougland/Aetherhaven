@@ -27,7 +27,7 @@ import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -138,10 +138,10 @@ public final class FestivalLettuceSpawnService {
         store.putComponent(centerpiece, FestivalLettuceComponent.getComponentType(), lettuce);
         FestivalLettuceInteractSync.sync(centerpiece, lettuce, store);
 
-        NPCEntity npc = store.getComponent(centerpiece, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(centerpiece, NPCComponent.getComponentType());
         if (npc != null) {
             npc.setLeashPoint(new Vector3d(pos.x, pos.y, pos.z));
-            store.putComponent(centerpiece, NPCEntity.getComponentType(), npc);
+            store.putComponent(centerpiece, NPCComponent.getComponentType(), npc);
         }
         NpcSpawnOriginUtil.attach(store, centerpiece, "FESTIVAL_LETTUCE", "festival=new_life", world, pos);
         FestivalLettuceEffects.playFestivalStart(store, new Vector3d(pos));

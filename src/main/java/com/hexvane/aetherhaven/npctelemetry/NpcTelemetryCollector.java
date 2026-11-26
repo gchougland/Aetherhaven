@@ -34,7 +34,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.lang.reflect.Type;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -116,11 +116,11 @@ public final class NpcTelemetryCollector {
             entity.put("networkId", networkId.getId());
         }
 
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null) {
             Map<String, Object> npcMap = new LinkedHashMap<>();
             npcMap.put("roleName", npc.getRoleName());
-            npcMap.put("roleDebugFlags", npc.getRoleDebugFlags().toString());
+            npcMap.put("roleDebugFlags", store.getComponent(ref, com.hypixel.hytale.server.npc.role.support.DebugSupport.getComponentType()) != null ? npc.getRoleDebugFlags(ref, store).toString() : "[]");
             entity.put("npc", npcMap);
         } else {
             entity.put("npc", null);
@@ -708,7 +708,7 @@ public final class NpcTelemetryCollector {
             villagerKind = binding.getKind().trim();
         }
         String npcRoleName = null;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null && npc.getRoleName() != null && !npc.getRoleName().isBlank()) {
             npcRoleName = npc.getRoleName().trim();
         }

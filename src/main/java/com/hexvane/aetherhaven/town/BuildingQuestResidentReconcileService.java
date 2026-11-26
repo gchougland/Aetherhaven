@@ -20,7 +20,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -279,7 +279,7 @@ public final class BuildingQuestResidentReconcileService {
         if (npcRef == null || !npcRef.isValid() || !canRecoverNpc(store, town, npcRef)) {
             return;
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null) {
             return;
         }
@@ -367,7 +367,7 @@ public final class BuildingQuestResidentReconcileService {
             return true;
         }
         TownVillagerBinding b = store.getComponent(live, TownVillagerBinding.getComponentType());
-        NPCEntity npc = store.getComponent(live, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(live, NPCComponent.getComponentType());
         if (b == null || npc == null || !roleId.equalsIgnoreCase(npc.getRoleName())) {
             return false;
         }
@@ -472,7 +472,7 @@ public final class BuildingQuestResidentReconcileService {
         if (wanted.isEmpty()) {
             return 0;
         }
-        Query<EntityStore> q = Query.and(NPCEntity.getComponentType(), UUIDComponent.getComponentType());
+        Query<EntityStore> q = Query.and(NPCComponent.getComponentType(), UUIDComponent.getComponentType());
         List<Ref<EntityStore>> toRemove = new ArrayList<>();
         store.forEachChunk(
             q,
@@ -483,7 +483,7 @@ public final class BuildingQuestResidentReconcileService {
                     if (npcRef == null || !npcRef.isValid()) {
                         continue;
                     }
-                    NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                    NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                     if (npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                         continue;
                     }
@@ -519,7 +519,7 @@ public final class BuildingQuestResidentReconcileService {
                 if (ref == null || !ref.isValid()) {
                     continue;
                 }
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 if (npc != null && roleId.equalsIgnoreCase(npc.getRoleName())) {
                     return ref;
                 }
@@ -557,8 +557,8 @@ public final class BuildingQuestResidentReconcileService {
                 if (!kindMatch) {
                     return;
                 }
-                var npcType = NPCEntity.getComponentType();
-                NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+                var npcType = NPCComponent.getComponentType();
+                NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
                 if (npc == null || !roleId.equalsIgnoreCase(npc.getRoleName())) {
                     return;
                 }
@@ -596,8 +596,8 @@ public final class BuildingQuestResidentReconcileService {
                 if (b != null && !town.getTownId().equals(b.getTownId())) {
                     return;
                 }
-                var npcType = NPCEntity.getComponentType();
-                NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+                var npcType = NPCComponent.getComponentType();
+                NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
                 if (npc == null || !roleId.equalsIgnoreCase(npc.getRoleName())) {
                     return;
                 }
@@ -619,7 +619,7 @@ public final class BuildingQuestResidentReconcileService {
         @Nonnull String roleId
     ) {
         AtomicReference<Ref<EntityStore>> found = new AtomicReference<>();
-        Query<EntityStore> q = Query.and(NPCEntity.getComponentType(), UUIDComponent.getComponentType());
+        Query<EntityStore> q = Query.and(NPCComponent.getComponentType(), UUIDComponent.getComponentType());
         store.forEachChunk(
             q,
             (archetypeChunk, commandBuffer) -> {
@@ -631,7 +631,7 @@ public final class BuildingQuestResidentReconcileService {
                     if (found.get() != null) {
                         return;
                     }
-                    NPCEntity npc = archetypeChunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = archetypeChunk.getComponent(i, NPCComponent.getComponentType());
                     if (npc == null || npc.getRoleName() == null || !roleId.equalsIgnoreCase(npc.getRoleName().trim())) {
                         continue;
                     }

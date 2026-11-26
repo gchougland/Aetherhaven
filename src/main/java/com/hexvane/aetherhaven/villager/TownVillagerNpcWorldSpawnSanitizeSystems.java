@@ -21,7 +21,7 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.NPCPreTickSystem;
 import java.util.Set;
 import java.util.UUID;
@@ -84,7 +84,7 @@ public final class TownVillagerNpcWorldSpawnSanitizeSystems {
         if (reason != AddReason.LOAD) {
             return false;
         }
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         String roleId = npc != null && npc.getRoleName() != null ? npc.getRoleName().trim() : "";
         if (roleId.isEmpty() || !ResidentRegistryService.isGaiaRevivalEligible(binding.getKind(), roleId)) {
             return false;
@@ -105,7 +105,7 @@ public final class TownVillagerNpcWorldSpawnSanitizeSystems {
         private final Set<Dependency<EntityStore>> dependencies =
             Set.of(new SystemDependency<>(Order.BEFORE, NPCPreTickSystem.class));
         @Nonnull
-        private final Query<EntityStore> query = Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType());
+        private final Query<EntityStore> query = Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType());
 
         @Nonnull
         @Override
@@ -132,7 +132,7 @@ public final class TownVillagerNpcWorldSpawnSanitizeSystems {
             if (removeIfStaleUuidAfterRespawn(ref, reason, store, commandBuffer)) {
                 return;
             }
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc == null) {
                 return;
             }
@@ -156,7 +156,7 @@ public final class TownVillagerNpcWorldSpawnSanitizeSystems {
         private final Set<Dependency<EntityStore>> dependencies =
             Set.of(new SystemDependency<>(Order.BEFORE, NPCPreTickSystem.class));
         @Nonnull
-        private final Query<EntityStore> query = Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType());
+        private final Query<EntityStore> query = Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType());
 
         @Nonnull
         @Override
@@ -187,7 +187,7 @@ public final class TownVillagerNpcWorldSpawnSanitizeSystems {
             if (removeIfStaleUuidAfterRespawn(ref, null, store, commandBuffer)) {
                 return;
             }
-            NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+            NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
             if (npc == null) {
                 return;
             }

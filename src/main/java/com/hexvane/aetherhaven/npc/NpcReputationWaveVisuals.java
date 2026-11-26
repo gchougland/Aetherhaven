@@ -12,7 +12,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import org.joml.Vector3d;
 
@@ -35,7 +35,7 @@ public final class NpcReputationWaveVisuals {
         }
         waveState.setWaveTarget(playerPos);
         faceToward(npcRef, playerPos, store, commandBuffer);
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc != null) {
             NpcAnimationPlayback.play(npcRef, npc, AnimationSlot.Status, WAVE_ANIMATION_ID, commandBuffer);
         } else {
@@ -64,7 +64,7 @@ public final class NpcReputationWaveVisuals {
             return;
         }
         waveState.clearWaveTarget();
-        NPCEntity npc = commandBuffer.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = commandBuffer.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc != null) {
             NpcAnimationPlayback.play(npcRef, npc, AnimationSlot.Status, null, commandBuffer);
         } else {

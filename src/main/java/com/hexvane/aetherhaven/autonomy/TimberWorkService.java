@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 import java.util.function.Predicate;
 import org.joml.Vector3d;
@@ -44,7 +44,7 @@ public final class TimberWorkService {
             &&TownTerritoryClaims.contains(town,ChunkUtil.chunkCoordinate(p.x()),ChunkUtil.chunkCoordinate(p.z()));
     }
     public static boolean tick(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
-            NPCEntity npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
+            NPCComponent npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
             TownRecord town,TownManager manager,AetherhavenPlugin plugin) {
         var plot=town==null||binding.getJobPlotId()==null?null:town.findPlotById(binding.getJobPlotId());
         if(!TownVillagerBinding.KIND_LOGGER.equals(binding.getKind())||plot==null||plot.getState()!=PlotInstanceState.COMPLETE
@@ -104,7 +104,7 @@ public final class TimberWorkService {
             WorkTravelRecovery.keepMoving(ref,store,buffer,npc,position,visit.approach,now);
             npc.setLeashPoint(new Vector3d(visit.approach));VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
             VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,visit.approach,null);
-            buffer.putComponent(ref,NPCEntity.getComponentType(),npc);return true;
+            buffer.putComponent(ref,NPCComponent.getComponentType(),npc);return true;
         }
         NpcStandStill.hold(ref,store,npc,visit.approach,buffer);
         PoiAutonomyVisuals.applyBodyYaw(ref,store,buffer,(float)(Math.atan2(visit.target.x()+.5-position.x,visit.target.z()+.5-position.z)+Math.PI));
@@ -318,10 +318,10 @@ public final class TimberWorkService {
         return dx*dx+dz*dz<=2.5*2.5&&Math.abs(target.y()-position.y)<=1.5;
     }
     private static WarehouseBatch.Point point(Position p){return new WarehouseBatch.Point(p.x(),p.y(),p.z());}
-    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCEntity npc,CommandBuffer<EntityStore> buffer) {
+    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCComponent npc,CommandBuffer<EntityStore> buffer) {
         var visit=VISITS.get(ref);if(visit!=null){stop(ref,store,npc,buffer,visit);visit.lastTick=0;}
     }
-    private static void stop(Ref<EntityStore> ref,Store<EntityStore> store,NPCEntity npc,CommandBuffer<EntityStore> buffer,Visit v) {
+    private static void stop(Ref<EntityStore> ref,Store<EntityStore> store,NPCComponent npc,CommandBuffer<EntityStore> buffer,Visit v) {
         if(v.active)NpcStandStill.release(ref,npc,buffer);
         if(v.working) {
             buffer.run(st->{if(ref.isValid()){VillagerLifeProps.clear(ref,st);AnimationUtils.stopAnimation(ref,AnimationSlot.Action,st);}});

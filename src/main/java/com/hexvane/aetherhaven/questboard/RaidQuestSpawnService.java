@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.NotificationUtil;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -247,7 +247,7 @@ public final class RaidQuestSpawnService {
             }
             return null;
         }
-        NPCEntity spawnedNpc = store.getComponent(mobRef, NPCEntity.getComponentType());
+        NPCComponent spawnedNpc = store.getComponent(mobRef, NPCComponent.getComponentType());
         if (spawnedNpc != null) {
             RaidQuestMarchDebugLog.logSpawn(
                 AetherhavenPlugin.get(),
@@ -258,6 +258,7 @@ public final class RaidQuestSpawnService {
                 spawnPos,
                 marchTarget,
                 spawnedNpc.getLeashPoint(),
+                mobRef,
                 spawnedNpc
             );
         }
@@ -297,7 +298,7 @@ public final class RaidQuestSpawnService {
     }
 
     private static void configureRaidMobMarch(
-        @Nonnull NPCEntity npcEntity,
+        @Nonnull NPCComponent npcEntity,
         @Nonnull Ref<EntityStore> mobRef,
         @Nonnull Vector3d spawnPos,
         @Nonnull Vector3d charterTarget,
@@ -312,7 +313,7 @@ public final class RaidQuestSpawnService {
         npcEntity.setLeashPoint(firstWaypoint);
         RaidQuestMarchUtil.applyMarchState(mobRef, npcEntity, store);
         RaidQuestMarchUtil.applyFlyingCruiseAltitude(npcEntity);
-        store.putComponent(mobRef, NPCEntity.getComponentType(), npcEntity);
+        store.putComponent(mobRef, NPCComponent.getComponentType(), npcEntity);
     }
 
     static void removeEntityByUuidString(@Nonnull Store<EntityStore> store, @Nullable String uuidStr) {

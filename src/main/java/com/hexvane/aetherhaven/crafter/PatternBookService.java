@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.entity.entities.BlockEntity;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -68,7 +68,7 @@ public final class PatternBookService {
      * Called for every town villager each tick. Only the resident Crafter on his work shift builds
      * commissions, and only while his part of the world is loaded. He keeps his normal routine meanwhile.
      */
-    public static void tick(float dt, Ref<EntityStore> ref, Store<EntityStore> store, NPCEntity npc,
+    public static void tick(float dt, Ref<EntityStore> ref, Store<EntityStore> store, NPCComponent npc,
             TownVillagerBinding binding, TownRecord town, TownManager manager, AetherhavenPlugin plugin) {
         if (town == null || !KIND.equals(binding.getKind())) return;
         var book = town.peekPatternBook();

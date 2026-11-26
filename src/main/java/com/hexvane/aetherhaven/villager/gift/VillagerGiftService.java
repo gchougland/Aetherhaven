@@ -32,7 +32,7 @@ import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.util.NotificationUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.google.gson.JsonObject;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -184,7 +184,7 @@ public final class VillagerGiftService {
         if (player == null) {
             return GiftApplyResult.fail(GiftEligibility.Reason.NO_PLAYER);
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
             return GiftApplyResult.fail(GiftEligibility.Reason.NO_CONTEXT);
         }

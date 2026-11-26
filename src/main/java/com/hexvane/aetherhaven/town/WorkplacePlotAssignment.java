@@ -23,7 +23,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nonnull;
@@ -124,7 +124,7 @@ public final class WorkplacePlotAssignment {
             return clearBlock;
         }
 
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         String roleId = npc != null && npc.getRoleName() != null ? npc.getRoleName().trim() : null;
         UUIDComponent uuidComp = store.getComponent(npcRef, UUIDComponent.getComponentType());
         store.putComponent(
@@ -273,7 +273,7 @@ public final class WorkplacePlotAssignment {
         if (npcRef == null || !npcRef.isValid()) {
             return "Villager not found.";
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
             return "Invalid villager.";
         }

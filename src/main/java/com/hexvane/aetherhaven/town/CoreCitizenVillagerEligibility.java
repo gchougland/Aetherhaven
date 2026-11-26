@@ -7,7 +7,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -108,7 +108,7 @@ public final class CoreCitizenVillagerEligibility {
         Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(villagerEntityUuid);
         if (ref != null && ref.isValid()) {
             TownVillagerBinding b = store.getComponent(ref, TownVillagerBinding.getComponentType());
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (b != null && npc != null && npc.getRoleName() != null && !npc.getRoleName().isBlank()) {
                 if (town.getTownId().equals(b.getTownId())) {
                     return new CitizenProfile(npc.getRoleName().trim(), b.getKind());

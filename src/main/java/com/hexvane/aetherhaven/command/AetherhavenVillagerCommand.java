@@ -33,7 +33,7 @@ import com.hypixel.hytale.server.core.permissions.provider.HytalePermissionsProv
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -65,7 +65,7 @@ public final class AetherhavenVillagerCommand extends AbstractCommandCollection 
         if (npcRef == null || !npcRef.isValid()) {
             return "(entity not loaded)";
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         return npc != null && npc.getRoleName() != null ? npc.getRoleName() : "?";
     }
 
@@ -219,7 +219,7 @@ public final class AetherhavenVillagerCommand extends AbstractCommandCollection 
                 return;
             }
             Vector3d p = npcTc.getPosition();
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             String role = npc != null && npc.getRoleName() != null ? npc.getRoleName() : "?";
             playerRef.sendMessage(
                 Message.translation("aetherhaven_quests_portals.aetherhaven.villager.locatePosition")

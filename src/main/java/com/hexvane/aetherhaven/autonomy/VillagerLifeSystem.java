@@ -30,7 +30,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.NPCPlugin;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -57,7 +57,7 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
     @Override
     public Query<EntityStore> getQuery() {
         return Query.and(TownVillagerBinding.getComponentType(), VillagerNeeds.getComponentType(),
-            NPCEntity.getComponentType(), UUIDComponent.getComponentType(), TransformComponent.getComponentType());
+            NPCComponent.getComponentType(), UUIDComponent.getComponentType(), TransformComponent.getComponentType());
     }
 
     @Override
@@ -89,9 +89,9 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
         var activity = store.getComponent(ref, VillagerAutonomyState.getComponentType());
         if (activity != null && activity.getPhase() == VillagerAutonomyState.PHASE_USE && activity.getTargetPoiUuid() != null) {
             var poi = AetherhavenWorldRegistries.getOrCreatePoiRegistry(store.getExternalData().getWorld(), plugin).get(activity.getTargetPoiUuid());
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (poi != null && PoiScoring.isEatPoi(poi) && now >= life.nextEatingSoundMs
-                && npc != null && !NpcFaceVisuals.isInInteractionDialogue(npc)) {
+                && npc != null && !NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
                 VillagerLifeVisuals.eatingSound(ref, store);
                 life.nextEatingSoundMs = now + 3200;
             }
@@ -105,8 +105,8 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
             if (now < life.emoteUntilMs) return;
             life.mealDeparture = false;
             releaseEmote(ref, life, store);
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
-            if (npc != null && !NpcFaceVisuals.isInInteractionDialogue(npc)) NpcStandStill.release(ref, npc, store);
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
+            if (npc != null && !NpcFaceVisuals.isInInteractionDialogue(ref, npc)) NpcStandStill.release(ref, npc, store);
             return;
         }
         if (!available(ref, store, false)) {
@@ -268,11 +268,11 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
             direction.y = 0;
             if (direction.lengthSquared() < .01) direction.set(1, 0, 0);
             Vector3d destination = new Vector3d(pb).add(direction.normalize().mul(2));
-            NPCEntity npc = store.getComponent(a, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(a, NPCComponent.getComponentType());
             npc.setLeashPoint(destination);
             if (!NpcSupportUtil.stateName(store, a).startsWith(AetherhavenConstants.NPC_STATE_AUTONOMY_POI))
                 NpcSupportUtil.setState(a, AetherhavenConstants.NPC_STATE_AUTONOMY_POI, null, store);
-            store.putComponent(a, NPCEntity.getComponentType(), npc);
+            store.putComponent(a, NPCComponent.getComponentType(), npc);
             VillagerDoorUtil.tryOpenDoorsTowardLeash(store.getExternalData().getWorld(), pa, destination, null);
             return;
         }
@@ -344,13 +344,13 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
         var work=store.getComponent(ref,com.hexvane.aetherhaven.workplace.ApprenticeWorkState.getComponentType());
         if(work!=null&&(work.active||work.excavationSite!=null))return false;
         if (store.getComponent(ref, VillagerSeatExit.getComponentType()) != null) return false;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         TownVillagerBinding binding = store.getComponent(ref, TownVillagerBinding.getComponentType());
         if (npc == null || binding == null || binding.getTownId() == null || npc.getRole() == null
-            || VillagerAutonomySystem.skipsPoiAutonomy(binding, npc)
+            || VillagerAutonomySystem.skipsPoiAutonomy(binding, ref, npc)
             || TownVillagerBinding.isRescueKind(binding.getKind())
-            || NpcFaceVisuals.isInInteractionDialogue(npc)
-            || !NpcStandStill.supportsStandStillState(npc)) return false;
+            || NpcFaceVisuals.isInInteractionDialogue(ref, npc)
+            || !NpcStandStill.supportsStandStillState(ref, npc)) return false;
         String state = NpcSupportUtil.stateName(store, ref);
         if (!(state.equals("Idle") || state.startsWith("Idle.") || state.startsWith(AetherhavenConstants.NPC_STATE_AUTONOMY_POI)
             || state.startsWith(AetherhavenConstants.NPC_STATE_STAND_STILL))) return false;
@@ -375,8 +375,8 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
 
     private boolean hasPriorityActivity(Ref<EntityStore> ref, Store<EntityStore> store) {
         if (store.getComponent(ref, com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent.getComponentType()) != null) return true;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
-        if (npc == null || NpcFaceVisuals.isInInteractionDialogue(npc)) return true;
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
+        if (npc == null || NpcFaceVisuals.isInInteractionDialogue(ref, npc)) return true;
         TownVillagerBinding binding = store.getComponent(ref, TownVillagerBinding.getComponentType());
         if (binding == null || binding.getTownId() == null) return true;
         UUIDComponent id = store.getComponent(ref, UUIDComponent.getComponentType());
@@ -491,9 +491,9 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
 
     private static void hold(Ref<EntityStore> ref, Store<EntityStore> store) {
         if (mounted(ref, store)) return;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         // External villager roles opt in by declaring the cooperative hold state.
-        if (npc == null || !NpcStandStill.supportsStandStillState(npc)) return;
+        if (npc == null || !NpcStandStill.supportsStandStillState(ref, npc)) return;
         Vector3d pos = store.getComponent(ref, TransformComponent.getComponentType()).getPosition();
         npc.setLeashPoint(new Vector3d(pos));
         NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_STAND_STILL, null, store);
@@ -505,7 +505,7 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
         }
         npc.playAnimation(ref, AnimationSlot.Action, null, store);
         npc.playAnimation(ref, AnimationSlot.Movement, null, store);
-        store.putComponent(ref, NPCEntity.getComponentType(), npc);
+        store.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private static void face(Ref<EntityStore> ref, Vector3d target, Store<EntityStore> store) {
@@ -533,7 +533,7 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
     private void releaseEmote(Ref<EntityStore> ref, VillagerLifeState life, Store<EntityStore> store) {
         life.emoteUntilMs = 0;
         VillagerLifeProps.clear(ref, store);
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         // Keep the quiet stance until autonomy selects travel. Going through Idle
         // starts a one-tick wander/leg animation between consecutive activities.
         if (npc != null && !hasPriorityActivity(ref, store))
@@ -550,7 +550,7 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
             life.conversationItemId = null;
             life.socialCooldownMs = life.nextSearchMs = now + (session.talkingSinceMs == 0 ? 5000 : VillagerLifePolicy.COOLDOWN_MS);
             life.nextEmoteMs = now + 10_000;
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             // A follow command, festival or player interaction may now own StandStill.
             // Do not release their hold while cleaning up our old conversation.
             if (npc != null && !hasPriorityActivity(ref, store)) {

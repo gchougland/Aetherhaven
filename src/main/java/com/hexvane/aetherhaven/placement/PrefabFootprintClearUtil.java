@@ -32,7 +32,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.FromPrefab;
 import com.hypixel.hytale.server.core.modules.entity.component.Invulnerable;
 import com.hypixel.hytale.server.core.modules.entity.component.PropComponent;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.block.components.ItemContainerBlock;
 import com.hypixel.hytale.server.core.universe.world.SetBlockSettings;
@@ -160,7 +160,7 @@ public final class PrefabFootprintClearUtil {
     /** Reads what {@link #belongsToBuilding(boolean, boolean, boolean, boolean, boolean, boolean, boolean)} needs. */
     private static boolean belongsToBuilding(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref) {
         var archetype = store.getArchetype(ref);
-        boolean npc = archetype.contains(NPCEntity.getComponentType());
+        boolean npc = archetype.contains(NPCComponent.getComponentType());
         return belongsToBuilding(
             npc,
             npc && OwnCreatures.isOwnNpc(ref, store),

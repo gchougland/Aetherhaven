@@ -21,7 +21,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -202,7 +202,7 @@ public final class DialogueResolver {
                             .getOrCreatePlayerProgress(pu.getUuid());
                     String role = worldBinding.getNpcRoleId();
                     if (role.isEmpty()) {
-                        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                         role = npc != null && npc.getRoleName() != null ? npc.getRoleName().trim() : "";
                     }
                     String qEntry = WorldQuestDialogueEntry.resolveOfferEntryNodeId(
@@ -250,7 +250,7 @@ public final class DialogueResolver {
                     }
                 }
                 if ("root".equals(entry)) {
-                    NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                    NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                     String npcRole = npc != null && npc.getRoleName() != null ? npc.getRoleName().trim() : "";
                     String qEntryEntity = QuestDialogueEntry.resolveOfferEntryNodeIdForEntity(
                         plugin.getQuestCatalog(),

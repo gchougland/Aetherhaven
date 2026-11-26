@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 
 /** Guild visitors become ordinary citizens; guard assignment is a separate profile choice. */
@@ -80,7 +80,7 @@ public final class GuildResidentInvitation {
         store.putComponent(ref,TownsfolkCharacterBinding.getComponentType(),new TownsfolkCharacterBinding(identity.getCharacterId(),identity.getActivePersonalityId(),
             TownsfolkAssignmentKinds.TOURIST,identity.getModelAssetId(),identity.getPersonalityIds()));
         GuardHireCleanup.prepareForGuardDuty(ref,store);
-        var npc=store.getComponent(ref,NPCEntity.getComponentType());if(npc!=null)NpcStandStill.release(ref,npc,store);
+        var npc=store.getComponent(ref,NPCComponent.getComponentType());if(npc!=null)NpcStandStill.release(ref,npc,store);
         store.putComponent(ref,TouristAutonomyState.getComponentType(),TouristAutonomyState.fresh(System.currentTimeMillis()));
         ResidentRegistryService.upsertFromBinding(town,manager,ref,store);
         manager.updateTown(town);

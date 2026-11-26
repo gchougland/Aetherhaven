@@ -17,7 +17,6 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.math.util.ChunkUtil;
 import org.joml.Vector3i;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.player.ChunkTracker;
 import com.hypixel.hytale.server.core.modules.time.TimeModule;
@@ -27,7 +26,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.universe.world.storage.component.ChunkUnloadingSystem;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.Set;
 import javax.annotation.Nonnull;
@@ -80,7 +79,7 @@ public final class VillagerBlockMountSafetySystem extends EntityTickingSystem<En
         World world = store.getExternalData().getWorld();
         ObjectArrayList<ChunkTracker> trackers = collectChunkTrackers(world);
 
-        if (mounted.getControllerType() != MountController.BlockMount) {
+        if (!mounted.isBlockMount()) {
             TransformComponent tc = archetypeChunk.getComponent(index, TransformComponent.getComponentType());
             if (tc == null) {
                 commandBuffer.tryRemoveComponent(ref, MountedComponent.getComponentType());
@@ -88,7 +87,7 @@ public final class VillagerBlockMountSafetySystem extends EntityTickingSystem<En
             }
             long entityChunk = entityChunkIndex(tc);
             ChunkTracker.ChunkVisibility entityVis =
-                ChunkUnloadingSystem.getChunkVisibility(world.getChunkStore(), trackers, entityChunk);
+                ChunkUnloadingSystem.getChunkVisibility(trackers, entityChunk);
             if (shouldDismountForChunkUnload(trackers, entityVis, ChunkTracker.ChunkVisibility.HOT)) {
                 dismountForUnload(ref, archetypeChunk, index, store, commandBuffer, world, plugin);
             }
@@ -108,7 +107,7 @@ public final class VillagerBlockMountSafetySystem extends EntityTickingSystem<En
         }
         long entityChunk = entityChunkIndex(tc);
         ChunkTracker.ChunkVisibility entityVis =
-            ChunkUnloadingSystem.getChunkVisibility(world.getChunkStore(), trackers, entityChunk);
+            ChunkUnloadingSystem.getChunkVisibility(trackers, entityChunk);
 
         ChunkTracker.ChunkVisibility seatVis = ChunkTracker.ChunkVisibility.HOT;
         Store<ChunkStore> cs = blockRef.getStore();
@@ -116,7 +115,7 @@ public final class VillagerBlockMountSafetySystem extends EntityTickingSystem<En
         if (seat != null) {
             Vector3i bp = seat.getBlockPos();
             long seatChunk = ChunkUtil.indexChunkFromBlock(bp.x(), bp.z());
-            seatVis = ChunkUnloadingSystem.getChunkVisibility(world.getChunkStore(), trackers, seatChunk);
+            seatVis = ChunkUnloadingSystem.getChunkVisibility(trackers, seatChunk);
         }
 
         if (shouldDismountForChunkUnload(trackers, entityVis, seatVis)) {
@@ -168,7 +167,7 @@ public final class VillagerBlockMountSafetySystem extends EntityTickingSystem<En
     ) {
         TownVillagerBinding binding = archetypeChunk.getComponent(index, TownVillagerBinding.getComponentType());
         if (binding != null) {
-            NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+            NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
             VillagerAutonomyState autonomy = archetypeChunk.getComponent(index, VillagerAutonomyState.getComponentType());
             VillagerNeeds needs = archetypeChunk.getComponent(index, VillagerNeeds.getComponentType());
             PoiRegistry reg = AetherhavenWorldRegistries.getOrCreatePoiRegistry(world, plugin);

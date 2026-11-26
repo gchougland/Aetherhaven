@@ -153,7 +153,7 @@ public final class CoreMasteryPage extends AetherhavenInteractiveCustomUIPage<Co
             .filter(r -> residentId == null || residentId.equals(r.getLastEntityUuid())).findFirst().orElse(null);
         if (resident == null && !(live && liveVisitor(town, store))) { close(); return; }
         if (resident != null) residentId = resident.getLastEntityUuid();
-        var visiting = resident == null ? store.getComponent(npcRef, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType()) : null;
+        var visiting = resident == null ? store.getComponent(npcRef, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType()) : null;
         String role = resident != null ? resident.getNpcRoleId() : visiting == null ? "" : visiting.getRoleName();
         ResidentNeedsUi.render(c, store, town, residentId, TownResidentEligibility.usesVillagerNeeds(kind, role, plugin));
         var savedIdentity=resident==null?null:resident.getTownsfolkIdentity();

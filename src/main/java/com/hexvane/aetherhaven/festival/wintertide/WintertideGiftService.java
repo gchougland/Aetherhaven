@@ -34,7 +34,7 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hexvane.aetherhaven.command.TownVillagerTargetResolver;
 import com.hexvane.aetherhaven.town.TownOnlinePresence;
 import java.util.ArrayList;
@@ -153,7 +153,7 @@ public final class WintertideGiftService {
         if (ItemStack.isEmpty(inHand)) {
             return;
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
             return;
         }
@@ -407,7 +407,7 @@ public final class WintertideGiftService {
         VillagerDefinition def = null;
         String kind = incoming.getVillagerKind();
         if (plugin != null && npcRef != null && npcRef.isValid()) {
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             if (npc != null && npc.getRoleName() != null) {
                 def = plugin.getVillagerDefinitionCatalog().byNpcRoleId(npc.getRoleName().trim());
             }
@@ -621,13 +621,13 @@ public final class WintertideGiftService {
             Query.and(
                 TownVillagerBinding.getComponentType(),
                 UUIDComponent.getComponentType(),
-                NPCEntity.getComponentType()
+                NPCComponent.getComponentType()
             ),
             (chunk, commandBuffer) -> {
                 for (int i = 0; i < chunk.size(); i++) {
                     TownVillagerBinding binding = chunk.getComponent(i, TownVillagerBinding.getComponentType());
                     UUIDComponent uc = chunk.getComponent(i, UUIDComponent.getComponentType());
-                    NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                     if (binding == null || uc == null || npc == null) {
                         continue;
                     }

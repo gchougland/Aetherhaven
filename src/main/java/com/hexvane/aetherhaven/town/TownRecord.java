@@ -338,7 +338,7 @@ public final class TownRecord {
     }
 
     /**
-     * Key: {@code NPCEntity} role name (e.g. {@code Aetherhaven_Merchant}). Town-wide gift history; use
+     * Key: {@code NPCComponent} role name (e.g. {@code Aetherhaven_Merchant}). Town-wide gift history; use
      * {@link VillagerGiftLogEntry#getGiverPlayerUuid()} to show the viewing player's entries.
      */
     @Nullable
@@ -1123,7 +1123,7 @@ public final class TownRecord {
         return villagerGiftLogByRoleId;
     }
 
-    /** @param npcRoleId {@link com.hypixel.hytale.server.npc.entities.NPCEntity#getRoleName} */
+    /** @param npcRoleId {@link com.hypixel.hytale.server.npc.components.NPCComponent#getRoleName} */
     public void appendVillagerGiftLog(@Nonnull String npcRoleId, @Nonnull VillagerGiftLogEntry entry) {
         migrateVillagerGiftLogIfNeeded();
         String k = npcRoleId.trim();

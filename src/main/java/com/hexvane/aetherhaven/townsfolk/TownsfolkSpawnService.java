@@ -27,7 +27,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.PersistentDisplay
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.asset.builder.Builder;
 import java.util.ArrayList;
@@ -396,7 +396,7 @@ public final class TownsfolkSpawnService {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<Ref<EntityStore>> refs = new ArrayList<>();
         store.forEachChunk(
-            Query.and(TownsfolkCharacterBinding.getComponentType(), NPCEntity.getComponentType()),
+            Query.and(TownsfolkCharacterBinding.getComponentType(), NPCComponent.getComponentType()),
             (archetypeChunk, commandBuffer) -> {
                 for (int i = 0; i < archetypeChunk.size(); i++) {
                     Ref<EntityStore> ref = archetypeChunk.getReferenceTo(i);
@@ -442,12 +442,12 @@ public final class TownsfolkSpawnService {
         @Nullable Float modelScale
     ) {
         if (modelScale != null) {
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc != null) {
                 npc.setInitialModelScale(modelScale);
             }
         }
-        if (!NPCEntity.setAppearance(ref, modelAssetId, store)) {
+        if (!NPCComponent.setAppearance(ref, modelAssetId, store)) {
             return;
         }
         var world = store.getExternalData().getWorld();

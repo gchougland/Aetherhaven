@@ -23,7 +23,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -85,7 +85,7 @@ public final class BuriedVillagerRescueSystem extends EntityTickingSystem<Entity
     @Override
     public Query<EntityStore> getQuery() {
         // This mod's villagers, townsfolk and guards only. Nothing else in the world matches.
-        return Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType(), TransformComponent.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType(), TransformComponent.getComponentType());
     }
 
     /**

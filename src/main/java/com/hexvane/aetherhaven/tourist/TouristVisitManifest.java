@@ -7,7 +7,7 @@ import com.hexvane.aetherhaven.town.TownResidentDisplay;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -87,7 +87,7 @@ public final class TouristVisitManifest {
         if (entityUuid != null) {
             Ref<EntityStore> entityRef = store.getExternalData().getRefFromUUID(entityUuid);
             if (entityRef != null && entityRef.isValid()) {
-                NPCEntity npc = store.getComponent(entityRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(entityRef, NPCComponent.getComponentType());
                 String roleId =
                     npc != null && npc.getRoleName() != null && !npc.getRoleName().isBlank()
                         ? npc.getRoleName()

@@ -75,7 +75,7 @@ public final class MuseumRoomTask {
             return;
         }
         started = true;
-        HytaleServer.SCHEDULED_EXECUTOR.scheduleWithFixedDelay(MuseumRoomTask::pass, PERIOD_SECONDS, PERIOD_SECONDS, TimeUnit.SECONDS);
+        com.hexvane.aetherhaven.ModScheduler.scheduleWithFixedDelay(MuseumRoomTask::pass, PERIOD_SECONDS, PERIOD_SECONDS, TimeUnit.SECONDS);
     }
 
     /** The shared scheduler's thread. Looks only; every listener call goes to its interior's own thread. */

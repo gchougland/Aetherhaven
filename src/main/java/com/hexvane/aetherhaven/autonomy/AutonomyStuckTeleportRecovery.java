@@ -24,7 +24,7 @@ import com.hexvane.aetherhaven.villager.AetherhavenNpcTeleport;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
@@ -253,7 +253,7 @@ public final class AutonomyStuckTeleportRecovery {
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull Store<EntityStore> store,
         @Nonnull Vector3d target,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         Vector3d feet = VillagerBlockUtil.snapNpcFeetToStand(store.getExternalData().getWorld(), target);
         Rotation3f rotation = resolveBodyRotation(store, ref);
@@ -261,7 +261,7 @@ public final class AutonomyStuckTeleportRecovery {
     }
 
     public static void applyPostTeleportTravel(
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         @Nonnull Vector3d target,
         boolean portalReturn
@@ -274,7 +274,7 @@ public final class AutonomyStuckTeleportRecovery {
     }
 
     public static void applyPostTeleportTravel(
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerAutonomyState autonomy,
         @Nonnull Vector3d target
     ) {

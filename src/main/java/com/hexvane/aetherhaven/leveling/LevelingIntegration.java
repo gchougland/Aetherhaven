@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.plugin.PluginManager;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -184,7 +184,7 @@ public final class LevelingIntegration {
                     com.hexvane.aetherhaven.plugin.AetherhavenPluginIds.QUESTS)) {
                     bound = Query.or(bound, RaidQuestMobBinding.getComponentType());
                 }
-                store.forEachChunk(Query.and(NPCEntity.getComponentType(), bound), (chunk, buffer) -> {
+                store.forEachChunk(Query.and(NPCComponent.getComponentType(), bound), (chunk, buffer) -> {
                     for (int i = 0; i < chunk.size(); i++) refs.add(chunk.getReferenceTo(i));
                 });
                 for (var ref : refs) {

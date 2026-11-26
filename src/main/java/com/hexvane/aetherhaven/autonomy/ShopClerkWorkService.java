@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hexvane.aetherhaven.economy.TownEconomyPresence;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 
 /** A clerk walks to an existing sales counter. No new workplace or forced chunk loading. */
@@ -50,7 +50,7 @@ public final class ShopClerkWorkService {
         return TownsfolkMastery.completed(town.getTownsfolkProgress().get(plot.getShopClerkId()),TownsfolkMastery.Work.SHOP_SALE,true);
     }
     public static boolean tick(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
-            NPCEntity npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
+            NPCComponent npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
             TownRecord town,AetherhavenPlugin plugin) {
         var state=store.getComponent(ref,ShopClerkState.getComponentType());
         long now=System.currentTimeMillis();if(state!=null&&now<state.nextCheck)return state.active;
@@ -116,7 +116,7 @@ public final class ShopClerkWorkService {
         var destination=state.entrance==null?state.approach:state.entrance;
         WorkTravelRecovery.keepMoving(ref,store,buffer,npc,pos,destination,now);
         npc.setLeashPoint(new org.joml.Vector3d(destination));VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
-        VillagerDoorUtil.tryOpenDoorsTowardLeash(world,pos,state.approach,null);buffer.putComponent(ref,NPCEntity.getComponentType(),npc);return true;
+        VillagerDoorUtil.tryOpenDoorsTowardLeash(world,pos,state.approach,null);buffer.putComponent(ref,NPCComponent.getComponentType(),npc);return true;
     }
     /** A doorway approach prevents native target projection from choosing the terrain under a raised shop. */
     private static org.joml.Vector3d entrance(World world,PlotInstance plot,org.joml.Vector3d from,org.joml.Vector3d target) {
@@ -213,7 +213,7 @@ public final class ShopClerkWorkService {
         // Retry authored positions as well, rather than abandoning them forever after an obstruction.
         return options.isEmpty()?null:options.get(Math.floorMod(attempt,options.size()));
     }
-    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCEntity npc,CommandBuffer<EntityStore> buffer) {
+    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCComponent npc,CommandBuffer<EntityStore> buffer) {
         var state=store.getComponent(ref,ShopClerkState.getComponentType());if(state==null||!state.active)return;
         attendance(store.getExternalData().getWorld()).remove(state.plot,ref);
         NpcStandStill.release(ref,npc,buffer);state.active=false;state.attending=false;

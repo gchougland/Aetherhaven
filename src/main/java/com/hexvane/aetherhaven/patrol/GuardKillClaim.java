@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.*;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 /** Eligibility is captured at the kill, not later when a delayed corpse drops its items. */
 public final class GuardKillClaim implements Component<EntityStore> {
@@ -20,7 +20,7 @@ public final class GuardKillClaim implements Component<EntityStore> {
     public static void register(ComponentRegistryProxy<EntityStore> registry){type=registry.registerComponent(GuardKillClaim.class,"AetherhavenGuardKillClaim",CODEC);registry.registerSystem(new Deaths());}
     @Override public GuardKillClaim clone(){var c=new GuardKillClaim();c.owner=owner;return c;}
     static final class Deaths extends DeathSystems.OnDeathSystem {
-        @Override public Query<EntityStore> getQuery(){return NPCEntity.getComponentType();}
+        @Override public Query<EntityStore> getQuery(){return NPCComponent.getComponentType();}
         @Override public void onComponentAdded(Ref<EntityStore> victim,DeathComponent death,Store<EntityStore> store,CommandBuffer<EntityStore> buffer){
             var info=death.getDeathInfo();if(info==null||!(info.getSource() instanceof Damage.EntitySource source))return;
             var killer=source.getRef();if(killer==null||!killer.isValid())return;

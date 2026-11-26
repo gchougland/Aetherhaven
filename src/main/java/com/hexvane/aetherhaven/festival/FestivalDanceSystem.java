@@ -35,7 +35,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.SteeringSystem;
 import java.util.ArrayList;
 import java.util.List;
@@ -93,7 +93,7 @@ public final class FestivalDanceSystem extends EntityTickingSystem<EntityStore> 
     public Query<EntityStore> getQuery() {
         return Query.and(
             TownVillagerBinding.getComponentType(),
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             UUIDComponent.getComponentType(),
             TransformComponent.getComponentType()
         );
@@ -108,7 +108,7 @@ public final class FestivalDanceSystem extends EntityTickingSystem<EntityStore> 
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         UUIDComponent uuidComp = chunk.getComponent(index, UUIDComponent.getComponentType());
         TransformComponent tc = chunk.getComponent(index, TransformComponent.getComponentType());
         TownVillagerBinding binding = chunk.getComponent(index, TownVillagerBinding.getComponentType());
@@ -143,7 +143,7 @@ public final class FestivalDanceSystem extends EntityTickingSystem<EntityStore> 
                 festivalActive
                     && !returningHome
                     && active.untilMs() > nowMs
-                    && !NpcFaceVisuals.isInInteractionDialogue(npc);
+                    && !NpcFaceVisuals.isInInteractionDialogue(ref, npc);
             if (keepHold) {
                 holdDance(ref, store, commandBuffer, npc, active.emote(), nowMs);
                 return;
@@ -157,7 +157,7 @@ public final class FestivalDanceSystem extends EntityTickingSystem<EntityStore> 
         if (returningHome) {
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
         if (store.getComponent(ref, MountedComponent.getComponentType()) != null) {
@@ -235,7 +235,7 @@ public final class FestivalDanceSystem extends EntityTickingSystem<EntityStore> 
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull UUID entityUuid,
         @Nonnull String emote,
         long nowMs
@@ -248,7 +248,7 @@ public final class FestivalDanceSystem extends EntityTickingSystem<EntityStore> 
         }
         holdAutonomyStill(ref, store, commandBuffer, nowMs + DANCE_HOLD_MS);
         NpcAnimationPlayback.play(ref, npc, AnimationSlot.Emote, emote, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         ACTIVE_DANCE.put(entityUuid, new DanceHold(emote, nowMs + DANCE_HOLD_MS));
         COOLDOWN_UNTIL_MS.put(entityUuid, nowMs + COOLDOWN_MS);
     }
@@ -257,7 +257,7 @@ public final class FestivalDanceSystem extends EntityTickingSystem<EntityStore> 
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull String emote,
         long nowMs
     ) {

@@ -4,7 +4,7 @@ import com.hexvane.aetherhaven.townsfolk.TownsfolkCharacterBinding;
 import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Locale;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -35,7 +35,7 @@ public final class VillagerCosmeticKeys {
                 return characterKey(characterId);
             }
         }
-        NPCEntity npc = accessor.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc != null && npc.getRoleName() != null && !npc.getRoleName().isBlank()) {
             return roleKey(npc.getRoleName());
         }

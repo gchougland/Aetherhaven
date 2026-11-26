@@ -15,7 +15,7 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import java.util.Set;
 import java.util.UUID;
@@ -46,7 +46,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(GuardRtsCommandState.getComponentType(), NPCEntity.getComponentType());
+        return Query.and(GuardRtsCommandState.getComponentType(), NPCComponent.getComponentType());
     }
 
     @Override
@@ -58,7 +58,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         GuardRtsCommandState cmd = chunk.getComponent(index, GuardRtsCommandState.getComponentType());
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         if (cmd == null || npc == null || npc.getRole() == null) {
             return;
         }
@@ -75,12 +75,12 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
             case RETURNING -> tickReturning(ref, npc, cmd, pos, commandBuffer);
         }
         commandBuffer.putComponent(ref, GuardRtsCommandState.getComponentType(), cmd);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private void tickTraveling(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Vector3d pos,
         @Nonnull Store<EntityStore> store,
@@ -110,7 +110,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
     /** Breaks stale combat while pathing to a new order point, then resumes RTS seek. */
     private void resumeTravelMotion(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Vector3d pos,
         @Nonnull Store<EntityStore> store,
@@ -126,7 +126,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
 
     private void tickHolding(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Vector3d pos,
         @Nonnull Store<EntityStore> store,
@@ -166,7 +166,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
 
     private void tickEngaging(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Vector3d pos,
         @Nonnull Store<EntityStore> store,
@@ -217,7 +217,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
             }
         }
 
-        RtsGuardCombatSupport.lockCombatTarget(npc, target, store);
+        RtsGuardCombatSupport.lockCombatTarget(ref, npc, target, store);
         if (!state.contains("Combat")) {
             NpcSupportUtil.setState(ref, "Combat", null, commandBuffer);
         }
@@ -225,7 +225,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
 
     private void tickReturning(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Vector3d pos,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
@@ -241,7 +241,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
 
     private void beginEngage(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Ref<EntityStore> target,
         @Nonnull Store<EntityStore> store,
@@ -257,14 +257,14 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
         }
         cmd.setPhase(RtsCommandPhase.ENGAGING);
         cmd.setTargetEntityUuid(tu);
-        RtsGuardCombatSupport.lockCombatTarget(npc, target, store);
+        RtsGuardCombatSupport.lockCombatTarget(ref, npc, target, store);
         RtsGuardCombatSupport.promptCounterAttack(ref, target, store, commandBuffer);
         NpcSupportUtil.setState(ref, "Combat", null, commandBuffer);
     }
 
     private void endEngagement(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Vector3d pos,
         @Nonnull Store<EntityStore> store,
@@ -274,7 +274,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
         cmd.setFocusFire(false);
         cmd.setPhase(atOrderDestination(pos, cmd) ? RtsCommandPhase.HOLDING : RtsCommandPhase.TRAVELING);
         Role role = npc.getRole();
-        RtsGuardCombatSupport.clearCombatTarget(npc, store);
+        RtsGuardCombatSupport.clearCombatTarget(ref, npc, store);
         String state = NpcSupportUtil.stateName(commandBuffer.getStore(), ref);
         if (state.contains("Combat")) {
             NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_GUARD_RTS_COMMAND, null, commandBuffer);
@@ -287,7 +287,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
         @Nonnull Store<EntityStore> store,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Vector3d pos,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         double acquireRange = AetherhavenConstants.RTS_TRAVEL_ENGAGE_RADIUS;
         Ref<EntityStore> hostile = RtsHostileQuery.nearestHostile(
@@ -321,7 +321,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
     /** Clears combat when traveling without an RTS engagement target (e.g. after a move order). */
     private static void clearStaleTravelCombat(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
@@ -329,14 +329,14 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
         if (role == null || !NpcSupportUtil.stateName(store, ref).contains("Combat")) {
             return;
         }
-        RtsGuardCombatSupport.clearCombatTarget(npc, store);
+        RtsGuardCombatSupport.clearCombatTarget(ref, npc, store);
         NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_GUARD_RTS_COMMAND, null, commandBuffer);
     }
 
     /** Keep traveling to the order point until a hostile is actually in weapon range. */
     private static void suppressOutOfRangeCombatDuringTravel(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Vector3d pos,
         @Nonnull Store<EntityStore> store,
@@ -544,7 +544,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
 
     private static void ensureRtsCommandMotion(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         String state = NpcSupportUtil.stateName(commandBuffer.getStore(), ref);
@@ -558,7 +558,7 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
 
     private void tickFocusFireTravel(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Vector3d pos,
         @Nonnull Store<EntityStore> store,
@@ -587,14 +587,14 @@ public final class GuardRtsCommandSystem extends EntityTickingSystem<EntityStore
      */
     private static void resumeFocusFireApproach(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull GuardRtsCommandState cmd,
         @Nonnull Ref<EntityStore> target,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         syncFocusHold(cmd, target, ref.getStore());
         npc.setLeashPoint(new Vector3d(cmd.getHoldX(), cmd.getHoldY(), cmd.getHoldZ()));
-        RtsGuardCombatSupport.lockCombatTarget(npc, target, commandBuffer);
+        RtsGuardCombatSupport.lockCombatTarget(ref, npc, target, commandBuffer);
         cmd.setPhase(RtsCommandPhase.TRAVELING);
         Role role = npc.getRole();
         if (role != null && NpcSupportUtil.stateName(ref.getStore(), ref).contains("Combat")) {

@@ -9,7 +9,6 @@ import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.AnimationSlot;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.entity.AnimationUtils;
 import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
@@ -19,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationCo
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
@@ -146,13 +145,9 @@ public final class NpcFaceVisuals {
         return false;
     }
 
-    public static boolean isInInteractionDialogue(@Nonnull NPCEntity npc) {
-        if (NpcServicePause.isHeld(npc)) return true;
+    public static boolean isInInteractionDialogue(@Nonnull Ref<EntityStore> npcRef, @Nonnull NPCComponent npc) {
+        if (NpcServicePause.isHeld(npcRef)) return true;
         if (npc.getRole() == null) {
-            return false;
-        }
-        Ref<EntityStore> npcRef = npc.getReference();
-        if (npcRef == null) {
             return false;
         }
         StateSupport stateSupport = NpcSupportUtil.stateSupport(npcRef.getStore(), npcRef);
@@ -250,7 +245,7 @@ public final class NpcFaceVisuals {
         if (!supportsFaceExpressions(npcRef, store)) {
             return;
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null || store.getComponent(npcRef, NetworkId.getComponentType()) == null) {
             return;
         }
@@ -297,8 +292,8 @@ public final class NpcFaceVisuals {
 
     private static void playExpression(Ref<EntityStore> ref, String animationId, float seconds, Store<EntityStore> store, boolean dialogue) {
         if (!supportsFaceExpressions(ref, store)) return;
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
-        if (npc == null || (!dialogue && isInInteractionDialogue(npc))) return;
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
+        if (npc == null || (!dialogue && isInInteractionDialogue(ref, npc))) return;
         com.hexvane.aetherhaven.autonomy.VillagerMouthPlayback.cancel(ref, store);
         npc.playAnimation(ref, AnimationSlot.Face, animationId, true, store);
         holdExpression(ref, seconds, store);
@@ -344,7 +339,7 @@ public final class NpcFaceVisuals {
 
     private static void scheduleTalkRestore(@Nonnull Ref<EntityStore> npcRef, @Nonnull World world, @Nonnull MoodConfig config, float delaySeconds) {
         long delayMs = Math.max(1L, (long) (delaySeconds * 1000f));
-        HytaleServer.SCHEDULED_EXECUTOR.schedule(
+        com.hexvane.aetherhaven.ModScheduler.schedule(
             () -> world.execute(
                 () -> {
                     if (!npcRef.isValid()) {
@@ -399,7 +394,7 @@ public final class NpcFaceVisuals {
         @Nullable String animationId,
         @Nonnull Store<EntityStore> store
     ) {
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null || store.getComponent(npcRef, NetworkId.getComponentType()) == null) {
             return;
         }
@@ -420,7 +415,7 @@ public final class NpcFaceVisuals {
         @Nullable String animationId,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        NPCEntity npc = commandBuffer.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = commandBuffer.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null || commandBuffer.getComponent(npcRef, NetworkId.getComponentType()) == null) {
             return;
         }

@@ -6,7 +6,7 @@ import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeAll;
@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 @Tag("town")
 class TownVillagerSpawnerTest {
     private static final ComponentRegistry<EntityStore> REGISTRY = new ComponentRegistry<>();
-    private static final ComponentType<EntityStore, NPCEntity> NPC = REGISTRY.registerComponent(NPCEntity.class, NPCEntity::new);
+    private static final ComponentType<EntityStore, NPCComponent> NPC = REGISTRY.registerComponent(NPCComponent.class, NPCComponent::new);
 
     @BeforeAll
     static void register() {
@@ -49,7 +49,7 @@ class TownVillagerSpawnerTest {
             UUID townId = UUID.randomUUID();
             UUID innId = UUID.randomUUID();
             var holder = REGISTRY.newHolder();
-            var npc = new NPCEntity();
+            var npc = new NPCComponent();
             npc.setRoleName("Aetherhaven_Blacksmith");
             holder.addComponent(NPC, npc);
             TownVillagerSpawner.prepare(holder, new TownVillagerBinding(townId, "visitor_blacksmith", innId),

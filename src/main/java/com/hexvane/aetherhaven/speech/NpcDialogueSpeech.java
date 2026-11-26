@@ -6,7 +6,6 @@ import com.hexvane.aetherhaven.ui.DialoguePage;
 import com.hexvane.aetherhaven.ui.PlayerTownJournalState;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -52,7 +51,7 @@ public final class NpcDialogueSpeech {
         long delay = Math.max(0, playback.untilMs - System.currentTimeMillis());
         if (delay == 0) { play(player, npc, store, type, playback); return; }
         var world = store.getExternalData().getWorld();
-        HytaleServer.SCHEDULED_EXECUTOR.schedule(() -> world.execute(() -> {
+        com.hexvane.aetherhaven.ModScheduler.schedule(() -> world.execute(() -> {
             if (PLAYBACK.get(id.getUuid()) != playback || playback.generation != generation || !player.isValid() || !npc.isValid()) return;
             var entity = store.getComponent(player, Player.getComponentType());
             if (entity == null || (!closing && !(entity.getPageManager().getCustomPage() instanceof DialoguePage))) return;
@@ -74,7 +73,7 @@ public final class NpcDialogueSpeech {
 
     private static void expire(UUID player, Playback playback) {
         long generation = playback.generation;
-        HytaleServer.SCHEDULED_EXECUTOR.schedule(() -> {
+        com.hexvane.aetherhaven.ModScheduler.schedule(() -> {
             if (playback.generation == generation) PLAYBACK.remove(player, playback);
         }, Math.max(1, playback.untilMs - System.currentTimeMillis()) + 1000, TimeUnit.MILLISECONDS);
     }

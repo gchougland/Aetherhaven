@@ -26,7 +26,7 @@ import com.hypixel.hytale.server.core.modules.time.TimeModule;
 import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Set;
@@ -236,7 +236,7 @@ public final class FeastService {
             Query.and(
                 TownVillagerBinding.getComponentType(),
                 UUIDComponent.getComponentType(),
-                NPCEntity.getComponentType()
+                NPCComponent.getComponentType()
             );
         Set<UUID> seen = new HashSet<>();
         store.forEachChunk(

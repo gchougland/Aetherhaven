@@ -44,7 +44,7 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -1002,13 +1002,13 @@ public final class TouristPortalTickService {
             }
             return;
         }
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null && portalId != null) {
             if (TouristAutonomySystem.beginReturnToPortalOnStore(
                 ref, store, plugin, npc, autonomy, now, town, world
             )) {
                 store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                store.putComponent(ref, NPCEntity.getComponentType(), npc);
+                store.putComponent(ref, NPCComponent.getComponentType(), npc);
                 TouristAutonomySystem.applyAutonomyRoleStateOnStore(ref, npc, store);
             } else if (shouldTouristLeaveNow(rec, store)) {
                 despawnTourist(world, plugin, town, tm, store, entityUuid, portalId);
@@ -1291,11 +1291,11 @@ public final class TouristPortalTickService {
                 if (autonomy == null) {
                     autonomy = TouristAutonomyState.fresh(System.currentTimeMillis());
                     store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                    NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                    NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                     if (npc != null) {
                         TouristAutonomySystem.kickInitialVisitOnSpawn(ref, store, plugin, autonomy, town, world);
                         store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                        store.putComponent(ref, NPCEntity.getComponentType(), npc);
+                        store.putComponent(ref, NPCComponent.getComponentType(), npc);
                     }
                 }
             }
@@ -1755,7 +1755,7 @@ public final class TouristPortalTickService {
         int[] removed = {0};
         List<UUID> releaseEntityUuids = new ArrayList<>();
         store.forEachChunk(
-            Query.and(NPCEntity.getComponentType(), UUIDComponent.getComponentType()),
+            Query.and(NPCComponent.getComponentType(), UUIDComponent.getComponentType()),
             (chunk, commandBuffer) -> {
                 collectOrphanTownsfolkShellsInChunk(
                     chunk,
@@ -1789,7 +1789,7 @@ public final class TouristPortalTickService {
                 continue;
             }
             UUIDComponent uc = chunk.getComponent(i, UUIDComponent.getComponentType());
-            NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+            NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
             if (uc == null || npc == null) {
                 continue;
             }

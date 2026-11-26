@@ -12,7 +12,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Random;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -37,7 +37,7 @@ public final class VillagerNeedsDialoguePicker {
         if (binding == null || TownVillagerBinding.isVisitorKind(binding.getKind())) {
             return null;
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         String roleId = npc != null && npc.getRoleName() != null ? npc.getRoleName().trim() : "";
         if (!TownResidentEligibility.usesVillagerNeeds(binding.getKind(), roleId, plugin)) {
             return null;

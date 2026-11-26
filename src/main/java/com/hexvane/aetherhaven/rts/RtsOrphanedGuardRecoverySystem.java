@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.dependency.RootDependency;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -28,7 +28,7 @@ public final class RtsOrphanedGuardRecoverySystem extends EntityTickingSystem<En
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(GuardRtsCommandState.getComponentType(), NPCEntity.getComponentType());
+        return Query.and(GuardRtsCommandState.getComponentType(), NPCComponent.getComponentType());
     }
 
     @Override

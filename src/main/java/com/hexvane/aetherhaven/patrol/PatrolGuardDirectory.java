@@ -15,7 +15,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.PersistentDisplayName;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -47,7 +47,7 @@ public final class PatrolGuardDirectory {
             Query.and(
                 TownVillagerBinding.getComponentType(),
                 UUIDComponent.getComponentType(),
-                NPCEntity.getComponentType()
+                NPCComponent.getComponentType()
             );
         store.forEachChunk(
             q,
@@ -58,7 +58,7 @@ public final class PatrolGuardDirectory {
                         continue;
                     }
                     UUIDComponent uc = archetypeChunk.getComponent(i, UUIDComponent.getComponentType());
-                    NPCEntity npc = archetypeChunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = archetypeChunk.getComponent(i, NPCComponent.getComponentType());
                     if (uc == null || npc == null || npc.getRoleName() == null) {
                         continue;
                     }

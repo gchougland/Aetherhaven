@@ -18,7 +18,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -45,7 +45,7 @@ public final class ProductionLiveWorkDetection {
         @Nonnull Ref<EntityStore> ref,
         @Nonnull TownVillagerBinding binding,
         @Nonnull VillagerAutonomyState autonomy,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PlotInstance jobPlot,
         @Nonnull UUID jobPlotId,
         @Nonnull PoiRegistry poiRegistry,
@@ -183,7 +183,7 @@ public final class ProductionLiveWorkDetection {
     public static boolean isOnWorkSchedule(
         @Nonnull Store<EntityStore> store,
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerDefinitionCatalog villagerCatalog,
         @Nonnull VillagerScheduleRegistry scheduleRegistry
     ) {

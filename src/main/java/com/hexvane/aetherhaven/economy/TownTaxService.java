@@ -35,7 +35,7 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -338,7 +338,7 @@ public final class TownTaxService {
                 TownVillagerBinding.getComponentType(),
                 VillagerNeeds.getComponentType(),
                 UUIDComponent.getComponentType(),
-                NPCEntity.getComponentType()
+                NPCComponent.getComponentType()
             );
         store.forEachChunk(
             q,
@@ -353,7 +353,7 @@ public final class TownTaxService {
                         continue;
                     }
                     UUIDComponent id = archetypeChunk.getComponent(i, UUIDComponent.getComponentType());
-                    NPCEntity npc = archetypeChunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = archetypeChunk.getComponent(i, NPCComponent.getComponentType());
                     if (id == null || npc == null || npc.getRoleName() == null) {
                         continue;
                     }
@@ -449,7 +449,7 @@ public final class TownTaxService {
         long[] added = new long[1];
         UUID tid = town.getTownId();
         Query<EntityStore> q =
-            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCEntity.getComponentType());
+            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCComponent.getComponentType());
         store.forEachChunk(
             q,
             (ArchetypeChunk<EntityStore> archetypeChunk, CommandBuffer<EntityStore> commandBuffer) -> {
@@ -459,7 +459,7 @@ public final class TownTaxService {
                         continue;
                     }
                     UUIDComponent id = archetypeChunk.getComponent(i, UUIDComponent.getComponentType());
-                    NPCEntity npc = archetypeChunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = archetypeChunk.getComponent(i, NPCComponent.getComponentType());
                     if (id == null || npc == null || npc.getRoleName() == null) {
                         continue;
                     }
@@ -542,7 +542,7 @@ public final class TownTaxService {
         Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(entityUuid);
         if (ref != null && ref.isValid()) {
             TownVillagerBinding b = store.getComponent(ref, TownVillagerBinding.getComponentType());
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (b != null && npc != null && npc.getRoleName() != null) {
                 String role = npc.getRoleName().trim();
                 if (!TownResidentEligibility.countsAsTownsfolkTax(town, entityUuid, b, role, plugin, catalog)) {

@@ -177,7 +177,19 @@ hytale {
 
     // uncomment if you want to develop your mod against the pre-release version of the game.
     //
-    // updateChannel = "pre-release"
+    updateChannel = "pre-release"
+
+    // The 0.8 pre-release ships no HytaleServer.aot(.config), and the hytale-mod plugin's runServer setup needs one in
+    // serverDir or the whole configuration fails. Keep the real server jar and give runServer a stub folder with an
+    // empty AOT config until the pre-release ships one. (Same workaround as WorldGenV1Overhaul.)
+    val realServerDir = serverDir.get().asFile
+    if (listOf("HytaleServer.aot.config", "HytaleServer.aot").none { realServerDir.resolve(it).exists() }) {
+        serverJar = realServerDir.resolve("HytaleServer.jar")
+        val stub = layout.buildDirectory.dir("aot-stub").get().asFile
+        stub.mkdirs()
+        stub.resolve("HytaleServer.aot.config").takeIf { !it.exists() }?.writeText("")
+        serverDir = stub
+    }
 }
 
 java {
@@ -243,7 +255,7 @@ tasks.named<Jar>("sourcesJar") {
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    options.compilerArgs.addAll(listOf("-Xlint:deprecation", "-Xlint:removal", "-Xlint:unchecked", "-Werror"))
+    options.compilerArgs.addAll(listOf("-Xlint:deprecation", "-Xlint:removal", "-Xlint:unchecked", "-Werror", "-Xmaxerrs", "5000", "-Xmaxwarns", "5000"))
 }
 
 tasks.test {

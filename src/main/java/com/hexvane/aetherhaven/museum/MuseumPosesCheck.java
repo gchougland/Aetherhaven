@@ -26,7 +26,7 @@ import com.hypixel.hytale.server.core.modules.entity.item.PreventPickup;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -460,7 +460,7 @@ public final class MuseumPosesCheck {
         store.forEachChunk(Query.and(PersistentModel.getComponentType(), TransformComponent.getComponentType()),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int i = 0; i < chunk.size(); i++) {
-                    if (chunk.getComponent(i, NPCEntity.getComponentType()) != null) {
+                    if (chunk.getComponent(i, NPCComponent.getComponentType()) != null) {
                         continue;
                     }
                     PersistentModel model = chunk.getComponent(i, PersistentModel.getComponentType());

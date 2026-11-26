@@ -28,7 +28,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntitySta
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.npc.systems.RoleChangeSystem;
 import com.hypixel.hytale.server.spawning.assets.spawns.config.WorldNPCSpawn;
@@ -220,7 +220,7 @@ public final class MobProbe {
             Store<EntityStore> store = world.getEntityStore().getStore();
             for (UUID id : creatures) {
                 Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(id);
-                NPCEntity npc = ref == null || !ref.isValid() ? null : store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = ref == null || !ref.isValid() ? null : store.getComponent(ref, NPCComponent.getComponentType());
                 TransformComponent transform = npc == null ? null : store.getComponent(ref, TransformComponent.getComponentType());
                 Watch watch = new Watch(new Spawn(label, npc == null ? "?" : npc.getRoleName(), "placed by its owner",
                     transform == null ? new Vector3d() : new Vector3d(transform.getPosition()), expect), id);
@@ -294,7 +294,7 @@ public final class MobProbe {
                     (npc, holder, st) -> { },
                     (npc, placed, st) -> {
                         npc.setLeashPoint(new Vector3d(spawn.at()));
-                        st.putComponent(placed, NPCEntity.getComponentType(), npc);
+                        st.putComponent(placed, NPCComponent.getComponentType(), npc);
                     });
                 ref = pair == null ? null : pair.first();
             } else if (how.equals("pet")) {
@@ -375,7 +375,7 @@ public final class MobProbe {
                 Ref<EntityStore> back = store.addEntity(holder, AddReason.LOAD);
                 watch.event("put back by the check: " + (back != null && back.isValid() ? "accepted" : "refused"));
             } else if (how.startsWith("tame:")) {
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 int tamed = NPCPlugin.get().getIndex(how.substring(5));
                 if (npc == null || npc.getRole() == null || tamed < 0) {
                     watch.failure = "COULD NOT TAME (no role " + how.substring(5) + ")";
@@ -401,7 +401,7 @@ public final class MobProbe {
         }
         if (store.getComponent(ref, DeathComponent.getComponentType()) != null) return "DEAD (found dead, death not seen)" + history;
         float[] health = health(store, ref);
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         StateSupport state = store.getComponent(ref, StateSupport.getComponentType());
         TransformComponent transform = store.getComponent(ref, TransformComponent.getComponentType());
         String where = transform == null ? "?" : String.format(Locale.ROOT, "%.0f, %.0f, %.0f",
@@ -435,7 +435,7 @@ public final class MobProbe {
             Ref<EntityStore> by = entity.getRef();
             String who = "an entity that is gone";
             if (by != null && by.isValid()) {
-                NPCEntity npc = store.getComponent(by, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(by, NPCComponent.getComponentType());
                 who = npc == null ? "a player or other entity" : "creature " + npc.getRoleName();
             }
             return (source instanceof Damage.ProjectileSource ? "projectile from " : "") + who;
@@ -467,7 +467,7 @@ public final class MobProbe {
     private static final class Removals extends RefSystem<EntityStore> {
         @Override
         public Query<EntityStore> getQuery() {
-            return NPCEntity.getComponentType();
+            return NPCComponent.getComponentType();
         }
 
         @Override
@@ -476,7 +476,7 @@ public final class MobProbe {
             if (watch == null || reason != AddReason.LOAD) return;
             watch.removal = null;
             watch.stored = false;
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             watch.event("back in the world as " + (npc == null ? "?" : npc.getRoleName()));
         }
 
@@ -499,7 +499,7 @@ public final class MobProbe {
     private static final class Hits extends DamageEventSystem {
         @Override
         public Query<EntityStore> getQuery() {
-            return NPCEntity.getComponentType();
+            return NPCComponent.getComponentType();
         }
 
         @Override
@@ -515,7 +515,7 @@ public final class MobProbe {
             Ref<EntityStore> by = damage.getSource() instanceof Damage.EntitySource entity ? entity.getRef() : null;
             boolean landed = !damage.isCancelled();
             if (by != null && !by.isValid()) by = null;
-            NPCEntity striker = by == null ? null : store.getComponent(by, NPCEntity.getComponentType());
+            NPCComponent striker = by == null ? null : store.getComponent(by, NPCComponent.getComponentType());
             if (watch != null) {
                 watch.event((landed ? "hit " : "blocked hit ") + number(damage.getAmount()) + " " + cause(damage) + " from " + source(store, damage));
                 if (landed && by != null) {
@@ -527,7 +527,7 @@ public final class MobProbe {
             // The other side of the same blow: a watched creature that hits the town first has picked the fight itself.
             UUIDComponent strikerId = by == null ? null : store.getComponent(by, UUIDComponent.getComponentType());
             Watch attacker = strikerId == null ? null : WATCHED.get(strikerId.getUuid());
-            NPCEntity victim = attacker == null ? null : chunk.getComponent(index, NPCEntity.getComponentType());
+            NPCComponent victim = attacker == null ? null : chunk.getComponent(index, NPCComponent.getComponentType());
             if (attacker == null || victim == null || !landed) return;
             attacker.event("it hit " + victim.getRoleName());
             if (townRoles.test(victim.getRoleName()) && attacker.struckByTown == null && attacker.struckTownFirst == null)
@@ -538,7 +538,7 @@ public final class MobProbe {
     private static final class Deaths extends DeathSystems.OnDeathSystem {
         @Override
         public Query<EntityStore> getQuery() {
-            return NPCEntity.getComponentType();
+            return NPCComponent.getComponentType();
         }
 
         @Override
@@ -551,7 +551,7 @@ public final class MobProbe {
                 watch.killedByCreature = true;
                 watch.struckByCreature = true;
                 Ref<EntityStore> by = killer.getRef();
-                NPCEntity npc = by == null || !by.isValid() ? null : store.getComponent(by, NPCEntity.getComponentType());
+                NPCComponent npc = by == null || !by.isValid() ? null : store.getComponent(by, NPCComponent.getComponentType());
                 if (npc != null && townRoles.test(npc.getRoleName()) && watch.struckByTown == null)
                     watch.struckByTown = "killed by " + npc.getRoleName() + " after " + watch.seconds() + "s";
             }

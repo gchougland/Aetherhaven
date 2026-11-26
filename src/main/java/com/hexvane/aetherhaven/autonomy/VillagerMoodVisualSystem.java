@@ -17,7 +17,7 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import javax.annotation.Nonnull;
 
@@ -46,7 +46,7 @@ public final class VillagerMoodVisualSystem extends EntityTickingSystem<EntitySt
         return Query.and(
             TownVillagerBinding.getComponentType(),
             VillagerNeeds.getComponentType(),
-            NPCEntity.getComponentType()
+            NPCComponent.getComponentType()
         );
     }
 
@@ -59,7 +59,7 @@ public final class VillagerMoodVisualSystem extends EntityTickingSystem<EntitySt
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         VillagerNeeds needs = archetypeChunk.getComponent(index, VillagerNeeds.getComponentType());
         if (npc == null || needs == null || npc.getRole() == null) {
             return;
@@ -67,7 +67,7 @@ public final class VillagerMoodVisualSystem extends EntityTickingSystem<EntitySt
         if (!NpcFaceVisuals.supportsFaceExpressions(ref, store)) {
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
         long nowMs = System.currentTimeMillis();

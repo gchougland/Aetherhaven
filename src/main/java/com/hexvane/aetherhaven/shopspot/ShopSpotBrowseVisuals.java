@@ -7,7 +7,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.server.core.entity.AnimationUtils;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -55,7 +55,7 @@ public final class ShopSpotBrowseVisuals {
         @Nonnull Store<EntityStore> store,
         @Nullable CommandBuffer<EntityStore> commandBuffer
     ) {
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (commandBuffer != null) {
             NpcAnimationPlayback.stop(npcRef, AnimationSlot.Action, commandBuffer);
             NpcAnimationPlayback.stop(npcRef, AnimationSlot.Emote, commandBuffer);

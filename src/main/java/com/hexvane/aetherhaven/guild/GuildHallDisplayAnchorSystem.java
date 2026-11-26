@@ -23,7 +23,7 @@ import com.hypixel.hytale.server.core.modules.entity.system.TransformSystems;
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.npc.systems.SteeringSystem;
 import java.util.Set;
@@ -50,7 +50,7 @@ public final class GuildHallDisplayAnchorSystem extends EntityTickingSystem<Enti
         return Query.and(
             GuildHallDisplayAnchor.getComponentType(),
             TownsfolkCharacterBinding.getComponentType(),
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             TransformComponent.getComponentType()
         );
     }
@@ -65,7 +65,7 @@ public final class GuildHallDisplayAnchorSystem extends EntityTickingSystem<Enti
     ) {
         TownsfolkCharacterBinding binding = archetypeChunk.getComponent(index, TownsfolkCharacterBinding.getComponentType());
         GuildHallDisplayAnchor anchor = archetypeChunk.getComponent(index, GuildHallDisplayAnchor.getComponentType());
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         TransformComponent tc = archetypeChunk.getComponent(index, TransformComponent.getComponentType());
         if (binding == null || anchor == null || npc == null || tc == null || npc.getRole() == null) {
             return;
@@ -118,7 +118,7 @@ public final class GuildHallDisplayAnchorSystem extends EntityTickingSystem<Enti
             commandBuffer.putComponent(ref, GuildHallDisplayAnchor.getComponentType(), anchor);
         }
 
-        boolean inDialogue = isInInteractionDialogue(npc);
+        boolean inDialogue = isInInteractionDialogue(ref, npc);
         tickAmbient(ref, store, commandBuffer, anchor, inDialogue);
         if (seated) {
             if (blockMounted) {
@@ -163,11 +163,10 @@ public final class GuildHallDisplayAnchorSystem extends EntityTickingSystem<Enti
     }
 
     /** {@link StateSupport#getStateName()} is {@code State.subState}, not the bare state id. */
-    private static boolean isInInteractionDialogue(@Nonnull NPCEntity npc) {
+    private static boolean isInInteractionDialogue(@Nonnull Ref<EntityStore> npcRef, @Nonnull NPCComponent npc) {
         if (npc.getRole() == null) {
             return false;
         }
-        Ref<EntityStore> npcRef = npc.getReference();
         if (npcRef == null) {
             return false;
         }
@@ -181,12 +180,12 @@ public final class GuildHallDisplayAnchorSystem extends EntityTickingSystem<Enti
 
     /** @return true when anchor transient flags changed and should be persisted on the buffer */
     private static boolean applyDisplayStateIfNeeded(
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Ref<EntityStore> ref,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull GuildHallDisplayAnchor anchor
     ) {
-        if (isInInteractionDialogue(npc)) {
+        if (isInInteractionDialogue(ref, npc)) {
             if (anchor.isDisplayStateApplied()) {
                 anchor.setDisplayStateApplied(false);
                 return true;

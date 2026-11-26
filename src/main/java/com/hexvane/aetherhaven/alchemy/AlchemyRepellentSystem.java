@@ -25,7 +25,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.blackboard.Blackboard;
 import com.hypixel.hytale.server.npc.blackboard.view.attitude.AttitudeView;
 import com.hypixel.hytale.server.npc.blackboard.view.attitude.IAttitudeProvider;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.BlackboardSystems;
 import java.util.Set;
 
@@ -73,12 +73,12 @@ public final class AlchemyRepellentSystem extends StoreSystem<EntityStore> {
      * invisible to the native "who hurt me" check, so without this a struck creature could only flee.
      */
     public static final class BrokenByAttack extends DamageEventSystem {
-        @Override public Query<EntityStore> getQuery() { return NPCEntity.getComponentType(); }
+        @Override public Query<EntityStore> getQuery() { return NPCComponent.getComponentType(); }
         @Override public SystemGroup<EntityStore> getGroup() { return DamageModule.get().getInspectDamageGroup(); }
         @Override public void handle(int index, ArchetypeChunk<EntityStore> chunk, Store<EntityStore> store, CommandBuffer<EntityStore> buffer, Damage damage) {
             if (!(damage.getSource() instanceof Damage.EntitySource source)) return;
             var attacker = source.getRef();
-            var victim = chunk.getComponent(index, NPCEntity.getComponentType());
+            var victim = chunk.getComponent(index, NPCComponent.getComponentType());
             if (victim == null || attacker == null || !attacker.isValid()) return;
             int effect = EntityEffect.getAssetMap().getIndex(EFFECT);
             var protection = buffer.getComponent(attacker, EffectControllerComponent.getComponentType());

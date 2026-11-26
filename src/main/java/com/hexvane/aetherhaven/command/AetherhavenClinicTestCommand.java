@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 
 /** Explicit fixtures and normal screen entry. Never heals anyone or advances a course. */
@@ -36,10 +36,10 @@ final class AetherhavenClinicTestCommand extends AbstractPlayerCommand {
         var town = resolved.townOrThrow(); var manager = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         var plot = town.findCompletePlotWithConstruction(plugin.getConstructionCatalog(), ClinicCareSystem.CONSTRUCTION);
         var doctors = new ArrayList<Ref<EntityStore>>();
-        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType()), (chunk, buffer) -> {
+        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType()), (chunk, buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
                 var b = chunk.getComponent(i, TownVillagerBinding.getComponentType());
-                if (town.getTownId().equals(b.getTownId()) && "Aetherhaven_Doctor".equals(chunk.getComponent(i, NPCEntity.getComponentType()).getRoleName()))
+                if (town.getTownId().equals(b.getTownId()) && "Aetherhaven_Doctor".equals(chunk.getComponent(i, NPCComponent.getComponentType()).getRoleName()))
                     doctors.add(chunk.getReferenceTo(i));
             }
         });
@@ -47,18 +47,18 @@ final class AetherhavenClinicTestCommand extends AbstractPlayerCommand {
             case "wound" -> {
                 var origin=store.getComponent(player,TransformComponent.getComponentType()).getPosition();
                 var candidates=new ArrayList<Ref<EntityStore>>();
-                store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCEntity.getComponentType(),
+                store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCComponent.getComponentType(),
                     UUIDComponent.getComponentType(),TransformComponent.getComponentType(),
                     com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap.getComponentType()),(chunk,buffer)->{
                     for(int i=0;i<chunk.size();i++) {
                         var ref=chunk.getReferenceTo(i);
                         var binding=chunk.getComponent(i,TownVillagerBinding.getComponentType());
-                        var npc=chunk.getComponent(i,NPCEntity.getComponentType());
+                        var npc=chunk.getComponent(i,NPCComponent.getComponentType());
                         var hp=chunk.getComponent(i,com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap.getComponentType())
                             .get(com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes.getHealth());
                         if(town.getTownId().equals(binding.getTownId())&&!ClinicCareSystem.KIND.equals(binding.getKind())
                             &&TownAdmission.isMember(town,chunk.getComponent(i,UUIDComponent.getComponentType()).getUuid())
-                            &&!com.hexvane.aetherhaven.autonomy.VillagerAutonomySystem.skipsPoiAutonomy(binding,npc)
+                            &&!com.hexvane.aetherhaven.autonomy.VillagerAutonomySystem.skipsPoiAutonomy(binding,ref,npc)
                             &&store.getComponent(ref,com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent.getComponentType())==null
                             &&hp!=null&&hp.get()>1&&hp.getMax()>=20
                             &&origin.distanceSquared(chunk.getComponent(i,TransformComponent.getComponentType()).getPosition())<=144)
@@ -73,7 +73,7 @@ final class AetherhavenClinicTestCommand extends AbstractPlayerCommand {
                 var hp=stats.get(key);
                 stats.setStatValue(key,Math.max(1,Math.min(hp.get(),hp.getMax()*.6f)));
                 store.putComponent(patient,com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap.getComponentType(),stats);
-                report(ctx,"Test injury applied to "+store.getComponent(patient,NPCEntity.getComponentType()).getRoleName()
+                report(ctx,"Test injury applied to "+store.getComponent(patient,NPCComponent.getComponentType()).getRoleName()
                     +". Health="+stats.get(key).get()+"/"+hp.getMax()+". No movement or treatment was forced.");
             }
             case "supplies" -> {
@@ -116,7 +116,7 @@ final class AetherhavenClinicTestCommand extends AbstractPlayerCommand {
                         + " target=" + (autonomy == null ? null : autonomy.getTargetX()+","+autonomy.getTargetY()+","+autonomy.getTargetZ()));
                     report(ctx,"Doctor care="+com.hexvane.aetherhaven.autonomy.ClinicVisitService.diagnostic(doctor));
                 }
-                store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCEntity.getComponentType(),
+                store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCComponent.getComponentType(),
                         com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap.getComponentType()),(chunk,buffer)->{
                     for(int i=0;i<chunk.size();i++) {
                         var binding=chunk.getComponent(i,TownVillagerBinding.getComponentType());
@@ -125,7 +125,7 @@ final class AetherhavenClinicTestCommand extends AbstractPlayerCommand {
                             .get(com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes.getHealth());
                         var ref=chunk.getReferenceTo(i);
                         if(hp!=null&&(hp.get()<hp.getMax()||com.hexvane.aetherhaven.autonomy.ClinicVisitService.active(ref)))
-                            report(ctx,"Resident care role="+chunk.getComponent(i,NPCEntity.getComponentType()).getRoleName()
+                            report(ctx,"Resident care role="+chunk.getComponent(i,NPCComponent.getComponentType()).getRoleName()
                                 +" health="+hp.get()+"/"+hp.getMax()+" "+com.hexvane.aetherhaven.autonomy.ClinicVisitService.diagnostic(ref));
                     }
                 });

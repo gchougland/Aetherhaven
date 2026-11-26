@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.RoleChangeSystem;
 import java.util.*;
 
@@ -52,7 +52,7 @@ public final class GuardDutyService {
         if(ref==null||!ref.isValid())return "This resident must be nearby and awake.";
         var identity=store.getComponent(ref,TownsfolkCharacterBinding.getComponentType());
         var binding=store.getComponent(ref,TownVillagerBinding.getComponentType());
-        var npc=store.getComponent(ref,NPCEntity.getComponentType());
+        var npc=store.getComponent(ref,NPCComponent.getComponentType());
         if(identity==null||binding==null||npc==null||npc.getRole()==null||!identity.getCharacterId().equals(character)
             ||!town.getTownId().equals(binding.getTownId()))return "This resident is no longer available.";
         if(npc.getRole().isRoleChangeRequested())return "This resident is already changing duty.";

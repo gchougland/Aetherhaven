@@ -11,7 +11,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 
 /** Logs town villager entity removals to the audit JSONL file. */
@@ -27,7 +27,7 @@ public final class TownVillagerAuditRemoveSystem extends RefSystem<EntityStore> 
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCEntity.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCComponent.getComponentType());
     }
 
     @Override

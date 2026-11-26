@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntitySta
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 import java.lang.ref.WeakReference;
 
@@ -34,7 +34,7 @@ public final class ClinicCareSystem extends EntityTickingSystem<EntityStore> {
     }
     public ClinicCareSystem(AetherhavenPlugin plugin) { this.plugin = plugin; }
     @Override public Query<EntityStore> getQuery() {
-        return Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType(), UUIDComponent.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType(), UUIDComponent.getComponentType());
     }
     @Override public void tick(float dt, int index, ArchetypeChunk<EntityStore> chunk, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
         var binding = chunk.getComponent(index, TownVillagerBinding.getComponentType());
@@ -140,7 +140,7 @@ public final class ClinicCareSystem extends EntityTickingSystem<EntityStore> {
         var found = new ArrayList<Ref<EntityStore>>();
         var position = store.getComponent(doctor, TransformComponent.getComponentType());
         if (position == null) return found;
-        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType(),
+        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType(),
                 EntityStatMap.getComponentType(), UUIDComponent.getComponentType(), TransformComponent.getComponentType()), (chunk, buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
                 var ref = chunk.getReferenceTo(i);

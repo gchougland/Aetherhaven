@@ -18,11 +18,10 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.protocol.AnimationSlot;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.UUID;
@@ -154,7 +153,7 @@ public final class PlotCreatorSpotPreviewPose {
             return false;
         }
         PoiEntry poi = poiOrNull != null ? poiOrNull : toPoiEntry(desired, null, desired.facingYawWorldRadians());
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) {
             return false;
         }
@@ -352,7 +351,7 @@ public final class PlotCreatorSpotPreviewPose {
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }
@@ -370,7 +369,7 @@ public final class PlotCreatorSpotPreviewPose {
         if (mounted == null) {
             mounted = store.getComponent(npcRef, MountedComponent.getComponentType());
         }
-        return mounted != null && mounted.getControllerType() == MountController.BlockMount;
+        return mounted != null && mounted.isBlockMount();
     }
 
     private static void faceYaw(

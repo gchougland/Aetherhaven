@@ -24,7 +24,7 @@ import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -67,7 +67,7 @@ public final class WorldNpcSpawnService {
             if (EntityPresenceUtil.isLoadedLive(presence)) {
                 Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(existing);
                 if (ref != null && ref.isValid()) {
-                    NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                    NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                     String liveRole = npc != null ? npc.getRoleName() : "";
                     if (liveRole != null
                         && !liveRole.isBlank()
@@ -190,9 +190,9 @@ public final class WorldNpcSpawnService {
         @Nonnull WorldNpcPlacementRecord placement
     ) {
         store.tryRemoveComponent(ref, Frozen.getComponentType());
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         // getStateName() is "State.subState", not the bare id — use inState like guild-hall / face visuals.
-        if (npc != null && NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (npc != null && NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
         TransformComponent tc = store.getComponent(ref, TransformComponent.getComponentType());

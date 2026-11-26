@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -136,7 +136,7 @@ public final class TownVillagerTargetResolver {
 
     /**
      * Role id used for reputation / commands: Elder and Innkeeper from constants; residents from save; otherwise
-     * {@link NPCEntity#getRoleName()} when the entity is loaded.
+     * {@link NPCComponent#getRoleName()} when the entity is loaded.
      */
     @Nullable
     public static String roleIdForTownVillager(
@@ -165,7 +165,7 @@ public final class TownVillagerTargetResolver {
         if (npcRef == null || !npcRef.isValid()) {
             return null;
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         return npc != null && npc.getRoleName() != null && !npc.getRoleName().isBlank()
             ? npc.getRoleName().trim()
             : null;

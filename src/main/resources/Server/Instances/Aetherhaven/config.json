@@ -85,7 +85,7 @@
         "Display": true,
         "AlwaysDisplay": true,
         "Icon": "Temple_Gateway.png",
-        "Major": true,
+        "Style": "Major",
         "Duration": 4.0,
         "FadeInDuration": 1.5,
         "FadeOutDuration": 1.5

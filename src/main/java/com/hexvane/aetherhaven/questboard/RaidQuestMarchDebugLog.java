@@ -8,7 +8,7 @@ import com.hexvane.aetherhaven.npc.NpcSupportUtil;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -37,7 +37,8 @@ public final class RaidQuestMarchDebugLog {
         @Nonnull Vector3d spawnPos,
         @Nonnull Vector3d charterPos,
         @Nonnull Vector3d leashPos,
-        @Nonnull NPCEntity npc
+        @Nonnull Ref<EntityStore> npcRef,
+        @Nonnull NPCComponent npc
     ) {
         if (!enabled(plugin)) {
             return;
@@ -51,7 +52,7 @@ public final class RaidQuestMarchDebugLog {
             fmt(spawnPos),
             fmt(charterPos),
             fmt(leashPos),
-            describeNpcMarch(npc)
+            describeNpcMarch(npcRef, npc)
         );
     }
 
@@ -61,7 +62,8 @@ public final class RaidQuestMarchDebugLog {
         @Nonnull Vector3d mobPos,
         @Nonnull Vector3d charterPos,
         @Nonnull Vector3d leashPos,
-        @Nonnull NPCEntity npc
+        @Nonnull Ref<EntityStore> npcRef,
+        @Nonnull NPCComponent npc
     ) {
         if (!enabled(plugin)) {
             return;
@@ -73,7 +75,7 @@ public final class RaidQuestMarchDebugLog {
             fmt(charterPos),
             fmt(leashPos),
             horizDist(mobPos, charterPos),
-            describeNpcMarch(npc)
+            describeNpcMarch(npcRef, npc)
         );
     }
 
@@ -84,7 +86,8 @@ public final class RaidQuestMarchDebugLog {
         @Nonnull Vector3d leashPos,
         @Nonnull Vector3d charterPos,
         @Nonnull RaidQuestMobBinding binding,
-        @Nonnull NPCEntity npc,
+        @Nonnull Ref<EntityStore> npcRef,
+        @Nonnull NPCComponent npc,
         @Nonnull String stateName,
         boolean inCombat
     ) {
@@ -104,7 +107,7 @@ public final class RaidQuestMarchDebugLog {
             binding.isMarchInitialized(),
             inCombat,
             binding.getAutonomyStallTicks(),
-            describeNpcMarch(npc)
+            describeNpcMarch(npcRef, npc)
         );
     }
 
@@ -198,15 +201,14 @@ public final class RaidQuestMarchDebugLog {
     }
 
     @Nonnull
-    private static String describeNpcMarch(@Nonnull NPCEntity npc) {
+    private static String describeNpcMarch(@Nonnull Ref<EntityStore> npcRef, @Nonnull NPCComponent npc) {
         if (npc.getRole() == null) {
             return "marchState=none hasRaidMarchState=false";
         }
-        Ref<EntityStore> npcRef = npc.getReference();
         if (npcRef == null) {
             return "marchState=none hasRaidMarchState=false";
         }
-        String marchState = RaidQuestMarchUtil.resolveMarchState(npc);
+        String marchState = RaidQuestMarchUtil.resolveMarchState(npcRef, npc);
         StateSupport stateSupport = NpcSupportUtil.stateSupport(npcRef.getStore(), npcRef);
         int raidMarchIdx = stateSupport != null
             ? stateSupport.getStateHelper().getStateIndex(AetherhavenConstants.NPC_STATE_RAID_MARCH)
@@ -221,7 +223,7 @@ public final class RaidQuestMarchDebugLog {
     }
 
     @Nonnull
-    private static String roleName(@Nonnull NPCEntity npc) {
+    private static String roleName(@Nonnull NPCComponent npc) {
         return npc.getRoleName() != null ? npc.getRoleName() : "?";
     }
 

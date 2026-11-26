@@ -5,7 +5,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.dependency.Order;
 import com.hypixel.hytale.component.dependency.SystemDependency;
 import com.hypixel.hytale.math.vector.Rotation3f;
-import com.hypixel.hytale.protocol.BlockMountType;
+import com.hypixel.hytale.protocol.MovementControllerType;
 import com.hypixel.hytale.protocol.MovementStates;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.mountpoints.RotatedMountPointsArray;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
@@ -39,7 +39,7 @@ class VillagerMountedPoseTest {
             var block = new Vector3i(12, 70, -30);
             int rotation = RotationTuple.of(yaw, Rotation.None, Rotation.None).index();
             var rotated = points.getRotated(rotation);
-            var seats = new BlockMountComponent(BlockMountType.Seat, block, null, rotation);
+            var seats = new BlockMountComponent(MovementControllerType.Seat, block, null, rotation);
             var click = rotated[0].computeWorldSpacePosition(block);
             seats.putSeatedEntity(rotated[0], first);
             var free = seats.findAvailableSeat(block, rotated, click);
@@ -69,7 +69,7 @@ class VillagerMountedPoseTest {
         var states = new MovementStates();
         states.falling = states.fallingFar = states.jumping = states.running = true;
         states.walking = states.sprinting = states.flying = states.swimming = states.sliding = true;
-        assertTrue(VillagerMountedPoseSystem.applyMountedMovement(states, BlockMountType.Seat));
+        assertTrue(VillagerMountedPoseSystem.applyMountedMovement(states, MovementControllerType.Seat));
         assertTrue(states.sitting);
         assertTrue(states.onGround);
         assertFalse(states.sleeping || states.falling || states.fallingFar || states.jumping || states.running
@@ -77,13 +77,13 @@ class VillagerMountedPoseTest {
         for (int tick = 0; tick < 100; tick++) {
             // Vanilla movement can consider a suspended mount point to be dropping.
             states.falling = states.fallingFar = true;
-            assertFalse(VillagerMountedPoseSystem.applyMountedMovement(states, BlockMountType.Seat),
+            assertFalse(VillagerMountedPoseSystem.applyMountedMovement(states, MovementControllerType.Seat),
                 "Restore movement flags without restarting the seated animation");
             assertFalse(states.falling || states.fallingFar);
         }
         VillagerMountedPoseSystem.clearMountedMovement(states);
         assertFalse(states.sitting || states.sleeping);
-        assertTrue(VillagerMountedPoseSystem.applyMountedMovement(states, BlockMountType.Bed));
+        assertTrue(VillagerMountedPoseSystem.applyMountedMovement(states, MovementControllerType.Bed));
         assertTrue(states.sleeping);
         assertFalse(states.sitting);
         VillagerMountedPoseSystem.clearMountedMovement(states);
@@ -94,7 +94,7 @@ class VillagerMountedPoseTest {
         for (Rotation yaw : Rotation.values()) {
             var block = new Vector3i(12, 70, -30);
             int rotation = RotationTuple.of(yaw, Rotation.None, Rotation.None).index();
-            var seats = new BlockMountComponent(BlockMountType.Seat, block, null, rotation);
+            var seats = new BlockMountComponent(MovementControllerType.Seat, block, null, rotation);
             var left = new BlockMountPoint(new Vector3d(-.5, .4, .1), 0)
                 .rotate(yaw, Rotation.None, Rotation.None);
             var right = new BlockMountPoint(new Vector3d(.5, .4, .1), 0)
@@ -117,7 +117,7 @@ class VillagerMountedPoseTest {
     }
 
     @Test void releasedVillagerCannotSnapToASeatReusedBySomeoneElse() {
-        var seats = new BlockMountComponent(BlockMountType.Seat, new Vector3i(2, 60, 4), null, 0);
+        var seats = new BlockMountComponent(MovementControllerType.Seat, new Vector3i(2, 60, 4), null, 0);
         var point = new BlockMountPoint(new Vector3d(.5, .4, .1), 0);
         seats.putSeatedEntity(point, first);
         seats.removeSeatedEntity(first);
@@ -139,7 +139,7 @@ class VillagerMountedPoseTest {
             assertTrue(dependencies.stream().anyMatch(d -> d instanceof SystemDependency<?, ?> s
                 && s.getSystemClass() == tracker && s.getOrder() == Order.BEFORE));
         }
-        assertEquals("Sit", VillagerMountedPoseSystem.poseFor(BlockMountType.Seat));
-        assertEquals("Sleep", VillagerMountedPoseSystem.poseFor(BlockMountType.Bed));
+        assertEquals("Sit", VillagerMountedPoseSystem.poseFor(MovementControllerType.Seat));
+        assertEquals("Sleep", VillagerMountedPoseSystem.poseFor(MovementControllerType.Bed));
     }
 }

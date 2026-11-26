@@ -28,7 +28,7 @@ import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.spawning.beacons.LegacySpawnBeaconEntity;
+import com.hypixel.hytale.server.spawning.beacons.LegacySpawnBeaconComponent;
 import com.hypixel.hytale.server.spawning.beacons.SpawnBeacon;
 import com.hypixel.hytale.server.spawning.spawnmarkers.SpawnMarkerEntity;
 import java.util.ArrayList;
@@ -290,7 +290,7 @@ public final class PurificationPowderUseInteraction extends SimpleInstantInterac
         if (store.getComponent(targetRef, SpawnBeacon.getComponentType()) != null) {
             return PurificationSpawnSupport.Kind.MANUAL_BEACON;
         }
-        if (store.getComponent(targetRef, LegacySpawnBeaconEntity.getComponentType()) != null) {
+        if (store.getComponent(targetRef, LegacySpawnBeaconComponent.getComponentType()) != null) {
             return PurificationSpawnSupport.Kind.LEGACY_BEACON;
         }
         return null;

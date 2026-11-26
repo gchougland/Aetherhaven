@@ -33,7 +33,7 @@ import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.modules.projectile.ProjectileModule;
 import com.hypixel.hytale.server.core.modules.projectile.config.ProjectileConfig;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.MovementStatesSystem;
 import java.util.List;
 import java.util.Set;
@@ -73,7 +73,7 @@ public final class SnowballVillagerSystem extends SteppableTickingSystem {
     @Override
     public Query<EntityStore> getQuery() {
         return Query.and(
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             UUIDComponent.getComponentType(),
             TransformComponent.getComponentType(),
             MovementStatesComponent.getComponentType()
@@ -94,7 +94,7 @@ public final class SnowballVillagerSystem extends SteppableTickingSystem {
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         UUIDComponent uuidComponent = archetypeChunk.getComponent(index, UUIDComponent.getComponentType());
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         TransformComponent transform = archetypeChunk.getComponent(index, TransformComponent.getComponentType());
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
         if (uuidComponent == null || npc == null || transform == null || ref == null) {
@@ -187,7 +187,7 @@ public final class SnowballVillagerSystem extends SteppableTickingSystem {
     /** Plays stationary crouch once per crouch phase; Movement slot walk blending uses idle=true. */
     private static void syncCrouchAnimation(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nullable SnowballSession.VillagerAi ai,
         boolean wantCrouch

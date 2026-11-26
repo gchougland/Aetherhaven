@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.modules.collision.CollisionConfig;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.RoleChangeSystem;
 import com.hypixel.hytale.server.spawning.ISpawnableWithModel;
 import com.hypixel.hytale.server.spawning.SpawningContext;
@@ -77,7 +77,7 @@ public final class RanchWorkService {
         var id=herd.offspring();if(id==null)return null;
         var ref=store.getExternalData().getRefFromUUID(id);
         if(ref==null||!ref.isValid()||store.getComponent(ref,DeathComponent.getComponentType())!=null)return null;
-        var npc=store.getComponent(ref,NPCEntity.getComponentType());
+        var npc=store.getComponent(ref,NPCComponent.getComponentType());
         var transform=store.getComponent(ref,TransformComponent.getComponentType());
         var family=FAMILIES.get(herd.adultRole());
         if(npc==null||transform==null||family==null)return null;
@@ -106,7 +106,7 @@ public final class RanchWorkService {
                 // No death drops. Only the tracked, town-raised animal may be removed.
                 store.removeEntity(animal,RemoveReason.REMOVE);herd.harvested();return true;
             }
-            var family=FAMILIES.get(herd.adultRole());var npc=store.getComponent(animal,NPCEntity.getComponentType());
+            var family=FAMILIES.get(herd.adultRole());var npc=store.getComponent(animal,NPCComponent.getComponentType());
             if(family==null||npc.getRole()==null||!NPCPlugin.get().hasRoleName(family.grownRole()))return false;
             if(family.grownModel()!=null) {
                 var model=ModelAsset.getAssetMap().getAsset(family.grownModel());
@@ -118,9 +118,9 @@ public final class RanchWorkService {
             herd.matured(herd.offspring());return true;
         }
         var animals=new ArrayList<Ref<EntityStore>>();
-        store.forEachChunk(Query.and(NPCEntity.getComponentType(),TransformComponent.getComponentType()),(chunk,buffer)->{
+        store.forEachChunk(Query.and(NPCComponent.getComponentType(),TransformComponent.getComponentType()),(chunk,buffer)->{
             for(int i=0;i<chunk.size();i++) {
-                var npc=chunk.getComponent(i,NPCEntity.getComponentType());var p=chunk.getComponent(i,TransformComponent.getComponentType()).getPosition();
+                var npc=chunk.getComponent(i,NPCComponent.getComponentType());var p=chunk.getComponent(i,TransformComponent.getComponentType()).getPosition();
                 var family=FAMILIES.get(npc.getRoleName());
                 if(family!=null&&(preferred==null||family.grownRole().equals(preferred.grownRole()))
                     &&breedingFilter.test(chunk.getReferenceTo(i))&&area.contains(p.x,p.y,p.z)
@@ -132,7 +132,7 @@ public final class RanchWorkService {
         for(var animal:animals)AnimationUtils.playAnimation(animal,AnimationSlot.Action,"Eat",true,store);
         herd.fed();
         if(herd.canBreed()) {
-            var family=breedingFamily(animals.stream().map(animal->store.getComponent(animal,NPCEntity.getComponentType()).getRoleName()).toList());
+            var family=breedingFamily(animals.stream().map(animal->store.getComponent(animal,NPCComponent.getComponentType()).getRoleName()).toList());
             var a=area;
             if(family!=null&&NPCPlugin.get().hasRoleName(family.youngRole())) {
                 int roleIndex=NPCPlugin.get().getIndex(family.youngRole());

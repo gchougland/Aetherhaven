@@ -46,7 +46,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -454,7 +454,7 @@ public final class GuardHireService {
             spawnPos
         );
 
-        NPCEntity npc = store.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(guardRef, NPCComponent.getComponentType());
         if (npc != null) {
             if (guildPlot != null) {
                 npc.setLeashPoint(GuardHireCleanup.patrolLeashPoint(store, guildPlot));

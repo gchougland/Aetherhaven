@@ -10,7 +10,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -48,10 +48,10 @@ public final class MuseumForeignCreatures {
     public static List<Foreign> list(@Nonnull World interior) {
         Store<EntityStore> store = interior.getEntityStore().getStore();
         List<Foreign> found = new ArrayList<>();
-        store.forEachChunk(Query.and(NPCEntity.getComponentType(), TransformComponent.getComponentType()),
+        store.forEachChunk(Query.and(NPCComponent.getComponentType(), TransformComponent.getComponentType()),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int index = 0; index < chunk.size(); index++) {
-                    NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
                     TransformComponent transform = chunk.getComponent(index, TransformComponent.getComponentType());
                     String role = npc == null ? null : npc.getRoleName();
                     if (npc == null || transform == null || isMuseumRole(role)) {

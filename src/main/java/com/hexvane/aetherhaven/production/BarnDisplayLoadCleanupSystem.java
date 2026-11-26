@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 
 /**
@@ -17,11 +17,11 @@ import javax.annotation.Nonnull;
  * animals. Any that loads is a copy an older build left in a chunk, so it is discarded as its chunk loads.
  */
 public final class BarnDisplayLoadCleanupSystem extends RefSystem<EntityStore> {
-    private final ComponentType<EntityStore, NPCEntity> npcType;
+    private final ComponentType<EntityStore, NPCComponent> npcType;
 
-    public BarnDisplayLoadCleanupSystem() { this(NPCEntity.getComponentType()); }
+    public BarnDisplayLoadCleanupSystem() { this(NPCComponent.getComponentType()); }
 
-    BarnDisplayLoadCleanupSystem(ComponentType<EntityStore, NPCEntity> npcType) { this.npcType = npcType; }
+    BarnDisplayLoadCleanupSystem(ComponentType<EntityStore, NPCComponent> npcType) { this.npcType = npcType; }
 
     @Override
     public Query<EntityStore> getQuery() { return npcType; }

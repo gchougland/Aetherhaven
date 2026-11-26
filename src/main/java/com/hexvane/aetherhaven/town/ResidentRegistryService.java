@@ -12,7 +12,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
@@ -82,7 +82,7 @@ public final class ResidentRegistryService {
     ) {
         if (store.getComponent(npcRef, com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent.getComponentType()) != null) return;
         TownVillagerBinding b = store.getComponent(npcRef, TownVillagerBinding.getComponentType());
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (b == null || npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
             return;
         }
@@ -246,7 +246,7 @@ public final class ResidentRegistryService {
         var identity = store.getComponent(victim, com.hexvane.aetherhaven.townsfolk.TownsfolkCharacterBinding.getComponentType());
         var uuid = store.getComponent(victim, UUIDComponent.getComponentType());
         var binding = store.getComponent(victim, TownVillagerBinding.getComponentType());
-        var npc = store.getComponent(victim, NPCEntity.getComponentType());
+        var npc = store.getComponent(victim, NPCComponent.getComponentType());
         if (identity == null || uuid == null || binding == null || npc == null) return false;
         boolean guard = com.hexvane.aetherhaven.guild.GuardHireService.isHiredGuard(town, uuid.getUuid());
         boolean citizen = town.isNpcHomeResidentOnHousePlot(uuid.getUuid(), plugin.getConstructionCatalog())
@@ -284,7 +284,7 @@ public final class ResidentRegistryService {
         }
         UUID tid = town.getTownId();
         Query<EntityStore> q =
-            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCEntity.getComponentType());
+            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCComponent.getComponentType());
         store.forEachChunk(
             q,
             (ArchetypeChunk<EntityStore> archetypeChunk, CommandBuffer<EntityStore> commandBuffer) -> {
@@ -294,7 +294,7 @@ public final class ResidentRegistryService {
                         continue;
                     }
                     UUIDComponent uc = archetypeChunk.getComponent(i, UUIDComponent.getComponentType());
-                    NPCEntity npc = archetypeChunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = archetypeChunk.getComponent(i, NPCComponent.getComponentType());
                     if (uc == null || npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                         continue;
                     }
@@ -424,7 +424,7 @@ public final class ResidentRegistryService {
         UUID recordUuid = record.getLastEntityUuid();
         boolean[] found = { false };
         Query<EntityStore> q =
-            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCEntity.getComponentType());
+            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCComponent.getComponentType());
         store.forEachChunk(
             q,
             (ArchetypeChunk<EntityStore> archetypeChunk, CommandBuffer<EntityStore> commandBuffer) -> {
@@ -436,7 +436,7 @@ public final class ResidentRegistryService {
                     if (b == null || !tid.equals(b.getTownId())) {
                         continue;
                     }
-                    NPCEntity npc = archetypeChunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = archetypeChunk.getComponent(i, NPCComponent.getComponentType());
                     UUIDComponent uc = archetypeChunk.getComponent(i, UUIDComponent.getComponentType());
                     if (npc == null || uc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                         continue;
@@ -581,7 +581,7 @@ public final class ResidentRegistryService {
             return null;
         }
         TownVillagerBinding b = store.getComponent(pref, TownVillagerBinding.getComponentType());
-        NPCEntity npc = store.getComponent(pref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(pref, NPCComponent.getComponentType());
         UUIDComponent uc = store.getComponent(pref, UUIDComponent.getComponentType());
         if (b == null || npc == null || uc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
             return null;

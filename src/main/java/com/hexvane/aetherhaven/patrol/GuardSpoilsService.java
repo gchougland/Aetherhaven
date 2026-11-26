@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.modules.entity.EntityModule;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 import org.bson.BsonDocument;
 import org.joml.Vector3d;
@@ -26,7 +26,7 @@ public final class GuardSpoilsService {
         if(state!=null){state.safeAfter=System.nanoTime()/1_000_000L+3000;state.active=false;state.target=null;state.destination=null;}
     }
     /** Called only after the patrol system has excluded combat, escorts and manual orders. */
-    public static boolean tick(Ref<EntityStore> ref,NPCEntity npc,Store<EntityStore> store,CommandBuffer<EntityStore> buffer){
+    public static boolean tick(Ref<EntityStore> ref,NPCComponent npc,Store<EntityStore> store,CommandBuffer<EntityStore> buffer){
         var state=store.getComponent(ref,GuardSpoilsState.getComponentType());
         if(state==null){buffer.addComponent(ref,GuardSpoilsState.getComponentType(),new GuardSpoilsState());return false;}
         long now=System.nanoTime()/1_000_000L;
@@ -74,8 +74,8 @@ public final class GuardSpoilsService {
         }
         return walk(ref,npc,state,point,now,buffer);
     }
-    private static boolean walk(Ref<EntityStore> ref,NPCEntity npc,GuardSpoilsState state,Vector3d point,long now,CommandBuffer<EntityStore> buffer){
+    private static boolean walk(Ref<EntityStore> ref,NPCComponent npc,GuardSpoilsState state,Vector3d point,long now,CommandBuffer<EntityStore> buffer){
         if(!state.active)state.started=now;state.active=true;npc.setLeashPoint(new Vector3d(point));
-        if(!NpcSupportUtil.stateName(buffer.getStore(),ref).contains("Patrol"))NpcSupportUtil.setState(ref,AetherhavenConstants.NPC_STATE_GUARD_PATROL,null,buffer);buffer.putComponent(ref,NPCEntity.getComponentType(),npc);return true;
+        if(!NpcSupportUtil.stateName(buffer.getStore(),ref).contains("Patrol"))NpcSupportUtil.setState(ref,AetherhavenConstants.NPC_STATE_GUARD_PATROL,null,buffer);buffer.putComponent(ref,NPCComponent.getComponentType(),npc);return true;
     }
 }

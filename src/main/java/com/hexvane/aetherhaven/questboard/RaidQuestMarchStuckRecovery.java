@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -24,7 +24,7 @@ public final class RaidQuestMarchStuckRecovery {
     public static boolean tryRecoverIfStalled(
         @Nullable AetherhavenPlugin plugin,
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull RaidQuestMobBinding binding,
         @Nonnull Vector3d mobPos,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
@@ -51,7 +51,7 @@ public final class RaidQuestMarchStuckRecovery {
         npc.setLeashPoint(leash);
         RaidQuestMarchUtil.applyMarchState(ref, npc, commandBuffer);
         AutonomyStuckTeleportRecovery.resetAfterRecovery(binding);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         RaidQuestMarchDebugLog.logStuckTeleport(plugin, mobUuid, mobPos, target, leash, stallTicks);
         return true;
     }

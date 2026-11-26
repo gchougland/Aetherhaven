@@ -37,7 +37,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -243,7 +243,7 @@ public final class ShowFigure implements MuseumShow {
             Query.and(InventoryComponent.Armor.getComponentType(), Frozen.getComponentType(), PropComponent.getComponentType(), TransformComponent.getComponentType()),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int i = 0; i < chunk.size(); i++) {
-                    if (chunk.getComponent(i, NPCEntity.getComponentType()) != null || chunk.getComponent(i, FounderMonumentStatueSkin.getComponentType()) != null) {
+                    if (chunk.getComponent(i, NPCComponent.getComponentType()) != null || chunk.getComponent(i, FounderMonumentStatueSkin.getComponentType()) != null) {
                         continue;
                     }
                     PersistentModel saved = chunk.getComponent(i, PersistentModel.getComponentType());

@@ -35,7 +35,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.FromPrefab;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.Invulnerable;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.core.prefab.PrefabRotation;
 import com.hypixel.hytale.server.core.prefab.event.PrefabPlaceEntityEvent;
 import com.hypixel.hytale.server.core.prefab.selection.buffer.PrefabBufferCall;
@@ -543,7 +543,7 @@ public final class ConstructionPasteOps {
             return false;
         }
         WorldChunk chunk = resolveTickingChunk(world, bx, bz);
-        if (chunk == null || !chunk.getReference().isValid()) {
+        if (chunk == null || ChunkSectionBlockUtil.columnRef(world, chunk) == null) {
             LOGGER.at(Level.WARNING).log(
                 "Interactive block placement: ticking chunk unavailable at %d,%d,%d (%s)",
                 bx,
@@ -574,8 +574,8 @@ public final class ConstructionPasteOps {
             }
         }
         if (pb.supportValue() != 0 || PrefabSupportUtil.requiresNeighborSupport(block, pb.blockRotation())) {
-            Ref<ChunkStore> columnRef = chunk.getReference();
-            if (columnRef.isValid()) {
+            Ref<ChunkStore> columnRef = ChunkSectionBlockUtil.columnRef(world, chunk);
+            if (columnRef != null) {
                 Store<ChunkStore> store = columnRef.getStore();
                 Ref<ChunkStore> section = ChunkSectionBlockUtil.sectionRefAt(world, bx, by, bz);
                 if (section != null) {
@@ -716,7 +716,7 @@ public final class ConstructionPasteOps {
             int by = origin.y + pb.y;
             int bz = origin.z + pb.z;
             WorldChunk chunk = ChunkSectionBlockUtil.worldChunkIfInMemory(world, ChunkUtil.indexChunkFromBlock(bx, bz));
-            if (chunk == null || !chunk.getReference().isValid()) {
+            if (chunk == null || ChunkSectionBlockUtil.columnRef(world, chunk) == null) {
                 continue;
             }
             if (pb.blockId == 0) {
@@ -749,7 +749,7 @@ public final class ConstructionPasteOps {
         int by = origin.y + pb.y;
         int bz = origin.z + pb.z;
         WorldChunk chunk = ChunkSectionBlockUtil.worldChunkIfInMemory(world, ChunkUtil.indexChunkFromBlock(bx, bz));
-        if (chunk == null || !chunk.getReference().isValid()) {
+        if (chunk == null || ChunkSectionBlockUtil.columnRef(world, chunk) == null) {
             return false;
         }
         BlockType block = blockTypeMap.getAsset(pb.blockId);
@@ -893,7 +893,7 @@ public final class ConstructionPasteOps {
         int by = origin.y + pb.y();
         int bz = origin.z + pb.z();
         WorldChunk chunk = ChunkSectionBlockUtil.worldChunkIfInMemory(world, ChunkUtil.indexChunkFromBlock(bx, bz));
-        if (chunk == null || !chunk.getReference().isValid()) {
+        if (chunk == null || ChunkSectionBlockUtil.columnRef(world, chunk) == null) {
             return false;
         }
         if (pb.blockId() == 0) {
@@ -932,8 +932,8 @@ public final class ConstructionPasteOps {
             SET_BLOCK_SETTINGS_PLACE
         );
         if (pb.supportValue() != 0 || PrefabSupportUtil.requiresNeighborSupport(block, pb.blockRotation())) {
-            Ref<ChunkStore> ref = chunk.getReference();
-            if (ref.isValid()) {
+            Ref<ChunkStore> ref = ChunkSectionBlockUtil.columnRef(world, chunk);
+            if (ref != null) {
                 Store<ChunkStore> store = ref.getStore();
                 Ref<ChunkStore> section = ChunkSectionBlockUtil.sectionRefAt(world, bx, by, bz);
                 if (section != null) {
@@ -1131,7 +1131,7 @@ public final class ConstructionPasteOps {
         clone.ensureComponent(FromPrefab.getComponentType());
         // Decorative prefab props (sign models, bench item props, etc.) are valid melee targets unless marked
         // Invulnerable. NPCs keep role-driven invulnerability; players must never be tagged here.
-        if (clone.getComponent(NPCEntity.getComponentType()) == null
+        if (clone.getComponent(NPCComponent.getComponentType()) == null
             && clone.getComponent(Player.getComponentType()) == null
             && clone.getComponent(Invulnerable.getComponentType()) == null) {
             clone.ensureComponent(Invulnerable.getComponentType());

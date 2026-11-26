@@ -12,7 +12,7 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.EntityModule;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -27,15 +27,15 @@ final class RaidQuestMarchAggro {
 
     static void tryEngageNearbyPlayers(
         @Nonnull Ref<EntityStore> mobRef,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Vector3d mobPos,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        if (RaidQuestMarchUtil.isEngagedInCombat(npc)) {
+        if (RaidQuestMarchUtil.isEngagedInCombat(mobRef, npc)) {
             return;
         }
-        if (hasBuiltInMarchAggro(npc)) {
+        if (hasBuiltInMarchAggro(mobRef, npc)) {
             return;
         }
         Ref<EntityStore> playerRef = nearestPlayerRef(store, mobPos, PLAYER_DETECT_RANGE);
@@ -45,7 +45,7 @@ final class RaidQuestMarchAggro {
         engagePlayer(mobRef, npc, playerRef, commandBuffer);
     }
 
-    private static boolean hasBuiltInMarchAggro(@Nonnull NPCEntity npc) {
+    private static boolean hasBuiltInMarchAggro(@Nonnull Ref<EntityStore> mobRef, @Nonnull NPCComponent npc) {
         if (RaidQuestMarchUtil.isFlyingNpc(npc)) {
             return false;
         }
@@ -53,7 +53,6 @@ final class RaidQuestMarchAggro {
         if (role == null) {
             return false;
         }
-        Ref<EntityStore> mobRef = npc.getReference();
         if (mobRef == null) {
             return false;
         }
@@ -98,11 +97,11 @@ final class RaidQuestMarchAggro {
 
     private static void engagePlayer(
         @Nonnull Ref<EntityStore> mobRef,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Ref<EntityStore> playerRef,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        RtsGuardCombatSupport.lockCombatTarget(npc, playerRef, commandBuffer);
+        RtsGuardCombatSupport.lockCombatTarget(mobRef, npc, playerRef, commandBuffer);
         Role role = npc.getRole();
         if (role == null) {
             return;
@@ -119,6 +118,6 @@ final class RaidQuestMarchAggro {
         } else if (helper.getStateIndex("Alerted") >= 0) {
             NpcSupportUtil.setState(mobRef, "Alerted", null, commandBuffer);
         }
-        commandBuffer.putComponent(mobRef, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(mobRef, NPCComponent.getComponentType(), npc);
     }
 }

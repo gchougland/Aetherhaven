@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.inventory.*;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 /** Equipment exchanges run on the world thread and never grant a free removable starter kit. */
 public final class GuardKitService {
@@ -50,7 +50,7 @@ public final class GuardKitService {
         if(ref==null||!ref.isValid())return "This resident must be nearby and awake.";
         var identity=store.getComponent(ref,TownsfolkCharacterBinding.getComponentType());
         var binding=store.getComponent(ref,TownVillagerBinding.getComponentType());
-        var npc=store.getComponent(ref,NPCEntity.getComponentType());
+        var npc=store.getComponent(ref,NPCComponent.getComponentType());
         if(identity==null||binding==null||!character.equals(identity.getCharacterId())||!town.getTownId().equals(binding.getTownId()))return "This resident is no longer available.";
         if(store.getComponent(ref,DeathComponent.getComponentType())!=null)return "Revive this resident before changing equipment.";
         if(npc==null||npc.getRole()==null||npc.getRole().isRoleChangeRequested())return "Wait until this resident finishes changing duty.";

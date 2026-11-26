@@ -19,7 +19,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -127,8 +127,8 @@ public final class GaiaAltarCompletion {
                 if (ref == null || !ref.isValid()) {
                     continue;
                 }
-                var npcType = NPCEntity.getComponentType();
-                NPCEntity npc = npcType != null ? store.getComponent(ref, npcType) : null;
+                var npcType = NPCComponent.getComponentType();
+                NPCComponent npc = npcType != null ? store.getComponent(ref, npcType) : null;
                 if (npc != null && AetherhavenConstants.NPC_PRIESTESS.equals(npc.getRoleName())) {
                     return ref;
                 }

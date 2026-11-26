@@ -19,7 +19,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathSystems;
 import com.hypixel.hytale.server.core.modules.entity.item.ItemComponent;
 import com.hypixel.hytale.server.core.modules.item.ItemModule;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +35,7 @@ public final class HuntingKnifeBonusDropSystem extends DeathSystems.OnDeathSyste
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return NPCEntity.getComponentType();
+        return NPCComponent.getComponentType();
     }
 
     @Override
@@ -63,7 +63,7 @@ public final class HuntingKnifeBonusDropSystem extends DeathSystems.OnDeathSyste
         if (weapon == null || !AetherhavenConstants.ITEM_HUNTING_KNIFE.equals(weapon.getItemId())) {
             return;
         }
-        NPCEntity npc = store.getComponent(victimRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(victimRef, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }

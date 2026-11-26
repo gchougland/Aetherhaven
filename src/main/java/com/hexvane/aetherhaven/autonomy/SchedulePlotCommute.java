@@ -19,7 +19,7 @@ import org.joml.Vector3d;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -44,7 +44,7 @@ public final class SchedulePlotCommute {
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TownVillagerBinding binding,
         @Nonnull VillagerAutonomyState autonomy,
         long now,
@@ -57,7 +57,7 @@ public final class SchedulePlotCommute {
         if (TownVillagerBinding.isScheduleSuppressedKind(binding.getKind())) {
             return false;
         }
-        if (VillagerAutonomySystem.skipsPoiAutonomy(binding, npc)) {
+        if (VillagerAutonomySystem.skipsPoiAutonomy(binding, ref, npc)) {
             return false;
         }
         UUID plotUuid = binding.getPreferredPlotId();
@@ -133,7 +133,7 @@ public final class SchedulePlotCommute {
         }
         autonomy.setNextDecisionEpochMs(now + 120_000L);
         commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         VillagerAutonomySystem.applyAutonomyRoleState(ref, npc, commandBuffer);
         return true;
     }

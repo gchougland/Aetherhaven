@@ -10,7 +10,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 
 public final class TownAdmission {
@@ -51,7 +51,7 @@ public final class TownAdmission {
         if (npc == null || !npc.isValid()) return null;
         var uuid = store.getComponent(npc, UUIDComponent.getComponentType());
         var character = store.getComponent(npc, com.hexvane.aetherhaven.townsfolk.TownsfolkCharacterBinding.getComponentType());
-        var entity = store.getComponent(npc, NPCEntity.getComponentType());
+        var entity = store.getComponent(npc, NPCComponent.getComponentType());
         return blocked(plugin, town, uuid == null ? null : uuid.getUuid(), character != null || entity == null ? null : entity.getRoleName());
     }
 

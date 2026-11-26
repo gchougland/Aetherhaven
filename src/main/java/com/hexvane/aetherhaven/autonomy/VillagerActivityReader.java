@@ -12,7 +12,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.MovementStates;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -29,8 +29,8 @@ public final class VillagerActivityReader {
         if (binding == null) {
             return null;
         }
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
-        boolean playerDialogue = npc != null && NpcFaceVisuals.isInInteractionDialogue(npc);
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
+        boolean playerDialogue = npc != null && NpcFaceVisuals.isInInteractionDialogue(ref, npc);
 
         VillagerLifeState life = store.getComponent(ref, VillagerLifeState.getComponentType());
         boolean conversation = life != null && life.session != null && life.session.talkingSinceMs != 0;

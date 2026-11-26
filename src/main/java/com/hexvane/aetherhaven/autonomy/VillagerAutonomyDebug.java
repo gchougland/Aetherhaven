@@ -4,11 +4,12 @@ import com.hexvane.aetherhaven.npc.NpcSupportUtil;
 import com.hexvane.aetherhaven.villager.TownVillagerBinding;
 import com.hypixel.hytale.server.npc.role.support.DebugSupport;
 import com.hypixel.hytale.component.CommandBuffer;
+import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.nameplate.Nameplate;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.RoleDebugFlags;
 import java.util.EnumSet;
 import javax.annotation.Nonnull;
@@ -39,7 +40,7 @@ public final class VillagerAutonomyDebug {
     public static void clearAutonomyDebugForNpc(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         store.tryRemoveComponent(ref, Nameplate.getComponentType());
         stripAutonomyDebugFlagsAndBuffers(ref, store, npc);
@@ -49,7 +50,7 @@ public final class VillagerAutonomyDebug {
     public static void clearAutonomyDebugForNpc(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         commandBuffer.tryRemoveComponent(ref, Nameplate.getComponentType());
         Store<EntityStore> store = commandBuffer.getStore();
@@ -59,12 +60,15 @@ public final class VillagerAutonomyDebug {
     private static void stripAutonomyDebugFlagsAndBuffers(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         if (npc.getRole() == null) {
             return;
         }
-        EnumSet<RoleDebugFlags> flags = npc.getRoleDebugFlags().clone();
+        if (store.getComponent(ref, DebugSupport.getComponentType()) == null) {
+            return;
+        }
+        EnumSet<RoleDebugFlags> flags = npc.getRoleDebugFlags(ref, store).clone();
         boolean changed = false;
         if (flags.remove(RoleDebugFlags.DisplayCustom)) {
             changed = true;
@@ -73,7 +77,7 @@ public final class VillagerAutonomyDebug {
             changed = true;
         }
         if (changed) {
-            npc.setRoleDebugFlags(flags);
+            npc.setRoleDebugFlags(ref, flags, store);
         }
         DebugSupport debug = NpcSupportUtil.debugSupport(store, ref);
         if (debug != null) {
@@ -86,11 +90,19 @@ public final class VillagerAutonomyDebug {
      * Ensures vanilla role debug flags needed for custom string + path vis are set. Idempotent; call each tick while the
      * debug tag is present.
      */
-    public static void ensureAutonomyDebugRoleFlags(@Nonnull NPCEntity npc) {
+    public static void ensureAutonomyDebugRoleFlags(
+        @Nonnull Ref<EntityStore> ref,
+        @Nonnull ComponentAccessor<EntityStore> accessor,
+        @Nonnull NPCComponent npc
+    ) {
         if (npc.getRole() == null) {
             return;
         }
-        EnumSet<RoleDebugFlags> flags = npc.getRoleDebugFlags().clone();
+        // 0.8 keeps role debug flags on the DebugSupport component, which getRoleDebugFlags asserts is present.
+        if (accessor.getComponent(ref, DebugSupport.getComponentType()) == null) {
+            return;
+        }
+        EnumSet<RoleDebugFlags> flags = npc.getRoleDebugFlags(ref, accessor).clone();
         boolean changed = false;
         if (flags.add(RoleDebugFlags.DisplayCustom)) {
             changed = true;
@@ -99,7 +111,7 @@ public final class VillagerAutonomyDebug {
             changed = true;
         }
         if (changed) {
-            npc.setRoleDebugFlags(flags);
+            npc.setRoleDebugFlags(ref, flags, accessor);
         }
     }
 }

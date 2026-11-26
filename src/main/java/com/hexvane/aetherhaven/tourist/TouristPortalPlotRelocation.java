@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
 import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -246,7 +246,7 @@ public final class TouristPortalPlotRelocation {
             if (!returning && !TouristPortalTickService.shouldTouristLeaveNow(rec, store)) {
                 continue;
             }
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc == null) {
                 continue;
             }
@@ -258,7 +258,7 @@ public final class TouristPortalPlotRelocation {
                 ref, store, plugin, npc, autonomy, now, town, world
             )) {
                 store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                store.putComponent(ref, NPCEntity.getComponentType(), npc);
+                store.putComponent(ref, NPCComponent.getComponentType(), npc);
                 TouristAutonomySystem.applyAutonomyRoleStateOnStore(ref, npc, store);
             }
         }
@@ -303,13 +303,13 @@ public final class TouristPortalPlotRelocation {
                 }
                 autonomy.setHomePortalId(fallback.getPortalId());
                 if (TouristAutonomySystem.isReturningHome(autonomy)) {
-                    NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                    NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                     if (npc != null
                         && TouristAutonomySystem.beginReturnToPortalOnStore(
                             ref, store, plugin, npc, autonomy, now, town, world
                         )) {
                         store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                        store.putComponent(ref, NPCEntity.getComponentType(), npc);
+                        store.putComponent(ref, NPCComponent.getComponentType(), npc);
                         TouristAutonomySystem.applyAutonomyRoleStateOnStore(ref, npc, store);
                     } else {
                         store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);

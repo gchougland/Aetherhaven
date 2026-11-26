@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import org.joml.Vector3i;
@@ -115,13 +115,13 @@ public final class WorkplaceJobPlotReconcileService {
     ) {
         final int[] holder = {0};
         Query<EntityStore> q =
-            Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType(), UUIDComponent.getComponentType());
+            Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType(), UUIDComponent.getComponentType());
         store.forEachChunk(
             q,
             (chunk, commandBuffer) -> {
                 for (int i = 0; i < chunk.size(); i++) {
                     TownVillagerBinding binding = chunk.getComponent(i, TownVillagerBinding.getComponentType());
-                    NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                     UUIDComponent uc = chunk.getComponent(i, UUIDComponent.getComponentType());
                     if (binding == null || npc == null || uc == null || npc.getRoleName() == null) {
                         continue;

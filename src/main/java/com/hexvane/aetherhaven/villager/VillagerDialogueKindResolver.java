@@ -7,7 +7,7 @@ import com.hexvane.aetherhaven.worldnpc.WorldNpcSpawnRoles;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Locale;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -33,7 +33,7 @@ public final class VillagerDialogueKindResolver {
             return FestivalKind.DEFAULT;
         }
         if (plugin != null) {
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             if (npc != null && npc.getRoleName() != null && !npc.getRoleName().isBlank()) {
                 String role = resolveLogicalRoleId(store, npcRef, npc.getRoleName().trim());
                 VillagerDefinition vdef = plugin.getVillagerDefinitionCatalog().byNpcRoleId(role);

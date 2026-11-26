@@ -1,7 +1,6 @@
 package com.hexvane.aetherhaven.plot;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -30,7 +29,7 @@ public final class PlotTokenIconSync {
         if (uuid == null) {
             return;
         }
-        HytaleServer.SCHEDULED_EXECUTOR.schedule(
+        com.hexvane.aetherhaven.ModScheduler.schedule(
             () -> {
                 AetherhavenPlugin plugin = AetherhavenPlugin.get();
                 if (plugin == null) {

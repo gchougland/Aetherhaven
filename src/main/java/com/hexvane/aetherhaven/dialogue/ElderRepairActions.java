@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import org.joml.Vector3d;
 
@@ -27,7 +27,7 @@ public final class ElderRepairActions {
     public static TownRecord manageableTown(Ref<EntityStore> player, Store<EntityStore> store, Ref<EntityStore> elder) {
         var plugin = AetherhavenPlugin.get();
         if (plugin == null || elder == null || !elder.isValid()) return null;
-        var npc = store.getComponent(elder, NPCEntity.getComponentType());
+        var npc = store.getComponent(elder, NPCComponent.getComponentType());
         var binding = store.getComponent(elder, TownVillagerBinding.getComponentType());
         var pr = store.getComponent(player, PlayerRef.getComponentType());
         if (npc == null || !"Aetherhaven_Elder_Lyren".equals(npc.getRoleName()) || binding == null || pr == null) return null;

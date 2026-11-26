@@ -306,5 +306,12 @@ public final class TownExpansionMapThumbnails {
         protected CompletableFuture<byte[]> getBlob0() {
             return CompletableFuture.completedFuture(bytes);
         }
+
+        @Nonnull
+        @Override
+        protected java.lang.foreign.MemorySegment readBlobPrefix(int length) {
+            java.lang.foreign.MemorySegment all = java.lang.foreign.MemorySegment.ofArray(bytes);
+            return all.byteSize() > length ? all.asSlice(0, length) : all;
+        }
     }
 }

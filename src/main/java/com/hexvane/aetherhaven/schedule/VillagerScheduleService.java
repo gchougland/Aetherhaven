@@ -22,7 +22,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.UUID;
@@ -34,7 +34,7 @@ public final class VillagerScheduleService {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     static final Query<EntityStore> SCHEDULE_ENTITY_QUERY =
-        Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType(), UUIDComponent.getComponentType());
+        Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType(), UUIDComponent.getComponentType());
 
     private VillagerScheduleService() {}
 
@@ -98,12 +98,12 @@ public final class VillagerScheduleService {
     ) {
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
         TownVillagerBinding binding = archetypeChunk.getComponent(index, TownVillagerBinding.getComponentType());
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         UUIDComponent uc = archetypeChunk.getComponent(index, UUIDComponent.getComponentType());
         if (binding == null || npc == null || uc == null) {
             return;
         }
-        if (com.hexvane.aetherhaven.npc.NpcFaceVisuals.isInInteractionDialogue(npc)) return;
+        if (com.hexvane.aetherhaven.npc.NpcFaceVisuals.isInInteractionDialogue(ref, npc)) return;
         if (TownVillagerBinding.isScheduleSuppressedKind(binding.getKind())) {
             return;
         }

@@ -9,16 +9,16 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 
 /** Old saved bats are discarded on chunk load; active festivals recreate their temporary flock. */
 public final class HallowsEveBatLoadCleanupSystem extends RefSystem<EntityStore> {
-    private final ComponentType<EntityStore, NPCEntity> npcType;
+    private final ComponentType<EntityStore, NPCComponent> npcType;
 
-    public HallowsEveBatLoadCleanupSystem() { this(NPCEntity.getComponentType()); }
+    public HallowsEveBatLoadCleanupSystem() { this(NPCComponent.getComponentType()); }
 
-    HallowsEveBatLoadCleanupSystem(ComponentType<EntityStore, NPCEntity> npcType) { this.npcType = npcType; }
+    HallowsEveBatLoadCleanupSystem(ComponentType<EntityStore, NPCComponent> npcType) { this.npcType = npcType; }
 
     @Override
     public Query<EntityStore> getQuery() {

@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 
 /** Rebuilds missing NPC equipment from the saved guard loadout, never from a free kit item. */
@@ -30,7 +30,7 @@ public final class GuardEquipmentRestore {
         var plugin = AetherhavenPlugin.get();
         var binding = store.getComponent(ref, TownVillagerBinding.getComponentType());
         var uuid = store.getComponent(ref, UUIDComponent.getComponentType());
-        var npc = store.getComponent(ref, NPCEntity.getComponentType());
+        var npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (plugin == null || binding == null || uuid == null || npc == null || npc.getRole() == null
                 || npc.getRole().isRoleChangeRequested()
                 || store.getComponent(ref, DeathComponent.getComponentType()) != null) return;

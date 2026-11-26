@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hexvane.aetherhaven.economy.TownEconomyPresence;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 import org.joml.Vector3d;
 
@@ -26,7 +26,7 @@ public final class ApprenticeWorkService {
     private record Claim(String worker,long until) {}
     private static final Map<World,Map<UUID,Claim>> CLAIMS=Collections.synchronizedMap(new WeakHashMap<>());
     public static boolean tick(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
-                               NPCEntity npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
+                               NPCComponent npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
                                TownRecord town,TownManager manager,AetherhavenPlugin plugin) {
         var state=store.getComponent(ref,ApprenticeWorkState.getComponentType());
         var identity=store.getComponent(ref,TownsfolkCharacterBinding.getComponentType());
@@ -144,7 +144,7 @@ public final class ApprenticeWorkService {
             if(now-state.beganAt>30_000){state.routeRetries.failed(batch.workplaceId(),now);state.retryAt=now+1000;claims.remove(batch.workplaceId());stop(ref,npc,buffer,state);return false;}
             WorkTravelRecovery.keepMoving(ref,store,buffer,npc,position,state.approach,now);
             npc.setLeashPoint(new Vector3d(state.approach));VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
-            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCEntity.getComponentType(),npc);return true;
+            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCComponent.getComponentType(),npc);return true;
         }
         if(!state.working){state.beganAt=now;state.routeRetries.succeeded(batch.workplaceId());}
         state.working=true;NpcStandStill.hold(ref,store,npc,state.approach,buffer);
@@ -293,7 +293,7 @@ public final class ApprenticeWorkService {
         return Integer.MAX_VALUE;
     }
     private static boolean tickFood(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
-        NPCEntity npc,VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
+        NPCComponent npc,VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
         TownsfolkProgress progress,String worker,ApprenticeWorkState state,Map<UUID,Claim> claims,long now) {
         var world=store.getExternalData().getWorld();
         var site=town.getApprenticeWorkplaces().find(state.foodSite);
@@ -338,7 +338,7 @@ public final class ApprenticeWorkService {
             if(state.working)stopVisual(ref,buffer,state);
             WorkTravelRecovery.keepMoving(ref,store,buffer,npc,position,state.approach,now);
             npc.setLeashPoint(new Vector3d(state.approach));VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
-            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCEntity.getComponentType(),npc);return true;
+            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCComponent.getComponentType(),npc);return true;
         }
         state.working=true;NpcStandStill.hold(ref,store,npc,state.approach,buffer);
         if (now>=state.nextVisual) {
@@ -392,7 +392,7 @@ public final class ApprenticeWorkService {
     }
     /** One bed, one job, one worker. Seeding, tending and picking only count while the worker stands at the bed. */
     private static boolean tickGrower(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
-        NPCEntity npc,VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
+        NPCComponent npc,VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
         TownsfolkProgress progress,String worker,ApprenticeWorkState state,Map<UUID,Claim> claims,long now) {
         var world=store.getExternalData().getWorld();
         var site=town.getApprenticeWorkplaces().find(state.growerSite);
@@ -436,7 +436,7 @@ public final class ApprenticeWorkService {
             if(state.working)stopVisual(ref,buffer,state);
             WorkTravelRecovery.keepMoving(ref,store,buffer,npc,position,state.approach,now);
             npc.setLeashPoint(new Vector3d(state.approach));VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
-            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCEntity.getComponentType(),npc);return true;
+            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCComponent.getComponentType(),npc);return true;
         }
         if(!state.working)state.routeRetries.succeeded(site.id());
         state.working=true;NpcStandStill.hold(ref,store,npc,state.approach,buffer);
@@ -477,7 +477,7 @@ public final class ApprenticeWorkService {
         return NativeExcavation.workIssue(world,town,site,plugin,progress.skill(TownsfolkSkill.MINING))==null;
     }
     private static boolean tickExcavation(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
-        NPCEntity npc,VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
+        NPCComponent npc,VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
         TownsfolkProgress progress,String worker,ApprenticeWorkState state,Map<UUID,Claim> claims,long now) {
         var world=store.getExternalData().getWorld();var site=town.getApprenticeWorkplaces().find(state.excavationSite);
         var claim=site==null?null:claims.get(site.id());
@@ -554,7 +554,7 @@ public final class ApprenticeWorkService {
             npc.setLeashPoint(new Vector3d(state.approach));
             if(rail||plan.layout()==ExcavationPlan.Layout.ROOM)NpcSupportUtil.setState(ref,com.hexvane.aetherhaven.AetherhavenConstants.NPC_STATE_AUTONOMY_POI,"Fitting",buffer);
             else VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
-            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCEntity.getComponentType(),npc);return true;
+            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCComponent.getComponentType(),npc);return true;
         }
         if(!state.working)state.beganAt=now;
         state.working=true;NpcStandStill.hold(ref,store,npc,state.approach,buffer);
@@ -619,7 +619,7 @@ public final class ApprenticeWorkService {
             &&site.building().list().stream().anyMatch(order->NativeBuildingWork.issue(world,town,order)==null);
     }
     private static boolean tickBuilding(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
-        NPCEntity npc,VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
+        NPCComponent npc,VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
         TownsfolkProgress progress,String worker,ApprenticeWorkState state,Map<UUID,Claim> claims,long now) {
         var world=store.getExternalData().getWorld();var site=town.getApprenticeWorkplaces().find(state.buildingSite);
         if(site==null||!buildingUsable(world,town,site,progress)){if(site!=null)site.building().release(worker);stop(ref,npc,buffer,state);return false;}
@@ -674,7 +674,7 @@ public final class ApprenticeWorkService {
             if(state.nextVisual==0){state.nextVisual=BuilderWorkVisuals.CARRIED_STRIKE_DUE;state.excavationCarrying=true;BuilderWorkVisuals.carry(ref,buffer,plugin.getEquipmentProfileCatalog());}
             WorkTravelRecovery.keepMoving(ref,store,buffer,npc,position,state.approach,now);
             npc.setLeashPoint(new Vector3d(state.approach));VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
-            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCEntity.getComponentType(),npc);return true;
+            VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCComponent.getComponentType(),npc);return true;
         }
         var target=state.buildingTarget;int tier=state.furnishingEquipment.tier(WorkplaceEquipment.BUILDERS_BENCH);
         state.routeRetries.succeeded(site.id());state.working=true;NpcStandStill.hold(ref,store,npc,state.approach,buffer);
@@ -717,7 +717,7 @@ public final class ApprenticeWorkService {
      *
      * @return null when there is nothing to fetch now and building carries on
      */
-    private static Boolean tickSalvage(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,NPCEntity npc,
+    private static Boolean tickSalvage(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,NPCComponent npc,
         VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
         TownsfolkProgress progress,String worker,ApprenticeWorkState state,ApprenticeWorkplace site,Vector3d position,long now) {
         var world=store.getExternalData().getWorld();
@@ -770,7 +770,7 @@ public final class ApprenticeWorkService {
         }
         WorkTravelRecovery.keepMoving(ref,store,buffer,npc,position,state.approach,now);
         npc.setLeashPoint(new Vector3d(state.approach));VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
-        VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCEntity.getComponentType(),npc);return true;
+        VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,state.approach,null);buffer.putComponent(ref,NPCComponent.getComponentType(),npc);return true;
     }
     private static boolean usable(com.hypixel.hytale.server.core.universe.world.World world,WarehouseBatch batch,TownRecord town,AetherhavenPlugin plugin,TownsfolkProgress progress) {
         if(batch==null||batch.destination()==null)return false;
@@ -812,7 +812,7 @@ public final class ApprenticeWorkService {
         }
         return best==Integer.MAX_VALUE?0:best;
     }
-    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCEntity npc,CommandBuffer<EntityStore> buffer) {
+    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCComponent npc,CommandBuffer<EntityStore> buffer) {
         var state=store.getComponent(ref,ApprenticeWorkState.getComponentType());
         stop(ref,npc,buffer,state);
         // Other work, rest or a conversation takes over: a hammer kept out between pieces goes away at once.
@@ -823,7 +823,7 @@ public final class ApprenticeWorkService {
         NpcAnimationPlayback.stop(ref,AnimationSlot.Action,buffer);
         buffer.run(st->{if(ref.isValid())VillagerLifeProps.clear(ref,st);});
     }
-    private static void stop(Ref<EntityStore> ref,NPCEntity npc,CommandBuffer<EntityStore> buffer,ApprenticeWorkState state) {
+    private static void stop(Ref<EntityStore> ref,NPCComponent npc,CommandBuffer<EntityStore> buffer,ApprenticeWorkState state) {
         if(state==null)return;
         state.excavationGeneration++;
         state.foodSite=null;state.excavationSite=null;state.buildingSite=null;state.buildingTarget=null;state.salvageTarget=null;

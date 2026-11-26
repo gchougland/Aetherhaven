@@ -1,13 +1,13 @@
 {
   "about": "Which properties each Custom UI element type has. Written by UiTypeTable.generate; do not edit by hand. Run the tests once with AETHERHAVEN_WRITE_UI_TABLE set after a game update.",
   "game": {
-    "version": "0.7.5",
-    "patchline": "release",
-    "revision": "4f7cd77adb4da3434c247b6d2acb4486c391e976"
+    "version": "0.8.0-pre.6",
+    "patchline": "pre-release",
+    "revision": "7dcff5506cc0743fae9ccc09f624cd6058547fef"
   },
   "sources": {
     "docs": "The official Custom UI type documentation (Hypixel Studios), as read through its mirror at hytalemodding.dev/en/docs/official-documentation/custom-ui/type-documentation on 2026-10-10 for game 0.6.8 and recorded, table by table, in the hytale-modding skill (references/research/custom-ui-format.md, sections 2.1 to 2.4). A property marked documented false is one that file measured in the release game's documents but the documentation leaves out. Converted by a script, not retyped. This is the only part of the property table that is not read from the installed game.",
-    "files": "403 documents shipped with the game: 166 in Assets.zip Common/UI/Custom, 196 in Client/Data/Game/Interface, 41 in Client/Data/Editor/Interface. A number is how many elements of that type have the property written on them, templates resolved. The client refuses a document that writes an unknown property, so each is proof.",
+    "files": "402 documents shipped with the game: 166 in Assets.zip Common/UI/Custom, 195 in Client/Data/Game/Interface, 41 in Client/Data/Editor/Interface. A number is how many elements of that type have the property written on them, templates resolved. The client refuses a document that writes an unknown property, so each is proof.",
     "server": "52 classes of Server/HytaleServer.jar that name a game document: each text constant shaped like #Id.Property, counted for the element type #Id has in the documents that class names, when that is one type only.",
     "client": "Client/HytaleClient.exe: true when the program's member names include exactly this name. It says the name exists, not on which type."
   },
@@ -15,8 +15,8 @@
     "Visible": {
       "type": "Boolean",
       "docs": true,
-      "files": 577,
-      "server": 133,
+      "files": 576,
+      "server": 135,
       "client": true
     },
     "HitTestVisible": {
@@ -28,21 +28,21 @@
     "TooltipText": {
       "type": "String",
       "docs": true,
-      "files": 159,
+      "files": 158,
       "server": 12,
       "client": true
     },
     "TooltipTextSpans": {
       "type": "List<LabelSpan>",
       "docs": true,
-      "files": 9,
+      "files": 11,
       "server": 2,
       "client": true
     },
     "TextTooltipStyle": {
       "type": "TextTooltipStyle",
       "docs": true,
-      "files": 259,
+      "files": 261,
       "client": true
     },
     "TextTooltipShowDelay": {
@@ -54,19 +54,19 @@
     "Anchor": {
       "type": "Anchor",
       "docs": true,
-      "files": 5481,
+      "files": 5497,
       "client": true
     },
     "Padding": {
       "type": "Padding",
       "docs": true,
-      "files": 2478,
+      "files": 2489,
       "client": true
     },
     "FlexWeight": {
       "type": "Integer",
       "docs": true,
-      "files": 1104,
+      "files": 1127,
       "client": true
     },
     "ContentWidth": {
@@ -100,7 +100,7 @@
     "Background": {
       "type": "PatchStyle / String",
       "docs": true,
-      "files": 2273,
+      "files": 2280,
       "server": 11,
       "client": true
     },
@@ -137,13 +137,13 @@
         "LayoutMode": {
           "type": "LayoutMode",
           "docs": true,
-          "files": 3135,
+          "files": 3133,
           "client": true
         },
         "ScrollbarStyle": {
           "type": "ScrollbarStyle",
           "docs": true,
-          "files": 94,
+          "files": 95,
           "client": true
         },
         "NavExclude": {
@@ -174,7 +174,7 @@
           "type": "String",
           "docs": true,
           "files": 1718,
-          "server": 103,
+          "server": 105,
           "client": true
         },
         "TextSpans": {
@@ -205,7 +205,7 @@
         "Text": {
           "type": "String",
           "docs": true,
-          "files": 407,
+          "files": 406,
           "server": 17,
           "client": true
         },
@@ -224,7 +224,7 @@
         "Style": {
           "type": "TextButtonStyle",
           "docs": true,
-          "files": 437,
+          "files": 436,
           "server": 9,
           "client": true
         }
@@ -245,7 +245,7 @@
         "LayoutMode": {
           "type": "LayoutMode",
           "docs": true,
-          "files": 66,
+          "files": 68,
           "client": true
         },
         "Disabled": {
@@ -258,14 +258,14 @@
         "Style": {
           "type": "ButtonStyle",
           "docs": true,
-          "files": 257,
+          "files": 261,
           "server": 1,
           "client": true
         },
         "NavOrder": {
           "type": "?",
           "docs": false,
-          "files": 6,
+          "files": 7,
           "client": true
         }
       },
@@ -285,13 +285,13 @@
         "Value": {
           "type": "String",
           "docs": true,
-          "server": 27,
+          "server": 28,
           "client": true
         },
         "PlaceholderText": {
           "type": "String",
           "docs": true,
-          "files": 68,
+          "files": 69,
           "server": 1,
           "client": true
         },
@@ -304,13 +304,13 @@
         "Style": {
           "type": "InputFieldStyle",
           "docs": true,
-          "files": 126,
+          "files": 131,
           "client": true
         },
         "PlaceholderStyle": {
           "type": "InputFieldStyle",
           "docs": true,
-          "files": 129,
+          "files": 134,
           "client": true
         },
         "Decoration": {
@@ -383,7 +383,7 @@
         "Style": {
           "type": "DropdownBoxStyle",
           "docs": true,
-          "files": 95,
+          "files": 96,
           "client": true
         },
         "PanelTitleText": {
@@ -457,7 +457,7 @@
         "Style": {
           "type": "CheckBoxStyle",
           "docs": true,
-          "files": 84,
+          "files": 83,
           "client": true
         }
       },
@@ -556,7 +556,7 @@
         "BarTexturePath": {
           "type": "UI Path (String)",
           "docs": true,
-          "files": 57,
+          "files": 58,
           "client": true
         },
         "EffectTexturePath": {
@@ -1125,13 +1125,13 @@
         "Style": {
           "type": "InputFieldStyle",
           "docs": true,
-          "files": 8,
+          "files": 7,
           "client": true
         },
         "PlaceholderStyle": {
           "type": "InputFieldStyle",
           "docs": true,
-          "files": 8,
+          "files": 7,
           "client": true
         },
         "Decoration": {
@@ -1157,7 +1157,7 @@
         "MaxLength": {
           "type": "Integer",
           "docs": true,
-          "files": 2,
+          "files": 1,
           "client": true
         },
         "MaxLines": {
@@ -1168,25 +1168,23 @@
         "MaxVisibleLines": {
           "type": "Integer",
           "docs": true,
-          "files": 1,
           "client": true
         },
         "AutoGrow": {
           "type": "Boolean",
           "docs": true,
-          "files": 6,
+          "files": 5,
           "client": true
         },
         "ContentPadding": {
           "type": "Padding",
           "docs": true,
-          "files": 1,
           "client": true
         },
         "PlaceholderText": {
           "type": "String",
           "docs": true,
-          "files": 4,
+          "files": 3,
           "client": true
         }
       },
@@ -1729,7 +1727,7 @@
         "PlaceholderText": {
           "type": "String",
           "docs": true,
-          "files": 16,
+          "files": 15,
           "client": true
         },
         "PasswordChar": {
@@ -1740,13 +1738,13 @@
         "CollapsedWidth": {
           "type": "Integer",
           "docs": true,
-          "files": 16,
+          "files": 15,
           "client": true
         },
         "ExpandedWidth": {
           "type": "Integer",
           "docs": true,
-          "files": 16,
+          "files": 15,
           "client": true
         },
         "ExpandSound": {
@@ -1764,19 +1762,19 @@
         "Style": {
           "type": "InputFieldStyle",
           "docs": true,
-          "files": 16,
+          "files": 15,
           "client": true
         },
         "PlaceholderStyle": {
           "type": "InputFieldStyle",
           "docs": true,
-          "files": 16,
+          "files": 15,
           "client": true
         },
         "Decoration": {
           "type": "InputFieldDecorationStyle",
           "docs": true,
-          "files": 16,
+          "files": 15,
           "client": true
         },
         "AutoFocus": {

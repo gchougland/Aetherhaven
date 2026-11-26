@@ -23,7 +23,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import java.util.UUID;
 import java.util.ArrayList;
@@ -484,7 +484,7 @@ public final class VillagerDoorUtil {
         }
         Set<Ref<EntityStore>> ignored = role.getIgnoredEntitiesForAvoidance();
         store.forEachChunk(
-            Query.and(TransformComponent.getComponentType(), NPCEntity.getComponentType()),
+            Query.and(TransformComponent.getComponentType(), NPCComponent.getComponentType()),
             (archetypeChunk, commandBuffer) -> {
                 for (int i = 0; i < archetypeChunk.size(); i++) {
                     Ref<EntityStore> otherRef = archetypeChunk.getReferenceTo(i);
@@ -569,7 +569,7 @@ public final class VillagerDoorUtil {
     }
 
     /**
-     * True when a different {@link NPCEntity} is close enough to this door that closing it would cut off their path.
+     * True when a different {@link NPCComponent} is close enough to this door that closing it would cut off their path.
      */
     private static boolean isOtherNpcNearDoor(
         @Nonnull Store<EntityStore> store,
@@ -582,7 +582,7 @@ public final class VillagerDoorUtil {
         store.forEachChunk(
             Query.and(
                 TransformComponent.getComponentType(),
-                NPCEntity.getComponentType(),
+                NPCComponent.getComponentType(),
                 UUIDComponent.getComponentType()
             ),
             (archetypeChunk, commandBuffer) -> {

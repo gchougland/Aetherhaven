@@ -7,6 +7,7 @@ import com.hypixel.hytale.protocol.Color;
 import com.hypixel.hytale.server.core.asset.util.ColorParseUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.BlockChunk;
+import com.hypixel.hytale.server.core.universe.world.chunk.WorldChunk;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.worldgen.provider.IWorldGenProvider;
 import com.hypixel.hytale.server.core.universe.world.worldgen.provider.VoidWorldGenProvider;
@@ -67,13 +68,14 @@ public final class MuseumTint {
                         continue;
                     }
                     BlockChunk chunk = interior.getChunkStore().getStore().getComponent(ref, BlockChunk.getComponentType());
-                    if (chunk == null) {
+                    WorldChunk column = interior.getChunkStore().getStore().getComponent(ref, WorldChunk.getComponentType());
+                    if (chunk == null || column == null) {
                         continue;
                     }
                     for (int x = 0; x < ChunkUtil.SIZE; x++) {
                         for (int z = 0; z < ChunkUtil.SIZE; z++) {
                             if (chunk.getTint(x, z) != wanted) {
-                                chunk.setTint(x, z, wanted);
+                                chunk.setTint(column, x, z, wanted);
                                 changed++;
                             }
                         }
@@ -190,12 +192,13 @@ public final class MuseumTint {
                                 long index = ChunkUtil.indexChunk(cx, cz);
                                 Ref<ChunkStore> ref = seen.add(index) ? world.getChunkStore().getChunkReference(index) : null;
                                 BlockChunk chunk = ref == null || !ref.isValid() ? null : world.getChunkStore().getStore().getComponent(ref, BlockChunk.getComponentType());
-                                if (chunk == null) {
+                                WorldChunk column = chunk == null ? null : world.getChunkStore().getStore().getComponent(ref, WorldChunk.getComponentType());
+                                if (chunk == null || column == null) {
                                     continue;
                                 }
                                 for (int x = 0; x < ChunkUtil.SIZE; x++) {
                                     for (int z = 0; z < ChunkUtil.SIZE; z++) {
-                                        chunk.setTint(x, z, 0);
+                                        chunk.setTint(column, x, z, 0);
                                         changed++;
                                     }
                                 }

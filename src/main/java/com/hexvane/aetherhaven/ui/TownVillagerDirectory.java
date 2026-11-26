@@ -20,7 +20,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -50,7 +50,7 @@ public final class TownVillagerDirectory {
         Map<UUID, TownVillagerRow> byUuid = new LinkedHashMap<>();
         Set<String> loadedStoryRoleIds = new LinkedHashSet<>();
         Query<EntityStore> q =
-            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCEntity.getComponentType());
+            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCComponent.getComponentType());
         store.forEachChunk(
             q,
             (ArchetypeChunk<EntityStore> archetypeChunk, CommandBuffer<EntityStore> commandBuffer) -> {
@@ -60,7 +60,7 @@ public final class TownVillagerDirectory {
                         continue;
                     }
                     UUIDComponent uc = archetypeChunk.getComponent(i, UUIDComponent.getComponentType());
-                    NPCEntity npc = archetypeChunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = archetypeChunk.getComponent(i, NPCComponent.getComponentType());
                     if (uc == null || npc == null || npc.getRoleName() == null) {
                         continue;
                     }
@@ -277,7 +277,7 @@ public final class TownVillagerDirectory {
         Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(entityUuid);
         if (ref != null && ref.isValid()) {
             TownVillagerBinding b = store.getComponent(ref, TownVillagerBinding.getComponentType());
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (b != null && npc != null && npc.getRoleName() != null) {
                 String roleId = npc.getRoleName().trim();
                 if (TownResidentEligibility.includeInResidentList(town, entityUuid, b, roleId, plugin, catalog)) {

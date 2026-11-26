@@ -24,7 +24,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathSystems;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Iterator;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -66,7 +66,7 @@ public final class VillagerDeathHandlerSystem extends DeathSystems.OnDeathSystem
             return;
         }
 
-        NPCEntity npc = store.getComponent(victimRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(victimRef, NPCComponent.getComponentType());
         String roleId = npc != null && npc.getRoleName() != null ? npc.getRoleName().trim() : "";
         String kind = binding.getKind();
 

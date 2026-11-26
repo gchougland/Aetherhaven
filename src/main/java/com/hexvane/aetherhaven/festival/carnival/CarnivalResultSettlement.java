@@ -19,7 +19,7 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -313,7 +313,7 @@ public final class CarnivalResultSettlement {
                 if (ref == null || !ref.isValid()) {
                     continue;
                 }
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 if (npc != null && roleId.equals(npc.getRoleName())) {
                     return ref;
                 }

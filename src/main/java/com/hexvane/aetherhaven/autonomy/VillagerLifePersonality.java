@@ -8,7 +8,7 @@ import com.hexvane.aetherhaven.villager.TownVillagerBinding;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -51,7 +51,7 @@ final class VillagerLifePersonality {
                 if (trait != null) traits.add(trait);
             }
         } else {
-            var npc = store.getComponent(ref, NPCEntity.getComponentType());
+            var npc = store.getComponent(ref, NPCComponent.getComponentType());
             var definition = npc == null ? null : plugin.getVillagerDefinitionCatalog().byNpcRoleId(npc.getRoleName());
             if (definition == null && binding != null) {
                 String kind = binding.getKind().replaceFirst("^(visitor_|rescue_)", "");

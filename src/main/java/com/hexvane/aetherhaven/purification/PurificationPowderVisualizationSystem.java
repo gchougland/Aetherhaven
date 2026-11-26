@@ -300,6 +300,11 @@ public final class PurificationPowderVisualizationSystem extends EntityTickingSy
             head.teleportRotation(rot);
             holder.addComponent(TransformComponent.getComponentType(), new TransformComponent(position, rot));
             holder.ensureComponent(UUIDComponent.getComponentType());
+            // 0.8 dropped Entity#isCollidable; projectiles skip entities that carry this marker instead.
+            holder.addComponent(
+                com.hypixel.hytale.server.core.modules.entity.component.ProjectilePassthrough.getComponentType(),
+                com.hypixel.hytale.server.core.modules.entity.component.ProjectilePassthrough.INSTANCE
+            );
             pstore = world.getEntityStore().getStore();
             pstore.addEntity(holder, AddReason.SPAWN);
             Ref<EntityStore> bref = ent.getReference();

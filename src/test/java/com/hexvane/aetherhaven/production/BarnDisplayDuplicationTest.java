@@ -6,7 +6,7 @@ import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test;
 @Tag("town")
 class BarnDisplayDuplicationTest {
     private static final ComponentRegistry<EntityStore> REGISTRY = new ComponentRegistry<>();
-    private static final ComponentType<EntityStore, NPCEntity> NPC = REGISTRY.registerComponent(NPCEntity.class, NPCEntity::new);
+    private static final ComponentType<EntityStore, NPCComponent> NPC = REGISTRY.registerComponent(NPCComponent.class, NPCComponent::new);
     private static final List<Holder<EntityStore>> PARKED = new ArrayList<>();
     private static boolean sectionInactive;
 
@@ -48,7 +48,7 @@ class BarnDisplayDuplicationTest {
 
     private static Holder<EntityStore> animal(String role) {
         var holder = REGISTRY.newHolder();
-        var npc = new NPCEntity();
+        var npc = new NPCComponent();
         npc.setRoleName(role);
         holder.addComponent(NPC, npc);
         return holder;

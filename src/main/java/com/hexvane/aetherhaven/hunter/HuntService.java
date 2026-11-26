@@ -23,7 +23,7 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 import java.lang.ref.WeakReference;
 import java.util.*;
@@ -123,7 +123,7 @@ public final class HuntService extends TickingSystem<EntityStore> {
         var plugin=AetherhavenPlugin.get();if(plugin==null)return;
         var world=store.getExternalData().getWorld();var manager=AetherhavenWorldRegistries.getOrCreateTownManager(world,plugin);
         var hunters=new LinkedHashMap<UUID,Ref<EntityStore>>();var summons=new ArrayList<Ref<EntityStore>>();
-        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCEntity.getComponentType(),UUIDComponent.getComponentType()),(chunk,buffer)->{
+        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCComponent.getComponentType(),UUIDComponent.getComponentType()),(chunk,buffer)->{
             for(int i=0;i<chunk.size();i++) {
                 var b=chunk.getComponent(i,TownVillagerBinding.getComponentType());if(!KIND.equals(b.getKind()))continue;
                 var town=manager.getTown(b.getTownId());
@@ -233,13 +233,13 @@ public final class HuntService extends TickingSystem<EntityStore> {
         return found;
     }
     private static void travel(Ref<EntityStore> ref,Vector3d to,Store<EntityStore> store) {
-        var npc=store.getComponent(ref,NPCEntity.getComponentType());npc.setLeashPoint(new Vector3d(to));NpcSupportUtil.setState(ref,"AetherhavenAutonomy",null,store);
+        var npc=store.getComponent(ref,NPCComponent.getComponentType());npc.setLeashPoint(new Vector3d(to));NpcSupportUtil.setState(ref,"AetherhavenAutonomy",null,store);
         VillagerDoorUtil.tryOpenDoorsTowardLeash(store.getExternalData().getWorld(),position(ref,store),to,null);
     }
     private static void engage(Ref<EntityStore> ref,Ref<EntityStore> target,Store<EntityStore> store) {
         if(!alive(ref,store)||!alive(target,store))return;
-        var npc=store.getComponent(ref,NPCEntity.getComponentType());
-        RtsGuardCombatSupport.lockCombatTarget(npc,target,store);
+        var npc=store.getComponent(ref,NPCComponent.getComponentType());
+        RtsGuardCombatSupport.lockCombatTarget(ref, npc,target,store);
         var support=NpcSupportUtil.stateSupport(store,ref);if(support==null)return;
         // Native creatures use different top-level combat states. Never force a guard-only state.
         for(String state:List.of("Combat","Attack","Chase"))if(support.getStateHelper().getStateIndex(state)>=0) {
@@ -264,7 +264,7 @@ public final class HuntService extends TickingSystem<EntityStore> {
     private static boolean alive(Ref<EntityStore> ref,Store<EntityStore> store) {return ref!=null&&ref.isValid()&&store.getComponent(ref,DeathComponent.getComponentType())==null&&health(ref,store)!=null&&health(ref,store).get()>0;}
     private static void heal(Ref<EntityStore> ref,float amount,Store<EntityStore> store) {var hp=health(ref,store);if(hp!=null&&hp.get()>0)store.getComponent(ref,EntityStatMap.getComponentType()).setStatValue(DefaultEntityStatTypes.getHealth(),Math.min(hp.getMax(),hp.get()+amount));}
     private static void applyMaxHealth(Ref<EntityStore> ref,float max,Store<EntityStore> store) {
-        var npc=store.getComponent(ref,NPCEntity.getComponentType());
+        var npc=store.getComponent(ref,NPCComponent.getComponentType());
         store.getComponent(ref,EntityStatMap.getComponentType()).putModifier(DefaultEntityStatTypes.getHealth(),"aetherhaven:hunter_training",new StaticModifier(Modifier.ModifierTarget.MAX,StaticModifier.CalculationType.ADDITIVE,max-npc.getRole().getInitialMaxHealth()));
     }
     private static void remove(WeakReference<Ref<EntityStore>> reference,Store<EntityStore> store) {var ref=reference.get();if(ref!=null&&ref.isValid())store.removeEntity(ref,RemoveReason.REMOVE);reference.clear();}
@@ -275,7 +275,7 @@ public final class HuntService extends TickingSystem<EntityStore> {
             var effects=store.getComponent(hunter,com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent.getComponentType());
             if(effects!=null)for(int effect:effects.getActiveEffectIndexes())if(!r.previousEffects.contains(effect))
                 effects.removeEffect(hunter,effect,com.hypixel.hytale.server.core.asset.type.entityeffect.config.RemovalBehavior.COMPLETE,store);
-            RtsGuardCombatSupport.clearCombatTarget(store.getComponent(hunter,NPCEntity.getComponentType()),store);NpcSupportUtil.setState(hunter,"Idle",null,store);
+            RtsGuardCombatSupport.clearCombatTarget(hunter,store.getComponent(hunter,NPCComponent.getComponentType()),store);NpcSupportUtil.setState(hunter,"Idle",null,store);
             if(restore) {
                 heal(hunter,Float.MAX_VALUE,store);
                 var layout=r.layout();var to=layout.hunterStand();

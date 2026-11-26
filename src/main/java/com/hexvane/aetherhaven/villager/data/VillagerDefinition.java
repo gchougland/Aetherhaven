@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 
 /**
  * Gameplay metadata for an NPC role (dialogue keys, rep, inn pool, schedule location bindings). Loaded from
- * {@code Server/Aetherhaven/Villagers/}. {@link #getNpcRoleId()} matches Hytale {@code NPCEntity} role name.
+ * {@code Server/Aetherhaven/Villagers/}. {@link #getNpcRoleId()} matches Hytale {@code NPCComponent} role name.
  */
 public final class VillagerDefinition {
     /** Optional integration override; omitted roles use the standard recruitment ladder. */

@@ -60,11 +60,20 @@ public final class ChunkSectionBlockUtil {
     }
 
     /**
+     * The column's entity in the chunk store, or null once it has left memory. Game 0.8 made {@link WorldChunk} a
+     * plain component that no longer keeps its own reference; the store's chunk index is the way back.
+     */
+    @Nullable
+    public static Ref<ChunkStore> columnRef(@Nonnull World world, @Nonnull WorldChunk chunk) {
+        return chunkRefIfInMemory(world, chunk.getIndex());
+    }
+
+    /**
      * Whether a chunk column is simulating. Since Hytale 0.7.0 a column that is not carries the engine's
      * {@code NonTicking} marker component, as chunk sections do; the old {@code ChunkFlag.TICKING} is gone.
      */
     public static boolean isTicking(@Nonnull World world, @Nonnull WorldChunk chunk) {
-        Ref<ChunkStore> ref = chunk.getReference();
+        Ref<ChunkStore> ref = columnRef(world, chunk);
         return ref != null
             && ref.isValid()
             && !world.getChunkStore().getStore().getArchetype(ref).contains(ChunkStore.REGISTRY.getNonTickingComponentType());
@@ -75,7 +84,7 @@ public final class ChunkSectionBlockUtil {
      * chunk loading does when a ticking column is asked for. World thread only, and not from a chunk store system.
      */
     public static void startTicking(@Nonnull World world, @Nonnull WorldChunk chunk) {
-        Ref<ChunkStore> ref = chunk.getReference();
+        Ref<ChunkStore> ref = columnRef(world, chunk);
         if (ref != null && ref.isValid()) {
             world.getChunkStore().getStore().tryRemoveComponent(ref, ChunkStore.REGISTRY.getNonTickingComponentType());
         }

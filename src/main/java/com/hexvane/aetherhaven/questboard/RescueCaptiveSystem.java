@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import org.joml.Vector3d;
 
@@ -38,7 +38,7 @@ public final class RescueCaptiveSystem extends EntityTickingSystem<EntityStore> 
     public Query<EntityStore> getQuery() {
         return Query.and(
             TownsfolkCharacterBinding.getComponentType(),
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             TransformComponent.getComponentType(),
             UUIDComponent.getComponentType()
         );
@@ -61,7 +61,7 @@ public final class RescueCaptiveSystem extends EntityTickingSystem<EntityStore> 
         if (captive == null) {
             return;
         }
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         TransformComponent transform = chunk.getComponent(index, TransformComponent.getComponentType());
         if (npc == null || transform == null || npc.getRole() == null) {
             return;
@@ -73,7 +73,7 @@ public final class RescueCaptiveSystem extends EntityTickingSystem<EntityStore> 
         NpcStandStill.maintainHold(ref, npc, captive.anchor, commandBuffer);
         captive.sincePose += dt;
         boolean wantSeated = captive.tied;
-        if (wantSeated != captive.seated || (wantSeated && captive.sincePose >= POSE_REFRESH_SECONDS && !NpcFaceVisuals.isInInteractionDialogue(npc))) {
+        if (wantSeated != captive.seated || (wantSeated && captive.sincePose >= POSE_REFRESH_SECONDS && !NpcFaceVisuals.isInInteractionDialogue(ref, npc))) {
             NpcAnimationPlayback.play(ref, npc, AnimationSlot.Status, wantSeated ? TIED_POSE : null, commandBuffer);
             captive.seated = wantSeated;
             captive.sincePose = 0.0F;

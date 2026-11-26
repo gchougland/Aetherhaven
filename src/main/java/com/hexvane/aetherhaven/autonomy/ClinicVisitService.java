@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.lang.ref.WeakReference;
 import java.util.*;
 import org.joml.Vector3d;
@@ -57,7 +57,7 @@ public final class ClinicVisitService {
         }
     }
     public static boolean tick(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
-            NPCEntity npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
+            NPCComponent npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
             TownRecord town,AetherhavenPlugin plugin) {
         var v=VISITS.computeIfAbsent(ref,ignored->new Visit());
         var stats=store.getComponent(ref,EntityStatMap.getComponentType());
@@ -145,11 +145,11 @@ public final class ClinicVisitService {
             WorkTravelRecovery.keepMoving(ref,store,buffer,npc,transform.getPosition(),v.destination,now);
             npc.setLeashPoint(new Vector3d(v.destination));VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
             VillagerDoorUtil.tryOpenDoorsTowardLeash(world,transform.getPosition(),v.destination,null);
-            buffer.putComponent(ref,NPCEntity.getComponentType(),npc);
+            buffer.putComponent(ref,NPCComponent.getComponentType(),npc);
         }
         return true;
     }
-    private static void begin(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,NPCEntity npc,
+    private static void begin(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,NPCComponent npc,
             VillagerNeeds needs,VillagerAutonomyState autonomy,AetherhavenPlugin plugin,Visit v) {
         MiningWorkService.interrupt(ref,store,npc,buffer);TimberWorkService.interrupt(ref,store,npc,buffer);FieldWorkService.interrupt(ref,store,npc,buffer);GardenWorkService.interrupt(ref,store,npc,buffer);ShopClerkWorkService.interrupt(ref,store,npc,buffer);
         ApprenticeWorkService.interrupt(ref,store,npc,buffer);CourierWorkService.interrupt(ref,store,npc,buffer);
@@ -161,7 +161,7 @@ public final class ClinicVisitService {
     private static void face(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,Vector3d from,Vector3d to) {
         PoiAutonomyVisuals.applyBodyYaw(ref,store,buffer,(float)(Math.atan2(to.x-from.x,to.z-from.z)+Math.PI));
     }
-    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCEntity npc,CommandBuffer<EntityStore> buffer) {
+    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCComponent npc,CommandBuffer<EntityStore> buffer) {
         var v=VISITS.get(ref);if(v==null||!v.active)return;
         NpcStandStill.release(ref,npc,buffer);
         if(v.treating)buffer.run(s->{if(ref.isValid())AnimationUtils.stopAnimation(ref,AnimationSlot.Action,s);});

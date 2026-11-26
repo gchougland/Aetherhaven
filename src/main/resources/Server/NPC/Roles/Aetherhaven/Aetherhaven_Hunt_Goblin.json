@@ -24,8 +24,6 @@
             "DamageEffects": {
               "Knockback": {
                 "Force": 0.15,
-                "RelativeX": 0,
-                "RelativeZ": -1,
                 "VelocityY": 0.6,
                 "VelocityType": "Set"
               },
@@ -53,8 +51,6 @@
             "DamageEffects": {
               "Knockback": {
                 "Force": 0.15,
-                "RelativeX": 0,
-                "RelativeZ": -1,
                 "VelocityY": 0.6,
                 "VelocityType": "Set"
               },

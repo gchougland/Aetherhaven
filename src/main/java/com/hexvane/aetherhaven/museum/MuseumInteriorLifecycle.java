@@ -11,7 +11,6 @@ import com.hypixel.hytale.builtin.instances.InstancesPlugin;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -243,7 +242,7 @@ public final class MuseumInteriorLifecycle {
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Harming());
         if (!started) {
             started = true;
-            HytaleServer.SCHEDULED_EXECUTOR.scheduleWithFixedDelay(MuseumInteriorLifecycle::sweep, SWEEP_SECONDS, SWEEP_SECONDS, TimeUnit.SECONDS);
+            com.hexvane.aetherhaven.ModScheduler.scheduleWithFixedDelay(MuseumInteriorLifecycle::sweep, SWEEP_SECONDS, SWEEP_SECONDS, TimeUnit.SECONDS);
         }
     }
 
@@ -446,7 +445,7 @@ public final class MuseumInteriorLifecycle {
                         }
                         // The next interior waiting for its sleep need not wait for the next five-second sweep.
                         try {
-                            HytaleServer.SCHEDULED_EXECUTOR.execute(MuseumInteriorLifecycle::sweep);
+                            com.hexvane.aetherhaven.ModScheduler.execute(MuseumInteriorLifecycle::sweep);
                         } catch (RuntimeException shuttingDown) {
                             LOG.atFine().log("Museum interiors: no sweep after a sleep (%s)", shuttingDown);
                         }

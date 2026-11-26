@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.RoleUtils;
 import java.util.ArrayList;
 import java.util.List;
@@ -334,7 +334,7 @@ public final class BardPerformanceService {
       @Nonnull Store<EntityStore> store,
       @Nullable CommandBuffer<EntityStore> commandBuffer
   ) {
-    NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+    NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
     if (npc == null) {
       return;
     }
@@ -405,7 +405,7 @@ public final class BardPerformanceService {
       @Nonnull Store<EntityStore> store,
       @Nullable CommandBuffer<EntityStore> commandBuffer
   ) {
-    NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+    NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
     if (npc == null) {
       return;
     }
@@ -426,7 +426,7 @@ public final class BardPerformanceService {
 
   private static void equipLuteInHand(
       @Nonnull Ref<EntityStore> npcRef,
-      @Nonnull NPCEntity npc,
+      @Nonnull NPCComponent npc,
       @Nonnull Store<EntityStore> store,
       @Nullable CommandBuffer<EntityStore> commandBuffer
   ) {
@@ -442,7 +442,7 @@ public final class BardPerformanceService {
       @Nonnull Store<EntityStore> store,
       @Nullable CommandBuffer<EntityStore> commandBuffer
   ) {
-    NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+    NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
     if (npc == null) {
       return;
     }

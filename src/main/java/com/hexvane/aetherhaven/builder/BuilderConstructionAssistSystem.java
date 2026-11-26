@@ -36,7 +36,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionController;
 import com.hypixel.hytale.server.npc.movement.NavState;
 import org.joml.Vector3d;
@@ -73,7 +73,7 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType());
     }
 
     @Override
@@ -85,7 +85,7 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         TownVillagerBinding binding = archetypeChunk.getComponent(index, TownVillagerBinding.getComponentType());
         if (npc == null || binding == null) {
             return;
@@ -98,7 +98,7 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
         if (!AetherhavenConstants.NPC_BUILDER.equals(npc.getRoleName())) {
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             // Talking to him at a site does not stop the work he is standing at, as before.
             BuilderConstructionAssistState talking =
                 archetypeChunk.getComponent(index, BuilderConstructionAssistState.getComponentType());
@@ -166,7 +166,7 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
             int prevPhase = assist.getPhase();
             assist.setPhase(BuilderConstructionAssistState.PHASE_ASSIST);
             npc.setLeashPoint(new Vector3d(tx, ty, tz));
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             BuilderConstructionVisuals.beginAssist(ref, store, commandBuffer, plugin, npc);
             // Renewed every tick he is here: the site keeps his pace, and he earns Mastery, only while he really is.
             boolean renewed =
@@ -188,7 +188,7 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
 
         assist.setPhase(BuilderConstructionAssistState.PHASE_TRAVEL);
         npc.setLeashPoint(new Vector3d(tx, ty, tz));
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         tickAssistTravel(world, npc, pos, npc.getLeashPoint(), assist);
         applyAutonomySeek(ref, npc, commandBuffer);
         commandBuffer.putComponent(ref, BuilderConstructionAssistState.getComponentType(), assist);
@@ -229,7 +229,7 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
 
     private static void tickAssistTravel(
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Vector3d pos,
         @Nonnull Vector3d leash,
         @Nonnull BuilderConstructionAssistState assist
@@ -258,21 +258,21 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
 
     private static void applyAutonomySeek(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        if (npc.getRole() == null || !VillagerAutonomySystemSupports.supportsAutonomyPoiRoleState(npc)) {
+        if (npc.getRole() == null || !VillagerAutonomySystemSupports.supportsAutonomyPoiRoleState(ref, npc)) {
             return;
         }
         NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_AUTONOMY_POI, null, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private void clearAssist(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull BuilderConstructionAssistState assist,
         @Nullable UUID plotId
     ) {
@@ -293,7 +293,7 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull BuilderConstructionAssistState assist
     ) {
         long now = System.nanoTime();
@@ -304,7 +304,7 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
         BuilderConstructionVisuals.swingHammer(ref, store, commandBuffer, npc);
     }
 
-    private boolean isOnWorkSchedule(@Nonnull Store<EntityStore> store, @Nonnull NPCEntity npc) {
+    private boolean isOnWorkSchedule(@Nonnull Store<EntityStore> store, @Nonnull NPCComponent npc) {
         VillagerDefinition vdef = plugin.getVillagerDefinitionCatalog().byNpcRoleId(AetherhavenConstants.NPC_BUILDER);
         if (vdef == null) {
             return false;
@@ -388,8 +388,8 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
     static final class VillagerAutonomySystemSupports {
         private VillagerAutonomySystemSupports() {}
 
-        static boolean supportsAutonomyPoiRoleState(@Nonnull NPCEntity npc) {
-            return com.hexvane.aetherhaven.autonomy.VillagerAutonomySystem.supportsAutonomyPoiRoleState(npc);
+        static boolean supportsAutonomyPoiRoleState(@Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc) {
+            return com.hexvane.aetherhaven.autonomy.VillagerAutonomySystem.supportsAutonomyPoiRoleState(ref, npc);
         }
     }
 }

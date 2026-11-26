@@ -6,18 +6,18 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.components.SpawnBeaconReference;
 import com.hypixel.hytale.server.npc.components.SpawnMarkerReference;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 
 /**
- * Town NPCs are normal {@link NPCEntity} instances. The mod spawns them from code, but saved entities can still carry
+ * Town NPCs are normal {@link NPCComponent} instances. The mod spawns them from code, but saved entities can still carry
  * spawn configuration, environment indices, or spawn reference components, and other engine systems can set despawn
  * state. This clears those fields for entities with {@link TownVillagerBinding} so ambient NPC despawn rules stay off.
  */
 public final class TownVillagerNpcWorldSpawnSanitizeUtil {
     private TownVillagerNpcWorldSpawnSanitizeUtil() {}
 
-    public static boolean needsSanitize(@Nonnull Ref<EntityStore> ref, @Nonnull NPCEntity npc, @Nonnull Store<EntityStore> store) {
+    public static boolean needsSanitize(@Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc, @Nonnull Store<EntityStore> store) {
         if (store.getComponent(ref, SpawnBeaconReference.getComponentType()) != null) {
             return true;
         }
@@ -35,7 +35,7 @@ public final class TownVillagerNpcWorldSpawnSanitizeUtil {
 
     public static void sanitize(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {

@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.commands.NPCMultiSelectCommandBase;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.RoleDebugFlags;
 import java.util.EnumSet;
 import com.hypixel.hytale.protocol.GameMode;
@@ -66,7 +66,7 @@ public final class AetherhavenAutonomyDebugCommand extends AbstractCommandCollec
         @Override
         protected void execute(
             @Nonnull CommandContext context,
-            @Nonnull NPCEntity npc,
+            @Nonnull NPCComponent npc,
             @Nonnull World world,
             @Nonnull Store<EntityStore> store,
             @Nonnull Ref<EntityStore> ref
@@ -80,18 +80,18 @@ public final class AetherhavenAutonomyDebugCommand extends AbstractCommandCollec
             boolean next = !VillagerAutonomyDebug.isEnabled(store, ref);
             if (next) {
                 store.putComponent(ref, VillagerAutonomyDebugTag.getComponentType(), new VillagerAutonomyDebugTag());
-                EnumSet<RoleDebugFlags> flags = npc.getRoleDebugFlags().clone();
+                EnumSet<RoleDebugFlags> flags = npc.getRoleDebugFlags(ref, store).clone();
                 flags.add(RoleDebugFlags.DisplayCustom);
                 flags.add(RoleDebugFlags.VisPath);
                 store.tryRemoveComponent(ref, Nameplate.getComponentType());
-                npc.setRoleDebugFlags(flags);
+                npc.setRoleDebugFlags(ref, flags, store);
                 context.sendMessage(Message.translation("aetherhaven_world_debug.aetherhaven.debug.autonomy.toggledOn"));
             } else {
                 store.tryRemoveComponent(ref, VillagerAutonomyDebugTag.getComponentType());
                 VillagerAutonomyDebug.clearAutonomyDebugForNpc(ref, store, npc);
                 context.sendMessage(Message.translation("aetherhaven_world_debug.aetherhaven.debug.autonomy.toggledOff"));
             }
-            store.putComponent(ref, NPCEntity.getComponentType(), npc);
+            store.putComponent(ref, NPCComponent.getComponentType(), npc);
         }
     }
 
@@ -103,7 +103,7 @@ public final class AetherhavenAutonomyDebugCommand extends AbstractCommandCollec
         @Override
         protected void execute(
             @Nonnull CommandContext context,
-            @Nonnull NPCEntity npc,
+            @Nonnull NPCComponent npc,
             @Nonnull World world,
             @Nonnull Store<EntityStore> store,
             @Nonnull Ref<EntityStore> ref
@@ -135,7 +135,7 @@ public final class AetherhavenAutonomyDebugCommand extends AbstractCommandCollec
         @Override
         protected void execute(
             @Nonnull CommandContext context,
-            @Nonnull NPCEntity npc,
+            @Nonnull NPCComponent npc,
             @Nonnull World world,
             @Nonnull Store<EntityStore> store,
             @Nonnull Ref<EntityStore> ref
@@ -149,7 +149,7 @@ public final class AetherhavenAutonomyDebugCommand extends AbstractCommandCollec
             store.tryRemoveComponent(ref, VillagerAutonomyDebugTag.getComponentType());
             VillagerAutonomyDebug.clearAutonomyDebugForNpc(ref, store, npc);
             context.sendMessage(Message.translation("aetherhaven_world_debug.aetherhaven.debug.autonomy.cleared"));
-            store.putComponent(ref, NPCEntity.getComponentType(), npc);
+            store.putComponent(ref, NPCComponent.getComponentType(), npc);
         }
     }
 }

@@ -10,7 +10,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.components.messaging.BeaconSupport;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
@@ -29,13 +29,13 @@ public final class RtsGuardCombatSupport {
     /** Clears combat targeting and resumes RTS pathing toward a new hold point. */
     public static void resumeTravel(
         @Nonnull Ref<EntityStore> guardRef,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull ComponentAccessor<EntityStore> accessor,
         double holdX,
         double holdY,
         double holdZ
     ) {
-        clearCombatTarget(npc, accessor);
+        clearCombatTarget(guardRef, npc, accessor);
         npc.setLeashPoint(new Vector3d(holdX, holdY, holdZ));
         Role role = npc.getRole();
         if (role != null && NpcSupportUtil.stateName(guardRef.getStore(), guardRef).contains("Combat")) {
@@ -44,18 +44,18 @@ public final class RtsGuardCombatSupport {
                 stateSupport.setState(guardRef, AetherhavenConstants.NPC_STATE_GUARD_RTS_COMMAND, null, accessor);
             }
         }
-        accessor.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+        accessor.putComponent(guardRef, NPCComponent.getComponentType(), npc);
     }
 
     /** Locks a threat and enters combat for patrol, follow, and idle guards. */
     public static void engageAutonomousThreat(
         @Nonnull Ref<EntityStore> guardRef,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Ref<EntityStore> threatRef,
         @Nonnull ComponentAccessor<EntityStore> accessor,
         @Nullable CommandBuffer<EntityStore> commandBuffer
     ) {
-        lockCombatTarget(npc, threatRef, accessor);
+        lockCombatTarget(guardRef, npc, threatRef, accessor);
         promptCounterAttack(guardRef, threatRef, accessor, commandBuffer);
         Role role = npc.getRole();
         if (role == null) {
@@ -73,14 +73,15 @@ public final class RtsGuardCombatSupport {
             }
         }
         if (commandBuffer != null) {
-            commandBuffer.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(guardRef, NPCComponent.getComponentType(), npc);
         } else {
-            accessor.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+            accessor.putComponent(guardRef, NPCComponent.getComponentType(), npc);
         }
     }
 
     public static void lockCombatTarget(
-        @Nonnull NPCEntity npc,
+        @Nonnull Ref<EntityStore> guardRef,
+        @Nonnull NPCComponent npc,
         @Nonnull Ref<EntityStore> targetRef,
         @Nonnull ComponentAccessor<EntityStore> accessor
     ) {
@@ -88,7 +89,6 @@ public final class RtsGuardCombatSupport {
         if (role == null) {
             return;
         }
-        Ref<EntityStore> guardRef = npc.getReference();
         if (guardRef == null || !guardRef.isValid()) {
             return;
         }
@@ -107,12 +107,11 @@ public final class RtsGuardCombatSupport {
         }
     }
 
-    public static void clearCombatTarget(@Nonnull NPCEntity npc, @Nonnull ComponentAccessor<EntityStore> accessor) {
+    public static void clearCombatTarget(@Nonnull Ref<EntityStore> guardRef, @Nonnull NPCComponent npc, @Nonnull ComponentAccessor<EntityStore> accessor) {
         Role role = npc.getRole();
         if (role == null) {
             return;
         }
-        Ref<EntityStore> guardRef = npc.getReference();
         if (guardRef == null || !guardRef.isValid()) {
             return;
         }
@@ -168,7 +167,7 @@ public final class RtsGuardCombatSupport {
         if (!RtsHostileQuery.isGuardThreatTarget(guardRef, hostileRef, store)) {
             return;
         }
-        NPCEntity hostile = accessor.getComponent(hostileRef, NPCEntity.getComponentType());
+        NPCComponent hostile = accessor.getComponent(hostileRef, NPCComponent.getComponentType());
         if (hostile == null || hostile.getRole() == null) {
             return;
         }
@@ -187,9 +186,9 @@ public final class RtsGuardCombatSupport {
         ComponentAccessor<EntityStore> stateAccessor = commandBuffer != null ? commandBuffer : accessor;
         if (tryEnterExternalCombat(hostileRef, guardRef, role, stateAccessor)) {
             if (commandBuffer != null) {
-                commandBuffer.putComponent(hostileRef, NPCEntity.getComponentType(), hostile);
+                commandBuffer.putComponent(hostileRef, NPCComponent.getComponentType(), hostile);
             } else {
-                accessor.putComponent(hostileRef, NPCEntity.getComponentType(), hostile);
+                accessor.putComponent(hostileRef, NPCComponent.getComponentType(), hostile);
             }
         }
     }

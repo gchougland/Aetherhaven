@@ -33,7 +33,7 @@ import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -297,7 +297,7 @@ public final class TouristReconcileService {
         if (ref == null || !ref.isValid()) {
             return false;
         }
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null) {
             return false;
         }
@@ -411,7 +411,7 @@ public final class TouristReconcileService {
         }
 
         ensureDisplayName(ref, store, plugin, characterId);
-        return store.getComponent(ref, NPCEntity.getComponentType()) != null;
+        return store.getComponent(ref, NPCComponent.getComponentType()) != null;
     }
 
     private static void purgeBrokenTouristEntity(
@@ -472,7 +472,7 @@ public final class TouristReconcileService {
             boolean visitingTouristKick =
                 !rec.isInvitedToStay() && (nearPortalWithoutVisit || staleIdle || autonomy.getVisitPlotUuid() == null);
             if (visitingTouristKick || citizenBrowseKick) {
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 if (npc != null) {
                     TouristAutonomySystem.kickInitialVisitOnSpawn(ref, store, plugin, autonomy, town, world);
                     store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);

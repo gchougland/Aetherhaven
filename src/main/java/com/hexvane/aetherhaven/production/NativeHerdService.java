@@ -21,7 +21,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
@@ -70,7 +70,7 @@ public final class NativeHerdService {
             &&!chunks.getStore().getArchetype(section).contains(ChunkStore.REGISTRY.getNonTickingComponentType());
     }
     /** Removes barn display animals that no town record accounts for. Returns how many were removed. */
-    public static int removeStrays(Store<EntityStore> store,ComponentType<EntityStore,NPCEntity> npcType) {
+    public static int removeStrays(Store<EntityStore> store,ComponentType<EntityStore,NPCComponent> npcType) {
         var strays=new ArrayList<Ref<EntityStore>>();
         store.forEachChunk(npcType,(chunk,buffer)->{
             boolean bound=chunk.getArchetype().contains(BarnAnimalBinding.getComponentType());
@@ -168,7 +168,7 @@ public final class NativeHerdService {
         });
         for(var ref:stale)if(ref.isValid())store.removeEntity(ref,RemoveReason.REMOVE);
         // Copies saved by older builds load back as ordinary animals with no binding; clear them as they appear.
-        removeStrays(store,NPCEntity.getComponentType());
+        removeStrays(store,NPCComponent.getComponentType());
         for(var town:manager.allTowns()) {
             if(!world.getName().equals(town.getWorldName()))continue;
             boolean changed=false;

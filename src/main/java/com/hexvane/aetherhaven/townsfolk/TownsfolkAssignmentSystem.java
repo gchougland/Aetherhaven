@@ -12,7 +12,7 @@ import com.hypixel.hytale.component.dependency.RootDependency;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import javax.annotation.Nonnull;
 
@@ -33,7 +33,7 @@ public final class TownsfolkAssignmentSystem extends EntityTickingSystem<EntityS
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(TownsfolkCharacterBinding.getComponentType(), NPCEntity.getComponentType());
+        return Query.and(TownsfolkCharacterBinding.getComponentType(), NPCComponent.getComponentType());
     }
 
     @Override
@@ -45,7 +45,7 @@ public final class TownsfolkAssignmentSystem extends EntityTickingSystem<EntityS
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         TownsfolkCharacterBinding binding = archetypeChunk.getComponent(index, TownsfolkCharacterBinding.getComponentType());
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         if (binding == null || npc == null || npc.getRole() == null) {
             return;
         }

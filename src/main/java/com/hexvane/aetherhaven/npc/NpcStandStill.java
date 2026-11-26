@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.entity.Frozen;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import javax.annotation.Nonnull;
 import org.joml.Vector3d;
@@ -22,12 +22,8 @@ import org.joml.Vector3d;
 public final class NpcStandStill {
     private NpcStandStill() {}
 
-    public static boolean supportsStandStillState(@Nonnull NPCEntity npc) {
+    public static boolean supportsStandStillState(@Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc) {
         if (npc.getRole() == null) {
-            return false;
-        }
-        Ref<EntityStore> ref = npc.getReference();
-        if (ref == null) {
             return false;
         }
         StateSupport stateSupport = NpcSupportUtil.stateSupport(ref.getStore(), ref);
@@ -44,23 +40,23 @@ public final class NpcStandStill {
     public static void hold(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Vector3d leashPoint,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        if (npc.getRole() == null || NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (npc.getRole() == null || NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
         String currentState = NpcSupportUtil.stateName(store, ref);
         boolean alreadyHeld = currentState != null && (currentState.equals(AetherhavenConstants.NPC_STATE_STAND_STILL)
             || currentState.startsWith(AetherhavenConstants.NPC_STATE_STAND_STILL + "."));
         npc.setLeashPoint(new Vector3d(leashPoint));
-        if (supportsStandStillState(npc)) {
+        if (supportsStandStillState(ref, npc)) {
             applyStandStillStateIfNeeded(ref, npc, commandBuffer);
-        } else if (VillagerAutonomySystem.supportsAutonomyPoiRoleState(npc)) {
+        } else if (VillagerAutonomySystem.supportsAutonomyPoiRoleState(ref, npc)) {
             VillagerAutonomySystem.applyAutonomyRoleState(ref, npc, commandBuffer);
         }
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         // Repeated Movement stops reset the client lower-body idle blend while
         // the upper-body activity keeps looping. Stop only when entering the hold.
         clearResidualMotion(store, ref, commandBuffer);
@@ -75,26 +71,26 @@ public final class NpcStandStill {
      */
     public static void maintainHold(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Vector3d leashPoint,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        if (npc.getRole() == null || NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (npc.getRole() == null || NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
         npc.setLeashPoint(new Vector3d(leashPoint));
-        if (supportsStandStillState(npc)) {
+        if (supportsStandStillState(ref, npc)) {
             applyStandStillStateIfNeeded(ref, npc, commandBuffer);
-        } else if (VillagerAutonomySystem.supportsAutonomyPoiRoleState(npc)) {
+        } else if (VillagerAutonomySystem.supportsAutonomyPoiRoleState(ref, npc)) {
             VillagerAutonomySystem.applyAutonomyRoleState(ref, npc, commandBuffer);
         }
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     /** Returns from stand-still or autonomy seek back to Idle wander. Never touches {@link Frozen}. */
     public static void release(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         if (npc.getRole() == null) {
@@ -108,7 +104,7 @@ public final class NpcStandStill {
         if (standStill >= 0 && stateSupport.inState(standStill)) {
             stateSupport.setState(ref, "Idle", null, commandBuffer);
             NpcAnimationPlayback.clearOverlaySlots(ref, npc, commandBuffer);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             return;
         }
         VillagerAutonomySystem.clearAutonomySeekState(ref, npc, commandBuffer);
@@ -117,7 +113,7 @@ public final class NpcStandStill {
     /** Store path for festival end / relocation (no command buffer). Never touches {@link Frozen}. */
     public static void release(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store
     ) {
         if (npc.getRole() == null) {
@@ -133,7 +129,7 @@ public final class NpcStandStill {
             npc.playAnimation(ref, AnimationSlot.Action, null, store);
             npc.playAnimation(ref, AnimationSlot.Emote, null, store);
             npc.playAnimation(ref, AnimationSlot.Status, null, store);
-            store.putComponent(ref, NPCEntity.getComponentType(), npc);
+            store.putComponent(ref, NPCComponent.getComponentType(), npc);
             return;
         }
         String state = NpcSupportUtil.stateName(store, ref);
@@ -144,7 +140,7 @@ public final class NpcStandStill {
         npc.playAnimation(ref, AnimationSlot.Action, null, store);
         npc.playAnimation(ref, AnimationSlot.Emote, null, store);
         npc.playAnimation(ref, AnimationSlot.Status, null, store);
-        store.putComponent(ref, NPCEntity.getComponentType(), npc);
+        store.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     /** Clears leftover walk velocity and movement flags after a state change (not a per-tick AI fight). */
@@ -229,7 +225,7 @@ public final class NpcStandStill {
 
     private static void applyStandStillStateIfNeeded(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         StateSupport stateSupport = NpcSupportUtil.stateSupport(ref.getStore(), ref);

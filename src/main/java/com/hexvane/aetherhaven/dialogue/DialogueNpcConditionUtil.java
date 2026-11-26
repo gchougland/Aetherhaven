@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -180,7 +180,7 @@ public final class DialogueNpcConditionUtil {
             if (candidateUuid != null && speakerEntityUuid.equals(candidateUuid.getUuid())) {
                 continue;
             }
-            if (store.getComponent(candidate, NPCEntity.getComponentType()) == null) {
+            if (store.getComponent(candidate, NPCComponent.getComponentType()) == null) {
                 continue;
             }
             TownVillagerBinding binding = store.getComponent(candidate, TownVillagerBinding.getComponentType());

@@ -17,7 +17,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -377,7 +377,7 @@ public final class TownResidentReconcileService {
         UUID tid = town.getTownId();
         UUID[] found = { null };
         Query<EntityStore> q =
-            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCEntity.getComponentType());
+            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCComponent.getComponentType());
         store.forEachChunk(
             q,
             (ArchetypeChunk<EntityStore> archetypeChunk, CommandBuffer<EntityStore> commandBuffer) -> {
@@ -392,7 +392,7 @@ public final class TownResidentReconcileService {
                     if (TownVillagerBinding.isVisitorKind(b.getKind())) {
                         continue;
                     }
-                    NPCEntity npc = archetypeChunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = archetypeChunk.getComponent(i, NPCComponent.getComponentType());
                     UUIDComponent uc = archetypeChunk.getComponent(i, UUIDComponent.getComponentType());
                     if (npc == null || uc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                         continue;
@@ -422,7 +422,7 @@ public final class TownResidentReconcileService {
         Map<String, List<LoadedStoryResident>> byRole = new LinkedHashMap<>();
         UUID tid = town.getTownId();
         Query<EntityStore> q =
-            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCEntity.getComponentType());
+            Query.and(TownVillagerBinding.getComponentType(), UUIDComponent.getComponentType(), NPCComponent.getComponentType());
         store.forEachChunk(
             q,
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> commandBuffer) -> {
@@ -434,7 +434,7 @@ public final class TownResidentReconcileService {
                     if (TownVillagerBinding.isVisitorKind(b.getKind())) {
                         continue;
                     }
-                    NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                     UUIDComponent uc = chunk.getComponent(i, UUIDComponent.getComponentType());
                     if (npc == null || uc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                         continue;

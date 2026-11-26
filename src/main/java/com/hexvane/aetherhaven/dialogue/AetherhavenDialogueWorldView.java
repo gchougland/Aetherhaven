@@ -34,7 +34,7 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.CombinedItemContainer;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -226,7 +226,7 @@ public final class AetherhavenDialogueWorldView implements DialogueWorldView {
             return false;
         }
         Store<EntityStore> entityStore = es.getStore();
-        ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+        ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
         if (npcType == null) {
             return false;
         }
@@ -237,7 +237,7 @@ public final class AetherhavenDialogueWorldView implements DialogueWorldView {
                 if (ref == null || !ref.isValid()) {
                     continue;
                 }
-                NPCEntity npc = entityStore.getComponent(ref, npcType);
+                NPCComponent npc = entityStore.getComponent(ref, npcType);
                 if (npc != null && want.equals(npc.getRoleName())) {
                     return true;
                 }

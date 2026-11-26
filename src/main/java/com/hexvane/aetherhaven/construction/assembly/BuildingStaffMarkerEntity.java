@@ -45,10 +45,6 @@ public final class BuildingStaffMarkerEntity extends Entity {
         return ownerPlayerUuid;
     }
 
-    @Override
-    public boolean isCollidable() {
-        return false;
-    }
 
     @Override
     public boolean isHiddenFromLivingEntity(

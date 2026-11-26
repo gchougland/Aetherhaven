@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -52,7 +52,7 @@ public final class QuestBoardGiverDisplay {
             }
             Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(u);
             if (ref != null && ref.isValid()) {
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 if (npc != null && npc.getRoleName() != null) {
                     AetherhavenPlugin plugin = AetherhavenPlugin.get();
                     if (plugin != null) {
@@ -80,7 +80,7 @@ public final class QuestBoardGiverDisplay {
                 UUID u = UUID.fromString(uuidStr.trim());
                 Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(u);
                 if (ref != null && ref.isValid()) {
-                    NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                    NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                     if (npc != null && npc.getRoleName() != null) {
                         return com.hexvane.aetherhaven.ui.NpcPortraitProvider.portraitPathForRoleId(npc.getRoleName().trim());
                     }

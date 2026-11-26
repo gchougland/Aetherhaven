@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.modules.time.TimeModule;
 import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionControllerFly;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
 import javax.annotation.Nonnull;
@@ -124,11 +124,10 @@ public final class RaidQuestMarchUtil {
     }
 
     @Nullable
-    public static String resolveMarchState(@Nonnull NPCEntity npc) {
+    public static String resolveMarchState(@Nonnull Ref<EntityStore> npcRef, @Nonnull NPCComponent npc) {
         if (npc.getRole() == null) {
             return null;
         }
-        Ref<EntityStore> npcRef = npc.getReference();
         if (npcRef == null) {
             return null;
         }
@@ -157,13 +156,13 @@ public final class RaidQuestMarchUtil {
 
     public static void ensureMarchMotion(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull RaidQuestMobBinding binding,
         @Nonnull Vector3d mobPos,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        if (isEngagedInCombat(npc)) {
+        if (isEngagedInCombat(ref, npc)) {
             return;
         }
         Vector3d leash = binding.getMarchLeash();
@@ -172,22 +171,22 @@ public final class RaidQuestMarchUtil {
         }
         npc.setLeashPoint(leash);
         applyFlyingCruiseAltitude(npc);
-        String marchState = resolveMarchState(npc);
+        String marchState = resolveMarchState(ref, npc);
         if (marchState != null && npc.getRole() != null) {
             String stateName = NpcSupportUtil.stateName(store, ref);
             if (!isInMarchState(stateName)) {
                 NpcSupportUtil.setState(ref, marchState, null, commandBuffer);
             }
         }
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     public static void applyMarchState(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        String marchState = resolveMarchState(npc);
+        String marchState = resolveMarchState(ref, npc);
         if (marchState != null && npc.getRole() != null) {
             NpcSupportUtil.setState(ref, marchState, null, commandBuffer);
         }
@@ -195,10 +194,10 @@ public final class RaidQuestMarchUtil {
 
     public static void applyMarchState(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store
     ) {
-        String marchState = resolveMarchState(npc);
+        String marchState = resolveMarchState(ref, npc);
         if (marchState != null && npc.getRole() != null) {
             NpcSupportUtil.setState(ref, marchState, null, store);
         }
@@ -206,7 +205,7 @@ public final class RaidQuestMarchUtil {
 
     /** Moves the march leash to the next waypoint. Mobs walk there; only stuck recovery may teleport. */
     public static void applyMarchAdvance(
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull RaidQuestMobBinding binding,
         @Nonnull Vector3d charterPos,
         long nowMs,
@@ -226,18 +225,17 @@ public final class RaidQuestMarchUtil {
         npc.setLeashPoint(leash);
         applyFlyingCruiseAltitude(npc);
         applyMarchState(ref, npc, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         commandBuffer.putComponent(ref, RaidQuestMobBinding.getComponentType(), binding);
     }
 
-    public static boolean isEngagedInCombat(@Nonnull NPCEntity npc) {
-        if (hasActiveCombatTarget(npc)) {
+    public static boolean isEngagedInCombat(@Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc) {
+        if (hasActiveCombatTarget(ref, npc)) {
             return true;
         }
         if (npc.getRole() == null) {
             return false;
         }
-        Ref<EntityStore> ref = npc.getReference();
         if (ref == null || !ref.isValid()) {
             return false;
         }
@@ -268,11 +266,10 @@ public final class RaidQuestMarchUtil {
             || stateName.contains("Ranged");
     }
 
-    static boolean hasActiveCombatTarget(@Nonnull NPCEntity npc) {
+    static boolean hasActiveCombatTarget(@Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc) {
         if (npc.getRole() == null) {
             return false;
         }
-        Ref<EntityStore> ref = npc.getReference();
         if (ref == null || !ref.isValid()) {
             return false;
         }
@@ -281,11 +278,11 @@ public final class RaidQuestMarchUtil {
         return target != null && target.isValid();
     }
 
-    public static boolean isFlyingNpc(@Nonnull NPCEntity npc) {
+    public static boolean isFlyingNpc(@Nonnull NPCComponent npc) {
         return MotionControllerFly.TYPE.equals(npc.getActiveMotionControllerName());
     }
 
-    static void applyFlyingCruiseAltitude(@Nonnull NPCEntity npc) {
+    static void applyFlyingCruiseAltitude(@Nonnull NPCComponent npc) {
         if (!isFlyingNpc(npc) || npc.getRole() == null) {
             return;
         }

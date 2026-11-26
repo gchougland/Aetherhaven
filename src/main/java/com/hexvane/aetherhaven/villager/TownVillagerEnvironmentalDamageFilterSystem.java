@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -30,7 +30,7 @@ public final class TownVillagerEnvironmentalDamageFilterSystem extends DamageEve
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType(), EntityStatMap.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType(), EntityStatMap.getComponentType());
     }
 
     @Override

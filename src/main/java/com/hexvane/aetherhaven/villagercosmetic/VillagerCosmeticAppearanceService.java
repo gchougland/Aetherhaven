@@ -25,7 +25,7 @@ import com.hypixel.hytale.server.core.cosmetics.PlayerSkinPart;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.PersistentModel;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -482,7 +482,7 @@ public final class VillagerCosmeticAppearanceService {
             }
         }
         List<Ref<EntityStore>> refs = new ArrayList<>();
-        Query<EntityStore> q = Query.and(NPCEntity.getComponentType(), UUIDComponent.getComponentType());
+        Query<EntityStore> q = Query.and(NPCComponent.getComponentType(), UUIDComponent.getComponentType());
         store.forEachChunk(
             q,
             (ArchetypeChunk<EntityStore> archetypeChunk, CommandBuffer<EntityStore> commandBuffer) -> {
@@ -525,7 +525,7 @@ public final class VillagerCosmeticAppearanceService {
                 // custom attachments, so never resyncFromPersistentModel after this or the look is wiped.
                 store.putComponent(npcRef, ModelComponent.getComponentType(), new ModelComponent(model));
                 store.putComponent(npcRef, PersistentModel.getComponentType(), new PersistentModel(model.toReference()));
-                NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                 if (npc != null && npc.getRole() != null) {
                     npc.getRole().updateMotionControllers(npcRef, model, model.getBoundingBox(), store);
                 }
@@ -571,7 +571,7 @@ public final class VillagerCosmeticAppearanceService {
                 return id.trim();
             }
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc != null && npc.getRole() != null) {
             String appearance = npc.getRole().getAppearanceName();
             if (appearance != null && !appearance.isBlank()) {

@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hexvane.aetherhaven.economy.TownEconomyPresence;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 import org.joml.Vector3d;
 
@@ -32,7 +32,7 @@ public final class CourierWorkService {
     private record Trip(WarehouseBatch batch,String action,WarehouseBatch.Point endpoint,UUID sourcePlot) {}
 
     public static boolean tick(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
-                               NPCEntity npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
+                               NPCComponent npc,TownVillagerBinding binding,VillagerNeeds needs,VillagerAutonomyState autonomy,
                                TownRecord town,TownManager manager,AetherhavenPlugin plugin) {
         var route=store.getComponent(ref,CourierTravelState.getComponentType());
         long now=System.currentTimeMillis();
@@ -144,7 +144,7 @@ public final class CourierWorkService {
         npc.setLeashPoint(new Vector3d(route.approach));
         VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
         VillagerDoorUtil.tryOpenDoorsTowardLeash(world,pos,route.approach,null);
-        buffer.putComponent(ref,NPCEntity.getComponentType(),npc);
+        buffer.putComponent(ref,NPCComponent.getComponentType(),npc);
         return true;
     }
 
@@ -257,10 +257,10 @@ public final class CourierWorkService {
         options.sort(Comparator.comparingDouble(from::distanceSquared));
         return options.isEmpty()?null:options.get(Math.floorMod(attempt,options.size()));
     }
-    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCEntity npc,CommandBuffer<EntityStore> buffer) {
+    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCComponent npc,CommandBuffer<EntityStore> buffer) {
         stop(ref,npc,buffer,store.getComponent(ref,CourierTravelState.getComponentType()));
     }
-    private static void stop(Ref<EntityStore> ref,NPCEntity npc,CommandBuffer<EntityStore> buffer,CourierTravelState route) {
+    private static void stop(Ref<EntityStore> ref,NPCComponent npc,CommandBuffer<EntityStore> buffer,CourierTravelState route) {
         if(route==null||!route.active)return;
         NpcStandStill.release(ref,npc,buffer);route.active=false;route.arrivedAt=0;route.approach=null;
         buffer.putComponent(ref,CourierTravelState.getComponentType(),route);

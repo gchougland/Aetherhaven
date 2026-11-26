@@ -47,7 +47,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.NavState;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionController;
 import java.util.List;
@@ -107,7 +107,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
             TownsfolkCharacterBinding.getComponentType(),
             TownVillagerBinding.getComponentType(),
             TouristAutonomyState.getComponentType(),
-            NPCEntity.getComponentType()
+            NPCComponent.getComponentType()
         );
     }
 
@@ -121,7 +121,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
     ) {
         TownsfolkCharacterBinding tb = chunk.getComponent(index, TownsfolkCharacterBinding.getComponentType());
         TouristAutonomyState autonomy = chunk.getComponent(index, TouristAutonomyState.getComponentType());
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         TownVillagerBinding binding = chunk.getComponent(index, TownVillagerBinding.getComponentType());
         if (tb == null || autonomy == null || npc == null || binding == null) {
             return;
@@ -129,11 +129,11 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         if (!TownsfolkAssignmentKinds.isTourist(tb.getAssignmentKind()) || TownVillagerBinding.KIND_GUARD.equals(binding.getKind())) {
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        Ref<EntityStore> ref = chunk.getReferenceTo(index);
+        if (NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
 
-        Ref<EntityStore> ref = chunk.getReferenceTo(index);
         if(com.hexvane.aetherhaven.autonomy.ClinicVisitService.active(ref))return;
         if(com.hexvane.aetherhaven.hunter.HuntService.owns(ref,store))return;
         var clerk=store.getComponent(ref,com.hexvane.aetherhaven.shopspot.ShopClerkState.getComponentType());
@@ -187,7 +187,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -212,14 +212,14 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         autonomy.clearTravelWaypoints();
         if (beginReturnToPortalBuffered(ref, store, commandBuffer, plugin, npc, autonomy, now, town, world)) {
             commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             applyAutonomyRoleState(ref, npc, commandBuffer);
             return true;
         }
         AutonomyStuckTeleportRecovery.resolvePortalForReturn(world, plugin, town, autonomy, rec);
         if (beginReturnToPortalBuffered(ref, store, commandBuffer, plugin, npc, autonomy, now, town, world)) {
             commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             applyAutonomyRoleState(ref, npc, commandBuffer);
             return true;
         }
@@ -231,7 +231,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -307,7 +307,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         }
 
         commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         applyAutonomyRoleState(ref, npc, commandBuffer);
         return true;
     }
@@ -316,7 +316,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -347,7 +347,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull TownRecord town,
         @Nonnull World world
     ) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return;
         }
@@ -363,7 +363,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         }
         beginTravelToPlotOnStore(ref, store, plugin, npc, autonomy, now, town, world, pick);
         store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-        store.putComponent(ref, NPCEntity.getComponentType(), npc);
+        store.putComponent(ref, NPCComponent.getComponentType(), npc);
         applyAutonomyRoleStateOnStore(ref, npc, store);
     }
 
@@ -371,7 +371,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -385,7 +385,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -395,7 +395,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
     ) {
         beginTravelToPlotOnStore(ref, store, plugin, npc, autonomy, now, town, world, plot, usePathNav);
         commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         applyAutonomyRoleState(ref, npc, commandBuffer);
     }
 
@@ -423,7 +423,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull AetherhavenPlugin plugin,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -437,7 +437,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull AetherhavenPlugin plugin,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -464,7 +464,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -492,7 +492,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         beginTravelTo(autonomy, now, tx, ty, tz, poi.getId());
         routeNpcToTarget(ref, store, plugin, npc, autonomy, town, world, new Vector3d(tx, ty, tz), false);
         commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         applyAutonomyRoleState(ref, npc, commandBuffer);
     }
 
@@ -500,7 +500,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull AetherhavenPlugin plugin,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         @Nonnull TownRecord town,
         @Nonnull World world,
@@ -546,7 +546,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
     }
 
     private static void applyDirectTravelFallback(
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy
     ) {
         autonomy.setTravelDirectFallback(true);
@@ -555,15 +555,15 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         npc.setLeashPoint(new Vector3d(autonomy.getTargetX(), autonomy.getTargetY(), autonomy.getTargetZ()));
     }
 
-    private static boolean supportsAutonomyPoiRoleState(@Nonnull NPCEntity npc) {
-        return VillagerAutonomySystem.supportsAutonomyPoiRoleState(npc);
+    private static boolean supportsAutonomyPoiRoleState(@Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc) {
+        return VillagerAutonomySystem.supportsAutonomyPoiRoleState(ref, npc);
     }
 
     private void beginReturnToPortal(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -575,13 +575,13 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
             return;
         }
         commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         applyAutonomyRoleState(ref, npc, commandBuffer);
     }
 
     private static boolean beginReturnToPortalBuffered(
         Ref<EntityStore> ref, Store<EntityStore> store, CommandBuffer<EntityStore> commandBuffer,
-        AetherhavenPlugin plugin, NPCEntity npc, TouristAutonomyState autonomy, long now,
+        AetherhavenPlugin plugin, NPCComponent npc, TouristAutonomyState autonomy, long now,
         TownRecord town, World world
     ) {
         return prepareReturnToPortal(ref, store, plugin, npc, autonomy, now, town, world,
@@ -593,7 +593,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull AetherhavenPlugin plugin,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -604,7 +604,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
     }
 
     private static boolean prepareReturnToPortal(
-        Ref<EntityStore> ref, Store<EntityStore> store, AetherhavenPlugin plugin, NPCEntity npc,
+        Ref<EntityStore> ref, Store<EntityStore> store, AetherhavenPlugin plugin, NPCComponent npc,
         TouristAutonomyState autonomy, long now, TownRecord town, World world, Runnable releaseStandStill
     ) {
         UUID portalId = autonomy.getHomePortalId();
@@ -641,7 +641,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull TownRecord town,
         long nowMs
     ) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }
@@ -682,7 +682,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
             }
             if (beginReturnToPortalOnStore(ref, store, plugin, npc, autonomy, nowMs, town, world)) {
                 store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                store.putComponent(ref, NPCEntity.getComponentType(), npc);
+                store.putComponent(ref, NPCComponent.getComponentType(), npc);
                 applyAutonomyRoleStateOnStore(ref, npc, store);
                 return;
             }
@@ -703,7 +703,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Store<EntityStore> store,
         @Nonnull Vector3d newFeet
     ) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }
@@ -714,7 +714,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         NpcStandStill.release(ref, npc, store);
         npc.setLeashPoint(new Vector3d(newFeet));
         if (isReturningHome(autonomy)) {
-            store.putComponent(ref, NPCEntity.getComponentType(), npc);
+            store.putComponent(ref, NPCComponent.getComponentType(), npc);
             return;
         }
         long nowMs = resolveNowMs(store);
@@ -727,7 +727,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         autonomy.setNextDecisionEpochMs(nowMs);
         autonomy.setNextPoiPickEpochMs(nowMs);
         store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-        store.putComponent(ref, NPCEntity.getComponentType(), npc);
+        store.putComponent(ref, NPCComponent.getComponentType(), npc);
         clearAutonomyRoleStateOnStore(ref, npc, store);
     }
 
@@ -739,7 +739,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -794,7 +794,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
             }
             autonomy.setTravelStuckTicks(0);
             commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             applyAutonomyRoleState(ref, npc, commandBuffer);
             return;
         }
@@ -802,7 +802,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
             autonomy.setTravelStuckTicks(0);
             npc.setLeashPoint(new Vector3d(autonomy.getTargetX(), autonomy.getTargetY(), autonomy.getTargetZ()));
             commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             applyAutonomyRoleState(ref, npc, commandBuffer);
             return;
         }
@@ -820,7 +820,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
             if (returning && !autonomy.isTravelDirectFallback()) {
                 applyDirectTravelFallback(npc, autonomy);
                 commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                 applyAutonomyRoleState(ref, npc, commandBuffer);
                 return;
             }
@@ -849,7 +849,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
                     }
                     autonomy.setTravelStuckTicks(0);
                     commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                    commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                    commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                     applyAutonomyRoleState(ref, npc, commandBuffer);
                     return;
                 }
@@ -858,7 +858,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
                 AutonomyStuckTeleportRecovery.teleportNpc(ref, commandBuffer, store, recovery, npc);
                 AutonomyStuckTeleportRecovery.applyPostTeleportTravel(npc, autonomy, recovery, returning);
                 commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                 applyAutonomyRoleState(ref, npc, commandBuffer);
                 return;
             }
@@ -916,7 +916,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         int salt,
@@ -954,7 +954,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -992,7 +992,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull PoiEntry poi
@@ -1028,7 +1028,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull ShopSpotRecord spot
@@ -1049,7 +1049,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -1077,7 +1077,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -1098,7 +1098,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         }
         routeNpcToTarget(ref, store, plugin, npc, autonomy, town, world, new Vector3d(stand[0], stand[1], stand[2]), false);
         commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         applyAutonomyRoleState(ref, npc, commandBuffer);
     }
 
@@ -1106,7 +1106,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -1151,7 +1151,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -1263,7 +1263,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -1536,7 +1536,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TouristAutonomyState autonomy,
         long now,
         @Nonnull TownRecord town,
@@ -1560,7 +1560,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
             if (!autonomy.isTravelDirectFallback()) {
                 applyDirectTravelFallback(npc, autonomy);
                 commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                 applyAutonomyRoleState(ref, npc, commandBuffer);
                 return;
             }
@@ -1600,7 +1600,7 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
                         scheduleNextPoiPick(autonomy, now, ref.hashCode());
                         autonomy.setLastPlotPoiId(standPoi.getId());
                         commandBuffer.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-                        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                         clearAutonomyRoleState(ref, npc, commandBuffer);
                         return;
                     }
@@ -1646,34 +1646,34 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
 
     private static void applyAutonomyRoleState(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         if (npc.getRole() == null) {
             return;
         }
-        if (!supportsAutonomyPoiRoleState(npc)) {
+        if (!supportsAutonomyPoiRoleState(ref, npc)) {
             return;
         }
         NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_AUTONOMY_POI, null, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     public static void applyAutonomyRoleStateOnStore(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store
     ) {
-        if (!supportsAutonomyPoiRoleState(npc)) {
+        if (!supportsAutonomyPoiRoleState(ref, npc)) {
             return;
         }
         NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_AUTONOMY_POI, null, store);
-        store.putComponent(ref, NPCEntity.getComponentType(), npc);
+        store.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     public static void clearAutonomyRoleStateOnStore(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store
     ) {
         if (npc.getRole() == null) {
@@ -1687,12 +1687,12 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         npc.playAnimation(ref, AnimationSlot.Action, null, store);
         npc.playAnimation(ref, AnimationSlot.Emote, null, store);
         npc.playAnimation(ref, AnimationSlot.Status, null, store);
-        store.putComponent(ref, NPCEntity.getComponentType(), npc);
+        store.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     public static void clearAutonomyRoleState(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         if (npc.getRole() == null) {
@@ -1704,6 +1704,6 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         }
         NpcSupportUtil.setState(ref, "Idle", null, commandBuffer);
         NpcAnimationPlayback.clearOverlaySlots(ref, npc, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 }

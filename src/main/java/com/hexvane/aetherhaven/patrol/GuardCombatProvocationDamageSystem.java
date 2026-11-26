@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageModule;
 import com.hypixel.hytale.server.core.modules.entity.player.PlayerSettings;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -27,7 +27,7 @@ public final class GuardCombatProvocationDamageSystem extends DamageEventSystem 
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.or(Player.getComponentType(), NPCEntity.getComponentType());
+        return Query.or(Player.getComponentType(), NPCComponent.getComponentType());
     }
 
     @Nullable
@@ -59,7 +59,7 @@ public final class GuardCombatProvocationDamageSystem extends DamageEventSystem 
 
         Player victimPlayer = archetypeChunk.getComponent(index, Player.getComponentType());
         if (victimPlayer != null) {
-            if (commandBuffer.getComponent(attackerRef, NPCEntity.getComponentType()) != null
+            if (commandBuffer.getComponent(attackerRef, NPCComponent.getComponentType()) != null
                 && RtsHostileQuery.isGuardAttackableTarget(attackerRef, store)) {
                 markNpcAttacker(store, attackerRef, nowMs);
                 UUIDComponent victimUuid = archetypeChunk.getComponent(index, UUIDComponent.getComponentType());
@@ -71,7 +71,7 @@ public final class GuardCombatProvocationDamageSystem extends DamageEventSystem 
             return;
         }
 
-        NPCEntity victimNpc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent victimNpc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         if (victimNpc == null) {
             return;
         }
@@ -92,7 +92,7 @@ public final class GuardCombatProvocationDamageSystem extends DamageEventSystem 
             return;
         }
 
-        if (commandBuffer.getComponent(attackerRef, NPCEntity.getComponentType()) == null) {
+        if (commandBuffer.getComponent(attackerRef, NPCComponent.getComponentType()) == null) {
             return;
         }
         TownVillagerBinding binding = store.getComponent(victimRef, TownVillagerBinding.getComponentType());

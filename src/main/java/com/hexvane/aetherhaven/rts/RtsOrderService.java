@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -65,7 +65,7 @@ public final class RtsOrderService {
             );
             accessor.putComponent(guardRef, GuardRtsCommandState.getComponentType(), cmd);
             ordered.add(selected.get(i));
-            NPCEntity guardNpc = accessor.getComponent(guardRef, NPCEntity.getComponentType());
+            NPCComponent guardNpc = accessor.getComponent(guardRef, NPCComponent.getComponentType());
             if (guardNpc != null) {
                 RtsGuardCombatSupport.resumeTravel(
                     guardRef,
@@ -170,7 +170,7 @@ public final class RtsOrderService {
             if (guardRef == null) {
                 continue;
             }
-            NPCEntity guardNpc = accessor.getComponent(guardRef, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType());
+            NPCComponent guardNpc = accessor.getComponent(guardRef, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType());
             if (guardNpc == null) {
                 continue;
             }
@@ -193,14 +193,14 @@ public final class RtsOrderService {
             double engageRange = RtsGuardCombatRanges.attackEngageRange(guardNpc);
             if (guardTc != null && withinHorizontalRange(guardTc.getPosition(), targetPos, engageRange * 1.25)) {
                 cmd.setPhase(RtsCommandPhase.ENGAGING);
-                RtsGuardCombatSupport.lockCombatTarget(guardNpc, targetRef, accessor);
+                RtsGuardCombatSupport.lockCombatTarget(guardRef, guardNpc, targetRef, accessor);
                 StateSupport stateSupport = NpcSupportUtil.stateSupport(store, guardRef);
                 if (stateSupport != null) {
                     stateSupport.setState(guardRef, "Combat", null, accessor);
                 }
             } else {
                 cmd.setPhase(RtsCommandPhase.TRAVELING);
-                RtsGuardCombatSupport.lockCombatTarget(guardNpc, targetRef, accessor);
+                RtsGuardCombatSupport.lockCombatTarget(guardRef, guardNpc, targetRef, accessor);
                 guardNpc.setLeashPoint(new Vector3d(cmd.getHoldX(), cmd.getHoldY(), cmd.getHoldZ()));
                 StateSupport rtsStateSupport = NpcSupportUtil.stateSupport(store, guardRef);
                 if (rtsStateSupport != null) {
@@ -213,7 +213,7 @@ public final class RtsOrderService {
                 }
             }
             accessor.putComponent(guardRef, GuardRtsCommandState.getComponentType(), cmd);
-            accessor.putComponent(guardRef, NPCEntity.getComponentType(), guardNpc);
+            accessor.putComponent(guardRef, NPCComponent.getComponentType(), guardNpc);
             issued++;
         }
         if (issued == 0) {

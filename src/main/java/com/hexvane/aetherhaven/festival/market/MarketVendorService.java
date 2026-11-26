@@ -7,7 +7,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -29,7 +29,7 @@ public final class MarketVendorService {
         session.setYear(year);
         List<Candidate> candidates = new ArrayList<>();
         store.forEachChunk(
-            Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType(), UUIDComponent.getComponentType()),
+            Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType(), UUIDComponent.getComponentType()),
             (chunk, ignored) -> {
                 for (int i = 0; i < chunk.size(); i++) {
                     TownVillagerBinding binding = chunk.getComponent(i, TownVillagerBinding.getComponentType());

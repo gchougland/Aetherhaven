@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntitySta
 import com.hypixel.hytale.server.core.modules.entitystats.modifier.*;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 
 /** Only opted in equipment profiles participate. Other mods retain their named stat modifiers. */
@@ -53,7 +53,7 @@ public final class GuardAttributeCombat {
         if(map==null)return;
         int h=DefaultEntityStatTypes.getHealth();var health=map.get(h);
         if(stats==null){if(health!=null&&health.getModifiers()!=null&&health.getModifiers().containsKey(HEALTH_KEY))clear(ref,store);return;}
-        var npc=store.getComponent(ref,NPCEntity.getComponentType());
+        var npc=store.getComponent(ref,NPCComponent.getComponentType());
         if(npc==null||npc.getRole()==null||npc.getRole().isRoleChangeRequested()||health==null||health.get()<=0)return;
         float amount=stats.health()-npc.getRole().getInitialMaxHealth();
         var modifier=new StaticModifier(Modifier.ModifierTarget.MAX,StaticModifier.CalculationType.ADDITIVE,amount);
@@ -83,7 +83,7 @@ public final class GuardAttributeCombat {
             world.execute(()->{
                 if(!world.isAlive()||store.isShutdown())return;
                 var refs=new ArrayList<Ref<EntityStore>>();
-                store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCEntity.getComponentType(),EntityStatMap.getComponentType()),(chunk,buffer)->{
+                store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCComponent.getComponentType(),EntityStatMap.getComponentType()),(chunk,buffer)->{
                     for(int i=0;i<chunk.size();i++)refs.add(chunk.getReferenceTo(i));
                 });
                 for(var ref:refs) {

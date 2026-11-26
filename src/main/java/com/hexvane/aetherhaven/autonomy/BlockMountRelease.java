@@ -5,7 +5,7 @@ import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
-import com.hypixel.hytale.protocol.MountController;
+import com.hypixel.hytale.protocol.MovementControllerType;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
@@ -27,7 +27,7 @@ public final class BlockMountRelease {
         @Nullable CommandBuffer<EntityStore> commandBuffer
     ) {
         MountedComponent mounted = store.getComponent(entityRef, MountedComponent.getComponentType());
-        if (mounted != null && mounted.getControllerType() == MountController.BlockMount) {
+        if (mounted != null && mounted.isBlockMount()) {
             Ref<ChunkStore> deadSeatRef = clearBlockSeatSync(entityRef, mounted);
             if (deadSeatRef != null) {
                 scheduleDeadSeatRemoval(deadSeatRef, store.getExternalData().getWorld());
@@ -60,7 +60,7 @@ public final class BlockMountRelease {
         }
         Ref<ChunkStore> deadSeatRef = clearBlockSeatSync(entityRef, mounted);
         MountedComponent stub =
-            new MountedComponent(null, new org.joml.Vector3f(mounted.getAttachmentOffset()), MountController.Minecart);
+            MountedComponent.forEntity(null, MountedComponent.DRIVER_SEAT_INDEX, null, new org.joml.Vector3f(mounted.getAttachmentOffset()), MovementControllerType.Minecart);
         store.replaceComponent(entityRef, MountedComponent.getComponentType(), stub);
         return deadSeatRef;
     }
@@ -68,7 +68,7 @@ public final class BlockMountRelease {
     @Nullable
     static Ref<ChunkStore> clearBlockSeatSync(
         @Nonnull Ref<EntityStore> entityRef, @Nonnull MountedComponent mounted) {
-        if (mounted.getControllerType() != MountController.BlockMount) {
+        if (!mounted.isBlockMount()) {
             return null;
         }
         Ref<ChunkStore> blockRef = mounted.getMountedToBlock();

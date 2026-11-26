@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -75,7 +75,7 @@ public final class QuestBoardPostVisitKick {
                     Ref<EntityStore> ref = chunk.getReferenceTo(i);
                     TownVillagerBinding binding = chunk.getComponent(i, TownVillagerBinding.getComponentType());
                     VillagerNeeds needs = chunk.getComponent(i, VillagerNeeds.getComponentType());
-                    NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                     if (binding == null || needs == null || npc == null || npc.getRole() == null) {
                         return true;
                     }
@@ -86,7 +86,7 @@ public final class QuestBoardPostVisitKick {
                         QuestBoardPostVisitQueue.consume(town.getTownId(), npcUuid);
                         return true;
                     }
-                    if (VillagerAutonomySystem.skipsPoiAutonomy(binding, npc)) {
+                    if (VillagerAutonomySystem.skipsPoiAutonomy(binding, ref, npc)) {
                         return true;
                     }
                     VillagerAutonomyState autonomy = chunk.getComponent(i, VillagerAutonomyState.getComponentType());

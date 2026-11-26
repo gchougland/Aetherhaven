@@ -25,7 +25,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationCo
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -53,7 +53,7 @@ public final class MarketJudgeDirectorSystem extends EntityTickingSystem<EntityS
     @Override
     public Query<EntityStore> getQuery() {
         return Query.and(
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             TownVillagerBinding.getComponentType(),
             TransformComponent.getComponentType()
         );
@@ -110,7 +110,7 @@ public final class MarketJudgeDirectorSystem extends EntityTickingSystem<EntityS
             return;
         }
         long now = System.currentTimeMillis();
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         if (!session.isPondering()) {
             session.beginPonder(now + MarketIds.PONDER_MS);
             if (npc != null) {
@@ -157,7 +157,7 @@ public final class MarketJudgeDirectorSystem extends EntityTickingSystem<EntityS
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nullable NPCEntity npc
+        @Nullable NPCComponent npc
     ) {
         NpcAnimationPlayback.stop(ref, AnimationSlot.Movement, commandBuffer);
         if (isPlayingEmote(store, ref, ShopSpotBrowseVisuals.PONDER_EMOTE_ID)) {
@@ -169,7 +169,7 @@ public final class MarketJudgeDirectorSystem extends EntityTickingSystem<EntityS
     private static void playPonder(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nullable NPCEntity npc
+        @Nullable NPCComponent npc
     ) {
         ShopSpotBrowseVisuals.beginPonder(ref, commandBuffer.getStore(), commandBuffer);
     }

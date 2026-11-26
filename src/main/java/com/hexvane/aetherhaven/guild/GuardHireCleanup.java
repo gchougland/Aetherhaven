@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import org.joml.Vector3d;
 
@@ -24,7 +24,7 @@ public final class GuardHireCleanup {
         store.tryRemoveComponent(npcRef, GuildHallDisplayAnchor.getComponentType());
         BlockMountRelease.release(npcRef, store, null);
 
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc != null) {
             npc.playAnimation(npcRef, AnimationSlot.Status, null, store);
         }

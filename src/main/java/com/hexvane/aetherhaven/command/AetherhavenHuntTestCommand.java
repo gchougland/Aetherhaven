@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 
 /** Operator fixtures never complete waves or grant run rewards. */
@@ -30,7 +30,7 @@ final class AetherhavenHuntTestCommand extends AbstractPlayerCommand {
         var plugin=AetherhavenPlugin.get();if(plugin==null)return;var resolved=target.resolve(ctx,world,store,player,pr,true);
         if(!resolved.isOk()){ctx.sendMessage(resolved.error());return;}var town=resolved.townOrThrow();
         var manager=AetherhavenWorldRegistries.getOrCreateTownManager(world,plugin);var hunters=new ArrayList<Ref<EntityStore>>();
-        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCEntity.getComponentType()),(chunk,buffer)->{
+        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCComponent.getComponentType()),(chunk,buffer)->{
             for(int i=0;i<chunk.size();i++){var b=chunk.getComponent(i,TownVillagerBinding.getComponentType());if(town.getTownId().equals(b.getTownId())&&HuntService.KIND.equals(b.getKind()))hunters.add(chunk.getReferenceTo(i));}
         });
         switch(ctx.get(action)) {
@@ -80,7 +80,7 @@ final class AetherhavenHuntTestCommand extends AbstractPlayerCommand {
             case "status" -> {
                 var state=town.getHunts();report(ctx,"Hunts: run="+state.run()+", wave="+(state.defeated()+1)+", best="+state.best()+", stock="+state.stock()+", treasury="+town.getTreasuryGoldCoinCount()+", status="+HuntService.status(store,town.getTownId()));
                 for(var hunter:hunters){var hp=store.getComponent(hunter,com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap.getComponentType()).get(com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes.getHealth());report(ctx,"Hunter: "+store.getComponent(hunter,TransformComponent.getComponentType()).getPosition()+" health="+hp.get()+"/"+hp.getMax()+" state="+com.hexvane.aetherhaven.npc.NpcSupportUtil.stateName(store,hunter));}
-                store.forEachChunk(HuntOpponent.getComponentType(),(chunk,buffer)->{for(int i=0;i<chunk.size();i++){var ref=chunk.getReferenceTo(i);var npc=chunk.getComponent(i,NPCEntity.getComponentType());var hp=store.getComponent(ref,com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap.getComponentType()).get(com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes.getHealth());report(ctx,"Summon: "+(npc==null?"?":npc.getRoleName())+" at "+store.getComponent(ref,TransformComponent.getComponentType()).getPosition()+" health="+hp.get()+"/"+hp.getMax());}});
+                store.forEachChunk(HuntOpponent.getComponentType(),(chunk,buffer)->{for(int i=0;i<chunk.size();i++){var ref=chunk.getReferenceTo(i);var npc=chunk.getComponent(i,NPCComponent.getComponentType());var hp=store.getComponent(ref,com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap.getComponentType()).get(com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes.getHealth());report(ctx,"Summon: "+(npc==null?"?":npc.getRoleName())+" at "+store.getComponent(ref,TransformComponent.getComponentType()).getPosition()+" health="+hp.get()+"/"+hp.getMax());}});
             }
             default -> report(ctx,"Use status, open, hunter, supplies or lighting.");
         }

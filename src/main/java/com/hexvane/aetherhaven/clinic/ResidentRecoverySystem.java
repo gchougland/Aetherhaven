@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 
 /** Slow, loaded passive recovery for admitted residents, without changing load health or resurrection. */
@@ -30,14 +30,14 @@ public final class ResidentRecoverySystem extends EntityTickingSystem<EntityStor
     // Values do not hold the weak key or its world. Unloaded entities cannot accrue rest.
     private final Map<Ref<EntityStore>, Rest> resting = Collections.synchronizedMap(new WeakHashMap<>());
     @Override public Query<EntityStore> getQuery() {
-        return Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType(), EntityStatMap.getComponentType(), UUIDComponent.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType(), EntityStatMap.getComponentType(), UUIDComponent.getComponentType());
     }
     @Override public void tick(float dt, int index, ArchetypeChunk<EntityStore> chunk, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
         var ref = chunk.getReferenceTo(index);
         buffer.run(s -> { if (ref.isValid()) update(ref, dt, s); });
     }
     private void update(Ref<EntityStore> ref, float dt, Store<EntityStore> store) {
-        var npc = store.getComponent(ref, NPCEntity.getComponentType());
+        var npc = store.getComponent(ref, NPCComponent.getComponentType());
         var binding = store.getComponent(ref, TownVillagerBinding.getComponentType());
         var nativeState = store.getComponent(ref, HealthRegenState.getComponentType());
         var plugin = AetherhavenPlugin.get();

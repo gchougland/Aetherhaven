@@ -67,7 +67,7 @@ import com.hypixel.hytale.server.core.util.EventTitleUtil;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -730,7 +730,7 @@ public final class DialogueActionExecutor {
         if (rewardPlayerRef != null && beneficiaryNpcUuid != null && store != null) {
             UUIDComponent pu = store.getComponent(rewardPlayerRef, UUIDComponent.getComponentType());
             Ref<EntityStore> npcRef = store.getExternalData().getRefFromUUID(beneficiaryNpcUuid);
-            NPCEntity npc = npcRef != null ? store.getComponent(npcRef, NPCEntity.getComponentType()) : null;
+            NPCComponent npc = npcRef != null ? store.getComponent(npcRef, NPCComponent.getComponentType()) : null;
             if (pu != null && npc != null && npc.getRoleName() != null) {
                 VillagerReputationService.addQuestReputation(
                     world,

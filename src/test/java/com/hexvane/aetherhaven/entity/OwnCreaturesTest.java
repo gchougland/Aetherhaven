@@ -38,7 +38,7 @@ class OwnCreaturesTest {
     void onlyComponentsThisModRegisteredMarkAnEntityAsOurs() {
         assertTrue(OwnCreatures.isModComponent(com.hexvane.aetherhaven.villager.TownVillagerBinding.class));
         assertTrue(OwnCreatures.isModComponent(com.hexvane.aetherhaven.questboard.RaidQuestMobBinding.class));
-        assertFalse(OwnCreatures.isModComponent(com.hypixel.hytale.server.npc.entities.NPCEntity.class));
+        assertFalse(OwnCreatures.isModComponent(com.hypixel.hytale.server.npc.components.NPCComponent.class));
         assertFalse(OwnCreatures.isModComponent(String.class));
         assertFalse(OwnCreatures.isModComponent(null));
         assertFalse(OwnCreatures.carriesModComponent(null));

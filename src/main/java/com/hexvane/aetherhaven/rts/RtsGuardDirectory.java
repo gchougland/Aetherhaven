@@ -11,7 +11,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -141,7 +141,7 @@ public final class RtsGuardDirectory {
         if (!targetRef.isValid() || !isTownGuard(targetRef, store, townId)) {
             return null;
         }
-        if (store.getComponent(targetRef, NPCEntity.getComponentType()) == null) {
+        if (store.getComponent(targetRef, NPCComponent.getComponentType()) == null) {
             return null;
         }
         return targetRef;

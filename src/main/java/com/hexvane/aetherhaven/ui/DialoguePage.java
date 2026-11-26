@@ -86,7 +86,7 @@ import com.hypixel.hytale.server.core.util.NotificationUtil;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -423,7 +423,7 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
             }
         }
         if (plugin != null) {
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             String roleId = npc != null && npc.getRoleName() != null ? npc.getRoleName().trim() : "";
             if (!roleId.isBlank()) {
                 String resolved = TownResidentDisplay.resolveFromEntity(store, npcRef, roleId, plugin).displayName();
@@ -480,7 +480,7 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
                 }
             }
             if (npcRef != null && npcRef.isValid()) {
-                NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                 UUIDComponent nu = store.getComponent(npcRef, UUIDComponent.getComponentType());
                 UUIDComponent pu = store.getComponent(ref, UUIDComponent.getComponentType());
                 if (npc != null && npc.getRoleName() != null && nu != null && pu != null) {
@@ -792,7 +792,7 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
                 } else {
                     String logical = WorldNpcSpawnRoles.toLogicalRoleId(worldBinding.getNpcRoleId());
                     if (logical.isEmpty()) {
-                        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                         logical =
                             npc != null && npc.getRoleName() != null
                                 ? WorldNpcSpawnRoles.toLogicalRoleId(npc.getRoleName())
@@ -801,7 +801,7 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
                     portrait = NpcPortraitProvider.portraitPathForRoleId(logical);
                 }
             } else {
-                NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                 String roleId = npc != null && npc.getRoleName() != null ? npc.getRoleName().trim() : "";
                 if (plugin != null && !roleId.isBlank()) {
                     portrait = TownResidentDisplay.resolveFromEntity(store, npcRef, roleId, plugin).portraitPath();
@@ -1034,7 +1034,7 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
         if (npcRef == null || !npcRef.isValid()) {
             return null;
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
             return null;
         }

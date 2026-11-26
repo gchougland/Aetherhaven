@@ -26,7 +26,7 @@ import com.hypixel.hytale.server.core.modules.entity.system.ModelSystems;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.components.FailedSpawnComponent;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.RoleBuilderSystem;
 import java.util.Set;
 import java.util.UUID;
@@ -45,7 +45,7 @@ public final class NpcPersistentModelResyncSystem extends HolderSystem<EntitySto
     private static final long RESYNC_RETRY_DELAY_MS = 50L;
 
     private final ComponentType<EntityStore, PersistentModel> persistentModelType = PersistentModel.getComponentType();
-    private final ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+    private final ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
 
     @Nonnull
     @Override
@@ -87,7 +87,7 @@ public final class NpcPersistentModelResyncSystem extends HolderSystem<EntitySto
 
     /**
      * {@code world.execute} can run inside {@code consumeTaskQueue} while a tick is waiting on a chunk load.
-     * {@link Store#putComponent} is illegal then, so delay with {@link World#scheduleAfter} instead of re-queuing
+     * {@link Store#putComponent} is illegal then, so delay through the plugin task registry onto the world instead of re-queuing
      * on the drain loop.
      */
     @SuppressWarnings("deprecation") // Store.isProcessing() is the only way to detect mid-tick writes
@@ -97,7 +97,13 @@ public final class NpcPersistentModelResyncSystem extends HolderSystem<EntitySto
         @Nonnull UUID entityId
     ) {
         if (store.isProcessing()) {
-            world.scheduleAfter(() -> resyncWhenIdle(world, store, entityId), RESYNC_RETRY_DELAY_MS, TimeUnit.MILLISECONDS);
+            // 0.8 removed World#scheduleAfter; the plugin's task registry hands the retry to the world thread.
+            try {
+                com.hexvane.aetherhaven.ModScheduler.pool()
+                    .schedule(() -> resyncWhenIdle(world, store, entityId), RESYNC_RETRY_DELAY_MS, TimeUnit.MILLISECONDS, world);
+            } catch (java.util.concurrent.RejectedExecutionException shuttingDown) {
+                // The plugin is stopping; the model is rebuilt from PersistentModel at the next load anyway.
+            }
             return;
         }
         Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(entityId);

@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 
 /** Read actual assembled resident models, including runtime cosmetics and add-on appearances. */
@@ -21,7 +21,7 @@ final class AetherhavenAttachmentTestCommand extends AbstractPlayerCommand {
     }
     @Override protected void execute(CommandContext ctx,Store<EntityStore> store,Ref<EntityStore> player,PlayerRef pr,World world) {
         var reports=new TreeSet<String>();
-        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCEntity.getComponentType(),ModelComponent.getComponentType()),(chunk,buffer)->{
+        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCComponent.getComponentType(),ModelComponent.getComponentType()),(chunk,buffer)->{
             for(int i=0;i<chunk.size();i++) {
                 var model=chunk.getComponent(i,ModelComponent.getComponentType()).getModel();
                 if(model==null)continue;
@@ -29,7 +29,7 @@ final class AetherhavenAttachmentTestCommand extends AbstractPlayerCommand {
                 if(model.getAttachments()!=null)for(var a:model.getAttachments()) {
                     if(a!=null&&a.getModel()!=null)attachments.add(a.getModel());
                 }
-                reports.add("Resident attachments role="+chunk.getComponent(i,NPCEntity.getComponentType()).getRoleName()
+                reports.add("Resident attachments role="+chunk.getComponent(i,NPCComponent.getComponentType()).getRoleName()
                     +" model="+model.getModelAssetId()+" mesh="+model.getModel()+" attachments="+attachments);
             }
         });

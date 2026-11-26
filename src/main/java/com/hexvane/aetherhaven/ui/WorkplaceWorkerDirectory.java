@@ -16,7 +16,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -45,7 +45,7 @@ public final class WorkplaceWorkerDirectory {
         @Nonnull String gameplayWorkplaceId,
         @Nullable String filterNpcRoleId
     ) {
-        ComponentType<EntityStore, NPCEntity> npcType = NPCEntity.getComponentType();
+        ComponentType<EntityStore, NPCComponent> npcType = NPCComponent.getComponentType();
         if (npcType == null) {
             return List.of();
         }
@@ -62,7 +62,7 @@ public final class WorkplaceWorkerDirectory {
                         continue;
                     }
                     UUIDComponent uc = archetypeChunk.getComponent(i, UUIDComponent.getComponentType());
-                    NPCEntity npc = archetypeChunk.getComponent(i, npcType);
+                    NPCComponent npc = archetypeChunk.getComponent(i, npcType);
                     if (uc == null || npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                         continue;
                     }
@@ -160,7 +160,7 @@ public final class WorkplaceWorkerDirectory {
         Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(entityUuid);
         if (ref != null && ref.isValid()) {
             TownVillagerBinding b = store.getComponent(ref, TownVillagerBinding.getComponentType());
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (b != null && npc != null && npc.getRoleName() != null) {
                 String roleId = npc.getRoleName().trim();
                 if (filterNpcRoleId == null || roleId.equalsIgnoreCase(filterNpcRoleId)) {

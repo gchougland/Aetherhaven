@@ -18,7 +18,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -47,7 +47,7 @@ public final class GuardAutonomousCombatSystem extends EntityTickingSystem<Entit
     public Query<EntityStore> getQuery() {
         return Query.and(
             TownVillagerBinding.getComponentType(),
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             Query.not(GuardRtsCommandState.getComponentType())
         );
     }
@@ -65,11 +65,11 @@ public final class GuardAutonomousCombatSystem extends EntityTickingSystem<Entit
             return;
         }
         Ref<EntityStore> guardRef = chunk.getReferenceTo(index);
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (NpcFaceVisuals.isInInteractionDialogue(guardRef, npc)) {
             return;
         }
         String stateName = NpcSupportUtil.stateName(store, guardRef);
@@ -102,7 +102,7 @@ public final class GuardAutonomousCombatSystem extends EntityTickingSystem<Entit
 
     private static void refreshCombatLock(
         @Nonnull Ref<EntityStore> guardRef,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nullable Ref<EntityStore> playerRef
@@ -114,9 +114,9 @@ public final class GuardAutonomousCombatSystem extends EntityTickingSystem<Entit
         }
         GuardFollowPlayerState escort = store.getComponent(guardRef, GuardFollowPlayerState.getComponentType());
         if (escort != null && escort.isActive()) {
-            RtsGuardCombatSupport.clearCombatTarget(npc, commandBuffer);
+            RtsGuardCombatSupport.clearCombatTarget(guardRef, npc, commandBuffer);
             NpcSupportUtil.setState(guardRef, AetherhavenConstants.NPC_STATE_GUARD_PATROL, null, commandBuffer);
-            commandBuffer.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(guardRef, NPCComponent.getComponentType(), npc);
         }
         Ref<EntityStore> squadTarget = resolveFollowSquadThreat(guardRef, playerRef, store);
         Ref<EntityStore> threat = squadTarget != null ? squadTarget : resolveThreat(guardRef, playerRef, store);
@@ -124,8 +124,8 @@ public final class GuardAutonomousCombatSystem extends EntityTickingSystem<Entit
             || !canEngage(guardRef, threat, store, playerRef, squadTarget != null && squadTarget.equals(threat))) {
             return;
         }
-        RtsGuardCombatSupport.lockCombatTarget(npc, threat, commandBuffer);
-        commandBuffer.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+        RtsGuardCombatSupport.lockCombatTarget(guardRef, npc, threat, commandBuffer);
+        commandBuffer.putComponent(guardRef, NPCComponent.getComponentType(), npc);
     }
 
     /**
@@ -160,7 +160,7 @@ public final class GuardAutonomousCombatSystem extends EntityTickingSystem<Entit
             if (allyFollow == null || !allyFollow.isFollowing(playerUuid)) {
                 continue;
             }
-            NPCEntity allyNpc = store.getComponent(allyRef, NPCEntity.getComponentType());
+            NPCComponent allyNpc = store.getComponent(allyRef, NPCComponent.getComponentType());
             if (allyNpc == null || allyNpc.getRole() == null) {
                 continue;
             }

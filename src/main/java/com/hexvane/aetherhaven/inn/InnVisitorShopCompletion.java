@@ -15,7 +15,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
@@ -118,8 +118,8 @@ public final class InnVisitorShopCompletion {
                 if (ref == null || !ref.isValid()) {
                     continue;
                 }
-                var npcType = NPCEntity.getComponentType();
-                NPCEntity npc = npcType != null ? store.getComponent(ref, npcType) : null;
+                var npcType = NPCComponent.getComponentType();
+                NPCComponent npc = npcType != null ? store.getComponent(ref, npcType) : null;
                 if (npc != null && npcRoleId.equals(npc.getRoleName())) {
                     return ref;
                 }
@@ -149,8 +149,8 @@ public final class InnVisitorShopCompletion {
             if (b == null || !b.getTownId().equals(town.getTownId()) || !TownVillagerBinding.isVisitorKind(b.getKind())) {
                 return;
             }
-            var npcType = NPCEntity.getComponentType();
-            NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+            var npcType = NPCComponent.getComponentType();
+            NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
             if (npc != null && npcRoleId.equals(npc.getRoleName())) {
                 found.set(ref);
             }

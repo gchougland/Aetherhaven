@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -125,7 +125,7 @@ public final class VillagerAuditSnapshot {
         World world = store.getExternalData().getWorld();
         TownVillagerBinding binding = store.getComponent(ref, TownVillagerBinding.getComponentType());
         UUIDComponent uc = store.getComponent(ref, UUIDComponent.getComponentType());
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         UUID entityUuid = uc != null ? uc.getUuid() : new UUID(0L, 0L);
         String roleId = npc != null && npc.getRoleName() != null ? npc.getRoleName().trim() : "";
         String kind = binding != null ? binding.getKind() : "";

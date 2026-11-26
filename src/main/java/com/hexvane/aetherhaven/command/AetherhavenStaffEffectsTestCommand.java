@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 /**
  * Read-only check of the Building Staff's particle effects as the running server decoded them. Effects spawned at a
@@ -85,8 +86,8 @@ final class AetherhavenStaffEffectsTestCommand extends AbstractAsyncCommand {
             return "not loaded";
         }
         ModelParticle anchor = attached[0];
-        Vector3f offset = anchor.getPositionOffset();
-        float along = offset == null ? 0.0F : offset.x;
+        Vector3fc offset = anchor.getPositionOffset();
+        float along = offset == null ? 0.0F : offset.x();
         if (!BuildingStaffEffects.HELD_SYSTEM_ID.equals(anchor.getSystemId())) {
             failures.add("held effect is " + anchor.getSystemId() + ", expected " + BuildingStaffEffects.HELD_SYSTEM_ID);
         }
@@ -94,7 +95,7 @@ final class AetherhavenStaffEffectsTestCommand extends AbstractAsyncCommand {
             failures.add("held effect hangs from " + anchor.getTargetNodeName() + ", expected " + BuildingStaffEffects.HELD_ANCHOR_NODE);
         }
         if (offset == null || Math.abs(along - (float) BuildingStaffTip.TIP_REACH_BLOCKS) > TOLERANCE
-            || Math.abs(offset.y) > TOLERANCE || Math.abs(offset.z) > TOLERANCE) {
+            || Math.abs(offset.y()) > TOLERANCE || Math.abs(offset.z()) > TOLERANCE) {
             failures.add("held effect offset is " + offset + ", expected " + BuildingStaffTip.TIP_REACH_BLOCKS + " along the handle");
         }
         ParticleSystem system = ParticleSystem.getAssetMap().getAsset(BuildingStaffEffects.HELD_SYSTEM_ID);
@@ -104,8 +105,8 @@ final class AetherhavenStaffEffectsTestCommand extends AbstractAsyncCommand {
             return "not loaded";
         }
         for (ParticleSpawnerGroup group : system.getSpawners()) {
-            Vector3f moved = group.getPositionOffset();
-            if (moved != null && (Math.abs(moved.x) > TOLERANCE || Math.abs(moved.y) > TOLERANCE || Math.abs(moved.z) > TOLERANCE)) {
+            Vector3fc moved = group.getPositionOffset();
+            if (moved != null && (Math.abs(moved.x()) > TOLERANCE || Math.abs(moved.y()) > TOLERANCE || Math.abs(moved.z()) > TOLERANCE)) {
                 failures.add(group.getSpawnerId() + " starts " + moved + " away from the shared anchor");
             }
             if (ParticleSpawner.getAssetMap().getAsset(group.getSpawnerId()) == null) {

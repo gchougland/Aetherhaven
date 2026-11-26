@@ -10,7 +10,7 @@ import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.asset.type.itemanimation.config.ItemPlayerAnimations;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -26,7 +26,7 @@ public final class BuilderConstructionVisuals {
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull AetherhavenPlugin plugin,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         VillagerEquipmentService.applyProfile(
             npcRef,
@@ -41,7 +41,7 @@ public final class BuilderConstructionVisuals {
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         Item item = Item.getAssetMap().getAsset(HAMMER_ITEM_ID);
         if (item == null) {
@@ -57,21 +57,21 @@ public final class BuilderConstructionVisuals {
         } else {
             NpcAnimationPlayback.play(npcRef, npc, AnimationSlot.Action, "SwingLeft", commandBuffer);
         }
-        commandBuffer.putComponent(npcRef, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(npcRef, NPCComponent.getComponentType(), npc);
     }
 
     public static void endAssist(
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nullable NPCEntity npc
+        @Nullable NPCComponent npc
     ) {
         if (npc != null) {
             NpcAnimationPlayback.stop(npcRef, AnimationSlot.Action, commandBuffer);
             NpcAnimationPlayback.stop(npcRef, AnimationSlot.Status, commandBuffer);
             NpcAnimationPlayback.play(npcRef, npc, AnimationSlot.Action, null, commandBuffer);
             NpcAnimationPlayback.play(npcRef, npc, AnimationSlot.Status, null, commandBuffer);
-            commandBuffer.putComponent(npcRef, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(npcRef, NPCComponent.getComponentType(), npc);
         }
     }
 }

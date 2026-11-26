@@ -78,7 +78,7 @@ public final class ApprenticeRanchAnimals {
             var oldId = site.food().ranch().offspring();
             var old = oldId == null ? null : store.getExternalData().getRefFromUUID(oldId);
             if (old != null && old.isValid()) {
-                var npc = store.getComponent(old, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType());
+                var npc = store.getComponent(old, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType());
                 if (npc != null && RanchWorkService.managedRole(npc.getRoleName())) store.removeEntity(old, RemoveReason.REMOVE);
             }
             var habitat = FoodSiteService.inspect(world, site);

@@ -28,7 +28,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.protocol.SoundCategory;
 import java.util.ArrayList;
 import java.util.List;
@@ -707,7 +707,7 @@ public final class PatrolWandInteractions {
         if (routeTown == null || !routeTown.equals(binding.getTownId())) {
             return false;
         }
-        NPCEntity npc = store.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(guardRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null) {
             return false;
         }

@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3i;
 import java.util.*;
 
@@ -101,7 +101,7 @@ final class AetherhavenMiningTestCommand extends AbstractPlayerCommand {
             var c=mining.cycle(slot); report(ctx,"Slot "+slot+" item="+c.item()+" respawn="+c.remaining()+" work="+c.progress()
                 +" stored="+(c.item()==null?0:state.getAmount(c.item())));
         }
-        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCEntity.getComponentType()),(chunk,buffer)->{
+        store.forEachChunk(Query.and(TownVillagerBinding.getComponentType(),NPCComponent.getComponentType()),(chunk,buffer)->{
             for(int i=0;i<chunk.size();i++) {
                 var b=chunk.getComponent(i,TownVillagerBinding.getComponentType());
                 if(!town.getTownId().equals(b.getTownId()) || !TownVillagerBinding.KIND_MINER.equals(b.getKind())) continue;

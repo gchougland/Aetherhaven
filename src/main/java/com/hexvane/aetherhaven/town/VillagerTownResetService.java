@@ -39,7 +39,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -379,7 +379,7 @@ public final class VillagerTownResetService {
         if (wantedRole.isEmpty()) {
             return 0;
         }
-        Query<EntityStore> q = Query.and(NPCEntity.getComponentType(), TownVillagerBinding.getComponentType());
+        Query<EntityStore> q = Query.and(NPCComponent.getComponentType(), TownVillagerBinding.getComponentType());
         List<Ref<EntityStore>> toRemove = new ArrayList<>();
         store.forEachChunk(q, (archetypeChunk, commandBuffer) -> {
             int n = archetypeChunk.size();
@@ -392,7 +392,7 @@ public final class VillagerTownResetService {
                 if (b == null || !townId.equals(b.getTownId())) {
                     continue;
                 }
-                NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                 if (npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                     continue;
                 }
@@ -478,7 +478,7 @@ public final class VillagerTownResetService {
             boolean loaded = ref != null && ref.isValid();
             if (loaded) {
                 TownVillagerBinding b = store.getComponent(ref, TownVillagerBinding.getComponentType());
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 if (b == null || npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                     continue;
                 }
@@ -712,11 +712,11 @@ public final class VillagerTownResetService {
             autonomy.setHomePortalId(portalId);
         }
         store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null) {
             TouristAutonomySystem.kickInitialVisitOnSpawn(ref, store, plugin, autonomy, town, world);
             store.putComponent(ref, TouristAutonomyState.getComponentType(), autonomy);
-            store.putComponent(ref, NPCEntity.getComponentType(), npc);
+            store.putComponent(ref, NPCComponent.getComponentType(), npc);
         }
     }
 
@@ -753,7 +753,7 @@ public final class VillagerTownResetService {
         String genericHandle = genericTownsfolkVillagerHandle(townId);
         Query<EntityStore> q =
             Query.and(
-                NPCEntity.getComponentType(),
+                NPCComponent.getComponentType(),
                 TownVillagerBinding.getComponentType(),
                 UUIDComponent.getComponentType()
             );
@@ -777,7 +777,7 @@ public final class VillagerTownResetService {
                 if (b == null || !townId.equals(b.getTownId()) || !TownVillagerBinding.KIND_TOWNSFOLK.equals(b.getKind())) {
                     continue;
                 }
-                NPCEntity npc = archetypeChunk.getComponent(i, NPCEntity.getComponentType());
+                NPCComponent npc = archetypeChunk.getComponent(i, NPCComponent.getComponentType());
                 if (npc == null
                     || npc.getRoleName() == null
                     || !AetherhavenConstants.NPC_TOWNSFOLK.equalsIgnoreCase(npc.getRoleName().trim())) {
@@ -1049,7 +1049,7 @@ public final class VillagerTownResetService {
     ) {
         UUID townId = town.getTownId();
         Query<EntityStore> q = Query.and(
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             Query.or(
                 TownVillagerBinding.getComponentType(),
                 VillagerNeeds.getComponentType(),
@@ -1140,7 +1140,7 @@ public final class VillagerTownResetService {
         UUID jobPlotId = null;
         if (loaded) {
             TownVillagerBinding b = store.getComponent(ref, TownVillagerBinding.getComponentType());
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (b == null || npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                 return;
             }
@@ -1272,14 +1272,14 @@ public final class VillagerTownResetService {
             return 0;
         }
         List<Ref<EntityStore>> toRemove = new ArrayList<>();
-        store.forEachChunk(NPCEntity.getComponentType(), (archetypeChunk, commandBuffer) -> {
+        store.forEachChunk(NPCComponent.getComponentType(), (archetypeChunk, commandBuffer) -> {
             int n = archetypeChunk.size();
             for (int i = 0; i < n; i++) {
                 Ref<EntityStore> npcRef = archetypeChunk.getReferenceTo(i);
                 if (npcRef == null || !npcRef.isValid()) {
                     continue;
                 }
-                NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                 if (npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                     continue;
                 }

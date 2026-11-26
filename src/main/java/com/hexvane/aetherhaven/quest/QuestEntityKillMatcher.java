@@ -9,7 +9,7 @@ import com.hypixel.hytale.server.core.asset.type.model.config.Model;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
 import java.util.List;
 import javax.annotation.Nonnull;
@@ -27,7 +27,7 @@ public final class QuestEntityKillMatcher {
         if (entityTagsAny.isEmpty()) {
             return false;
         }
-        NPCEntity npc = store.getComponent(victimRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(victimRef, NPCComponent.getComponentType());
         int roleIndex = npc != null ? npc.getRoleIndex() : Integer.MIN_VALUE;
         return passesEntityTagsAny(entityTagsAny, roleIndex);
     }
@@ -40,7 +40,7 @@ public final class QuestEntityKillMatcher {
         if (!"entity_kills".equalsIgnoreCase(String.valueOf(o.kind()).trim())) {
             return false;
         }
-        NPCEntity npc = store.getComponent(victimRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(victimRef, NPCComponent.getComponentType());
         ModelComponent modelComp = store.getComponent(victimRef, ModelComponent.getComponentType());
         String modelId = null;
         if (modelComp != null) {

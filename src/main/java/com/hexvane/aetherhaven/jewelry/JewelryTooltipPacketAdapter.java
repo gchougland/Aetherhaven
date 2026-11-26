@@ -17,7 +17,6 @@ import com.hypixel.hytale.protocol.packets.player.JoinWorld;
 import com.hypixel.hytale.protocol.packets.player.MouseInteraction;
 import com.hypixel.hytale.protocol.packets.window.OpenWindow;
 import com.hypixel.hytale.protocol.packets.window.UpdateWindow;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.io.adapter.PacketAdapters;
 import com.hypixel.hytale.server.core.io.adapter.PacketFilter;
@@ -212,7 +211,7 @@ public final class JewelryTooltipPacketAdapter {
 
     private void schedulePostTransitionRefresh(@Nonnull UUID playerUuid) {
         try {
-            HytaleServer.SCHEDULED_EXECUTOR.schedule(
+            com.hexvane.aetherhaven.ModScheduler.schedule(
                 () -> {
                     try {
                         refreshPlayer(playerUuid);

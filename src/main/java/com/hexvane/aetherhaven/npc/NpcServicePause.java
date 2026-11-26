@@ -4,7 +4,7 @@ import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 
 /** Transient, cooperative pause for rescue teleports and player conversations. Never persisted or hard frozen. */
@@ -22,8 +22,7 @@ public final class NpcServicePause implements Component<EntityStore> {
         if (teleport) pause.teleportUntil = System.currentTimeMillis() + 5000L;
         store.putComponent(ref, type, pause);
     }
-    public static boolean isHeld(NPCEntity npc) {
-        var ref = npc.getReference();
+    public static boolean isHeld(Ref<EntityStore> ref) {
         return type != null && ref != null && ref.isValid() && ref.getStore().getComponent(ref, type) != null;
     }
     static boolean keepHolding(long now, long teleportUntil, boolean talking) {
@@ -33,12 +32,12 @@ public final class NpcServicePause implements Component<EntityStore> {
         var copy = new NpcServicePause(); copy.teleportUntil = teleportUntil; copy.holding = holding; return copy;
     }
     public static final class Tick extends EntityTickingSystem<EntityStore> {
-        @Override @Nonnull public Query<EntityStore> getQuery() { return Query.and(type, NPCEntity.getComponentType()); }
+        @Override @Nonnull public Query<EntityStore> getQuery() { return Query.and(type, NPCComponent.getComponentType()); }
         @Override public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk,
                 @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commands) {
             var ref = chunk.getReferenceTo(index);
             var pause = chunk.getComponent(index, type);
-            var npc = chunk.getComponent(index, NPCEntity.getComponentType());
+            var npc = chunk.getComponent(index, NPCComponent.getComponentType());
             if (pause == null || npc == null || npc.getRole() == null) return;
             boolean talking = NpcDialogueCleanup.hasTalkers(ref, store);
             if (keepHolding(System.currentTimeMillis(), pause.teleportUntil, talking)) {

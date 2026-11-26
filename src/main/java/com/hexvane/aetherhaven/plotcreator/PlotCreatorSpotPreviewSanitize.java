@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.entity.Frozen;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.components.SpawnBeaconReference;
 import com.hypixel.hytale.server.npc.components.SpawnMarkerReference;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -26,7 +26,7 @@ public final class PlotCreatorSpotPreviewSanitize {
         store.tryRemoveComponent(ref, SpawnBeaconReference.getComponentType());
         store.tryRemoveComponent(ref, SpawnMarkerReference.getComponentType());
         NpcStandStill.forceIdleMovementStates(store, ref);
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }
@@ -47,7 +47,7 @@ public final class PlotCreatorSpotPreviewSanitize {
         commandBuffer.tryRemoveComponent(ref, SpawnBeaconReference.getComponentType());
         commandBuffer.tryRemoveComponent(ref, SpawnMarkerReference.getComponentType());
         NpcStandStill.clearResidualMotion(store, ref, commandBuffer);
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }
@@ -74,7 +74,7 @@ public final class PlotCreatorSpotPreviewSanitize {
                     return;
                 }
                 NpcStandStill.forceIdleMovementStates(s, ref);
-                NPCEntity live = s.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent live = s.getComponent(ref, NPCComponent.getComponentType());
                 if (live != null) {
                     live.playAnimation(ref, AnimationSlot.Movement, null, s);
                 }
@@ -83,7 +83,7 @@ public final class PlotCreatorSpotPreviewSanitize {
             return;
         }
         NpcStandStill.forceIdleMovementStates(store, ref);
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null) {
             npc.playAnimation(ref, AnimationSlot.Movement, null, store);
         }

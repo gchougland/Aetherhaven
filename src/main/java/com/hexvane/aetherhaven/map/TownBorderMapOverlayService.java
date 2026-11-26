@@ -16,7 +16,6 @@ import com.hypixel.hytale.protocol.NetworkChannel;
 import com.hypixel.hytale.protocol.packets.worldmap.MapChunk;
 import com.hypixel.hytale.protocol.packets.worldmap.MapImage;
 import com.hypixel.hytale.protocol.packets.worldmap.UpdateWorldMap;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
@@ -138,7 +137,7 @@ public final class TownBorderMapOverlayService {
     WORLD_TASKS.computeIfAbsent(
         world.getName(),
         name ->
-            HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(
+            com.hexvane.aetherhaven.ModScheduler.scheduleAtFixedRate(
                 () -> {
                   if (!world.isAlive()) {
                     stopWorld(world);
@@ -262,7 +261,7 @@ public final class TownBorderMapOverlayService {
       return;
     }
     WorldMapManager mapManager = world.getWorldMapManager();
-    LongSet loaded = WorldMapTrackerCompat.getLoadedChunks(player);
+    LongSet loaded = WorldMapTrackerCompat.sentAmong(playerRef, previous);
     List<MapChunk> toSend = new ArrayList<>();
     for (long index : previous) {
       if (!loaded.contains(index)) {
@@ -433,7 +432,7 @@ public final class TownBorderMapOverlayService {
     }
     UUID viewerTownId = viewerTown != null ? viewerTown.getTownId() : null;
 
-    LongSet loaded = WorldMapTrackerCompat.getLoadedChunks(player);
+    LongSet loaded = WorldMapTrackerCompat.sentAmong(playerRef, new LongOpenHashSet(borderState.perimeterChunks));
     long[] allCandidates = intersectCandidates(loaded, borderState.perimeterChunks);
     if (allCandidates.length == 0) {
       return;
@@ -660,7 +659,7 @@ public final class TownBorderMapOverlayService {
       return;
     }
     WorldMapManager mapManager = world.getWorldMapManager();
-    LongSet loaded = WorldMapTrackerCompat.getLoadedChunks(player);
+    LongSet loaded = WorldMapTrackerCompat.sentAmong(playerRef, previous);
     List<MapChunk> toSend = new ArrayList<>();
     int sent = 0;
     for (long index : previous) {

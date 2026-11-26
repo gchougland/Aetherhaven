@@ -6,7 +6,6 @@ import com.hexvane.aetherhaven.town.TownRecord;
 import com.hypixel.hytale.server.core.command.system.CommandContext;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractAsyncCommand;
 import com.hypixel.hytale.server.core.command.system.basecommands.AbstractPlayerCommand;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import java.util.concurrent.TimeUnit;
 import com.hypixel.hytale.server.core.universe.Universe;
@@ -119,7 +118,7 @@ public final class MuseumDirectoryPage extends AetherhavenInteractiveCustomUIPag
                         return;
                     }
                     MuseumScreenUse.walkTo(world, ref, spot);
-                    HytaleServer.SCHEDULED_EXECUTOR.schedule(() -> world.execute(() -> {
+                    com.hexvane.aetherhaven.ModScheduler.schedule(() -> world.execute(() -> {
                         TransformComponent transform = ref.isValid() ? store.getComponent(ref, TransformComponent.getComponentType()) : null;
                         if (transform == null) {
                             ctx.sendMessage(Message.raw(line + "FAIL the player is gone"));

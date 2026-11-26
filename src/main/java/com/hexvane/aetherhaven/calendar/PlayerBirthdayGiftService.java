@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Random;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -65,7 +65,7 @@ public final class PlayerBirthdayGiftService {
         if (binding != null) {
             kind = binding.getKind();
         }
-        NPCEntity npc = store.getComponent(giverRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(giverRef, NPCComponent.getComponentType());
         if (plugin != null && npc != null && npc.getRoleName() != null) {
             def = plugin.getVillagerDefinitionCatalog().byNpcRoleId(npc.getRoleName().trim());
         }

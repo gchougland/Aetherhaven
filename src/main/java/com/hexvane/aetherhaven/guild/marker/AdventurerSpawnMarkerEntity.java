@@ -30,10 +30,6 @@ public final class AdventurerSpawnMarkerEntity extends Entity {
 
     public AdventurerSpawnMarkerEntity() {}
 
-    @Override
-    public boolean isCollidable() {
-        return false;
-    }
 
     @Override
     public boolean isHiddenFromLivingEntity(

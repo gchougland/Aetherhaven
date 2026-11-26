@@ -7,7 +7,7 @@ import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.role.support.StateSupport;
 import com.hypixel.hytale.server.npc.role.support.MarkedEntitySupport;
@@ -31,12 +31,12 @@ public final class RtsGuardRelease {
                 accessor.removeComponent(guardRef, GuardRtsCommandState.getComponentType());
             }
         }
-        NPCEntity npc = accessor.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(guardRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return;
         }
         Role role = npc.getRole();
-        RtsGuardCombatSupport.clearCombatTarget(npc, accessor);
+        RtsGuardCombatSupport.clearCombatTarget(guardRef, npc, accessor);
         MarkedEntitySupport marked = NpcSupportUtil.markedEntitySupport(guardRef, accessor);
         for (int i = 0; i < marked.getMarkedEntitySlotCount(); i++) {
             marked.clearMarkedEntity(i);
@@ -50,18 +50,18 @@ public final class RtsGuardRelease {
         if (needsReleaseReset(state)) {
             if (commandBuffer != null) {
                 NpcSupportUtil.setState(guardRef, "Idle", null, commandBuffer);
-                commandBuffer.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+                commandBuffer.putComponent(guardRef, NPCComponent.getComponentType(), npc);
             } else {
                 StateSupport stateSupport = NpcSupportUtil.stateSupport(guardRef.getStore(), guardRef);
                 if (stateSupport != null) {
                     stateSupport.setState(guardRef, "Idle", null, accessor);
                 }
-                accessor.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+                accessor.putComponent(guardRef, NPCComponent.getComponentType(), npc);
             }
         } else if (commandBuffer != null) {
-            commandBuffer.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(guardRef, NPCComponent.getComponentType(), npc);
         } else {
-            accessor.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+            accessor.putComponent(guardRef, NPCComponent.getComponentType(), npc);
         }
     }
 

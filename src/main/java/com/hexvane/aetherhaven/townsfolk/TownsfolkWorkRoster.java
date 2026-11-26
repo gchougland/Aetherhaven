@@ -7,7 +7,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 
 public final class TownsfolkWorkRoster {
@@ -54,7 +54,7 @@ public final class TownsfolkWorkRoster {
     public static List<Worker> list(TownRecord town, TownManager manager, Store<EntityStore> store, AetherhavenPlugin plugin) {
         boolean[] changed = {false};
         store.forEachChunk(Query.and(TownsfolkCharacterBinding.getComponentType(), TownVillagerBinding.getComponentType(),
-            UUIDComponent.getComponentType(), NPCEntity.getComponentType()), (chunk, buffer) -> {
+            UUIDComponent.getComponentType(), NPCComponent.getComponentType()), (chunk, buffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
                 var binding = chunk.getComponent(i, TownVillagerBinding.getComponentType());
                 var uuid = chunk.getComponent(i, UUIDComponent.getComponentType()).getUuid();
@@ -62,7 +62,7 @@ public final class TownsfolkWorkRoster {
                 var identity = chunk.getComponent(i, TownsfolkCharacterBinding.getComponentType());
                 var row = town.getResidentNpcRecords().stream().filter(r -> uuid.equals(r.getLastEntityUuid())).findFirst().orElse(null);
                 if (row == null) {
-                    row = new ResidentNpcRecord(chunk.getComponent(i, NPCEntity.getComponentType()).getRoleName(), binding.getKind(), binding.getJobPlotId(), uuid);
+                    row = new ResidentNpcRecord(chunk.getComponent(i, NPCComponent.getComponentType()).getRoleName(), binding.getKind(), binding.getJobPlotId(), uuid);
                     town.getResidentNpcRecords().add(row);
                     changed[0] = true;
                 }

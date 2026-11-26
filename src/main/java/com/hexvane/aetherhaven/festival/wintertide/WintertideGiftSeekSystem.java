@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -33,7 +33,7 @@ public final class WintertideGiftSeekSystem extends EntityTickingSystem<EntitySt
     @Override
     public Query<EntityStore> getQuery() {
         return Query.and(
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             TownVillagerBinding.getComponentType(),
             UUIDComponent.getComponentType(),
             TransformComponent.getComponentType()
@@ -53,7 +53,7 @@ public final class WintertideGiftSeekSystem extends EntityTickingSystem<EntitySt
         }
         TownVillagerBinding binding = chunk.getComponent(index, TownVillagerBinding.getComponentType());
         UUIDComponent npcUuid = chunk.getComponent(index, UUIDComponent.getComponentType());
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         if (binding == null || npcUuid == null || npc == null || ref == null || !ref.isValid()) {
             return;
@@ -87,7 +87,7 @@ public final class WintertideGiftSeekSystem extends EntityTickingSystem<EntitySt
             VillagerFollowPlayerSystem.startFollowFromTick(ref, store, commandBuffer, playerUuid);
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc) || seek.isDialogueOpened()) {
+        if (NpcFaceVisuals.isInInteractionDialogue(ref, npc) || seek.isDialogueOpened()) {
             return;
         }
         Ref<EntityStore> playerRef = store.getExternalData().getRefFromUUID(playerUuid);

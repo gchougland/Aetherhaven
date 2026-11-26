@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hexvane.aetherhaven.villager.AetherhavenNpcTeleport;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -65,7 +65,7 @@ public final class SnowballTeleport {
                     }
                     applyPad(chunk.getReferenceTo(i), chunk, i, commandBuffer, out, isPlayer(chunk, i));
                     if (!isPlayer(chunk, i)) {
-                        NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                        NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                         if (npc != null) {
                             SnowballPin.unpin(chunk.getReferenceTo(i), npc, commandBuffer);
                         }
@@ -106,7 +106,7 @@ public final class SnowballTeleport {
                     if (uc == null || !session.isVillagerFighter(uc.getUuid())) {
                         continue;
                     }
-                    NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                     if (npc != null) {
                         SnowballPin.unpin(chunk.getReferenceTo(i), npc, commandBuffer);
                     }
@@ -125,7 +125,7 @@ public final class SnowballTeleport {
                 TransformComponent.getComponentType()
             ),
             Query.and(
-                NPCEntity.getComponentType(),
+                NPCComponent.getComponentType(),
                 UUIDComponent.getComponentType(),
                 TransformComponent.getComponentType()
             )

@@ -12,7 +12,6 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.protocol.SoundCategory;
 import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
@@ -113,7 +112,7 @@ public final class CharterRingService {
         WIND_UPS.put(playerUuid, new WindUp(token, now, start.x, start.y, start.z, town.getTownId()));
         playerRef.sendMessage(Message.translation(LANG + "msg.windUp"));
         effects(store, start, tuning.departureParticle(), tuning.departureSound(), 0.6F);
-        HytaleServer.SCHEDULED_EXECUTOR.schedule(
+        com.hexvane.aetherhaven.ModScheduler.schedule(
             () -> world.execute(() -> complete(world, playerUuid, token)),
             Math.max(0, tuning.windUpSeconds()) * 1000L,
             TimeUnit.MILLISECONDS
@@ -174,7 +173,7 @@ public final class CharterRingService {
         effects(store, from, tuning.departureParticle(), tuning.departureSound(), 1.0F);
         String townName = town.getDisplayName();
         long delayMs = Math.round(tuning.arrivalEffectDelaySeconds() * 1000.0);
-        HytaleServer.SCHEDULED_EXECUTOR.schedule(
+        com.hexvane.aetherhaven.ModScheduler.schedule(
             () -> world.execute(() -> arrive(world, playerUuid, to, recheckTown, townName)),
             delayMs,
             TimeUnit.MILLISECONDS

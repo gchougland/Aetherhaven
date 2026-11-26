@@ -465,7 +465,6 @@ public final class AetherhavenPlugin extends JavaPlugin {
     }
 
     @Override
-    @SuppressWarnings("removal")
     protected void setup() {
         instance = this;
         com.hexvane.aetherhaven.backup.AetherhavenBackupResource.register(this::getDataDirectory);

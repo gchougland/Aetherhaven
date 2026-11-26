@@ -10,7 +10,7 @@ import com.hypixel.hytale.component.dependency.SystemDependency;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.NPCPreTickSystem;
 import java.util.Set;
 import javax.annotation.Nonnull;
@@ -25,7 +25,7 @@ public final class PlotCreatorSpotPreviewSanitizeSystem extends EntityTickingSys
         Set.of(new SystemDependency<>(Order.BEFORE, NPCPreTickSystem.class));
     @Nonnull
     private final Query<EntityStore> query =
-        Query.and(PlotCreatorSpotPreview.getComponentType(), NPCEntity.getComponentType());
+        Query.and(PlotCreatorSpotPreview.getComponentType(), NPCComponent.getComponentType());
 
     @Nonnull
     @Override

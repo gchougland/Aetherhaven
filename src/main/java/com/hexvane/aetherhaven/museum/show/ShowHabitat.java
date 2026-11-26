@@ -31,7 +31,7 @@ import com.hypixel.hytale.server.core.universe.world.chunk.section.FluidSection;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
@@ -225,17 +225,17 @@ public final class ShowHabitat implements MuseumShow {
      * spawn sets with {@link Model#createScaledModel} and the engine saves in the entity's {@code PersistentModel}); 1
      * when it has no model.
      */
-    record Found(@Nonnull Ref<EntityStore> ref, @Nonnull NPCEntity npc, @Nonnull String role, double x, double y, double z, float scale) {}
+    record Found(@Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc, @Nonnull String role, double x, double y, double z, float scale) {}
 
     /** World thread. Every NPC in memory whose role passes the filter. */
     @Nonnull
     static List<Found> list(@Nonnull World world, @Nonnull Predicate<String> roleFilter) {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<Found> found = new ArrayList<>();
-        store.forEachChunk(Query.and(NPCEntity.getComponentType(), TransformComponent.getComponentType()),
+        store.forEachChunk(Query.and(NPCComponent.getComponentType(), TransformComponent.getComponentType()),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int index = 0; index < chunk.size(); index++) {
-                    NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
                     TransformComponent transform = chunk.getComponent(index, TransformComponent.getComponentType());
                     String role = npc == null ? null : npc.getRoleName();
                     if (transform == null || role == null || !roleFilter.test(role)) {
@@ -915,10 +915,10 @@ public final class ShowHabitat implements MuseumShow {
     public static List<Seen> seen(@Nonnull World world) {
         Store<EntityStore> store = world.getEntityStore().getStore();
         List<Seen> out = new ArrayList<>();
-        store.forEachChunk(Query.and(NPCEntity.getComponentType(), TransformComponent.getComponentType()),
+        store.forEachChunk(Query.and(NPCComponent.getComponentType(), TransformComponent.getComponentType()),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int index = 0; index < chunk.size(); index++) {
-                    NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
                     String role = npc == null ? null : npc.getRoleName();
                     if (role == null || !(isHabitatRole(role) || role.contains("_Museum_Caged_"))) {
                         continue;

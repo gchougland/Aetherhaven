@@ -45,10 +45,6 @@ public final class PlotCreatorSpotMarkerEntity extends Entity {
         return ownerPlayerUuid;
     }
 
-    @Override
-    public boolean isCollidable() {
-        return false;
-    }
 
     @Override
     public boolean isHiddenFromLivingEntity(

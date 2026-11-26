@@ -6,7 +6,7 @@ import com.hypixel.hytale.component.RemoveReason;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -18,13 +18,13 @@ import java.util.UUID;
 final class HallowsEveBatCleanup {
     private HallowsEveBatCleanup() {}
 
-    static boolean isFestivalBat(HallowsEveBatComponent marker, NPCEntity npc) {
+    static boolean isFestivalBat(HallowsEveBatComponent marker, NPCComponent npc) {
         return marker != null || (npc != null && HallowsEveIds.BAT_NPC_ROLE.equals(npc.getRoleName()));
     }
 
     // Called outside Store.tick. Snapshot first so archetype compaction cannot skip a removal.
     static Map<UUID, Integer> reconcile(Store<EntityStore> store, Set<UUID> activeTowns,
-        ComponentType<EntityStore, NPCEntity> npcType) {
+        ComponentType<EntityStore, NPCComponent> npcType) {
         Map<UUID, Integer> counts = new HashMap<>();
         List<Ref<EntityStore>> remove = new ArrayList<>();
         var markerType = HallowsEveBatComponent.getComponentType();

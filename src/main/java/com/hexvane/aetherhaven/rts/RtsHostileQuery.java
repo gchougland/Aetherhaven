@@ -22,7 +22,7 @@ import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.components.SpawnBeaconReference;
 import com.hypixel.hytale.server.npc.components.SpawnMarkerReference;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.support.WorldSupport;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -51,7 +51,7 @@ public final class RtsHostileQuery {
 
     /**
      * Vanilla role ids for player-hostile NPCs that are not in the Aggressive group closure. Matched against
-     * {@link NPCEntity#getRoleName()}. Regenerate via {@code tools/audit_ambient_hostile_groups.py}.
+     * {@link NPCComponent#getRoleName()}. Regenerate via {@code tools/audit_ambient_hostile_groups.py}.
      */
     private static final String[] EXTRA_AMBIENT_HOSTILE_ROLE_PATTERNS = {
         "Golem_*",
@@ -163,7 +163,7 @@ public final class RtsHostileQuery {
 
     /** True when the NPC role is in Hytale's Aggressive group (hostile creatures for auto-engage). */
     public static boolean isAggressiveNpc(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return false;
         }
@@ -180,7 +180,7 @@ public final class RtsHostileQuery {
         if (!ref.isValid()) {
             return false;
         }
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return false;
         }
@@ -244,7 +244,7 @@ public final class RtsHostileQuery {
         if (store.getComponent(targetRef, TownVillagerBinding.getComponentType()) != null) {
             return false;
         }
-        NPCEntity targetNpc = store.getComponent(targetRef, NPCEntity.getComponentType());
+        NPCComponent targetNpc = store.getComponent(targetRef, NPCComponent.getComponentType());
         return targetNpc != null && targetNpc.getRole() != null;
     }
 
@@ -265,7 +265,7 @@ public final class RtsHostileQuery {
         if (!ref.isValid()) {
             return null;
         }
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return null;
         }
@@ -286,7 +286,7 @@ public final class RtsHostileQuery {
      * and beacons, spawn markers and world generation each leave their own component. A creature placed by a command
      * or by another plugin has none of them.
      */
-    private static boolean isWildSpawn(@Nonnull Ref<EntityStore> ref, @Nonnull NPCEntity npc, @Nonnull Store<EntityStore> store) {
+    private static boolean isWildSpawn(@Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc, @Nonnull Store<EntityStore> store) {
         if (npc.getSpawnConfiguration() != AssetMapWithIndexes.NOT_FOUND) {
             return true;
         }
@@ -299,7 +299,7 @@ public final class RtsHostileQuery {
     }
 
     /** A kind of creature that attacks people. This says nothing about whose it is. */
-    private static boolean isHostileKind(@Nonnull NPCEntity npc, int roleIndex) {
+    private static boolean isHostileKind(@Nonnull NPCComponent npc, int roleIndex) {
         if (roleIndex >= 0) {
             if (npcInAggressiveGroup(roleIndex)) {
                 return true;
@@ -387,7 +387,7 @@ public final class RtsHostileQuery {
                 // Lightweight test stores may not register the memory resource.
             }
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) {
             return false;
         }
@@ -423,7 +423,7 @@ public final class RtsHostileQuery {
                 // Resource not registered in this store context.
             }
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) {
             return false;
         }
@@ -446,7 +446,7 @@ public final class RtsHostileQuery {
         if (isMarkedHostileAttacker(threatRef, store)) {
             return true;
         }
-        NPCEntity guardNpc = store.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent guardNpc = store.getComponent(guardRef, NPCComponent.getComponentType());
         if (guardNpc == null) {
             return false;
         }
@@ -463,7 +463,7 @@ public final class RtsHostileQuery {
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull Store<EntityStore> store
     ) {
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return false;
         }
@@ -476,7 +476,7 @@ public final class RtsHostileQuery {
         @Nonnull Ref<EntityStore> guardRef,
         @Nonnull Store<EntityStore> store
     ) {
-        NPCEntity guardNpc = store.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent guardNpc = store.getComponent(guardRef, NPCComponent.getComponentType());
         if (guardNpc == null) {
             return null;
         }
@@ -631,7 +631,7 @@ public final class RtsHostileQuery {
         if (!observerRef.isValid() || !targetRef.isValid()) {
             return false;
         }
-        NPCEntity observer = store.getComponent(observerRef, NPCEntity.getComponentType());
+        NPCComponent observer = store.getComponent(observerRef, NPCComponent.getComponentType());
         if (observer == null || observer.getRole() == null) {
             return false;
         }
@@ -716,7 +716,7 @@ public final class RtsHostileQuery {
         spatial.getSpatialStructure().collect(center, radius, hits);
         List<Ref<EntityStore>> npcs = new ArrayList<>(hits.size());
         for (Ref<EntityStore> ref : hits) {
-            if (ref.isValid() && !ref.equals(centerRef) && store.getComponent(ref, NPCEntity.getComponentType()) != null) {
+            if (ref.isValid() && !ref.equals(centerRef) && store.getComponent(ref, NPCComponent.getComponentType()) != null) {
                 npcs.add(ref);
             }
         }

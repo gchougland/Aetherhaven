@@ -8,7 +8,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 
@@ -30,7 +30,7 @@ public final class TownCharterService {
                 TownVillagerBinding.getComponentType(),
                 VillagerNeeds.getComponentType(),
                 UUIDComponent.getComponentType(),
-                NPCEntity.getComponentType()
+                NPCComponent.getComponentType()
             );
         store.forEachChunk(
             q,

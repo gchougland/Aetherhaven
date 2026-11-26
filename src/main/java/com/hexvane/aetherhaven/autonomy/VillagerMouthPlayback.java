@@ -8,7 +8,7 @@ import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 
 /** One active cursor per speaker, independent of body/eye animation playback. */
@@ -31,8 +31,8 @@ public final class VillagerMouthPlayback implements Component<EntityStore> {
     static void start(Ref<EntityStore> ref, VillagerLifeSpeech.Clip clip, String gesture,
                       long visualMs, boolean dialogue, Store<EntityStore> store) {
         if (clip.mouthCues().isEmpty() || !NpcFaceVisuals.supportsFaceExpressions(ref, store)) return;
-        var npc = store.getComponent(ref, NPCEntity.getComponentType());
-        if (npc == null || (!dialogue && NpcFaceVisuals.isInInteractionDialogue(npc))) return;
+        var npc = store.getComponent(ref, NPCComponent.getComponentType());
+        if (npc == null || (!dialogue && NpcFaceVisuals.isInInteractionDialogue(ref, npc))) return;
         var active = store.getComponent(ref, ActiveAnimationComponent.getComponentType());
         var model = store.getComponent(ref, ModelComponent.getComponentType());
         if (active == null || model == null || !model.getModel().getAnimationSetMap().containsKey(PREFIX+"A")) return;
@@ -53,7 +53,7 @@ public final class VillagerMouthPlayback implements Component<EntityStore> {
     public static void cancel(Ref<EntityStore> ref, Store<EntityStore> store) {
         if (type == null || !ref.isValid() || store.getComponent(ref, type) == null) return;
         store.tryRemoveComponent(ref, type);
-        var npc = store.getComponent(ref, NPCEntity.getComponentType());
+        var npc = store.getComponent(ref, NPCComponent.getComponentType());
         var active = store.getComponent(ref, ActiveAnimationComponent.getComponentType());
         if (npc != null && active != null && owns(active.getActiveAnimations()[SLOT.ordinal()]))
             npc.playAnimation(ref, SLOT, null, true, store);
@@ -81,7 +81,7 @@ public final class VillagerMouthPlayback implements Component<EntityStore> {
     }
 
     private static final class Tick extends EntityTickingSystem<EntityStore> {
-        @Override public Query<EntityStore> getQuery() { return Query.and(type, NPCEntity.getComponentType()); }
+        @Override public Query<EntityStore> getQuery() { return Query.and(type, NPCComponent.getComponentType()); }
         @Override public void tick(float dt, int index, ArchetypeChunk<EntityStore> chunk,
                                    Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
             var state = chunk.getComponent(index, type);
@@ -99,7 +99,7 @@ public final class VillagerMouthPlayback implements Component<EntityStore> {
             var ref = chunk.getReferenceTo(index);
             buffer.run(accessor -> {
                 if (!ref.isValid() || accessor.getComponent(ref, type) != state) return;
-                var npc = accessor.getComponent(ref, NPCEntity.getComponentType());
+                var npc = accessor.getComponent(ref, NPCComponent.getComponentType());
                 var active = accessor.getComponent(ref, ActiveAnimationComponent.getComponentType());
                 if (active == null || !owns(active.getActiveAnimations()[SLOT.ordinal()])) {
                     accessor.tryRemoveComponent(ref, type);

@@ -23,7 +23,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.chunk.WorldChunk;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -273,7 +273,7 @@ public final class RescueVillagerSpawnService {
             new TownVillagerBinding(town.getTownId(), trigger.rescueBindingKind(), null)
         );
         NpcSpawnOriginUtil.attach(store, ref, originKind, originDetail, world, stand);
-        NPCEntity npcEntity = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npcEntity = store.getComponent(ref, NPCComponent.getComponentType());
         if (npcEntity != null) {
             npcEntity.getLeashPoint().set(stand);
             npcEntity.setLeashHeading(rotation.yaw());

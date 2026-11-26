@@ -53,7 +53,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
@@ -72,7 +71,7 @@ import com.hypixel.hytale.server.core.modules.time.TimeModule;
 import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.NavState;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionController;
 import com.hypixel.hytale.builtin.mounts.MountedComponent;
@@ -122,7 +121,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nullable NPCEntity npc,
+        @Nullable NPCComponent npc,
         @Nullable VillagerAutonomyState autonomy,
         @Nullable VillagerNeeds needs,
         @Nonnull PoiRegistry reg,
@@ -200,7 +199,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nullable World world,
         @Nullable VillagerAutonomyState autonomy,
         @Nullable VillagerNeeds needs,
-        @Nullable NPCEntity npc
+        @Nullable NPCComponent npc
     ) {
         boolean usingPoi = autonomy != null && autonomy.getPhase() == VillagerAutonomyState.PHASE_USE;
         boolean mounted = store.getComponent(ref, MountedComponent.getComponentType()) != null
@@ -249,7 +248,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         return Query.and(
             TownVillagerBinding.getComponentType(),
             Query.or(VillagerNeeds.getComponentType(), com.hexvane.aetherhaven.townsfolk.TownsfolkCharacterBinding.getComponentType()),
-            NPCEntity.getComponentType()
+            NPCComponent.getComponentType()
         );
     }
 
@@ -262,12 +261,12 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return;
         }
 
-        if (com.hexvane.aetherhaven.npc.NpcFaceVisuals.isInInteractionDialogue(npc)) return;
+        if (com.hexvane.aetherhaven.npc.NpcFaceVisuals.isInInteractionDialogue(ref, npc)) return;
         ClinicVisitService.observe(dt,ref,store);
         if (store.getComponent(ref, VillagerSeatExit.getComponentType()) != null) { interruptWork(ref, store, npc, commandBuffer); return; }
 
@@ -290,7 +289,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         if (binding == null || needs == null) {
             interruptWork(ref, store, npc, commandBuffer); return;
         }
-        if (skipsPoiAutonomy(binding, npc)) {
+        if (skipsPoiAutonomy(binding, ref, npc)) {
             interruptWork(ref, store, npc, commandBuffer); return;
         }
 
@@ -376,7 +375,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         applyAutonomyDebugOverlay(ref, store, commandBuffer, npc, needs, autonomy);
 
         MountedComponent mounted = store.getComponent(ref, MountedComponent.getComponentType());
-        if (mounted != null && mounted.getControllerType() == MountController.BlockMount) {
+        if (mounted != null && mounted.isBlockMount()) {
             int phase = autonomy.getPhase();
             if (phase == VillagerAutonomyState.PHASE_IDLE || phase == VillagerAutonomyState.PHASE_TRAVEL) {
                 releaseBlockMountAndSnapToGround(ref, store, commandBuffer);
@@ -437,7 +436,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         }
     }
 
-    private static void interruptWork(Ref<EntityStore> ref, Store<EntityStore> store, NPCEntity npc, CommandBuffer<EntityStore> buffer) {
+    private static void interruptWork(Ref<EntityStore> ref, Store<EntityStore> store, NPCComponent npc, CommandBuffer<EntityStore> buffer) {
         ClinicVisitService.interrupt(ref, store, npc, buffer);
         MiningWorkService.interrupt(ref, store, npc, buffer);
         TimberWorkService.interrupt(ref, store, npc, buffer);
@@ -490,7 +489,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PoiRegistry reg,
         @Nonnull List<PoiEntry> pois,
         @Nonnull VillagerNeeds needs,
@@ -608,7 +607,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PoiRegistry reg,
         @Nonnull List<PoiEntry> pois,
         @Nonnull VillagerNeeds needs,
@@ -677,7 +676,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PoiRegistry reg,
         @Nonnull List<PoiEntry> pois,
         @Nonnull VillagerNeeds needs,
@@ -815,7 +814,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull List<PoiEntry> pois,
         @Nonnull VillagerNeeds needs,
         @Nonnull TownVillagerBinding binding,
@@ -883,7 +882,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull List<PoiEntry> pois,
         @Nonnull VillagerNeeds needs,
         @Nonnull TownVillagerBinding binding,
@@ -937,7 +936,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TownVillagerBinding binding,
         @Nonnull VillagerAutonomyState autonomy,
         @Nullable TownRecord townRecord,
@@ -1022,7 +1021,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TransformComponent tc,
         @Nonnull PoiEntry spot,
         boolean snap
@@ -1099,7 +1098,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PoiRegistry reg,
         @Nonnull TownVillagerBinding binding,
         @Nonnull VillagerAutonomyState autonomy,
@@ -1148,7 +1147,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull TownVillagerBinding binding,
         @Nonnull VillagerAutonomyState autonomy,
         @Nullable TownRecord townRecord,
@@ -1215,7 +1214,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerAutonomyState autonomy,
         long now,
         @Nonnull AetherhavenPlugin plugin,
@@ -1234,7 +1233,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerAutonomyState autonomy,
         long now,
         @Nonnull AetherhavenPlugin plugin,
@@ -1415,7 +1414,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
                 npc.setLeashPoint(first != null ? first : finalTarget);
                 autonomy.setNextDecisionEpochMs(now + TRAVEL_PHASE_MAX_MS);
                 commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-                commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                 applyAutonomyRoleState(ref, npc, commandBuffer);
                 return;
             }
@@ -1426,7 +1425,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         npc.setLeashPoint(finalTarget);
         autonomy.setNextDecisionEpochMs(now + TRAVEL_PHASE_MAX_MS);
         commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         applyAutonomyRoleState(ref, npc, commandBuffer);
     }
 
@@ -1434,7 +1433,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PoiRegistry reg,
         @Nonnull VillagerNeeds needs,
         @Nonnull VillagerAutonomyState autonomy,
@@ -1592,7 +1591,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
                 autonomy.resetAutonomyStallTracking();
                 npc.setLeashPoint(approach);
                 commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-                commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             }
         }
         if (!isJudgingStandPoi(poiEarly) && tryStallTeleportRecovery(ref, store, commandBuffer, npc, autonomy, tc.getPosition())) {
@@ -1637,7 +1636,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
             }
             autonomy.setTravelStuckTicks(0);
             commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             applyAutonomyRoleState(ref, npc, commandBuffer);
             return;
         }
@@ -1645,7 +1644,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
             autonomy.setTravelStuckTicks(0);
             npc.setLeashPoint(new Vector3d(autonomy.getTargetX(), autonomy.getTargetY(), autonomy.getTargetZ()));
             commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             applyAutonomyRoleState(ref, npc, commandBuffer);
             return;
         }
@@ -1701,7 +1700,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
                     }
                     autonomy.setTravelStuckTicks(0);
                     commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-                    commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                    commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                     applyAutonomyRoleState(ref, npc, commandBuffer);
                     return;
                 }
@@ -1710,7 +1709,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
                     AutonomyStuckTeleportRecovery.teleportNpc(ref, commandBuffer, store, recovery, npc);
                     AutonomyStuckTeleportRecovery.applyPostTeleportTravel(npc, autonomy, recovery);
                     commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-                    commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                    commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                     applyAutonomyRoleState(ref, npc, commandBuffer);
                     return;
                 }
@@ -1734,7 +1733,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
             AutonomyStuckTeleportRecovery.applyPostTeleportTravel(npc, autonomy, stand);
             npc.setLeashPoint(stand);
             commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             applyAutonomyRoleState(ref, npc, commandBuffer);
             return;
         }
@@ -1804,7 +1803,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerAutonomyState autonomy,
         long now,
         @Nullable TownRecord townRecord,
@@ -1881,7 +1880,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         autonomy.setPhaseEndEpochMs(now + (long) (dur * 1000L));
         autonomy.setLastWorkHitEpochMs(0L);
         commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         PoiAutonomyVisuals.beginPoiUse(ref, store, commandBuffer, poi);
         afterBeginPoiUseMotion(ref, store, commandBuffer, npc);
         return true;
@@ -1891,7 +1890,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerAutonomyState autonomy,
         @Nonnull Vector3d pos
     ) {
@@ -1919,7 +1918,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         AutonomyStuckTeleportRecovery.teleportNpc(ref, commandBuffer, store, recovery, npc);
         AutonomyStuckTeleportRecovery.applyPostTeleportTravel(npc, autonomy, recovery);
         commandBuffer.putComponent(ref, VillagerAutonomyState.getComponentType(), autonomy);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         applyAutonomyRoleState(ref, npc, commandBuffer);
         return true;
     }
@@ -1958,7 +1957,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull String reason,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         autonomy.setPhase(VillagerAutonomyState.PHASE_IDLE);
         autonomy.setTargetPoiUuid(null);
@@ -1975,7 +1974,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PoiRegistry reg,
         @Nonnull VillagerNeeds needs,
         @Nonnull VillagerAutonomyState autonomy,
@@ -2394,7 +2393,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerNeeds needs,
         @Nonnull VillagerAutonomyState autonomy,
         long now,
@@ -2447,7 +2446,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PoiEntry poi
     ) {
         if (isNpcBlockMounted(store, commandBuffer, ref)) {
@@ -2520,7 +2519,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
     /** Exit autonomy Seek while keeping POI Status overlays (eat, sit, etc.). */
     private static void stopSeekDuringPoiUse(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         if (npc.getRole() == null) {
@@ -2530,7 +2529,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         if (state.startsWith(AetherhavenConstants.NPC_STATE_AUTONOMY_POI)) {
             NpcSupportUtil.setState(ref, "Idle", null, commandBuffer);
             NpcAnimationPlayback.play(ref, npc, AnimationSlot.Movement, null, commandBuffer);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         }
     }
 
@@ -2538,7 +2537,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PoiEntry poi,
         @Nullable TownRecord townRecord,
         @Nonnull TownVillagerBinding binding,
@@ -2600,7 +2599,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerNeeds needs,
         @Nonnull VillagerAutonomyState autonomy
     ) {
@@ -2610,10 +2609,10 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         boolean showAhDebug = store.getComponent(ref, VillagerAutonomyDebugTag.getComponentType()) != null;
         if (!showAhDebug) {
             VillagerAutonomyDebug.clearAutonomyDebugForNpc(ref, commandBuffer, npc);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             return;
         }
-        VillagerAutonomyDebug.ensureAutonomyDebugRoleFlags(npc);
+        VillagerAutonomyDebug.ensureAutonomyDebugRoleFlags(ref, commandBuffer, npc);
         boolean daytime = ShopSpotOpenService.isGameDay(store);
         StringBuilder sb = new StringBuilder();
         sb.append("AH ");
@@ -2668,7 +2667,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         if (debugSupport != null) {
             debugSupport.setDisplayCustomString(sb.toString());
         }
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private static long resolveNowMs(@Nonnull Store<EntityStore> store) {
@@ -2725,7 +2724,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nullable CommandBuffer<EntityStore> commandBuffer,
         long nowMs
     ) {
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }
@@ -2763,26 +2762,22 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
     /** Ends {@link AetherhavenConstants#NPC_STATE_AUTONOMY_POI} seek motion; used when builder assist or other systems stop travel. */
     public static void clearAutonomySeekState(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         clearAutonomyRoleState(ref, npc, commandBuffer);
     }
 
     /** Hired guards and other roles without an {@code AetherhavenAutonomy} instruction block must not enter POI travel. */
-    public static boolean skipsPoiAutonomy(@Nonnull TownVillagerBinding binding, @Nonnull NPCEntity npc) {
+    public static boolean skipsPoiAutonomy(@Nonnull TownVillagerBinding binding, @Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc) {
         if (TownVillagerBinding.KIND_GUARD.equals(binding.getKind())) {
             return true;
         }
-        return !supportsAutonomyPoiRoleState(npc);
+        return !supportsAutonomyPoiRoleState(ref, npc);
     }
 
-    public static boolean supportsAutonomyPoiRoleState(@Nonnull NPCEntity npc) {
+    public static boolean supportsAutonomyPoiRoleState(@Nonnull Ref<EntityStore> npcRef, @Nonnull NPCComponent npc) {
         if (npc.getRole() == null) {
-            return false;
-        }
-        Ref<EntityStore> npcRef = npc.getReference();
-        if (npcRef == null) {
             return false;
         }
         StateSupport stateSupport = NpcSupportUtil.stateSupport(npcRef.getStore(), npcRef);
@@ -2799,7 +2794,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         if (isNpcBlockMounted(store, commandBuffer, ref)) {
             stopSeekThenRestoreMountedPose(ref, store, commandBuffer, npc, null);
@@ -2813,7 +2808,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc
+        @Nonnull NPCComponent npc
     ) {
         TransformComponent tc = store.getComponent(ref, TransformComponent.getComponentType());
         if (tc == null) {
@@ -2833,7 +2828,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
             mounted = store.getComponent(ref, MountedComponent.getComponentType());
         }
         if (mounted != null) {
-            return mounted.getControllerType() == MountController.BlockMount;
+            return mounted.isBlockMount();
         }
         // Same-tick SafeBlockMount has queued MountedComponent but the store has not flushed yet.
         return SafeBlockMount.isMountedOrPending(store, commandBuffer, ref);
@@ -2847,7 +2842,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nullable PoiEntry poi
     ) {
         TransformComponent tc = store.getComponent(ref, TransformComponent.getComponentType());
@@ -2862,14 +2857,14 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         NpcAnimationPlayback.play(ref, npc, AnimationSlot.Movement, null, commandBuffer);
         NpcAnimationPlayback.play(ref, npc, AnimationSlot.Emote, null, commandBuffer);
         reaffirmMountedPose(ref, store, commandBuffer, npc, poi);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private static void reaffirmMountedPose(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nullable PoiEntry poi
     ) {
         World world = store.getExternalData().getWorld();
@@ -2882,7 +2877,7 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
             if (mounted == null) {
                 mounted = store.getComponent(ref, MountedComponent.getComponentType());
             }
-            if (mounted != null && mounted.getBlockMountType() == com.hypixel.hytale.protocol.BlockMountType.Bed) {
+            if (mounted != null && mounted.getMovementControllerType() == com.hypixel.hytale.protocol.MovementControllerType.Bed) {
                 furniture = VillagerBlockUtil.FurnitureMountKind.BED;
             } else if (mounted != null) {
                 furniture = VillagerBlockUtil.FurnitureMountKind.SEAT;
@@ -2897,19 +2892,19 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
 
     public static void applyAutonomyRoleState(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        if (!supportsAutonomyPoiRoleState(npc)) {
+        if (!supportsAutonomyPoiRoleState(ref, npc)) {
             return;
         }
         NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_AUTONOMY_POI, null, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private static void clearAutonomyRoleState(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         if (npc.getRole() == null) {
@@ -2921,12 +2916,12 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         }
         NpcSupportUtil.setState(ref, "Idle", null, commandBuffer);
         NpcAnimationPlayback.clearOverlaySlots(ref, npc, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private static void clearAutonomyRoleState(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store
     ) {
         if (npc.getRole() == null) {
@@ -2940,6 +2935,6 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         npc.playAnimation(ref, AnimationSlot.Action, null, store);
         npc.playAnimation(ref, AnimationSlot.Emote, null, store);
         npc.playAnimation(ref, AnimationSlot.Status, null, store);
-        store.putComponent(ref, NPCEntity.getComponentType(), npc);
+        store.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 }

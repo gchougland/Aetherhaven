@@ -207,9 +207,9 @@ final class AetherhavenLogisticsTestCommand extends AbstractPlayerCommand {
                 var plot=town.findCompletePlotWithConstruction(plugin.getConstructionCatalog(),"plot_barn");
                 String role="Aetherhaven_Rancher";
                 boolean[] loaded={false};
-                store.forEachChunk(com.hypixel.hytale.component.query.Query.and(com.hexvane.aetherhaven.villager.TownVillagerBinding.getComponentType(),com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType()),(chunk,buffer)->{
+                store.forEachChunk(com.hypixel.hytale.component.query.Query.and(com.hexvane.aetherhaven.villager.TownVillagerBinding.getComponentType(),com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType()),(chunk,buffer)->{
                     for(int i=0;i<chunk.size();i++)if(town.getTownId().equals(chunk.getComponent(i,com.hexvane.aetherhaven.villager.TownVillagerBinding.getComponentType()).getTownId())
-                        &&role.equals(chunk.getComponent(i,com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType()).getRoleName()))loaded[0]=true;
+                        &&role.equals(chunk.getComponent(i,com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType()).getRoleName()))loaded[0]=true;
                 });
                 if(loaded[0]||town.getResidentNpcRecords().stream().anyMatch(r->role.equals(r.getNpcRoleId()))) {
                     report(ctx,"The Rancher already exists or has a saved record. Use ordinary recruitment or Gaia recovery.");return;
@@ -381,7 +381,7 @@ final class AetherhavenLogisticsTestCommand extends AbstractPlayerCommand {
                     report(ctx,worker.name()+" | apprentice="+(work==null?"none":work.active+" working="+work.working+" batch="+work.batch+" foodSite="+work.foodSite+" excavation="+work.excavationSite+" target="+work.excavationTarget+" approach="+work.approach));
                     var needs=store.getComponent(ref,VillagerNeeds.getComponentType());
                     report(ctx,worker.name()+" at "+(pos==null?"unknown":pos.getPosition())+" | route="+(route==null?"none":route.active+" "+route.action+" "+route.endpoint+" approach="+route.approach)+" | needs="+(needs==null?"missing":needs.getHunger()+"/"+needs.getEnergy()));
-                    var npc=store.getComponent(ref,com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType());
+                    var npc=store.getComponent(ref,com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType());
                     var motion=npc==null||npc.getRole()==null?null:npc.getRole().getActiveMotionController();
                     var autonomy=store.getComponent(ref,VillagerAutonomyState.getComponentType());
                     long now=System.currentTimeMillis();

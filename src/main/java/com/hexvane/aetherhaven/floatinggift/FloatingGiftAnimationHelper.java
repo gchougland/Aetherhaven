@@ -14,7 +14,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Mirrors {@link com.hypixel.hytale.server.npc.entities.NPCEntity#playAnimation} bookkeeping: keep
+ * Mirrors {@link com.hypixel.hytale.server.npc.components.NPCComponent#playAnimation} bookkeeping: keep
  * {@link ActiveAnimationComponent} per-slot state aligned with {@link AnimationUtils} packets, and mark
  * {@code isNetworkOutdated} so {@code ModelSystems.AnimationEntityTrackerUpdate} can send
  * {@link com.hypixel.hytale.protocol.ActiveAnimationsUpdate} to viewers (see vanilla

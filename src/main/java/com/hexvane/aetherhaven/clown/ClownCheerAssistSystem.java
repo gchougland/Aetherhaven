@@ -30,7 +30,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.movement.NavState;
 import com.hypixel.hytale.server.npc.movement.controllers.MotionController;
 import java.time.LocalDateTime;
@@ -69,7 +69,7 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType());
     }
 
     @Override
@@ -81,7 +81,7 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         TownVillagerBinding binding = archetypeChunk.getComponent(index, TownVillagerBinding.getComponentType());
         if (npc == null || binding == null) {
             return;
@@ -94,7 +94,7 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
         if (!AetherhavenConstants.NPC_CLOWN.equals(npc.getRoleName())) {
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
 
@@ -150,7 +150,7 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
             }
             Vector3d stand = standOffLeashPoint(target.x(), target.y(), target.z(), pos);
             npc.setLeashPoint(stand);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             tickCheer(dt, ref, store, commandBuffer, npc, assist, target);
             if (prevPhase != ClownCheerAssistState.PHASE_CHEER) {
                 applyAutonomySeek(ref, npc, commandBuffer);
@@ -162,7 +162,7 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
         assist.setPhase(ClownCheerAssistState.PHASE_TRAVEL);
         Vector3d stand = standOffLeashPoint(target.x(), target.y(), target.z(), pos);
         npc.setLeashPoint(stand);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         tickTravel(world, npc, pos, stand, assist);
         applyAutonomySeek(ref, npc, commandBuffer);
         commandBuffer.putComponent(ref, ClownCheerAssistState.getComponentType(), assist);
@@ -193,7 +193,7 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> clownRef,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity clownNpc,
+        @Nonnull NPCComponent clownNpc,
         @Nonnull ClownCheerAssistState assist,
         @Nonnull CheerTarget target
     ) {
@@ -212,7 +212,7 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
                 updated.setFun(fun);
                 commandBuffer.putComponent(targetRef, VillagerNeeds.getComponentType(), updated);
             }
-            NPCEntity targetNpc = store.getComponent(targetRef, NPCEntity.getComponentType());
+            NPCComponent targetNpc = store.getComponent(targetRef, NPCComponent.getComponentType());
             maybeLaughBoth(clownRef, targetRef, commandBuffer, clownNpc, targetNpc, assist);
         }
 
@@ -227,8 +227,8 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
         @Nonnull Ref<EntityStore> clownRef,
         @Nonnull Ref<EntityStore> targetRef,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity clownNpc,
-        @Nullable NPCEntity targetNpc,
+        @Nonnull NPCComponent clownNpc,
+        @Nullable NPCComponent targetNpc,
         @Nonnull ClownCheerAssistState assist
     ) {
         long now = System.nanoTime();
@@ -237,16 +237,16 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
         }
         assist.setLastEmoteNs(now);
         NpcAnimationPlayback.play(clownRef, clownNpc, AnimationSlot.Emote, "Laugh", commandBuffer);
-        commandBuffer.putComponent(clownRef, NPCEntity.getComponentType(), clownNpc);
+        commandBuffer.putComponent(clownRef, NPCComponent.getComponentType(), clownNpc);
         if (targetNpc != null) {
             NpcAnimationPlayback.play(targetRef, targetNpc, AnimationSlot.Emote, "Laugh", commandBuffer);
-            commandBuffer.putComponent(targetRef, NPCEntity.getComponentType(), targetNpc);
+            commandBuffer.putComponent(targetRef, NPCComponent.getComponentType(), targetNpc);
         }
     }
 
     private static void tickTravel(
         @Nonnull World world,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Vector3d pos,
         @Nonnull Vector3d leash,
         @Nonnull ClownCheerAssistState assist
@@ -275,20 +275,20 @@ public final class ClownCheerAssistSystem extends EntityTickingSystem<EntityStor
 
     private static void applyAutonomySeek(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        if (npc.getRole() == null || !VillagerAutonomySystem.supportsAutonomyPoiRoleState(npc)) {
+        if (npc.getRole() == null || !VillagerAutonomySystem.supportsAutonomyPoiRoleState(ref, npc)) {
             return;
         }
         NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_AUTONOMY_POI, null, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private void clearAssist(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull ClownCheerAssistState assist
     ) {
         if (assist.getPhase() != ClownCheerAssistState.PHASE_OFF) {

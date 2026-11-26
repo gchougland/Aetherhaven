@@ -17,7 +17,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatsSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import javax.annotation.Nonnull;
 
@@ -34,7 +34,7 @@ public final class TownVillagerHealthTopUpSystem {
         public Query<EntityStore> getQuery() {
             return Query.and(
                 TownVillagerBinding.getComponentType(),
-                NPCEntity.getComponentType(),
+                NPCComponent.getComponentType(),
                 EntityStatMap.getComponentType(),
                 UUIDComponent.getComponentType()
             );

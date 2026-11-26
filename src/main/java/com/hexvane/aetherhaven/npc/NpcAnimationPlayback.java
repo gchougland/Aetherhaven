@@ -6,14 +6,14 @@ import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.server.core.asset.type.itemanimation.config.ItemPlayerAnimations;
 import com.hypixel.hytale.server.core.entity.AnimationUtils;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
  * Animation playback that is safe to call from entity ticking systems.
  *
- * <p>{@link NPCEntity#playAnimation} / {@link AnimationUtils#playAnimation} fan out packets via
+ * <p>{@link NPCComponent#playAnimation} / {@link AnimationUtils#playAnimation} fan out packets via
  * {@code PlayerUtil.forEachPlayerThatCanSeeEntity}, which runs {@code Store.forEachChunk} and then
  * consumes a command buffer. That write path is illegal while the store is processing a system tick
  * ({@code Store is currently processing!}). Defer through {@link CommandBuffer#run} — the same pattern
@@ -24,7 +24,7 @@ public final class NpcAnimationPlayback {
 
     public static void play(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull AnimationSlot slot,
         @Nullable String animationId,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
@@ -34,7 +34,7 @@ public final class NpcAnimationPlayback {
 
     /** Force finite emotes to restart even if their previous id remains active. */
     public static void play(
-        @Nonnull Ref<EntityStore> ref, @Nonnull NPCEntity npc, @Nonnull AnimationSlot slot,
+        @Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc, @Nonnull AnimationSlot slot,
         @Nullable String animationId, boolean force, @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         commandBuffer.run(store -> {
@@ -105,7 +105,7 @@ public final class NpcAnimationPlayback {
     /** Clear Action / Emote / Status overlays (e.g. leaving autonomy POI travel). */
     public static void clearOverlaySlots(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         commandBuffer.run(store -> {

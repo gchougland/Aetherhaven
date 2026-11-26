@@ -54,7 +54,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -178,7 +178,7 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
                             }
                         }
                         List<String> who2 = new ArrayList<>();
-                        store.forEachChunk(Query.and(NPCEntity.getComponentType(), com.hexvane.aetherhaven.autonomy.VillagerAutonomyState.getComponentType()),
+                        store.forEachChunk(Query.and(NPCComponent.getComponentType(), com.hexvane.aetherhaven.autonomy.VillagerAutonomyState.getComponentType()),
                             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                                 for (int i = 0; i < chunk.size(); i++) {
                                     var sched = chunk.getComponent(i, com.hexvane.aetherhaven.schedule.VillagerScheduleTickState.getComponentType());
@@ -186,7 +186,7 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
                                         continue;
                                     }
                                     var aut = chunk.getComponent(i, com.hexvane.aetherhaven.autonomy.VillagerAutonomyState.getComponentType());
-                                    NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                                    NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                                     UUID goal = aut.getTargetPoiUuid();
                                     var poi = goal == null ? null : pois.get(goal);
                                     who2.add((npc == null ? "?" : npc.getRoleName()) + " phase " + aut.getPhase() + " target "
@@ -425,7 +425,7 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
         }
         // Villagers out shopping now are brought to the shop doors; the rest of the walk and the choice are theirs.
         List<Ref<EntityStore>> villagers = new ArrayList<>();
-        c.store().forEachChunk(Query.and(NPCEntity.getComponentType(), TownVillagerBinding.getComponentType(), TransformComponent.getComponentType()),
+        c.store().forEachChunk(Query.and(NPCComponent.getComponentType(), TownVillagerBinding.getComponentType(), TransformComponent.getComponentType()),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int i = 0; i < chunk.size(); i++) {
                     TownVillagerBinding b = chunk.getComponent(i, TownVillagerBinding.getComponentType());
@@ -468,7 +468,7 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
                             com.hexvane.aetherhaven.autonomy.VillagerAutonomySystem.resolveAutonomyNowMs(c.store()));
                     }
                 }));
-                NPCEntity npc = c.store().getComponent(v, NPCEntity.getComponentType());
+                NPCComponent npc = c.store().getComponent(v, NPCComponent.getComponentType());
                 lines.add("villager " + (npc == null ? "?" : npc.getRoleName()) + " (out shopping) brought to " + plot.getConstructionId() + " at " + door);
                 brought++;
             }

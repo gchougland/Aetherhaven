@@ -16,7 +16,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -45,7 +45,7 @@ final class SnowballFillerVillagers {
             return false;
         }
         Ref<EntityStore> ref = store.getExternalData().getRefFromUUID(uuid);
-        return ref != null && ref.isValid() && store.getComponent(ref, NPCEntity.getComponentType()) != null;
+        return ref != null && ref.isValid() && store.getComponent(ref, NPCComponent.getComponentType()) != null;
     }
 
     static int countAvailableFillers(

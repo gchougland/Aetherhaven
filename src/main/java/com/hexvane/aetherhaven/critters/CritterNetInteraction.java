@@ -26,7 +26,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Sim
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -106,7 +106,7 @@ public final class CritterNetInteraction extends SimpleInstantInteraction {
     /** What the catch rules need to know about a creature. Anything unknown counts against catching it. */
     @Nonnull
     public static CritterCatchPolicy.Target describe(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> target) {
-        NPCEntity npc = store.getComponent(target, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(target, NPCComponent.getComponentType());
         String role = npc == null ? null : npc.getRoleName();
         boolean isPlayer = store.getComponent(target, PlayerRef.getComponentType()) != null;
         boolean villager = has(store, target, TownVillagerBinding::getComponentType);

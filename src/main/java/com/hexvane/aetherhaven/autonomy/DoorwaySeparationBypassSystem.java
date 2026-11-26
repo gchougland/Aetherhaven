@@ -14,7 +14,7 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.systems.AvoidanceSystem;
 import com.hypixel.hytale.server.npc.systems.RoleSystems;
@@ -38,7 +38,7 @@ public final class DoorwaySeparationBypassSystem extends SteppableTickingSystem 
     @Override
     public Query<EntityStore> getQuery() {
         return Query.and(
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             TransformComponent.getComponentType(),
             Query.or(
                 VillagerAutonomyState.getComponentType(),
@@ -70,7 +70,7 @@ public final class DoorwaySeparationBypassSystem extends SteppableTickingSystem 
         if (!isTraveling(archetypeChunk, index)) {
             return;
         }
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         TransformComponent transform = archetypeChunk.getComponent(index, TransformComponent.getComponentType());
         if (npc == null || transform == null) {
             return;

@@ -5,7 +5,7 @@ import com.hypixel.hytale.component.ComponentAccessor;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -36,7 +36,7 @@ public final class OwnCreatures {
         if (!ref.isValid()) {
             return false;
         }
-        NPCEntity npc = accessor.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = accessor.getComponent(ref, NPCComponent.getComponentType());
         if (npc == null) {
             return false;
         }

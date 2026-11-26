@@ -694,7 +694,7 @@ public final class MuseumFixtures {
                 com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType()),
             (com.hypixel.hytale.component.ArchetypeChunk<EntityStore> chunk, com.hypixel.hytale.component.CommandBuffer<EntityStore> buffer) -> {
                 for (int index = 0; index < chunk.size(); index++) {
-                    if (chunk.getComponent(index, com.hypixel.hytale.server.npc.entities.NPCEntity.getComponentType()) != null) {
+                    if (chunk.getComponent(index, com.hypixel.hytale.server.npc.components.NPCComponent.getComponentType()) != null) {
                         continue;
                     }
                     var persistent = chunk.getComponent(index, com.hypixel.hytale.server.core.modules.entity.component.PersistentModel.getComponentType());

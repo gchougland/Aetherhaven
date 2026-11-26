@@ -2,7 +2,7 @@ package com.hexvane.aetherhaven.production;
 
 import com.hexvane.aetherhaven.world.WorldZoneIndex;
 import com.hypixel.hytale.server.core.universe.world.World;
-import com.hypixel.hytale.server.worldgen.chunk.ChunkGenerator;
+import com.hypixel.hytale.builtin.worldgen.chunk.ChunkGenerator;
 import java.util.HashMap;
 import java.util.Map;
 import javax.annotation.Nonnull;

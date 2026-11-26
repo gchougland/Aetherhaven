@@ -25,10 +25,6 @@ public final class PoiMarkerEntity extends Entity {
 
     public PoiMarkerEntity() {}
 
-    @Override
-    public boolean isCollidable() {
-        return false;
-    }
 
     @Override
     public boolean isHiddenFromLivingEntity(

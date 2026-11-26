@@ -49,7 +49,7 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import java.util.Set;
 
@@ -105,7 +105,7 @@ public final class ProductionTickSystem extends EntityTickingSystem<EntityStore>
 
     public Query<EntityStore> getQuery() {
 
-        return Query.and(TownVillagerBinding.getComponentType(), VillagerAutonomyState.getComponentType(), NPCEntity.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), VillagerAutonomyState.getComponentType(), NPCComponent.getComponentType());
 
     }
 
@@ -131,7 +131,7 @@ public final class ProductionTickSystem extends EntityTickingSystem<EntityStore>
 
         VillagerAutonomyState autonomy = archetypeChunk.getComponent(index, VillagerAutonomyState.getComponentType());
 
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
 
         if (binding == null || autonomy == null || npc == null || TownVillagerBinding.isVisitorKind(binding.getKind())) {
 

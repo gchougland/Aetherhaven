@@ -33,7 +33,7 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -382,7 +382,7 @@ public final class AetherhavenFestivalCommand extends AbstractCommandCollection 
             if (npcRef == null || !npcRef.isValid()) {
                 continue;
             }
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             if (npc != null && AetherhavenConstants.NPC_CLOWN.equals(npc.getRoleName())) {
                 toDrop.add(sid);
                 town.removeInnLockedEntity(uuid);

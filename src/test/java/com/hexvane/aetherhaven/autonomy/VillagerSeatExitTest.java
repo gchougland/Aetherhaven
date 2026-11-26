@@ -2,7 +2,7 @@ package com.hexvane.aetherhaven.autonomy;
 
 import com.hypixel.hytale.builtin.mounts.BlockMountComponent;
 import com.hypixel.hytale.component.Ref;
-import com.hypixel.hytale.protocol.BlockMountType;
+import com.hypixel.hytale.protocol.MovementControllerType;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.mountpoints.BlockMountPoint;
@@ -26,7 +26,7 @@ class VillagerSeatExitTest {
             int rotation = RotationTuple.of(yaw, Rotation.None, Rotation.None).index();
             var block = new Vector3i(12, 70, -30);
             var points = nativeSeats.getRotated(rotation);
-            var bench = new BlockMountComponent(BlockMountType.Seat, block, null, rotation);
+            var bench = new BlockMountComponent(MovementControllerType.Seat, block, null, rotation);
             var first = new Ref<EntityStore>(null, 1);
             var second = new Ref<EntityStore>(null, 2);
             bench.putSeatedEntity(points[0], first);

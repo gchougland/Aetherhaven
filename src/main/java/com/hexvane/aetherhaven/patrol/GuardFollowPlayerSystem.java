@@ -22,7 +22,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -79,7 +79,7 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
         if (binding == null || !TownVillagerBinding.KIND_GUARD.equals(binding.getKind())) {
             return;
         }
-        NPCEntity npc = store.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(guardRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return;
         }
@@ -103,7 +103,7 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
         if (!stateName.contains("Combat")) {
             ensurePatrolMotionStore(guardRef, npc, store);
         }
-        store.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+        store.putComponent(guardRef, NPCComponent.getComponentType(), npc);
     }
 
     public static void startFollow(
@@ -119,7 +119,7 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
         if (binding == null || !TownVillagerBinding.KIND_GUARD.equals(binding.getKind())) {
             return;
         }
-        NPCEntity npc = store.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(guardRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return;
         }
@@ -143,7 +143,7 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
         if (!stateName.contains("Combat")) {
             ensurePatrolMotion(guardRef, npc, commandBuffer);
         }
-        commandBuffer.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(guardRef, NPCComponent.getComponentType(), npc);
     }
 
     public static void stopFollow(
@@ -158,12 +158,12 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
             store.putComponent(guardRef, GuardFollowPlayerState.getComponentType(), cleared);
             clearFollowRecoveryTracking(store, guardRef);
         }
-        NPCEntity npc = store.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(guardRef, NPCComponent.getComponentType());
         if (npc != null && npc.getRole() != null && resumePatrol) {
             String stateName = NpcSupportUtil.stateName(store, guardRef);
             if (stateName.contains("Patrol") || stateName.contains("Idle")) {
                 NpcSupportUtil.setState(guardRef, "Idle", null, store);
-                store.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+                store.putComponent(guardRef, NPCComponent.getComponentType(), npc);
             }
         }
     }
@@ -176,7 +176,7 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
         if (!guardRef.isValid()) return;
         TownVillagerBinding binding = store.getComponent(guardRef, TownVillagerBinding.getComponentType());
         GuardFollowPlayerState current = store.getComponent(guardRef, GuardFollowPlayerState.getComponentType());
-        NPCEntity npc = store.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(guardRef, NPCComponent.getComponentType());
         TransformComponent transform = store.getComponent(guardRef, TransformComponent.getComponentType());
         if (binding == null || !TownVillagerBinding.KIND_GUARD.equals(binding.getKind())
             || current == null || !current.isFollowing(playerId) || npc == null || npc.getRole() == null || transform == null) return;
@@ -191,11 +191,11 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
         }
         store.putComponent(guardRef, GuardFollowPlayerState.getComponentType(), next);
         clearFollowRecoveryTracking(store, guardRef);
-        RtsGuardCombatSupport.clearCombatTarget(npc, store);
+        RtsGuardCombatSupport.clearCombatTarget(guardRef, npc, store);
         npc.setLeashPoint(new Vector3d(position));
         // Leave dialogue state intact until the dialogue closes; otherwise reset an existing combat state.
-        if (!NpcFaceVisuals.isInInteractionDialogue(npc)) ensurePatrolMotionStore(guardRef, npc, store);
-        store.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+        if (!NpcFaceVisuals.isInInteractionDialogue(guardRef, npc)) ensurePatrolMotionStore(guardRef, npc, store);
+        store.putComponent(guardRef, NPCComponent.getComponentType(), npc);
     }
 
     public static void stopFollow(
@@ -211,12 +211,12 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
             commandBuffer.putComponent(guardRef, GuardFollowPlayerState.getComponentType(), cleared);
             clearFollowRecoveryTracking(store, guardRef);
         }
-        NPCEntity npc = store.getComponent(guardRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(guardRef, NPCComponent.getComponentType());
         if (npc != null && npc.getRole() != null && resumePatrol) {
             String stateName = NpcSupportUtil.stateName(store, guardRef);
             if (stateName.contains("Patrol") || stateName.contains("Idle")) {
                 NpcSupportUtil.setState(guardRef, "Idle", null, commandBuffer);
-                commandBuffer.putComponent(guardRef, NPCEntity.getComponentType(), npc);
+                commandBuffer.putComponent(guardRef, NPCComponent.getComponentType(), npc);
             }
         }
     }
@@ -233,7 +233,7 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
         return Query.and(
             GuardFollowPlayerState.getComponentType(),
             TownVillagerBinding.getComponentType(),
-            NPCEntity.getComponentType()
+            NPCComponent.getComponentType()
         );
     }
 
@@ -248,7 +248,7 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
         GuardFollowPlayerState follow =
             archetypeChunk.getComponent(index, GuardFollowPlayerState.getComponentType());
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         if (follow == null || npc == null || !follow.isActive()) {
             return;
         }
@@ -257,16 +257,16 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
             && com.hexvane.aetherhaven.festival.snowball.SnowballSessionIndex.isLivingFighter(followUuid.getUuid())) {
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
 
         if (follow.isWaiting()) {
             // Waiting remains an active escort for ownership and follower limits, but never teleports after its owner.
-            RtsGuardCombatSupport.clearCombatTarget(npc, commandBuffer);
+            RtsGuardCombatSupport.clearCombatTarget(ref, npc, commandBuffer);
             npc.setLeashPoint(new Vector3d(follow.getWaitX(), follow.getWaitY(), follow.getWaitZ()));
             ensurePatrolMotion(ref, npc, commandBuffer);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             return;
         }
 
@@ -326,12 +326,12 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
         Vector3d leash = standOffLeashPoint(playerPos, npcPos);
         npc.setLeashPoint(leash);
         ensurePatrolMotion(ref, npc, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private static void ensurePatrolMotionStore(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store
     ) {
         if (npc.getRole() == null) {
@@ -345,7 +345,7 @@ public final class GuardFollowPlayerSystem extends EntityTickingSystem<EntitySto
 
     private static void ensurePatrolMotion(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         if (npc.getRole() == null) {

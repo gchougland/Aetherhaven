@@ -24,7 +24,7 @@ import com.hypixel.hytale.server.core.modules.projectile.ProjectileModule;
 import com.hypixel.hytale.server.core.modules.projectile.component.Projectile;
 import com.hypixel.hytale.server.core.modules.projectile.config.StandardPhysicsProvider;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -153,7 +153,7 @@ public final class SnowballHitSystem extends EntityTickingSystem<EntityStore> {
         if (isProjectileEntity(archetype)) {
             return false;
         }
-        return archetype.contains(Player.getComponentType()) || archetype.contains(NPCEntity.getComponentType());
+        return archetype.contains(Player.getComponentType()) || archetype.contains(NPCComponent.getComponentType());
     }
 
     @Nullable

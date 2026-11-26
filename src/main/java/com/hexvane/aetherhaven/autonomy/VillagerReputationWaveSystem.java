@@ -29,7 +29,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.ActiveAnimationCo
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.SteeringSystem;
 import java.util.List;
 import java.util.Set;
@@ -59,7 +59,7 @@ public final class VillagerReputationWaveSystem extends EntityTickingSystem<Enti
     public Query<EntityStore> getQuery() {
         return Query.and(
             TownVillagerBinding.getComponentType(),
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             UUIDComponent.getComponentType(),
             TransformComponent.getComponentType(),
             VillagerAutonomyState.getComponentType()
@@ -75,7 +75,7 @@ public final class VillagerReputationWaveSystem extends EntityTickingSystem<Enti
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         UUIDComponent uuidComp = archetypeChunk.getComponent(index, UUIDComponent.getComponentType());
         TransformComponent tc = archetypeChunk.getComponent(index, TransformComponent.getComponentType());
         TownVillagerBinding binding = archetypeChunk.getComponent(index, TownVillagerBinding.getComponentType());
@@ -112,7 +112,7 @@ public final class VillagerReputationWaveSystem extends EntityTickingSystem<Enti
         if (!VillagerBefriendableResolver.isBefriendable(store, ref, plugin)) {
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
         if (autonomy.getPhase() != VillagerAutonomyState.PHASE_IDLE) {

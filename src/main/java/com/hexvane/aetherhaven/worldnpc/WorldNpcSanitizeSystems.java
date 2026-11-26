@@ -14,7 +14,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.RefSystem;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.NPCPreTickSystem;
 import java.util.Set;
 import javax.annotation.Nonnull;
@@ -28,7 +28,7 @@ public final class WorldNpcSanitizeSystems {
         private final Set<Dependency<EntityStore>> dependencies =
             Set.of(new SystemDependency<>(Order.BEFORE, NPCPreTickSystem.class));
         @Nonnull
-        private final Query<EntityStore> query = Query.and(WorldNpcBinding.getComponentType(), NPCEntity.getComponentType());
+        private final Query<EntityStore> query = Query.and(WorldNpcBinding.getComponentType(), NPCComponent.getComponentType());
 
         @Nonnull
         @Override
@@ -49,7 +49,7 @@ public final class WorldNpcSanitizeSystems {
             @Nonnull Store<EntityStore> store,
             @Nonnull CommandBuffer<EntityStore> commandBuffer
         ) {
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc == null) {
                 return;
             }
@@ -73,7 +73,7 @@ public final class WorldNpcSanitizeSystems {
         private final Set<Dependency<EntityStore>> dependencies =
             Set.of(new SystemDependency<>(Order.BEFORE, NPCPreTickSystem.class));
         @Nonnull
-        private final Query<EntityStore> query = Query.and(WorldNpcBinding.getComponentType(), NPCEntity.getComponentType());
+        private final Query<EntityStore> query = Query.and(WorldNpcBinding.getComponentType(), NPCComponent.getComponentType());
 
         @Nonnull
         @Override
@@ -96,7 +96,7 @@ public final class WorldNpcSanitizeSystems {
             @Nonnull CommandBuffer<EntityStore> commandBuffer
         ) {
             Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
-            NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+            NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
             if (npc == null) {
                 return;
             }

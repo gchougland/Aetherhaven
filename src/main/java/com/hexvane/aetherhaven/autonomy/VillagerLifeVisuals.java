@@ -13,7 +13,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import org.joml.Vector3d;
 
@@ -162,7 +162,7 @@ public final class VillagerLifeVisuals {
 
     private static void silentEmote(Ref<EntityStore> ref, String gesture, Store<EntityStore> store) {
         VillagerLifeProps.equip(ref, gesture, store);
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null) {
             // Player-rig Emote resolves cosmetic Emote assets, not Model.AnimationSets.
             // ThirdPersonFace pairs the facial track with the body at Action priority.

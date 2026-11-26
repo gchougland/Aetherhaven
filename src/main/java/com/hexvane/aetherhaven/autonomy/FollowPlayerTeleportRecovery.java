@@ -11,7 +11,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nonnull;
@@ -42,7 +42,7 @@ public final class FollowPlayerTeleportRecovery {
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull Store<EntityStore> store,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Vector3d playerPos,
         @Nonnull Vector3d npcPos,
         double horizDistSq,
@@ -112,7 +112,7 @@ public final class FollowPlayerTeleportRecovery {
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull Store<EntityStore> store,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Vector3d playerPos,
         @Nonnull Vector3d npcPos,
         double followStandOffDistance
@@ -123,7 +123,7 @@ public final class FollowPlayerTeleportRecovery {
         Rotation3f rotation = resolveBodyRotation(store, npcRef);
         AetherhavenNpcTeleport.apply(npcRef, commandBuffer, Teleport.createExact(feet, rotation));
         npc.setLeashPoint(feet);
-        commandBuffer.putComponent(npcRef, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(npcRef, NPCComponent.getComponentType(), npc);
     }
 
     @Nonnull

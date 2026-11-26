@@ -82,7 +82,7 @@ public final class TownMapMarkerProvider implements WorldMapManager.MarkerProvid
             if (player == null || playerRef == null) {
                 continue;
             }
-            if (player.getWorldMapTracker().getSentMarkers().remove(markerId) == null) {
+            if (playerRef.getWorldMapTracker().getSentMarkers().remove(markerId) == null) {
                 continue;
             }
             if (!playerRef.getPacketHandler().getChannel(NetworkChannel.WorldMap).isWritable()) {

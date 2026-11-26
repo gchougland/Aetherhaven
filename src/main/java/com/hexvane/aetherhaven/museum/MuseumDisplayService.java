@@ -336,7 +336,7 @@ public final class MuseumDisplayService {
                     if (column != null && column.isValid()) {
                         var chunk = chunks.getComponent(column, com.hypixel.hytale.server.core.universe.world.chunk.WorldChunk.getComponentType());
                         if (chunk != null) {
-                            chunk.resetActiveTimer();
+                            // 0.8: a column now ticks while any of its sections does; there is no column active timer to restart.
                             chunk.resetKeepAlive();
                         }
                         if (chunks.getArchetype(column).contains(marker)) {

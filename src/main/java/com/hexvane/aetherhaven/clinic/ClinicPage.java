@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntitySta
 import com.hypixel.hytale.server.core.ui.builder.*;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 
 /** Supply cabinet and local triage, reached through the Doctor's dialogue. */
@@ -78,7 +78,7 @@ public final class ClinicPage extends AetherhavenInteractiveCustomUIPage<ClinicP
             var patient = patients.get(i);
             var identity = store.getComponent(patient, com.hexvane.aetherhaven.townsfolk.TownsfolkCharacterBinding.getComponentType());
             var character = identity == null ? null : plugin.getTownsfolkCharacterCatalog().byId(identity.getCharacterId());
-            var npc = store.getComponent(patient, NPCEntity.getComponentType());
+            var npc = store.getComponent(patient, NPCComponent.getComponentType());
             var health = store.getComponent(patient, EntityStatMap.getComponentType()).get(DefaultEntityStatTypes.getHealth());
             c.append("#Patients", "Aetherhaven/ClinicPatient.ui");
             String path = "#Patients[" + i + "]";

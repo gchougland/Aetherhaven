@@ -21,7 +21,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -98,7 +98,7 @@ public final class FestivalAttendanceService {
             Query.and(
                 TownVillagerBinding.getComponentType(),
                 TouristAutonomyState.getComponentType(),
-                NPCEntity.getComponentType()
+                NPCComponent.getComponentType()
             );
         store.forEachChunk(query, (chunk, commandBuffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
@@ -127,7 +127,7 @@ public final class FestivalAttendanceService {
         long now = VillagerAutonomySystem.resolveAutonomyNowMs(store);
         List<Ref<EntityStore>> targets = new ArrayList<>();
         Query<EntityStore> query =
-            Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType());
+            Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType());
         store.forEachChunk(query, (chunk, commandBuffer) -> {
             for (int i = 0; i < chunk.size(); i++) {
                 TownVillagerBinding binding = chunk.getComponent(i, TownVillagerBinding.getComponentType());

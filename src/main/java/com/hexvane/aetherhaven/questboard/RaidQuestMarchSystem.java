@@ -21,7 +21,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import javax.annotation.Nonnull;
 import org.joml.Vector3d;
@@ -50,7 +50,7 @@ public final class RaidQuestMarchSystem extends EntityTickingSystem<EntityStore>
     public Query<EntityStore> getQuery() {
         return Query.and(
             RaidQuestMobBinding.getComponentType(),
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             TransformComponent.getComponentType(),
             UUIDComponent.getComponentType()
         );
@@ -65,7 +65,7 @@ public final class RaidQuestMarchSystem extends EntityTickingSystem<EntityStore>
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         RaidQuestMobBinding binding = chunk.getComponent(index, RaidQuestMobBinding.getComponentType());
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         TransformComponent transform = chunk.getComponent(index, TransformComponent.getComponentType());
         UUIDComponent mobUuid = chunk.getComponent(index, UUIDComponent.getComponentType());
         if (binding == null || npc == null || npc.getRole() == null || transform == null || mobUuid == null) {
@@ -126,11 +126,11 @@ public final class RaidQuestMarchSystem extends EntityTickingSystem<EntityStore>
                 binding.setMarchFlyCruiseY(pos.y);
             }
             commandBuffer.putComponent(ref, RaidQuestMobBinding.getComponentType(), binding);
-            RaidQuestMarchDebugLog.logBootstrap(plugin, mobUuid.getUuid(), pos, charterPos, binding.getMarchLeash(), npc);
+            RaidQuestMarchDebugLog.logBootstrap(plugin, mobUuid.getUuid(), pos, charterPos, binding.getMarchLeash(), ref, npc);
         }
 
         String stateName = NpcSupportUtil.stateName(store, ref);
-        boolean inCombat = RaidQuestMarchUtil.isEngagedInCombat(npc);
+        boolean inCombat = RaidQuestMarchUtil.isEngagedInCombat(ref, npc);
         RaidQuestMarchDebugLog.logMarchStatus(
             plugin,
             mobUuid.getUuid(),
@@ -138,6 +138,7 @@ public final class RaidQuestMarchSystem extends EntityTickingSystem<EntityStore>
             binding.getMarchLeash(),
             charterPos,
             binding,
+            ref,
             npc,
             stateName,
             inCombat

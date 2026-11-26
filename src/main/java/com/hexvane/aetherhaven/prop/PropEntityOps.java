@@ -35,7 +35,7 @@ import com.hypixel.hytale.server.core.prefab.selection.standard.RotateBlockMode;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.PrefabUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -186,7 +186,7 @@ public final class PropEntityOps {
             return null;
         }
         clone.ensureComponent(FromPrefab.getComponentType());
-        if (clone.getComponent(NPCEntity.getComponentType()) == null
+        if (clone.getComponent(NPCComponent.getComponentType()) == null
             && clone.getComponent(Player.getComponentType()) == null
             && clone.getComponent(Invulnerable.getComponentType()) == null) {
             clone.ensureComponent(Invulnerable.getComponentType());
@@ -208,7 +208,7 @@ public final class PropEntityOps {
         return holder.getComponent(ItemComponent.getComponentType()) != null
             || holder.getComponent(BlockEntity.getComponentType()) != null
             || holder.getComponent(PropComponent.getComponentType()) != null
-            || holder.getComponent(NPCEntity.getComponentType()) != null;
+            || holder.getComponent(NPCComponent.getComponentType()) != null;
     }
 
     /**
@@ -320,7 +320,7 @@ public final class PropEntityOps {
                         continue;
                     }
                     if (archetypeChunk.getComponent(i, Player.getComponentType()) != null
-                        || archetypeChunk.getComponent(i, NPCEntity.getComponentType()) != null) {
+                        || archetypeChunk.getComponent(i, NPCComponent.getComponentType()) != null) {
                         continue;
                     }
                     // Owned by a specific prop (this one already collected, or a neighbor) — do not footprint-sweep.

@@ -10,7 +10,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.system.tick.TickingSystem;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -58,7 +58,7 @@ public final class HallowsEveBatDirectorSystem extends TickingSystem<EntityStore
             }
             if (FestivalService.findFestivalSquare(plugin, town) != null) activeTownIds.add(town.getTownId());
         }
-        Map<UUID, Integer> counts = HallowsEveBatCleanup.reconcile(store, activeTownIds, NPCEntity.getComponentType());
+        Map<UUID, Integer> counts = HallowsEveBatCleanup.reconcile(store, activeTownIds, NPCComponent.getComponentType());
         if (activeTownIds.isEmpty()) {
             return;
         }

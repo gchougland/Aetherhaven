@@ -10,7 +10,6 @@ import com.hexvane.aetherhaven.museum.TownMuseum;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hypixel.hytale.logger.HytaleLogger;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.universe.Universe;
@@ -60,7 +59,7 @@ public final class MuseumExhibitTooltip {
     /** Starts the slow poll. Called with the price tooltip adapter's registration. */
     static synchronized void start() {
         if (poll == null) {
-            poll = HytaleServer.SCHEDULED_EXECUTOR.scheduleWithFixedDelay(
+            poll = com.hexvane.aetherhaven.ModScheduler.scheduleWithFixedDelay(
                 MuseumExhibitTooltip::pollTowns, POLL_SECONDS, POLL_SECONDS, TimeUnit.SECONDS);
         }
     }

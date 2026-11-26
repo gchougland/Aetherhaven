@@ -35,7 +35,7 @@ import com.hypixel.hytale.server.core.modules.time.TimeModule;
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.NPCPlugin;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -316,8 +316,8 @@ public final class InnPoolService {
             if (!isInnPoolVisitorForTown(town, b)) {
                 return;
             }
-            var npcType = NPCEntity.getComponentType();
-            NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+            var npcType = NPCComponent.getComponentType();
+            NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
             String roleName = npc != null ? npc.getRoleName() : null;
             if (roleName == null || roleName.isBlank()) {
                 return;
@@ -384,8 +384,8 @@ public final class InnPoolService {
             if (uc == null) {
                 return;
             }
-            var npcType = NPCEntity.getComponentType();
-            NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+            var npcType = NPCComponent.getComponentType();
+            NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
             String roleName = npc != null ? npc.getRoleName() : null;
             if (roleName == null || roleName.isBlank()) {
                 return;
@@ -903,8 +903,8 @@ public final class InnPoolService {
             }
             TownVillagerBinding b = store.getComponent(ref, TownVillagerBinding.getComponentType());
             if (b != null && b.getTownId().equals(town.getTownId()) && !TownVillagerBinding.isVisitorKind(b.getKind())) {
-                var npcType = NPCEntity.getComponentType();
-                NPCEntity npc = npcType != null ? store.getComponent(ref, npcType) : null;
+                var npcType = NPCComponent.getComponentType();
+                NPCComponent npc = npcType != null ? store.getComponent(ref, npcType) : null;
                 if (npc != null && npc.getRoleName() != null) {
                     town.addInnVisitorPoolExcludedRoleId(npc.getRoleName().trim());
                 }
@@ -1419,8 +1419,8 @@ public final class InnPoolService {
             if (b == null || !b.getTownId().equals(town.getTownId()) || TownVillagerBinding.isVisitorKind(b.getKind())) {
                 return;
             }
-            var npcType = NPCEntity.getComponentType();
-            NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+            var npcType = NPCComponent.getComponentType();
+            NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
             if (npc != null && roleId.equals(npc.getRoleName())) {
                 found.set(true);
             }
@@ -1448,8 +1448,8 @@ public final class InnPoolService {
             if (b == null || !b.getTownId().equals(town.getTownId()) || !TownVillagerBinding.isVisitorKind(b.getKind())) {
                 return;
             }
-            var npcType = NPCEntity.getComponentType();
-            NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+            var npcType = NPCComponent.getComponentType();
+            NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
             String roleName = npc != null ? npc.getRoleName() : null;
             if (roleName != null && !roleName.isBlank()) {
                 roles.add(roleName.trim());
@@ -1951,7 +1951,7 @@ public final class InnPoolService {
         if (ref == null || !ref.isValid()) {
             return hasAnyActiveInnVisitorQuest(town);
         }
-        NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
         String roleId = npc != null ? npc.getRoleName() : null;
         if (roleId == null || roleId.isBlank()) {
             return hasAnyActiveInnVisitorQuest(town);
@@ -2228,8 +2228,8 @@ public final class InnPoolService {
             if (b == null || !b.getTownId().equals(town.getTownId()) || TownVillagerBinding.isVisitorKind(b.getKind())) {
                 return;
             }
-            var npcType = NPCEntity.getComponentType();
-            NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+            var npcType = NPCComponent.getComponentType();
+            NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
             String roleName = npc != null ? npc.getRoleName() : null;
             if (roleName == null || roleName.isBlank()) {
                 return;
@@ -2277,7 +2277,7 @@ public final class InnPoolService {
             if (ref == null || !ref.isValid()) {
                 continue;
             }
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             String roleId = npc != null ? npc.getRoleName() : null;
             if (roleId == null || roleId.isBlank()) {
                 continue;
@@ -2386,7 +2386,7 @@ public final class InnPoolService {
                 continue;
             }
             TownVillagerBinding b = store.getComponent(ref, TownVillagerBinding.getComponentType());
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             UUIDComponent uuidComp = store.getComponent(ref, UUIDComponent.getComponentType());
             if (b == null || npc == null || uuidComp == null || !b.getTownId().equals(town.getTownId())
                 || !TownVillagerBinding.isVisitorKind(b.getKind()) || npc.getRoleName() == null || npc.getRoleName().isBlank()) {

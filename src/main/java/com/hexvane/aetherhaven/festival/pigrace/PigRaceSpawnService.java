@@ -24,7 +24,7 @@ import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -104,10 +104,10 @@ public final class PigRaceSpawnService {
                     finish.z
                 )
             );
-            NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
             if (npc != null) {
                 npc.setLeashPoint(new Vector3d(start.x, start.y, start.z));
-                store.putComponent(ref, NPCEntity.getComponentType(), npc);
+                store.putComponent(ref, NPCComponent.getComponentType(), npc);
             }
             NpcSpawnOriginUtil.attach(store, ref, "FESTIVAL_PIG_RACE", "festival=pig_race", world, start);
             UUIDComponent uc = store.getComponent(ref, UUIDComponent.getComponentType());
@@ -155,10 +155,10 @@ public final class PigRaceSpawnService {
                     velocity.set(0, 0, 0);
                     commandBuffer.putComponent(ref, Velocity.getComponentType(), velocity);
                 }
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 if (npc != null) {
                     npc.setLeashPoint(start);
-                    commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                    commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
                 }
                 PigRaceRacerComponent component = store.getComponent(ref, PigRaceRacerComponent.getComponentType());
                 if (component != null) {
@@ -189,10 +189,10 @@ public final class PigRaceSpawnService {
                     velocity.set(0, 0, 0);
                     store.putComponent(ref, Velocity.getComponentType(), velocity);
                 }
-                NPCEntity npc = store.getComponent(ref, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
                 if (npc != null) {
                     npc.setLeashPoint(start);
-                    store.putComponent(ref, NPCEntity.getComponentType(), npc);
+                    store.putComponent(ref, NPCComponent.getComponentType(), npc);
                 }
                 PigRaceRacerComponent component = store.getComponent(ref, PigRaceRacerComponent.getComponentType());
                 if (component != null && component.getTownId() != null) {

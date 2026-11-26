@@ -9,7 +9,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -90,7 +90,7 @@ public final class WorkTravelRecovery {
      * @return true when the worker was brought to the stand on this call
      */
     public static boolean keepMoving(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store,
-                                     @Nonnull CommandBuffer<EntityStore> buffer, @Nonnull NPCEntity npc,
+                                     @Nonnull CommandBuffer<EntityStore> buffer, @Nonnull NPCComponent npc,
                                      @Nonnull Vector3d position, @Nonnull Vector3d stand, long now) {
         UUIDComponent id = store.getComponent(ref, UUIDComponent.getComponentType());
         if (id == null) {

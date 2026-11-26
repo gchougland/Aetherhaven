@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.NotificationUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -68,7 +68,7 @@ public final class FoundStrongboxSources {
         }
         Vector3d fell = new Vector3d(tc.getPosition());
         StrongboxSources.Entry entry = slot.getConfigEntryId() == null ? null : raid.entries().get(slot.getConfigEntryId());
-        NPCEntity npc = store.getComponent(victim, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(victim, NPCComponent.getComponentType());
         String role = npc == null || npc.getRoleName() == null ? "" : npc.getRoleName().trim();
         if (entry != null && entry.bossRole() != null && entry.bossRole().equals(role)) {
             BOSS_FELL.put(instance, fell);

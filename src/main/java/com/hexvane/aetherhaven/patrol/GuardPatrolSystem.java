@@ -22,7 +22,7 @@ import com.hypixel.hytale.server.core.modules.time.TimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hexvane.aetherhaven.villager.TownVillagerBinding;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -57,7 +57,7 @@ public final class GuardPatrolSystem extends EntityTickingSystem<EntityStore> {
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType());
     }
 
     @Override
@@ -72,11 +72,11 @@ public final class GuardPatrolSystem extends EntityTickingSystem<EntityStore> {
         if (binding == null || !TownVillagerBinding.KIND_GUARD.equals(binding.getKind())) {
             return;
         }
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return;
         }
-        if (com.hexvane.aetherhaven.npc.NpcFaceVisuals.isInInteractionDialogue(npc)) return;
+        if (com.hexvane.aetherhaven.npc.NpcFaceVisuals.isInInteractionDialogue(chunk.getReferenceTo(index), npc)) return;
         UUIDComponent uc = chunk.getComponent(index, UUIDComponent.getComponentType());
         if (uc == null) {
             return;
@@ -119,7 +119,7 @@ public final class GuardPatrolSystem extends EntityTickingSystem<EntityStore> {
             GuardSpoilsService.interrupt(ref,store);
             if (stateName.contains("Patrol")) {
                 NpcSupportUtil.setState(ref, "Idle", null, commandBuffer);
-                commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+                commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
             }
             return;
         }
@@ -173,7 +173,7 @@ public final class GuardPatrolSystem extends EntityTickingSystem<EntityStore> {
             patrol.setPauseUntilMs(now + pause);
         }
         commandBuffer.putComponent(ref, GuardPatrolState.getComponentType(), patrol);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private record AdvanceResult(int nodeIndex, boolean forward, boolean advanceRouteSlot) {}
@@ -220,23 +220,23 @@ public final class GuardPatrolSystem extends EntityTickingSystem<EntityStore> {
 
     private static void abortPatrolCombat(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
-        RtsGuardCombatSupport.clearCombatTarget(npc, commandBuffer);
+        RtsGuardCombatSupport.clearCombatTarget(ref, npc, commandBuffer);
         NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_GUARD_PATROL, null, commandBuffer);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
     }
 
     private static void ensurePatrolState(
         @Nonnull Ref<EntityStore> ref,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {
         String stateName = NpcSupportUtil.stateName(commandBuffer.getStore(), ref);
         if (!stateName.contains("Patrol")) {
             NpcSupportUtil.setState(ref, AetherhavenConstants.NPC_STATE_GUARD_PATROL, null, commandBuffer);
-            commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+            commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         }
     }
 

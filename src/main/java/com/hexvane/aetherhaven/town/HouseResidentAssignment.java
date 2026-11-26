@@ -11,7 +11,7 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -158,9 +158,9 @@ public final class HouseResidentAssignment {
             String roleId = null;
             if (store != null) {
                 Ref<EntityStore> residentRef = store.getExternalData().getRefFromUUID(residentUuid);
-                NPCEntity npc =
+                NPCComponent npc =
                     residentRef != null && residentRef.isValid()
-                        ? store.getComponent(residentRef, NPCEntity.getComponentType())
+                        ? store.getComponent(residentRef, NPCComponent.getComponentType())
                         : null;
                 roleId = npc != null ? npc.getRoleName() : null;
             }

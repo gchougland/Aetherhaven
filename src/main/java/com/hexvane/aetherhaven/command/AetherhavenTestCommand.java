@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Comparator;
 import java.util.Locale;
 import java.util.Set;
@@ -223,10 +223,10 @@ public final class AetherhavenTestCommand extends AbstractCommandCollection {
             String requested=role==null?com.hexvane.aetherhaven.AetherhavenConstants.INNKEEPER_NPC_ROLE_ID:ctx.get(role);
             java.util.List<Ref<EntityStore>> candidates = new java.util.ArrayList<>();
             store.forEachChunk(com.hypixel.hytale.component.query.Query.and(
-                com.hexvane.aetherhaven.villager.TownVillagerBinding.getComponentType(), NPCEntity.getComponentType(), TransformComponent.getComponentType()), (chunk, buffer) -> {
+                com.hexvane.aetherhaven.villager.TownVillagerBinding.getComponentType(), NPCComponent.getComponentType(), TransformComponent.getComponentType()), (chunk, buffer) -> {
                 for (int i = 0; i < chunk.size(); i++) {
                     var binding = chunk.getComponent(i, com.hexvane.aetherhaven.villager.TownVillagerBinding.getComponentType());
-                    var npc=chunk.getComponent(i,NPCEntity.getComponentType());
+                    var npc=chunk.getComponent(i,NPCComponent.getComponentType());
                     if (requested.equals(npc.getRoleName()) && chunk.getComponent(i,TransformComponent.getComponentType()).getPosition().distanceSquared(position.getPosition())<=64*64) candidates.add(chunk.getReferenceTo(i));
                 }
             });
@@ -443,7 +443,7 @@ public final class AetherhavenTestCommand extends AbstractCommandCollection {
                 com.hypixel.hytale.logger.HytaleLogger.forEnclosingClass().atInfo().log("Resident test: %s", details);
                 for(var guard:town.getHiredGuardRecords()) {
                     var live=guard.getEntityUuid()==null?null:store.getExternalData().getRefFromUUID(guard.getEntityUuid());
-                    var npc=live==null||!live.isValid()?null:store.getComponent(live,NPCEntity.getComponentType());
+                    var npc=live==null||!live.isValid()?null:store.getComponent(live,NPCComponent.getComponentType());
                     var pos=live==null||!live.isValid()?null:store.getComponent(live,TransformComponent.getComponentType());
                     com.hypixel.hytale.logger.HytaleLogger.forEnclosingClass().atInfo().log("Guard test: %s id=%s profile=%s role=%s position=%s",guard.getCharacterId(),guard.getEntityUuid(),guard.getEquipmentProfileId(),npc==null?"unloaded":npc.getRoleName(),pos==null?null:pos.getPosition());
                     if(live!=null&&live.isValid()) {
@@ -581,7 +581,7 @@ public final class AetherhavenTestCommand extends AbstractCommandCollection {
             }
             // Read the actual stored state after the action; a rejected order must not report success.
             var follow = store.getComponent(guard, GuardFollowPlayerState.getComponentType());
-            var npc = store.getComponent(guard, NPCEntity.getComponentType());
+            var npc = store.getComponent(guard, NPCComponent.getComponentType());
             String details = String.format(Locale.ROOT, "%s at %.2f, %.2f, %.2f | %s | follow=%s | wait=%s | stance=%s",
                 npc != null ? npc.getRoleName() : "Guard", position.x, position.y, position.z,
                 NpcSupportUtil.stateName(store, guard), follow != null && follow.isActive(),

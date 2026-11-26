@@ -6,7 +6,7 @@ import com.hexvane.aetherhaven.town.PlotFootprintRecord;
 import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Set;
@@ -20,7 +20,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 class HallowsEveBatLifecycleTest {
     private static final class Fixture implements AutoCloseable {
         final ComponentRegistry<EntityStore> registry = new ComponentRegistry<>();
-        final ComponentType<EntityStore, NPCEntity> npcType = registry.registerComponent(NPCEntity.class, NPCEntity::new);
+        final ComponentType<EntityStore, NPCComponent> npcType = registry.registerComponent(NPCComponent.class, NPCComponent::new);
         final Store<EntityStore> store;
 
         Fixture() {
@@ -42,7 +42,7 @@ class HallowsEveBatLifecycleTest {
 
         Holder<EntityStore> npc(String role) {
             var holder = registry.newHolder();
-            NPCEntity npc = new NPCEntity();
+            NPCComponent npc = new NPCComponent();
             npc.setRoleName(role);
             holder.addComponent(npcType, npc);
             return holder;

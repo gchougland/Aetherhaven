@@ -19,7 +19,7 @@ import com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -41,7 +41,7 @@ public final class HeartberryService {
         if (!targetRef.isValid()) {
             return false;
         }
-        if (store.getComponent(targetRef, NPCEntity.getComponentType()) == null) {
+        if (store.getComponent(targetRef, NPCComponent.getComponentType()) == null) {
             return false;
         }
         if (!VillagerBefriendableResolver.isBefriendable(store, targetRef, plugin)) {
@@ -85,7 +85,7 @@ public final class HeartberryService {
         if (!targetRef.isValid()) {
             return null;
         }
-        if (store.getComponent(targetRef, NPCEntity.getComponentType()) == null) {
+        if (store.getComponent(targetRef, NPCComponent.getComponentType()) == null) {
             return null;
         }
         if (!VillagerBefriendableResolver.isBefriendable(store, targetRef, plugin)) {

@@ -28,7 +28,7 @@ import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.TargetUtil;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Map;
@@ -98,7 +98,7 @@ public final class NpcDebugStickInteractions {
             return;
         }
 
-        NPCEntity npc = store.getComponent(targetRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(targetRef, NPCComponent.getComponentType());
         if (npc == null) {
             dumper.sendMessage(Message.translation("aetherhaven_world_debug.aetherhaven.debug.npc_stick.notNpc"));
             return;
@@ -167,7 +167,7 @@ public final class NpcDebugStickInteractions {
 
     private static void playNpcHurtReaction(
         @Nonnull Ref<EntityStore> targetRef,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer
     ) {

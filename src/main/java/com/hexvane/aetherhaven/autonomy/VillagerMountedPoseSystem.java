@@ -9,8 +9,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.component.system.RefChangeSystem;
 import com.hypixel.hytale.protocol.AnimationSlot;
-import com.hypixel.hytale.protocol.BlockMountType;
-import com.hypixel.hytale.protocol.MountController;
+import com.hypixel.hytale.protocol.MovementControllerType;
 import com.hypixel.hytale.protocol.MovementStates;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesSystems;
@@ -18,7 +17,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.entity.system.TransformSystems;
 import com.hypixel.hytale.server.core.modules.entity.system.ModelSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.MovementStatesSystem;
 import java.util.Set;
 
@@ -33,7 +32,7 @@ public final class VillagerMountedPoseSystem extends EntityTickingSystem<EntityS
     @Override public Set<Dependency<EntityStore>> getDependencies() { return dependencies; }
 
     @Override public Query<EntityStore> getQuery() {
-        return Query.and(NPCEntity.getComponentType(), TransformComponent.getComponentType(),
+        return Query.and(NPCComponent.getComponentType(), TransformComponent.getComponentType(),
             Query.or(VillagerSeatExit.getComponentType(),
                 Query.and(TownVillagerBinding.getComponentType(), MountedComponent.getComponentType())));
     }
@@ -42,7 +41,7 @@ public final class VillagerMountedPoseSystem extends EntityTickingSystem<EntityS
                                Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
         var ref = chunk.getReferenceTo(index);
         var mounted = chunk.getComponent(index, MountedComponent.getComponentType());
-        if (mounted != null && mounted.getControllerType() != MountController.BlockMount) return;
+        if (mounted != null && !mounted.isBlockMount()) return;
         // Re-read after preceding queued mount/dismount operations. Never restore a
         // pose from a stale component captured earlier in the tick.
         buffer.run(s -> {
@@ -61,7 +60,7 @@ public final class VillagerMountedPoseSystem extends EntityTickingSystem<EntityS
             var seats = block != null && block.isValid()
                 ? block.getStore().getComponent(block, BlockMountComponent.getComponentType()) : null;
             var transform = s.getComponent(ref, TransformComponent.getComponentType());
-            var npc = s.getComponent(ref, NPCEntity.getComponentType());
+            var npc = s.getComponent(ref, NPCComponent.getComponentType());
             if (transform == null || npc == null) return;
             if (seats == null || !alignToOccupiedSeat(ref, seats, transform)) {
                 // A component without a real seat must not keep someone suspended.
@@ -71,21 +70,21 @@ public final class VillagerMountedPoseSystem extends EntityTickingSystem<EntityS
             }
             s.putComponent(ref, TransformComponent.getComponentType(), transform);
             var movement = s.getComponent(ref, MovementStatesComponent.getComponentType());
-            boolean enteringPose = movement != null && applyMountedMovement(movement.getMovementStates(), current.getBlockMountType());
+            boolean enteringPose = movement != null && applyMountedMovement(movement.getMovementStates(), current.getMovementControllerType());
             var velocity = s.getComponent(ref, com.hypixel.hytale.server.core.modules.physics.component.Velocity.getComponentType());
             if (velocity != null) velocity.setZero();
             // Automatic falling/walking is client-driven and may not appear in
             // ActiveAnimationComponent. Clear it explicitly on the seat transition,
             // then keep the pose without restarting the animation each tick.
             if (enteringPose) npc.playAnimation(ref, AnimationSlot.Movement, null, true, s);
-            npc.playAnimation(ref, AnimationSlot.Status, poseFor(current.getBlockMountType()), enteringPose, s);
+            npc.playAnimation(ref, AnimationSlot.Status, poseFor(current.getMovementControllerType()), enteringPose, s);
         });
     }
 
-    static String poseFor(BlockMountType type) { return type == BlockMountType.Bed ? "Sleep" : "Sit"; }
+    static String poseFor(MovementControllerType type) { return type == MovementControllerType.Bed ? "Sleep" : "Sit"; }
 
-    static boolean applyMountedMovement(MovementStates states, BlockMountType type) {
-        boolean bed = type == BlockMountType.Bed;
+    static boolean applyMountedMovement(MovementStates states, MovementControllerType type) {
+        boolean bed = type == MovementControllerType.Bed;
         boolean entering = states.sitting != !bed || states.sleeping != bed;
         states.sitting = !bed;
         states.sleeping = bed;
@@ -117,10 +116,10 @@ public final class VillagerMountedPoseSystem extends EntityTickingSystem<EntityS
         @Override public Query<EntityStore> getQuery() { return TownVillagerBinding.getComponentType(); }
         @Override public void onComponentAdded(Ref<EntityStore> ref, MountedComponent component, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {}
         @Override public void onComponentSet(Ref<EntityStore> ref, MountedComponent old, MountedComponent current, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
-            if (old != null && current.getControllerType() != MountController.BlockMount) onComponentRemoved(ref, old, store, buffer);
+            if (old != null && !current.isBlockMount()) onComponentRemoved(ref, old, store, buffer);
         }
         @Override public void onComponentRemoved(Ref<EntityStore> ref, MountedComponent component, Store<EntityStore> store, CommandBuffer<EntityStore> buffer) {
-            if (component.getControllerType() != MountController.BlockMount) return;
+            if (!component.isBlockMount()) return;
             var movement = buffer.getComponent(ref, MovementStatesComponent.getComponentType());
             if (movement != null) {
                 clearMountedMovement(movement.getMovementStates());

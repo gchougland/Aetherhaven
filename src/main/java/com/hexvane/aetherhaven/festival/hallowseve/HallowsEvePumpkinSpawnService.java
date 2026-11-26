@@ -22,7 +22,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.PersistentModel;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -108,10 +108,10 @@ public final class HallowsEvePumpkinSpawnService {
         store.putComponent(centerpiece, HallowsEvePumpkinComponent.getComponentType(), pumpkin);
         HallowsEvePumpkinInteractSync.sync(centerpiece, pumpkin, store);
 
-        NPCEntity npc = store.getComponent(centerpiece, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(centerpiece, NPCComponent.getComponentType());
         if (npc != null) {
             npc.setLeashPoint(new Vector3d(pos.x, pos.y, pos.z));
-            store.putComponent(centerpiece, NPCEntity.getComponentType(), npc);
+            store.putComponent(centerpiece, NPCComponent.getComponentType(), npc);
         }
         NpcSpawnOriginUtil.attach(store, centerpiece, "FESTIVAL_JACK_LANTERN", "festival=hallows_eve", world, pos);
     }

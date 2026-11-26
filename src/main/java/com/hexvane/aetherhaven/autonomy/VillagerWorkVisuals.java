@@ -16,7 +16,7 @@ import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
 import com.hypixel.hytale.server.core.universe.world.SoundUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.concurrent.ThreadLocalRandom;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -43,7 +43,7 @@ public final class VillagerWorkVisuals {
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull PoiEntry poi,
         @Nullable String bindingKind,
         long nowMs,
@@ -89,7 +89,7 @@ public final class VillagerWorkVisuals {
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerWorkActivity activity,
         boolean working
     ) {
@@ -110,14 +110,14 @@ public final class VillagerWorkVisuals {
             if (life == null) { life = new VillagerLifeState(); s.putComponent(npcRef, VillagerLifeState.getComponentType(), life); }
             life.visualUntilMs = System.currentTimeMillis() + duration + 300;
         });
-        commandBuffer.putComponent(npcRef, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(npcRef, NPCComponent.getComponentType(), npc);
     }
 
     private static void playToolSwing(
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerWorkActivity activity
     ) {
         String animId = activity.itemAnimationId();
@@ -138,7 +138,7 @@ public final class VillagerWorkVisuals {
         } else {
             NpcAnimationPlayback.play(npcRef, npc, AnimationSlot.Action, animId, commandBuffer);
         }
-        commandBuffer.putComponent(npcRef, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(npcRef, NPCComponent.getComponentType(), npc);
     }
 
     @Nullable

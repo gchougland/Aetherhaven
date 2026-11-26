@@ -23,7 +23,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.systems.SteeringSystem;
 import java.util.Set;
 import java.util.UUID;
@@ -54,7 +54,7 @@ public final class PigRaceSystem extends EntityTickingSystem<EntityStore> {
     public Query<EntityStore> getQuery() {
         return Query.and(
             PigRaceRacerComponent.getComponentType(),
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             UUIDComponent.getComponentType(),
             TransformComponent.getComponentType()
         );
@@ -71,7 +71,7 @@ public final class PigRaceSystem extends EntityTickingSystem<EntityStore> {
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
         PigRaceRacerComponent racer = chunk.getComponent(index, PigRaceRacerComponent.getComponentType());
         TransformComponent tc = chunk.getComponent(index, TransformComponent.getComponentType());
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         if (ref == null || !ref.isValid() || racer == null || tc == null || npc == null) {
             return;
         }
@@ -227,7 +227,7 @@ public final class PigRaceSystem extends EntityTickingSystem<EntityStore> {
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull PigRaceRacerComponent racer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         double progress,
         double speed
     ) {
@@ -265,7 +265,7 @@ public final class PigRaceSystem extends EntityTickingSystem<EntityStore> {
             commandBuffer.putComponent(ref, Velocity.getComponentType(), velocity);
         }
         npc.setLeashPoint(pos);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
         commandBuffer.putComponent(ref, PigRaceRacerComponent.getComponentType(), racer.withProgress(clamped));
         if (speed > 0.0) {
             NpcAnimationPlayback.play(ref, npc, AnimationSlot.Movement, RACE_MOVE_ANIM, commandBuffer);

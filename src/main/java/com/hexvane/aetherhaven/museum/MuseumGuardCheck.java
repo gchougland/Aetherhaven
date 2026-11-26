@@ -22,7 +22,7 @@ import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -310,10 +310,10 @@ public final class MuseumGuardCheck extends AbstractAsyncCommand {
     /** Interior thread. NPCs in memory: "museum" (a museum role) and "foreign". */
     private static Map<String, Integer> roles(World world) {
         Map<String, Integer> counts = new TreeMap<>();
-        world.getEntityStore().getStore().forEachChunk(NPCEntity.getComponentType(),
+        world.getEntityStore().getStore().forEachChunk(NPCComponent.getComponentType(),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int index = 0; index < chunk.size(); index++) {
-                    NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
                     String role = npc == null ? null : npc.getRoleName();
                     counts.merge(MuseumForeignCreatures.isMuseumRole(role) ? "museum" : "foreign", 1, Integer::sum);
                 }
@@ -412,10 +412,10 @@ public final class MuseumGuardCheck extends AbstractAsyncCommand {
     /** Interior or town thread. Every NPC whose role names a rabbit within this many cells: role, network id, position. */
     private static List<String> rabbitsNear(World world, int px, int py, int pz, int radius) {
         List<String> found = new ArrayList<>();
-        world.getEntityStore().getStore().forEachChunk(NPCEntity.getComponentType(),
+        world.getEntityStore().getStore().forEachChunk(NPCComponent.getComponentType(),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int index = 0; index < chunk.size(); index++) {
-                    NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
                     var transform = chunk.getComponent(index, com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType());
                     var network = chunk.getComponent(index, com.hypixel.hytale.server.core.modules.entity.tracker.NetworkId.getComponentType());
                     String role = npc == null ? null : npc.getRoleName();
@@ -460,10 +460,10 @@ public final class MuseumGuardCheck extends AbstractAsyncCommand {
     }
     private static Map<String, Integer> roleCounts(World world) {
         Map<String, Integer> counts = new TreeMap<>();
-        world.getEntityStore().getStore().forEachChunk(NPCEntity.getComponentType(),
+        world.getEntityStore().getStore().forEachChunk(NPCComponent.getComponentType(),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int index = 0; index < chunk.size(); index++) {
-                    NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
                     String role = npc == null ? null : npc.getRoleName();
                     counts.merge(role == null ? "(none)" : role, 1, Integer::sum);
                 }

@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entity.teleport.Teleport;
 import com.hypixel.hytale.server.core.modules.entity.teleport.TeleportSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hexvane.aetherhaven.townsfolk.TownsfolkCharacterBinding;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import javax.annotation.Nonnull;
 
@@ -40,7 +40,7 @@ public final class AetherhavenNpcTeleportGuardSystem extends RefChangeSystem<Ent
     @Nonnull
     private final Query<EntityStore> query =
         Query.and(
-            NPCEntity.getComponentType(),
+            NPCComponent.getComponentType(),
             Query.not(Player.getComponentType()),
             Query.or(
                 TownVillagerBinding.getComponentType(),

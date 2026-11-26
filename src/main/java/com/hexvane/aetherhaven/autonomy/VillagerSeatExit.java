@@ -6,13 +6,12 @@ import com.hypixel.hytale.builtin.mounts.MountedComponent;
 import com.hypixel.hytale.component.*;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.protocol.AnimationSlot;
-import com.hypixel.hytale.protocol.MountController;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.movement.MovementStatesComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.physics.component.Velocity;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
 import java.util.ArrayList;
@@ -48,7 +47,7 @@ public final class VillagerSeatExit implements Component<EntityStore> {
         var pending = store.getComponent(ref, type);
         if (pending == null) {
             var mounted = store.getComponent(ref, MountedComponent.getComponentType());
-            if (mounted == null || mounted.getControllerType() != MountController.BlockMount) return;
+            if (mounted == null || !mounted.isBlockMount()) return;
             var transform = store.getComponent(ref, TransformComponent.getComponentType());
             if (transform == null) return;
             pending = new VillagerSeatExit();
@@ -81,7 +80,7 @@ public final class VillagerSeatExit implements Component<EntityStore> {
         var world = store.getExternalData().getWorld();
         var others = new ArrayList<Vector3d>();
         store.forEachChunk(Query.and(TransformComponent.getComponentType(),
-            Query.or(NPCEntity.getComponentType(), Player.getComponentType())), (chunk, ignored) -> {
+            Query.or(NPCComponent.getComponentType(), Player.getComponentType())), (chunk, ignored) -> {
             for (int i = 0; i < chunk.size(); i++) {
                 if (chunk.getReferenceTo(i).equals(ref)) continue;
                 var position = chunk.getComponent(i, TransformComponent.getComponentType()).getPosition();
@@ -105,7 +104,7 @@ public final class VillagerSeatExit implements Component<EntityStore> {
         NpcStandStill.forceIdleMovementStates(store, ref);
         var velocity = store.getComponent(ref, Velocity.getComponentType());
         if (velocity != null) velocity.setZero();
-        var npc = store.getComponent(ref, NPCEntity.getComponentType());
+        var npc = store.getComponent(ref, NPCComponent.getComponentType());
         if (npc != null) {
             npc.setLeashPoint(new Vector3d(exit));
             NpcStandStill.release(ref, npc, store);

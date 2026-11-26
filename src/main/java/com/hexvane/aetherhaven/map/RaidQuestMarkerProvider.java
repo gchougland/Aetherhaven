@@ -35,8 +35,18 @@ public final class RaidQuestMarkerProvider implements WorldMapManager.MarkerProv
         if (plugin == null) {
             return;
         }
-        @SuppressWarnings("removal")
-        UUID playerUuid = player.getUuid();
+        // Entity#getUuid is marked for removal in 0.8. The viewer's PlayerRef carries the id and is safe off the world
+        // thread; it is found by the entity ref, without reading the entity store.
+        UUID playerUuid = null;
+        for (com.hypixel.hytale.server.core.universe.PlayerRef ref : world.getPlayerRefs()) {
+            if (ref.getReference() != null && ref.getReference().equals(player.getReference())) {
+                playerUuid = ref.getUuid();
+                break;
+            }
+        }
+        if (playerUuid == null) {
+            return;
+        }
 
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord town = TownPlayerResolution.resolveFallbackAffiliatedTown(tm, playerUuid);

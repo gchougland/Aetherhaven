@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.*;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
@@ -60,7 +60,7 @@ public final class MiningWorkService {
             +" working="+v.working+" attempt="+v.attempt;
     }
     public static boolean tick(float dt, Ref<EntityStore> ref, Store<EntityStore> store, CommandBuffer<EntityStore> buffer,
-            NPCEntity npc, TownVillagerBinding binding, VillagerNeeds needs, VillagerAutonomyState autonomy,
+            NPCComponent npc, TownVillagerBinding binding, VillagerNeeds needs, VillagerAutonomyState autonomy,
             TownRecord town, TownManager manager, AetherhavenPlugin plugin) {
         if (!TownVillagerBinding.KIND_MINER.equals(binding.getKind()) || binding.getJobPlotId()==null) {
             interrupt(ref,store,npc,buffer); return false;
@@ -153,7 +153,7 @@ public final class MiningWorkService {
             WorkTravelRecovery.keepMoving(ref,store,buffer,npc,position,visit.approach,now);
             npc.setLeashPoint(new Vector3d(visit.approach)); VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
             VillagerDoorUtil.tryOpenDoorsTowardLeash(world,position,visit.approach,null);
-            buffer.putComponent(ref,NPCEntity.getComponentType(),npc); return true;
+            buffer.putComponent(ref,NPCComponent.getComponentType(),npc); return true;
         }
         if (!Objects.equals(MiningNodeBlocks.current(world,cell),MiningNodeBlocks.blockFor(cycle.item()))) {
             // The ore is put into the rock a moment after the Miner sets out. If it never shows, he used to stand here
@@ -194,7 +194,7 @@ public final class MiningWorkService {
         return true;
     }
     /** Between veins the Miner stands where he last worked. Left to idle, he wandered up onto the rock itself. */
-    private static void rest(Ref<EntityStore> ref,Store<EntityStore> store,NPCEntity npc,CommandBuffer<EntityStore> buffer,
+    private static void rest(Ref<EntityStore> ref,Store<EntityStore> store,NPCComponent npc,CommandBuffer<EntityStore> buffer,
             World world,Vector3d position,Visit visit) {
         if (visit.rest==null || !CourierWorkService.clearApproach(world,visit.rest)) return;
         if (CourierWorkService.arrived(position,visit.rest)) {
@@ -202,7 +202,7 @@ public final class MiningWorkService {
         } else if (store.getComponent(ref,com.hypixel.hytale.builtin.mounts.MountedComponent.getComponentType())==null) {
             if (visit.resting) { NpcStandStill.release(ref,npc,buffer); visit.resting=false; }
             npc.setLeashPoint(new Vector3d(visit.rest)); VillagerAutonomySystem.applyAutonomyRoleState(ref,npc,buffer);
-            buffer.putComponent(ref,NPCEntity.getComponentType(),npc);
+            buffer.putComponent(ref,NPCComponent.getComponentType(),npc);
         }
     }
     private static boolean hasSpace(PlotProductionState state, ProductionCatalog.Entry entry, String item,long amount) {
@@ -234,10 +234,10 @@ public final class MiningWorkService {
         choices.sort(Comparator.comparingDouble((Vector3d p)->Math.abs(p.y-node.y)).thenComparingDouble(from::distanceSquared));
         return choices.isEmpty()?null:choices.get(Math.floorMod(attempt,choices.size()));
     }
-    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCEntity npc,CommandBuffer<EntityStore> buffer) {
+    public static void interrupt(Ref<EntityStore> ref,Store<EntityStore> store,NPCComponent npc,CommandBuffer<EntityStore> buffer) {
         var visit=VISITS.get(ref); if(visit!=null) stop(ref,store,npc,buffer,visit);
     }
-    private static void stop(Ref<EntityStore> ref,Store<EntityStore> store,NPCEntity npc,CommandBuffer<EntityStore> buffer,Visit v) {
+    private static void stop(Ref<EntityStore> ref,Store<EntityStore> store,NPCComponent npc,CommandBuffer<EntityStore> buffer,Visit v) {
         if(v.active||v.resting) NpcStandStill.release(ref,npc,buffer);
         v.resting=false;
         if(v.working) {

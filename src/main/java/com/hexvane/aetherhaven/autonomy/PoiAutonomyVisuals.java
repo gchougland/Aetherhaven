@@ -29,7 +29,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
@@ -73,7 +73,7 @@ public final class PoiAutonomyVisuals {
                 equippedHeldItems = true;
             } else if (poi.getInteractionKind() == PoiInteractionKind.WORK_SURFACE
                 || poi.getTags().contains("WORK")) {
-                NPCEntity roleNpc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                NPCComponent roleNpc = store.getComponent(npcRef, NPCComponent.getComponentType());
                 if (roleNpc != null && roleNpc.getRoleName() != null) {
                     var villagerDef = plugin.getVillagerDefinitionCatalog().byNpcRoleId(roleNpc.getRoleName());
                     if (villagerDef != null) {
@@ -141,7 +141,7 @@ public final class PoiAutonomyVisuals {
             ShopSpotBrowseVisuals.beginPonder(npcRef, store, commandBuffer);
             return;
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }
@@ -266,7 +266,7 @@ public final class PoiAutonomyVisuals {
         @Nullable PoiEntry poi,
         boolean restoreEquipmentAfterEat
     ) {
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         VillagerSeatExit.request(npcRef, store, commandBuffer);
         if (poi != null && isEatPoi(poi.getTags())) {
             if (restoreEquipmentAfterEat) {
@@ -295,10 +295,10 @@ public final class PoiAutonomyVisuals {
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull Store<EntityStore> store,
         @Nullable CommandBuffer<EntityStore> commandBuffer,
-        @Nullable NPCEntity npc
+        @Nullable NPCComponent npc
     ) {
         if (npc == null) {
-            npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         }
         if (commandBuffer != null) {
             stopCampfireConsumeVisuals(npcRef, commandBuffer, npc);
@@ -306,7 +306,7 @@ public final class PoiAutonomyVisuals {
             ShopSpotBrowseVisuals.endPonder(npcRef, store, commandBuffer);
             if (npc != null) {
                 NpcAnimationPlayback.clearOverlaySlots(npcRef, npc, commandBuffer);
-                commandBuffer.putComponent(npcRef, NPCEntity.getComponentType(), npc);
+                commandBuffer.putComponent(npcRef, NPCComponent.getComponentType(), npc);
             }
         } else {
             stopCampfireConsumeVisuals(npcRef, store, npc);
@@ -316,7 +316,7 @@ public final class PoiAutonomyVisuals {
                 npc.playAnimation(npcRef, AnimationSlot.Status, null, store);
                 npc.playAnimation(npcRef, AnimationSlot.Action, null, store);
                 npc.playAnimation(npcRef, AnimationSlot.Emote, null, store);
-                store.putComponent(npcRef, NPCEntity.getComponentType(), npc);
+                store.putComponent(npcRef, NPCComponent.getComponentType(), npc);
             }
         }
     }
@@ -427,7 +427,7 @@ public final class PoiAutonomyVisuals {
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull VillagerBlockUtil.FurnitureMountKind furniture
     ) {
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }
@@ -630,7 +630,7 @@ public final class PoiAutonomyVisuals {
     private static void stopCampfireConsumeVisuals(
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nullable NPCEntity npc
+        @Nullable NPCComponent npc
     ) {
         NpcAnimationPlayback.stop(npcRef, AnimationSlot.Action, commandBuffer);
         NpcAnimationPlayback.stop(npcRef, AnimationSlot.Emote, commandBuffer);
@@ -648,7 +648,7 @@ public final class PoiAutonomyVisuals {
     private static void stopCampfireConsumeVisuals(
         @Nonnull Ref<EntityStore> npcRef,
         @Nonnull Store<EntityStore> store,
-        @Nullable NPCEntity npc
+        @Nullable NPCComponent npc
     ) {
         AnimationUtils.stopAnimation(npcRef, AnimationSlot.Action, store);
         AnimationUtils.stopAnimation(npcRef, AnimationSlot.Emote, store);

@@ -19,7 +19,7 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Set;
 import java.util.UUID;
 import javax.annotation.Nonnull;
@@ -67,8 +67,8 @@ public final class VillagerFollowPlayerSystem extends EntityTickingSystem<Entity
         if (townsfolk != null && TownsfolkAssignmentKinds.isGuildHallAdventurer(townsfolk.getAssignmentKind())) {
             return false;
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
-        return npc != null && VillagerAutonomySystem.supportsAutonomyPoiRoleState(npc);
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
+        return npc != null && VillagerAutonomySystem.supportsAutonomyPoiRoleState(npcRef, npc);
     }
 
     public static boolean isFollowingPlayer(
@@ -91,7 +91,7 @@ public final class VillagerFollowPlayerSystem extends EntityTickingSystem<Entity
         if (!isEligibleCitizen(store, npcRef)) {
             return;
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }
@@ -146,7 +146,7 @@ public final class VillagerFollowPlayerSystem extends EntityTickingSystem<Entity
         boolean resumeSchedule
     ) {
         VillagerFollowPlayerState follow = store.getComponent(npcRef, VillagerFollowPlayerState.getComponentType());
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (follow == null || !follow.isActive() || npc == null) {
             return;
         }
@@ -165,7 +165,7 @@ public final class VillagerFollowPlayerSystem extends EntityTickingSystem<Entity
             store.putComponent(npcRef, VillagerFollowPlayerState.getComponentType(), cleared);
             clearFollowRecoveryTracking(store, npcRef);
         }
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc != null) {
             long now = VillagerAutonomySystem.resolveAutonomyNowMs(store);
             if (resumeSchedule) {
@@ -180,7 +180,7 @@ public final class VillagerFollowPlayerSystem extends EntityTickingSystem<Entity
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
-        @Nonnull NPCEntity npc,
+        @Nonnull NPCComponent npc,
         @Nonnull VillagerFollowPlayerState follow,
         boolean resumeSchedule
     ) {
@@ -207,7 +207,7 @@ public final class VillagerFollowPlayerSystem extends EntityTickingSystem<Entity
         return Query.and(
             VillagerFollowPlayerState.getComponentType(),
             TownVillagerBinding.getComponentType(),
-            NPCEntity.getComponentType()
+            NPCComponent.getComponentType()
         );
     }
 
@@ -222,7 +222,7 @@ public final class VillagerFollowPlayerSystem extends EntityTickingSystem<Entity
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
         VillagerFollowPlayerState follow =
             archetypeChunk.getComponent(index, VillagerFollowPlayerState.getComponentType());
-        NPCEntity npc = archetypeChunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         if (follow == null || npc == null || !follow.isActive()) {
             return;
         }
@@ -231,7 +231,7 @@ public final class VillagerFollowPlayerSystem extends EntityTickingSystem<Entity
             && com.hexvane.aetherhaven.festival.snowball.SnowballSessionIndex.isLivingFighter(followUuid.getUuid())) {
             return;
         }
-        if (NpcFaceVisuals.isInInteractionDialogue(npc)) {
+        if (NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
 
@@ -286,18 +286,14 @@ public final class VillagerFollowPlayerSystem extends EntityTickingSystem<Entity
 
         Vector3d leash = standOffLeashPoint(playerPos, npcPos);
         npc.setLeashPoint(leash);
-        commandBuffer.putComponent(ref, NPCEntity.getComponentType(), npc);
-        if (horizSq >= FOLLOW_RESUME_SQ || !isInAutonomySeek(npc)) {
+        commandBuffer.putComponent(ref, NPCComponent.getComponentType(), npc);
+        if (horizSq >= FOLLOW_RESUME_SQ || !isInAutonomySeek(ref, npc)) {
             VillagerAutonomySystem.applyAutonomyRoleState(ref, npc, commandBuffer);
         }
     }
 
-    private static boolean isInAutonomySeek(@Nonnull NPCEntity npc) {
+    private static boolean isInAutonomySeek(@Nonnull Ref<EntityStore> ref, @Nonnull NPCComponent npc) {
         if (npc.getRole() == null) {
-            return false;
-        }
-        Ref<EntityStore> ref = npc.getReference();
-        if (ref == null) {
             return false;
         }
         String state = NpcSupportUtil.stateName(ref.getStore(), ref);

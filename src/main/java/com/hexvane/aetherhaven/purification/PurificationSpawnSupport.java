@@ -23,7 +23,7 @@ import com.hypixel.hytale.server.spawning.assets.spawns.config.BeaconNPCSpawn;
 import com.hypixel.hytale.server.spawning.assets.spawns.config.NPCSpawn;
 import com.hypixel.hytale.server.spawning.assets.spawns.config.RoleSpawnParameters;
 import com.hypixel.hytale.server.spawning.assets.spawnmarker.config.SpawnMarker;
-import com.hypixel.hytale.server.spawning.beacons.LegacySpawnBeaconEntity;
+import com.hypixel.hytale.server.spawning.beacons.LegacySpawnBeaconComponent;
 import com.hypixel.hytale.server.spawning.beacons.SpawnBeacon;
 import com.hypixel.hytale.server.spawning.spawnmarkers.SpawnMarkerEntity;
 import com.hypixel.hytale.server.spawning.wrappers.BeaconSpawnWrapper;
@@ -188,7 +188,7 @@ public final class PurificationSpawnSupport {
                     if (r == null || !r.isValid()) {
                         continue;
                     }
-                    LegacySpawnBeaconEntity leg = store.getComponent(r, LegacySpawnBeaconEntity.getComponentType());
+                    LegacySpawnBeaconComponent leg = store.getComponent(r, LegacySpawnBeaconComponent.getComponentType());
                     if (leg == null) {
                         continue;
                     }
@@ -202,7 +202,7 @@ public final class PurificationSpawnSupport {
                     out.add(new Target(r, Kind.LEGACY_BEACON, new Vector3d(tc.getPosition())));
                 }
             };
-        store.forEachChunk(Query.and(LegacySpawnBeaconEntity.getComponentType(), TransformComponent.getComponentType()), cons);
+        store.forEachChunk(Query.and(LegacySpawnBeaconComponent.getComponentType(), TransformComponent.getComponentType()), cons);
     }
 
     /**
@@ -304,7 +304,7 @@ public final class PurificationSpawnSupport {
                 yield beaconModel(b.getSpawnWrapper(), fallback);
             }
             case LEGACY_BEACON -> {
-                LegacySpawnBeaconEntity e = store.getComponent(t.ref(), LegacySpawnBeaconEntity.getComponentType());
+                LegacySpawnBeaconComponent e = store.getComponent(t.ref(), LegacySpawnBeaconComponent.getComponentType());
                 if (e == null) {
                     yield fallback;
                 }

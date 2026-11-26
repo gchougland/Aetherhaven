@@ -9,16 +9,16 @@ import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathSystems;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 /** Release confirmed losses only. An unloaded animal still belongs to its saved herd. */
 public final class RanchAnimalLifecycle {
     private RanchAnimalLifecycle() {}
     private static Query<EntityStore> animals() {
-        return Query.and(NPCEntity.getComponentType(),UUIDComponent.getComponentType());
+        return Query.and(NPCComponent.getComponentType(),UUIDComponent.getComponentType());
     }
     private static void lost(Ref<EntityStore> ref,Store<EntityStore> store,AetherhavenPlugin plugin) {
-        var npc=store.getComponent(ref,NPCEntity.getComponentType());
+        var npc=store.getComponent(ref,NPCComponent.getComponentType());
         var identity=store.getComponent(ref,UUIDComponent.getComponentType());
         if(npc==null||identity==null||!RanchWorkService.managedRole(npc.getRoleName()))return;
         var manager=AetherhavenWorldRegistries.getOrCreateTownManager(store.getExternalData().getWorld(),plugin);

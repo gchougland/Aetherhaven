@@ -18,7 +18,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.TransformComponen
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -123,7 +123,7 @@ public final class MuseumPatrons {
         store.forEachChunk(Query.and(PersistentModel.getComponentType(), TransformComponent.getComponentType()),
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> buffer) -> {
                 for (int index = 0; index < chunk.size(); index++) {
-                    if (chunk.getComponent(index, NPCEntity.getComponentType()) != null) {
+                    if (chunk.getComponent(index, NPCComponent.getComponentType()) != null) {
                         continue;
                     }
                     PersistentModel persistent = chunk.getComponent(index, PersistentModel.getComponentType());

@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.modules.interaction.interaction.util.Inter
 import com.hypixel.hytale.server.core.util.TargetUtil;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.NPCPlugin;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import com.hypixel.hytale.server.npc.role.Role;
 import com.hypixel.hytale.server.npc.systems.RoleChangeSystem;
 import javax.annotation.Nonnull;
@@ -150,7 +150,7 @@ public final class GrowthSerumUseInteraction extends SimpleInstantInteraction {
         if (!InteractionValidation.canPlayerInteractWithEntity(playerRef, store, itemInHand, targetRef)) {
             return false;
         }
-        NPCEntity npc = store.getComponent(targetRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(targetRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null) {
             return false;
         }
@@ -175,7 +175,7 @@ public final class GrowthSerumUseInteraction extends SimpleInstantInteraction {
         if (!canGrow(playerRef, store, targetRef, itemInHand)) {
             return false;
         }
-        NPCEntity npc = store.getComponent(targetRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(targetRef, NPCComponent.getComponentType());
         if (npc == null || npc.getRoleName() == null) {
             return false;
         }

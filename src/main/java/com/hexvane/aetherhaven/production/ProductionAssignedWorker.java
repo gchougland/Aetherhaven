@@ -12,7 +12,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nonnull;
@@ -97,7 +97,7 @@ final class ProductionAssignedWorker {
         @Nullable String plotStoredConstructionId
     ) {
         AtomicReference<WorkerRole> found = new AtomicReference<>();
-        Query<EntityStore> q = Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType());
+        Query<EntityStore> q = Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType());
         store.forEachChunk(
             q,
             (ArchetypeChunk<EntityStore> chunk, CommandBuffer<EntityStore> commandBuffer) -> {
@@ -119,7 +119,7 @@ final class ProductionAssignedWorker {
                         ) == null) {
                         continue;
                     }
-                    NPCEntity npc = chunk.getComponent(i, NPCEntity.getComponentType());
+                    NPCComponent npc = chunk.getComponent(i, NPCComponent.getComponentType());
                     if (npc == null || npc.getRoleName() == null || npc.getRoleName().isBlank()) {
                         continue;
                     }

@@ -10,7 +10,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import javax.annotation.Nonnull;
 
 /** Prompts combat targets to fight back when autonomous town guards engage them. */
@@ -18,7 +18,7 @@ public final class GuardCombatCounterAttackSystem extends EntityTickingSystem<En
     @Nonnull
     @Override
     public Query<EntityStore> getQuery() {
-        return Query.and(TownVillagerBinding.getComponentType(), NPCEntity.getComponentType());
+        return Query.and(TownVillagerBinding.getComponentType(), NPCComponent.getComponentType());
     }
 
     @Override
@@ -34,7 +34,7 @@ public final class GuardCombatCounterAttackSystem extends EntityTickingSystem<En
             return;
         }
         Ref<EntityStore> guardRef = chunk.getReferenceTo(index);
-        NPCEntity npc = chunk.getComponent(index, NPCEntity.getComponentType());
+        NPCComponent npc = chunk.getComponent(index, NPCComponent.getComponentType());
         if (npc == null || npc.getRole() == null) {
             return;
         }
@@ -64,7 +64,7 @@ public final class GuardCombatCounterAttackSystem extends EntityTickingSystem<En
         if (memory != null && memory.getKnownHostiles().containsKey(guardRef.getIndex())) {
             return true;
         }
-        NPCEntity hostile = store.getComponent(targetRef, NPCEntity.getComponentType());
+        NPCComponent hostile = store.getComponent(targetRef, NPCComponent.getComponentType());
         if (hostile == null || hostile.getRole() == null) {
             return false;
         }

@@ -12,7 +12,6 @@ import com.hypixel.hytale.builtin.mounts.MountedComponent;
 
 import com.hypixel.hytale.component.CommandBuffer;
 
-import com.hypixel.hytale.protocol.MountController;
 
 import com.hypixel.hytale.component.Ref;
 
@@ -30,7 +29,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 
 import java.util.logging.Level;
 
@@ -225,7 +224,7 @@ public final class GuildHallAdventurerChairMount {
 
         }
 
-        return mounted != null && mounted.getControllerType() == MountController.BlockMount;
+        return mounted != null && mounted.isBlockMount();
 
     }
 
@@ -245,7 +244,7 @@ public final class GuildHallAdventurerChairMount {
         @Nonnull Store<EntityStore> store,
         @Nonnull GuildHallDisplayAnchor anchor
     ) {
-        NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+        NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
         if (npc == null) {
             return;
         }

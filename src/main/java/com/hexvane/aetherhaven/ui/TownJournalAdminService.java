@@ -21,7 +21,7 @@ import org.joml.Vector3d;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -138,7 +138,7 @@ public final class TownJournalAdminService {
         boolean loaded = npcRef != null && npcRef.isValid();
         sb.append("Loaded: ").append(loaded ? "yes" : "no").append('\n');
         if (loaded) {
-            NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+            NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
             if (npc != null && npc.getRoleName() != null) {
                 sb.append("Live role: ").append(npc.getRoleName()).append('\n');
             }

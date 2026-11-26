@@ -8,7 +8,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -52,7 +52,7 @@ public final class NpcDialogueCleanup {
                 if (!npcRef.isValid()) {
                     return;
                 }
-                NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                 if (npc == null || npc.getRole() == null) {
                     return;
                 }
@@ -86,14 +86,14 @@ public final class NpcDialogueCleanup {
                 if (!npcRef.isValid()) {
                     return;
                 }
-                NPCEntity npc = store.getComponent(npcRef, NPCEntity.getComponentType());
+                NPCComponent npc = store.getComponent(npcRef, NPCComponent.getComponentType());
                 if (npc == null || npc.getRole() == null) {
                     return;
                 }
                 try {
                     if (hasTalkers(npcRef, store)) return;
                     NpcFaceVisuals.clearDialogueFace(npcRef, store);
-                    if (!NpcServicePause.isHeld(npc)) NpcSupportUtil.setState(npcRef, "Idle", null, store);
+                    if (!NpcServicePause.isHeld(npcRef)) NpcSupportUtil.setState(npcRef, "Idle", null, store);
                 } catch (Exception e) {
                     LOGGER.atWarning().withCause(e).log("Failed to reset NPC to Idle after dialogue");
                 }

@@ -18,7 +18,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import com.hypixel.hytale.server.npc.entities.NPCEntity;
+import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
@@ -211,8 +211,8 @@ public final class GuildHallCompletion {
                 && !TownVillagerBinding.KIND_VISITOR_BARD.equals(b.getKind())) {
                 return;
             }
-            var npcType = NPCEntity.getComponentType();
-            NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+            var npcType = NPCComponent.getComponentType();
+            NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
             if (npc != null && AetherhavenConstants.BARD_NPC_ROLE_ID.equals(npc.getRoleName())) {
                 found.set(ref);
             }
@@ -281,8 +281,8 @@ public final class GuildHallCompletion {
             if (ref == null || !ref.isValid()) {
                 return null;
             }
-            var npcType = NPCEntity.getComponentType();
-            NPCEntity npc = npcType != null ? store.getComponent(ref, npcType) : null;
+            var npcType = NPCComponent.getComponentType();
+            NPCComponent npc = npcType != null ? store.getComponent(ref, npcType) : null;
             if (npc != null && roleId.equals(npc.getRoleName())) {
                 return ref;
             }
@@ -310,8 +310,8 @@ public final class GuildHallCompletion {
                 && !TownVillagerBinding.KIND_VISITOR_GUILD_MASTER.equals(b.getKind())) {
                 return;
             }
-            var npcType = NPCEntity.getComponentType();
-            NPCEntity npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
+            var npcType = NPCComponent.getComponentType();
+            NPCComponent npc = npcType != null ? archetypeChunk.getComponent(index, npcType) : null;
             if (npc != null && AetherhavenConstants.GUILD_MASTER_NPC_ROLE_ID.equals(npc.getRoleName())) {
                 found.set(ref);
             }
