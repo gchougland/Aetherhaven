@@ -26,6 +26,7 @@ public final class CuriosityFeatures {
         reload(AetherhavenPluginIds.STABLES, () -> com.hexvane.aetherhaven.stables.StablesBootstrap.reloadCatalogs(loader));
         reload(AetherhavenPluginIds.FESTIVAL_TROPHIES, () -> com.hexvane.aetherhaven.trophies.TrophiesBootstrap.reloadCatalogs(loader));
         reload(AetherhavenPluginIds.VILLAGER_TUTORS, () -> com.hexvane.aetherhaven.tutors.TutorsBootstrap.reloadCatalogs(loader));
+        reload(AetherhavenPluginIds.LANDMARKS, () -> com.hexvane.aetherhaven.landmark.LandmarksBootstrap.reloadCatalogs(loader));
     }
 
     private static void reload(@Nonnull PluginIdentifier id, @Nonnull Runnable task) {

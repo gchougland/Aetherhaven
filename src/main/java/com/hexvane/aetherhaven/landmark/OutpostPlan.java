@@ -1,0 +1,56 @@
+package com.hexvane.aetherhaven.landmark;
+
+import java.util.List;
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+
+/**
+ * What a landmark becomes when a town claims it (design 4.2), kept as data on its {@link LandmarkType} under
+ * {@code "outpost"}. Nothing reads it yet: claiming, repair and stages come in later build stages.
+ *
+ * @param repairedPrefab the prefab the repair builds toward, or null while it is not made
+ * @param constructionId the construction the repair plot uses, or null
+ * @param beds beds once repaired
+ * @param keystone an item the repair also needs, or null
+ * @param product a fixed resource the outpost makes, or null when residents choose a specialty
+ * @param stages Camp, Hold, Stronghold and so on, in order; never empty
+ */
+public record OutpostPlan(
+    @Nonnull String id,
+    @Nullable String repairedPrefab,
+    @Nullable String constructionId,
+    int beds,
+    @Nullable String keystone,
+    @Nonnull List<Material> materials,
+    @Nullable String product,
+    @Nonnull List<String> specialties,
+    @Nonnull List<Stage> stages
+) {
+    public OutpostPlan {
+        materials = List.copyOf(materials);
+        specialties = List.copyOf(specialties);
+        stages = List.copyOf(stages);
+    }
+
+    /** One material line: an item id and a count above zero. */
+    public record Material(@Nonnull String item, int count) {}
+
+    /**
+     * One upgrade stage. The first (the Camp) has no prefab, gold or materials of its own.
+     *
+     * @param radius the protected ring's radius in blocks
+     */
+    public record Stage(
+        @Nonnull String id,
+        int radius,
+        @Nullable String prefab,
+        int gold,
+        @Nonnull List<Material> materials,
+        @Nonnull List<String> plotKinds
+    ) {
+        public Stage {
+            materials = List.copyOf(materials);
+            plotKinds = List.copyOf(plotKinds);
+        }
+    }
+}

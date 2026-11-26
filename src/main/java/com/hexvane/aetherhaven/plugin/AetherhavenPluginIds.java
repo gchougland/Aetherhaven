@@ -43,6 +43,7 @@ public final class AetherhavenPluginIds {
     public static final PluginIdentifier STABLES = id("Stables");
     public static final PluginIdentifier FESTIVAL_TROPHIES = id("FestivalTrophies");
     public static final PluginIdentifier VILLAGER_TUTORS = id("VillagerTutors");
+    public static final PluginIdentifier LANDMARKS = id("Landmarks");
 
     private AetherhavenPluginIds() {}
 

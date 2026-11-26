@@ -28,7 +28,7 @@ public final class AetherhavenBackupArchive {
         "path_commits.json", "townsfolk_pool.json", "shop_spots.json", "tourist_portals.json",
         "world_npcs.json", "world_npc_routes.json", "world_npc_players.json",
         "tree_climb_leaderboard.json", "snowball_leaderboard.json", "market_leaderboard.json",
-        "hallows_eve_leaderboard.json"
+        "hallows_eve_leaderboard.json", "landmarks.json"
     );
     record FileState(long size, java.nio.file.attribute.FileTime modified, Object key) {}
     record Cached(FileState state, String hash) {}

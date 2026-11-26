@@ -189,6 +189,11 @@ public final class AetherhavenFeatureBootstrap {
             AetherhavenPluginIds.VILLAGER_TUTORS,
             () -> com.hexvane.aetherhaven.tutors.TutorsBootstrap.register(core, host),
             () -> com.hexvane.aetherhaven.tutors.TutorsBootstrap.createGameTimeListener(core));
+        registerAlways(
+            core,
+            AetherhavenPluginIds.LANDMARKS,
+            () -> com.hexvane.aetherhaven.landmark.LandmarksBootstrap.register(core, host),
+            () -> com.hexvane.aetherhaven.landmark.LandmarksBootstrap.createGameTimeListener(core));
     }
 
     public static void startEnabled(@Nonnull AetherhavenPlugin core) {

@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:quartzite_outpost_002",
+  "nameKey": "aetherhaven_landmarks.type.quartzite_outpost_002.name",
+  "descriptionKey": "aetherhaven_landmarks.type.quartzite_outpost_002.desc",
+  "tags": [
+    "ruin",
+    "quartzite",
+    "undead",
+    "zone1",
+    "tier1",
+    "outpost"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments.Encounter.Zone1.Tier1.Outpost.Encounter_Zone1_Tier1_002"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -2,
+        1,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        5,
+        7,
+        2
+      ],
+      "yaw": 90
+    }
+  ],
+  "footprint": {
+    "min": [
+      -9,
+      -6,
+      -9
+    ],
+    "max": [
+      15,
+      8,
+      8
+    ]
+  },
+  "entry": {
+    "min": [
+      -7,
+      0,
+      -7
+    ],
+    "max": [
+      13,
+      6,
+      6
+    ]
+  },
+  "roster": {
+    "rule": "prefab_markers",
+    "slots": [
+      {
+        "marker": "Skeleton_Fighter",
+        "localPos": [
+          7,
+          2,
+          -1
+        ]
+      }
+    ],
+    "boss": null
+  },
+  "clearable": true,
+  "respawn": null,
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:quartzite_outpost_002",
+    "repairedPrefab": "Aetherhaven.Outposts.Quartzite_Outpost_002_Repaired",
+    "constructionId": "outpost_quartzite_002",
+    "beds": 2,
+    "keystone": "Aetherhaven_Ruin_Keystone",
+    "materials": [],
+    "product": null,
+    "specialties": [
+      "mining",
+      "woodcutting",
+      "farming"
+    ],
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 24
+      },
+      {
+        "id": "hold",
+        "radius": 40,
+        "prefab": "Aetherhaven.Outposts.Quartzite_Outpost_002_Hold",
+        "gold": 400,
+        "materials": [],
+        "plotKinds": [
+          "house",
+          "storage"
+        ]
+      },
+      {
+        "id": "stronghold",
+        "radius": 64,
+        "prefab": "Aetherhaven.Outposts.Quartzite_Outpost_002_Stronghold",
+        "gold": 1200,
+        "materials": [],
+        "plotKinds": [
+          "house",
+          "storage",
+          "production",
+          "guard"
+        ]
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

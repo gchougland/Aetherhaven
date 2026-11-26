@@ -64,6 +64,26 @@ public final class CuriosityEvents {
      * Data: questId.
      */
     public static final String QUEST_COMPLETED = "quest.completed";
+    /*
+     * Landmarks. Every landmark event carries data landmarkId, type (the landmark type id), x, y, z (the prefab
+     * origin), plus stage where noted; townId and playerUuid are the event's own fields. Posted on the world thread.
+     */
+    /** A landmark record was made (never for a repeat registration of the same ruin). */
+    public static final String LANDMARK_REGISTERED = "landmark.registered";
+    /** A player entered a landmark for the first time (or an admin revealed it). Carries the player. */
+    public static final String LANDMARK_DISCOVERED = "landmark.discovered";
+    /** A landmark's guardians are all gone. Carries the player when one did it. */
+    public static final String LANDMARK_CLEARED = "landmark.cleared";
+    /** A town claimed a landmark. Carries the town. */
+    public static final String LANDMARK_CLAIMED = "landmark.claimed";
+    /** A claimed landmark was given up. Carries the town. */
+    public static final String LANDMARK_ABANDONED = "landmark.abandoned";
+    /** An admin deleted a landmark record. */
+    public static final String LANDMARK_FORGOTTEN = "landmark.forgotten";
+    /** An outpost's repair finished. Carries the town. */
+    public static final String OUTPOST_REPAIRED = "outpost.repaired";
+    /** An outpost reached a higher stage. Carries the town. Data adds stage. */
+    public static final String OUTPOST_UPGRADED = "outpost.upgraded";
     /** Subscribe with this type to hear everything. */
     public static final String ANY = "*";
 

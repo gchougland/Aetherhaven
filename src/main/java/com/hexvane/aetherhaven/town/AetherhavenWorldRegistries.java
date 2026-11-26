@@ -293,6 +293,7 @@ public final class AetherhavenWorldRegistries {
         CitizenDawnRevivalService.clearWorldState(world.getName());
         if (PersistentWorldSupport.isTemporaryInstance(world)) {
             com.hexvane.aetherhaven.posting.Postings.unloadWorld(world.getName());
+            com.hexvane.aetherhaven.landmark.LandmarkRegistry.unloadWorld(world);
             TOWN_MANAGERS.remove(world.getName());
             POI_REGISTRIES.remove(world.getName());
             PATH_TOOL_REGISTRIES.remove(world.getName());
@@ -358,6 +359,7 @@ public final class AetherhavenWorldRegistries {
         WorldNpcExistenceReconcile.clearWorld(world.getName());
         TownsfolkPoolPersistence.unloadWorld(world);
         com.hexvane.aetherhaven.posting.Postings.unloadWorld(world.getName());
+        com.hexvane.aetherhaven.landmark.LandmarkRegistry.unloadWorld(world);
     }
 
     /** Save all town files (e.g. server shutdown). */
@@ -388,6 +390,7 @@ public final class AetherhavenWorldRegistries {
         }
         TownsfolkPoolPersistence.saveAll();
         PropWorldRegistries.saveAll();
+        com.hexvane.aetherhaven.landmark.LandmarkRegistry.saveAll();
     }
 
     public static void bootstrapWorld(@Nonnull World world, @Nonnull AetherhavenPlugin plugin) {
