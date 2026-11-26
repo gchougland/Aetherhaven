@@ -31,23 +31,66 @@ class CoreBuildingSpecialtiesTest {
         // The smokestack is decorative; every other mod block in these seven buildings is functional equipment.
         var decorative=Set.of("Aetherhaven_Smokestack");
         for(String id:CoreBuildingSpecialties.auditedBuildings().keySet()) {
-            String name=id.substring("plot_".length());
+            // Outpost repairs are audited too; their definitions live in Buildings/Outposts under their own id.
+            boolean outpost=id.startsWith("outpost_");
+            String name=outpost?id:id.substring("plot_".length());
             if(PRE_FOUR_BUILDINGS.contains(name))continue;
-            var def=JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Buildings/plot_"+name+".json"))).getAsJsonObject();
+            var def=JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Buildings/"+(outpost?"Outposts/"+id:"plot_"+name)+".json"))).getAsJsonObject();
             var prefab=JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Prefabs",def.get("prefabPath").getAsString()))).getAsJsonObject();
             var actual=new HashSet<String>();
             for(var cell:prefab.getAsJsonArray("blocks"))actual.add(cell.getAsJsonObject().get("name").getAsString());
-            var steps=PlotBuildingKindRequirements.defaultRequirements(draft("plot_"+name),null);
+            var steps=PlotBuildingKindRequirements.defaultRequirements(draft(id),null);
             for(String block:actual)if((block.startsWith("Aetherhaven_")||block.startsWith("Bench_"))&&!decorative.contains(block)) {
                 assertTrue(PlotBuildingKindRequirements.isSpecialBlockType(block),name+" has unaudited specialty equipment: "+block);
                 if("Aetherhaven_Management_Block".equals(block))assertTrue(steps.stream().anyMatch(s->s.type()==PlotCreatorSubstepType.MANAGEMENT_BLOCK));
                 else if("Aetherhaven_Production_Storage".equals(block))assertTrue(steps.stream().anyMatch(s->s.type()==PlotCreatorSubstepType.PRODUCTION_STORAGE),name+" must require its output storage");
-                else assertTrue(CoreBuildingSpecialties.required(draft("plot_"+name),null).contains(block),name+" must explicitly require "+block);
+                else assertTrue(CoreBuildingSpecialties.required(draft(id),null).contains(block),name+" must explicitly require "+block);
             }
-            for(String block:CoreBuildingSpecialties.auditedBuildings().get("plot_"+name))assertTrue(actual.contains(block),name+" must actually ship "+block);
-            var d=draft("plot_"+name);assertRequired(d);
-            var edited=draft("plot_"+name);PlotCreatorDraftLoader.loadIntoDraft(edited,new Gson().fromJson(def,ConstructionDefinition.class));assertRequired(edited);
-            var variant=draft("plot_community_"+name);variant.setCountsAsConstructionIds(List.of("plot_"+name));assertRequired(variant);
+            for(String block:CoreBuildingSpecialties.auditedBuildings().get(id))assertTrue(actual.contains(block),name+" must actually ship "+block);
+            var d=draft(id);assertRequired(d);
+            var edited=draft(id);PlotCreatorDraftLoader.loadIntoDraft(edited,new Gson().fromJson(def,ConstructionDefinition.class));assertRequired(edited);
+            var variant=draft("plot_community_"+name);variant.setCountsAsConstructionIds(List.of(id));assertRequired(variant);
+        }
+    }
+    /** The four repaired outposts: every bed in the shipped prefab is a declared bed, and the standard's place is left alone. */
+    @Test void repairedOutpostsDeclareEveryBedAndLeaveTheSocketFree() throws Exception {
+        for(int n=1;n<=4;n++) {
+            String id="outpost_quartzite_00"+n;
+            assertEquals(List.of(),CoreBuildingSpecialties.auditedBuildings().get(id),id+" is audited as holding no specialty equipment");
+            var def=JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Buildings/Outposts/"+id+".json"))).getAsJsonObject();
+            var type=JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Landmarks/Quartzite_Outpost_00"+n+".json"))).getAsJsonObject();
+            var plan=type.getAsJsonObject("outpost");
+            assertEquals(id,plan.get("constructionId").getAsString());
+            assertFalse(def.get("consumesPlotToken").getAsBoolean(),id+" must never be offered at the plot bench");
+            var prefab=JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Prefabs",def.get("prefabPath").getAsString()))).getAsJsonObject();
+            assertEquals("Aetherhaven.Outposts.Quartzite_Outpost_00"+n+"_Repaired",plan.get("repairedPrefab").getAsString());
+            int ax=prefab.get("anchorX").getAsInt(),ay=prefab.get("anchorY").getAsInt(),az=prefab.get("anchorZ").getAsInt();
+            var cells=new HashMap<String,String>();var beds=new TreeSet<String>();
+            for(var e:prefab.getAsJsonArray("blocks")) {
+                var b=e.getAsJsonObject();String at=(b.get("x").getAsInt()-ax)+","+(b.get("y").getAsInt()-ay)+","+(b.get("z").getAsInt()-az);
+                String block=b.get("name").getAsString();cells.put(at,block);
+                assertFalse(block.contains("Spawner"),id+" carries a spawner at "+at);
+                if(block.endsWith("_Bed")&&!b.has("filler"))beds.add(at);
+            }
+            assertFalse(prefab.has("entities")&&prefab.getAsJsonArray("entities").size()>0,id+" carries the ruin's spawn markers");
+            var declared=new TreeSet<String>();
+            for(var e:def.getAsJsonArray("pois")) {
+                var row=e.getAsJsonObject();
+                if(!"SLEEP".equals(row.get("interactionKind").getAsString()))continue;
+                String at=row.get("localX").getAsInt()+","+row.get("localY").getAsInt()+","+row.get("localZ").getAsInt();
+                assertEquals(row.get("blockTypeId").getAsString(),cells.get(at),id+" bed row "+at+" names the block that stands there");
+                declared.add(at);
+            }
+            assertEquals(beds,declared,id+" declares every bed of its prefab");
+            assertEquals(plan.get("beds").getAsInt(),beds.size(),id+" bed count matches its Landmark type");
+            assertEquals(beds.size(),def.get("maxHomeResidents").getAsInt());
+            for(var e:type.getAsJsonArray("sockets")) {
+                var at=e.getAsJsonObject().getAsJsonArray("localPos");
+                for(int up=0;up<=4;up++) {
+                    String cell=at.get(0).getAsInt()+","+(at.get(1).getAsInt()+up)+","+at.get(2).getAsInt();
+                    assertNull(cells.get(cell),id+" writes into the standard's place at "+cell);
+                }
+            }
         }
     }
     /** AGENTS.md: required animal and spawn positions are audited like equipment. The Stables' horse spot is one. */

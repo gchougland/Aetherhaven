@@ -1,0 +1,98 @@
+{
+  "id": "outpost_quartzite_003",
+  "displayName": "Outpost Keep",
+  "description": "A ruined quartzite outpost made whole: a hearth room and a sleeping loft with three beds, joined by the old stair.",
+  "prefabPath": "Aetherhaven/Outposts/Quartzite_Outpost_003_Repaired.prefab.json",
+  "plotAnchorOffset": [
+    -1,
+    0,
+    -4
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 3,
+  "boundsLocal": {
+    "min": [
+      -9,
+      -6,
+      -13
+    ],
+    "max": [
+      8,
+      15,
+      11
+    ]
+  },
+  "materials": [
+    {
+      "itemId": "Wood_Oak_Trunk",
+      "count": 150
+    },
+    {
+      "itemId": "Rock_Quartzite_Cobble",
+      "count": 250
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 10
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 50
+    }
+  ],
+  "pois": [
+    {
+      "localX": -2,
+      "localY": 8,
+      "localZ": -11,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 1,
+      "localY": 8,
+      "localZ": -11,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 1,
+      "localY": 8,
+      "localZ": -7,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -2,
+      "localY": 1,
+      "localZ": -8,
+      "blockTypeId": "Editor_Empty",
+      "interactionKind": "NONE",
+      "tags": [
+        "EAT"
+      ],
+      "capacity": 2
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_quartzite_003.displayName",
+  "styleId": "outpost",
+  "tags": [
+    "outpost"
+  ]
+}

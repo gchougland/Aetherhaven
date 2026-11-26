@@ -1,0 +1,110 @@
+{
+  "id": "outpost_quartzite_004",
+  "displayName": "Outpost Barracks",
+  "description": "A ruined quartzite outpost made whole: the curtain wall closed again and a barracks with four beds inside it.",
+  "prefabPath": "Aetherhaven/Outposts/Quartzite_Outpost_004_Repaired.prefab.json",
+  "plotAnchorOffset": [
+    -1,
+    0,
+    4
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 4,
+  "boundsLocal": {
+    "min": [
+      -16,
+      -6,
+      -11
+    ],
+    "max": [
+      9,
+      12,
+      12
+    ]
+  },
+  "materials": [
+    {
+      "itemId": "Wood_Oak_Trunk",
+      "count": 100
+    },
+    {
+      "itemId": "Rock_Quartzite_Cobble",
+      "count": 250
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 8
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 50
+    }
+  ],
+  "pois": [
+    {
+      "localX": 0,
+      "localY": 1,
+      "localZ": 0,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": 0,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 0,
+      "localY": 1,
+      "localZ": 4,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": 4,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": 3,
+      "blockTypeId": "Editor_Empty",
+      "interactionKind": "NONE",
+      "tags": [
+        "EAT"
+      ],
+      "capacity": 2
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_quartzite_004.displayName",
+  "styleId": "outpost",
+  "tags": [
+    "outpost"
+  ]
+}

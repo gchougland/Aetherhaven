@@ -83,7 +83,24 @@
     "constructionId": "outpost_quartzite_002",
     "beds": 2,
     "keystone": "Aetherhaven_Ruin_Keystone",
-    "materials": [],
+    "materials": [
+      {
+        "item": "Wood_Oak_Trunk",
+        "count": 100
+      },
+      {
+        "item": "Rock_Quartzite_Cobble",
+        "count": 100
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 6
+      },
+      {
+        "item": "Ingredient_Fibre",
+        "count": 25
+      }
+    ],
     "product": null,
     "specialties": [
       "mining",

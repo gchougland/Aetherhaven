@@ -1,0 +1,86 @@
+{
+  "id": "outpost_quartzite_002",
+  "displayName": "Outpost Lookout Room",
+  "description": "A ruined quartzite outpost made whole: a roofed room with two beds under a timber lookout.",
+  "prefabPath": "Aetherhaven/Outposts/Quartzite_Outpost_002_Repaired.prefab.json",
+  "plotAnchorOffset": [
+    -6,
+    0,
+    -1
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 2,
+  "boundsLocal": {
+    "min": [
+      -9,
+      -6,
+      -9
+    ],
+    "max": [
+      15,
+      12,
+      8
+    ]
+  },
+  "materials": [
+    {
+      "itemId": "Wood_Oak_Trunk",
+      "count": 100
+    },
+    {
+      "itemId": "Rock_Quartzite_Cobble",
+      "count": 100
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 6
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 25
+    }
+  ],
+  "pois": [
+    {
+      "localX": 5,
+      "localY": 2,
+      "localZ": -5,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 7,
+      "localY": 2,
+      "localZ": -5,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 8,
+      "localY": 2,
+      "localZ": -2,
+      "blockTypeId": "Editor_Empty",
+      "interactionKind": "NONE",
+      "tags": [
+        "EAT"
+      ],
+      "capacity": 2
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_quartzite_002.displayName",
+  "styleId": "outpost",
+  "tags": [
+    "outpost"
+  ]
+}

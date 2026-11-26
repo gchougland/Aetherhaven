@@ -1,0 +1,60 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_outpostbuildings.items.Aetherhaven_Ruin_Keystone.name",
+    "Description": "aetherhaven_outpostbuildings.items.Aetherhaven_Ruin_Keystone.description"
+  },
+  "Model": "Items/Aetherhaven/Ruin_Keystone/Ruin_Keystone.blockymodel",
+  "Texture": "Items/Aetherhaven/Ruin_Keystone/Ruin_Keystone.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Ruin_Keystone.png",
+  "PlayerAnimationsId": "Block",
+  "MaxStack": 4,
+  "Quality": "Uncommon",
+  "Categories": [
+    "Items.Utility",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "Recipe": {
+    "TimeSeconds": 3,
+    "Input": [
+      {
+        "ItemId": "Rock_Quartzite_Cobble",
+        "Quantity": 12
+      },
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 2
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Misc"
+        ]
+      }
+    ]
+  },
+  "IconProperties": {
+    "Scale": 0.52,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -11
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Tool"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Stone"
+}
