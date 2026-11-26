@@ -1,1 +1,6 @@
 # Landmark map markers and discovery text.
+discovered = Landmark discovered
+marker.unknown = Unexplored Landmark
+marker.cleared = {name}, cleared
+marker.abandoned = {name}, abandoned
+marker.otherOutpost = Outpost of {town}
