@@ -27,6 +27,7 @@ public final class NativeBuildingWork {
         if(!town.hasMemberOrOwner(order.author())||!town.playerCanManageConstructions(order.author()))return "The player who queued this project no longer has building permission.";
         var plot=town.findPlotById(order.plot());if(plot==null)return "This project no longer exists.";
         if(plot.getState()==PlotInstanceState.COMPLETE)return "Project complete.";
+        if(plot.isCrewOnly())return "Only an outpost's own crew can repair it.";
         if(plot.getState()!=PlotInstanceState.ASSEMBLING)return "Start construction and supply its materials first.";
         var job=AssemblyWorldRegistry.get(world,plot.getPlotId());
         if(job==null||!town.getTownId().equals(AssemblyWorldRegistry.townId(world,plot.getPlotId())))return "Visit the building site to prepare its assembly.";

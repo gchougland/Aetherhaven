@@ -229,6 +229,11 @@ public final class OutpostClaimService {
 
         ChunkSectionBlockUtil.setBlockByKey(world, x, y, z, RAISED_BLOCK, outpost.replacedRotation(), 0);
         int posts = OutpostBorderPosts.placeAll(world, outpost);
+        // The repair is a plot on the town from the moment of the claim (design 10.2); its bill is worked out now,
+        // while the ruin is loaded around the player.
+        if (OutpostRepairService.ensurePlot(world, plugin, town, outpost) != null) {
+            OutpostRepairService.ensureBill(world, plugin, town, outpost);
+        }
         tm.updateTown(town);
         OutpostPending.refresh(world, plugin);
         markLandmarksInsideTowns(world, plugin);
@@ -443,6 +448,8 @@ public final class OutpostClaimService {
         @Nonnull String reason,
         boolean saveTown
     ) {
+        // The repair first: crew home, deposits refunded, the plot off the town's books. No block is touched.
+        OutpostRepairService.onAbandon(world, plugin, town, outpost, playerUuid);
         JsonArray waiting = new JsonArray();
         for (int[] cell : OutpostBorderPosts.removeAll(world, outpost)) {
             waiting.add(cleanupRow(cell[0], cell[1], cell[2], OutpostBorderPosts.POST_BLOCK, "", 0));

@@ -83,6 +83,7 @@ public final class OutpostCommand extends AbstractCommandCollection {
         this.addSubCommand(new LevelSub());
         this.addSubCommand(new BlockSub());
         this.addSubCommand(new ProbeSub());
+        this.addSubCommand(new OutpostRepairCommand());
     }
 
     private enum Action {
@@ -143,7 +144,9 @@ public final class OutpostCommand extends AbstractCommandCollection {
             return "not loaded";
         }
         BlockType type = ChunkSectionBlockUtil.blockType(world, x, y, z);
-        return type == null || type.getId() == null ? "Empty" : type.getId();
+        int filler = ChunkSectionBlockUtil.filler(world, x, y, z);
+        // A cell that is one part of a block several cells big says so: its own type reads as the whole block's.
+        return (type == null || type.getId() == null ? "Empty" : type.getId()) + (filler != 0 ? " (part " + filler + " of a larger block)" : "");
     }
 
     private static final class Simple extends AbstractPlayerCommand {
@@ -227,6 +230,11 @@ public final class OutpostCommand extends AbstractCommandCollection {
             int[] s = found.outpost().standardPos();
             Message answer = LowerStandardInteraction.use(
                 world, plugin, store, ref, playerRef.getUuid(), s[0], s[1], s[2], System.currentTimeMillis());
+            if (answer == null) {
+                say(ctx, "use of the standard at " + s[0] + "," + s[1] + "," + s[2] + " by " + playerRef.getUsername()
+                    + " opened its page; " + OutpostRepairService.describe(world, plugin, found.town(), found.outpost()));
+                return;
+            }
             say(ctx, answer, "use of the standard at " + s[0] + "," + s[1] + "," + s[2] + " by " + playerRef.getUsername()
                 + " answered " + answer.getMessageId() + "; the outpost "
                 + (OutpostClaimService.findByStandard(world, plugin, s[0], s[1], s[2]) == null ? "is gone" : "still stands"));

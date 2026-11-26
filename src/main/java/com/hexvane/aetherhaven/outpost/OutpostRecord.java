@@ -53,6 +53,89 @@ public final class OutpostRecord {
     @SerializedName("claimedBy")
     private String claimedBy;
 
+    /** The town plot that is this outpost's repair and, once finished, its building (design 10.2). */
+    @SerializedName("plotId")
+    private String plotId;
+    /** The repair's saved progress; null on outposts claimed before repairs existed, until first use. */
+    @SerializedName("repair")
+    private Repair repair;
+
+    /** A repaired outpost at its first stage. Later stages come with upgrades. */
+    public static final String STAGE_CAMP = "CAMP";
+
+    /** Saved progress of a repair (design 10.4). Changed only on the world thread; save the town afterwards. */
+    public static final class Repair {
+        /** Nothing placed yet: materials, keystone or crew still missing. */
+        public static final String WAITING = "WAITING";
+        public static final String WORKING = "WORKING";
+        public static final String DONE = "DONE";
+
+        @SerializedName("phase")
+        public String phase = WAITING;
+        /** The bill of materials, worked out once from the ruin as it stood (or taken from the plan). */
+        @SerializedName("bill")
+        public java.util.ArrayList<com.hexvane.aetherhaven.construction.MaterialRequirement> bill;
+        /** True when the bill is the plan's own list, not counted from the blocks the repair places. */
+        @SerializedName("billFromPlan")
+        public Boolean billFromPlan;
+        /** Blocks the repair had to clear or place when the bill was worked out. */
+        @SerializedName("workTotal")
+        public int workTotal;
+        /** Blocks the crew has earned so far (the design's placedTarget). A number, not blocks in the world. */
+        @SerializedName("earned")
+        public double earned;
+        /** Earned blocks already cleared or placed in the world. */
+        @SerializedName("spent")
+        public int spent;
+        /** Deposited materials already built into the walls, by item id: never refunded. */
+        @SerializedName("used")
+        public java.util.LinkedHashMap<String, Integer> used;
+        /** Refund or salvage that found no room in a crate yet, by item id. */
+        @SerializedName("owedItems")
+        public java.util.LinkedHashMap<String, Integer> owedItems;
+
+        @Nonnull
+        public String phase() {
+            return phase == null || phase.isBlank() ? WAITING : phase;
+        }
+    }
+
+    @Nullable
+    public UUID plotId() {
+        try {
+            return plotId == null ? null : UUID.fromString(plotId);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    public void setPlotId(@Nullable UUID id) {
+        this.plotId = id == null ? null : id.toString();
+    }
+
+    /** The repair's progress, or null when none was ever begun for this outpost. */
+    @Nullable
+    public Repair repairOrNull() {
+        return repair;
+    }
+
+    @Nonnull
+    public Repair repair() {
+        if (repair == null) {
+            repair = new Repair();
+        }
+        return repair;
+    }
+
+    public void setStage(@Nonnull String stage) {
+        this.stage = stage;
+    }
+
+    /** True once the repair is finished: residents, specialties, the stockpile and upgrades may then be used. */
+    public boolean isRepaired() {
+        return !STAGE_RUIN.equals(stage());
+    }
+
     /** For Gson. */
     public OutpostRecord() {}
 

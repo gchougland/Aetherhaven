@@ -46,6 +46,19 @@ public final class OutpostBootstrap {
         core.getCodecRegistry(Interaction.CODEC)
             .register(LowerStandardInteraction.TYPE_ID, LowerStandardInteraction.class, LowerStandardInteraction.CODEC);
         core.registerAetherhavenSubcommand(new OutpostCommand());
+        // Repairs: the driver, and the floating list's lines (seen by the town's members only).
+        host.getEntityRegistry().registerEntity(
+            "AetherhavenOutpostListLabel",
+            OutpostListLabelEntity.class,
+            world -> {
+                OutpostListLabelEntity e = new OutpostListLabelEntity();
+                if (world != null) {
+                    e.loadIntoWorld(world);
+                }
+                return e;
+            },
+            OutpostListLabelEntity.CODEC);
+        host.getEntityStoreRegistry().registerSystem(new OutpostRepairSystem(core));
         PostingPlaceResolver.register(PostingPlace.Kind.OUTPOST, new OutpostResolver());
         // Using a landmark's socket raises a Town Standard there. Every answer, a refusal included, is ours to give.
         com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.setUseHandler((world, player, landmark, socket) -> {
@@ -95,6 +108,8 @@ public final class OutpostBootstrap {
                 try {
                     OutpostClaimService.reconcile(world, plugin);
                     OutpostPending.process(world, plugin);
+                    // Outposts claimed before repairs existed get their plot now.
+                    OutpostRepairService.ensurePlots(world, plugin);
                 } catch (RuntimeException e) {
                     LOG.atWarning().withCause(e).log("Outpost reconcile failed for world %s", world.getName());
                 }

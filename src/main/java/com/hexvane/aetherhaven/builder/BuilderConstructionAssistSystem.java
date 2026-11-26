@@ -336,6 +336,7 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
             PlotInstance cached = town.findPlotById(cachedId);
             if (cached != null
                 && cached.getState() == PlotInstanceState.ASSEMBLING
+                && !cached.isCrewOnly()
                 && AssemblyWorldRegistry.get(world, cachedId) != null) {
                 return cached;
             }
@@ -361,7 +362,8 @@ public final class BuilderConstructionAssistSystem extends EntityTickingSystem<E
         double bestClearingDistSq = Double.MAX_VALUE;
         double bestOtherDistSq = Double.MAX_VALUE;
         for (PlotInstance plot : town.getPlotInstances()) {
-            if (plot.getState() != PlotInstanceState.ASSEMBLING) {
+            if (plot.getState() != PlotInstanceState.ASSEMBLING || plot.isCrewOnly()) {
+                // An outpost repair is its posted crew's work; the Builder does not walk out to it or boost it.
                 continue;
             }
             UUID plotId = plot.getPlotId();

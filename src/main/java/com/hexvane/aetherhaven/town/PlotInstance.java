@@ -225,6 +225,39 @@ public final class PlotInstance {
         this.buildAsDecoration = decoration ? Boolean.TRUE : null;
     }
 
+    /**
+     * The outpost this plot repairs (an {@code OutpostRecord} id), or null for every ordinary plot. Such a plot has
+     * no sign: the outpost's raised standard plays the sign's part, and {@code signX/Y/Z} hold the standard's cell.
+     */
+    @Nullable
+    @SerializedName("outpostId")
+    private String outpostId;
+
+    /**
+     * Only a posted repair crew may advance this plot. Passive assembly, the Building Staff, the Builder, yard
+     * builders and the Build click all leave it alone.
+     */
+    @Nullable
+    @SerializedName("crewOnly")
+    private Boolean crewOnly;
+
+    @Nullable
+    public String getOutpostId() {
+        return outpostId == null || outpostId.isBlank() ? null : outpostId;
+    }
+
+    public void setOutpostId(@Nullable String id) {
+        this.outpostId = id == null || id.isBlank() ? null : id;
+    }
+
+    public boolean isCrewOnly() {
+        return Boolean.TRUE.equals(crewOnly);
+    }
+
+    public void setCrewOnly(boolean value) {
+        this.crewOnly = value ? Boolean.TRUE : null;
+    }
+
     public PlotInstance() {}
 
     public PlotInstance(

@@ -17,29 +17,24 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
-import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.joml.Vector3i;
 
 /**
- * Using a raised Town Standard: the owner of the town lowers it and gives the outpost up (design 8.5). Giving up land
- * is not undone, so the first use only asks; a second use on the same standard within {@link #CONFIRM_MS} does it.
+ * Using a raised Town Standard (design 10.0). A member of the town that holds the outpost first deposits whatever
+ * the repair still wants from their bag, then gets the standard's page: materials, crew and lowering the standard.
+ * Lowering is asked twice on that page ({@link OutpostStandardPage#CONFIRM_MS}); it used to be a second use here.
+ * The type id is unchanged, so the block's own asset needs no edit.
  */
 public final class LowerStandardInteraction extends SimpleBlockInteraction {
     public static final String TYPE_ID = "AetherhavenLowerStandard";
-    static final long CONFIRM_MS = 15_000L;
     @Nonnull
     public static final BuilderCodec<LowerStandardInteraction> CODEC =
         BuilderCodec.builder(LowerStandardInteraction.class, LowerStandardInteraction::new, SimpleBlockInteraction.CODEC)
             .documentation("Raised Town Standard: the owner lowers it and gives the outpost up.")
             .build();
-
-    private record Asked(int x, int y, int z, long atMs) {}
-
-    private static final Map<UUID, Asked> ASKED = new ConcurrentHashMap<>();
 
     @Override
     protected void interactWithBlock(
@@ -71,12 +66,19 @@ public final class LowerStandardInteraction extends SimpleBlockInteraction {
             if (uuid == null || player == null) {
                 return;
             }
-            player.sendMessage(use(world, plugin, store, ref, uuid.getUuid(), x, y, z, System.currentTimeMillis()));
+            Message answer = use(world, plugin, store, ref, uuid.getUuid(), x, y, z, System.currentTimeMillis());
+            if (answer != null) {
+                player.sendMessage(answer);
+            }
         });
     }
 
-    /** One use of the standard at this cell by this player. World thread. */
-    @Nonnull
+    /**
+     * One use of the standard at this cell by this player. World thread.
+     *
+     * @return a line to tell the player, or null when the page opened and says everything itself
+     */
+    @Nullable
     static Message use(
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull Store<EntityStore> store,
         @Nonnull Ref<EntityStore> ref, @Nonnull UUID playerUuid, int x, int y, int z, long nowMs
@@ -90,16 +92,21 @@ public final class LowerStandardInteraction extends SimpleBlockInteraction {
         if (found == null) {
             return OutpostClaimService.text("lower.not_an_outpost");
         }
-        if (!found.town().isOwner(playerUuid)) {
-            return OutpostClaimService.text("lower.not_owner").param("town", found.town().getDisplayName());
+        if (!found.town().hasMemberOrOwner(playerUuid)) {
+            return OutpostClaimService.text("standard.not_member").param("town", found.town().getDisplayName());
         }
-        Asked asked = ASKED.get(playerUuid);
-        if (asked == null || asked.x() != x || asked.y() != y || asked.z() != z || nowMs - asked.atMs() > CONFIRM_MS) {
-            ASKED.put(playerUuid, new Asked(x, y, z, nowMs));
-            return OutpostClaimService.text("lower.confirm");
+        OutpostRepairService.ensurePlot(world, plugin, found.town(), found.outpost());
+        Message notice = null;
+        if (!found.outpost().isRepaired()
+            && OutpostRepairService.bagHasWanted(world, store, ref, found.town(), found.outpost())) {
+            // Using the standard with wanted items in the bag deposits them, as at a plot sign.
+            int taken = OutpostRepairService.deposit(world, plugin, store, ref, found.town(), found.outpost());
+            if (taken > 0) {
+                notice = OutpostClaimService.text("page.notice.deposited").param("count", Integer.toString(taken));
+            }
         }
-        ASKED.remove(playerUuid);
-        return OutpostClaimService.lowerByPlayer(world, plugin, store, ref, playerUuid, x, y, z, false).message();
+        OutpostStandardPage.open(ref, store, found.town().getTownId(), found.outpost().id(), notice);
+        return null;
     }
 
     @Override

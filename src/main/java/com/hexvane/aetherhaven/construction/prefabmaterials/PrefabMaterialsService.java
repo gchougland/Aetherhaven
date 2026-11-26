@@ -26,6 +26,12 @@ public final class PrefabMaterialsService {
     private final PrefabMaterialsGenerator generator;
     private final SuggestedResourceMaterialsGenerator suggestedGenerator;
 
+    /** See {@link PrefabMaterialsGenerator#generateFromBlockCounts}. */
+    @Nonnull
+    public List<MaterialRequirement> generateFromBlockCounts(@Nonnull java.util.Map<String, Integer> blockCounts) {
+        return generator.generateFromBlockCounts(blockCounts);
+    }
+
     public PrefabMaterialsService(
         @Nonnull PrefabMaterialsGenerator generator,
         @Nonnull SuggestedResourceMaterialsGenerator suggestedGenerator

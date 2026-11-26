@@ -60,7 +60,7 @@ public final class BuildingProjectAutoQueue {
         if (town == null || yards(town).isEmpty()) return false;
         boolean changed = false;
         for (PlotInstance plot : List.copyOf(town.getPlotInstances())) {
-            if (plot.getState() != PlotInstanceState.ASSEMBLING || plot.isBuilderYardOffered()) continue;
+            if (plot.getState() != PlotInstanceState.ASSEMBLING || plot.isBuilderYardOffered() || plot.isCrewOnly()) continue;
             UUID author = plot.getAssemblyOwnerUuid();
             if (author == null || !town.hasMemberOrOwner(author) || !town.playerCanManageConstructions(author))
                 author = town.getOwnerUuid();

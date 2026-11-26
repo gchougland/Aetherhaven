@@ -55,6 +55,9 @@ public final class BuildingStaffAssemblyChannelExecutor {
     private static final float PLACE_SOUND_PITCH_MIN = 0.85f;
     private static final float PLACE_SOUND_PITCH_MAX = 1.15f;
 
+    /** "Only your crew can repair an outpost". */
+    public static final String CREW_ONLY_MESSAGE_KEY = "aetherhaven_outposts.repair.staff_refused";
+
     private BuildingStaffAssemblyChannelExecutor() {}
 
     /**
@@ -104,6 +107,19 @@ public final class BuildingStaffAssemblyChannelExecutor {
             return true;
         }
         if (!town.playerCanManageConstructions(playerUuid)) {
+            channel.resetChargeSession();
+            return true;
+        }
+        if (plot.isCrewOnly()) {
+            // An outpost repair: the staff does nothing here, and says why.
+            Long prev = LAST_NO_MANA_HINT_NS.get(playerUuid);
+            if (prev == null || nowNs - prev >= NO_MANA_HINT_INTERVAL_NS) {
+                LAST_NO_MANA_HINT_NS.put(playerUuid, nowNs);
+                PlayerRef pr = store.getComponent(playerRef, PlayerRef.getComponentType());
+                if (pr != null) {
+                    pr.sendMessage(Message.translation(CREW_ONLY_MESSAGE_KEY));
+                }
+            }
             channel.resetChargeSession();
             return true;
         }
