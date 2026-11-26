@@ -20,8 +20,20 @@ public record MuseumWing(
     List<Exhibit> exhibits,
     List<Reward> rewards,
     @Nullable String arm,
-    List<ExhibitSet> sets
+    List<ExhibitSet> sets,
+    @Nullable String emblemBlock
 ) {
+    /**
+     * Museum 2's shape before hkmuseum's {@code emblemBlock} (the block set either side of the wing's hall sign; null:
+     * {@code Aetherhaven_Museum_Wing_Emblem_<Wing>}, the core's own name).
+     */
+    public MuseumWing(
+        String id, int order, String nameLangKey, String descriptionLangKey, String iconItemId, List<Exhibit> exhibits, List<Reward> rewards,
+        @Nullable String arm, List<ExhibitSet> sets
+    ) {
+        this(id, order, nameLangKey, descriptionLangKey, iconItemId, exhibits, rewards, arm, sets, null);
+    }
+
     /** The arm a wing or room goes to on the hub when its file names none (DESIGN 2.2). */
     public static final String DEFAULT_ARM = "town";
 
@@ -226,6 +238,7 @@ public record MuseumWing(
         }
         exhibits = List.copyOf(byItem.values());
         arm = blankToNull(arm);
+        emblemBlock = blankToNull(emblemBlock);
         Map<String, ExhibitSet> bySet = new LinkedHashMap<>();
         if (sets != null) {
             for (ExhibitSet set : sets) {
@@ -264,7 +277,7 @@ public record MuseumWing(
         for (Reward reward : rewards) {
             steps.add(reward.atCount() > 0 && reward.dueCount() == before && now.size() != before ? reward.withDueAt(now.size()) : reward);
         }
-        return new MuseumWing(id, order, nameLangKey, descriptionLangKey, iconItemId, now, steps, arm, sets);
+        return new MuseumWing(id, order, nameLangKey, descriptionLangKey, iconItemId, now, steps, arm, sets, emblemBlock);
     }
 
     /** A wing file that names no exhibit of its own: in the catalogue only if an Exhibits file gives it some. */
@@ -298,7 +311,19 @@ public record MuseumWing(
     /** The same wing showing only the given exhibits. */
     @Nonnull
     MuseumWing withExhibits(@Nonnull List<Exhibit> kept) {
-        return new MuseumWing(id, order, nameLangKey, descriptionLangKey, iconItemId, kept, rewards, arm, sets);
+        return new MuseumWing(id, order, nameLangKey, descriptionLangKey, iconItemId, kept, rewards, arm, sets, emblemBlock);
+    }
+
+    /** The core's emblem block name for a wing id: {@code Aetherhaven_Museum_Wing_Emblem_<Wing>}, first letter upper case. */
+    @Nonnull
+    public static String coreEmblemBlock(@Nonnull String wingId) {
+        return wingId.isEmpty() ? "Aetherhaven_Museum_Wing_Emblem_" : "Aetherhaven_Museum_Wing_Emblem_" + Character.toUpperCase(wingId.charAt(0)) + wingId.substring(1);
+    }
+
+    /** hkmuseum: the block set either side of this wing's hall sign: the file's {@code emblemBlock}, else the core's name. */
+    @Nonnull
+    public String emblemBlockOrDefault() {
+        return emblemBlock != null ? emblemBlock : coreEmblemBlock(id);
     }
 
     /** The arm this wing goes to on the hub: its own, else {@link #DEFAULT_ARM}. */

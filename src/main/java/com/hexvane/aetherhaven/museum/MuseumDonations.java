@@ -248,6 +248,16 @@ public final class MuseumDonations {
         if (!candidates.isEmpty()) {
             return run(room, donor, plan, candidates, false, candidates.size() > 1);
         }
+        String held = donor.heldItemId();
+        if (mount != null && held != null && keptFrom(mount, held)) {
+            // hkmuseum (after the candidates, so a gift from the pack is never stopped): a reserved seat refuses what it does not accept, in plain words; the item stays in the hand.
+            donor.tell(Message.translation(MOUNTS + "seatKept").param("item", Message.translation(itemNameKey(held))));
+            UUID town = MuseumInteriorService.townIdOf(room);
+            if (town != null) {
+                donor.placard(town, mount.roomId(), mount.id(), null);
+            }
+            return CompletableFuture.completedFuture(Result.of(Kind.REFUSED, held + " is not accepted by a reserved seat of mount " + mount.key()));
+        }
         UUID townId = MuseumInteriorService.townIdOf(room);
         if (donor.heldItemId() == null && townId != null) {
             // m2-play-code: an empty hand on a mount with a note this member has READ and the town does not show yet
@@ -305,6 +315,30 @@ public final class MuseumDonations {
             }
         }
         return null;
+    }
+
+    /**
+     * hkmuseum. Pure, apart from the kind table: whether the held item has no seat on this mount and a reserved seat of
+     * the mount's kind (its {@code accepts}) refuses it. A mount with no reserved seat never answers true, so its old
+     * lines are unchanged.
+     */
+    static boolean keptFrom(@Nonnull MuseumMount mount, @Nonnull String heldItemId) {
+        return keptFrom(MuseumFixtureKinds.of(mount.kind()), mount, heldItemId);
+    }
+
+    static boolean keptFrom(@Nullable MuseumFixtureKind kind, @Nonnull MuseumMount mount, @Nonnull String heldItemId) {
+        if (!MuseumSeatAccepts.anyReserved(kind)) {
+            return false;
+        }
+        boolean refused = false;
+        for (MuseumSeat seat : mount.seats()) {
+            if (seat.itemId() != null && seat.takes(heldItemId)) {
+                return false;
+            }
+            MuseumFixtureKind.Seat own = kind.seat(seat.seat());
+            refused |= own != null && own.reserved() && !MuseumSeatAccepts.takes(own, heldItemId);
+        }
+        return refused;
     }
 
     private static List<String> idsOf(MuseumSeat seat) {

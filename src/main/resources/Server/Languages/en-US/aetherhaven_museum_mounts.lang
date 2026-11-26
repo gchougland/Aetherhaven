@@ -1,4 +1,5 @@
 # Museum 2 mounts (m2-mounts): what a mount says when something does not belong on it.
 wrongMount={item} does not belong on this mount. It stays in your hand.
 spare=Nothing is planned for this mount yet.
+seatKept={item} cannot go here. This place is kept for other pieces, so it stays in your hand.
 setCompleted={set} is complete.

@@ -977,15 +977,15 @@ public final class MuseumDisplayService {
         }
         Store<EntityStore> store = context.interior().getEntityStore().getStore();
         Vector3d at = new Vector3d(use.x() + 0.5, use.y() + 0.9, use.z() + 0.5);
-        String burst = "release_gate".equals(use.kind()) ? "Aetherhaven_Museum_Leaves" : "Aetherhaven_Museum_Splash";
+        MuseumFixtureKind kind = MuseumFixtureKinds.of(use.kind());
+        String burst = burstFor(use.kind(), kind == null ? null : kind.burst(), MuseumDisplayService::particleLoaded);
         try {
-            if (com.hypixel.hytale.server.core.asset.type.particle.config.ParticleSystem.getAssetMap().getAsset(burst) != null) {
+            if (particleLoaded(burst)) {
                 com.hypixel.hytale.server.core.universe.world.ParticleUtil.spawnParticleEffect(burst, at, store);
             }
         } catch (RuntimeException noBurst) {
             LOG.atFine().log("Museum: no %s in this game", burst);
         }
-        MuseumFixtureKind kind = MuseumFixtureKinds.of(use.kind());
         String sound = kind == null ? null : kind.sound();
         if (sound == null) {
             return;
@@ -998,6 +998,43 @@ public final class MuseumDisplayService {
             }
         } catch (RuntimeException noSound) {
             LOG.atFine().log("Museum: placing sound %s is not in this game", sound);
+        }
+    }
+
+    /** Today's burst at a habitat gate: the leaves at a Release Gate, the splash at any other kind. */
+    static String defaultBurst(@Nullable String useKind) {
+        return "release_gate".equals(useKind) ? "Aetherhaven_Museum_Leaves" : "Aetherhaven_Museum_Splash";
+    }
+
+    /** The burst ids a fixture kind named that are not in this game, each logged once. */
+    private static final java.util.Set<String> UNKNOWN_BURSTS = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * hkmuseum. Pure, apart from the one log line: the particle system played at a habitat gate of this kind. The
+     * kind's own {@code burst} when it names one this game has; else today's ({@link #defaultBurst}). An id that is not
+     * loaded falls back and is logged once per id.
+     */
+    @Nonnull
+    static String burstFor(@Nullable String useKind, @Nullable String chosen, @Nonnull java.util.function.Predicate<String> loaded) {
+        String fallback = defaultBurst(useKind);
+        if (chosen == null || chosen.isBlank()) {
+            return fallback;
+        }
+        if (loaded.test(chosen)) {
+            return chosen;
+        }
+        if (UNKNOWN_BURSTS.add(chosen)) {
+            LOG.atWarning().log("Museum: fixture kind %s names burst %s, which is not a particle system in this game; %s plays instead",
+                useKind, chosen, fallback);
+        }
+        return fallback;
+    }
+
+    private static boolean particleLoaded(@Nullable String id) {
+        try {
+            return id != null && com.hypixel.hytale.server.core.asset.type.particle.config.ParticleSystem.getAssetMap().getAsset(id) != null;
+        } catch (RuntimeException | LinkageError none) {
+            return false;
         }
     }
 

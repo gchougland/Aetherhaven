@@ -89,7 +89,7 @@ public final class MuseumScaleCheck extends AbstractAsyncCommand {
             int[] b = h.boxes().get(0);
             String kind = MuseumHabitat.SWIM.equals(h.mode()) ? "keepers_hatch" : "release_gate";
             habitats.add(new MuseumHabitat(h.roomId(), h.id(), h.wingId(), h.tag(), h.mode(), h.capacity(), h.boxes(), h.fillAt(),
-                new MuseumHabitat.Use(b[0], b[4] + 4, b[2], kind, "south"), null, h.homes(), h.residents()));
+                new MuseumHabitat.Use(b[0], b[4] + 4, b[2], kind, "south"), null, h.homes(), h.residents(), h.nameLangKey()));
         }
         MuseumPlanGenerator.Plan plan = new MuseumPlanGenerator.Plan(base.plan().rooms(), base.plan().mounts(), habitats, List.of(), List.of(), List.of(),
             "stub");

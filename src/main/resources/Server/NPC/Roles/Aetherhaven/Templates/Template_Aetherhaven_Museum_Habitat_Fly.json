@@ -1,0 +1,97 @@
+{
+  "Type": "Abstract",
+  "StartState": "Idle",
+  "Parameters": {
+    "Appearance": {
+      "Value": "Bluebird",
+      "Description": "Model of a small flyer (a butterfly, a moth) kept in the air of a walk habitat. Name the role <Pack>_Museum_Habitat_<Model>: the museum sets its leash point to the middle of its box."
+    },
+    "NameTranslationKey": {
+      "Value": "server.npcRoles.Bluebird.name",
+      "Description": "Translation key for NPC name display"
+    }
+  },
+  "Appearance": {
+    "Compute": "Appearance"
+  },
+  "MaxHealth": 100,
+  "Invulnerable": true,
+  "KnockbackScale": 0.0,
+  "ApplySeparation": false,
+  "IsMemory": false,
+  "DefaultNPCAttitude": "Neutral",
+  "DefaultPlayerAttitude": "Neutral",
+  "MotionControllerList": [
+    {
+      "$Comment": "hkmuseum: the base game's Fly controller (Template_Birds_Passive), slowed and kept low so a flyer stays inside a box two cells high.",
+      "Type": "Fly",
+      "MaxHorizontalSpeed": 1.5,
+      "MaxClimbSpeed": 1,
+      "MaxSinkSpeed": 1,
+      "MinAirSpeed": 0.2,
+      "Acceleration": 2,
+      "Deceleration": 2,
+      "MinHeightOverGround": 0.5,
+      "MaxHeightOverGround": 1.2,
+      "DesiredAltitudeWeight": 1,
+      "MaxRollAngle": 30,
+      "MaxTurnSpeed": 270
+    }
+  ],
+  "Instructions": [
+    {
+      "Sensor": {
+        "Type": "State",
+        "State": "Idle"
+      },
+      "Instructions": [
+        {
+          "$Comment": "As the base game's passive birds: back toward the leash point once it strays, else circle it.",
+          "Sensor": {
+            "Type": "Leash",
+            "Range": 1.0
+          },
+          "BodyMotion": {
+            "Type": "Seek",
+            "SlowDownDistance": 0.6,
+            "StopDistance": 0.3,
+            "RelativeSpeed": 0.4
+          }
+        },
+        {
+          "Sensor": {
+            "Type": "Eval",
+            "Expression": "blocked"
+          },
+          "BodyMotion": {
+            "Type": "Timer",
+            "Time": [
+              1,
+              2
+            ],
+            "Motion": {
+              "Type": "Wander",
+              "MinHeadingChange": 150,
+              "MaxHeadingChange": 180,
+              "RelativeSpeed": 0.4
+            }
+          }
+        },
+        {
+          "Sensor": {
+            "Type": "Any"
+          },
+          "BodyMotion": {
+            "Type": "WanderInCircle",
+            "Radius": 1.0,
+            "MaxHeadingChange": 60,
+            "RelativeSpeed": 0.4
+          }
+        }
+      ]
+    }
+  ],
+  "NameTranslationKey": {
+    "Compute": "NameTranslationKey"
+  }
+}

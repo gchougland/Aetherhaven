@@ -608,6 +608,10 @@ public final class ShowHabitat implements MuseumShow {
                 (npc, ref, store) -> {
                     if (leashed) {
                         npc.setLeashPoint(new Vector3d(home));
+                    } else if (MuseumHabitat.WALK.equals(habitat.mode()) && flies(npc)) {
+                        // hkmuseum: a flyer of a walk habitat (a Variant of Template_Aetherhaven_Museum_Habitat_Fly) circles
+                        // the middle of its box in the air; a walker's leash point stays where it was spawned.
+                        npc.setLeashPoint(flyHome(habitat, seated.seat()));
                     }
                 });
             return spawned == null ? null : spawned.first();
@@ -863,6 +867,17 @@ public final class ShowHabitat implements MuseumShow {
         for (MuseumHabitat habitat : context.plan().habitats()) {
             // p3-rotate: swimmers too, so a fish saved by an older jar (leashed at the one shared spawn point) swims
             // back to its own spread home and wanders there; never respawned for it
+            if (MuseumHabitat.WALK.equals(habitat.mode())) {
+                // hkmuseum: only the flyers of a walk habitat are given a point (the middle of their box, in the air).
+                for (MuseumSeat seat : habitat.residents()) {
+                    Found found = seat.key() == null ? null : matching.kept().getOrDefault(seat.key(), matching.stale().get(seat.key()));
+                    if (found != null && flies(found.npc())) {
+                        found.npc().setLeashPoint(flyHome(habitat, seat));
+                        given++;
+                    }
+                }
+                continue;
+            }
             if (!MuseumHabitat.LEASH.equals(habitat.mode()) && !MuseumHabitat.SWIM.equals(habitat.mode())) {
                 continue;
             }
@@ -884,6 +899,47 @@ public final class ShowHabitat implements MuseumShow {
             }
         }
         return given;
+    }
+
+    // ------------------------------------------------------------------------------------------------ flyers
+
+    /** hkmuseum: the type name of the engine's flying motion controller. */
+    public static final String FLY_CONTROLLER = "Fly";
+    /** hkmuseum: a flyer's home is this high over the floor of its box, or the middle of a lower box. */
+    static final double FLY_HOME_HEIGHT = 0.9;
+
+    /**
+     * hkmuseum: whether a museum creature flies: its role has the Fly motion controller (the habitat flyer template), or
+     * the engine reports Fly as its active controller. A walker answers false, so its leash point is never touched.
+     */
+    public static boolean flies(@Nullable NPCComponent npc) {
+        if (npc == null) {
+            return false;
+        }
+        if (FLY_CONTROLLER.equals(npc.getActiveMotionControllerName())) {
+            return true;
+        }
+        var role = npc.getRole();
+        return role != null && role.hasMotionController(FLY_CONTROLLER);
+    }
+
+    /**
+     * hkmuseum. Pure: a flyer's home, the point its leash and its wander circle round: the middle of the box its planner
+     * point lies in (the habitat's first box when none), {@link #FLY_HOME_HEIGHT} over that box's floor (half the box
+     * when the box is lower). Always inside the box, so a flyer at home counts as inside its habitat.
+     */
+    @Nonnull
+    public static Vector3d flyHome(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat) {
+        Vector3d floor = seatHome(habitat, seat);
+        int[] box = boxAt(habitat, floor.x, floor.y, floor.z);
+        if (box == null) {
+            box = habitat.boxes().isEmpty() ? null : habitat.boxes().get(0);
+        }
+        if (box == null) {
+            return new Vector3d(floor.x, floor.y + FLY_HOME_HEIGHT, floor.z);
+        }
+        double tall = box[4] - box[1] + 1;
+        return new Vector3d((box[0] + box[3] + 1) / 2.0, box[1] + Math.min(FLY_HOME_HEIGHT, tall / 2.0), (box[2] + box[5] + 1) / 2.0);
     }
 
     /** For the checks: the leash point of the resident kept for a seat, or null. */

@@ -35,6 +35,8 @@ import javax.annotation.Nullable;
  * @param fallbackKind the kind an item goes to when {@code statesByItem} has no entry for it
  * @param accepts      item id patterns ({@code *} wildcard) a SPARE seat of this kind takes
  * @param sound        the placing sound event id
+ * @param burst        hkmuseum: the particle system a habitat gate of this kind plays when a resident arrives, or null for
+ *                     today's (the leaves at a {@code release_gate}, the splash at any other)
  */
 public record MuseumFixtureKind(
     int schema,
@@ -51,13 +53,41 @@ public record MuseumFixtureKind(
     Map<String, String> statesByItem,
     @Nullable String fallbackKind,
     List<String> accepts,
-    @Nullable String sound
+    @Nullable String sound,
+    @Nullable String burst
 ) {
-    /** Where one seat's exhibit stands, {right, up, front} in blocks from the floor centre of the anchor cell. */
-    public record Seat(double[] point) {
+    /**
+     * Where one seat's exhibit stands, {right, up, front} in blocks from the floor centre of the anchor cell.
+     * hkmuseum: {@code accepts} (item id patterns, {@code *} wildcard) and {@code acceptsTags} (item tags as the engine
+     * writes them, {@code Family=CozyBugs} or a bare {@code CozyBugs}) reserve the seat; with both empty it takes any
+     * exhibit, as before. With either set, an exhibit matching any pattern or carrying any tag is taken.
+     */
+    public record Seat(double[] point, List<String> accepts, List<String> acceptsTags) {
         public Seat {
             point = point == null || point.length != 3 ? new double[] {0, 1.0, 0} : point.clone();
+            accepts = accepts == null ? List.of() : List.copyOf(accepts);
+            acceptsTags = acceptsTags == null ? List.of() : List.copyOf(acceptsTags);
         }
+
+        /** A seat that takes any exhibit: the shape every caller had before hkmuseum. */
+        public Seat(double[] point) {
+            this(point, null, null);
+        }
+
+        /** Whether the seat is reserved for some exhibits only. */
+        public boolean reserved() {
+            return !accepts.isEmpty() || !acceptsTags.isEmpty();
+        }
+    }
+
+    /** The shape before hkmuseum's {@code burst}: no burst of its own. */
+    public MuseumFixtureKind(
+        int schema, String kind, String block, List<int[]> cells, String show, @Nullable String fallbackShow, List<Seat> seats,
+        List<Seat> fallbackSeats, @Nullable Pose pose, Map<String, Pose> poseByFamily, Map<String, String> states,
+        Map<String, String> statesByItem, @Nullable String fallbackKind, List<String> accepts, @Nullable String sound
+    ) {
+        this(schema, kind, block, cells, show, fallbackShow, seats, fallbackSeats, pose, poseByFamily, states, statesByItem, fallbackKind,
+            accepts, sound, null);
     }
 
     /** Degrees and scale. A missing scale (0) means the kind's or the item's own. */
@@ -91,6 +121,13 @@ public record MuseumFixtureKind(
         fallbackKind = fallbackKind == null || fallbackKind.isBlank() ? null : fallbackKind.trim();
         accepts = accepts == null ? List.of() : List.copyOf(accepts);
         sound = sound == null || sound.isBlank() ? null : sound.trim();
+        burst = burst == null || burst.isBlank() ? null : burst.trim();
+    }
+
+    /** hkmuseum: the seat of this number in the kind's own list, or null past its end (a spare beyond the points). */
+    @Nullable
+    public Seat seat(int number) {
+        return number >= 0 && number < seats.size() ? seats.get(number) : null;
     }
 
     /** A kind with one seat per given count and nothing else: what the Java constants of B0 are made of. */

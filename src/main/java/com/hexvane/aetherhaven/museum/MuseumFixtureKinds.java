@@ -363,7 +363,8 @@ public final class MuseumFixtureKinds {
             !statesByItem.isEmpty() ? statesByItem : base != null ? base.statesByItem() : null,
             json.has("fallbackKind") ? text(json, "fallbackKind") : base != null ? base.fallbackKind() : null,
             !accepts.isEmpty() ? accepts : base != null ? base.accepts() : null,
-            json.has("sound") ? text(json, "sound") : base != null ? base.sound() : null);
+            json.has("sound") ? text(json, "sound") : base != null ? base.sound() : null,
+            json.has("burst") ? text(json, "burst") : base != null ? base.burst() : null);
     }
 
     @Nullable
@@ -394,10 +395,33 @@ public final class MuseumFixtureKinds {
             for (com.google.gson.JsonElement seat : json.getAsJsonArray(name)) {
                 // { "point": [r, u, f] } as the design writes it, or the bare triple.
                 double[] point = seat.isJsonObject() ? numbers(seat.getAsJsonObject().get("point")) : numbers(seat);
-                seats.add(new MuseumFixtureKind.Seat(point));
+                // hkmuseum: a seat may be reserved with "accepts" (item id patterns) and "acceptsTag(s)" (item tags).
+                List<String> accepts = seat.isJsonObject() ? words(seat.getAsJsonObject(), "accepts") : List.of();
+                List<String> tags = new ArrayList<>();
+                if (seat.isJsonObject()) {
+                    tags.addAll(words(seat.getAsJsonObject(), "acceptsTag"));
+                    tags.addAll(words(seat.getAsJsonObject(), "acceptsTags"));
+                }
+                seats.add(new MuseumFixtureKind.Seat(point, accepts, tags));
             }
         }
         return seats;
+    }
+
+    /** A string or an array of strings, trimmed, blanks dropped; empty when missing. */
+    private static List<String> words(com.google.gson.JsonObject json, String name) {
+        List<String> read = new ArrayList<>();
+        com.google.gson.JsonElement value = json.get(name);
+        if (value == null) {
+            return read;
+        }
+        Iterable<com.google.gson.JsonElement> all = value.isJsonArray() ? value.getAsJsonArray() : List.of(value);
+        for (com.google.gson.JsonElement one : all) {
+            if (one.isJsonPrimitive() && !one.getAsString().isBlank()) {
+                read.add(one.getAsString().trim());
+            }
+        }
+        return read;
     }
 
     @Nullable

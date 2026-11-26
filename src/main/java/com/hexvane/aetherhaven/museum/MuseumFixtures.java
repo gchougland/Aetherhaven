@@ -788,7 +788,9 @@ public final class MuseumFixtures {
                 continue;
             }
             String wing = room.wingId();
-            String emblem = "Aetherhaven_Museum_Wing_Emblem_" + Character.toUpperCase(wing.charAt(0)) + wing.substring(1);
+            // hkmuseum: a pack wing may name its own emblem block ("emblemBlock" in its Wings file); else the core's name.
+            MuseumWing known = MuseumCatalog.current().wing(wing);
+            String emblem = known != null ? known.emblemBlockOrDefault() : MuseumWing.coreEmblemBlock(wing);
             out.add(new HallSign(room.id(), wing, anchor, cells, rotation,
                 List.of(new int[] {x - 2 * ax, y, z - 2 * az}, new int[] {x + 2 * ax, y, z + 2 * az}), emblem));
         }

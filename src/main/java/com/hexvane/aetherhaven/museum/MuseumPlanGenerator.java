@@ -388,7 +388,14 @@ public final class MuseumPlanGenerator {
 
     record HabitatSpec(@Nonnull String id, @Nonnull String tag, @Nonnull String mode, int capacity, @Nonnull List<int[]> boxes, int fillAt,
         @Nullable int[] useCell, @Nullable String useKind, @Nullable String useFacing, @Nullable int[] boardCell, @Nullable String boardFacing,
-        @Nonnull Map<String, double[]> homes) {}
+        @Nonnull Map<String, double[]> homes, @Nullable String nameLangKey) {
+        /** The shape before hkmuseum's {@code nameLangKey}. */
+        HabitatSpec(@Nonnull String id, @Nonnull String tag, @Nonnull String mode, int capacity, @Nonnull List<int[]> boxes, int fillAt,
+            @Nullable int[] useCell, @Nullable String useKind, @Nullable String useFacing, @Nullable int[] boardCell, @Nullable String boardFacing,
+            @Nonnull Map<String, double[]> homes) {
+            this(id, tag, mode, capacity, boxes, fillAt, useCell, useKind, useFacing, boardCell, boardFacing, homes, null);
+        }
+    }
 
     /** One {@code Rooms/<id>.json} as written, in the room's own coordinates. {@code pack} is null for this mod's own. */
     record RoomFile(@Nonnull String id, @Nonnull String wing, int order, @Nullable String arm, @Nonnull String nameLangKey, @Nullable String pack,
@@ -803,7 +810,7 @@ public final class MuseumPlanGenerator {
                         Math.max(1, integer(h, "capacity", 1)), boxes, Math.max(0, integer(h, "fillAt", 0)),
                         use == null ? null : cell(use.get("cell"), null), use == null ? null : text(use, "kind", "keepers_hatch"),
                         use == null ? null : text(use, "facing", "south"), board == null ? null : cell(board.get("cell"), null),
-                        board == null ? null : text(board, "facing", "south"), homes));
+                        board == null ? null : text(board, "facing", "south"), homes, textOrNull(h, "nameLangKey")));
                 } catch (RuntimeException bad) {
                     refusals.add("Museum: room " + id + " has a habitat that could not be read; it is left out (" + bad + ")");
                 }
@@ -1308,6 +1315,12 @@ public final class MuseumPlanGenerator {
                     if (!wanted.containsKey(key)) {
                         continue; // an exhibit for an item that does not exist here, or of another wing: the seat stays empty
                     }
+                    // hkmuseum: a reserved seat of the fixture kind never takes an exhibit it does not accept.
+                    if (!MuseumSeatAccepts.takes(MuseumFixtureKinds.of(mount.kind()), seat.seat(), seat.itemId())) {
+                        refusals.add("Museum: room " + room.id() + " slot " + mount.id() + " seat " + seat.seat() + " names " + key
+                            + ", which that seat of " + mount.kind() + " does not accept; the seat stays empty");
+                        continue;
+                    }
                     if (!seated.add(key)) {
                         refusals.add("Museum: room " + room.id() + " slot " + mount.id() + " names " + key + ", which already has a place; the second one is left out");
                         continue;
@@ -1332,8 +1345,9 @@ public final class MuseumPlanGenerator {
                 residents.put(room.id() + "/" + habitat.id(), living);
             }
         }
-        // Spare seats: seat numbers after a mount's own bound seats.
-        Map<String, Integer> spareUsed = new HashMap<>();
+        // Spare seats: seat numbers after a mount's own bound seats. hkmuseum: the seat numbers taken, not a count, so
+        // a reserved seat can be passed over; with no reserved seat the first free number is the old count.
+        Map<String, Set<Integer>> spareUsed = new HashMap<>();
         List<String[]> homeless = new ArrayList<>();
         for (MuseumWing wing : wings) {
             for (MuseumWing.Exhibit exhibit : wing.exhibits()) {
@@ -1351,10 +1365,13 @@ public final class MuseumPlanGenerator {
                             // First pass: a spare of the kind the exhibit asks for. Second pass: any spare of its wing.
                             boolean fits = pass == 1 || exhibit.fixture() == null || exhibit.fixture().equals(mount.kind());
                             String mountKey = room.id() + "/" + mount.id();
-                            int used = spareUsed.getOrDefault(mountKey, 0);
-                            if (fits && used < mount.spareSeats()) {
-                                spareUsed.put(mountKey, used + 1);
-                                given.put(mountKey + "#" + (mount.seats().size() + used), new String[] {wing.id(), exhibit.itemId()});
+                            Set<Integer> used = spareUsed.computeIfAbsent(mountKey, k -> new HashSet<>());
+                            MuseumFixtureKind kind = MuseumFixtureKinds.of(mount.kind());
+                            int free = !fits ? -1 : MuseumSeatAccepts.firstFree(mount.seats().size(), mount.spareSeats(), used,
+                                number -> MuseumSeatAccepts.takes(kind, number, exhibit.itemId()));
+                            if (free >= 0) {
+                                used.add(free);
+                                given.put(mountKey + "#" + free, new String[] {wing.id(), exhibit.itemId()});
                                 seated.add(key);
                                 placed = true;
                                 break;
@@ -1387,7 +1404,12 @@ public final class MuseumPlanGenerator {
             cellsOf.put(room.id(), cellsOf.get(annex.id()));
             placedRooms.add(room);
             for (MountSpec mount : room.mounts()) {
+                MuseumFixtureKind kind = MuseumFixtureKinds.of(mount.kind());
                 for (int spare = 0; spare < mount.spareSeats() && next < homeless.size(); spare++) {
+                    // hkmuseum: a reserved seat of the Receiving Room stays empty rather than take what it does not accept.
+                    if (!MuseumSeatAccepts.takes(kind, mount.seats().size() + spare, homeless.get(next)[1])) {
+                        continue;
+                    }
                     given.put(room.id() + "/" + mount.id() + "#" + (mount.seats().size() + spare), homeless.get(next++));
                 }
             }
@@ -1664,7 +1686,8 @@ public final class MuseumPlanGenerator {
                     board = new MuseumHabitat.Board(at.x() + t[0], at.y() + spec.boardCell()[1], at.z() + t[1],
                         turnFacing(r, spec.boardFacing() == null ? "south" : spec.boardFacing()));
                 }
-                habitats.add(new MuseumHabitat(room.id(), spec.id(), room.wing(), spec.tag(), spec.mode(), spec.capacity(), boxes, spec.fillAt(), use, board, homes, living));
+                habitats.add(new MuseumHabitat(room.id(), spec.id(), room.wing(), spec.tag(), spec.mode(), spec.capacity(), boxes, spec.fillAt(), use, board, homes, living,
+                    spec.nameLangKey()));
             }
         }
         List<MuseumSetPiece> pieces = new ArrayList<>();

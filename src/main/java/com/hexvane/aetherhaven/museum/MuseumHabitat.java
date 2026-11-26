@@ -26,6 +26,8 @@ import javax.annotation.Nullable;
  * @param board     its Resident Board, or null
  * @param homes     item id to that resident's home point {x, y, z}; a resident with none gets a point from the planner
  * @param residents the seats given out so far by the planner, one per exhibit that lives here
+ * @param nameLangKey hkmuseum: the room file's own name for the habitat (its placard title), or null for the name of
+ *                  its tag ({@code aetherhaven_museum_ui.habitat.name.<tag>})
  */
 public record MuseumHabitat(
     @Nonnull String roomId,
@@ -39,7 +41,8 @@ public record MuseumHabitat(
     @Nullable Use use,
     @Nullable Board board,
     @Nonnull Map<String, double[]> homes,
-    @Nonnull List<MuseumSeat> residents
+    @Nonnull List<MuseumSeat> residents,
+    @Nullable String nameLangKey
 ) {
     public static final String SWIM = "swim";
     public static final String WALK = "walk";
@@ -67,6 +70,22 @@ public record MuseumHabitat(
         boxes = List.copyOf(kept);
         homes = homes == null ? Map.of() : new LinkedHashMap<>(homes);
         residents = residents == null ? List.of() : List.copyOf(residents);
+        nameLangKey = nameLangKey == null || nameLangKey.isBlank() ? null : nameLangKey.trim();
+    }
+
+    /** The shape before hkmuseum's {@code nameLangKey}: named by its tag. */
+    public MuseumHabitat(
+        @Nonnull String roomId, @Nonnull String id, @Nonnull String wingId, @Nonnull String tag, @Nonnull String mode, int capacity,
+        @Nonnull List<int[]> boxes, int fillAt, @Nullable Use use, @Nullable Board board, @Nonnull Map<String, double[]> homes,
+        @Nonnull List<MuseumSeat> residents
+    ) {
+        this(roomId, id, wingId, tag, mode, capacity, boxes, fillAt, use, board, homes, residents, null);
+    }
+
+    /** The lang key of the habitat's name on its placard: its own, else the name of its tag. */
+    @Nonnull
+    public String titleLangKey() {
+        return nameLangKey != null ? nameLangKey : "aetherhaven_museum_ui.habitat.name." + tag;
     }
 
     /** Unique in a plan: {@code roomId/habitatId}. */

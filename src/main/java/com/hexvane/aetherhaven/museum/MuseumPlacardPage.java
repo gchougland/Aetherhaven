@@ -240,7 +240,7 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
     ) {
         MuseumWing wing = MuseumCatalog.current().wing(habitat.wingId());
         List<MuseumSeat> residents = placed(habitat.residents());
-        b.set("#PlacardTitle.TextSpans", Message.translation(U + "habitat.name." + habitat.tag()));
+        b.set("#PlacardTitle.TextSpans", Message.translation(habitat.titleLangKey()));
         b.set("#PlacardKind.TextSpans", Message.translation(U + "habitat.kind"));
         b.set("#PlacardLine.TextSpans", Message.translation(U + "habitat.line"));
         b.set("#PlacardSeats.Visible", false);
