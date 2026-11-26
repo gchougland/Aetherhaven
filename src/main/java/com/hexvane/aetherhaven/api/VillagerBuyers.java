@@ -45,6 +45,50 @@ public final class VillagerBuyers {
          */
         @Nonnull
         OptionalInt priceInGold(@Nonnull ItemStack stack);
+
+        /**
+         * What the villager hands back, beside the coins, for ONE item of the stack sold: the empty jar of a jarred
+         * bug, the bottle of a potion. The base multiplies its quantity by the number sold and puts it in the bag;
+         * what does not fit falls at the player's feet. Null (the default) or an empty stack gives nothing back.
+         * Asked only of the pricer whose price was used, at the moment of the sale. Read only, as for the price.
+         */
+        @Nullable
+        default ItemStack givenBack(@Nonnull ItemStack stack) {
+            return null;
+        }
+    }
+
+    /** The item a villager hands back for one item sold; see {@link Pricer#givenBack}. */
+    @FunctionalInterface
+    public interface GivenBack {
+        @Nullable
+        ItemStack forOne(@Nonnull ItemStack stack);
+    }
+
+    /**
+     * As {@link #register(String, Pricer)}, with an item handed back for each item sold:
+     *
+     * <pre>
+     * VillagerBuyers.register("CozyBugs_Naturalist", stack -&gt; Bugs.price(stack), stack -&gt; new ItemStack("CozyBugs_Glass_Jar", 1));
+     * </pre>
+     */
+    @Nonnull
+    public static AddonRegistration register(@Nonnull String npcRoleId, @Nonnull Pricer pricer, @Nonnull GivenBack givenBack) {
+        Objects.requireNonNull(pricer, "pricer");
+        Objects.requireNonNull(givenBack, "givenBack");
+        return register(npcRoleId, new Pricer() {
+            @Nonnull
+            @Override
+            public OptionalInt priceInGold(@Nonnull ItemStack stack) {
+                return pricer.priceInGold(stack);
+            }
+
+            @Nullable
+            @Override
+            public ItemStack givenBack(@Nonnull ItemStack stack) {
+                return givenBack.forOne(stack);
+            }
+        });
     }
 
     /**
@@ -96,6 +140,42 @@ public final class VillagerBuyers {
             }
         }
         return OptionalInt.empty();
+    }
+
+    /**
+     * What a villager of this role hands back for ONE item of the stack sold, from the same pricer whose price
+     * {@link #price} returns. Null when nothing is given back or nobody buys the stack. Never throws.
+     */
+    @Nullable
+    public static ItemStack givenBack(@Nullable String npcRoleId, @Nullable ItemStack stack) {
+        if (npcRoleId == null || ItemStack.isEmpty(stack)) {
+            return null;
+        }
+        ProviderList<Pricer> pricers = BY_ROLE.get(npcRoleId.trim());
+        if (pricers == null) {
+            return null;
+        }
+        for (Pricer pricer : pricers.snapshot()) {
+            boolean buys;
+            try {
+                OptionalInt price = pricer.priceInGold(stack);
+                buys = price != null && price.isPresent() && price.getAsInt() > 0;
+            } catch (RuntimeException | LinkageError e) {
+                AddonSafety.failed("villager buyer for " + npcRoleId, pricer, e);
+                continue;
+            }
+            if (!buys) {
+                continue;
+            }
+            try {
+                ItemStack back = pricer.givenBack(stack);
+                return ItemStack.isEmpty(back) ? null : back;
+            } catch (RuntimeException | LinkageError e) {
+                AddonSafety.failed("villager buyer (item given back) for " + npcRoleId, pricer, e);
+                return null;
+            }
+        }
+        return null;
     }
 
     static void clearForTests() {

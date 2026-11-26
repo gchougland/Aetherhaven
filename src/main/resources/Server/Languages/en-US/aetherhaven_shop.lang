@@ -133,6 +133,7 @@ aetherhaven.shop.sell.total=All of this is worth {gold} gold
 aetherhaven.shop.sell.empty=You carry nothing {name} wants to buy.
 aetherhaven.shop.sell.close=Close
 aetherhaven.shop.sell.sold=Sold {count} {item} for {gold} gold.
+aetherhaven.shop.sell.soldBack=Sold {count} {item} for {gold} gold. You got {backCount} {back} back.
 aetherhaven.shop.sell.soldMany=Sold everything for {gold} gold. Items sold: {count}.
 aetherhaven.shop.sell.changed=Your bag changed. Choose again.
 aetherhaven.shop.sell.noRoom=The coins could not be handed over. Nothing was sold.

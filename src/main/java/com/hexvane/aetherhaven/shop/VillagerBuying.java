@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.OptionalInt;
+import java.util.function.Consumer;
 import java.util.function.LongPredicate;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -48,10 +49,11 @@ public final class VillagerBuying {
      * @param items how many items changed hands (0 unless sold)
      * @param gold what was paid for them
      * @param stack the stack they came from, or null
+     * @param givenBack what the villager handed back beside the coins (all of it, as one stack), or null
      */
-    public record Sale(@Nonnull Result result, int items, long gold, @Nullable ItemStack stack) {
+    public record Sale(@Nonnull Result result, int items, long gold, @Nullable ItemStack stack, @Nullable ItemStack givenBack) {
         static Sale nothing(@Nonnull Result result) {
-            return new Sale(result, 0, 0L, null);
+            return new Sale(result, 0, 0L, null, null);
         }
     }
 
@@ -98,6 +100,23 @@ public final class VillagerBuying {
         int quantity,
         @Nonnull LongPredicate pay
     ) {
+        return sell(npcRoleId, bag, slot, shown, quantity, pay, back -> {});
+    }
+
+    /**
+     * As above, and after the coins are paid {@code giveBack} is handed whatever the villager gives back for the
+     * items sold ({@link VillagerBuyers.Pricer#givenBack}), as one stack. It is not called when nothing is given back.
+     */
+    @Nonnull
+    public static Sale sell(
+        @Nonnull String npcRoleId,
+        @Nonnull ItemContainer bag,
+        short slot,
+        @Nonnull ItemStack shown,
+        int quantity,
+        @Nonnull LongPredicate pay,
+        @Nonnull Consumer<ItemStack> giveBack
+    ) {
         if (slot < 0 || slot >= bag.getCapacity() || quantity <= 0) {
             return Sale.nothing(Result.CHANGED);
         }
@@ -110,6 +129,7 @@ public final class VillagerBuying {
             return Sale.nothing(Result.CHANGED);
         }
         int count = Math.min(quantity, current.getQuantity());
+        ItemStack backEach = VillagerBuyers.givenBack(npcRoleId, current);
         if (!bag.removeItemStackFromSlot(slot, current, count, true, false).succeeded()) {
             return Sale.nothing(Result.CHANGED);
         }
@@ -125,7 +145,13 @@ public final class VillagerBuying {
             bag.setItemStackForSlot(slot, current, false);
             return Sale.nothing(Result.NO_ROOM);
         }
-        return new Sale(Result.SOLD, count, gold, current);
+        ItemStack back = null;
+        if (backEach != null) {
+            long total = (long) backEach.getQuantity() * (long) count;
+            back = backEach.withQuantity((int) Math.min(Integer.MAX_VALUE, total));
+            giveBack.accept(back);
+        }
+        return new Sale(Result.SOLD, count, gold, current, back);
     }
 
     @Nonnull

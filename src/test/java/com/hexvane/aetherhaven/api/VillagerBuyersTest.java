@@ -149,6 +149,51 @@ class VillagerBuyersTest {
     }
 
     @Test
+    void aSaleHandsBackOneItemForEachItemSold() {
+        VillagerBuyers.register(ROLE, stack -> JAR.equals(stack.getItemId()) ? OptionalInt.of(5) : OptionalInt.empty(),
+            stack -> new ItemStack("Empty_Jar", 1));
+        ItemStack jars = new ItemStack(JAR, 3);
+        SimpleItemContainer bag = bag(jars);
+        List<ItemStack> back = new ArrayList<>();
+        VillagerBuying.Sale sale = VillagerBuying.sell(ROLE, bag, (short) 0, jars, 2, gold -> true, back::add);
+        assertEquals(VillagerBuying.Result.SOLD, sale.result());
+        assertEquals(1, back.size());
+        assertEquals("Empty_Jar", back.get(0).getItemId());
+        assertEquals(2, back.get(0).getQuantity());
+        assertEquals(2, sale.givenBack().getQuantity());
+    }
+
+    @Test
+    void nothingIsHandedBackWhenTheCoinsCannotBePaidOrNothingIsRegistered() {
+        VillagerBuyers.register(ROLE, stack -> OptionalInt.of(5), stack -> new ItemStack("Empty_Jar", 1));
+        ItemStack jars = new ItemStack(JAR, 3);
+        SimpleItemContainer bag = bag(jars);
+        List<ItemStack> back = new ArrayList<>();
+        assertEquals(VillagerBuying.Result.NO_ROOM, VillagerBuying.sell(ROLE, bag, (short) 0, jars, 2, gold -> false, back::add).result());
+        assertTrue(back.isEmpty());
+        assertEquals(3, bag.getItemStack((short) 0).getQuantity());
+
+        VillagerBuyers.clearForTests();
+        buysJarsFor(5);
+        VillagerBuying.Sale plain = VillagerBuying.sell(ROLE, bag, (short) 0, jars, 1, gold -> true, back::add);
+        assertEquals(VillagerBuying.Result.SOLD, plain.result());
+        assertTrue(back.isEmpty());
+        assertEquals(null, plain.givenBack());
+    }
+
+    @Test
+    void aGivenBackRuleThatThrowsStillSellsAndGivesNothing() {
+        VillagerBuyers.register(ROLE, stack -> OptionalInt.of(5), stack -> {
+            throw new IllegalStateException("addon bug");
+        });
+        ItemStack jars = new ItemStack(JAR, 1);
+        SimpleItemContainer bag = bag(jars);
+        List<ItemStack> back = new ArrayList<>();
+        assertEquals(VillagerBuying.Result.SOLD, VillagerBuying.sell(ROLE, bag, (short) 0, jars, 1, gold -> true, back::add).result());
+        assertTrue(back.isEmpty());
+    }
+
+    @Test
     void sellingAStackEmptiesTheSlotAndAsksForNoMoreThanIsThere() {
         buysJarsFor(5);
         ItemStack jars = new ItemStack(JAR, 3);

@@ -208,7 +208,8 @@ public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<Vi
         CombinedItemContainer bag = InventoryComponent.getCombined(store, ref, InventoryComponent.HOTBAR_FIRST);
         int quantity = "SellOne".equals(data.action) ? 1 : offer.count();
         VillagerBuying.Sale sale =
-            VillagerBuying.sell(npcRoleId, bag, offer.slot(), offer.stack(), quantity, gold -> pay(player, ref, store, gold));
+            VillagerBuying.sell(npcRoleId, bag, offer.slot(), offer.stack(), quantity, gold -> pay(player, ref, store, gold),
+                back -> handBack(player, ref, store, back));
         switch (sale.result()) {
             case CHANGED -> say(Message.translation(MSG + "changed"), true);
             case NO_ROOM -> say(Message.translation(MSG + "noRoom"), true);
@@ -216,12 +217,15 @@ public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<Vi
                 Map<String, long[]> sold = new LinkedHashMap<>();
                 sold.put(offer.stack().getItemId(), new long[] {sale.items(), sale.gold()});
                 record(store, sold);
-                say(
-                    Message.translation(MSG + "sold")
-                        .param("count", Integer.toString(sale.items()))
-                        .param("item", ShopListingText.name(offer.stack()))
-                        .param("gold", Long.toString(sale.gold())),
-                    false);
+                ItemStack back = sale.givenBack();
+                Message line = Message.translation(MSG + (back == null ? "sold" : "soldBack"))
+                    .param("count", Integer.toString(sale.items()))
+                    .param("item", ShopListingText.name(offer.stack()))
+                    .param("gold", Long.toString(sale.gold()));
+                if (back != null) {
+                    line = line.param("backCount", Integer.toString(back.getQuantity())).param("back", ShopListingText.name(back));
+                }
+                say(line, false);
             }
         }
     }
@@ -234,7 +238,8 @@ public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<Vi
         boolean noRoom = false;
         for (VillagerBuying.Offer offer : new ArrayList<>(shown)) {
             VillagerBuying.Sale sale =
-                VillagerBuying.sell(npcRoleId, bag, offer.slot(), offer.stack(), offer.count(), g -> pay(player, ref, store, g));
+                VillagerBuying.sell(npcRoleId, bag, offer.slot(), offer.stack(), offer.count(), g -> pay(player, ref, store, g),
+                    back -> handBack(player, ref, store, back));
             if (sale.result() == VillagerBuying.Result.NO_ROOM) {
                 noRoom = true;
                 break;
@@ -273,6 +278,20 @@ public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<Vi
         return ShopSpotItemDelivery
             .grantAtShop(player, ref, store, null, new ItemStack(GoldCoinPayment.coinItemId(), (int) gold), feet)
             .succeeded();
+    }
+
+    /** Hands over what the villager gives back with a sale, as the coins are handed over: bag first, then the ground. */
+    private static void handBack(
+        @Nonnull Player player, @Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull ItemStack back
+    ) {
+        TransformComponent at = store.getComponent(ref, TransformComponent.getComponentType());
+        if (at == null) {
+            player.giveItem(back, ref, store);
+            return;
+        }
+        Vector3i feet = new Vector3i(
+            (int) Math.floor(at.getPosition().x), (int) Math.floor(at.getPosition().y), (int) Math.floor(at.getPosition().z));
+        ShopSpotItemDelivery.grantAtShop(player, ref, store, null, back, feet);
     }
 
     /** Writes each kind of item sold into the log of the villager's town, and into the server log. */
