@@ -40,7 +40,8 @@ final class VillagerLifeContext {
         var binding = store.getComponent(ref, TownVillagerBinding.getComponentType());
         var id = store.getComponent(ref, UUIDComponent.getComponentType());
         if (binding == null || id == null || binding.getTownId() == null
-            || TownVillagerBinding.isVisitorKind(binding.getKind()) || TownVillagerBinding.isRescueKind(binding.getKind())) return false;
+            || TownVillagerBinding.isVisitorKind(binding.getKind()) || TownVillagerBinding.isRescueKind(binding.getKind())
+            || !com.hexvane.aetherhaven.posting.Postings.townMayActOn(store, ref)) return false;
         var town = AetherhavenWorldRegistries.getOrCreateTownManager(store.getExternalData().getWorld(), plugin).getTown(binding.getTownId());
         return town != null && PoiScoring.resolveHomePlotId(town, id.getUuid(), plugin.getConstructionCatalog()) == null;
     }

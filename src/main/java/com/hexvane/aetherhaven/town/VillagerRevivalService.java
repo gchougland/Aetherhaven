@@ -143,6 +143,10 @@ public final class VillagerRevivalService {
         if (record.getTownsfolkIdentity() == null && !ResidentRegistryService.isGaiaRevivalEligible(record.getKind(), record.getNpcRoleId())) {
             return "That villager cannot be revived at the Gaia statue.";
         }
+        // Posted away, the villager is not missing: they are somewhere else, or on their way.
+        if (!com.hexvane.aetherhaven.posting.Postings.inTown(store.getExternalData().getWorld(), town, record)) {
+            return "That villager is posted away from town.";
+        }
         UUID oldUuid = record.getLastEntityUuid();
         EntityPresence presence = EntityPresenceUtil.resolve(store, oldUuid);
         if (EntityPresenceUtil.isLoadedLive(presence)) {

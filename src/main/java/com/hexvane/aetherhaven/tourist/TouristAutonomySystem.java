@@ -130,6 +130,9 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
             return;
         }
         Ref<EntityStore> ref = chunk.getReferenceTo(index);
+        if (!com.hexvane.aetherhaven.posting.Postings.townMayActOn(store, ref)) {
+            return;
+        }
         if (NpcFaceVisuals.isInInteractionDialogue(ref, npc)) {
             return;
         }
@@ -607,6 +610,8 @@ public final class TouristAutonomySystem extends EntityTickingSystem<EntityStore
         Ref<EntityStore> ref, Store<EntityStore> store, AetherhavenPlugin plugin, NPCComponent npc,
         TouristAutonomyState autonomy, long now, TownRecord town, World world, Runnable releaseStandStill
     ) {
+        // A posted NPC is not sent to the town's portal.
+        if (!com.hexvane.aetherhaven.posting.Postings.townMayActOn(store, ref)) return false;
         UUID portalId = autonomy.getHomePortalId();
         if (portalId == null) {
             return false;

@@ -162,6 +162,8 @@ public final class VillagersBootstrap {
         plugin.getEntityStoreRegistry().registerSystem(new AetherhavenNpcTeleportGuardSystem());
         plugin.getEntityStoreRegistry().registerSystem(new AetherhavenNpcUsedTeleporterGuardSystem());
         plugin.getEntityStoreRegistry().registerSystem(new PendingEntityRemovalSystem());
+        com.hexvane.aetherhaven.posting.PostingPlaceResolvers.registerDefaults();
+        plugin.getEntityStoreRegistry().registerSystem(new com.hexvane.aetherhaven.posting.PostingReconcileSystem(core));
         plugin.getEntityStoreRegistry().registerSystem(com.hexvane.aetherhaven.townsfolk.PendingEntityRemovalService.lifecycle());
         plugin.getEntityStoreRegistry().registerSystem(new TownsfolkAssignmentSystem());
         plugin.getEntityStoreRegistry().registerSystem(new VillagerDeathHandlerSystem(core));
@@ -190,6 +192,7 @@ public final class VillagersBootstrap {
         core.registerAetherhavenSubcommand(new AetherhavenNeedsCommand());
         core.registerAetherhavenSubcommand(new AetherhavenVillagerCommand());
         core.registerAetherhavenSubcommand(new AetherhavenTownsfolkCommand());
+        core.registerAetherhavenSubcommand(new com.hexvane.aetherhaven.command.AetherhavenPostingCommand());
     }
 
     @Nonnull

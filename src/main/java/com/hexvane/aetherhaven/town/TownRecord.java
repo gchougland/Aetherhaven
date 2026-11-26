@@ -363,6 +363,15 @@ public final class TownRecord {
      */
     private transient LinkedHashSet<String> supersededEntityUuids;
 
+    /**
+     * Where each posted NPC is supposed to be, keyed by npcKey ({@code townsfolk:<characterId>},
+     * {@code villager:<role>}, {@code guard:<characterId>}). Null, and absent from the save, until an NPC is first
+     * posted: an NPC with no entry is in town as a resident. See {@link com.hexvane.aetherhaven.posting.Postings}.
+     */
+    @Nullable
+    @SerializedName("postings")
+    private Map<String, com.hexvane.aetherhaven.posting.NpcPosting> postings;
+
     /** Last known world positions for town residents (keyed by entity uuid in each row). */
     @SerializedName("residentLastKnownPositions")
     private List<ResidentLastKnownPosition> residentLastKnownPositions = new ArrayList<>();
@@ -1197,6 +1206,40 @@ public final class TownRecord {
 
     public boolean isEntityUuidSuperseded(@Nonnull UUID entityUuid) {
         return supersededEntityUuids != null && supersededEntityUuids.contains(entityUuid.toString());
+    }
+
+    /** The saved postings, or null when no NPC of this town has ever been posted. Never creates the map. */
+    @Nullable
+    public Map<String, com.hexvane.aetherhaven.posting.NpcPosting> getPostingsOrNull() {
+        return postings;
+    }
+
+    /** The saved postings, created on first use. Only call when about to write one. */
+    @Nonnull
+    public Map<String, com.hexvane.aetherhaven.posting.NpcPosting> getOrCreatePostings() {
+        if (postings == null) {
+            postings = new java.util.LinkedHashMap<>();
+        }
+        return postings;
+    }
+
+    /** This NPC's posting, matched without regard to case, or null. */
+    @Nullable
+    public com.hexvane.aetherhaven.posting.NpcPosting findPosting(@Nonnull String npcKey) {
+        if (postings == null || postings.isEmpty()) {
+            return null;
+        }
+        com.hexvane.aetherhaven.posting.NpcPosting exact = postings.get(npcKey);
+        if (exact != null) {
+            return exact;
+        }
+        String wanted = com.hexvane.aetherhaven.posting.Postings.normalizeKey(npcKey);
+        for (com.hexvane.aetherhaven.posting.NpcPosting p : postings.values()) {
+            if (p != null && wanted.equals(com.hexvane.aetherhaven.posting.Postings.normalizeKey(p.getNpcKey()))) {
+                return p;
+            }
+        }
+        return null;
     }
 
     @Nonnull

@@ -97,6 +97,8 @@ public final class VillagerScheduleService {
         boolean timeJump
     ) {
         Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
+        // Schedules send villagers to plots of their town. A posted one is not there to send.
+        if (!com.hexvane.aetherhaven.posting.Postings.townMayActOn(store, ref)) return;
         TownVillagerBinding binding = archetypeChunk.getComponent(index, TownVillagerBinding.getComponentType());
         NPCComponent npc = archetypeChunk.getComponent(index, NPCComponent.getComponentType());
         UUIDComponent uc = archetypeChunk.getComponent(index, UUIDComponent.getComponentType());

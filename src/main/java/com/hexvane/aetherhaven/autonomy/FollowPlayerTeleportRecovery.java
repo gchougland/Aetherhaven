@@ -53,6 +53,8 @@ public final class FollowPlayerTeleportRecovery {
         if (npcUuid == null) {
             return false;
         }
+        // A posted NPC follows on foot at its place; it is never teleported after a player who has left it.
+        if (!com.hexvane.aetherhaven.posting.Postings.mayTeleportTo(store, npcRef, playerPos)) return false;
 
         if (horizDistSq <= followStopDistSq) {
             STALL_BY_NPC.remove(npcUuid);

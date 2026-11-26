@@ -181,6 +181,11 @@ public final class TownResidentReconcileService {
         if (roleId.isEmpty()) {
             return;
         }
+        // A posted villager's canonical entity is the one its posting names; leave the row and its copies to that.
+        if (!com.hexvane.aetherhaven.posting.Postings.inTown(
+            world, town.getTownId(), com.hexvane.aetherhaven.posting.Postings.villagerKey(roleId))) {
+            return;
+        }
 
         ResidentNpcRecord registryRow = findRegistryRowForRole(town, roleKey);
         UUID registryUuid = registryRow != null ? registryRow.getLastEntityUuid() : null;

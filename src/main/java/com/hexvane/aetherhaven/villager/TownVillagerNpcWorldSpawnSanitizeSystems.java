@@ -30,7 +30,71 @@ import javax.annotation.Nullable;
 
 /** Keeps town villagers out of the base game's NPC despawn checks and clears stray spawn linkage on load or tick. */
 public final class TownVillagerNpcWorldSpawnSanitizeSystems {
+    private static final com.hypixel.hytale.logger.HytaleLogger LOGGER =
+        com.hypixel.hytale.logger.HytaleLogger.forEnclosingClass();
+
     private TownVillagerNpcWorldSpawnSanitizeSystems() {}
+
+    /**
+     * Checks a townsfolk, villager or guard entity against the saved postings: removes it when its UUID is a saved
+     * tombstone, or when its posting names another entity as canonical and this one stands somewhere else. Saved, so
+     * it also catches an old copy that sat in an unloaded chunk across a restart. Every removal is logged.
+     *
+     * <p>Does nothing, after one volatile read, on a server with no postings.
+     */
+    private static boolean removeIfPostingSaysSo(
+        @Nonnull Ref<EntityStore> ref,
+        @Nonnull Store<EntityStore> store,
+        @Nonnull CommandBuffer<EntityStore> commandBuffer
+    ) {
+        if (!com.hexvane.aetherhaven.posting.Postings.any()) {
+            return false;
+        }
+        TownVillagerBinding binding = store.getComponent(ref, TownVillagerBinding.getComponentType());
+        UUIDComponent uc = store.getComponent(ref, UUIDComponent.getComponentType());
+        if (binding == null || uc == null || binding.getTownId() == null) {
+            return false;
+        }
+        World world = store.getExternalData().getWorld();
+        com.hexvane.aetherhaven.posting.PostingLedger ledger =
+            com.hexvane.aetherhaven.posting.Postings.ledgerIfPresent(world.getName());
+        if (ledger == null || ledger.isEmpty()) {
+            return false;
+        }
+        NPCComponent npc = store.getComponent(ref, NPCComponent.getComponentType());
+        String npcKey = com.hexvane.aetherhaven.posting.Postings.keyOf(
+            binding,
+            store.getComponent(ref, com.hexvane.aetherhaven.townsfolk.TownsfolkCharacterBinding.getComponentType()),
+            npc != null ? npc.getRoleName() : null
+        );
+        double x = Double.NaN;
+        double z = Double.NaN;
+        boolean insideTown = false;
+        com.hexvane.aetherhaven.posting.PostingLedger.Entry own =
+            npcKey == null ? null : ledger.entry(binding.getTownId(), npcKey);
+        if (own != null && !own.settledInTown()) {
+            var transform = store.getComponent(
+                ref, com.hypixel.hytale.server.core.modules.entity.component.TransformComponent.getComponentType());
+            AetherhavenPlugin plugin = AetherhavenPlugin.get();
+            if (transform != null && plugin != null) {
+                x = transform.getPosition().x();
+                z = transform.getPosition().z();
+                TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+                TownRecord town = tm.getTown(binding.getTownId());
+                insideTown = town != null && tm.isInsideTerritory(town, (int) Math.floor(x), (int) Math.floor(z));
+            }
+        }
+        com.hexvane.aetherhaven.posting.PostingLedger.Removal removal =
+            ledger.sanitize(binding.getTownId(), npcKey, uc.getUuid(), x, z, insideTown);
+        if (removal == null) {
+            return false;
+        }
+        LOGGER.atInfo().log(
+            "Posting sanitiser removed an NPC entity: npcKey=%s uuid=%s town=%s reason=%s",
+            removal.npcKey(), removal.entityUuid(), binding.getTownId(), removal.reason());
+        VillagerAuditContext.runWithSource("posting_sanitize", () -> commandBuffer.removeEntity(ref, RemoveReason.REMOVE));
+        return true;
+    }
 
     private static boolean removeIfTownWasDissolved(
         @Nonnull Ref<EntityStore> ref,
@@ -129,6 +193,9 @@ public final class TownVillagerNpcWorldSpawnSanitizeSystems {
             if (removeIfTownWasDissolved(ref, store, commandBuffer)) {
                 return;
             }
+            if (removeIfPostingSaysSo(ref, store, commandBuffer)) {
+                return;
+            }
             if (removeIfStaleUuidAfterRespawn(ref, reason, store, commandBuffer)) {
                 return;
             }
@@ -180,6 +247,9 @@ public final class TownVillagerNpcWorldSpawnSanitizeSystems {
         ) {
             Ref<EntityStore> ref = archetypeChunk.getReferenceTo(index);
             if (removeIfTownWasDissolved(ref, store, commandBuffer)) {
+                return;
+            }
+            if (removeIfPostingSaysSo(ref, store, commandBuffer)) {
                 return;
             }
             // Tick path only uses the superseded-uuid list (reason null skips canonical LOAD check) so a fresh SPAWN

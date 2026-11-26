@@ -137,7 +137,10 @@ public final class ResidentRegistryService {
         @Nonnull UUID oldUuid,
         @Nonnull UUID newUuid
     ) {
-        if (replaceEntityReferences(town, oldUuid, newUuid)) tm.updateTown(town);
+        if (replaceEntityReferences(town, oldUuid, newUuid)) {
+            tm.updateTown(town);
+            if (town.getPostingsOrNull() != null) tm.rebuildPostingIndex();
+        }
     }
 
     static boolean replaceEntityReferences(TownRecord town, UUID oldUuid, UUID newUuid) {
@@ -200,6 +203,8 @@ public final class ResidentRegistryService {
             changed = true;
         }
         town.markEntityUuidSuperseded(oldUuid);
+        // A posting that named the old entity as its canonical copy follows it to the new one.
+        if (com.hexvane.aetherhaven.posting.PostingReconciler.onEntityUuidReplaced(town, oldUuid, newUuid)) changed = true;
         return changed;
     }
 
@@ -234,6 +239,8 @@ public final class ResidentRegistryService {
                     java.util.Objects.equals(r.getLastEntityUuid(), record.getLastEntityUuid()))) candidates.add(record);
         }
         candidates.removeIf(r -> EntityPresenceUtil.isLoadedLive(EntityPresenceUtil.resolve(store, r.getLastEntityUuid())));
+        // An unloaded resident who is posted away is not missing, so the altar does not offer them.
+        candidates.removeIf(r -> !com.hexvane.aetherhaven.posting.Postings.inTown(store.getExternalData().getWorld(), town, r));
         return candidates;
     }
 

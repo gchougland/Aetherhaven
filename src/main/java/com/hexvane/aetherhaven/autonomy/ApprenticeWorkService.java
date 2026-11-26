@@ -34,7 +34,8 @@ public final class ApprenticeWorkService {
         String id=identity==null?null:identity.getCharacterId();
         var progress=town==null||id==null?null:town.getTownsfolkProgress().get(id.toLowerCase(Locale.ROOT));
         if(progress==null||!progress.isEmployed()||uuid==null||!TownAdmission.isMember(town,uuid.getUuid())
-            ||TownVillagerBinding.KIND_GUARD.equals(binding.getKind())||town.getPayroll().overdue(id)||store.getComponent(ref,DeathComponent.getComponentType())!=null) {
+            ||TownVillagerBinding.KIND_GUARD.equals(binding.getKind())||town.getPayroll().overdue(id)||store.getComponent(ref,DeathComponent.getComponentType())!=null
+            ||!com.hexvane.aetherhaven.posting.Postings.townMayActOn(store,ref)) {
             stop(ref,npc,buffer,state);return false;
         }
         long now=System.currentTimeMillis();

@@ -255,6 +255,8 @@ public final class AutonomyStuckTeleportRecovery {
         @Nonnull Vector3d target,
         @Nonnull NPCComponent npc
     ) {
+        // A posted NPC is only ever moved to a target at its posted place.
+        if (!com.hexvane.aetherhaven.posting.Postings.mayTeleportTo(store, ref, target)) return;
         Vector3d feet = VillagerBlockUtil.snapNpcFeetToStand(store.getExternalData().getWorld(), target);
         Rotation3f rotation = resolveBodyRotation(store, ref);
         AetherhavenNpcTeleport.apply(ref, commandBuffer, Teleport.createExact(feet, rotation));

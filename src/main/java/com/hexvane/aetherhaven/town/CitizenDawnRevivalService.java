@@ -135,6 +135,8 @@ public final class CitizenDawnRevivalService {
             Vector3d spawnPos = charterSpawnPos(world, town);
             boolean anyRevived = false;
             for (ResidentNpcRecord record : candidates) {
+                // Dawn revival puts residents back at the charter. Only those who are in town belong there.
+                if (!com.hexvane.aetherhaven.posting.Postings.inTown(world, town, record)) continue;
                 if (ResidentRegistryService.hasLiveTownRevivalNpcForRole(store, town, record)) {
                     TownResidentReconcileService.syncRegistryToLiveEntityIfNeeded(town, tm, store, record);
                     continue;

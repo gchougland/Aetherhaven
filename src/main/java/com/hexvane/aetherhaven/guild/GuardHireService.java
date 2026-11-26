@@ -507,6 +507,9 @@ public final class GuardHireService {
         int removed = 0;
         for (HiredGuardRecord rec : snapshot) {
             UUID entityUuid = rec.getEntityUuid();
+            // A guard posted away (an expedition, say) is not dead or gone: keep the hire.
+            if (rec.getCharacterId() != null && !com.hexvane.aetherhaven.posting.Postings.inTown(
+                world, town.getTownId(), com.hexvane.aetherhaven.posting.Postings.guardKey(rec.getCharacterId()))) continue;
             if (entityUuid != null && com.hexvane.aetherhaven.town.ResidentRegistryService.hasConfirmedDeath(town, entityUuid)) continue;
             if (entityUuid == null) {
                 removeHiredGuardFromTown(town, null, rec.getCharacterId());

@@ -137,6 +137,11 @@ public final class BuildingQuestResidentReconcileService {
             if (roleId == null || roleId.isBlank()) {
                 continue;
             }
+            // Ask the posting first: a villager posted away is not missing and is not spawned again here.
+            if (!com.hexvane.aetherhaven.posting.Postings.inTown(
+                world, town.getTownId(), com.hexvane.aetherhaven.posting.Postings.villagerKey(roleId))) {
+                continue;
+            }
             String questId =
                 InnVisitorShopPromotion.findShopQuestId(
                     plugin.getQuestCatalog(),

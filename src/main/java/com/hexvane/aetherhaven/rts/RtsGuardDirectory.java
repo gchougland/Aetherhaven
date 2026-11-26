@@ -34,6 +34,10 @@ public final class RtsGuardDirectory {
             if (u == null) {
                 continue;
             }
+            // Posted guards are not the town's to command or call.
+            if (!com.hexvane.aetherhaven.posting.Postings.townMayActOn(store.getExternalData().getWorld(), u)) {
+                continue;
+            }
             Ref<EntityStore> ref = findByUuid(store, u);
             if (ref != null && isTownGuard(ref, store, town.getTownId())
                 && store.getComponent(ref, com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent.getComponentType()) == null) {

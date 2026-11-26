@@ -37,6 +37,8 @@ public final class TownManager {
     private long lastLoadedFromDiskMs;
     private long lastSavedToDiskMs;
     private boolean dirty;
+    private volatile long snapshotSeq;
+    private volatile long landedSnapshotSeq;
     private com.hexvane.aetherhaven.halloween.HalloweenGameState retiredHalloweenGames =
         new com.hexvane.aetherhaven.halloween.HalloweenGameState();
 
@@ -66,6 +68,7 @@ public final class TownManager {
         if (!PersistentWorldSupport.shouldPersistWorldData(world)) {
             byTownId.clear();
             retiredHalloweenGames = new com.hexvane.aetherhaven.halloween.HalloweenGameState();
+            rebuildPostingIndex();
             return;
         }
         try {
@@ -87,6 +90,7 @@ public final class TownManager {
             byTownId.putAll(loaded);
             retiredHalloweenGames = file.retiredHalloweenGames();
             dedupeDisplayNamesAfterLoad();
+            rebuildPostingIndex();
             if (completedProjectsRemoved || startingWorkSet) {
                 dirty = true;
                 TownSaveCoordinator.requestSave(this);
@@ -186,6 +190,40 @@ public final class TownManager {
         dirty = false;
     }
 
+    /**
+     * Counts town snapshots taken for saving. A change made when this read {@code n} is on disk once
+     * {@link #landedSnapshotSeq()} is greater than {@code n}: the snapshot numbered {@code n + 1} or later was
+     * serialised after the change, on the same thread, and has been written.
+     */
+    public long snapshotSeq() {
+        return snapshotSeq;
+    }
+
+    public long landedSnapshotSeq() {
+        return landedSnapshotSeq;
+    }
+
+    /** True when a change made at {@code seqAtChange} is on disk, or when this world is never saved at all. */
+    public boolean hasSnapshotLandedSince(long seqAtChange) {
+        return !shouldPersist() || landedSnapshotSeq > seqAtChange;
+    }
+
+    /** Call on the serialising thread, right before the towns are serialised. */
+    long beginSnapshot() {
+        return ++snapshotSeq;
+    }
+
+    void notifySnapshotLanded(long seq) {
+        if (seq > landedSnapshotSeq) {
+            landedSnapshotSeq = seq;
+        }
+    }
+
+    /** Re-reads every town's postings into the world's posting index. World thread; call after any posting change. */
+    public void rebuildPostingIndex() {
+        com.hexvane.aetherhaven.posting.Postings.rebuild(world.getName(), byTownId.values());
+    }
+
     @Nullable
     public TownRecord getTown(@Nonnull UUID townId) {
         return byTownId.get(townId);
@@ -198,6 +236,8 @@ public final class TownManager {
             return false;
         }
         retiredHalloweenGames.absorbRetired(removed.halloweenGame());
+        // The town's postings go with it; its NPCs are then removed as orphans of a dissolved town.
+        rebuildPostingIndex();
         TownSaveCoordinator.requestSave(this);
         return true;
     }

@@ -764,6 +764,10 @@ public final class TouristPortalTickService {
                 if (rec.isInvitedToStay() || rec.isCitizen()) {
                     continue;
                 }
+                // The visitor day cycle (leave, send home, finalize) is for visitors who are in town.
+                if (!com.hexvane.aetherhaven.posting.Postings.characterInTown(world, town.getTownId(), rec.getCharacterId())) {
+                    continue;
+                }
                 UUID entityUuid = rec.getEntityUuid();
                 if (entityUuid == null) {
                     finalizeTouristRecord(world, plugin, town, tm, rec, store);
@@ -836,6 +840,10 @@ public final class TouristPortalTickService {
             // Snapshot: finalizeTouristDeparture removes from the live list while we may still be visiting rows.
             for (TouristRecord rec : new ArrayList<>(town.getTouristRecords())) {
                 if (rec.isInvitedToStay() || rec.isCitizen()) {
+                    continue;
+                }
+                // The visitor day cycle (leave, send home, finalize) is for visitors who are in town.
+                if (!com.hexvane.aetherhaven.posting.Postings.characterInTown(world, town.getTownId(), rec.getCharacterId())) {
                     continue;
                 }
                 if (!shouldTouristLeaveNow(rec, gameTime, dawnAlignedEpochDay, wtr)) {
@@ -1151,6 +1159,21 @@ public final class TouristPortalTickService {
         });
     }
 
+    /**
+     * The same burst at any spot, in the town's portal colours: an NPC vanishing from or appearing at a place that
+     * is not a portal block (a posting move).
+     */
+    public static void playPortalBurstAt(
+        @Nonnull World world,
+        @Nonnull Store<EntityStore> store,
+        @Nonnull TownRecord town,
+        @Nonnull Vector3d center
+    ) {
+        String burstId = TownPortalTravelColor.burstParticleSystemIdForTown(town);
+        Vector3d at = new Vector3d(center);
+        world.execute(() -> ParticleUtil.spawnParticleEffect(burstId, at, store));
+    }
+
     private static boolean isPortalChunkLoaded(@Nonnull World world, @Nonnull TouristPortalRecord portal) {
         Vector3i pos = portal.getBlockPosition();
         return ChunkSectionBlockUtil.worldChunkIfInMemory(world, ChunkUtil.indexChunkFromBlock(pos.x, pos.z)) != null;
@@ -1177,6 +1200,10 @@ public final class TouristPortalTickService {
             while (it.hasNext()) {
                 TouristRecord rec = it.next();
                 if (rec.isInvitedToStay() || rec.isCitizen()) {
+                    continue;
+                }
+                // The visitor day cycle (leave, send home, finalize) is for visitors who are in town.
+                if (!com.hexvane.aetherhaven.posting.Postings.characterInTown(world, town.getTownId(), rec.getCharacterId())) {
                     continue;
                 }
                 if (TouristReconcileService.isLiveTouristEntity(town, store, liveByCharacter, rec)) {
@@ -1795,6 +1822,11 @@ public final class TouristPortalTickService {
             }
             UUID entityUuid = uc.getUuid();
             if (processedEntityUuids.contains(entityUuid)) {
+                continue;
+            }
+            // A copy a posting has superseded is removed by its saved tombstone. Treating it as an orphan here
+            // would also free the character's place in the town, and somebody else could then arrive as them.
+            if (!com.hexvane.aetherhaven.posting.Postings.mayActOn(commandBuffer.getExternalData().getWorld(), entityUuid)) {
                 continue;
             }
             boolean hasVillagerBinding = chunk.getComponent(i, TownVillagerBinding.getComponentType()) != null;

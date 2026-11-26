@@ -50,6 +50,7 @@ public final class GuardDutyService {
             return "Revive this resident before changing their duty.";
         var ref=store.getExternalData().getRefFromUUID(resident);
         if(ref==null||!ref.isValid())return "This resident must be nearby and awake.";
+        if(!com.hexvane.aetherhaven.posting.Postings.townMayActOn(store.getExternalData().getWorld(),resident))return "This resident is posted away from town.";
         var identity=store.getComponent(ref,TownsfolkCharacterBinding.getComponentType());
         var binding=store.getComponent(ref,TownVillagerBinding.getComponentType());
         var npc=store.getComponent(ref,NPCComponent.getComponentType());

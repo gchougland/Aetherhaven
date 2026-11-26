@@ -123,6 +123,7 @@ public final class TownSaveCoordinator {
     private static void submitAsyncSave(@Nonnull TownManager manager) {
         byte[] payload;
         Path saveFile;
+        long snapshotSeq = manager.beginSnapshot();
         try {
             payload = serializeSnapshot(manager);
             saveFile = manager.getSaveFilePath();
@@ -136,6 +137,7 @@ public final class TownSaveCoordinator {
                 try {
                     TownWorldFile.writeBytesAtomic(saveFile, payload);
                     manager.notifySavedToDisk(System.currentTimeMillis());
+                    manager.notifySnapshotLanded(snapshotSeq);
                 } catch (IOException e) {
                     LOGGER.atSevere().withCause(e).log("Failed to save towns for world %s", manager.getWorldName());
                     requestSave(manager);
@@ -145,9 +147,11 @@ public final class TownSaveCoordinator {
     }
 
     private static void writeSnapshot(@Nonnull TownManager manager) throws IOException {
+        long snapshotSeq = manager.beginSnapshot();
         byte[] payload = serializeSnapshot(manager);
         TownWorldFile.writeBytesAtomic(manager.getSaveFilePath(), payload);
         manager.notifySavedToDisk(System.currentTimeMillis());
+        manager.notifySnapshotLanded(snapshotSeq);
     }
 
     @Nonnull

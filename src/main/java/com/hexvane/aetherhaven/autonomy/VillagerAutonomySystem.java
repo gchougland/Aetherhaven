@@ -266,6 +266,8 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
             return;
         }
 
+        // A posted NPC is not this town's to drive: it is away, mid move, or a superseded copy awaiting removal.
+        if (!com.hexvane.aetherhaven.posting.Postings.townMayActOn(store, ref)) return;
         if (com.hexvane.aetherhaven.npc.NpcFaceVisuals.isInInteractionDialogue(ref, npc)) return;
         ClinicVisitService.observe(dt,ref,store);
         if (store.getComponent(ref, VillagerSeatExit.getComponentType()) != null) { interruptWork(ref, store, npc, commandBuffer); return; }

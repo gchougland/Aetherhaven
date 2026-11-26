@@ -292,6 +292,7 @@ public final class AetherhavenWorldRegistries {
         FurnitureMerchantShopService.clearWorldState(world.getName());
         CitizenDawnRevivalService.clearWorldState(world.getName());
         if (PersistentWorldSupport.isTemporaryInstance(world)) {
+            com.hexvane.aetherhaven.posting.Postings.unloadWorld(world.getName());
             TOWN_MANAGERS.remove(world.getName());
             POI_REGISTRIES.remove(world.getName());
             PATH_TOOL_REGISTRIES.remove(world.getName());
@@ -356,6 +357,7 @@ public final class AetherhavenWorldRegistries {
         }
         WorldNpcExistenceReconcile.clearWorld(world.getName());
         TownsfolkPoolPersistence.unloadWorld(world);
+        com.hexvane.aetherhaven.posting.Postings.unloadWorld(world.getName());
     }
 
     /** Save all town files (e.g. server shutdown). */

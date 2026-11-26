@@ -98,6 +98,8 @@ public final class VillagerTownResetService {
         @Nonnull Vector3d basePosition
     ) {
         town.migrateInnFieldsIfNeeded();
+        // A reset gathers everyone at the player: it ends every posting, and the copies left elsewhere are tombstoned.
+        com.hexvane.aetherhaven.posting.PostingEngine.endAll(world, plugin, town, "villager_reset");
         BuildingQuestResidentReconcileService.reconcileForTown(world, plugin, town, tm, store);
         // Sync visitor bindings / resident registry with completed job plots (fixes "quest completed but still visitor").
         InnPoolService.repairInnPoolForTown(world, plugin, town, tm, store, false);
@@ -327,6 +329,8 @@ public final class VillagerTownResetService {
         if (roleId.isEmpty()) {
             return "Could not resolve villager role.";
         }
+        com.hexvane.aetherhaven.posting.PostingEngine.end(
+            world, plugin, town, com.hexvane.aetherhaven.posting.Postings.villagerKey(roleId), "villager_respawn");
 
         int dupesRemoved = removeLoadedDuplicatesForCitizenRole(store, town, roleId);
         if (dupesRemoved > 0) {

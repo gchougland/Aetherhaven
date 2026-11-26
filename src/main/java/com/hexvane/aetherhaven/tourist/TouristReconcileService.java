@@ -114,6 +114,10 @@ public final class TouristReconcileService {
                     continue;
                 }
                 seenCharacters.add(characterId);
+                // Posted away or mid move: the posting reconciler owns this row's entity, not this pass.
+                if (!com.hexvane.aetherhaven.posting.Postings.characterInTown(world, town.getTownId(), characterId)) {
+                    continue;
+                }
 
                 if (!memberOnline) {
                     continue;

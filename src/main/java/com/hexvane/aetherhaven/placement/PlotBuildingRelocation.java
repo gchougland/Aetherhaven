@@ -220,6 +220,10 @@ public final class PlotBuildingRelocation {
             if (u == null || nil.equals(u)) {
                 continue;
             }
+            // Only NPCs that are in town are sent to the charter.
+            if (!com.hexvane.aetherhaven.posting.Postings.townMayActOn(store.getExternalData().getWorld(), u)) {
+                continue;
+            }
             Ref<EntityStore> er = store.getExternalData().getRefFromUUID(u);
             if (er == null || !er.isValid()) {
                 continue;

@@ -1689,7 +1689,11 @@ public final class InnPoolService {
                 ^ epochDay * 0x9E3779B97F4A7C15L
                 ^ wtr.getGameTime().toEpochMilli();
         List<InnPoolEntry> pool = innPoolOrLegacy(plugin);
-        return buildDailyVisitorRoleOrder(town, plugin, pool, seed);
+        List<String> order = buildDailyVisitorRoleOrder(town, plugin, pool, seed);
+        // Never pick someone who is posted away from town.
+        order.removeIf(role -> role != null && !com.hexvane.aetherhaven.posting.Postings.inTown(
+            world, town.getTownId(), com.hexvane.aetherhaven.posting.Postings.villagerKey(role)));
+        return order;
     }
 
     /**

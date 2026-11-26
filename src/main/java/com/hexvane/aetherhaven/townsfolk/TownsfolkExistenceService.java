@@ -71,6 +71,7 @@ public final class TownsfolkExistenceService {
         TownsfolkPoolPersistence.save(world, plugin, pool);
     }
 
+    /** A guard hire or guard respawn: the character's ledger row moves to the new entity and reads {@code guard}. */
     public static boolean transferInstanceOnHire(
         @Nonnull World world,
         @Nonnull AetherhavenPlugin plugin,
@@ -78,17 +79,48 @@ public final class TownsfolkExistenceService {
         @Nonnull UUID newEntityUuid,
         @Nonnull UUID townId
     ) {
+        return transferInstance(world, plugin, characterId, newEntityUuid, townId, TownsfolkAssignmentKinds.GUARD);
+    }
+
+    /**
+     * Moves a character's ledger row to a new entity and records what that entity is. A guard hire passes
+     * {@code guard}; a townsfolk who is only being respawned passes their own assignment, so they stay what they
+     * were. (This used to write {@code guard} for every respawn, which hid respawned townsfolk from
+     * {@link #reclaimAbsentNonGuardCheckouts} and counted them as guards in {@link #summarizePool}.)
+     */
+    public static boolean transferInstance(
+        @Nonnull World world,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull String characterId,
+        @Nonnull UUID newEntityUuid,
+        @Nonnull UUID townId,
+        @Nonnull String assignmentKind
+    ) {
         TownsfolkPoolState pool = TownsfolkPoolPersistence.getOrLoad(world, plugin);
-        TownsfolkPoolCheckoutRecord checkout = pool.checkoutForCharacter(townId, characterId);
-        if (checkout == null) {
+        if (!applyInstanceTransfer(pool, characterId, newEntityUuid, townId, assignmentKind)) {
             LOGGER.atWarning().log("Hire transfer failed: no ledger entry for townsfolk %s in town %s", characterId, townId);
             return false;
         }
-        checkout.setAssignmentKind(TownsfolkAssignmentKinds.GUARD);
+        TownsfolkPoolPersistence.save(world, plugin, pool);
+        return true;
+    }
+
+    /** The ledger change of {@link #transferInstance}, without loading or saving. @return false when there is no row */
+    static boolean applyInstanceTransfer(
+        @Nonnull TownsfolkPoolState pool,
+        @Nonnull String characterId,
+        @Nonnull UUID newEntityUuid,
+        @Nonnull UUID townId,
+        @Nonnull String assignmentKind
+    ) {
+        TownsfolkPoolCheckoutRecord checkout = pool.checkoutForCharacter(townId, characterId);
+        if (checkout == null) {
+            return false;
+        }
+        checkout.setAssignmentKind(assignmentKind.trim().toLowerCase(java.util.Locale.ROOT));
         checkout.setEntityUuid(newEntityUuid.toString());
         checkout.setInstanceGeneration(checkout.getInstanceGeneration() + 1);
         checkout.setTownId(townId.toString());
-        TownsfolkPoolPersistence.save(world, plugin, pool);
         return true;
     }
 
@@ -99,6 +131,8 @@ public final class TownsfolkExistenceService {
         @Nonnull String characterId,
         @Nonnull ReleaseReason reason
     ) {
+        // Leaving the town's books ends any posting: nobody is made again for a character the town no longer has.
+        com.hexvane.aetherhaven.posting.PostingEngine.endForCharacter(world, plugin, townId, characterId, "released_" + reason);
         TownsfolkPoolState pool = TownsfolkPoolPersistence.getOrLoad(world, plugin);
         if (pool.release(townId, characterId)) {
             TownsfolkPoolPersistence.save(world, plugin, pool);
@@ -116,6 +150,7 @@ public final class TownsfolkExistenceService {
         if (rec != null) {
             UUID townId = parseUuid(rec.getTownId());
             if (townId != null) {
+                com.hexvane.aetherhaven.posting.PostingEngine.endForCharacter(world, plugin, townId, rec.getCharacterId(), "released_by_entity");
                 pool.release(townId, rec.getCharacterId());
                 TownsfolkPoolPersistence.save(world, plugin, pool);
             }
@@ -170,6 +205,10 @@ public final class TownsfolkExistenceService {
                 continue;
             }
             if (TownsfolkAssignmentKinds.GUARD.equalsIgnoreCase(rec.getAssignmentKind().trim())) {
+                continue;
+            }
+            // Posted away or on the move, the character is not absent: their place in the town stays taken.
+            if (!com.hexvane.aetherhaven.posting.Postings.characterInTown(world, townId, characterId)) {
                 continue;
             }
             UUID ledgerUuid = parseUuid(rec.getEntityUuid());
@@ -362,6 +401,10 @@ public final class TownsfolkExistenceService {
                     if (canonicalUuid.equals(uc.getUuid())) {
                         continue;
                     }
+                    // The copy a posting names as canonical wins over whatever this caller holds.
+                    if (com.hexvane.aetherhaven.posting.Postings.isCanonical(world, uc.getUuid())) {
+                        continue;
+                    }
                     duplicateUuids.add(uc.getUuid());
                 }
             }
@@ -552,6 +595,10 @@ public final class TownsfolkExistenceService {
             UUID townId = parseUuid(rec.getTownId());
             if (townId == null || characterId.isBlank()) {
                 toRelease.add(rec);
+                continue;
+            }
+            // Posted rows are the posting reconciler's: it knows which copy is canonical and where it belongs.
+            if (!com.hexvane.aetherhaven.posting.Postings.characterInTown(world, townId, characterId)) {
                 continue;
             }
             List<LiveTownsfolkEntity> liveList = liveInstancesForTown(liveAll, townId, characterId);

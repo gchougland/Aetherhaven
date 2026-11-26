@@ -153,6 +153,10 @@ public final class TownsfolkSpawnService {
         if (character == null) {
             return Optional.empty();
         }
+        // Never draw a character who is posted away from this town or on the move: they already exist.
+        if (!com.hexvane.aetherhaven.posting.Postings.characterInTown(world, townId, characterId)) {
+            return Optional.empty();
+        }
         return spawnTownsfolkEntity(
             world,
             plugin,
@@ -361,7 +365,8 @@ public final class TownsfolkSpawnService {
                 new TownsfolkCharacterBinding(cid, activePersonality != null ? activePersonality : "", kind, modelAssetId, personalities)
             );
         }
-        if (!TownsfolkExistenceService.transferInstanceOnHire(world, plugin, cid, newUuid, town.getTownId())) {
+        // Keep the character's own assignment: this is a respawn, not a guard hire.
+        if (!TownsfolkExistenceService.transferInstance(world, plugin, cid, newUuid, town.getTownId(), kind)) {
             LOGGER.atFine().log("Respawned townsfolk %s without townsfolk ledger checkout update", cid);
         }
         TownsfolkExistenceService.purgeDuplicateEntities(world, store, town.getTownId(), cid, newUuid);
@@ -412,6 +417,10 @@ public final class TownsfolkSpawnService {
                 store.removeEntity(ref, RemoveReason.REMOVE);
                 despawned++;
             }
+        }
+        // Everyone is being removed: end every posting first so nobody is made again somewhere else.
+        for (TownRecord town : AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin).allTowns()) {
+            com.hexvane.aetherhaven.posting.PostingEngine.endAll(world, plugin, town, "townsfolk_clear");
         }
         TownsfolkPoolState pool = TownsfolkPoolPersistence.getOrLoad(world, plugin);
         int checkouts = pool.clearAllCheckouts();
