@@ -67,6 +67,8 @@ public final class OutpostBootstrap {
         for (String row : List.of("Residents", "Specialty", "Stockpile")) {
             OutpostStandardPage.setRowOpener(row, (ref, store, townId, outpostId) -> OutpostResidentsPage.open(ref, store, townId, outpostId, null));
         }
+        // Upgrades (stage 9): the Upgrade row opens the page that starts the next stage.
+        OutpostStandardPage.setRowOpener("Upgrade", (ref, store, townId, outpostId) -> OutpostUpgradePage.open(ref, store, townId, outpostId));
         // Whoever finishes a repair plot (the crew, or an admin's instant finish) leaves the standard's cells alone.
         com.hexvane.aetherhaven.construction.assembly.PlotAssemblyService.setCompletionKeepProvider(OutpostRepairService::keepCellsOf);
         PostingPlaceResolver.register(PostingPlace.Kind.OUTPOST, new OutpostResolver());

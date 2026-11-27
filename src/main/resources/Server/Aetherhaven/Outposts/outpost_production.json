@@ -69,6 +69,14 @@
     "outpost_quartzite_001": [6, 1, 4],
     "outpost_quartzite_002": [11, 2, -4],
     "outpost_quartzite_003": [4, 1, 6],
-    "outpost_quartzite_004": [-1, 1, 7]
+    "outpost_quartzite_004": [-1, 1, 7],
+    "outpost_quartzite_001_hold": [6, 1, 4],
+    "outpost_quartzite_001_stronghold": [6, 1, 4],
+    "outpost_quartzite_002_hold": [11, 2, -4],
+    "outpost_quartzite_002_stronghold": [11, 2, -4],
+    "outpost_quartzite_003_hold": [4, 1, 6],
+    "outpost_quartzite_003_stronghold": [4, 1, 6],
+    "outpost_quartzite_004_hold": [-1, 1, 7],
+    "outpost_quartzite_004_stronghold": [-1, 1, 7]
   }
 }

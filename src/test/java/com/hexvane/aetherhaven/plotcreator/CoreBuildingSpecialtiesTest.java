@@ -131,6 +131,72 @@ class CoreBuildingSpecialtiesTest {
         assertTrue(Files.readString(dir.resolve("edit.json")).contains(CoreBuildingSpecialties.TAG));
         p.setLocal(999,0,0);assertEquals("specialtyRequired",CoreBuildingSpecialties.validationError(d,null));
     }
+    /**
+     * Landmarks stage 9: every outpost stage (camp, Hold, Stronghold) and the outpost house audits its beds, and each
+     * stage its stockpile. Both writers refuse a draft that drops a bed or the stockpile, for a new draft, an edit of the
+     * shipped definition and a variant, at all four turns, and what they save loads back still complete.
+     */
+    @Test void outpostStagesAndTheOutpostHouseRequireEveryBedAndTheStockpile(@TempDir Path dir) throws Exception {
+        var beds=CoreBuildingSpecialties.auditedBeds();
+        for(int n=1;n<=4;n++)for(String s:List.of("","_hold","_stronghold"))assertTrue(beds.containsKey("outpost_quartzite_00"+n+s),"outpost_quartzite_00"+n+s+" audits its beds");
+        assertTrue(beds.containsKey("outpost_house_quartzite"));
+        for(var entry:beds.entrySet()) {
+            String id=entry.getKey();int want=entry.getValue();
+            var def=new Gson().fromJson(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Buildings/Outposts/"+id+".json")),ConstructionDefinition.class);
+            assertEquals(want,def.getMaxHomeResidents(),id+" audits as many beds as it houses");
+            var shippedBeds=def.getPois().stream().filter(p->p.getTags().contains("SLEEP")).toList();
+            assertEquals(want,shippedBeds.size(),id+" declares every audited bed");
+            boolean stockpile=CoreBuildingSpecialties.auditedBuildings().get(id).contains("Aetherhaven_Outpost_Stockpile");
+            assertEquals(!id.startsWith("outpost_house"),stockpile,id+" stockpile audit");
+            var fresh=draft(id);
+            var edited=draft(id);PlotCreatorDraftLoader.loadIntoDraft(edited,def);
+            var variant=draft("plot_community_"+id);variant.setCountsAsConstructionIds(List.of(id));
+            for(var d:List.of(fresh,edited,variant)) {
+                d.setImportantSpotsConfirmed(true);d.getSelectedSpots().clear();
+                var steps=PlotBuildingKindRequirements.forDraft(d,null);
+                assertTrue(steps.stream().anyMatch(r->r.type()==PlotCreatorSubstepType.SLEEP_POI&&r.minCount()>=want),"Cannot omit beds: "+d.getConstructionId());
+                if(stockpile)assertTrue(steps.stream().anyMatch(r->r.type()==PlotCreatorSubstepType.SPECIALTY_BLOCK&&"Aetherhaven_Outpost_Stockpile".equals(r.workResidentKind())&&r.minCount()==1),"Cannot omit the stockpile: "+d.getConstructionId());
+            }
+            for(Rotation yaw:List.of(Rotation.None,Rotation.Ninety,Rotation.OneEighty,Rotation.TwoSeventy)) {
+                var d=draft(id);d.setRotationYaw(yaw.name());d.getPois().clear();
+                // One bed short: refused by the save barrier and by both writers.
+                for(int i=0;i<want-1;i++)d.getPois().add(bed(-6+2*i,1,-4));
+                if(stockpile)d.getPois().add(stockpilePoi());
+                assertEquals("bedsRequired",CoreBuildingSpecialties.validationError(d,null),id+" at "+yaw);
+                assertThrows(java.io.IOException.class,()->PlotCreatorJsonWriter.writeBuilding(dir.resolve(id+yaw+"short.json"),d));
+                assertThrows(java.io.IOException.class,()->BuildingEditorJsonWriter.writeMerged(dir.resolve(id+yaw+"short_edit.json"),d,Map.of()));
+                d.getPois().add(bed(-6+2*(want-1),1,-4));
+                // Every marker turns with the building and comes back to the same local cell.
+                for(var p:d.getPois()) {
+                    var world=PlotCreatorLocalCoords.toWorldBlock(d,new int[]{p.getLocalX(),p.getLocalY(),p.getLocalZ()});
+                    assertTrue(d.isInsideBounds(world),id+" marker inside at "+yaw);
+                    assertArrayEquals(new int[]{p.getLocalX(),p.getLocalY(),p.getLocalZ()},PlotCreatorLocalCoords.toLocal(d,world),id+" turns back at "+yaw);
+                }
+                if(stockpile) {
+                    var noCrib=draft(id);noCrib.setRotationYaw(yaw.name());noCrib.getPois().clear();
+                    for(var p:d.getPois())if(!CoreBuildingSpecialties.matches(p,"Aetherhaven_Outpost_Stockpile"))noCrib.getPois().add(p);
+                    assertEquals("specialtyRequired",CoreBuildingSpecialties.validationError(noCrib,null),id+" without its stockpile at "+yaw);
+                }
+                assertNull(CoreBuildingSpecialties.validationError(d,null),id+" complete at "+yaw);
+                // Saved and loaded back, still complete; edited and saved again, still complete.
+                var file=dir.resolve(id+"_"+yaw+".json");
+                PlotCreatorJsonWriter.writeBuilding(file,d);
+                var saved=new Gson().fromJson(Files.readString(file),ConstructionDefinition.class);
+                assertEquals(want,saved.getPois().stream().filter(p->p.getTags().contains("SLEEP")).count(),id+" saves every bed at "+yaw);
+                var reloaded=draft(id);reloaded.setRotationYaw(yaw.name());PlotCreatorDraftLoader.loadIntoDraft(reloaded,saved);
+                assertNull(CoreBuildingSpecialties.validationError(reloaded,null),id+" reloads complete at "+yaw);
+                BuildingEditorJsonWriter.writeMerged(file,reloaded,new Gson().fromJson(Files.readString(file),new com.google.gson.reflect.TypeToken<Map<String,Object>>(){}.getType()));
+                var edited2=new Gson().fromJson(Files.readString(file),ConstructionDefinition.class);
+                assertEquals(want,edited2.getPois().stream().filter(p->p.getTags().contains("SLEEP")).count(),id+" edit keeps every bed at "+yaw);
+            }
+        }
+    }
+    private static PlotCreatorPoiDraft bed(int x,int y,int z) {
+        var p=new PlotCreatorPoiDraft();p.setLocal(x,y,z);p.setBlockTypeId("Furniture_Tavern_Bed");p.setTags(List.of("SLEEP","ENERGY"));p.setInteractionKind("SLEEP");return p;
+    }
+    private static PlotCreatorPoiDraft stockpilePoi() {
+        var p=new PlotCreatorPoiDraft();p.setLocal(3,1,3);p.setBlockTypeId("Aetherhaven_Outpost_Stockpile");p.setTags(List.of(CoreBuildingSpecialties.TAG));p.setInteractionKind("NONE");return p;
+    }
     @Test void arenaPreviewExactlyMatchesLiveHuntAtEveryRotation() {
         for(Rotation yaw:List.of(Rotation.None,Rotation.Ninety,Rotation.OneEighty,Rotation.TwoSeventy)) {
             var d=draft("plot_monster_hunter");d.setRotationYaw(yaw.name());

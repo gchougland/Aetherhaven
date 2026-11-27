@@ -9,18 +9,39 @@ import java.util.*;
 /** Audited core-building equipment, shared by creation, editing and both save barriers. */
 public final class CoreBuildingSpecialties {
     public static final String TAG="BUILDING_SPECIALTY";
+    private static final Map<String,Integer> BEDS=new LinkedHashMap<>();
     private static final Map<String,List<String>> BUILDINGS=load();
     private CoreBuildingSpecialties() {}
+    /**
+     * Each entry is a list of required equipment blocks, or {@code {"equipment": [...], "beds": n}} for a building whose
+     * beds are required too (the outpost stages and the outpost house: a resident count set in creation).
+     */
     private static Map<String,List<String>> load() {
         try(var in=CoreBuildingSpecialties.class.getClassLoader().getResourceAsStream("Server/Aetherhaven/core_building_specialties.json")) {
             if(in==null)throw new IllegalStateException("Missing core building specialty audit");
             var root=JsonParser.parseReader(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonObject();
             var out=new LinkedHashMap<String,List<String>>();
-            for(var entry:root.entrySet())out.put(entry.getKey(),entry.getValue().getAsJsonArray().asList().stream().map(JsonElement::getAsString).toList());
+            for(var entry:root.entrySet()) {
+                JsonElement v=entry.getValue();
+                JsonArray list=v.isJsonArray()?v.getAsJsonArray():v.getAsJsonObject().has("equipment")?v.getAsJsonObject().getAsJsonArray("equipment"):new JsonArray();
+                out.put(entry.getKey(),list.asList().stream().map(JsonElement::getAsString).toList());
+                if(v.isJsonObject()&&v.getAsJsonObject().has("beds"))BEDS.put(entry.getKey(),v.getAsJsonObject().get("beds").getAsInt());
+            }
             return Collections.unmodifiableMap(out);
         } catch(java.io.IOException e){throw new IllegalStateException("Cannot load core building specialties",e);}
     }
     public static Map<String,List<String>> auditedBuildings(){return BUILDINGS;}
+    /** Buildings whose beds are audited, with how many each must have. */
+    public static Map<String,Integer> auditedBeds(){return Collections.unmodifiableMap(BEDS);}
+    /** Beds the draft's building must keep (0 when its beds are not audited). */
+    public static int requiredBeds(PlotCreatorDraft draft,AetherhavenPlugin plugin) {
+        if(draft.isDecorationOnly()||draft.isFestivalMode()||draft.isPropMode()||draft.isWallMode())return 0;
+        var ids=new HashSet<>(draft.getCountsAsConstructionIds());ids.add(draft.getConstructionId());ids.add(draft.getEditingConstructionId());
+        int most=0;
+        for(var entry:BEDS.entrySet())for(String id:ids)
+            if(entry.getKey().equals(id)||id!=null&&plugin!=null&&plugin.getConstructionCatalog().matchesGameplayConstruction(id,entry.getKey()))most=Math.max(most,entry.getValue());
+        return most;
+    }
     public static boolean isSpecialty(String block){return block!=null&&BUILDINGS.values().stream().anyMatch(b->b.contains(block));}
     public static String label(String block) {
         if("Aetherhaven_Hunt_Beacon".equals(block))return "Hunt Beacon and arena preview";
@@ -44,6 +65,13 @@ public final class CoreBuildingSpecialties {
         for(String block:required(draft,plugin)) {
             steps.removeIf(r->r.type()==PlotCreatorSubstepType.SPECIALTY_BLOCK&&block.equals(r.workResidentKind()));
             steps.add(new PlotBuildingKindRequirements.SubstepRequirement(PlotCreatorSubstepType.SPECIALTY_BLOCK,1,block));
+        }
+        // Audited beds: the sleep step asks for every bed, whatever was selected or confirmed.
+        int beds=requiredBeds(draft,plugin);
+        if(beds>0) {
+            int had=steps.stream().filter(r->r.type()==PlotCreatorSubstepType.SLEEP_POI).mapToInt(PlotBuildingKindRequirements.SubstepRequirement::minCount).max().orElse(0);
+            steps.removeIf(r->r.type()==PlotCreatorSubstepType.SLEEP_POI);
+            steps.add(new PlotBuildingKindRequirements.SubstepRequirement(PlotCreatorSubstepType.SLEEP_POI,Math.max(had,beds)));
         }
     }
     public static boolean matches(PlotCreatorPoiDraft poi,String block) {
@@ -86,6 +114,8 @@ public final class CoreBuildingSpecialties {
         return null;
     }
     static String validationError(PlotCreatorDraft draft,AetherhavenPlugin plugin) {
+        int beds=requiredBeds(draft,plugin);
+        if(beds>0&&draft.getPois().stream().filter(p->p.getTags().contains("SLEEP")&&draft.isInsideBounds(PlotCreatorLocalCoords.toWorldBlock(draft,new int[]{p.getLocalX(),p.getLocalY(),p.getLocalZ()}))).count()<beds)return "bedsRequired";
         for(String block:required(draft,plugin))
             if(draft.getPois().stream().noneMatch(p->matches(p,block)&&draft.isInsideBounds(PlotCreatorLocalCoords.toWorldBlock(draft,new int[]{p.getLocalX(),p.getLocalY(),p.getLocalZ()}))))return "specialtyRequired";
         return null;

@@ -110,7 +110,9 @@ public final class OutpostCrewPage extends AetherhavenInteractiveCustomUIPage<Ou
 
         List<OutpostRepair.Worker> crew = OutpostRepairService.workers(plugin, town, outpost);
         double rate = OutpostRepair.crewRate(crew);
-        OutpostRecord.Repair r = outpost.repair();
+        // The crew's numbers are those of its job now: the repair, an upgrade or a building in the ring.
+        OutpostRepairService.Job job = OutpostRepairService.jobOf(town, outpost);
+        OutpostRecord.Repair r = job == null ? outpost.repair() : job.progress();
         c.set("#SummaryCrew.Text", text("summary.crew").param("count", Integer.toString(crew.size()))
             .param("cap", Integer.toString(cap)).param("rate", String.format(Locale.ROOT, "%.2f", rate)));
         double left = OutpostRepair.secondsToFinish(r.workTotal, r.earned, rate);

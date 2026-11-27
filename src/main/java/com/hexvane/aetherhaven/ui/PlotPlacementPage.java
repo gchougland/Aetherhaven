@@ -808,6 +808,8 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
                 inst.captureProductionLayout(def);
                 inst.setPrefabWorldPlacement(prefabOrigin.x, prefabOrigin.y, prefabOrigin.z, session.getPrefabYaw());
                 town.addPlotInstance(inst);
+                // Inside an outpost's ring the plot is the outpost's to build: only its posted crew builds it.
+                com.hexvane.aetherhaven.outpost.OutpostUpgradeService.adoptPlacedPlot(town, inst);
             } finally {
             }
         } else {

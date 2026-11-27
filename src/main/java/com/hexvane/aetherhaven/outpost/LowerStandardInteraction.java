@@ -97,7 +97,7 @@ public final class LowerStandardInteraction extends SimpleBlockInteraction {
         }
         OutpostRepairService.ensurePlot(world, plugin, found.town(), found.outpost());
         Message notice = null;
-        if (!found.outpost().isRepaired()
+        if (OutpostRepairService.jobOf(found.town(), found.outpost()) != null
             && OutpostRepairService.bagHasWanted(world, store, ref, found.town(), found.outpost())) {
             // Using the standard with wanted items in the bag deposits them, as at a plot sign.
             int taken = OutpostRepairService.deposit(world, plugin, store, ref, found.town(), found.outpost());

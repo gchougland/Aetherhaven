@@ -258,6 +258,28 @@ public final class PlotInstance {
         this.crewOnly = value ? Boolean.TRUE : null;
     }
 
+    /**
+     * A building a player placed inside an outpost's ring (a house at a Hold), as opposed to the outpost's own fort:
+     * it has a sign and goes through the ordinary plot flows, but {@link #getOutpostId()} links it to its outpost and
+     * only that outpost's posted crew builds it.
+     */
+    @Nullable
+    @SerializedName("ringBuilding")
+    private Boolean ringBuilding;
+
+    public boolean isRingBuilding() {
+        return Boolean.TRUE.equals(ringBuilding);
+    }
+
+    public void setRingBuilding(boolean value) {
+        this.ringBuilding = value ? Boolean.TRUE : null;
+    }
+
+    /** The outpost's own fort (its repair or a stage of it): linked to an outpost and not a ring building. */
+    public boolean isOutpostFort() {
+        return getOutpostId() != null && !isRingBuilding();
+    }
+
     public PlotInstance() {}
 
     public PlotInstance(

@@ -129,23 +129,30 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
             close();
             return;
         }
-        PlotInstance plot = OutpostRepairService.plotOf(town, outpost);
-        OutpostRecord.Repair r = outpost.repair();
+        // The crew's job: the repair, then an upgrade or a building in the ring (design 13). The same section shows it.
+        OutpostRepairService.Job job = OutpostRepairService.jobOf(town, outpost);
+        PlotInstance plot = job == null ? OutpostRepairService.plotOf(town, outpost) : job.plot();
+        OutpostRecord.Repair r = job == null ? outpost.repair() : job.progress();
         boolean repaired = outpost.isRepaired();
-        boolean working = plot != null && plot.getState() == PlotInstanceState.ASSEMBLING;
+        boolean busy = job != null && plot.getState() != PlotInstanceState.COMPLETE;
+        boolean working = busy && plot.getState() == PlotInstanceState.ASSEMBLING;
         UUID viewer = playerRef.getUuid();
 
         c.set("#OutpostTitle.Text", text("title"));
         c.set("#OutpostName.Text", OutpostRepairService.outpostName(world, outpost));
-        c.set("#OutpostState.Text", text(repaired ? "state.camp" : "state.ruin").param("town", town.getDisplayName()));
+        c.set("#OutpostState.Text", text(!repaired ? "state.ruin" : "state." + outpost.stage().toLowerCase(Locale.ROOT))
+            .param("town", town.getDisplayName()));
 
-        // ---- repair ----
-        c.set("#RepairHeading.Text", text("repair.heading"));
-        OutpostRepairService.Blocker blocker = repaired || plot == null ? null : OutpostRepairService.blocker(world, plugin, town, outpost);
+        // ---- the crew's work: repair, upgrade or a building in the ring ----
+        String stageTo = job != null && job.isUpgrade() ? job.work().toStage.toLowerCase(Locale.ROOT) : null;
+        c.set("#RepairHeading.Text", job == null || job.isRepair() ? text("repair.heading")
+            : job.isUpgrade() ? OutpostClaimService.text("upgrade.heading").param("stage", OutpostClaimService.text("stage." + stageTo))
+            : OutpostClaimService.text("building.heading"));
+        OutpostRepairService.Blocker blocker = !busy ? null : OutpostRepairService.blocker(world, plugin, town, outpost);
         Message status;
         if (notice != null) {
             status = notice;
-        } else if (repaired) {
+        } else if (repaired && !busy) {
             status = text("repair.status.done");
         } else if (working) {
             status = text("repair.status.working").param("done", Integer.toString(Math.min(r.spent, r.workTotal)))
@@ -156,11 +163,11 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
             status = text("repair.status." + blocker.name().toLowerCase(Locale.ROOT));
         }
         c.set("#RepairStatus.Text", status);
-        double progress = repaired ? 1.0 : r.workTotal <= 0 ? 0.0 : Math.clamp((double) r.spent / r.workTotal, 0.0, 1.0);
-        c.set("#RepairProgress.Value", (float) (working || repaired ? progress : 0.0));
+        double progress = !busy ? 1.0 : r.workTotal <= 0 ? 0.0 : Math.clamp((double) r.spent / r.workTotal, 0.0, 1.0);
+        c.set("#RepairProgress.Value", (float) (working || !busy ? progress : 0.0));
 
         c.clear(MATERIAL_ROWS);
-        List<MaterialRequirement> lines = repaired || plot == null ? List.of() : OutpostRepairService.requirements(world, outpost);
+        List<MaterialRequirement> lines = !busy ? List.of() : OutpostRepairService.requirements(world, town, outpost);
         int missingLines = 0;
         for (int i = 0; i < lines.size(); i++) {
             MaterialRequirement line = lines.get(i);
@@ -179,21 +186,21 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
             c.set(row + " #MaterialCount.Text", Message.raw(have + " / " + line.getCount()));
             c.set(row + " #MaterialCount.Style.TextColor", ok ? "#d8ccb8" : "#c98a84");
         }
-        c.set("#MaterialsHeading.Text", repaired ? text("materials.none")
+        c.set("#MaterialsHeading.Text", !busy ? text("materials.none")
             : lines.isEmpty() ? text("materials.counting")
             : text("materials.heading").param("missing", Integer.toString(missingLines)).param("lines", Integer.toString(lines.size())));
 
         List<OutpostRepair.Worker> crew = OutpostRepairService.workers(plugin, town, outpost);
         int cap = OutpostRepair.crewCap(outpost.stage());
-        c.set("#CrewLine.Text", repaired ? text("crew.line.done")
+        c.set("#CrewLine.Text", !busy ? text("crew.line.done")
             : crew.isEmpty() ? text("crew.line.none").param("cap", Integer.toString(cap))
             : text("crew.line").param("count", Integer.toString(crew.size())).param("cap", Integer.toString(cap))
                 .param("rate", String.format(Locale.ROOT, "%.2f", OutpostRepair.crewRate(crew))));
         c.set("#DepositButton.Text", text("button.deposit"));
         c.set("#CrewButton.Text", text("button.crew"));
-        boolean canDeposit = !repaired && plot != null && OutpostRepairService.bagHasWanted(world, store, ref, town, outpost);
+        boolean canDeposit = busy && OutpostRepairService.bagHasWanted(world, store, ref, town, outpost);
         c.set("#DepositButton.Disabled", !canDeposit);
-        c.set("#CrewButton.Disabled", repaired || plot == null);
+        c.set("#CrewButton.Disabled", !busy);
         e.addEventBinding(CustomUIEventBindingType.Activating, "#DepositButton", new EventData().append("Action", "Deposit"), false);
         e.addEventBinding(CustomUIEventBindingType.Activating, "#CrewButton", new EventData().append("Action", "Crew"), false);
 
@@ -247,7 +254,7 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
                 refresh(ref, store);
             }
             case "Crew" -> {
-                if (outpost.isRepaired()) {
+                if (OutpostRepairService.jobOf(town, outpost) == null) {
                     refresh(ref, store);
                     return;
                 }

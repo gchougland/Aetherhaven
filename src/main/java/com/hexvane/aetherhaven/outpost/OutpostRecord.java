@@ -211,6 +211,139 @@ public final class OutpostRecord {
         return !STAGE_RUIN.equals(stage());
     }
 
+    /** The two stages an upgrade reaches (design 13.1); the stage ids of the plan, upper case. */
+    public static final String STAGE_HOLD = "HOLD";
+    public static final String STAGE_STRONGHOLD = "STRONGHOLD";
+
+    /**
+     * Crew work after the repair, in the order it was asked for (design 13): a stage upgrade, or a building placed
+     * inside the ring. Null on outposts that never had any. Each is a crew only plot of the town, worked exactly as the
+     * repair is: a bill at the standard or the plot's sign, the posted crew, progress that accrues and catches up.
+     */
+    @SerializedName("works")
+    private List<Work> works;
+
+    /**
+     * The ring a running upgrade will widen to when it is finished, held so no town's land grows into it meanwhile;
+     * or a widening that was blocked at the finish and waits for the land to clear. Null otherwise.
+     */
+    @SerializedName("pendingRadius")
+    private Integer pendingRadius;
+
+    /** One piece of crew work after the repair. Changed only on the world thread; save the town afterwards. */
+    public static final class Work {
+        public static final String UPGRADE = "UPGRADE";
+        public static final String BUILDING = "BUILDING";
+
+        @SerializedName("kind")
+        public String kind;
+        @SerializedName("plotId")
+        public String plotId;
+        /** For an upgrade: the stage id it builds (the plan's stage id, as written there). */
+        @SerializedName("toStage")
+        public String toStage;
+        /** Gold paid when it was started (an upgrade's price); refunded whole if it is given up unbuilt. */
+        @SerializedName("goldPaid")
+        public Integer goldPaid;
+        @SerializedName("startedBy")
+        public String startedBy;
+        /** Bill, deposits used, earned and spent blocks: the same record a repair keeps. */
+        @SerializedName("progress")
+        public Repair progress;
+
+        public Work() {}
+
+        public Work(@Nonnull String kind, @Nonnull UUID plotId, @Nullable String toStage) {
+            this.kind = kind;
+            this.plotId = plotId.toString();
+            this.toStage = toStage;
+        }
+
+        @Nonnull
+        public Repair progress() {
+            if (progress == null) {
+                progress = new Repair();
+            }
+            return progress;
+        }
+
+        public boolean isUpgrade() {
+            return UPGRADE.equals(kind);
+        }
+
+        @Nullable
+        public UUID plotUuid() {
+            try {
+                return plotId == null ? null : UUID.fromString(plotId);
+            } catch (IllegalArgumentException e) {
+                return null;
+            }
+        }
+    }
+
+    /** The crew work list, live; empty when there is none. Change it only on the world thread. */
+    @Nonnull
+    public List<Work> works() {
+        if (works == null) {
+            works = new ArrayList<>();
+        }
+        return works;
+    }
+
+    /** The crew work list as it stands, or an empty list; never creates the field. */
+    @Nonnull
+    public List<Work> worksView() {
+        return works == null ? List.of() : works;
+    }
+
+    /** The running upgrade, or null. */
+    @Nullable
+    public Work upgradeWork() {
+        for (Work w : worksView()) {
+            if (w.isUpgrade()) {
+                return w;
+            }
+        }
+        return null;
+    }
+
+    public void removeWork(@Nonnull Work work) {
+        if (works != null) {
+            works.remove(work);
+            if (works.isEmpty()) {
+                works = null;
+            }
+        }
+    }
+
+    @Nullable
+    public Integer pendingRadius() {
+        return pendingRadius;
+    }
+
+    public void setPendingRadius(@Nullable Integer radius) {
+        this.pendingRadius = radius == null || radius <= this.radius ? null : radius;
+    }
+
+    /** The ring held for this outpost: its own, or the wider one a running upgrade will take when it is finished. */
+    public int reservedRadius() {
+        return pendingRadius == null ? radius : Math.max(radius, pendingRadius);
+    }
+
+    /** True when any column of the chunk lies inside the ring held for this outpost (its own or the pending one). */
+    public boolean reservesChunk(int chunkX, int chunkZ) {
+        return OutpostTerritory.ringTouchesChunk(centreX, centreZ, reservedRadius(), chunkX, chunkZ);
+    }
+
+    /** Widens (or sets) the ring. Only an upgrade's finish calls this (design 13.1: the ring widens when built). */
+    public void setRadius(int radius) {
+        this.radius = Math.max(1, radius);
+        this.maxRadius = Math.max(this.maxRadius, this.radius);
+        if (pendingRadius != null && pendingRadius <= this.radius) {
+            pendingRadius = null;
+        }
+    }
+
     /** For Gson. */
     public OutpostRecord() {}
 

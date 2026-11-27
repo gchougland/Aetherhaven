@@ -247,6 +247,12 @@ public final class PlotCraftingCatalog {
         if (!def.consumesPlotToken()) {
             return false;
         }
+        // The outpost house stands only inside an outpost's ring: with Landmarks off it could never be placed.
+        // (Asked only on a running server: the switch is read from the server's config.)
+        if (def.getBuildingTags().contains("outpost_house") && com.hexvane.aetherhaven.AetherhavenPlugin.get() != null
+            && !com.hexvane.aetherhaven.landmark.LandmarksFeature.enabled()) {
+            return false;
+        }
         String prefab = def.getPrefabPath();
         return prefab != null && !prefab.isBlank();
     }

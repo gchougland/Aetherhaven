@@ -165,7 +165,7 @@ public final class TownDissolutionService {
         @Nullable Ref<EntityStore> actingPlayer,
         boolean rebuildInPlace
     ) {
-        if (p.getOutpostId() != null) {
+        if (p.isOutpostFort()) {
             // An outpost's repair plot has no sign (its cell holds the raised standard) and stands on a ruin that
             // was there before the town: nothing of it is broken or cleared, whoever asks.
             AssemblyWorldRegistry.remove(world, p.getPlotId());

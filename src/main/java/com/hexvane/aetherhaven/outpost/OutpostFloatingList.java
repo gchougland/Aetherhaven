@@ -90,21 +90,23 @@ public final class OutpostFloatingList {
         @Nonnull OutpostRecord outpost, @Nonnull PlotInstance plot
     ) {
         List<String> out = new ArrayList<>();
-        OutpostRecord.Repair r = outpost.repair();
+        OutpostRepairService.Job job = OutpostRepairService.jobOf(town, outpost);
+        OutpostRecord.Repair r = job == null ? outpost.repair() : job.progress();
+        String what = job == null || job.isRepair() ? "Repair" : job.isUpgrade() ? "Upgrade" : "Building";
         if (plot.getState() == PlotInstanceState.ASSEMBLING) {
             int percent = r.workTotal <= 0 ? 100 : (int) Math.floor(100.0 * Math.min(r.spent, r.workTotal) / r.workTotal);
-            out.add(String.format(Locale.ROOT, "Repair under way: %d%%  (%d of %d blocks)", percent, r.spent, r.workTotal));
+            out.add(String.format(Locale.ROOT, "%s under way: %d%%  (%d of %d blocks)", what, percent, r.spent, r.workTotal));
             return out;
         }
         OutpostRepairService.Blocker blocker = OutpostRepairService.blocker(world, plugin, town, outpost);
         out.add(switch (blocker == null ? OutpostRepairService.Blocker.CREW : blocker) {
             case NO_PLANS -> "This outpost cannot be repaired yet";
-            case NOT_LOADED -> "Repair: counting what is needed";
-            case KEYSTONE -> "Repair: bring a Ruin Keystone";
-            case MATERIALS -> "Repair: bring these materials";
-            case CREW -> "Repair: assign a crew at the standard";
+            case NOT_LOADED -> what + ": counting what is needed";
+            case KEYSTONE -> what + ": bring a Ruin Keystone";
+            case MATERIALS -> what + ": bring these materials";
+            case CREW -> what + ": assign a crew at the standard";
         });
-        List<MaterialRequirement> lines = OutpostRepairService.requirements(world, outpost);
+        List<MaterialRequirement> lines = OutpostRepairService.requirements(world, town, outpost);
         int shown = 0;
         int hidden = 0;
         for (MaterialRequirement line : lines) {

@@ -1,0 +1,159 @@
+{
+  "id": "outpost_quartzite_001_hold",
+  "displayName": "Outpost Hold",
+  "description": "Outpost Hall grown into a hold: an outer bailey walled in the same curtain, with a bunkhouse of four more beds and a lean-to storehouse.",
+  "prefabPath": "Aetherhaven/Outposts/Quartzite_Outpost_001_Hold.prefab.json",
+  "plotAnchorOffset": [
+    -8,
+    0,
+    -1
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 8,
+  "boundsLocal": {
+    "min": [
+      -37,
+      -6,
+      -18
+    ],
+    "max": [
+      15,
+      13,
+      10
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 400
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 150
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 16
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 40
+    }
+  ],
+  "pois": [
+    {
+      "localX": -2,
+      "localY": 1,
+      "localZ": -8,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 0,
+      "localY": 1,
+      "localZ": -8,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": -8,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 5,
+      "localY": 1,
+      "localZ": -8,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -20,
+      "localY": 1,
+      "localZ": -7,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -26,
+      "localY": 1,
+      "localZ": -6,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -20,
+      "localY": 1,
+      "localZ": -5,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -26,
+      "localY": 1,
+      "localZ": -4,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 0,
+      "localY": 1,
+      "localZ": -5,
+      "blockTypeId": "Editor_Empty",
+      "interactionKind": "NONE",
+      "tags": [
+        "EAT"
+      ],
+      "capacity": 2
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_quartzite_001_hold.displayName",
+  "styleId": "outpost",
+  "tags": [
+    "outpost"
+  ],
+  "notPlaceable": true
+}

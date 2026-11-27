@@ -142,14 +142,53 @@ public final class OutpostRepairService {
 
     private static final ConcurrentHashMap<String, Runtime> RUNTIME = new ConcurrentHashMap<>();
 
+    /** The memory of one job (the repair, an upgrade, a building in the ring) of one outpost. */
     @Nonnull
-    static Runtime runtime(@Nonnull OutpostRecord outpost) {
-        return RUNTIME.computeIfAbsent(outpost.id(), k -> new Runtime());
+    static Runtime runtime(@Nonnull OutpostRecord outpost, @Nonnull PlotInstance plot) {
+        return RUNTIME.computeIfAbsent(outpost.id() + "/" + plot.getPlotId(), k -> new Runtime());
     }
 
     static void forget(@Nonnull OutpostRecord outpost) {
-        RUNTIME.remove(outpost.id());
+        RUNTIME.keySet().removeIf(k -> k.startsWith(outpost.id() + "/"));
         OutpostFloatingList.remove(outpost.id());
+    }
+
+    // ------------------------------------------------------------------------------------------------------------
+    // The job: what the crew is building now
+
+    /**
+     * What the outpost's crew works on now: the repair until it is finished, then the first of the outpost's
+     * {@link OutpostRecord#works() works} (an upgrade or a building in the ring) whose plot still exists.
+     *
+     * @param plot the crew only plot being built
+     * @param progress its bill and progress: the outpost's repair record, or the work's own
+     * @param work null for the repair
+     */
+    public record Job(@Nonnull PlotInstance plot, @Nonnull OutpostRecord.Repair progress, @Nullable OutpostRecord.Work work) {
+        public boolean isRepair() {
+            return work == null;
+        }
+
+        public boolean isUpgrade() {
+            return work != null && work.isUpgrade();
+        }
+    }
+
+    /** The crew's job now, or null when there is nothing to build. */
+    @Nullable
+    public static Job jobOf(@Nonnull TownRecord town, @Nonnull OutpostRecord outpost) {
+        if (!outpost.isRepaired()) {
+            PlotInstance plot = plotOf(town, outpost);
+            return plot == null ? null : new Job(plot, outpost.repair(), null);
+        }
+        for (OutpostRecord.Work w : outpost.worksView()) {
+            UUID id = w.plotUuid();
+            PlotInstance plot = id == null ? null : town.findPlotById(id);
+            if (plot != null) {
+                return new Job(plot, w.progress(), w);
+            }
+        }
+        return null;
     }
 
     // ------------------------------------------------------------------------------------------------------------
@@ -436,17 +475,24 @@ public final class OutpostRepairService {
     static boolean staleUnstartedBill(
         @Nonnull OutpostRecord.Repair r, @Nonnull PlotInstance plot, @Nonnull OutpostPlan plan
     ) {
-        if (plan.materials().isEmpty() || !OutpostRecord.Repair.WAITING.equals(r.phase()) || r.spent > 0 || r.earned > 0) {
+        return staleUnstartedBill(r, plot, plan.materials(), plan.keystone());
+    }
+
+    static boolean staleUnstartedBill(
+        @Nonnull OutpostRecord.Repair r, @Nonnull PlotInstance plot, @Nonnull List<OutpostPlan.Material> materials,
+        @Nullable String keystone
+    ) {
+        if (materials.isEmpty() || !OutpostRecord.Repair.WAITING.equals(r.phase()) || r.spent > 0 || r.earned > 0) {
             return false;
         }
         for (MaterialRequirement d : plot.getDepositedMaterials()) {
             // The keystone is not part of the bill; anything else handed in keeps the bill it was handed in against.
-            if (d.getCount() > 0 && (plan.keystone() == null || !plan.keystone().equals(d.getItemId()))) {
+            if (d.getCount() > 0 && (keystone == null || !keystone.equals(d.getItemId()))) {
                 return false;
             }
         }
         java.util.HashMap<String, Integer> wanted = new java.util.HashMap<>();
-        for (OutpostPlan.Material m : plan.materials()) {
+        for (OutpostPlan.Material m : materials) {
             wanted.merge(m.item().trim(), m.count(), Integer::sum);
         }
         for (MaterialRequirement line : r.bill) {
@@ -468,10 +514,49 @@ public final class OutpostRepairService {
     public static boolean ensureBill(
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
-        OutpostRecord.Repair r = outpost.repair();
-        PlotInstance plot = plotOf(town, outpost);
+        Job job = jobOf(town, outpost);
+        return job != null && ensureBill(world, plugin, town, outpost, job);
+    }
+
+    /**
+     * The materials a job's bill is taken from instead of counting blocks: the plan's own list for the repair, the
+     * stage's list for an upgrade, the building's own materials for a building in the ring (as at a town sign).
+     */
+    @Nonnull
+    static List<OutpostPlan.Material> fixedBill(
+        @Nonnull AetherhavenPlugin plugin, @Nullable OutpostPlan plan, @Nonnull Job job
+    ) {
+        if (job.isRepair()) {
+            return plan == null ? List.of() : plan.materials();
+        }
+        if (job.isUpgrade()) {
+            OutpostPlan.Stage stage = plan == null ? null : plan.stage(job.work().toStage);
+            return stage == null ? List.of() : stage.materials();
+        }
+        ConstructionDefinition def = plugin.getConstructionCatalog().get(job.plot().getConstructionId());
+        List<OutpostPlan.Material> out = new ArrayList<>();
+        if (def != null) {
+            for (MaterialRequirement m : def.getMaterials()) {
+                String item = m.getResourceTypeId() != null && !m.getResourceTypeId().isBlank()
+                    ? RESOURCE + m.getResourceTypeId().trim() : m.getItemId();
+                if (item != null && m.getCount() > 0) {
+                    out.add(new OutpostPlan.Material(item, m.getCount()));
+                }
+            }
+        }
+        return out;
+    }
+
+    static boolean ensureBill(
+        @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost,
+        @Nonnull Job job
+    ) {
+        OutpostRecord.Repair r = job.progress();
+        PlotInstance plot = job.plot();
         OutpostPlan plan = planOf(world, outpost);
-        if (r.bill != null && plot != null && plan != null && staleUnstartedBill(r, plot, plan)) {
+        List<OutpostPlan.Material> fixed = fixedBill(plugin, plan, job);
+        String keystone = job.isRepair() && plan != null ? plan.keystone() : null;
+        if (r.bill != null && staleUnstartedBill(r, plot, fixed, keystone)) {
             // The outpost's bill changed since this one was worked out, and nothing was handed in or built yet.
             r.bill = null;
             r.billFromPlan = null;
@@ -479,7 +564,7 @@ public final class OutpostRepairService {
         if (r.bill != null) {
             return true;
         }
-        if (plot == null || plan == null) {
+        if (plan == null && job.isRepair()) {
             return false;
         }
         Scan scan = scan(world, plugin, outpost, plot);
@@ -487,11 +572,12 @@ public final class OutpostRepairService {
             return false;
         }
         ArrayList<MaterialRequirement> bill = new ArrayList<>();
-        if (!plan.materials().isEmpty()) {
+        if (!fixed.isEmpty()) {
             // The plan's bill is for a whole, untouched ruin. A ruin that is already part repaired (the standard was
-            // lowered and raised again) is charged only the share still to do, as a counted bill is.
-            int whole = wholeWork(world, plugin, outpost, plot);
-            for (OutpostPlan.Material m : plan.materials()) {
+            // lowered and raised again) is charged only the share still to do, as a counted bill is. An upgrade or a
+            // building in the ring is charged its whole list.
+            int whole = job.isRepair() ? wholeWork(world, plugin, outpost, plot) : 0;
+            for (OutpostPlan.Material m : fixed) {
                 int count = OutpostRepair.shareOfBill(m.count(), scan.work(), whole);
                 if (count <= 0) {
                     continue;
@@ -513,11 +599,11 @@ public final class OutpostRepairService {
             }
         }
         r.bill = bill;
-        r.billFromPlan = plan.materials().isEmpty() ? null : Boolean.TRUE;
+        r.billFromPlan = fixed.isEmpty() ? null : Boolean.TRUE;
         r.workTotal = scan.work();
         AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin).updateTown(town);
-        LOG.atInfo().log("Repair bill for %s: %d lines, %d to clear, %d to place (%s)", outpost, bill.size(),
-            scan.clears(), scan.places(), plan.materials().isEmpty() ? "from the ruin as it stands" : "from the plan");
+        LOG.atInfo().log("%s bill for %s (plot %s): %d lines, %d to clear, %d to place (%s)", jobName(job), outpost,
+            plot.getPlotId(), bill.size(), scan.clears(), scan.places(), fixed.isEmpty() ? "counted from the world" : "fixed list");
         return true;
     }
 
@@ -571,19 +657,34 @@ public final class OutpostRepairService {
         return plan == null || plan.keystone() == null || plan.keystone().isBlank() ? null : plan.keystone();
     }
 
-    /** Everything the repair needs brought: the keystone first when the plan names one, then the bill. */
+    /**
+     * Everything the crew's job needs brought: for the repair the keystone first when the plan names one, then the
+     * bill; for an upgrade or a building, its bill. Empty when there is no job.
+     */
     @Nonnull
-    public static List<MaterialRequirement> requirements(@Nonnull World world, @Nonnull OutpostRecord outpost) {
+    public static List<MaterialRequirement> requirements(@Nonnull World world, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost) {
+        Job job = jobOf(town, outpost);
+        return job == null ? List.of() : requirements(world, outpost, job);
+    }
+
+    @Nonnull
+    static List<MaterialRequirement> requirements(@Nonnull World world, @Nonnull OutpostRecord outpost, @Nonnull Job job) {
         List<MaterialRequirement> out = new ArrayList<>();
-        String keystone = keystoneOf(world, outpost);
+        String keystone = job.isRepair() ? keystoneOf(world, outpost) : null;
         if (keystone != null) {
             out.add(MaterialRequirement.ofItem(keystone, 1));
         }
-        OutpostRecord.Repair r = outpost.repairOrNull();
-        if (r != null && r.bill != null) {
+        OutpostRecord.Repair r = job.progress();
+        if (r.bill != null) {
             out.addAll(r.bill);
         }
         return out;
+    }
+
+    /** "Repair", "Upgrade" or "Building", for logs. */
+    @Nonnull
+    static String jobName(@Nonnull Job job) {
+        return job.isRepair() ? "Repair" : job.isUpgrade() ? "Upgrade" : "Building";
     }
 
     // ------------------------------------------------------------------------------------------------------------
@@ -604,17 +705,20 @@ public final class OutpostRepairService {
     public static Blocker blocker(
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
-        PlotInstance plot = plotOf(town, outpost);
-        OutpostPlan plan = planOf(world, outpost);
-        ConstructionDefinition def = definitionOf(plugin, plan);
-        if (plot == null || def == null || PrefabResolveUtil.resolvePrefabBuffer(def.getPrefabPath()) == null) {
+        Job job = jobOf(town, outpost);
+        if (job == null) {
             return Blocker.NO_PLANS;
         }
-        OutpostRecord.Repair r = outpost.repair();
+        PlotInstance plot = job.plot();
+        ConstructionDefinition def = plugin.getConstructionCatalog().get(plot.getConstructionId());
+        if (def == null || PrefabResolveUtil.resolvePrefabBuffer(def.getPrefabPath()) == null) {
+            return Blocker.NO_PLANS;
+        }
+        OutpostRecord.Repair r = job.progress();
         if (r.bill == null) {
             return Blocker.NOT_LOADED;
         }
-        String keystone = keystoneOf(world, outpost);
+        String keystone = job.isRepair() ? keystoneOf(world, outpost) : null;
         if (keystone != null
             && PlotMaterialDepositService.depositedCount(plot, MaterialRequirement.ofItem(keystone, 1)) < 1) {
             return Blocker.KEYSTONE;
@@ -634,17 +738,18 @@ public final class OutpostRepairService {
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull Store<EntityStore> store,
         @Nonnull Ref<EntityStore> playerRef, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
-        PlotInstance plot = plotOf(town, outpost);
+        Job job = jobOf(town, outpost);
+        PlotInstance plot = job == null ? null : job.plot();
         if (plot == null || plot.getState() == PlotInstanceState.COMPLETE) {
             return 0;
         }
-        ensureBill(world, plugin, town, outpost);
+        ensureBill(world, plugin, town, outpost, job);
         CombinedItemContainer bag = InventoryComponent.getCombined(store, playerRef, InventoryComponent.HOTBAR_FIRST);
         if (bag == null) {
             return 0;
         }
         int taken = 0;
-        for (MaterialRequirement line : requirements(world, outpost)) {
+        for (MaterialRequirement line : requirements(world, outpost, job)) {
             taken += PlotMaterialDepositService.depositFromContainer(plot, line, bag);
         }
         if (taken > 0) {
@@ -662,12 +767,13 @@ public final class OutpostRepairService {
         @Nonnull World world, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> playerRef,
         @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
-        PlotInstance plot = plotOf(town, outpost);
+        Job job = jobOf(town, outpost);
+        PlotInstance plot = job == null ? null : job.plot();
         CombinedItemContainer bag = InventoryComponent.getCombined(store, playerRef, InventoryComponent.HOTBAR_FIRST);
         if (plot == null || bag == null || plot.getState() == PlotInstanceState.COMPLETE) {
             return false;
         }
-        for (MaterialRequirement line : requirements(world, outpost)) {
+        for (MaterialRequirement line : requirements(world, outpost, job)) {
             if (PlotMaterialDepositService.depositedCount(plot, line) < line.getCount()
                 && com.hexvane.aetherhaven.inventory.InventoryMaterials.count(bag, line) > 0) {
                 return true;
@@ -680,29 +786,34 @@ public final class OutpostRepairService {
     public static boolean tryStart(
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
-        PlotInstance plot = plotOf(town, outpost);
-        OutpostRecord.Repair r = outpost.repair();
-        if (plot == null || plot.getState() != PlotInstanceState.BLUEPRINTING
-            || blocker(world, plugin, town, outpost) != null) {
+        Job job = jobOf(town, outpost);
+        if (job == null) {
+            return false;
+        }
+        PlotInstance plot = job.plot();
+        OutpostRecord.Repair r = job.progress();
+        if (plot.getState() != PlotInstanceState.BLUEPRINTING || blocker(world, plugin, town, outpost) != null) {
             return false;
         }
         UUID owner = outpost.claimedBy() != null ? outpost.claimedBy() : town.getOwnerUuid();
         if (owner == null) {
             return false;
         }
-        PlotAssemblyJob job = PlotAssemblyService.startCrewOnlyAssembly(world, plugin, town, plot, owner);
-        if (job == null) {
-            LOG.atWarning().log("Repair of %s could not start: the assembly job was refused", outpost);
+        PlotAssemblyJob assembly = PlotAssemblyService.startCrewOnlyAssembly(world, plugin, town, plot, owner);
+        if (assembly == null) {
+            LOG.atWarning().log("%s of %s could not start: the assembly job was refused", jobName(job), outpost);
             return false;
         }
         r.phase = OutpostRecord.Repair.WORKING;
-        Runtime rt = runtime(outpost);
+        Runtime rt = runtime(outpost, plot);
         rt.clears = null;
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         tm.updateTown(town);
         TownSaveCoordinator.requestImmediateSave(tm);
-        tellMembers(world, town, OutpostClaimService.text("repair.started").param("name", outpostName(world, outpost)));
-        LOG.atInfo().log("Repair of %s started: %d blocks of work, crew %s", outpost, r.workTotal, crewKeys(town, outpost));
+        tellMembers(world, town, OutpostClaimService.text(job.isRepair() ? "repair.started" : job.isUpgrade() ? "upgrade.started" : "building.started")
+            .param("name", outpostName(world, outpost)));
+        LOG.atInfo().log("%s of %s started (plot %s): %d blocks of work, crew %s", jobName(job), outpost, plot.getPlotId(),
+            r.workTotal, crewKeys(town, outpost));
         return true;
     }
 
@@ -812,7 +923,8 @@ public final class OutpostRepairService {
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town,
         @Nonnull OutpostRecord outpost, @Nonnull String characterId, boolean on
     ) {
-        if (outpost.isRepaired()) {
+        if (on && jobOf(town, outpost) == null) {
+            // Nothing to build: the repair is done and no upgrade or building in the ring is waiting.
             return new CrewChange(false, OutpostClaimService.text("repair.crew.already_repaired"));
         }
         Candidate who = null;
@@ -839,8 +951,10 @@ public final class OutpostRepairService {
             LOG.atWarning().log("Crew change refused for %s at %s: %s", key, outpost, result);
             return new CrewChange(false, OutpostClaimService.text("repair.crew.unknown"));
         }
-        Runtime rt = runtime(outpost);
-        rt.stands.remove(key);
+        Job now = jobOf(town, outpost);
+        if (now != null) {
+            runtime(outpost, now.plot()).stands.remove(key);
+        }
         if (on) {
             tryStart(world, plugin, town, outpost);
         }
@@ -901,27 +1015,39 @@ public final class OutpostRepairService {
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull Store<EntityStore> store,
         @Nonnull TownManager tm, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
-        PlotInstance plot = plotOf(town, outpost);
+        PlotInstance fort = plotOf(town, outpost);
         int[] at = outpost.standardPos();
-        if (plot == null || at == null) {
+        if (fort == null || at == null) {
             return;
         }
-        Runtime rt = runtime(outpost);
-        OutpostRecord.Repair r = outpost.repair();
+        if (outpost.isRepaired() && fort.getState() == PlotInstanceState.COMPLETE
+            && ChunkSectionBlockUtil.isChunkInMemory(world, at[0], at[2]) && PlotFootprintChunkUtil.isPlotFullyLoaded(world, fort)) {
+            flushOwed(world, tm, town, outpost, fort, outpost.repairOrNull());
+        }
+        OutpostUpgradeService.tickOutpost(world, plugin, tm, town, outpost);
+        Job current = jobOf(town, outpost);
+        if (current == null) {
+            OutpostFloatingList.remove(outpost.id());
+            return;
+        }
+        PlotInstance plot = current.plot();
+        Runtime rt = runtime(outpost, plot);
+        OutpostRecord.Repair r = current.progress();
         boolean loaded = ChunkSectionBlockUtil.isChunkInMemory(world, at[0], at[2])
             && PlotFootprintChunkUtil.isPlotFullyLoaded(world, plot);
         if (plot.getState() == PlotInstanceState.COMPLETE) {
-            if (!outpost.isRepaired()) {
-                onRepaired(world, plugin, store, tm, town, outpost, plot);
-            }
-            if (loaded) {
-                flushOwed(world, tm, town, outpost, plot);
+            if (current.isRepair()) {
+                if (!outpost.isRepaired()) {
+                    onRepaired(world, plugin, store, tm, town, outpost, plot);
+                }
+            } else {
+                onWorkDone(world, plugin, store, tm, town, outpost, current);
             }
             OutpostFloatingList.remove(outpost.id());
             return;
         }
         if (loaded && r.bill == null) {
-            ensureBill(world, plugin, town, outpost);
+            ensureBill(world, plugin, town, outpost, current);
         }
         OutpostFloatingList.update(world, plugin, store, town, outpost, plot, loaded);
         if (plot.getState() == PlotInstanceState.BLUEPRINTING) {
@@ -977,14 +1103,14 @@ public final class OutpostRepairService {
                     }
                 }
                 int owed = OutpostRepair.owed(r.earned, r.spent);
-                RepairStepper stepper = new RepairStepper(world, plugin, store, town, outpost, plot, job, rt, r);
+                RepairStepper stepper = new RepairStepper(world, plugin, store, town, outpost, plot, job, rt, r, current.isRepair());
                 int did = OutpostRepair.runPass(owed, stepper, arriving ? FREE_STEPS_CATCH_UP : FREE_STEPS);
                 r.spent += did;
                 stepper.drainFree(arriving ? FREE_STEPS_CATCH_UP : FREE_STEPS);
-                storeSalvage(world, town, outpost, plot, rt);
+                storeSalvage(world, town, outpost, plot, rt, r);
                 if (arriving) {
                     rt.lastCatchUp = "catch up pass placed " + did + " of " + owed + " earned blocks";
-                    LOG.atInfo().log("Repair of %s: %s (earned %.2f, spent %d of %d)", outpost, rt.lastCatchUp,
+                    LOG.atInfo().log("%s of %s: %s (earned %.2f, spent %d of %d)", jobName(current), outpost, rt.lastCatchUp,
                         r.earned, r.spent, r.workTotal);
                 }
                 if (OutpostRepair.isWorkHour(hour)) {
@@ -1017,13 +1143,17 @@ public final class OutpostRepairService {
         private final Runtime rt;
         private final OutpostRecord.Repair r;
         private final Set<Long> keep;
+        /** The repair reads the ruin's own blocks to tell them from a player's; later work has no ruin. */
+        private final boolean repair;
         private final com.hypixel.hytale.assetstore.map.BlockTypeAssetMap<String, BlockType> blockTypes = BlockType.getAssetMap();
         /** Pieces somebody is standing in right now: passed over for this pass, tried again in the next. */
         private final it.unimi.dsi.fastutil.ints.IntOpenHashSet waiting = new it.unimi.dsi.fastutil.ints.IntOpenHashSet();
         private SiteBodies.Body blocker;
 
         RepairStepper(World world, AetherhavenPlugin plugin, Store<EntityStore> store, TownRecord town,
-                      OutpostRecord outpost, PlotInstance plot, PlotAssemblyJob job, Runtime rt, OutpostRecord.Repair r) {
+                      OutpostRecord outpost, PlotInstance plot, PlotAssemblyJob job, Runtime rt, OutpostRecord.Repair r,
+                      boolean repair) {
+            this.repair = repair;
             this.world = world;
             this.plugin = plugin;
             this.store = store;
@@ -1078,6 +1208,11 @@ public final class OutpostRepairService {
         private void readRuin() {
             rt.ruinRead = true;
             rt.ruinTypes = null;
+            if (!repair) {
+                // An upgrade or a ring building stands on a lived-in fort and its land: no block there is a ruin's.
+                // With no ruin known, plain rock and soil count as the ground's own and everything else is kept.
+                return;
+            }
             LandmarkRecord landmark = landmarkOf(world, outpost);
             LandmarkType type = landmark == null ? null : Landmarks.typeOf(landmark);
             if (type == null || type.prefabs().isEmpty()) {
@@ -1100,6 +1235,10 @@ public final class OutpostRepairService {
 
         private void noteSalvage(int x, int y, int z, @Nullable BlockType was) {
             String id = idOf(was);
+            if (OutpostBorderPosts.POST_BLOCK.equals(id)) {
+                // An old boundary post inside the grown fort: the town's own marker, not a player's block.
+                return;
+            }
             if (!OutpostRepair.salvages(id, AssemblyObstructionUtil.isSoftClearingSkippedBlock(was), rt.ruinTypes)) {
                 return;
             }
@@ -1108,6 +1247,41 @@ public final class OutpostRepairService {
                 if (item != null && Item.getAssetMap().getAsset(item) != null) {
                     rt.salvage.merge(item, line.getCount(), Integer::sum);
                 }
+            }
+        }
+
+        /**
+         * Whatever a container in this cell holds goes to the salvage crate before the crew clears or builds over it:
+         * a lived-in fort has chests a ruin never had, and their goods are never voided. The stockpile keeps its goods
+         * on the outpost's record and is left alone.
+         */
+        private void drainContainer(int x, int y, int z) {
+            BlockType here = ChunkSectionBlockUtil.blockType(world, x, y, z);
+            if (here == null || here == BlockType.EMPTY || OutpostResidentsService.isStockpile(here)) {
+                return;
+            }
+            com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.ChunkStore> ref =
+                ChunkSectionBlockUtil.blockEntityRefAt(world, x, y, z);
+            if (ref == null || !ref.isValid()) {
+                return;
+            }
+            ItemContainerBlock box = world.getChunkStore().getStore().getComponent(ref, ItemContainerBlock.getComponentType());
+            ItemContainer container = box == null ? null : box.getItemContainer();
+            if (container == null) {
+                return;
+            }
+            int moved = 0;
+            for (short i = 0; i < container.getCapacity(); i++) {
+                ItemStack stack = container.getItemStack(i);
+                if (!ItemStack.isEmpty(stack)) {
+                    rt.salvage.merge(stack.getItemId(), stack.getQuantity(), Integer::sum);
+                    moved += stack.getQuantity();
+                    container.setItemStackForSlot(i, ItemStack.EMPTY);
+                }
+            }
+            if (moved > 0) {
+                LOG.atInfo().log("Crew of %s emptied a %s at %d,%d,%d before building there: %d items to salvage", outpost,
+                    here.getId(), x, y, z, moved);
             }
         }
 
@@ -1171,6 +1345,7 @@ public final class OutpostRepairService {
                     return OutpostRepair.Step.STOP;
                 }
                 rt.blockedPasses = 0;
+                drainContainer(clear[0], clear[1], clear[2]);
                 ChunkSectionBlockUtil.setBlockEmpty(world, clear[0], clear[1], clear[2], ConstructionPasteOps.SET_BLOCK_SETTINGS_CLEAR);
                 rt.clears.poll();
                 noteSalvage(clear[0], clear[1], clear[2], was);
@@ -1211,6 +1386,9 @@ public final class OutpostRepairService {
                 return OutpostRepair.Step.STOP;
             }
             BlockType was = ChunkSectionBlockUtil.blockType(world, x, y, z);
+            if (!ConstructionPasteOps.isAssemblyPlacementNoOp(world, a, pb, blockTypes)) {
+                drainContainer(x, y, z);
+            }
             PlotAssemblyService.PlacementAdvanceOutcome outcome =
                 PlotAssemblyService.advanceCrewPlacementAtIndex(world, plugin, store, town, plot, job, pick, false);
             if (outcome.bodyInTheWay()) {
@@ -1269,7 +1447,7 @@ public final class OutpostRepairService {
         List<MaterialRequirement> over = new ArrayList<>();
         for (MaterialRequirement d : plot.getDepositedMaterials()) {
             int need = 0;
-            for (MaterialRequirement line : requirements(world, outpost)) {
+            for (MaterialRequirement line : requirements(world, outpost, new Job(plot, r, null))) {
                 if (d.getItemId() != null && d.getItemId().equals(line.getItemId())) {
                     need = line.getCount();
                 }
@@ -1306,9 +1484,63 @@ public final class OutpostRepairService {
                 player.sendMessage(OutpostClaimService.text("repair.done").param("name", name));
             }
         }
-        RUNTIME.remove(outpost.id());
+        RUNTIME.remove(outpost.id() + "/" + plot.getPlotId());
         PlotAssemblyService.setCompletionKeepCells(plot.getPlotId(), null);
         LOG.atInfo().log("Repair of %s finished: outpost of %s is now %s", outpost, town.getDisplayName(), outpost.stage());
+    }
+
+    /**
+     * An upgrade or a building in the ring is finished: deposits over the bill go back by the crate, the crew goes home
+     * when nothing else waits, and {@link OutpostUpgradeService#onWorkDone} does what the work was for (the stage, the
+     * fort plot swap, the wider ring). Runs from the tick, so a restart mid way still finishes it.
+     */
+    private static void onWorkDone(
+        @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull Store<EntityStore> store,
+        @Nonnull TownManager tm, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost, @Nonnull Job job
+    ) {
+        OutpostRecord.Work work = job.work();
+        PlotInstance plot = job.plot();
+        OutpostRecord.Repair r = job.progress();
+        r.phase = OutpostRecord.Repair.DONE;
+        r.earned = r.spent;
+        List<MaterialRequirement> over = new ArrayList<>();
+        for (MaterialRequirement d : plot.getDepositedMaterials()) {
+            int need = 0;
+            for (MaterialRequirement line : requirements(world, outpost, job)) {
+                if (d.getItemId() != null && d.getItemId().equals(line.getItemId())) {
+                    need = line.getCount();
+                }
+            }
+            if (d.getItemId() != null && d.getCount() > need) {
+                over.add(MaterialRequirement.ofItem(d.getItemId(), d.getCount() - need));
+            }
+        }
+        PlotMaterialDepositService.clearDeposits(plot);
+        // What is still owed to the town from this work moves to the outpost's own record, which outlives the work.
+        owe(outpost.repair(), over);
+        if (r.owedItems != null) {
+            r.owedItems.forEach((k, v) -> outpost.repair().owedItems = mergeOwed(outpost.repair().owedItems, k, v));
+            r.owedItems = null;
+        }
+        Runtime rt = RUNTIME.remove(outpost.id() + "/" + plot.getPlotId());
+        if (rt != null && !rt.salvage.isEmpty()) {
+            rt.salvage.forEach((k, v) -> outpost.repair().owedItems = mergeOwed(outpost.repair().owedItems, k, v));
+        }
+        PlotAssemblyService.setCompletionKeepCells(plot.getPlotId(), null);
+        outpost.removeWork(work);
+        OutpostUpgradeService.onWorkDone(world, plugin, store, tm, town, outpost, work, plot);
+        if (jobOf(town, outpost) == null) {
+            releaseCrew(world, plugin, town, outpost);
+        }
+        tm.updateTown(town);
+        TownSaveCoordinator.requestImmediateSave(tm);
+    }
+
+    @Nonnull
+    private static LinkedHashMap<String, Integer> mergeOwed(@Nullable LinkedHashMap<String, Integer> owed, @Nonnull String item, int count) {
+        LinkedHashMap<String, Integer> out = owed == null ? new LinkedHashMap<>() : owed;
+        out.merge(item, count, Integer::sum);
+        return out;
     }
 
     // ------------------------------------------------------------------------------------------------------------
@@ -1330,6 +1562,8 @@ public final class OutpostRepairService {
         PlotInstance plot = plotOf(town, outpost);
         OutpostRecord.Repair r = outpost.repairOrNull();
         Map<String, Integer> items = new LinkedHashMap<>();
+        // Upgrades and ring buildings not yet finished: every deposit not built in, and an upgrade's gold, go back.
+        items.putAll(OutpostUpgradeService.onAbandon(world, plugin, town, outpost));
         if (plot != null && plot.getState() != PlotInstanceState.COMPLETE) {
             List<MaterialRequirement> deposited = PlotMaterialDepositService.refundAll(plot);
             List<MaterialRequirement> back = r != null && Boolean.TRUE.equals(r.billFromPlan)
@@ -1437,9 +1671,8 @@ public final class OutpostRepairService {
 
     private static void storeSalvage(
         @Nonnull World world, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost, @Nonnull PlotInstance plot,
-        @Nonnull Runtime rt
+        @Nonnull Runtime rt, @Nonnull OutpostRecord.Repair r
     ) {
-        OutpostRecord.Repair r = outpost.repair();
         if (!rt.salvage.isEmpty()) {
             if (r.owedItems == null) {
                 r.owedItems = new LinkedHashMap<>();
@@ -1467,9 +1700,8 @@ public final class OutpostRepairService {
 
     private static void flushOwed(
         @Nonnull World world, @Nonnull TownManager tm, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost,
-        @Nonnull PlotInstance plot
+        @Nonnull PlotInstance plot, @Nullable OutpostRecord.Repair r
     ) {
-        OutpostRecord.Repair r = outpost.repairOrNull();
         int[] at = outpost.standardPos();
         if (r == null || r.owedItems == null || r.owedItems.isEmpty() || at == null) {
             return;
@@ -1736,18 +1968,20 @@ public final class OutpostRepairService {
     public static String describe(
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
-        PlotInstance plot = plotOf(town, outpost);
-        OutpostRecord.Repair r = outpost.repairOrNull();
+        Job job = jobOf(town, outpost);
+        PlotInstance plot = job == null ? plotOf(town, outpost) : job.plot();
+        OutpostRecord.Repair r = job == null ? outpost.repairOrNull() : job.progress();
         if (plot == null || r == null) {
             return "no repair plot";
         }
-        Runtime rt = runtime(outpost);
+        Runtime rt = runtime(outpost, plot);
         Scan scan = scan(world, plugin, outpost, plot);
         double rate = OutpostRepair.crewRate(workers(plugin, town, outpost));
         return String.format(Locale.ROOT,
-            "plot=%s state=%s phase=%s stage=%s earned=%.2f spent=%d workTotal=%d crew=%s rate=%.3f/s blocker=%s "
+            "job=%s plot=%s state=%s phase=%s stage=%s radius=%d pending=%s earned=%.2f spent=%d workTotal=%d crew=%s rate=%.3f/s blocker=%s "
                 + "remaining=%s placedIndices=%d deposited=%s used=%s owed=%s visible=%s %s",
-            plot.getPlotId(), plot.getState(), r.phase(), outpost.stage(), r.earned, r.spent, r.workTotal,
+            job == null ? "none" : jobName(job), plot.getPlotId(), plot.getState(), r.phase(), outpost.stage(), outpost.radius(),
+            outpost.pendingRadius(), r.earned, r.spent, r.workTotal,
             crewKeys(town, outpost), rate, plot.getState() == PlotInstanceState.COMPLETE ? "-" : blocker(world, plugin, town, outpost),
             scan == null ? "not loaded (" + loadedWhy(world, outpost, plot) + ")"
                 : (scan.clears() + " clear + " + scan.places() + " place" + (scan.whole() ? "" : " + " + scan.unread() + " unread")),

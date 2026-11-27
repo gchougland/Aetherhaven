@@ -108,15 +108,78 @@ public final class OutpostResidentsService {
     // ------------------------------------------------------------------------------------------------------------
     // The plan, the beds, the stockpile's place
 
-    /** The outpost's fixed bed count (design 12.1: set in the plan, not detected). */
+    /**
+     * The outpost's beds (design 12.1: set in the plan, not detected): the fort's beds at its stage (the stage's own
+     * count from a Hold on, the plan's before), and the beds of every finished house in its ring (design 13.2).
+     */
     public static int beds(@Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost) {
+        return fortBeds(world, plugin, town, outpost) + ringBeds(plugin, town, outpost);
+    }
+
+    /** The fort's own beds at the outpost's stage. */
+    public static int fortBeds(@Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost) {
         OutpostPlan plan = OutpostRepairService.planOf(world, outpost);
+        OutpostPlan.Stage stage = plan == null ? null : OutpostUpgrade.currentStage(plan, outpost.stage());
+        if (stage != null && stage.beds() > 0) {
+            return stage.beds();
+        }
         if (plan != null && plan.beds() > 0) {
             return plan.beds();
         }
         PlotInstance plot = OutpostRepairService.plotOf(town, outpost);
         var def = plot == null ? null : plugin.getConstructionCatalog().get(plot.getConstructionId());
         return def == null ? 0 : Math.max(0, def.getMaxHomeResidents());
+    }
+
+    /** Beds of the finished buildings in the outpost's ring (their definition's home residents). */
+    public static int ringBeds(@Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost) {
+        int n = 0;
+        for (Bed b : ringHouses(plugin, town, outpost)) {
+            n += b.count();
+        }
+        return n;
+    }
+
+    /** One finished plot of the outpost with beds, and how many: the fort first, then the ring's houses. */
+    public record Bed(@Nonnull PlotInstance plot, int count) {}
+
+    @Nonnull
+    static List<Bed> ringHouses(@Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost) {
+        List<Bed> out = new ArrayList<>();
+        for (PlotInstance p : town.getPlotInstances()) {
+            if (!p.isRingBuilding() || p.getState() != PlotInstanceState.COMPLETE || !outpost.id().equalsIgnoreCase(p.getOutpostId())) {
+                continue;
+            }
+            var def = plugin.getConstructionCatalog().get(p.getConstructionId());
+            int n = def == null ? 0 : Math.max(0, def.getMaxHomeResidents());
+            if (n > 0) {
+                out.add(new Bed(p, n));
+            }
+        }
+        return out;
+    }
+
+    /** Every finished plot of the outpost that holds beds, the fort first. Empty before the repair is done. */
+    @Nonnull
+    public static List<Bed> bedPlots(@Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost) {
+        List<Bed> out = new ArrayList<>();
+        PlotInstance fort = OutpostRepairService.plotOf(town, outpost);
+        if (fort != null && fort.getState() == PlotInstanceState.COMPLETE) {
+            out.add(new Bed(fort, fortBeds(world, plugin, town, outpost)));
+        }
+        out.addAll(ringHouses(plugin, town, outpost));
+        return out;
+    }
+
+    /** The beds of one of the outpost's plots (the fort's at its stage, a ring house's from its definition). */
+    static int bedsOn(@Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost,
+                      @Nonnull PlotInstance plot) {
+        for (Bed b : bedPlots(world, plugin, town, outpost)) {
+            if (b.plot().getPlotId().equals(plot.getPlotId())) {
+                return b.count();
+            }
+        }
+        return 0;
     }
 
     /** The specialties residents may choose from: the plan's list, or its one fixed product. */
@@ -361,7 +424,7 @@ public final class OutpostResidentsService {
                     why = Why.GIFT_FIRST;
                 } else if (plot != null) {
                     // The town's own rules for a newcomer taking a bed (town level, food), as for a town house.
-                    why = switch (HouseResidentAssignment.checkOutpost(town, plot.getPlotId(), 0, Math.max(1, beds), entity,
+                    why = switch (HouseResidentAssignment.checkOutpost(town, plot.getPlotId(), 0, Math.max(1, fortBeds(world, plugin, town, outpost)), entity,
                         plugin.getConstructionCatalog())) {
                         case TOWN_TOO_SMALL -> Why.TOWN_TOO_SMALL;
                         case SHORT_FOOD -> Why.SHORT_FOOD;
@@ -434,11 +497,13 @@ public final class OutpostResidentsService {
                 }
                 theirs.addAll(posting.getTombstones());
             }
-            for (int i = 0; i < beds; i++) {
-                UUID held = plot.getHomeResidentAt(i);
-                if (held != null && theirs.contains(held)) {
-                    HouseResidentAssignment.assignOutpostResident(town, plot.getPlotId(), i, beds, null, tm, world, store,
-                        plugin.getConstructionCatalog());
+            for (Bed bp : bedPlots(world, plugin, town, outpost)) {
+                for (int i = 0; i < bp.count(); i++) {
+                    UUID held = bp.plot().getHomeResidentAt(i);
+                    if (held != null && theirs.contains(held)) {
+                        HouseResidentAssignment.assignOutpostResident(town, bp.plot().getPlotId(), i, bp.count(), null, tm, world,
+                            store, plugin.getConstructionCatalog());
+                    }
                 }
             }
             PostingEngine.assign(world, plugin, town, key, PostingPlace.TOWN, PostingDuty.RESIDENT);
@@ -453,18 +518,26 @@ public final class OutpostResidentsService {
         }
         UUID entity = entityOf(world, town, who.characterId());
         int slot = -1;
-        for (int i = 0; i < beds && slot < 0; i++) {
-            UUID held = plot.getHomeResidentAt(i);
-            if (held == null || isStaleResident(town, outpost, held)) {
-                slot = i;
+        // The fort's beds first, then the houses in the ring (design 13.2: their beds feed the outpost's residents).
+        for (Bed bp : bedPlots(world, plugin, town, outpost)) {
+            for (int i = 0; i < bp.count() && slot < 0; i++) {
+                UUID held = bp.plot().getHomeResidentAt(i);
+                if (held == null || isStaleResident(town, outpost, held)) {
+                    slot = i;
+                    plot = bp.plot();
+                }
+            }
+            if (slot >= 0) {
+                break;
             }
         }
         if (entity == null || slot < 0) {
             return new Change(false, text("refuse.beds_full").param("name", who.name()).param("beds", Integer.toString(beds)));
         }
+        int plotBeds = bedsOn(world, plugin, town, outpost, plot);
         QuestDefinition houseQuest = houseQuestFor(plugin, town, entity);
         HouseResidentAssignment.Outcome outcome = HouseResidentAssignment.assignOutpostResident(
-            town, plot.getPlotId(), slot, beds, entity, tm, world, store, plugin.getConstructionCatalog());
+            town, plot.getPlotId(), slot, plotBeds, entity, tm, world, store, plugin.getConstructionCatalog());
         if (!outcome.changed()) {
             return new Change(false, text("refuse.outcome." + outcome.name().toLowerCase(Locale.ROOT)).param("name", who.name()));
         }
@@ -472,7 +545,7 @@ public final class OutpostResidentsService {
             PostingEngine.assign(world, plugin, town, key, PostingPlace.outpost(outpost.id()), PostingDuty.RESIDENT);
         if (result != PostingReconciler.AssignResult.OK && result != PostingReconciler.AssignResult.UNCHANGED) {
             // Never a bed without the posting: give the bed back.
-            HouseResidentAssignment.assignOutpostResident(town, plot.getPlotId(), slot, beds, null, tm, world, store,
+            HouseResidentAssignment.assignOutpostResident(town, plot.getPlotId(), slot, plotBeds, null, tm, world, store,
                 plugin.getConstructionCatalog());
             LOG.atWarning().log("Outpost %s: posting %s as a resident was refused (%s); bed %d given back", outpost, key, result, slot);
             return new Change(false, text("unknown"));
@@ -488,8 +561,8 @@ public final class OutpostResidentsService {
         outpost.production();
         tm.updateTown(town);
         TownSaveCoordinator.requestImmediateSave(tm);
-        LOG.atInfo().log("Outpost %s: %s is a resident in bed %d of %d (residents now %s)", outpost, key, slot + 1, beds,
-            residentKeys(town, outpost));
+        LOG.atInfo().log("Outpost %s: %s is a resident in bed %d of %d on plot %s (%d beds in all; residents now %s)", outpost,
+            key, slot + 1, plotBeds, plot.getPlotId(), beds, residentKeys(town, outpost));
         return new Change(true, text("joined").param("name", who.name()));
     }
 

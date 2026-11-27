@@ -118,8 +118,8 @@ class OutpostRepairTest {
             "!cached.isCrewOnly()", "plot.getState() != PlotInstanceState.ASSEMBLING || plot.isCrewOnly()"));
         expected.put("workplace/BuildingProjectAutoQueue.java", List.of("plot.isCrewOnly()"));
         expected.put("workplace/BuildingProjectsPage.java", List.of("plot.isCrewOnly()"));
-        expected.put("town/TownDissolutionService.java", List.of("if (p.getOutpostId() != null)"));
-        expected.put("ui/QuestJournalPage.java", List.of("plot.getOutpostId() != null"));
+        expected.put("town/TownDissolutionService.java", List.of("if (p.isOutpostFort())"));
+        expected.put("ui/QuestJournalPage.java", List.of("plot.isOutpostFort()"));
         for (Map.Entry<String, List<String>> e : expected.entrySet()) {
             String source = Files.readString(MAIN.resolve(e.getKey()), StandardCharsets.UTF_8).replace("\r\n", "\n");
             for (String needle : e.getValue()) {

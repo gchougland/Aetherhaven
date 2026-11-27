@@ -470,7 +470,8 @@ public final class ConstructionDefinition {
         if (maxHomeResidents <= 0) {
             return 1;
         }
-        return Math.min(8, maxHomeResidents);
+        // An outpost's fort sets its beds in creation (landmarks design 12.1); a Stronghold holds more than a house.
+        return getBuildingTags().contains("outpost") ? maxHomeResidents : Math.min(8, maxHomeResidents);
     }
 
     @Nullable

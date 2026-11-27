@@ -195,7 +195,8 @@ final class OutpostRepairCommand extends AbstractCommandCollection {
                     + OutpostRepairService.deposit(world, plugin, store, ref, town, outpost) + " items from "
                     + playerRef.getUsername() + "; " + OutpostRepairService.describe(world, plugin, town, outpost));
                 case "give" -> {
-                    PlotInstance plot = OutpostRepairService.plotOf(town, outpost);
+                    OutpostRepairService.Job giveJob = OutpostRepairService.jobOf(town, outpost);
+                    PlotInstance plot = giveJob == null ? null : giveJob.plot();
                     Player player = store.getComponent(ref, Player.getComponentType());
                     if (plot == null || player == null) {
                         say(ctx, "repair give: no repair plot.");
@@ -203,7 +204,7 @@ final class OutpostRepairCommand extends AbstractCommandCollection {
                     }
                     OutpostRepairService.ensureBill(world, plugin, town, outpost);
                     StringBuilder given = new StringBuilder();
-                    for (MaterialRequirement line : OutpostRepairService.requirements(world, outpost)) {
+                    for (MaterialRequirement line : OutpostRepairService.requirements(world, town, outpost)) {
                         int need = line.getCount() - PlotMaterialDepositService.depositedCount(plot, line);
                         if (need > 0 && line.getItemId() != null) {
                             player.giveItem(new ItemStack(line.getItemId(), need), ref, store);

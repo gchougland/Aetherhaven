@@ -6,7 +6,7 @@ import javax.annotation.Nullable;
 
 /**
  * What a landmark becomes when a town claims it (design 4.2), kept as data on its {@link LandmarkType} under
- * {@code "outpost"}. Nothing reads it yet: claiming, repair and stages come in later build stages.
+ * {@code "outpost"}. Claiming, repair and the upgrade stages read it.
  *
  * @param repairedPrefab the prefab the repair builds toward, or null while it is not made
  * @param constructionId the construction the repair plot uses, or null
@@ -39,6 +39,8 @@ public record OutpostPlan(
      * One upgrade stage. The first (the Camp) has no prefab, gold or materials of its own.
      *
      * @param radius the protected ring's radius in blocks
+     * @param constructionId the construction (building definition) the stage's crew builds, or null for the Camp
+     * @param beds beds once the stage is built, or 0 to keep the plan's own count
      */
     public record Stage(
         @Nonnull String id,
@@ -46,11 +48,35 @@ public record OutpostPlan(
         @Nullable String prefab,
         int gold,
         @Nonnull List<Material> materials,
-        @Nonnull List<String> plotKinds
+        @Nonnull List<String> plotKinds,
+        @Nullable String constructionId,
+        int beds
     ) {
         public Stage {
             materials = List.copyOf(materials);
             plotKinds = List.copyOf(plotKinds);
         }
+
+        /** A stage with no construction or beds of its own (as older type files write them). */
+        public Stage(
+            @Nonnull String id, int radius, @Nullable String prefab, int gold, @Nonnull List<Material> materials,
+            @Nonnull List<String> plotKinds
+        ) {
+            this(id, radius, prefab, gold, materials, plotKinds, null, 0);
+        }
+    }
+
+    /** The stage with this id (case ignored), or null. */
+    @Nullable
+    public Stage stage(@Nullable String stageId) {
+        if (stageId == null) {
+            return null;
+        }
+        for (Stage s : stages) {
+            if (s.id().equalsIgnoreCase(stageId)) {
+                return s;
+            }
+        }
+        return null;
     }
 }

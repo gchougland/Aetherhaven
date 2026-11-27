@@ -539,6 +539,32 @@ public final class OutpostClaimService {
         }
     }
 
+    /**
+     * Old boundary posts in chunks that are not loaded (an upgrade moved the ring while they were away): noted on the
+     * landmark and taken away when their chunk loads, only where a post still stands.
+     */
+    static void queuePostCleanup(@Nonnull World world, @Nonnull OutpostRecord outpost, @Nonnull List<int[]> cells) {
+        UUID landmarkId = outpost.landmarkId();
+        LandmarkRecord landmark = cells.isEmpty() || landmarkId == null || !LandmarksFeature.enabled() ? null : LandmarkRegistry.get(world, landmarkId);
+        if (landmark == null) {
+            if (!cells.isEmpty()) {
+                LOG.atWarning().log("%d old posts of %s in unloaded chunks have no landmark to be noted on", cells.size(), outpost);
+            }
+            return;
+        }
+        JsonArray waiting = new JsonArray();
+        for (int[] cell : cells) {
+            waiting.add(cleanupRow(cell[0], cell[1], cell[2], OutpostBorderPosts.POST_BLOCK, "", 0));
+        }
+        LandmarkRegistry.edit(world, landmark.id(), edit -> {
+            JsonObject data = edit.addonData(ADDON_NAMESPACE);
+            JsonArray all = data.has(CLEANUP) && data.get(CLEANUP).isJsonArray() ? data.getAsJsonArray(CLEANUP) : new JsonArray();
+            all.addAll(waiting);
+            data.add(CLEANUP, all);
+        });
+        ModScheduler.execute(LandmarkRegistry::saveAll);
+    }
+
     /** True when the landmark has cleanup waiting for a chunk to load. */
     static boolean hasCleanup(@Nonnull LandmarkRecord r) {
         JsonObject data = r.addonDataView().get(ADDON_NAMESPACE);

@@ -338,8 +338,12 @@ public final class LandmarkTypeCatalog {
             if (gold < 0) {
                 throw new BadRow("outpost stage " + stageId + " has gold below zero");
             }
+            int stageBeds = intOr(s, "beds", 0);
+            if (stageBeds < 0) {
+                throw new BadRow("outpost stage " + stageId + " has beds below zero");
+            }
             stages.add(new OutpostPlan.Stage(stageId, radius, optString(s, "prefab"), gold, materials(s),
-                stringList(s, "plotKinds")));
+                stringList(s, "plotKinds"), optString(s, "constructionId"), stageBeds));
         }
         return new OutpostPlan(id != null ? id : typeId, optString(o, "repairedPrefab"), optString(o, "constructionId"),
             beds, optString(o, "keystone"), materials(o), optString(o, "product"), stringList(o, "specialties"), stages);

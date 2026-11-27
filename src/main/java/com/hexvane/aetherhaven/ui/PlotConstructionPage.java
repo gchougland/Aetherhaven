@@ -2491,6 +2491,29 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
         }
         World world = store.getExternalData().getWorld();
         Vector3i physicalSignPos = blockWorldPos;
+        if (plotEarly.isCrewOnly() && plotEarly.isRingBuilding()) {
+            // A building inside an outpost's ring (design 13.2): the gold is paid here, the sign comes down and the
+            // outpost's posted crew builds it, as it built the outpost.
+            TownRecord ringTown = townEarly;
+            PlotInstance ringPlot = plotEarly;
+            UUID ringOwner = uc.getUuid();
+            boolean ringCreative = plotReqBypassCreative;
+            long ringGold = goldCost;
+            world.execute(() -> {
+                Ref<EntityStore> who = store.getExternalData().getRefFromUUID(ringOwner);
+                if (who == null || !who.isValid()) {
+                    return;
+                }
+                var outcome = com.hexvane.aetherhaven.outpost.OutpostUpgradeService.handOver(world, plugin, store, who, ringOwner,
+                    ringTown, ringPlot, def, physicalSignPos, ringGold, ringCreative);
+                PlayerRef pr = store.getComponent(who, PlayerRef.getComponentType());
+                if (pr != null) {
+                    pr.sendMessage(outcome.message());
+                }
+            });
+            close();
+            return;
+        }
         TownRecord townBuild = townEarly;
         PlotInstance buildPlot = plotEarly;
         Rotation yaw = yawEarly;
