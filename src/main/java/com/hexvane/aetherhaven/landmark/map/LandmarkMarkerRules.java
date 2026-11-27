@@ -50,6 +50,8 @@ public final class LandmarkMarkerRules {
         ABANDONED,
         /** The viewer's own outpost: its name. */
         OWN_OUTPOST,
+        /** A found house whose resident left, or that never had one: the name, then "Vacant". */
+        VACANT,
         /** "Outpost of" the holding town. */
         OTHER_OUTPOST,
         /** A quest target: the type's name under a quest heading. */
@@ -69,8 +71,18 @@ public final class LandmarkMarkerRules {
         boolean loaded,
         double x,
         double y,
-        double z
-    ) {}
+        double z,
+        boolean vacant
+    ) {
+        /** A site that is not a found house standing empty. */
+        public Site(
+            @Nonnull UUID id, @Nonnull String nameKey, @Nullable String knownIcon, @Nullable String clearedIcon,
+            @Nonnull LandmarkState state, @Nullable UUID claimedBy, boolean insideTown, boolean typeKnown, boolean loaded,
+            double x, double y, double z
+        ) {
+            this(id, nameKey, knownIcon, clearedIcon, state, claimedBy, insideTown, typeKnown, loaded, x, y, z, false);
+        }
+    }
 
     /**
      * One viewer: the landmarks they entered, their towns, where they stand, and the landmarks bound to their towns'
@@ -132,6 +144,10 @@ public final class LandmarkMarkerRules {
         }
         String known = s.knownIcon() != null ? s.knownIcon() : ICON_RUIN;
         String cleared = s.clearedIcon() != null ? s.clearedIcon() : known;
+        if (s.vacant() && s.state() == LandmarkState.WILD) {
+            // A found house standing empty: its vacant icon (the type's cleared icon), never "Cleared".
+            return new Choice(s.id(), cleared, Title.VACANT, s.nameKey(), null, false, false, d, s.x(), s.y(), s.z());
+        }
         return switch (s.state()) {
             case WILD -> new Choice(s.id(), known, Title.NAME, s.nameKey(), null, false, false, d, s.x(), s.y(), s.z());
             case CLEARED -> new Choice(s.id(), cleared, Title.CLEARED, s.nameKey(), null, false, false, d, s.x(), s.y(), s.z());

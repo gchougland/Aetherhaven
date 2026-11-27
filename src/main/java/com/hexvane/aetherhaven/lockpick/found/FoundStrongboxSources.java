@@ -187,10 +187,10 @@ public final class FoundStrongboxSources {
 
     /**
      * A cell a box can stand in near the given one: empty, with something solid under it and no box beside it. Looks
-     * a little up and down and to the sides. Only chunks in memory.
+     * a little up and down and to the sides. Only chunks in memory. Public for the landmark hosts.
      */
     @Nullable
-    static int[] findSpot(@Nonnull World world, int x, int y, int z) {
+    public static int[] findSpot(@Nonnull World world, int x, int y, int z) {
         int[][] around = {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {-1, -1}, {1, -1}, {-1, 1}, {2, 0}, {0, 2}, {-2, 0}, {0, -2}};
         for (int[] d : around) {
             int cx = x + d[0];

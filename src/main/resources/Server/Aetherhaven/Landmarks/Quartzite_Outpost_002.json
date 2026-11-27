@@ -76,6 +76,16 @@
   },
   "clearable": true,
   "respawn": null,
+  "hosts": {
+    "strongbox": {
+      "source": "landmarkRuin",
+      "key": "*",
+      "look": "washed"
+    },
+    "digMound": {
+      "chance": 0.5
+    }
+  },
   "claimable": true,
   "outpost": {
     "id": "aetherhaven:quartzite_outpost_002",

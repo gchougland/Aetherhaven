@@ -38,6 +38,8 @@ public final class LandmarksBootstrap {
         com.hexvane.aetherhaven.landmark.map.LandmarkMapBootstrap.register(core, host);
         com.hexvane.aetherhaven.landmark.roster.LandmarkRosterBootstrap.register(core, host);
         com.hexvane.aetherhaven.outpost.OutpostBootstrap.register(core, host);
+        com.hexvane.aetherhaven.landmark.hosts.LandmarkHostsBootstrap.register(core, host);
+        com.hexvane.aetherhaven.landmark.homestead.HomesteadBootstrap.register(core, host);
     }
 
     /** Landmarks need no game-time listener in this stage. */

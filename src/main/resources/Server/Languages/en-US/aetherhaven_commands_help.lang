@@ -381,3 +381,6 @@ commands.aetherhaven.landmark.register.desc=Register a landmark with its origin 
 commands.aetherhaven.landmark.id.desc=The landmark id or its first letters; without it, the one you stand in or the nearest
 commands.aetherhaven.landmark.type.desc=A landmark type, like quartzite_outpost_001
 commands.aetherhaven.landmark.rotation.desc=Turn of the ruin in degrees: 0, 90, 180 or 270
+commands.aetherhaven.homestead.desc=Admin: see the found houses of this world
+commands.aetherhaven.homestead.list.desc=List every found house, who lives there and how far their favour is
+commands.aetherhaven.homestead.talk.desc=Talk to the nearest homesteader, as pressing use on them does

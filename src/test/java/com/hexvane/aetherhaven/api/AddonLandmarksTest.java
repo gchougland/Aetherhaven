@@ -196,6 +196,11 @@ class AddonLandmarksTest {
         assertEquals(3, seen.size());
     }
 
+    /** How many types the base ships on its own (its ruins, its found houses), counted from its own files. */
+    private static int baseTypeCount() {
+        return (int) LandmarkTypeCatalog.get().all().stream().filter(t -> t.id().startsWith("aetherhaven:")).count();
+    }
+
     @Test
     void typesFromAFileInTheAddonsJarLoadAndABadRowIsSkipped() {
         handles.add(AddonLandmarks.registerTypes(AddonLandmarksTest.class.getClassLoader(), "cryptmod/landmarks/barrows.json"));
@@ -203,7 +208,7 @@ class AddonLandmarksTest {
         assertNotNull(LandmarkTypeCatalog.get().byId("cryptmod:barrow"));
         assertTrue(LandmarkTypeCatalog.get().byId("cryptmod:barrow").hasTag("crypt"));
         assertNull(LandmarkTypeCatalog.get().byId("cryptmod:no_footprint"), "a row the catalog cannot read is skipped");
-        assertEquals(5, LandmarkTypeCatalog.get().all().size(), "the four base ruins and the barrow");
+        assertEquals(baseTypeCount() + 1, LandmarkTypeCatalog.get().all().size(), "the base types and the barrow");
         assertThrows(IllegalArgumentException.class,
             () -> AddonLandmarks.registerTypes(AddonLandmarksTest.class.getClassLoader(), "cryptmod/landmarks/missing.json"));
     }
@@ -217,7 +222,7 @@ class AddonLandmarksTest {
         assertNotNull(LandmarkTypeCatalog.get().byId(CRYPT), "added without waiting for the next asset reload");
         handles.get(0).unregister();
         assertNull(LandmarkTypeCatalog.get().byId(CRYPT));
-        assertEquals(4, LandmarkTypeCatalog.get().all().size());
+        assertEquals(baseTypeCount(), LandmarkTypeCatalog.get().all().size());
     }
 
     @Test
@@ -246,8 +251,9 @@ class AddonLandmarksTest {
     @Test
     void withNothingRegisteredTheBaseIsUnchanged(@TempDir Path dir) throws Exception {
         loadCatalog();
-        assertEquals(4, LandmarkTypeCatalog.get().all().size());
+        assertEquals(baseTypeCount(), LandmarkTypeCatalog.get().all().size());
         assertTrue(AddonLandmarks.typeDefinitions().isEmpty());
+        assertTrue(LandmarkTypeCatalog.get().all().stream().allMatch(t -> t.id().startsWith("aetherhaven:")), "only the base's own types");
         Path file = dir.resolve("landmarks.json");
         LandmarkTestAccess.WorldFile world = new LandmarkTestAccess.WorldFile("default", file);
         LandmarkRecord ruin = world.register("aetherhaven:quartzite_outpost_001", 0, 64, 0, 1);

@@ -17,6 +17,21 @@ public final class TownsfolkPoolState {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     private final Map<String, TownsfolkPoolCheckoutRecord> checkouts = new LinkedHashMap<>();
+    /**
+     * Characters held outside every town in this world (a homesteader living at a found house, lower case). No town
+     * draws them while they are held; not saved here, the homesteads rebuild it from their own records.
+     */
+    private volatile Set<String> heldOutsideTowns = Set.of();
+
+    /** Replaces the set of characters held outside every town (lower case ids). */
+    public void setHeldOutsideTowns(@Nonnull Set<String> characterIds) {
+        heldOutsideTowns = Set.copyOf(characterIds);
+    }
+
+    /** True while a found house holds this character, so no town may draw them. */
+    public boolean isHeldOutsideTowns(@Nonnull String characterId) {
+        return heldOutsideTowns.contains(characterId.trim().toLowerCase(java.util.Locale.ROOT));
+    }
 
     @Nonnull
     public Map<String, TownsfolkPoolCheckoutRecord> getCheckouts() {
@@ -53,6 +68,7 @@ public final class TownsfolkPoolState {
         for (TownsfolkCharacterDefinition def : catalog.allById().values()) {
             String id = def.getId();
             if (!isCheckedOut(townId, id)
+                && !isHeldOutsideTowns(id)
                 && def.supportsAssignment(assignmentKind)
                 && TownsfolkCharacterAvailability.isEligibleForPoolDraw(def)) {
                 out.add(id);
@@ -85,6 +101,7 @@ public final class TownsfolkPoolState {
         for (TownsfolkCharacterDefinition def : catalog.allById().values()) {
             String id = def.getId();
             if (!isCheckedOut(townId, id)
+                && !isHeldOutsideTowns(id)
                 && def.supportsAssignment(TownsfolkAssignmentKinds.GUARD)
                 && TownsfolkCharacterAvailability.isEligibleForPoolDraw(def)) {
                 out.add(id);

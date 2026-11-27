@@ -1,0 +1,10 @@
+{
+  "sources": {
+    "landmarkRuin": {
+      "look": "washed",
+      "rules": [
+        { "keys": ["*"], "chance": 0.35, "tiers": { "wooden": 60, "iron": 35, "gilded": 5 } }
+      ]
+    }
+  }
+}

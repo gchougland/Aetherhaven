@@ -211,7 +211,7 @@ public final class LandmarkMapService {
             boolean loaded = ChunkSectionBlockUtil.chunkRefIfInMemory(world, (int) Math.floor(x), (int) Math.floor(z)) != null;
             sites.add(new LandmarkMarkerRules.Site(r.id(), type == null ? "" : type.nameKey(),
                 type == null ? null : type.knownIcon(), type == null ? null : type.clearedIcon(),
-                r.state(), r.claimedBy(), r.insideTown(), type != null, loaded, x, y, z));
+                r.state(), r.claimedBy(), r.insideTown(), type != null, loaded, x, y, z, vacantHomestead(r)));
             if (box != null && !r.insideTown()) {
                 boxes.put(r.id(), box);
             }
@@ -266,6 +266,12 @@ public final class LandmarkMapService {
             byPlayer.put(uuid, List.copyOf(built));
         }
         s.byPlayer = Map.copyOf(byPlayer);
+    }
+
+    /** A found house standing empty: its homestead block says so ({@code "vacant": true}). */
+    private static boolean vacantHomestead(@Nonnull LandmarkRecord r) {
+        com.google.gson.JsonObject h = r.homestead();
+        return h != null && h.has("vacant") && h.get("vacant").getAsBoolean();
     }
 
     /** The fallback where trigger volumes are off: a player standing in an entry box enters it. */
@@ -376,6 +382,7 @@ public final class LandmarkMapService {
             case NAME, OWN_OUTPOST -> Message.translation(c.nameKey());
             case CLEARED -> Message.translation(LANG + "marker.cleared").param("name", Message.translation(c.nameKey()));
             case ABANDONED -> Message.translation(LANG + "marker.abandoned").param("name", Message.translation(c.nameKey()));
+            case VACANT -> Message.translation(LANG + "marker.vacant").param("name", Message.translation(c.nameKey()));
             case OTHER_OUTPOST -> Message.translation(LANG + "marker.otherOutpost")
                 .param("town", c.town() != null && townNames.containsKey(c.town()) ? townNames.get(c.town()) : "?");
             case QUEST -> Message.translation(com.hexvane.aetherhaven.landmark.LandmarkTokens.LANG + "marker.quest")

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:homestead_woodcutter_cabin",
+  "nameKey": "aetherhaven_homestead.type.woodcutter_cabin.name",
+  "descriptionKey": "aetherhaven_homestead.type.woodcutter_cabin.desc",
+  "tags": [
+    "homestead",
+    "zone1",
+    "found_house"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Homestead.png",
+    "cleared": "Aetherhaven_Landmark_Homestead_Vacant.png"
+  },
+  "prefabs": [
+    "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -1,
+        6,
+        -1
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -6,
+      -5,
+      -5
+    ],
+    "max": [
+      8,
+      9,
+      7
+    ]
+  },
+  "entry": {
+    "min": [
+      -6,
+      0,
+      -5
+    ],
+    "max": [
+      8,
+      7,
+      7
+    ]
+  },
+  "clearable": false,
+  "claimable": false,
+  "hosts": {
+    "homestead": {
+      "kind": "woodcutter",
+      "favour": {
+        "item": "Ingredient_Bar_Iron",
+        "count": 2
+      },
+      "stand": [
+        0,
+        1,
+        5
+      ]
+    }
+  },
+  "placeOnDemand": false
+}

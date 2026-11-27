@@ -219,6 +219,10 @@ public final class DigSpotService {
                 NotificationStyle.Warning);
             return;
         }
+        // A ruin's own mound is never swept away as nobody's: it waits for the ruin to be claimed.
+        if (com.hexvane.aetherhaven.landmark.hosts.LandmarkDigMounds.handle(world, playerRef, identity, town, tm, x, y, z)) {
+            return;
+        }
         TownArchaeology state = town == null ? null : town.peekArchaeology();
         TownArchaeology.DigSpot spot = state == null ? null : state.findSpot(x, y, z);
         if (town == null || spot == null) {
