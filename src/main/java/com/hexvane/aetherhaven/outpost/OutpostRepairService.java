@@ -430,6 +430,38 @@ public final class OutpostRepairService {
     }
 
     /**
+     * True when a saved bill no longer matches the plan's own list (another material, or more of one) while the repair
+     * is still waiting with nothing deposited and nothing built, so working it out again costs the player nothing.
+     */
+    static boolean staleUnstartedBill(
+        @Nonnull OutpostRecord.Repair r, @Nonnull PlotInstance plot, @Nonnull OutpostPlan plan
+    ) {
+        if (plan.materials().isEmpty() || !OutpostRecord.Repair.WAITING.equals(r.phase()) || r.spent > 0 || r.earned > 0) {
+            return false;
+        }
+        for (MaterialRequirement d : plot.getDepositedMaterials()) {
+            // The keystone is not part of the bill; anything else handed in keeps the bill it was handed in against.
+            if (d.getCount() > 0 && (plan.keystone() == null || !plan.keystone().equals(d.getItemId()))) {
+                return false;
+            }
+        }
+        java.util.HashMap<String, Integer> wanted = new java.util.HashMap<>();
+        for (OutpostPlan.Material m : plan.materials()) {
+            wanted.merge(m.item().trim(), m.count(), Integer::sum);
+        }
+        for (MaterialRequirement line : r.bill) {
+            String key = line.getResourceTypeId() != null && !line.getResourceTypeId().isBlank()
+                ? RESOURCE + line.getResourceTypeId().trim()
+                : String.valueOf(line.getItemId()).trim();
+            Integer most = wanted.get(key);
+            if (most == null || line.getCount() > most) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Works the bill out once, from the difference between the ruin as it stands and the repaired prefab, unless
      * the plan's own {@code materials} override it. Needs the footprint loaded. True when the outpost has a bill.
      */
@@ -437,11 +469,16 @@ public final class OutpostRepairService {
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
         OutpostRecord.Repair r = outpost.repair();
+        PlotInstance plot = plotOf(town, outpost);
+        OutpostPlan plan = planOf(world, outpost);
+        if (r.bill != null && plot != null && plan != null && staleUnstartedBill(r, plot, plan)) {
+            // The outpost's bill changed since this one was worked out, and nothing was handed in or built yet.
+            r.bill = null;
+            r.billFromPlan = null;
+        }
         if (r.bill != null) {
             return true;
         }
-        PlotInstance plot = plotOf(town, outpost);
-        OutpostPlan plan = planOf(world, outpost);
         if (plot == null || plan == null) {
             return false;
         }

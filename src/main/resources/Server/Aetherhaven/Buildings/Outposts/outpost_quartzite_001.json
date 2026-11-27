@@ -25,12 +25,12 @@
   },
   "materials": [
     {
-      "itemId": "Wood_Oak_Trunk",
+      "resourceTypeId": "Wood_All",
       "count": 150
     },
     {
-      "itemId": "Rock_Quartzite_Cobble",
-      "count": 4500
+      "resourceTypeId": "Rock",
+      "count": 400
     },
     {
       "itemId": "Ingredient_Bar_Iron",

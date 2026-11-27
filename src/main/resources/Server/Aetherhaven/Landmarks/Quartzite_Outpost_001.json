@@ -85,12 +85,12 @@
     "keystone": "Aetherhaven_Ruin_Keystone",
     "materials": [
       {
-        "item": "Wood_Oak_Trunk",
+        "item": "resource:Wood_All",
         "count": 150
       },
       {
-        "item": "Rock_Quartzite_Cobble",
-        "count": 4500
+        "item": "resource:Rock",
+        "count": 400
       },
       {
         "item": "Ingredient_Bar_Iron",
