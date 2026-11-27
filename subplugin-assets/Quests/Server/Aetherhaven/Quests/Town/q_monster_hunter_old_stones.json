@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "q_monster_hunter_old_stones",
+  "category": "town",
+  "title": "Old Stones",
+  "description": "Kael has word of an old ruin near town where the dead still keep watch. Find it and put its guards to rest.",
+  "prerequisites": {
+    "completedQuestIds": [
+      "q_monster_hunter"
+    ],
+    "anyCompletedQuestIds": []
+  },
+  "objectives": [
+    {
+      "id": "find",
+      "kind": "landmark_entered",
+      "landmark": {
+        "tag": "ruin",
+        "state": ["WILD"],
+        "near": "town",
+        "maxDistance": 1000,
+        "bind": "ruin"
+      },
+      "text": "Find the ruin Kael told you about.",
+      "textLangKey": "aetherhaven_landmarkquests.oldStones.objective.find",
+      "hudTextLangKey": "aetherhaven_landmarkquests.oldStones.objective.findHud"
+    },
+    {
+      "id": "clear",
+      "kind": "landmark_cleared",
+      "landmark": {
+        "bind": "ruin"
+      },
+      "text": "Put the ruin's guards to rest.",
+      "textLangKey": "aetherhaven_landmarkquests.oldStones.objective.clear",
+      "hudTextLangKey": "aetherhaven_landmarkquests.oldStones.objective.clearHud"
+    },
+    {
+      "id": "talk",
+      "kind": "dialogue_turn_in",
+      "text": "Return to Kael.",
+      "textLangKey": "aetherhaven_landmarkquests.oldStones.objective.talk"
+    }
+  ],
+  "rewards": [
+    {
+      "kind": "reputation",
+      "npcRoleId": "Aetherhaven_Monster_Hunter",
+      "amount": 10,
+      "grantTo": "quest_beneficiary_npc"
+    },
+    {
+      "kind": "item",
+      "itemId": "Aetherhaven_Gold_Coin",
+      "count": 20,
+      "grantTo": "player"
+    }
+  ],
+  "lifecycle": {
+    "onStart": [],
+    "onComplete": [],
+    "onAbandon": []
+  },
+  "repeat": {
+    "mode": "none"
+  },
+  "titleLangKey": "aetherhaven_landmarkquests.oldStones.title",
+  "descriptionLangKey": "aetherhaven_landmarkquests.oldStones.description"
+}

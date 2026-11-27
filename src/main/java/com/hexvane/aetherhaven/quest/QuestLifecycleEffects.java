@@ -33,6 +33,8 @@ public final class QuestLifecycleEffects {
     public static final String EFFECT_SPAWN_GUILD_MASTER_IF_READY = "spawn_guild_master_if_ready";
     /** After a shop workplace completes or its quest finishes — promotes matching inn-pool visitors. */
     public static final String EFFECT_TRY_PROMOTE_INN_POOL_SHOPS = "try_promote_inn_pool_shops";
+    /** Marks the landmark bound under {@code params.bind} (default {@code landmark}) found for every member online. */
+    public static final String EFFECT_REVEAL_LANDMARK = "reveal_landmark";
     public static final String EFFECT_ACTIVATE_GUILD_HALL_IF_READY = "activate_guild_hall_if_ready";
 
     private QuestLifecycleEffects() {}
@@ -94,6 +96,7 @@ public final class QuestLifecycleEffects {
                     InnPoolService.tryFillOpenSlotsAfterTownStateChange(world, plugin, town);
                 case EFFECT_ACTIVATE_GUILD_HALL_IF_READY -> activateGuildHall(world, plugin, town, tm);
                 case EFFECT_TRY_PROMOTE_INN_POOL_SHOPS -> tryPromoteInnPoolShops(world, plugin, town, tm);
+                case EFFECT_REVEAL_LANDMARK -> QuestLandmarkDialogue.revealToMembers(world, town, def, params);
                 default -> LOGGER.atWarning().log("Unknown quest lifecycle effect: %s (quest %s)", name, def.idOrEmpty());
             }
         }

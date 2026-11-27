@@ -25,6 +25,17 @@ public final class DialogueNodeDefinition {
     private List<JsonObject> actions;
     @Nullable
     private List<DialogueChoiceDefinition> choices;
+    /**
+     * The landmark this line talks about, for the tokens {@code {landmarkName}}, {@code {landmarkDirection}} and
+     * {@code {landmarkDistance}}: {@code {"quest": "q_id", "bind": "ruin"}} or a landmark selector.
+     */
+    @Nullable
+    private JsonObject landmark;
+
+    @Nullable
+    public JsonObject getLandmark() {
+        return landmark;
+    }
 
     @Nullable
     public String getSpeaker() {

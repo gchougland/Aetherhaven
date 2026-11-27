@@ -6,16 +6,30 @@ import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/** Tests in other packages (the addon API): the landmark seams that are package private. */
+/** Test seams of the landmark package, for tests in other packages (the addon API, quests). */
 public final class LandmarkTestAccess {
     private LandmarkTestAccess() {}
 
+    /** Forces the Landmarks switch; null follows the server config again. */
     public static void forceFeature(@Nullable Boolean on) {
         LandmarksFeature.forceForTests(on);
     }
 
     public static void setCatalog(@Nonnull LandmarkTypeCatalog catalog) {
         LandmarkTypeCatalog.set(catalog);
+    }
+
+    /** Changes a record's state directly, as the registry would. */
+    public static void setState(LandmarkRecord r, LandmarkState state) {
+        r.setState(state);
+    }
+
+    /** A record of a type at an origin, as registration would make it, with a state. */
+    public static LandmarkRecord record(String type, int x, int z, LandmarkState state) {
+        LandmarkRecord r = new LandmarkRecord(UUID.randomUUID(), type, x, 64, z, 0,
+            new LandmarkBox(x - 2, 64, z - 2, x + 2, 68, z + 2), false, 1L, "test");
+        r.setState(state);
+        return r;
     }
 
     /** One world's landmarks with a save file (null for none), as a world load makes them. */

@@ -280,10 +280,16 @@ public final class LandmarkRegistry {
      */
     @Nonnull
     public static List<LandmarkRecord> snapshot(@Nonnull World world) {
+        return snapshot(world.getName());
+    }
+
+    /** {@link #snapshot(World)} by world name, for callers that hold only a town's world name. Any thread. */
+    @Nonnull
+    public static List<LandmarkRecord> snapshot(@Nonnull String worldName) {
         if (!LandmarksFeature.enabled()) {
             return List.of();
         }
-        WorldLandmarks h = WORLDS.get(world.getName());
+        WorldLandmarks h = WORLDS.get(worldName);
         return h == null ? List.of() : h.index.snapshot().records();
     }
 

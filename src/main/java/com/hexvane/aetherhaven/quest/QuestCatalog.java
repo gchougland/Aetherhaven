@@ -203,6 +203,12 @@ public final class QuestCatalog {
             if (!isKnownObjectiveKind(kind)) {
                 LOGGER.atWarning().log("Unknown objective kind %s in quest %s", kind, def.idOrEmpty());
             }
+            if (QuestObjectiveKinds.isLandmarkKind(kind) || o.landmark() != null) {
+                String problem = QuestLandmarks.validate(def, o);
+                if (problem != null) {
+                    LOGGER.atWarning().log("Quest %s objective %s: %s (%s)", def.idOrEmpty(), o.id(), problem, resourcePath);
+                }
+            }
             if (AddonObjectives.is(o)) {
                 // Whether the type is registered cannot be told here: addons register after quests are read.
                 if (o.addonType() == null) {
@@ -237,29 +243,9 @@ public final class QuestCatalog {
         }
     }
 
+    /** Asks the objective registry, which holds every kind the old switch knew plus the landmark kinds. */
     private static boolean isKnownObjectiveKind(@Nonnull String kind) {
-        return switch (kind) {
-            case "journal",
-                "plot_token_received",
-                "plot_blueprint_received",
-                "plot_blueprint_learned",
-                "construction_placed",
-                "construction_built",
-                "dialogue_turn_in",
-                "assign_house_resident",
-                "tourist_move_in_items",
-                "item_crafted",
-                "charter_placed",
-                "workplace_type_unlocked",
-                "workplace_marked",
-                "workplace_type_chosen",
-                "workplace_bench_placed",
-                "workplace_food_tended",
-                "custom",
-                "addon",
-                "entity_kills" -> true;
-            default -> false;
-        };
+        return QuestObjectiveKinds.isKnown(kind);
     }
 
     private static boolean isKnownRewardKind(@Nonnull String kind) {
@@ -773,6 +759,10 @@ public final class QuestCatalog {
                 lineMsg
                     .param("item", TouristMoveInRequirements.primaryItemLabelMessage(reqs))
                     .param("items", TouristMoveInRequirements.itemsLabelMessage(reqs));
+        }
+        if (town != null) {
+            // {landmarkName}, {landmarkDirection}, {landmarkDistance} for a step about a landmark.
+            lineMsg = QuestLandmarkDialogue.objectiveTokens(lineMsg, town, questId, o);
         }
         return lineMsg;
     }

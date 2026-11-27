@@ -124,6 +124,96 @@
           "whenFalse": "hide"
         },
         {
+          "id": "old_stones_offer",
+          "text": "aetherhaven_landmarkquests.oldStones.ask",
+          "icon": "UI/Custom/dialogue.png",
+          "next": "old_stones_offer",
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "not",
+                "condition": {
+                  "type": "npc_binding_is_visitor"
+                }
+              },
+              {
+                "type": "town_quest_completed",
+                "questId": "q_monster_hunter"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "town_quest_active",
+                  "questId": "q_monster_hunter_old_stones"
+                }
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "town_quest_completed",
+                  "questId": "q_monster_hunter_old_stones"
+                }
+              },
+              {
+                "type": "aetherhaven.landmark_available",
+                "quest": "q_monster_hunter_old_stones"
+              }
+            ]
+          },
+          "whenFalse": "hide"
+        },
+        {
+          "id": "old_stones_progress",
+          "text": "aetherhaven_landmarkquests.oldStones.progress",
+          "next": "old_stones_progress",
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "town_quest_active",
+                "questId": "q_monster_hunter_old_stones"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "town_quest_objective_complete",
+                  "questId": "q_monster_hunter_old_stones",
+                  "objectiveId": "clear"
+                }
+              }
+            ]
+          },
+          "whenFalse": "hide"
+        },
+        {
+          "id": "old_stones_finish",
+          "text": "aetherhaven_landmarkquests.oldStones.finish",
+          "next": "old_stones_done",
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "town_quest_active",
+                "questId": "q_monster_hunter_old_stones"
+              },
+              {
+                "type": "town_quest_objective_complete",
+                "questId": "q_monster_hunter_old_stones",
+                "objectiveId": "clear"
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "complete_quest",
+              "id": "q_monster_hunter_old_stones"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
           "text": "aetherhaven_tutors.ask.monster_hunter",
           "icon": "UI/Custom/open-book.png",
           "next": null,
@@ -141,6 +231,94 @@
       ],
       "bodyMode": "villager_greeting",
       "speechClip": "Greet"
+    },
+    "old_stones_offer": {
+      "speaker": "aetherhaven_monster_hunter.speaker",
+      "text": "aetherhaven_landmarkquests.oldStones.offer.body",
+      "landmark": {
+        "quest": "q_monster_hunter_old_stones",
+        "bind": "ruin"
+      },
+      "choices": [
+        {
+          "text": "aetherhaven_landmarkquests.oldStones.accept",
+          "next": "old_stones_accepted",
+          "actions": [
+            {
+              "type": "start_quest",
+              "id": "q_monster_hunter_old_stones"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_landmarkquests.oldStones.later",
+          "next": "main_hub"
+        }
+      ],
+      "speechClip": "Question"
+    },
+    "old_stones_accepted": {
+      "speaker": "aetherhaven_monster_hunter.speaker",
+      "text": "aetherhaven_landmarkquests.oldStones.accepted.body",
+      "landmark": {
+        "quest": "q_monster_hunter_old_stones",
+        "bind": "ruin"
+      },
+      "choices": [
+        {
+          "text": "aetherhaven_landmarkquests.oldStones.back",
+          "next": null
+        }
+      ],
+      "speechClip": "Agree"
+    },
+    "old_stones_progress": {
+      "speaker": "aetherhaven_monster_hunter.speaker",
+      "text": "aetherhaven_landmarkquests.oldStones.progress.body",
+      "landmark": {
+        "quest": "q_monster_hunter_old_stones",
+        "bind": "ruin"
+      },
+      "choices": [
+        {
+          "text": "aetherhaven_landmarkquests.oldStones.giveUp",
+          "next": "old_stones_gave_up",
+          "actions": [
+            {
+              "type": "abandon_quest",
+              "id": "q_monster_hunter_old_stones"
+            }
+          ]
+        },
+        {
+          "text": "aetherhaven_landmarkquests.oldStones.back",
+          "next": null
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "old_stones_gave_up": {
+      "speaker": "aetherhaven_monster_hunter.speaker",
+      "text": "aetherhaven_landmarkquests.oldStones.gaveUp.body",
+      "choices": [
+        {
+          "text": "aetherhaven_landmarkquests.oldStones.back",
+          "next": null
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "old_stones_done": {
+      "speaker": "aetherhaven_monster_hunter.speaker",
+      "text": "aetherhaven_landmarkquests.oldStones.done.body",
+      "choices": [
+        {
+          "text": "aetherhaven_monster_hunter.back",
+          "next": "main_hub"
+        }
+      ],
+      "speechClip": "Agree"
     },
     "offer": {
       "speaker": "aetherhaven_monster_hunter.speaker",

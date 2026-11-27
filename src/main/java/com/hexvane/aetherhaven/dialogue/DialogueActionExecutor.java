@@ -479,6 +479,15 @@ public final class DialogueActionExecutor {
         } else if (town.hasQuestActive(qid)) {
             return;
         }
+        // A quest that names a landmark binds it now; when none is known it is not offered and cannot start.
+        if (qdef != null && !com.hexvane.aetherhaven.quest.QuestLandmarks.bindOnStart(world, town, qdef,
+            com.hexvane.aetherhaven.quest.QuestLandmarks.Asker.of(store, playerRef, npcRef))) {
+            PlayerRef refused = store.getComponent(playerRef, PlayerRef.getComponentType());
+            if (refused != null) {
+                refused.sendMessage(Message.translation("aetherhaven_landmarkquests.noneKnown"));
+            }
+            return;
+        }
         town.addActiveQuest(qid);
         if (qdef != null) {
             boolean bindTarget = boolField(a, "bindTargetEntity", false) || qdef.assignByEntity();
@@ -486,6 +495,7 @@ public final class DialogueActionExecutor {
                 town.setQuestTargetEntityUuid(qid, npcUuid);
             }
             QuestProgressionService.initialize(plugin, town, qid);
+            com.hexvane.aetherhaven.quest.QuestLandmarks.catchUpOnStart(world, town, qdef, store, playerRef);
             QuestLifecycleEffects.runOnStart(world, plugin, town, tm, qdef, npcUuid);
             if (!QuestProgressionService.deferPlotTokenOnQuestStart(qdef)
                 && QuestPlotTokenOnStart.grantIfConfigured(plugin, qdef, town, playerRef, store)) {

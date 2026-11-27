@@ -13,7 +13,7 @@
 - **Town Notice Board** See the day, festivals, birthdays and town news at a glance, and help three villagers with small requests each morning.
 - **Town projects** Work together on eight town projects, each giving your town a lasting perk such as more food or a bigger morning tithe.
 - **Shops for rent** Build a corner shop and rent it to any player, who earns while away as the rent goes to your town's treasury. Craft counters, shelves, racks, tables, bins and a mannequin to lay out a rented shop or your own player shop, and villagers and visitors walk up and buy from the display they chose.
-- **Landmarks and outposts** Old outpost ruins in the wild now show on your map as you find them. Clear out their guardians, then raise a Town Standard there to claim the ruin and the land around it as an outpost of your town.
+- **Landmarks and outposts** Old outpost ruins in the wild now show on your map as you find them, and Kael the monster hunter may send you to one. Clear out their guardians, then raise a Town Standard there to claim the ruin and the land around it as an outpost of your town.
 - **Stables** Recruit Wren Hartwell the Stablemaster, build her Stables and buy a town horse to ride.
 - **Charter Ring** Craft a ring that carries you home to your town charter.
 - **Sapling Shears** Snip leaves with these shears to collect saplings of any tree.

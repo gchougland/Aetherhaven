@@ -286,6 +286,14 @@ public final class TownRecord {
     @SerializedName("questTargetEntityUuidByQuestId")
     private Map<String, String> questTargetEntityUuidByQuestId;
 
+    /**
+     * Landmarks bound to active quests (design 14.2): quest id, then binding name, then landmark UUID string. Null,
+     * and absent from the save, while no quest has one.
+     */
+    @Nullable
+    @SerializedName("questLandmarkBindings")
+    private Map<String, Map<String, String>> questLandmarkBindings;
+
     /** Per-entity quest completions for {@code repeat.mode: per_entity} quests. */
     @SerializedName("questCompletedEntityUuids")
     private Map<String, List<String>> questCompletedEntityUuids;
@@ -1826,6 +1834,49 @@ public final class TownRecord {
 
     public void clearQuestTarget(@Nonnull String questId) {
         setQuestTargetEntityUuid(questId, null);
+        clearQuestLandmarkBindings(questId);
+    }
+
+    /** The landmarks bound to a quest, by binding name; empty when none. A copy. */
+    @Nonnull
+    public Map<String, UUID> getQuestLandmarkBindings(@Nonnull String questId) {
+        Map<String, String> raw = questLandmarkBindings == null ? null : questLandmarkBindings.get(questId.trim());
+        if (raw == null || raw.isEmpty()) {
+            return Map.of();
+        }
+        Map<String, UUID> out = new LinkedHashMap<>();
+        for (Map.Entry<String, String> e : raw.entrySet()) {
+            try {
+                out.put(e.getKey(), UUID.fromString(e.getValue().trim()));
+            } catch (RuntimeException ignored) {
+                // A hand-edited row: skip it.
+            }
+        }
+        return out;
+    }
+
+    /** Binds a landmark to a quest under a binding name, replacing any landmark bound under that name. */
+    public void setQuestLandmarkBinding(@Nonnull String questId, @Nonnull String bind, @Nonnull UUID landmarkId) {
+        String q = questId.trim();
+        String b = bind.trim();
+        if (q.isEmpty() || b.isEmpty()) {
+            return;
+        }
+        if (questLandmarkBindings == null) {
+            questLandmarkBindings = new LinkedHashMap<>();
+        }
+        questLandmarkBindings.computeIfAbsent(q, ignored -> new LinkedHashMap<>()).put(b, landmarkId.toString());
+    }
+
+    /** Forgets every landmark bound to a quest (it ended or was given up). */
+    public void clearQuestLandmarkBindings(@Nonnull String questId) {
+        if (questLandmarkBindings == null) {
+            return;
+        }
+        questLandmarkBindings.remove(questId.trim());
+        if (questLandmarkBindings.isEmpty()) {
+            questLandmarkBindings = null;
+        }
     }
 
     public boolean hasQuestCompletedForEntity(@Nonnull String questId, @Nonnull UUID entityUuid) {

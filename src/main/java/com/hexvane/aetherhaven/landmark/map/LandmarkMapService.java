@@ -249,7 +249,16 @@ public final class LandmarkMapService {
                     }
                 }
             }
-            LandmarkMarkerRules.Viewer viewer = new LandmarkMarkerRules.Viewer(known, mine, pos.x, pos.z);
+            Set<UUID> questTargets = new HashSet<>();
+            if (towns != null) {
+                for (UUID townId : mine) {
+                    TownRecord town = towns.getTown(townId);
+                    if (town != null) {
+                        questTargets.addAll(com.hexvane.aetherhaven.quest.QuestLandmarks.activeTargets(town));
+                    }
+                }
+            }
+            LandmarkMarkerRules.Viewer viewer = new LandmarkMarkerRules.Viewer(known, mine, pos.x, pos.z, questTargets);
             List<Built> built = new ArrayList<>();
             for (LandmarkMarkerRules.Choice c : LandmarkMarkerRules.chooseAll(sites, viewer)) {
                 built.add(new Built(toMarker(c, townNames), c.always(), c.questionMark()));
@@ -316,6 +325,8 @@ public final class LandmarkMapService {
         if (type == null) {
             return;
         }
+        // Every entry, known or not: a quest step "go there" must count for a place the player already knew.
+        com.hexvane.aetherhaven.landmark.LandmarkEntryHooks.fire(world, ref, uuid, r);
         boolean first = LandmarkDiscovery.discover(world, ref, uuid, r);
         com.hexvane.aetherhaven.api.AddonLandmarks.playerInside(world, r, uuid, "proximity".equals(how));
         if (!first) {
@@ -367,6 +378,8 @@ public final class LandmarkMapService {
             case ABANDONED -> Message.translation(LANG + "marker.abandoned").param("name", Message.translation(c.nameKey()));
             case OTHER_OUTPOST -> Message.translation(LANG + "marker.otherOutpost")
                 .param("town", c.town() != null && townNames.containsKey(c.town()) ? townNames.get(c.town()) : "?");
+            case QUEST -> Message.translation(com.hexvane.aetherhaven.landmark.LandmarkTokens.LANG + "marker.quest")
+                .param(com.hexvane.aetherhaven.landmark.LandmarkTokens.NAME, Message.translation(c.nameKey()));
         };
     }
 

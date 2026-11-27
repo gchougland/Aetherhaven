@@ -16,6 +16,8 @@ public final class QuestAvailability {
         }
         if (com.hexvane.aetherhaven.halloween.HalloweenResident.RESCUE_QUEST.equals(def.idOrEmpty())
             && !com.hexvane.aetherhaven.halloween.HalloweenResident.rescueSeason()) return false;
+        // A quest that sends the player to a landmark needs the Landmarks feature (design 21, every stage).
+        if (QuestLandmarks.usesLandmarks(def) && !com.hexvane.aetherhaven.landmark.LandmarksFeature.enabled()) return false;
         String raw = def.requiresSubpluginName();
         if (raw == null || raw.isBlank()) {
             return true;

@@ -22,6 +22,9 @@ import javax.annotation.Nullable;
  *   <li>Entered: the type's known icon while wild, its cleared icon once cleared or abandoned, the outpost icon when
  *       another town holds it.</li>
  *   <li>Every marker but the viewer's own outposts needs its landmark's chunk loaded.</li>
+ *   <li>Bound to an active quest of one of the viewer's towns: the quest marker, shown at any distance, loaded or
+ *       not, entered or not, and never counted in the question mark cap (design 14.6). It wins over every other
+ *       marker for that landmark, so a landmark never shows twice.</li>
  * </ul>
  */
 public final class LandmarkMarkerRules {
@@ -29,6 +32,7 @@ public final class LandmarkMarkerRules {
     public static final String ICON_RUIN = "Aetherhaven_Landmark_Ruin.png";
     public static final String ICON_RUIN_CLEARED = "Aetherhaven_Landmark_Ruin_Cleared.png";
     public static final String ICON_OUTPOST = "Aetherhaven_Landmark_Outpost.png";
+    public static final String ICON_QUEST = "Aetherhaven_Landmark_Quest.png";
     public static final String MARKER_ID_PREFIX = "aetherhaven-landmark-";
     public static final int QUESTION_MARK_CAP = 6;
 
@@ -47,7 +51,9 @@ public final class LandmarkMarkerRules {
         /** The viewer's own outpost: its name. */
         OWN_OUTPOST,
         /** "Outpost of" the holding town. */
-        OTHER_OUTPOST
+        OTHER_OUTPOST,
+        /** A quest target: the type's name under a quest heading. */
+        QUEST
     }
 
     /** One landmark as the map sees it, built on the world thread. */
@@ -66,8 +72,15 @@ public final class LandmarkMarkerRules {
         double z
     ) {}
 
-    /** One viewer: the landmarks they entered, their towns and where they stand. */
-    public record Viewer(@Nonnull Set<UUID> known, @Nonnull Set<UUID> towns, double x, double z) {}
+    /**
+     * One viewer: the landmarks they entered, their towns, where they stand, and the landmarks bound to their towns'
+     * active quests.
+     */
+    public record Viewer(@Nonnull Set<UUID> known, @Nonnull Set<UUID> towns, double x, double z, @Nonnull Set<UUID> questTargets) {
+        public Viewer(@Nonnull Set<UUID> known, @Nonnull Set<UUID> towns, double x, double z) {
+            this(known, towns, x, z, Set.of());
+        }
+    }
 
     /** The marker one viewer gets for one landmark. */
     public record Choice(
@@ -103,6 +116,9 @@ public final class LandmarkMarkerRules {
         double dx = s.x() - v.x();
         double dz = s.z() - v.z();
         double d = dx * dx + dz * dz;
+        if (v.questTargets().contains(s.id())) {
+            return new Choice(s.id(), ICON_QUEST, Title.QUEST, s.nameKey(), null, true, false, d, s.x(), s.y(), s.z());
+        }
         boolean claimed = s.state() == LandmarkState.CLAIMED && s.claimedBy() != null;
         if (claimed && v.towns().contains(s.claimedBy())) {
             return new Choice(s.id(), ICON_OUTPOST, Title.OWN_OUTPOST, s.nameKey(), s.claimedBy(), true, false, d,

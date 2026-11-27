@@ -67,6 +67,22 @@ public final class Landmarks {
         return Optional.ofNullable(best);
     }
 
+    /**
+     * A detached copy of the record with this id in the named world, from the last published snapshot. Safe from
+     * any thread, for readers that are not on that world's thread (quest progress read from a HUD or a journal, a
+     * town in another world). Empty when the feature is off, the world's landmarks are not loaded or there is no
+     * such record.
+     */
+    @Nonnull
+    public static Optional<LandmarkRecord> snapshotOf(@Nonnull String worldName, @Nonnull UUID id) {
+        for (LandmarkRecord r : LandmarkRegistry.snapshot(worldName)) {
+            if (id.equals(r.id())) {
+                return Optional.of(r);
+            }
+        }
+        return Optional.empty();
+    }
+
     /** The landmark type of a record, or null when its pack is gone. */
     @Nullable
     public static LandmarkType typeOf(@Nonnull LandmarkRecord record) {

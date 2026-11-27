@@ -128,8 +128,13 @@ public final class AetherhavenQuestDebugCommand extends AbstractCommandCollectio
                 qid = AetherhavenConstants.QUEST_BUILD_INN;
             }
             qid = qid.trim();
-            town.addActiveQuest(qid);
             QuestDefinition def = plugin.getQuestCatalog().get(qid);
+            if (def != null && !com.hexvane.aetherhaven.quest.QuestLandmarks.bindOnStart(world, town, def,
+                com.hexvane.aetherhaven.quest.QuestLandmarks.Asker.of(store, ref, null))) {
+                playerRef.sendMessage(Message.translation("aetherhaven_landmarkquests.noneKnown"));
+                return;
+            }
+            town.addActiveQuest(qid);
             if (def != null) {
                 town.initQuestObjectiveProgress(qid, def.trackableObjectiveIds());
                 QuestPlotTokenOnStart.grantIfConfigured(plugin, def, town, ref, store);
