@@ -48,6 +48,6 @@ public final class LandmarksBootstrap {
 
     /** Runs on every asset catalog reload while the feature is on. */
     public static void reloadCatalogs(@Nonnull ClassLoader loader) {
-        LandmarkTypeCatalog.set(LandmarkTypeCatalog.load(loader));
+        LandmarkTypeCatalog.reload(loader);
     }
 }

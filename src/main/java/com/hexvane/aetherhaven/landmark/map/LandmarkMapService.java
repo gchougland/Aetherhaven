@@ -316,7 +316,9 @@ public final class LandmarkMapService {
         if (type == null) {
             return;
         }
-        if (!LandmarkDiscovery.discover(world, ref, uuid, r)) {
+        boolean first = LandmarkDiscovery.discover(world, ref, uuid, r);
+        com.hexvane.aetherhaven.api.AddonLandmarks.playerInside(world, r, uuid, "proximity".equals(how));
+        if (!first) {
             return;
         }
         LOG.atInfo().log("Landmark %s discovered by %s (%s)", r, uuid, how);

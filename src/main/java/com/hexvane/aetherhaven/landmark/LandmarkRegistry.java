@@ -517,6 +517,7 @@ public final class LandmarkRegistry {
         data.put("y", Integer.toString(r.originY()));
         data.put("z", Integer.toString(r.originZ()));
         CuriosityEvents.post(type, townId, playerUuid, data);
+        com.hexvane.aetherhaven.api.AddonLandmarks.afterLandmarkEvent(type, r, townId, playerUuid);
     }
 
     static void post(@Nonnull String type, @Nonnull LandmarkRecord r, @Nullable UUID townId, @Nullable UUID playerUuid) {

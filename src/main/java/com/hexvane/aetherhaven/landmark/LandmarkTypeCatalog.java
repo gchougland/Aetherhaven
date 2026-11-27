@@ -109,6 +109,7 @@ public final class LandmarkTypeCatalog {
                 }
             });
         }
+        addAddonTypes(sources);
         for (var file : AetherhavenPackAssetScanner.listJsonFilesUnderAllPacks(PATH)) {
             // The mod's own pack holds the classpath files again. Read it there only, so every other pack overrides
             // the base types whatever order the engine lists the packs in.
@@ -132,6 +133,44 @@ public final class LandmarkTypeCatalog {
         LandmarkTypeCatalog catalog = fromSources(sources);
         LOG.atInfo().log("Loaded %d landmark types", catalog.all().size());
         return catalog;
+    }
+
+    /** The loader of the last {@link #reload}, so addon types given later can rebuild the catalog. */
+    @Nullable
+    private static volatile ClassLoader lastLoader;
+
+    /** Loads and installs the catalog (asset reloads, while the feature is on). */
+    public static synchronized void reload(@Nonnull ClassLoader loader) {
+        lastLoader = loader;
+        set(load(loader));
+    }
+
+    /** Rebuilds the catalog after an addon added or removed a type; nothing before the first load or with the feature off. */
+    public static synchronized void reloadIfLoaded() {
+        ClassLoader loader = lastLoader;
+        if (loader != null && LandmarksFeature.enabled()) {
+            set(load(loader));
+        }
+    }
+
+    /** Types given from code ({@code AddonLandmarks.registerType}): after the base's files, before the packs. */
+    static void addAddonTypes(@Nonnull List<Source> sources) {
+        for (com.hexvane.aetherhaven.api.AddonLandmarks.TypeDefinition d : com.hexvane.aetherhaven.api.AddonLandmarks.typeDefinitions()) {
+            String text = d.json().toString();
+            sources.add(new Source() {
+                @Nonnull
+                @Override
+                public String name() {
+                    return "addon " + d.origin();
+                }
+
+                @Nonnull
+                @Override
+                public Reader open() {
+                    return new java.io.StringReader(text);
+                }
+            });
+        }
     }
 
     /** Builds a catalog from sources in load order; later ids replace earlier ones. */
