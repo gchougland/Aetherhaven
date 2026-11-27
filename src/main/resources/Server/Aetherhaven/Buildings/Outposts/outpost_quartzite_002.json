@@ -1,7 +1,7 @@
 {
   "id": "outpost_quartzite_002",
-  "displayName": "Outpost Lookout Room",
-  "description": "A ruined quartzite outpost made whole: a roofed room with two beds under a timber lookout.",
+  "displayName": "Outpost Lodge",
+  "description": "A ruined quartzite outpost made whole: a crenellated curtain wall with a gate and a wall walk, and a lodge with a hearth and two beds in its yard.",
   "prefabPath": "Aetherhaven/Outposts/Quartzite_Outpost_002_Repaired.prefab.json",
   "plotAnchorOffset": [
     -6,
@@ -13,14 +13,14 @@
   "maxHomeResidents": 2,
   "boundsLocal": {
     "min": [
-      -9,
+      -14,
       -6,
-      -9
+      -11
     ],
     "max": [
-      15,
-      12,
-      8
+      16,
+      14,
+      12
     ]
   },
   "materials": [
@@ -30,11 +30,11 @@
     },
     {
       "itemId": "Rock_Quartzite_Cobble",
-      "count": 100
+      "count": 4550
     },
     {
       "itemId": "Ingredient_Bar_Iron",
-      "count": 6
+      "count": 8
     },
     {
       "itemId": "Ingredient_Fibre",
@@ -43,9 +43,9 @@
   ],
   "pois": [
     {
-      "localX": 5,
+      "localX": -6,
       "localY": 2,
-      "localZ": -5,
+      "localZ": -3,
       "blockTypeId": "Furniture_Tavern_Bed",
       "interactionKind": "SLEEP",
       "tags": [
@@ -55,9 +55,9 @@
       "capacity": 1
     },
     {
-      "localX": 7,
+      "localX": -3,
       "localY": 2,
-      "localZ": -5,
+      "localZ": -3,
       "blockTypeId": "Furniture_Tavern_Bed",
       "interactionKind": "SLEEP",
       "tags": [
@@ -67,9 +67,9 @@
       "capacity": 1
     },
     {
-      "localX": 8,
+      "localX": -4,
       "localY": 2,
-      "localZ": -2,
+      "localZ": 0,
       "blockTypeId": "Editor_Empty",
       "interactionKind": "NONE",
       "tags": [
@@ -82,5 +82,6 @@
   "styleId": "outpost",
   "tags": [
     "outpost"
-  ]
+  ],
+  "notPlaceable": true
 }

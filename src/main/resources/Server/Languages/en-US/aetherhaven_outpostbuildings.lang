@@ -1,13 +1,13 @@
 # Outpost buildings: what a claimed ruin becomes when a town's crew repairs it, and the Ruin Keystone.
 
-buildings.outpost_quartzite_001.displayName = Outpost Hall and Bunk Room
-buildings.outpost_quartzite_001.description = A ruined quartzite outpost made whole: a roofed hall with a hearth and a bunk room with four beds.
-buildings.outpost_quartzite_002.displayName = Outpost Lookout Room
-buildings.outpost_quartzite_002.description = A ruined quartzite outpost made whole: a roofed room with two beds under a timber lookout.
-buildings.outpost_quartzite_003.displayName = Outpost Keep
-buildings.outpost_quartzite_003.description = A ruined quartzite outpost made whole: a hearth room and a sleeping loft with three beds, joined by the old stair.
+buildings.outpost_quartzite_001.displayName = Outpost Hall
+buildings.outpost_quartzite_001.description = A ruined quartzite outpost made whole: a crenellated curtain wall with a gate and a wall walk, and a hall with a hearth and four beds in its yard.
+buildings.outpost_quartzite_002.displayName = Outpost Lodge
+buildings.outpost_quartzite_002.description = A ruined quartzite outpost made whole: a crenellated curtain wall with a gate and a wall walk, and a lodge with a hearth and two beds in its yard.
+buildings.outpost_quartzite_003.displayName = Outpost House
+buildings.outpost_quartzite_003.description = A ruined quartzite outpost made whole: a crenellated curtain wall with a gate and a wall walk, and a house with a hearth and three beds in its yard.
 buildings.outpost_quartzite_004.displayName = Outpost Barracks
-buildings.outpost_quartzite_004.description = A ruined quartzite outpost made whole: the curtain wall closed again and a barracks with four beds inside it.
+buildings.outpost_quartzite_004.description = A ruined quartzite outpost made whole: a crenellated curtain wall with a gate and a wall walk, and a barracks with a hearth and four beds in its yard.
 
 items.Aetherhaven_Ruin_Keystone.name = Ruin Keystone
 items.Aetherhaven_Ruin_Keystone.description = A carved quartzite wedge bound in iron. A town's crew sets it into a claimed ruin before the repair can begin.

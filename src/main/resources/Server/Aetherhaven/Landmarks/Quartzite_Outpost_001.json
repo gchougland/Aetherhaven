@@ -86,11 +86,11 @@
     "materials": [
       {
         "item": "Wood_Oak_Trunk",
-        "count": 200
+        "count": 150
       },
       {
         "item": "Rock_Quartzite_Cobble",
-        "count": 300
+        "count": 4500
       },
       {
         "item": "Ingredient_Bar_Iron",

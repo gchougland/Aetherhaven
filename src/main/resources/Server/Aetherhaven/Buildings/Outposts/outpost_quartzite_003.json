@@ -1,7 +1,7 @@
 {
   "id": "outpost_quartzite_003",
-  "displayName": "Outpost Keep",
-  "description": "A ruined quartzite outpost made whole: a hearth room and a sleeping loft with three beds, joined by the old stair.",
+  "displayName": "Outpost House",
+  "description": "A ruined quartzite outpost made whole: a crenellated curtain wall with a gate and a wall walk, and a house with a hearth and three beds in its yard.",
   "prefabPath": "Aetherhaven/Outposts/Quartzite_Outpost_003_Repaired.prefab.json",
   "plotAnchorOffset": [
     -1,
@@ -13,14 +13,14 @@
   "maxHomeResidents": 3,
   "boundsLocal": {
     "min": [
-      -9,
+      -13,
       -6,
-      -13
+      -14
     ],
     "max": [
-      8,
-      15,
-      11
+      9,
+      13,
+      15
     ]
   },
   "materials": [
@@ -30,7 +30,7 @@
     },
     {
       "itemId": "Rock_Quartzite_Cobble",
-      "count": 250
+      "count": 4150
     },
     {
       "itemId": "Ingredient_Bar_Iron",
@@ -43,45 +43,45 @@
   ],
   "pois": [
     {
-      "localX": -2,
-      "localY": 8,
-      "localZ": -11,
-      "blockTypeId": "Furniture_Tavern_Bed",
-      "interactionKind": "SLEEP",
-      "tags": [
-        "SLEEP",
-        "ENERGY"
-      ],
-      "capacity": 1
-    },
-    {
-      "localX": 1,
-      "localY": 8,
-      "localZ": -11,
-      "blockTypeId": "Furniture_Tavern_Bed",
-      "interactionKind": "SLEEP",
-      "tags": [
-        "SLEEP",
-        "ENERGY"
-      ],
-      "capacity": 1
-    },
-    {
-      "localX": 1,
-      "localY": 8,
-      "localZ": -7,
-      "blockTypeId": "Furniture_Tavern_Bed",
-      "interactionKind": "SLEEP",
-      "tags": [
-        "SLEEP",
-        "ENERGY"
-      ],
-      "capacity": 1
-    },
-    {
-      "localX": -2,
+      "localX": -6,
       "localY": 1,
-      "localZ": -8,
+      "localZ": -6,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -3,
+      "localY": 1,
+      "localZ": -6,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 0,
+      "localY": 1,
+      "localZ": -6,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -1,
+      "localY": 1,
+      "localZ": -3,
       "blockTypeId": "Editor_Empty",
       "interactionKind": "NONE",
       "tags": [
@@ -94,5 +94,6 @@
   "styleId": "outpost",
   "tags": [
     "outpost"
-  ]
+  ],
+  "notPlaceable": true
 }
