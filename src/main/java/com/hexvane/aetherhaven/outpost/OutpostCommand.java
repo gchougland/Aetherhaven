@@ -84,6 +84,7 @@ public final class OutpostCommand extends AbstractCommandCollection {
         this.addSubCommand(new BlockSub());
         this.addSubCommand(new ProbeSub());
         this.addSubCommand(new OutpostRepairCommand());
+        this.addSubCommand(new OutpostResidentsCommand());
     }
 
     private enum Action {

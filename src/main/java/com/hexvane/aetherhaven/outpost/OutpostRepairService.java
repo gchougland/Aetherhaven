@@ -1324,6 +1324,8 @@ public final class OutpostRepairService {
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost,
         @Nullable UUID playerUuid
     ) {
+        // Residents go home and the stockpile's goods join the refund below.
+        OutpostResidentsService.onAbandon(world, plugin, town, outpost);
         releaseCrew(world, plugin, town, outpost);
         PlotInstance plot = plotOf(town, outpost);
         OutpostRecord.Repair r = outpost.repairOrNull();

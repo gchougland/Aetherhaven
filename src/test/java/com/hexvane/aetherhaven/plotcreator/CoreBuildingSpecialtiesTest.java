@@ -56,7 +56,8 @@ class CoreBuildingSpecialtiesTest {
     @Test void repairedOutpostsDeclareEveryBedAndLeaveTheSocketFree() throws Exception {
         for(int n=1;n<=4;n++) {
             String id="outpost_quartzite_00"+n;
-            assertEquals(List.of(),CoreBuildingSpecialties.auditedBuildings().get(id),id+" is audited as holding no specialty equipment");
+            // The stockpile is the only functional equipment of a repaired outpost (landmarks stage 5).
+            assertEquals(List.of("Aetherhaven_Outpost_Stockpile"),CoreBuildingSpecialties.auditedBuildings().get(id),id+" is audited as holding its stockpile");
             var def=JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Buildings/Outposts/"+id+".json"))).getAsJsonObject();
             var type=JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Landmarks/Quartzite_Outpost_00"+n+".json"))).getAsJsonObject();
             var plan=type.getAsJsonObject("outpost");

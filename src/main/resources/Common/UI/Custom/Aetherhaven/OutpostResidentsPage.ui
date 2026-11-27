@@ -1,0 +1,189 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+
+$C.@PageOverlay {
+  LayoutMode: Middle;
+
+  $C.@DecoratedContainer {
+    Anchor: (Width: 1000, Height: 700);
+
+    #Title {
+      Label #ResidentsTitle {
+        Style: (...$C.@TitleStyle, HorizontalAlignment: Center);
+        Padding: (Horizontal: 19);
+        Text: "";
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Full: 18);
+
+      Group #ResidentsHeader {
+        LayoutMode: Left;
+        Anchor: (Height: 62, Bottom: 8);
+
+        Group #HeaderIconBox {
+          LayoutMode: Full;
+          Anchor: (Width: 56, Height: 56, Right: 14);
+          Background: #2a1d17;
+          Padding: 4;
+
+          ItemIcon #HeaderIcon {
+            Anchor: (Full: 0);
+            ItemId: "Aetherhaven_Outpost_Stockpile";
+          }
+        }
+
+        Group {
+          LayoutMode: Top;
+          FlexWeight: 1;
+
+          Label #OutpostName {
+            Anchor: (Height: 30);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 21, RenderBold: true, TextColor: #e8dcc8);
+            Text: "";
+          }
+
+          Label #ResidentsNotice {
+            Anchor: (Height: 24);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #c9a27e);
+            Text: "";
+          }
+        }
+
+        Group #BedsBox {
+          LayoutMode: Left;
+          Anchor: (Width: 170, Top: 8);
+
+          AssetImage #BedsIcon {
+            Anchor: (Width: 40, Height: 40, Right: 10);
+            AssetPath: "UI/Custom/blocks.png";
+          }
+
+          Label #BedsLine {
+            Anchor: (Height: 40);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, VerticalAlignment: Center, TextColor: #e8dcc8);
+            Text: "";
+          }
+        }
+      }
+
+      Group #ResidentsBody {
+        LayoutMode: Left;
+        FlexWeight: 1;
+
+        Group #PeoplePanel {
+          LayoutMode: Top;
+          FlexWeight: 1;
+          Anchor: (Right: 14);
+          Padding: (Full: 14);
+          Background: $T.@Panel;
+
+          Label #PeopleHeading {
+            Anchor: (Height: 26);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #c9a27e);
+            Text: "";
+          }
+
+          Label #PeopleIntro {
+            Anchor: (Height: 40, Bottom: 6);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #a9a399);
+            Text: "";
+          }
+
+          Group #PeopleScroll {
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+            FlexWeight: 1;
+
+            Group #PeopleRows {
+              LayoutMode: Top;
+            }
+          }
+
+          Label #PeopleEmpty {
+            Anchor: (Height: 30);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 14, HorizontalAlignment: Center, TextColor: #a9a399);
+            Text: "";
+            Visible: false;
+          }
+        }
+
+        Group #WorkPanel {
+          LayoutMode: Top;
+          Anchor: (Width: 360);
+          Padding: (Full: 14);
+          Background: $T.@Panel;
+
+          Label #SpecialtyHeading {
+            Anchor: (Height: 26);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #c9a27e);
+            Text: "";
+          }
+
+          Group #SpecialtyRows {
+            LayoutMode: Top;
+            Anchor: (Bottom: 6);
+          }
+
+          Label #StockHeading {
+            Anchor: (Height: 26, Top: 4);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #c9a27e);
+            Text: "";
+          }
+
+          Group #StockScroll {
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+            FlexWeight: 1;
+
+            Group #StockRows {
+              LayoutMode: Top;
+            }
+          }
+
+          Label #StockEmpty {
+            Anchor: (Height: 24);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a9a399);
+            Text: "";
+            Visible: false;
+          }
+
+          Label #StacksLine {
+            Anchor: (Height: 22, Top: 4);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #e8dcc8);
+            Text: "";
+          }
+
+          $C.@ProgressBar #StacksBar {
+            Anchor: (Height: 10, Top: 2, Bottom: 6);
+            Value: 0.0;
+          }
+
+          Label #CarryLine {
+            Anchor: (Height: 36);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #a9a399);
+            Text: "";
+          }
+
+          Group #WorkButtons {
+            LayoutMode: Left;
+            Anchor: (Height: 44, Top: 6);
+
+            $C.@TextButton #TakeButton {
+              Anchor: (Right: 10);
+              Text: "";
+            }
+
+            $C.@SecondaryTextButton #DoneButton {
+              Text: "";
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

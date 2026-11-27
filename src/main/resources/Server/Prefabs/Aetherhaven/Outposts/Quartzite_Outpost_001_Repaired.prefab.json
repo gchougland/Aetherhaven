@@ -31059,12 +31059,6 @@
       "name": "Empty"
     },
     {
-      "x": 8,
-      "y": 7,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
       "x": 9,
       "y": 7,
       "z": 8,
@@ -72115,6 +72109,12 @@
       "y": 19,
       "z": 1,
       "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": 8,
+      "name": "Aetherhaven_Outpost_Stockpile"
     }
   ]
 }

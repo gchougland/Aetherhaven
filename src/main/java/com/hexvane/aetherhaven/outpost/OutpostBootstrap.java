@@ -59,6 +59,14 @@ public final class OutpostBootstrap {
             },
             OutpostListLabelEntity.CODEC);
         host.getEntityStoreRegistry().registerSystem(new OutpostRepairSystem(core));
+        // Residents and resources (stage 5): production on game time, the stockpile, and the resident page behind
+        // the standard's Residents, Specialty and Stockpile rows.
+        core.getCodecRegistry(Interaction.CODEC)
+            .register(UseStockpileInteraction.TYPE_ID, UseStockpileInteraction.class, UseStockpileInteraction.CODEC);
+        host.getEntityStoreRegistry().registerSystem(new OutpostProductionSystem(core));
+        for (String row : List.of("Residents", "Specialty", "Stockpile")) {
+            OutpostStandardPage.setRowOpener(row, (ref, store, townId, outpostId) -> OutpostResidentsPage.open(ref, store, townId, outpostId, null));
+        }
         // Whoever finishes a repair plot (the crew, or an admin's instant finish) leaves the standard's cells alone.
         com.hexvane.aetherhaven.construction.assembly.PlotAssemblyService.setCompletionKeepProvider(OutpostRepairService::keepCellsOf);
         PostingPlaceResolver.register(PostingPlace.Kind.OUTPOST, new OutpostResolver());

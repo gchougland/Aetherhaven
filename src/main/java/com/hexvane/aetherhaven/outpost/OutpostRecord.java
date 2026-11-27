@@ -100,6 +100,81 @@ public final class OutpostRecord {
         }
     }
 
+    /** What a repaired outpost makes and holds (design 12.3, 12.4); null until a specialty is first chosen. */
+    @SerializedName("production")
+    private Production production;
+
+    /**
+     * Saved production of a repaired outpost. Changed only on the world thread; save the town afterwards. The rules
+     * are {@link OutpostProduction}; the service is {@link OutpostResidentsService}.
+     */
+    public static final class Production {
+        /** The chosen specialty id from the plan's list (or its fixed product), or null before one is chosen. */
+        @SerializedName("specialty")
+        public String specialty;
+        /** Game time (world clock epoch seconds) up to which production has been counted. */
+        @SerializedName("cursor")
+        public Long cursor;
+        /** After a change of specialty nothing is made before this game time (design 12.3: a day of output). */
+        @SerializedName("idleUntil")
+        public Long idleUntil;
+        /** Whole goods in the stockpile, by item id. */
+        @SerializedName("stock")
+        public java.util.LinkedHashMap<String, Integer> stock;
+        /** Part made goods, by item id: below one each, kept so nothing earned is lost between counts. */
+        @SerializedName("part")
+        public java.util.LinkedHashMap<String, Double> part;
+        /** The game day (counted from dawn) whose dawn was last handled. */
+        @SerializedName("dawnDay")
+        public Long dawnDay;
+        /** Goods carried home at the last dawn carry, and the dawn it happened. */
+        @SerializedName("lastCarried")
+        public Integer lastCarried;
+        @SerializedName("lastCarriedDay")
+        public Long lastCarriedDay;
+
+        @Nonnull
+        public java.util.LinkedHashMap<String, Integer> stock() {
+            if (stock == null) {
+                stock = new java.util.LinkedHashMap<>();
+            }
+            return stock;
+        }
+
+        @Nonnull
+        public java.util.LinkedHashMap<String, Double> part() {
+            if (part == null) {
+                part = new java.util.LinkedHashMap<>();
+            }
+            return part;
+        }
+
+        /** Whole goods held, of every kind. */
+        public int total() {
+            int n = 0;
+            if (stock != null) {
+                for (int v : stock.values()) {
+                    n += Math.max(0, v);
+                }
+            }
+            return n;
+        }
+    }
+
+    /** The outpost's production, or null when none was ever set up. */
+    @Nullable
+    public Production productionOrNull() {
+        return production;
+    }
+
+    @Nonnull
+    public Production production() {
+        if (production == null) {
+            production = new Production();
+        }
+        return production;
+    }
+
     @Nullable
     public UUID plotId() {
         try {

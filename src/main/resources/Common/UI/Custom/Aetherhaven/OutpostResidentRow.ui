@@ -1,0 +1,71 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+
+Group #OutpostResidentEntry {
+  LayoutMode: Left;
+  Anchor: (Height: 76, Bottom: 6);
+  Padding: (Horizontal: 10, Vertical: 6);
+  Background: $T.@Card;
+
+  AssetImage #PersonPortrait {
+    Anchor: (Width: 60, Height: 60, Right: 12, Top: 2);
+    FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+  }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    Label #PersonName {
+      Anchor: (Height: 24);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, TextColor: #e8dcc8);
+      Text: "";
+    }
+
+    Label #PersonPosting {
+      Anchor: (Height: 20);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a9a399);
+      Text: "";
+    }
+
+    Label #PersonWhy {
+      Anchor: (Height: 18);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #c98a84);
+      Text: "";
+    }
+  }
+
+  Group #PersonSkill {
+    LayoutMode: Left;
+    Anchor: (Width: 170, Top: 10);
+
+    AssetImage #PersonSkillIcon {
+      Anchor: (Width: 32, Height: 32, Right: 8);
+      AssetPath: "UI/Custom/pickaxe.png";
+    }
+
+    Group {
+      LayoutMode: Top;
+      FlexWeight: 1;
+
+      Label #PersonSkillLevel {
+        Anchor: (Height: 20);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #c9a27e);
+        Text: "";
+      }
+
+      Label #PersonRate {
+        Anchor: (Height: 18);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #a9a399);
+        Text: "";
+      }
+    }
+  }
+
+  Group #PersonTick {
+    Anchor: (Width: 40, Top: 14);
+
+    $C.@CheckBox #PersonCheck {
+    }
+  }
+}

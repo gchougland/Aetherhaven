@@ -2429,7 +2429,8 @@ public final class TownRecord {
             if (p.getState() != PlotInstanceState.COMPLETE) {
                 continue;
             }
-            if (!constructionCatalog.matchesGameplayConstruction(
+            // A bed in a repaired outpost's fort is a home too (landmarks design 12.1): its resident is housed.
+            if (p.getOutpostId() == null && !constructionCatalog.matchesGameplayConstruction(
                 p.getConstructionId(),
                 AetherhavenConstants.CONSTRUCTION_PLOT_HOUSE
             )) {

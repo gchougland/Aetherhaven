@@ -27,8 +27,8 @@
   "plot_stables": [],
   "plot_warehouse": ["Aetherhaven_Warehouse_Ledger_Desk"],
   "plot_shop_corner": ["Aetherhaven_Shop_Sign", "Aetherhaven_Stock_Chest", "Aetherhaven_Strongroom_Door", "Aetherhaven_Shop_Safe"],
-  "outpost_quartzite_001": [],
-  "outpost_quartzite_002": [],
-  "outpost_quartzite_003": [],
-  "outpost_quartzite_004": []
+  "outpost_quartzite_001": ["Aetherhaven_Outpost_Stockpile"],
+  "outpost_quartzite_002": ["Aetherhaven_Outpost_Stockpile"],
+  "outpost_quartzite_003": ["Aetherhaven_Outpost_Stockpile"],
+  "outpost_quartzite_004": ["Aetherhaven_Outpost_Stockpile"]
 }
