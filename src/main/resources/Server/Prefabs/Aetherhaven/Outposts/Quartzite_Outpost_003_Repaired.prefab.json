@@ -40311,13 +40311,17 @@
       "x": -4,
       "y": 10,
       "z": -14,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 2,
+      "support": 15
     },
     {
       "x": 2,
       "y": 10,
       "z": -14,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 2,
+      "support": 15
     },
     {
       "x": 6,
@@ -41832,7 +41836,9 @@
       "x": -13,
       "y": 10,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 3,
+      "support": 15
     },
     {
       "x": -12,
@@ -41980,7 +41986,9 @@
       "x": 11,
       "y": 10,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -12,
@@ -42688,7 +42696,9 @@
       "x": -13,
       "y": 10,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 3,
+      "support": 15
     },
     {
       "x": -12,
@@ -42834,7 +42844,9 @@
       "x": 11,
       "y": 10,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -12,
@@ -44368,7 +44380,8 @@
       "x": 2,
       "y": 10,
       "z": 14,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "support": 15
     },
     {
       "x": 6,
@@ -45364,7 +45377,8 @@
       "x": -6,
       "y": 11,
       "z": -8,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "support": 15
     },
     {
       "x": -5,
@@ -45394,7 +45408,8 @@
       "x": -1,
       "y": 11,
       "z": -8,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "support": 15
     },
     {
       "x": 0,
@@ -45424,7 +45439,8 @@
       "x": 4,
       "y": 11,
       "z": -8,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "support": 15
     },
     {
       "x": 5,
@@ -45647,7 +45663,9 @@
       "x": -7,
       "y": 11,
       "z": -6,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -6,
@@ -45735,7 +45753,9 @@
       "x": 5,
       "y": 11,
       "z": -6,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 3,
+      "support": 15
     },
     {
       "x": 6,
@@ -46533,7 +46553,9 @@
       "x": -7,
       "y": 11,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -6,
@@ -47393,7 +47415,9 @@
       "x": -7,
       "y": 11,
       "z": 6,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -6,
@@ -47733,7 +47757,9 @@
       "x": 4,
       "y": 11,
       "z": 8,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 2,
+      "support": 15
     },
     {
       "x": 5,
