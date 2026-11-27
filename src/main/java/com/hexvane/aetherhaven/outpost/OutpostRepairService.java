@@ -312,6 +312,28 @@ public final class OutpostRepairService {
         return out;
     }
 
+    /** The keep cells of a repair plot, found from the plot alone; null when it belongs to no outpost here. */
+    @Nullable
+    static java.util.Collection<int[]> keepCellsOf(@Nonnull World world, @Nonnull PlotInstance plot) {
+        TownManager tm = AetherhavenWorldRegistries.getTownManagerIfLoaded(world);
+        String id = plot.getOutpostId();
+        if (tm == null || id == null) {
+            return null;
+        }
+        for (TownRecord town : tm.allTowns()) {
+            List<OutpostRecord> outposts = town.peekOutposts();
+            if (outposts == null) {
+                continue;
+            }
+            for (OutpostRecord o : outposts) {
+                if (o.id().equalsIgnoreCase(id)) {
+                    return protectedCellList(world, o);
+                }
+            }
+        }
+        return null;
+    }
+
     @Nonnull
     static Set<Long> protectedCells(@Nonnull World world, @Nonnull OutpostRecord outpost) {
         Set<Long> out = new HashSet<>();
@@ -394,7 +416,11 @@ public final class OutpostRepairService {
             if (action == OutpostRepair.CellAction.CLEAR) {
                 clears++;
             } else if (action == OutpostRepair.CellAction.PLACE) {
-                toPlace.merge(targetId, 1, Integer::sum);
+                // Soil is never billed: grass and dirt change into each other by themselves, so a ruin always
+                // differs from its prefab by a few of them. The crew sets them for nothing.
+                if (!targetId.startsWith("Soil_")) {
+                    toPlace.merge(targetId, 1, Integer::sum);
+                }
                 if (!ConstructionPasteOps.isInteractiveBlockEntityOrigin(pb, blockTypes)) {
                     places++;
                 }
@@ -425,11 +451,18 @@ public final class OutpostRepairService {
         }
         ArrayList<MaterialRequirement> bill = new ArrayList<>();
         if (!plan.materials().isEmpty()) {
+            // The plan's bill is for a whole, untouched ruin. A ruin that is already part repaired (the standard was
+            // lowered and raised again) is charged only the share still to do, as a counted bill is.
+            int whole = wholeWork(world, plugin, outpost, plot);
             for (OutpostPlan.Material m : plan.materials()) {
+                int count = OutpostRepair.shareOfBill(m.count(), scan.work(), whole);
+                if (count <= 0) {
+                    continue;
+                }
                 // "resource:<ResourceTypeId>" asks for any item of that kind (any wood); anything else is an item id.
                 bill.add(m.item().startsWith(RESOURCE)
-                    ? MaterialRequirement.ofResourceType(m.item().substring(RESOURCE.length()).trim(), m.count())
-                    : MaterialRequirement.ofItem(m.item(), m.count()));
+                    ? MaterialRequirement.ofResourceType(m.item().substring(RESOURCE.length()).trim(), count)
+                    : MaterialRequirement.ofItem(m.item(), count));
             }
         } else {
             for (MaterialRequirement line : plugin.getPrefabMaterialsService().generateFromBlockCounts(scan.blocksToPlace())) {
@@ -449,6 +482,49 @@ public final class OutpostRepairService {
         LOG.atInfo().log("Repair bill for %s: %d lines, %d to clear, %d to place (%s)", outpost, bill.size(),
             scan.clears(), scan.places(), plan.materials().isEmpty() ? "from the ruin as it stands" : "from the plan");
         return true;
+    }
+
+    /**
+     * The work the repair would be on the ruin exactly as the game generates it: the repaired prefab against the
+     * ruin's own prefab, cell for cell. 0 when either cannot be read (the plan's bill is then charged whole).
+     */
+    static int wholeWork(
+        @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull OutpostRecord outpost, @Nonnull PlotInstance plot
+    ) {
+        ConstructionDefinition def = plugin.getConstructionCatalog().get(plot.getConstructionId());
+        IPrefabBuffer repaired = def == null ? null : PrefabResolveUtil.resolvePrefabBuffer(def.getPrefabPath());
+        LandmarkRecord landmark = landmarkOf(world, outpost);
+        LandmarkType type = landmark == null ? null : Landmarks.typeOf(landmark);
+        IPrefabBuffer ruin = type == null || type.prefabs().isEmpty() ? null : PrefabResolveUtil.resolvePrefabBuffer(type.prefabs().get(0));
+        if (repaired == null || ruin == null) {
+            return 0;
+        }
+        var blockTypes = BlockType.getAssetMap();
+        Map<Long, BlockType> ruinCells = new java.util.HashMap<>();
+        for (PendingBlock pb : ConstructionPasteOps.buildSequence(ruin, plot.resolvePrefabYaw()).pendingBlocks()) {
+            BlockType t = pb.blockId() == 0 || pb.filler() != 0 ? null : blockTypes.getAsset(pb.blockId());
+            if (t != null) {
+                ruinCells.put(pack(pb.x(), pb.y() + 1024, pb.z()), t);
+            }
+        }
+        int work = 0;
+        for (PendingBlock pb : ConstructionPasteOps.buildSequence(repaired, plot.resolvePrefabYaw()).pendingBlocks()) {
+            if (pb.filler() != 0) {
+                continue;
+            }
+            BlockType target = pb.blockId() == 0 ? null : blockTypes.getAsset(pb.blockId());
+            String targetId = target == null || target.getMaterial() == com.hypixel.hytale.protocol.BlockMaterial.Empty ? null : idOf(target);
+            if (targetId == null && !ConstructionPasteOps.isPureAirPrefabCell(pb)) {
+                continue;
+            }
+            BlockType was = ruinCells.get(pack(pb.x(), pb.y() + 1024, pb.z()));
+            if (OutpostRepair.diff(idOf(was), 0, AssemblyObstructionUtil.isSoftClearingSkippedBlock(was), targetId, 0, false)
+                != OutpostRepair.CellAction.LEAVE
+                && (targetId == null || !ConstructionPasteOps.isInteractiveBlockEntityOrigin(pb, blockTypes))) {
+                work++;
+            }
+        }
+        return work;
     }
 
     /** The keystone the plan names, or null. */

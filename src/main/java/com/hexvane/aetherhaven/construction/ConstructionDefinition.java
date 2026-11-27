@@ -269,6 +269,17 @@ public final class ConstructionDefinition {
     private boolean excludeFromTownJournal;
 
     /**
+     * When true, this building is never offered as a plot a player can place, craft a token for, or open in the
+     * building tools: something else in the mod builds it (an outpost's repair is made by claiming the outpost).
+     */
+    @SerializedName("notPlaceable")
+    private boolean notPlaceable;
+
+    public boolean isNotPlaceable() {
+        return notPlaceable;
+    }
+
+    /**
      * Kept so already placed plots still count as houses or workplaces after the prefab was removed from the mod.
      * Not craftable or placeable.
      */

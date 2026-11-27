@@ -262,6 +262,20 @@ public final class OutpostRepair {
         return out;
     }
 
+    /**
+     * One line of a plan's bill for a ruin that is already part repaired: the share of the work still to do, rounded
+     * up, and never more than the plan asks. With nothing known about the whole (0), the line is charged whole.
+     */
+    public static int shareOfBill(int planCount, int workLeft, int wholeWork) {
+        if (wholeWork <= 0 || workLeft >= wholeWork) {
+            return planCount;
+        }
+        if (workLeft <= 0) {
+            return 0;
+        }
+        return Math.min(planCount, (int) Math.ceil((double) planCount * workLeft / wholeWork - 1e-9));
+    }
+
     /** Why a townsfolk cannot be ticked on the crew page, or null when they can. */
     public enum Ineligible {
         NOT_EMPLOYED,

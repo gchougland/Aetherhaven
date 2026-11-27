@@ -695,6 +695,10 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
             sendError(store, ref, "This building now comes from the marketplace.");
             return false;
         }
+        if (def.isNotPlaceable()) {
+            sendError(store, ref, "This building cannot be placed as a plot.");
+            return false;
+        }
         String unloaded = unloadedBlocksError(def);
         if (unloaded != null) {
             sendError(store, ref, unloaded);

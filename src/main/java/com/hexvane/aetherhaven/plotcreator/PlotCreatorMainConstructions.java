@@ -130,7 +130,7 @@ public final class PlotCreatorMainConstructions {
         if (def == null || def.getId() == null || def.getId().isBlank()) {
             return false;
         }
-        if (def.isDecorationPlot() || def.isWallSegment()) {
+        if (def.isDecorationPlot() || def.isWallSegment() || def.isNotPlaceable()) {
             return false;
         }
         return def.getCountsAsConstructionIds().isEmpty();

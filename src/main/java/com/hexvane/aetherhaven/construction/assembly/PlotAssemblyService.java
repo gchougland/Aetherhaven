@@ -183,6 +183,23 @@ public final class PlotAssemblyService {
         COMPLETION_KEEP.put(plotId, keep);
     }
 
+    /** Asked for a crew only plot's keep cells when none are set (after a restart, or before its crew ever worked). */
+    @Nullable
+    private static volatile java.util.function.BiFunction<World, PlotInstance, java.util.Collection<int[]>> completionKeepProvider;
+
+    public static void setCompletionKeepProvider(
+        @Nullable java.util.function.BiFunction<World, PlotInstance, java.util.Collection<int[]>> provider
+    ) {
+        completionKeepProvider = provider;
+    }
+
+    private static void ensureCompletionKeepCells(@Nonnull World world, @Nonnull PlotInstance plot) {
+        java.util.function.BiFunction<World, PlotInstance, java.util.Collection<int[]>> provider = completionKeepProvider;
+        if (provider != null && plot.isCrewOnly() && !COMPLETION_KEEP.containsKey(plot.getPlotId())) {
+            setCompletionKeepCells(plot.getPlotId(), provider.apply(world, plot));
+        }
+    }
+
     @Nonnull
     static List<PendingBlock> withoutKeptCells(@Nonnull UUID plotId, @Nonnull Vector3i anchor, @Nonnull List<PendingBlock> cells) {
         java.util.Set<Vector3i> keep = COMPLETION_KEEP.get(plotId);
@@ -1427,6 +1444,7 @@ public final class PlotAssemblyService {
         }
         AssemblyCompletionProgress progress = AssemblyWorldRegistry.completionProgress(world, plotId);
         if (progress == null) {
+            ensureCompletionKeepCells(world, plot);
             IPrefabBuffer completionBuffer = acquireCompletionPrefabBuffer(plugin, job);
             boolean borrowed = completionBuffer != job.buffer();
             progress = new AssemblyCompletionProgress(completionBuffer, borrowed);
@@ -1571,8 +1589,10 @@ public final class PlotAssemblyService {
         @Nonnull PlotInstance plot,
         @Nonnull PlotAssemblyJob job
     ) {
-        if (plot.isBuildAsDecoration()) {
-            // The force paste below rereads the whole prefab and would put the working blocks back.
+        ensureCompletionKeepCells(world, plot);
+        if (plot.isBuildAsDecoration() || COMPLETION_KEEP.containsKey(plot.getPlotId())) {
+            // The force paste below rereads the whole prefab: it would put the working blocks back, and it would
+            // write over cells this plot must keep (an outpost's raised standard). The stepped pass leaves both out.
             completeAssembly(world, plugin, entityStore, town, plot, job);
             return;
         }

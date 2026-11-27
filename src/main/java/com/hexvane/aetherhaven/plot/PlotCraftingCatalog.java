@@ -238,7 +238,7 @@ public final class PlotCraftingCatalog {
     }
 
     static boolean isCraftable(@Nonnull ConstructionDefinition def) {
-        if (def.isLegacyPlotSupport()) {
+        if (def.isLegacyPlotSupport() || def.isNotPlaceable()) {
             return false;
         }
         if (def.isWallSegment()) {

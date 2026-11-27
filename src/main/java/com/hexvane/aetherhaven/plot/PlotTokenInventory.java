@@ -60,7 +60,7 @@ public final class PlotTokenInventory {
     ) {
         ObjectArrayList<String> ids = new ObjectArrayList<>();
         for (ConstructionDefinition d : plugin.getConstructionCatalog().list()) {
-            if (d.isWallSegment() || d.isLegacyPlotSupport()) {
+            if (d.isWallSegment() || d.isLegacyPlotSupport() || d.isNotPlaceable()) {
                 continue;
             }
             if (hasPlotToken(inv, d)) {
@@ -78,7 +78,7 @@ public final class PlotTokenInventory {
         ObjectArrayList<PlotTokenPlacementOption> options = new ObjectArrayList<>();
         Set<String> seenValues = new LinkedHashSet<>();
         for (ConstructionDefinition d : plugin.getConstructionCatalog().list()) {
-            if (d.isWallSegment() || d.isLegacyPlotSupport()) {
+            if (d.isWallSegment() || d.isLegacyPlotSupport() || d.isNotPlaceable()) {
                 continue;
             }
             if (hasPlotToken(inv, d)) {

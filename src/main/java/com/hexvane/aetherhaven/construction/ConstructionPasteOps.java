@@ -74,6 +74,9 @@ public final class ConstructionPasteOps {
      */
     private static final int INTERACTIVE_BLOCK_PLACE_SETTINGS = 10;
 
+    /** Emptying one cell of a block several cells big without breaking the rest: no state, no filler break. */
+    private static final int FILLER_REWRITE_CLEAR_SETTINGS = 2 | 16;
+
     /**
      * {@link com.hypixel.hytale.server.core.universe.world.accessor.BlockAccessor#placeBlock} settings for prefab
      * construction ({@link com.hypixel.hytale.server.core.util.PrefabUtil} uses {@code 0} for force paste).
@@ -573,6 +576,10 @@ public final class ConstructionPasteOps {
                 return false;
             }
         }
+        // The origin is set without its other cells (see INTERACTIVE_BLOCK_PLACE_SETTINGS), and the prefab's own
+        // entries for those cells are never written as blocks. They are filled here, whether the origin was set just
+        // now or stood already, so a bed, a wardrobe or a bench takes up all of its cells.
+        ensureFillerCells(world, bx, by, bz, block, RotationTuple.get(pb.blockRotation()).index());
         if (pb.supportValue() != 0 || PrefabSupportUtil.requiresNeighborSupport(block, pb.blockRotation())) {
             Ref<ChunkStore> columnRef = ChunkSectionBlockUtil.columnRef(world, chunk);
             if (columnRef != null) {
@@ -1030,6 +1037,67 @@ public final class ConstructionPasteOps {
             rotation,
             holder
         );
+    }
+
+    /**
+     * Whether one cell of a block several cells big should be written as that block's part: only when the cell is
+     * free (air or soft growth). A cell that already is the right part is left, and a cell holding anything else is
+     * never overwritten.
+     *
+     * @param worldFiller the part number the cell holds now, 0 for a whole block or air
+     */
+    public static boolean shouldWriteFillerCell(
+        @Nullable String worldBlockId, boolean worldSoft, int worldFiller, @Nonnull String blockId, int wantFiller
+    ) {
+        if (wantFiller == FillerBlockUtil.NO_FILLER) {
+            return false;
+        }
+        if (worldBlockId == null || "Empty".equals(worldBlockId) || worldSoft) {
+            return true;
+        }
+        return blockId.equals(worldBlockId) && worldFiller != wantFiller && worldFiller != FillerBlockUtil.NO_FILLER;
+    }
+
+    /**
+     * Fills the cells a block several cells big takes up beside its origin, from its hitbox at this rotation.
+     *
+     * @return how many cells were written
+     */
+    public static int ensureFillerCells(
+        @Nonnull World world, int bx, int by, int bz, @Nonnull BlockType block, int rotationIndex
+    ) {
+        String key = block.getId();
+        int blockId = key == null ? -1 : BlockType.getAssetMap().getIndex(key);
+        com.hypixel.hytale.server.core.asset.type.blockhitbox.BlockBoundingBoxes boxes =
+            com.hypixel.hytale.server.core.asset.type.blockhitbox.BlockBoundingBoxes.getAssetMap().getAsset(block.getHitboxTypeIndex());
+        if (blockId < 0 || boxes == null) {
+            return 0;
+        }
+        int[] written = {0};
+        FillerBlockUtil.forEachFillerBlock(boxes.get(rotationIndex), (dx, dy, dz) -> {
+            int want = FillerBlockUtil.pack(dx, dy, dz);
+            int x = bx + dx;
+            int y = by + dy;
+            int z = bz + dz;
+            if ((dx == 0 && dy == 0 && dz == 0) || ChunkSectionBlockUtil.sectionRefAt(world, x, y, z) == null) {
+                return;
+            }
+            BlockType here = ChunkSectionBlockUtil.blockType(world, x, y, z);
+            String hereId = here == null || here == BlockType.EMPTY ? null : here.getId();
+            if (!shouldWriteFillerCell(hereId, AssemblyObstructionUtil.isSoftClearingSkippedBlock(here),
+                ChunkSectionBlockUtil.filler(world, x, y, z), key, want)) {
+                return;
+            }
+            if (key.equals(hereId)) {
+                // The same block in the cell as the wrong part: the engine skips a write of the same block, so the
+                // cell is emptied first, without breaking the block it belongs to.
+                ChunkSectionBlockUtil.setBlockEmpty(world, x, y, z, FILLER_REWRITE_CLEAR_SETTINGS);
+            }
+            if (ChunkSectionBlockUtil.setBlock(world, x, y, z, blockId, block, rotationIndex, want, INTERACTIVE_BLOCK_PLACE_SETTINGS)) {
+                written[0]++;
+            }
+        });
+        return written[0];
     }
 
     private static boolean tryPlaceBlockAt(

@@ -345,6 +345,65 @@ class OutpostRepairTest {
             asMap(OutpostRepair.refundByShare(deposited, 1, 698, "Aetherhaven_Ruin_Keystone")));
     }
 
+    @Test
+    void aPlanBillIsChargedOnlyForTheWorkStillToDo() {
+        // A whole ruin pays the plan's bill; one lowered at 80 percent and raised again pays a fifth of it.
+        assertEquals(300, OutpostRepair.shareOfBill(300, 698, 698));
+        assertEquals(300, OutpostRepair.shareOfBill(300, 720, 698), "more left than the plan knew of: never more than the plan");
+        assertEquals(60, OutpostRepair.shareOfBill(300, 140, 698 + 2));
+        assertEquals(1, OutpostRepair.shareOfBill(12, 1, 698), "a part of one is one");
+        assertEquals(0, OutpostRepair.shareOfBill(300, 0, 698));
+        assertEquals(300, OutpostRepair.shareOfBill(300, 140, 0), "the whole is not known: charged whole");
+    }
+
+    @Test
+    void furnitureSetAtTheFinishTakesUpAllOfItsCells() throws IOException {
+        // Furniture with a block entity (a bed, a chest, a bench) is set at the finish with the engine told not to
+        // set its other cells, and the prefab's entries for them are never written. The finishing call fills them.
+        String paste = Files.readString(MAIN.resolve("construction/ConstructionPasteOps.java"), StandardCharsets.UTF_8);
+        int start = paste.indexOf("private static boolean placeInteractiveBlockEntityCell(");
+        int end = paste.indexOf("private static WorldChunk resolveTickingChunk(", start);
+        assertTrue(start > 0 && end > start);
+        assertTrue(paste.substring(start, end).contains("ensureFillerCells("), "the finishing call fills the other cells");
+        assertTrue(paste.contains("INTERACTIVE_BLOCK_PLACE_SETTINGS = 10;"), "8 is SetBlockSettings.NO_SET_FILLER");
+        assertEquals(8, com.hypixel.hytale.server.core.universe.world.SetBlockSettings.NO_SET_FILLER);
+    }
+
+    @Test
+    void theOtherCellsOfABlockSeveralCellsBigAreFilledOnlyWhereFree() {
+        String bed = "Furniture_Tavern_Bed";
+        // A rotated bed's second cell: free, so it is written as part 1 of the bed.
+        assertTrue(com.hexvane.aetherhaven.construction.ConstructionPasteOps.shouldWriteFillerCell(null, false, 0, bed, 1));
+        assertTrue(com.hexvane.aetherhaven.construction.ConstructionPasteOps.shouldWriteFillerCell("Plant_Grass_Sharp", true, 0, bed, 1));
+        // Already that part: left. Another part of the same bed by mistake: set right.
+        assertFalse(com.hexvane.aetherhaven.construction.ConstructionPasteOps.shouldWriteFillerCell(bed, false, 1, bed, 1));
+        assertTrue(com.hexvane.aetherhaven.construction.ConstructionPasteOps.shouldWriteFillerCell(bed, false, 32, bed, 1));
+        // A neighbouring bed's own origin, a wall, a chest: never written over. The origin itself is no part.
+        assertFalse(com.hexvane.aetherhaven.construction.ConstructionPasteOps.shouldWriteFillerCell(bed, false, 0, bed, 1));
+        assertFalse(com.hexvane.aetherhaven.construction.ConstructionPasteOps.shouldWriteFillerCell("Rock_Quartzite_Brick", false, 0, bed, 1));
+        assertFalse(com.hexvane.aetherhaven.construction.ConstructionPasteOps.shouldWriteFillerCell(null, false, 0, bed, 0));
+    }
+
+    @Test
+    void outpostBuildingsCanBeMarkedNotPlaceableAndEveryPlacementListAsks() throws IOException {
+        com.hexvane.aetherhaven.construction.ConstructionDefinition plain =
+            new Gson().fromJson("{\"id\":\"plot_barn\"}", com.hexvane.aetherhaven.construction.ConstructionDefinition.class);
+        assertFalse(plain.isNotPlaceable());
+        assertTrue(new Gson().fromJson("{\"id\":\"outpost_quartzite_001\",\"notPlaceable\":true}",
+            com.hexvane.aetherhaven.construction.ConstructionDefinition.class).isNotPlaceable());
+        for (String file : List.of("ui/BuildingEditorPage.java", "plot/PlotCraftingCatalog.java",
+            "plotcreator/PlotCreatorMainConstructions.java", "plot/PlotTokenInventory.java", "ui/PlotPlacementPage.java")) {
+            assertTrue(Files.readString(MAIN.resolve(file), StandardCharsets.UTF_8).contains("isNotPlaceable()"), file);
+        }
+        // Every outpost command needs operator rights, as the mod's other test commands do.
+        for (String file : List.of("outpost/OutpostCommand.java", "outpost/OutpostRepairCommand.java")) {
+            String source = Files.readString(MAIN.resolve(file), StandardCharsets.UTF_8);
+            int supers = source.split("            super\\(", -1).length - 1 + source.split("\n        super\\(", -1).length - 1;
+            int guards = source.split("setPermissionGroups\\(\"hytale:WorldEditor\"\\)", -1).length - 1;
+            assertEquals(supers, guards, file + ": every command and subcommand sets the operator group");
+        }
+    }
+
     private static Map<String, Integer> asMap(List<MaterialRequirement> list) {
         Map<String, Integer> out = new HashMap<>();
         for (MaterialRequirement m : list) {

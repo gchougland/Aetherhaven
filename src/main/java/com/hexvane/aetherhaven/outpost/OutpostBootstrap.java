@@ -59,6 +59,8 @@ public final class OutpostBootstrap {
             },
             OutpostListLabelEntity.CODEC);
         host.getEntityStoreRegistry().registerSystem(new OutpostRepairSystem(core));
+        // Whoever finishes a repair plot (the crew, or an admin's instant finish) leaves the standard's cells alone.
+        com.hexvane.aetherhaven.construction.assembly.PlotAssemblyService.setCompletionKeepProvider(OutpostRepairService::keepCellsOf);
         PostingPlaceResolver.register(PostingPlace.Kind.OUTPOST, new OutpostResolver());
         // Using a landmark's socket raises a Town Standard there. Every answer, a refusal included, is ours to give.
         com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.setUseHandler((world, player, landmark, socket) -> {

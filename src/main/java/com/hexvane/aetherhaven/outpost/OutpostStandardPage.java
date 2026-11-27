@@ -169,14 +169,10 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
             missingLines += ok ? 0 : 1;
             c.append(MATERIAL_ROWS, "Aetherhaven/OutpostMaterialRow.ui");
             String row = MATERIAL_ROWS + "[" + i + "]";
-            boolean anyOfAKind = line.getResourceTypeId() != null && !line.getResourceTypeId().isBlank();
-            String picture = anyOfAKind ? com.hexvane.aetherhaven.ui.UiMaterialIcons.assetPathFor(line) : null;
-            c.set(row + " #MaterialIcon.Visible", !anyOfAKind);
-            c.set(row + " #MaterialImage.Visible", anyOfAKind);
-            if (anyOfAKind && picture != null && !picture.isBlank()) {
+            // The picture the plot construction page uses: an item's icon, or the icon of a kind for "any wood".
+            String picture = com.hexvane.aetherhaven.ui.UiMaterialIcons.assetPathFor(line);
+            if (picture != null && !picture.isBlank()) {
                 c.set(row + " #MaterialImage.AssetPath", picture);
-            } else if (!anyOfAKind && line.getItemId() != null) {
-                c.set(row + " #MaterialIcon.ItemId", line.getItemId());
             }
             c.set(row + " #MaterialName.Text", Message.raw(UiMaterialLabels.displayLabelFor(line)));
             c.set(row + " #MaterialBar.Value", (float) (line.getCount() <= 0 ? 1.0 : (double) have / line.getCount()));

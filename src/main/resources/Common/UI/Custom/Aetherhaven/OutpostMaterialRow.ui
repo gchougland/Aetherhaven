@@ -7,15 +7,17 @@ Group #OutpostMaterialEntry {
   Padding: (Horizontal: 8, Vertical: 4);
   Background: $T.@Card;
 
-  ItemIcon #MaterialIcon {
+  // The same picture the plot construction page shows: the item's icon, or the picture of a kind ("any wood").
+  Group #MaterialIconBox {
+    LayoutMode: Full;
     Anchor: (Width: 40, Height: 40, Right: 12, Top: 2);
-  }
+    Background: #1a2530;
+    Padding: 2;
 
-  // A line that takes any item of a kind ("any soil") shows the picture of that kind instead.
-  AssetImage #MaterialImage {
-    Anchor: (Width: 40, Height: 40, Right: 12, Top: 2);
-    FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
-    Visible: false;
+    AssetImage #MaterialImage {
+      Anchor: (Full: 0);
+      FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+    }
   }
 
   Group {

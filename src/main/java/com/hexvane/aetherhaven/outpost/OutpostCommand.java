@@ -154,6 +154,7 @@ public final class OutpostCommand extends AbstractCommandCollection {
 
         Simple(@Nonnull String name, @Nonnull Action action) {
             super(name, DESC + name);
+            this.setPermissionGroups("hytale:WorldEditor");
             this.action = action;
         }
 
@@ -433,6 +434,7 @@ public final class OutpostCommand extends AbstractCommandCollection {
 
         LevelSub() {
             super("level", DESC + "level");
+            this.setPermissionGroups("hytale:WorldEditor");
         }
 
         @Override
@@ -456,6 +458,7 @@ public final class OutpostCommand extends AbstractCommandCollection {
 
         BlockSub() {
             super("block", DESC + "block");
+            this.setPermissionGroups("hytale:WorldEditor");
         }
 
         @Override
@@ -482,6 +485,7 @@ public final class OutpostCommand extends AbstractCommandCollection {
 
         ProbeSub() {
             super("probe", DESC + "probe");
+            this.setPermissionGroups("hytale:WorldEditor");
         }
 
         @Override

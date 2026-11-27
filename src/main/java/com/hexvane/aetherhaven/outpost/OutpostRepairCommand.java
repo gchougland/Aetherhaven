@@ -46,6 +46,7 @@ final class OutpostRepairCommand extends AbstractCommandCollection {
 
     OutpostRepairCommand() {
         super("repair", DESC + "desc");
+        this.setPermissionGroups("hytale:WorldEditor");
         this.addSubCommand(new Simple("status"));
         this.addSubCommand(new Simple("deposit"));
         this.addSubCommand(new Simple("give"));
@@ -93,6 +94,7 @@ final class OutpostRepairCommand extends AbstractCommandCollection {
 
         Simple(@Nonnull String what) {
             super(what, DESC + what);
+            this.setPermissionGroups("hytale:WorldEditor");
             this.what = what;
         }
 
@@ -119,7 +121,8 @@ final class OutpostRepairCommand extends AbstractCommandCollection {
                 return;
             }
             if ("bedtest".equals(what)) {
-                // Sets one bed in the air above the player the way the assembly path does, reports its cells, removes it.
+                // Sets one bed at each of the four turns in the air above the player through the very call a finishing
+                // pass uses for furniture (outpost crews and town builders alike), reports its cells, removes it.
                 TransformComponent t = store.getComponent(ref, TransformComponent.getComponentType());
                 if (t == null) {
                     return;
@@ -127,21 +130,37 @@ final class OutpostRepairCommand extends AbstractCommandCollection {
                 int x = (int) Math.floor(t.getPosition().x);
                 int y = (int) Math.floor(t.getPosition().y) + 6;
                 int z = (int) Math.floor(t.getPosition().z);
-                com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.setBlockByKey(world, x, y, z, "Furniture_Tavern_Bed", 0, 0);
-                StringBuilder cells = new StringBuilder();
-                for (int dx = -1; dx <= 1; dx++) {
-                    for (int dy = 0; dy <= 1; dy++) {
-                        for (int dz = -1; dz <= 1; dz++) {
-                            var type = com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.blockType(world, x + dx, y + dy, z + dz);
-                            if (type != null && type != com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType.EMPTY) {
-                                cells.append(' ').append(dx).append(',').append(dy).append(',').append(dz).append("=part")
-                                    .append(com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.filler(world, x + dx, y + dy, z + dz));
+                var beds = com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType.getAssetMap();
+                int bedId = beds.getIndex("Furniture_Tavern_Bed");
+                com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation[] turns = {
+                    com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.None,
+                    com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.Ninety,
+                    com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.OneEighty,
+                    com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.TwoSeventy};
+                for (var turn : turns) {
+                    int rotation = com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple.of(
+                        turn, com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.None).index();
+                    boolean placed = com.hexvane.aetherhaven.construction.ConstructionPasteOps.restoreSinglePrefabCell(world,
+                        new org.joml.Vector3i(x, y, z),
+                        new com.hexvane.aetherhaven.construction.ConstructionPasteOps.PendingBlock(0, 0, 0, bedId, null, 0, rotation, 0, 0, 0));
+                    StringBuilder cells = new StringBuilder();
+                    int count = 0;
+                    for (int dx = -1; dx <= 1; dx++) {
+                        for (int dy = 0; dy <= 1; dy++) {
+                            for (int dz = -1; dz <= 1; dz++) {
+                                var type = com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.blockType(world, x + dx, y + dy, z + dz);
+                                if (type != null && type != com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType.EMPTY) {
+                                    count++;
+                                    cells.append(' ').append(dx).append(',').append(dy).append(',').append(dz).append("=part")
+                                        .append(com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.filler(world, x + dx, y + dy, z + dz));
+                                }
                             }
                         }
                     }
+                    // Emptying the origin with no flags takes its other cells away with it.
+                    com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.setBlockEmpty(world, x, y, z, 0);
+                    say(ctx, "TEST repair bedtest: turn " + turn + " placed=" + placed + " cells=" + count + " (offset=part):" + cells);
                 }
-                com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.breakBlock(world, x, y, z, 10);
-                say(ctx, "TEST repair bedtest: a bed set at " + x + "," + y + "," + z + " filled these cells (offset=part):" + cells);
                 return;
             }
             if ("crate".equals(what)) {
@@ -221,6 +240,7 @@ final class OutpostRepairCommand extends AbstractCommandCollection {
 
         CrewSub() {
             super("crew", DESC + "crew");
+            this.setPermissionGroups("hytale:WorldEditor");
         }
 
         @Override
@@ -250,6 +270,7 @@ final class OutpostRepairCommand extends AbstractCommandCollection {
 
         SkillSub() {
             super("skill", DESC + "skill");
+            this.setPermissionGroups("hytale:WorldEditor");
         }
 
         @Override
