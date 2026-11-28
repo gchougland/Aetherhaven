@@ -1,7 +1,7 @@
 {
   "id": "outpost_house_quartzite",
   "displayName": "Outpost House",
-  "description": "A small quartzite cottage with two beds and a hearth. It can only stand inside an outpost's ring once the outpost is a Hold, and the outpost's own crew builds it. Its beds go to the outpost's residents.",
+  "description": "A timber-framed quartzite house with two beds and a hearth. It can only stand inside an outpost's ring once the outpost is a Hold, and the outpost's own crew builds it. Its beds go to the outpost's residents.",
   "prefabPath": "Aetherhaven/Outposts/Quartzite_Outpost_House.prefab.json",
   "plotAnchorOffset": [
     5,
@@ -51,9 +51,9 @@
       "capacity": 1
     },
     {
-      "localX": 0,
+      "localX": 1,
       "localY": 1,
-      "localZ": 0,
+      "localZ": 1,
       "blockTypeId": "Editor_Empty",
       "interactionKind": "NONE",
       "tags": [
