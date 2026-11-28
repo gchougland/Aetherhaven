@@ -805,7 +805,8 @@ public final class OutpostResidentsService {
         String key = wanted == null ? "" : wanted;
         // The block itself is read every time: a crib somebody broke is set down again at once.
         BlockType current = ChunkSectionBlockUtil.blockType(world, cell.x, cell.y, cell.z);
-        if (key.equals(rt.shownState) && (isStockpile(current) || rt.cribWarned)) {
+        // A stage paste puts the plain crib back under a remembered look, so the block must still show it too.
+        if (key.equals(rt.shownState) && (isStockpile(current) ? showsState(current, wanted) : rt.cribWarned)) {
             return;
         }
         if (!isStockpile(current)) {
@@ -837,6 +838,12 @@ public final class OutpostResidentsService {
             LOG.atInfo().log("Outpost %s: stockpile at %s now shows %s", outpost, cell, wanted == null ? "empty" : wanted);
         }
         rt.shownState = key;
+    }
+
+    /** True when the crib block already has the wanted look (null: the plain, empty one), or has no such look. */
+    private static boolean showsState(@Nonnull BlockType crib, @Nullable String wanted) {
+        BlockType target = crib.getBlockForState(wanted == null ? StateData.NULL_STATE_ID : wanted);
+        return target == null || target.getId().equals(crib.getId());
     }
 
     /**
