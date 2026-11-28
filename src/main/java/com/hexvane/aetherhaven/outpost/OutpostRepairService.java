@@ -1176,12 +1176,37 @@ public final class OutpostRepairService {
             }
         }
 
-        /** Prefab air cells that hold something, top down: rubble comes off before walls go up. */
+        /** Cells a several-cell block of the prefab will take up, by packed position, with that block's id. */
+        private Map<Long, String> footprints;
+
+        private Map<Long, String> footprints() {
+            if (footprints == null) {
+                footprints = new java.util.HashMap<>();
+                Vector3i anchor = job.anchor();
+                var types = BlockType.getAssetMap();
+                for (PendingBlock pb : job.footprintCells()) {
+                    if (pb.blockId() == 0 || pb.filler() == 0 && !ConstructionPasteOps.isInteractiveBlockEntityOrigin(pb, types)) {
+                        continue;
+                    }
+                    String id = idOf(types.getAsset(pb.blockId()));
+                    if (id != null) {
+                        footprints.put(pack(anchor.x + pb.x(), anchor.y + pb.y(), anchor.z + pb.z()), id);
+                    }
+                }
+            }
+            return footprints;
+        }
+
+        /**
+         * Prefab air cells that hold something, and cells a bed, door or other several-cell block needs that hold
+         * something else, top down: rubble and terrain come off before walls go up.
+         */
         private ArrayDeque<int[]> scanClears() {
             ArrayList<int[]> found = new ArrayList<>();
             Vector3i anchor = job.anchor();
             for (PendingBlock pb : job.footprintCells()) {
-                if (!ConstructionPasteOps.isPureAirPrefabCell(pb)) {
+                if (!ConstructionPasteOps.isPureAirPrefabCell(pb)
+                    && !footprints().containsKey(pack(anchor.x + pb.x(), anchor.y + pb.y(), anchor.z + pb.z()))) {
                     continue;
                 }
                 int x = anchor.x + pb.x();
@@ -1200,6 +1225,13 @@ public final class OutpostRepairService {
                 return false;
             }
             BlockType here = ChunkSectionBlockUtil.blockType(world, x, y, z);
+            String takenBy = footprints().get(pack(x, y, z));
+            if (takenBy != null) {
+                String id = idOf(here);
+                String base = id == null || here.getDefaultStateKey() == null ? id : here.getDefaultStateKey();
+                return !keep.contains(pack(x, y, z)) && !OutpostResidentsService.isStockpile(here)
+                    && OutpostRepair.blocksFootprint(base, takenBy);
+            }
             return OutpostRepair.diff(idOf(here), 0, AssemblyObstructionUtil.isSoftClearingSkippedBlock(here), null, 0,
                 keep.contains(pack(x, y, z))) == OutpostRepair.CellAction.CLEAR;
         }

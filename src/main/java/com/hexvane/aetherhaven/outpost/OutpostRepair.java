@@ -176,6 +176,17 @@ public final class OutpostRepair {
         return CellAction.PLACE;
     }
 
+    /**
+     * Whether what stands in a cell a several-cell block of the prefab needs (a bed, a door, a wardrobe) must be cleared
+     * first. Those cells are not prefab air and are never written on their own, so anything left in one, a plant
+     * included, stops the block being placed at all.
+     *
+     * @param worldBlock the block standing there, as its base id (a state's own block counts as its base)
+     */
+    public static boolean blocksFootprint(@Nullable String worldBlock, @Nonnull String prefabBlock) {
+        return !isAir(worldBlock) && !worldBlock.equals(prefabBlock);
+    }
+
     public static boolean isAir(@Nullable String blockId) {
         return blockId == null || blockId.isEmpty() || "Empty".equals(blockId);
     }

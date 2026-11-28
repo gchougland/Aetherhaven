@@ -55,6 +55,16 @@ class OutpostRepairTest {
 
     // ---- speed: the sum of per worker rates (10.3) ----
 
+    /** Soil left in a bed's cells stops the bed being placed, so the crew clears it; the bed itself is left. */
+    @Test
+    void whatStandsInABedsCellsIsClearedButNotTheBed() {
+        assertTrue(OutpostRepair.blocksFootprint("Soil_Grass", "Furniture_Tavern_Bed"));
+        assertTrue(OutpostRepair.blocksFootprint("Plant_Grass_Sharp", "Furniture_Tavern_Bed"));
+        assertFalse(OutpostRepair.blocksFootprint("Furniture_Tavern_Bed", "Furniture_Tavern_Bed"));
+        assertFalse(OutpostRepair.blocksFootprint("Empty", "Furniture_Tavern_Bed"));
+        assertFalse(OutpostRepair.blocksFootprint(null, "Furniture_Tavern_Bed"));
+    }
+
     @Test
     void theCrewRateIsTheSumOfEachWorkersOwnRate() {
         // The design's example: skills 4, 6 and 8 take 3.8, 3.2 and 2.6 seconds a block; together about 0.96 a second.
