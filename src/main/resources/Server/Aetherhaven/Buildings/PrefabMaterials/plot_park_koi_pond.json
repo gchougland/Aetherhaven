@@ -12,15 +12,11 @@
     },
     {
       "itemId": "Wood_Hardwood_Planks_Half",
-      "count": 39
-    },
-    {
-      "itemId": "Wood_Hardwood_Beam",
-      "count": 34
+      "count": 18
     },
     {
       "itemId": "Rock_Stone",
-      "count": 23
+      "count": 26
     },
     {
       "itemId": "Deco_Lantern",
@@ -32,7 +28,7 @@
     },
     {
       "itemId": "Wood_Hardwood_Planks",
-      "count": 6
+      "count": 27
     },
     {
       "itemId": "Wood_Maple_Trunk",
@@ -49,6 +45,22 @@
     {
       "resourceTypeId": "Rubble",
       "count": 3
+    },
+    {
+      "itemId": "Wood_Redwood_Fence",
+      "count": 16
+    },
+    {
+      "itemId": "Wood_Redwood_Planks",
+      "count": 16
+    },
+    {
+      "itemId": "Wood_Redwood_Trunk",
+      "count": 46
+    },
+    {
+      "itemId": "Wood_Redwood_Planks_Half",
+      "count": 10
     }
   ]
 }

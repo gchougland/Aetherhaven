@@ -57,8 +57,12 @@ public final class TownTerritoryUseBlockSystem extends EntityEventSystem<EntityS
         if (town == null) {
             return;
         }
-        if (!TownTerritoryGuard.isUseProtectionActive(plugin.getConfig().get(), town)) {
-            return;
+        boolean guarded = TownTerritoryGuard.isUseProtectionActive(plugin.getConfig().get(), town);
+        if (!guarded) {
+            if (town.peekShops() == null) return;
+            var plot = com.hexvane.aetherhaven.tenancy.TenancyService.plotAt(town, pos.x, pos.y, pos.z);
+            var lease = plot == null ? null : com.hexvane.aetherhaven.tenancy.TenancyService.leaseOf(town, plot.getPlotId());
+            if (lease == null || !lease.hasPlacedSign() || !lease.hasTenant()) return;
         }
         if (TownTerritoryGuard.shouldBypassPlayer(player, playerUuid, pos, store, ref)) {
             return;
@@ -69,6 +73,7 @@ public final class TownTerritoryUseBlockSystem extends EntityEventSystem<EntityS
         }
         TownTerritoryGuard.UseKind kind = TownTerritoryGuard.classifyUseBlock(event.getBlockType());
         switch (com.hexvane.aetherhaven.tenancy.TenancyHooks.use(plugin, store, town, playerUuid, pos, event.getBlockType(), kind)) { case ALLOW -> { return; } case DENY -> { event.setCancelled(true); return; } default -> {} }
+        if (!guarded) return;
         if (kind == TownTerritoryGuard.UseKind.OTHER
             && FestivalOpenAccess.isInsideRunningFestivalSquare(plugin, town, pos.x, pos.y, pos.z)) {
             return;

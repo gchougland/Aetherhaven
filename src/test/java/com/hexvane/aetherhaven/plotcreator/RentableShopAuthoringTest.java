@@ -3,11 +3,12 @@ package com.hexvane.aetherhaven.plotcreator;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonParser;
 import com.hexvane.aetherhaven.construction.ConstructionDefinition;
 import com.hexvane.aetherhaven.tenancy.TenancyAuthoring;
-import com.hexvane.aetherhaven.tenancy.TenancyDefinition;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.joml.Vector3i;
@@ -15,22 +16,18 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-/**
- * The core building specialty invariant for shops for rent: the Plot Creator and the Building Editor both require the
- * shop's equipment, both refuse to save without it, both write the tenancy block from what was placed, and the shipped
- * corner shop, an edit of it and a community variant of it are all held to it.
- */
+/** Core Player Shop equipment in shipped, edited and community plots. */
 @Tag("curiosities")
 class RentableShopAuthoringTest {
-    private static final List<String> EQUIPMENT = List.of("Aetherhaven_Shop_Sign", "Aetherhaven_Stock_Chest",
-        "Aetherhaven_Strongroom_Door", "Aetherhaven_Shop_Safe");
+    private static final List<String> EQUIPMENT = List.of("Aetherhaven_Stock_Chest",
+        "Aetherhaven_Shop_Safe");
     /** Displays are the tenant's own now: placed by hand, never required equipment. */
     private static final List<String> DISPLAYS = List.of("Aetherhaven_Shop_Counter", "Aetherhaven_Display_Shelf", "Aetherhaven_Display_Stand");
 
     private static PlotCreatorDraft draft(String id) {
         var d = new PlotCreatorDraft();
         d.setConstructionId(id);
-        d.setKinds(List.of(PlotBuildingKind.WORK));
+        d.setKinds(List.of(PlotBuildingKind.PLAYER_SHOP));
         d.setCornerFirst(new Vector3i(-20, 0, -20));
         d.setCornerSecond(new Vector3i(20, 12, 20));
         d.setPlotAnchor(new Vector3i(0, 1, 0));
@@ -55,16 +52,16 @@ class RentableShopAuthoringTest {
     }
 
     @Test
-    void theCornerShopRequiresEveryPieceOfItsEquipmentForNewEditedAndVariantDrafts() throws Exception {
-        var fresh = draft("plot_shop_corner");
-        var def = new Gson().fromJson(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Buildings/plot_shop_corner.json")), ConstructionDefinition.class);
-        var edited = draft("plot_shop_corner");
+    void thePlayerShopRequiresEveryPieceOfItsEquipmentForNewEditedAndVariantDrafts() throws Exception {
+        var fresh = draft("plot_player_shop");
+        var def = new Gson().fromJson(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/Buildings/plot_player_shop.json")), ConstructionDefinition.class);
+        var edited = draft("plot_player_shop");
         PlotCreatorDraftLoader.loadIntoDraft(edited, def);
         var variant = draft("plot_community_shop");
-        variant.setCountsAsConstructionIds(List.of("plot_shop_corner"));
+        variant.setCountsAsConstructionIds(List.of("plot_player_shop"));
         for (var d : List.of(fresh, edited, variant)) {
             assertTrue(CoreBuildingSpecialties.required(d, null).containsAll(EQUIPMENT), d.getConstructionId());
-            assertTrue(TenancyAuthoring.isRentable(d, null));
+            assertFalse(TenancyAuthoring.isRentable(d, null));
             d.setImportantSpotsConfirmed(true);
             var steps = PlotBuildingKindRequirements.forDraft(d, null);
             for (String block : EQUIPMENT) {
@@ -72,8 +69,7 @@ class RentableShopAuthoringTest {
                     "cannot omit " + block + " from " + d.getConstructionId());
             }
         }
-        assertNotNull(def.getTenancy());
-        assertTrue(def.getTenancy().isComplete(), "the shipped corner shop can be let");
+        assertNull(def.getTenancy());
         for (var d : List.of(fresh, edited, variant)) {
             for (String display : DISPLAYS) {
                 assertFalse(CoreBuildingSpecialties.required(d, null).contains(display), display + " is no longer required in " + d.getConstructionId());
@@ -83,41 +79,43 @@ class RentableShopAuthoringTest {
     }
 
     @Test
-    void olderShopJsonStaysValidAndANewShopNeedsNoDisplay() {
-        var older = new Gson().fromJson("{\"kind\":\"shop\",\"signLocalPos\":[2,3,0],\"stockChestLocalPos\":[2,1,-8],\"displayCount\":5}",
-            TenancyDefinition.class);
-        assertTrue(older.isComplete(), "a shop saved with displays still lets");
-        var empty = new Gson().fromJson("{\"kind\":\"shop\",\"signLocalPos\":[2,3,0],\"displayCount\":0}", TenancyDefinition.class);
-        assertTrue(empty.isComplete(), "a shop with an empty floor lets");
-        assertFalse(new Gson().fromJson("{\"kind\":\"shop\",\"displayCount\":3}", TenancyDefinition.class).isComplete(), "no sign, no lease");
-        var d = draft("plot_shop_corner");
-        placeAll(d);
-        assertNull(TenancyAuthoring.validationError(d, null), "sign, chest and safe are enough");
-        d.getPois().removeIf(p -> "Aetherhaven_Stock_Chest".equals(p.getBlockTypeId()));
-        assertNotNull(TenancyAuthoring.validationError(d, null), "the Stock Chest stays required");
+    void shippedPlayerShopFixturePositionsMatchThePlacedBlocks() throws Exception {
+        Path server = Path.of("src/main/resources/Server");
+        var def = new Gson().fromJson(Files.readString(server.resolve("Aetherhaven/Buildings/plot_player_shop.json")), ConstructionDefinition.class);
+        var prefab = JsonParser.parseString(Files.readString(server.resolve("Prefabs").resolve(def.getPrefabPath()))).getAsJsonObject();
+        Map<String, int[]> fixtures = new HashMap<>();
+        for (var entry : prefab.getAsJsonArray("blocks")) {
+            var block = entry.getAsJsonObject();
+            String name = block.get("name").getAsString();
+            if (!block.has("filler") && name.startsWith("Aetherhaven_")) {
+                assertNull(fixtures.put(name, new int[]{block.get("x").getAsInt(), block.get("y").getAsInt(), block.get("z").getAsInt()}), name);
+            }
+        }
+        assertArrayEquals(def.getManagementBlockLocalPos(), fixtures.get("Aetherhaven_Management_Block"));
+        assertArrayEquals(def.getShopSafeLocalPos(), fixtures.get("Aetherhaven_Shop_Safe"));
+        assertFalse(fixtures.containsKey("Aetherhaven_Shop_Sign"));
+        assertArrayEquals(def.getStockChestLocalPos(), fixtures.get("Aetherhaven_Stock_Chest"));
+        assertFalse(fixtures.containsKey("Aetherhaven_Strongroom_Door"));
+        assertFalse(fixtures.containsKey("Aetherhaven_Shop_Spot"));
     }
 
     @Test
-    void bothWritersRefuseAShopWithoutItsEquipmentAndWriteTheTenancyBlock(@TempDir Path dir) throws Exception {
-        var d = draft("plot_shop_corner");
+    void bothWritersRequireThePlayerShopEquipmentWithoutARentSign(@TempDir Path dir) throws Exception {
+        var d = draft("plot_player_shop");
         assertThrows(java.io.IOException.class, () -> PlotCreatorJsonWriter.writeBuilding(dir.resolve("new.json"), d));
         assertThrows(java.io.IOException.class, () -> BuildingEditorJsonWriter.writeMerged(dir.resolve("edit.json"), d, Map.of()));
         placeAll(d);
         assertNull(PlotCreatorProductionRules.validationError(d, null));
         PlotCreatorJsonWriter.writeBuilding(dir.resolve("new.json"), d);
         var written = new Gson().fromJson(Files.readString(dir.resolve("new.json")), ConstructionDefinition.class);
-        TenancyDefinition t = written.getTenancy();
-        assertNotNull(t);
-        assertArrayEquals(new int[] {0, 1, -3}, t.getSignLocalPos());
-        assertArrayEquals(new int[] {1, 1, -3}, t.getStockChestLocalPos());
-        assertArrayEquals(new int[] {2, 1, -3}, t.getStrongroomDoorLocalPos());
-        assertEquals(0, t.getDisplayCount(), "an empty shop floor saves");
-        assertTrue(t.isComplete(), "and can be let");
-        assertArrayEquals(new int[] {3, 1, -3}, written.getShopSafeLocalPos());
+        assertNull(written.getTenancy());
+        assertArrayEquals(new int[] {0, 1, -3}, written.getStockChestLocalPos());
+        assertArrayEquals(new int[] {1, 1, -3}, written.getShopSafeLocalPos());
 
         BuildingEditorJsonWriter.writeMerged(dir.resolve("edit.json"), d, Map.of("keepMe", "yes"));
         String edited = Files.readString(dir.resolve("edit.json"));
-        assertTrue(edited.contains("\"tenancy\"") && edited.contains("keepMe"), "the editor writes the block and keeps what it does not know");
+        assertFalse(edited.contains("\"tenancy\""));
+        assertTrue(edited.contains("keepMe"));
 
         d.getPois().removeIf(p -> "Aetherhaven_Shop_Safe".equals(p.getBlockTypeId()));
         assertNotNull(PlotCreatorProductionRules.validationError(d, null), "no safe, no save");

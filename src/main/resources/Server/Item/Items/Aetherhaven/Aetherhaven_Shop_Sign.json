@@ -102,5 +102,28 @@
     ]
   },
   "ItemSoundSetId": "ISS_Blocks_Wood",
-  "MaxStack": 25
+  "MaxStack": 25,
+  "Recipe": {
+    "TimeSeconds": 3,
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Planks",
+        "Quantity": 4
+      },
+      {
+        "ItemId": "Ingredient_Bar_Iron",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Misc"
+        ]
+      }
+    ],
+    "OutputQuantity": 1
+  }
 }

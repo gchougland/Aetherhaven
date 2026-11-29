@@ -1456,13 +1456,13 @@
       "x": -2,
       "y": -1,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": -1,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 0,
@@ -1474,13 +1474,13 @@
       "x": 1,
       "y": -1,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 2,
       "y": -1,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -1798,13 +1798,13 @@
       "x": -2,
       "y": -1,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": -1,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 0,
@@ -1816,13 +1816,13 @@
       "x": 1,
       "y": -1,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 2,
       "y": -1,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -2140,13 +2140,13 @@
       "x": -2,
       "y": -1,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": -1,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 0,
@@ -2158,13 +2158,13 @@
       "x": 1,
       "y": -1,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 2,
       "y": -1,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -3628,13 +3628,13 @@
       "x": -2,
       "y": 0,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": 0,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 0,
@@ -3646,13 +3646,13 @@
       "x": 1,
       "y": 0,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 2,
       "y": 0,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -3975,13 +3975,13 @@
       "x": -2,
       "y": 0,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": 0,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 0,
@@ -3993,13 +3993,13 @@
       "x": 1,
       "y": 0,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 2,
       "y": 0,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -4320,13 +4320,13 @@
       "x": -2,
       "y": 0,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": 0,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 0,
@@ -4338,13 +4338,13 @@
       "x": 1,
       "y": 0,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 2,
       "y": 0,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -5236,15 +5236,7 @@
       "x": -3,
       "y": 1,
       "z": -8,
-      "name": "Aetherhaven_Management_Block",
-      "components": {
-        "Components": {
-          "AetherhavenManagementBlock": {
-            "PlotId": "",
-            "TownId": ""
-          }
-        }
-      }
+      "name": "Empty"
     },
     {
       "x": -2,
@@ -5368,7 +5360,8 @@
       "x": -2,
       "y": 1,
       "z": -7,
-      "name": "Empty"
+      "name": "Aetherhaven_Management_Block",
+      "rotation": 2
     },
     {
       "x": -1,
@@ -5481,13 +5474,13 @@
       "x": -3,
       "y": 1,
       "z": -6,
-      "name": "Empty"
+      "name": "Rock_Stone"
     },
     {
       "x": -2,
       "y": 1,
       "z": -6,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
@@ -5511,7 +5504,7 @@
       "x": 2,
       "y": 1,
       "z": -6,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -5605,31 +5598,31 @@
       "x": -2,
       "y": 1,
       "z": -5,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": -1,
       "y": 1,
       "z": -5,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 0,
       "y": 1,
       "z": -5,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 1,
       "y": 1,
       "z": -5,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 2,
       "y": 1,
       "z": -5,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 3,
@@ -5724,31 +5717,31 @@
       "x": -2,
       "y": 1,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": -1,
       "y": 1,
       "z": -4,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 0,
       "y": 1,
       "z": -4,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 1,
       "y": 1,
       "z": -4,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 2,
       "y": 1,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 3,
@@ -5843,31 +5836,31 @@
       "x": -2,
       "y": 1,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": 1,
       "z": -3,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 0,
       "y": 1,
       "z": -3,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 1,
       "y": 1,
       "z": -3,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 2,
       "y": 1,
       "z": -3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -5969,19 +5962,19 @@
       "x": -1,
       "y": 1,
       "z": -2,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 0,
       "y": 1,
       "z": -2,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 1,
       "y": 1,
       "z": -2,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -6087,19 +6080,19 @@
       "x": -1,
       "y": 1,
       "z": -1,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 0,
       "y": 1,
       "z": -1,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 1,
       "y": 1,
       "z": -1,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -6201,31 +6194,31 @@
       "x": -2,
       "y": 1,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": 1,
       "z": 0,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 0,
       "y": 1,
       "z": 0,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 1,
       "y": 1,
       "z": 0,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 2,
       "y": 1,
       "z": 0,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -6323,19 +6316,19 @@
       "x": -1,
       "y": 1,
       "z": 1,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 0,
       "y": 1,
       "z": 1,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 1,
       "y": 1,
       "z": 1,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -6439,19 +6432,19 @@
       "x": -1,
       "y": 1,
       "z": 2,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 0,
       "y": 1,
       "z": 2,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 1,
       "y": 1,
       "z": 2,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -6548,31 +6541,31 @@
       "x": -2,
       "y": 1,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": 1,
       "z": 3,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 0,
       "y": 1,
       "z": 3,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 1,
       "y": 1,
       "z": 3,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Empty"
     },
     {
       "x": 2,
       "y": 1,
       "z": 3,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -6668,31 +6661,31 @@
       "x": -2,
       "y": 1,
       "z": 4,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": -1,
       "y": 1,
       "z": 4,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 0,
       "y": 1,
       "z": 4,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 1,
       "y": 1,
       "z": 4,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 2,
       "y": 1,
       "z": 4,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 3,
@@ -6788,31 +6781,31 @@
       "x": -2,
       "y": 1,
       "z": 5,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": -1,
       "y": 1,
       "z": 5,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 0,
       "y": 1,
       "z": 5,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 1,
       "y": 1,
       "z": 5,
-      "name": "Wood_Hardwood_Planks_Half"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 2,
       "y": 1,
       "z": 5,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 3,
@@ -6900,13 +6893,13 @@
       "x": -3,
       "y": 1,
       "z": 6,
-      "name": "Empty"
+      "name": "Rock_Stone"
     },
     {
       "x": -2,
       "y": 1,
       "z": 6,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
@@ -6930,13 +6923,13 @@
       "x": 2,
       "y": 1,
       "z": 6,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
       "y": 1,
       "z": 6,
-      "name": "Empty"
+      "name": "Rock_Stone"
     },
     {
       "x": 4,
@@ -7721,14 +7714,13 @@
       "x": -3,
       "y": 2,
       "z": -6,
-      "name": "Empty"
+      "name": "Deco_Lantern"
     },
     {
       "x": -2,
       "y": 2,
       "z": -6,
-      "name": "Deco_Lantern",
-      "support": 15
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": -1,
@@ -7752,14 +7744,13 @@
       "x": 2,
       "y": 2,
       "z": -6,
-      "name": "Deco_Lantern",
-      "support": 15
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": 3,
       "y": 2,
       "z": -6,
-      "name": "Empty"
+      "name": "Deco_Lantern"
     },
     {
       "x": 4,
@@ -7844,7 +7835,9 @@
       "x": -2,
       "y": 2,
       "z": -5,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -1,
@@ -7868,7 +7861,9 @@
       "x": 2,
       "y": 2,
       "z": -5,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 3,
@@ -7959,7 +7954,9 @@
       "x": -2,
       "y": 2,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -1,
@@ -7983,7 +7980,9 @@
       "x": 2,
       "y": 2,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 3,
@@ -8074,31 +8073,31 @@
       "x": -2,
       "y": 2,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": 2,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 0,
       "y": 2,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 1,
       "y": 2,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 2,
       "y": 2,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -8188,31 +8187,31 @@
       "x": -2,
       "y": 2,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": -1,
       "y": 2,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 0,
       "y": 2,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 1,
       "y": 2,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 2,
       "y": 2,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 3,
@@ -8302,31 +8301,31 @@
       "x": -2,
       "y": 2,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": -1,
       "y": 2,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 0,
       "y": 2,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 1,
       "y": 2,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 2,
       "y": 2,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 3,
@@ -8418,31 +8417,31 @@
       "x": -2,
       "y": 2,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": 2,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 0,
       "y": 2,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 1,
       "y": 2,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 2,
       "y": 2,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -8534,31 +8533,31 @@
       "x": -2,
       "y": 2,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": -1,
       "y": 2,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 0,
       "y": 2,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 1,
       "y": 2,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 2,
       "y": 2,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 3,
@@ -8648,31 +8647,31 @@
       "x": -2,
       "y": 2,
       "z": 2,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": -1,
       "y": 2,
       "z": 2,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 0,
       "y": 2,
       "z": 2,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 1,
       "y": 2,
       "z": 2,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 2,
       "y": 2,
       "z": 2,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks"
     },
     {
       "x": 3,
@@ -8762,31 +8761,31 @@
       "x": -2,
       "y": 2,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
       "y": 2,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 0,
       "y": 2,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 1,
       "y": 2,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 2,
       "y": 2,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -8876,7 +8875,9 @@
       "x": -2,
       "y": 2,
       "z": 4,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -1,
@@ -8900,7 +8901,9 @@
       "x": 2,
       "y": 2,
       "z": 4,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 3,
@@ -8992,7 +8995,9 @@
       "x": -2,
       "y": 2,
       "z": 5,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -1,
@@ -9016,7 +9021,9 @@
       "x": 2,
       "y": 2,
       "z": 5,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 3,
@@ -9101,14 +9108,13 @@
       "x": -3,
       "y": 2,
       "z": 6,
-      "name": "Empty"
+      "name": "Deco_Lantern"
     },
     {
       "x": -2,
       "y": 2,
       "z": 6,
-      "name": "Deco_Lantern",
-      "support": 15
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": -1,
@@ -9132,14 +9138,13 @@
       "x": 2,
       "y": 2,
       "z": 6,
-      "name": "Deco_Lantern",
-      "support": 15
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": 3,
       "y": 2,
       "z": 6,
-      "name": "Empty"
+      "name": "Deco_Lantern"
     },
     {
       "x": 4,
@@ -10265,7 +10270,7 @@
       "x": -2,
       "y": 3,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
@@ -10289,7 +10294,7 @@
       "x": 2,
       "y": 3,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -10379,7 +10384,9 @@
       "x": -2,
       "y": 3,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -1,
@@ -10403,7 +10410,9 @@
       "x": 2,
       "y": 3,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 3,
@@ -10493,7 +10502,9 @@
       "x": -2,
       "y": 3,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -1,
@@ -10517,7 +10528,9 @@
       "x": 2,
       "y": 3,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 3,
@@ -10607,7 +10620,7 @@
       "x": -2,
       "y": 3,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
@@ -10631,7 +10644,7 @@
       "x": 2,
       "y": 3,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -10721,7 +10734,9 @@
       "x": -2,
       "y": 3,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -1,
@@ -10745,7 +10760,9 @@
       "x": 2,
       "y": 3,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 3,
@@ -10835,7 +10852,9 @@
       "x": -2,
       "y": 3,
       "z": 2,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": -1,
@@ -10859,7 +10878,9 @@
       "x": 2,
       "y": 3,
       "z": 2,
-      "name": "Empty"
+      "name": "Wood_Redwood_Fence",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 3,
@@ -10949,7 +10970,7 @@
       "x": -2,
       "y": 3,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": -1,
@@ -10973,7 +10994,7 @@
       "x": 2,
       "y": 3,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Trunk"
     },
     {
       "x": 3,
@@ -12447,7 +12468,7 @@
       "x": -2,
       "y": 4,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": -1,
@@ -12471,7 +12492,7 @@
       "x": 2,
       "y": 4,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": 3,
@@ -12789,7 +12810,7 @@
       "x": -2,
       "y": 4,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": -1,
@@ -12813,7 +12834,7 @@
       "x": 2,
       "y": 4,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": 3,
@@ -13131,7 +13152,7 @@
       "x": -2,
       "y": 4,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": -1,
@@ -13155,7 +13176,7 @@
       "x": 2,
       "y": 4,
       "z": 3,
-      "name": "Empty"
+      "name": "Wood_Redwood_Planks_Half"
     },
     {
       "x": 3,

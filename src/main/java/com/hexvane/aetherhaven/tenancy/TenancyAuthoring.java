@@ -80,7 +80,16 @@ public final class TenancyAuthoring {
      * Leaves a non-rentable building's root alone, so nothing an older community building holds is overwritten.
      */
     public static void write(@Nonnull Map<String, Object> root, @Nonnull PlotCreatorDraft draft, @Nullable AetherhavenPlugin plugin) {
+        int[] safe = at(recorded(draft, TenancyConstants.SAFE_ID));
+        if (safe != null) {
+            draft.setShopSafeLocalPos(safe);
+            root.put("shopSafeLocalPos", list(safe));
+        }
         if (!isRentable(draft, plugin)) {
+            int[] chest = at(recorded(draft, TenancyConstants.STOCK_CHEST_ID));
+            if (chest != null) {
+                root.put("stockChestLocalPos", list(chest));
+            }
             return;
         }
         Map<String, Object> tenancy = new LinkedHashMap<>();
@@ -96,11 +105,7 @@ public final class TenancyAuthoring {
         }
         tenancy.put("displayCount", displays(draft));
         root.put("tenancy", tenancy);
-        int[] safe = at(recorded(draft, TenancyConstants.SAFE_ID));
-        if (safe != null) {
-            draft.setShopSafeLocalPos(safe);
-            root.put("shopSafeLocalPos", list(safe));
-        }
+
     }
 
     @Nullable

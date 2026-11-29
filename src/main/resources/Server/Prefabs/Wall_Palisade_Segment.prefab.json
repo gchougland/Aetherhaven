@@ -5131,7 +5131,8 @@
       "x": 0,
       "y": 10,
       "z": -7,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,
@@ -5587,7 +5588,8 @@
       "x": 0,
       "y": 10,
       "z": 8,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Wood_Darkwood_Fence",
+      "rotation": 1
     },
     {
       "x": 1,

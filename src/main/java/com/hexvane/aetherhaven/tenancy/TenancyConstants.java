@@ -5,7 +5,6 @@ import javax.annotation.Nullable;
 /** Ids shared by the shops for rent feature. */
 public final class TenancyConstants {
     /** The first rentable shop design. */
-    public static final String CORNER_SHOP_ID = "plot_shop_corner";
     /** Building tag every rentable shop design carries. */
     public static final String RENTABLE_TAG = "rentable_shop";
 
@@ -59,6 +58,6 @@ public final class TenancyConstants {
 
     /** Blocks only the tenant of a rented shop may use. */
     public static boolean isTenantOnly(@Nullable String blockId) {
-        return isBlock(blockId, SAFE_ID) || isBlock(blockId, STOCK_CHEST_ID) || isBlock(blockId, STRONGROOM_DOOR_ID);
+        return isBlock(blockId, SAFE_ID) || isBlock(blockId, STOCK_CHEST_ID);
     }
 }

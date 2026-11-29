@@ -96,7 +96,9 @@ public final class ShopDisplays {
         if (plot == null || plot.getState() != PlotInstanceState.COMPLETE) {
             return ShopDisplayAccess.ShopKind.NONE;
         }
-        if (TenancyService.isRentable(TenancyService.definition(plugin, plot))) {
+        var rental = TenancyService.leaseOf(town, plot.getPlotId());
+        if (TenancyService.isRentable(TenancyService.definition(plugin, plot))
+            || rental != null && rental.hasPlacedSign() && rental.commercial() && rental.hasTenant()) {
             return ShopDisplayAccess.ShopKind.RENTED;
         }
         if (ShopSpotPurchaseService.isPlayerShopPlot(plugin, town, plot.getPlotId())) {
@@ -467,7 +469,7 @@ public final class ShopDisplays {
     /** A rented shop with a tenant (sales go to its safe; no clerk). */
     public static boolean isLetShop(@Nullable TownRecord town, @Nullable UUID plotId) {
         ShopLease lease = TenancyService.leaseOf(town, plotId);
-        return lease != null && lease.hasTenant();
+        return lease != null && lease.commercial() && lease.hasTenant();
     }
 
     /** The display a runtime SHOP POI stands for, or null for an authored POI. */
@@ -624,6 +626,7 @@ public final class ShopDisplays {
             try {
                 sweepLostDisplays(world, plugin);
                 clearHandedBack(world, plugin);
+                ShopStockRestock.run(world, plugin);
                 syncPois(world, plugin);
             } catch (RuntimeException e) {
                 LOG.atWarning().withCause(e).log("Shop displays: minute upkeep failed in %s", world.getName());
@@ -787,7 +790,7 @@ public final class ShopDisplays {
 
     /**
      * {@code ConstructionCompleter}, before the shop spots are registered: a newly finished rented shop gets its starter
-     * displays (1 counter, 2 shelves and a stand for the Corner Shop) in its Stock Chest, once. Never again on a rebuild
+     * configured displays in its Stock Chest, once. Never again on a rebuild
      * or repair, and never for a shop built before player-placed displays.
      */
     public static void grantStarterOnComplete(@Nonnull AetherhavenPlugin plugin, @Nonnull World world, @Nonnull TownRecord town,

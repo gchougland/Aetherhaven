@@ -2,7 +2,7 @@
   "schema": 1,
   "wingId": "trophies",
   "exhibits": [
-    {"itemId": "Aetherhaven_Golden_Harvest", "nameLangKey": "aetherhaven_fields.items.golden.name", "hintLangKey": "aetherhaven_museum.hint.trophies.goldenHarvest", "set": "harvest", "fixture": "prize_table"},
-    {"itemId": "Deco_Trophy_Harvest", "nameLangKey": "server.items.Deco_Trophy_Harvest.name", "hintLangKey": "aetherhaven_museum.hint.trophies.trophyHarvest", "set": "harvest", "fixture": "prize_table"}
+    {"itemId": "Aetherhaven_Golden_Harvest", "nameLangKey": "aetherhaven_fields.items.golden.name", "hintLangKey": "aetherhaven_museum.hint.trophies.goldenHarvest", "set": "harvest", "fixture": "harvest_table"},
+    {"itemId": "Deco_Trophy_Harvest", "nameLangKey": "server.items.Deco_Trophy_Harvest.name", "hintLangKey": "aetherhaven_museum.hint.trophies.trophyHarvest", "set": "harvest", "fixture": "harvest_table"}
   ]
 }

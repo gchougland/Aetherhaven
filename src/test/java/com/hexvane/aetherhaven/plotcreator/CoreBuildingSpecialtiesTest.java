@@ -28,8 +28,8 @@ class CoreBuildingSpecialtiesTest {
                 "New core building must be audited and added to the creator/editor requirements: "+v.getWorkConstructionId());
     }
     @Test void everyFourPointZeroBuildingSpecialBlockIsCoveredByAGuidedStep() throws Exception {
-        // The smokestack is decorative; every other mod block in these seven buildings is functional equipment.
-        var decorative=Set.of("Aetherhaven_Smokestack");
+        // These props have no gameplay interaction or specialty placement requirement.
+        var decorative=Set.of("Aetherhaven_Smokestack", "Aetherhaven_Stable_Water_Trough");
         for(String id:CoreBuildingSpecialties.auditedBuildings().keySet()) {
             String name=id.substring("plot_".length());
             if(PRE_FOUR_BUILDINGS.contains(name))continue;

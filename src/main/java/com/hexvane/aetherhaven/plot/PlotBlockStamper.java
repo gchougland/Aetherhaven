@@ -433,7 +433,7 @@ public final class PlotBlockStamper {
         if (FestivalService.isLiveFestivalSquare(town, plotId)) {
             return StampOutcome.ALREADY_OK;
         }
-        Vector3i d = PrefabLocalOffset.rotate(yaw, local[0], local[1], local[2]);
+        Vector3i d = shopFixtureOffset(world, def, anchor, yaw, local, AetherhavenConstants.MANAGEMENT_BLOCK_TYPE_ID, 6, 3);
         int wx = anchor.x + d.x;
         int wy = anchor.y + d.y;
         int wz = anchor.z + d.z;
@@ -554,7 +554,7 @@ public final class PlotBlockStamper {
         if (local == null) {
             return StampOutcome.ALREADY_OK;
         }
-        Vector3i d = PrefabLocalOffset.rotate(yaw, local[0], local[1], local[2]);
+        Vector3i d = shopFixtureOffset(world, def, anchor, yaw, local, AetherhavenConstants.SHOP_SAFE_BLOCK_TYPE_ID, 5, 2);
         int wx = anchor.x + d.x;
         int wy = anchor.y + d.y;
         int wz = anchor.z + d.z;
@@ -682,6 +682,24 @@ public final class PlotBlockStamper {
             }
         }
         return first;
+    }
+
+    /** A 4.x Player Shop already has a working safe and records shelf. Prefer its existing block on repair. */
+    private static Vector3i shopFixtureOffset(World world, ConstructionDefinition def, Vector3i anchor, Rotation yaw,
+                                              int[] local, String blockId, int legacyX, int legacyY) {
+        Vector3i current = PrefabLocalOffset.rotate(yaw, local[0], local[1], local[2]);
+        if (!AetherhavenConstants.CONSTRUCTION_PLOT_PLAYER_SHOP.equals(def.getId())
+            || findBlockY(world, anchor.x + current.x, anchor.y + current.y, anchor.z + current.z, blockId) != null) {
+            return current;
+        }
+        Vector3i legacy = PrefabLocalOffset.rotate(yaw, legacyX, legacyY, -12);
+        int x = anchor.x + legacy.x;
+        int z = anchor.z + legacy.z;
+        if (ChunkSectionBlockUtil.worldChunkIfInMemory(world, ChunkUtil.indexChunkFromBlock(x, z)) == null
+            || findBlockY(world, x, anchor.y + legacy.y, z, blockId) != null) {
+            return legacy;
+        }
+        return current;
     }
 
     @Nullable

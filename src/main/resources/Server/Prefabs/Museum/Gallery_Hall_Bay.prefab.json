@@ -1549,13 +1549,15 @@
       "x": 1,
       "y": 4,
       "z": 4,
-      "name": "Rock_Marble_Brick_Ornate"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 1
     },
     {
       "x": 10,
       "y": 4,
       "z": 4,
-      "name": "Rock_Marble_Brick_Ornate"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 3
     },
     {
       "x": 11,
@@ -1573,13 +1575,15 @@
       "x": 1,
       "y": 4,
       "z": 5,
-      "name": "Rock_Marble_Brick_Ornate"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 1
     },
     {
       "x": 10,
       "y": 4,
       "z": 5,
-      "name": "Rock_Marble_Brick_Ornate"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 3
     },
     {
       "x": 11,
@@ -1597,13 +1601,15 @@
       "x": 1,
       "y": 4,
       "z": 6,
-      "name": "Wood_Darkwood_Ornate"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 1
     },
     {
       "x": 10,
       "y": 4,
       "z": 6,
-      "name": "Wood_Darkwood_Ornate"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 3
     },
     {
       "x": 11,
@@ -1621,13 +1627,15 @@
       "x": 1,
       "y": 4,
       "z": 7,
-      "name": "Rock_Marble_Brick_Ornate"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 1
     },
     {
       "x": 10,
       "y": 4,
       "z": 7,
-      "name": "Rock_Marble_Brick_Ornate"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 3
     },
     {
       "x": 11,
@@ -1645,13 +1653,15 @@
       "x": 1,
       "y": 4,
       "z": 8,
-      "name": "Rock_Marble_Brick_Ornate"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 1
     },
     {
       "x": 10,
       "y": 4,
       "z": 8,
-      "name": "Rock_Marble_Brick_Ornate"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 3
     },
     {
       "x": 11,
@@ -1969,13 +1979,15 @@
       "x": 1,
       "y": 6,
       "z": 4,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 6,
       "z": 4,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 9
     },
     {
       "x": 11,
@@ -1993,13 +2005,15 @@
       "x": 1,
       "y": 6,
       "z": 5,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 10,
       "y": 6,
       "z": 5,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 11,
@@ -2017,13 +2031,15 @@
       "x": 1,
       "y": 6,
       "z": 6,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 10,
       "y": 6,
       "z": 6,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 11,
@@ -2041,13 +2057,15 @@
       "x": 1,
       "y": 6,
       "z": 7,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 10,
       "y": 6,
       "z": 7,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 11,
@@ -2065,13 +2083,15 @@
       "x": 1,
       "y": 6,
       "z": 8,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 6,
       "z": 8,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Stairs",
+      "rotation": 9
     },
     {
       "x": 11,
@@ -2572,14 +2592,14 @@
       "y": 9,
       "z": 0,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 9,
       "z": 0,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -2898,14 +2918,14 @@
       "y": 9,
       "z": 12,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 9,
       "z": 12,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -2942,14 +2962,14 @@
       "y": 10,
       "z": 0,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 8,
       "y": 10,
       "z": 0,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 9,
@@ -2980,14 +3000,14 @@
       "y": 10,
       "z": 1,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 10,
       "z": 1,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3006,14 +3026,14 @@
       "y": 10,
       "z": 2,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 10,
       "z": 2,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3032,7 +3052,7 @@
       "y": 10,
       "z": 3,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 5,
@@ -3051,7 +3071,7 @@
       "y": 10,
       "z": 3,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3070,14 +3090,14 @@
       "y": 10,
       "z": 4,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 10,
       "z": 4,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3096,14 +3116,14 @@
       "y": 10,
       "z": 5,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 10,
       "z": 5,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3122,14 +3142,14 @@
       "y": 10,
       "z": 6,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 10,
       "z": 6,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3148,14 +3168,14 @@
       "y": 10,
       "z": 7,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 10,
       "z": 7,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3174,14 +3194,14 @@
       "y": 10,
       "z": 8,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 10,
       "z": 8,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3200,7 +3220,7 @@
       "y": 10,
       "z": 9,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 5,
@@ -3219,7 +3239,7 @@
       "y": 10,
       "z": 9,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3238,14 +3258,14 @@
       "y": 10,
       "z": 10,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 10,
       "z": 10,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3264,14 +3284,14 @@
       "y": 10,
       "z": 11,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 10,
       "y": 10,
       "z": 11,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 11,
@@ -3302,14 +3322,14 @@
       "y": 10,
       "z": 12,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 8,
       "y": 10,
       "z": 12,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 9,
@@ -3358,14 +3378,14 @@
       "y": 11,
       "z": 0,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 7,
       "y": 11,
       "z": 0,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 8,
@@ -3408,14 +3428,14 @@
       "y": 11,
       "z": 1,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 11,
       "z": 1,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3446,14 +3466,14 @@
       "y": 11,
       "z": 2,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 11,
       "z": 2,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3484,7 +3504,7 @@
       "y": 11,
       "z": 3,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 5,
@@ -3503,7 +3523,7 @@
       "y": 11,
       "z": 3,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3534,14 +3554,14 @@
       "y": 11,
       "z": 4,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 11,
       "z": 4,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3572,14 +3592,14 @@
       "y": 11,
       "z": 5,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 11,
       "z": 5,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3610,14 +3630,14 @@
       "y": 11,
       "z": 6,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 11,
       "z": 6,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3648,14 +3668,14 @@
       "y": 11,
       "z": 7,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 11,
       "z": 7,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3686,14 +3706,14 @@
       "y": 11,
       "z": 8,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 11,
       "z": 8,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3724,7 +3744,7 @@
       "y": 11,
       "z": 9,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 5,
@@ -3743,7 +3763,7 @@
       "y": 11,
       "z": 9,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3774,14 +3794,14 @@
       "y": 11,
       "z": 10,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 11,
       "z": 10,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3812,14 +3832,14 @@
       "y": 11,
       "z": 11,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 9,
       "y": 11,
       "z": 11,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 10,
@@ -3862,14 +3882,14 @@
       "y": 11,
       "z": 12,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 7,
       "y": 11,
       "z": 12,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 8,

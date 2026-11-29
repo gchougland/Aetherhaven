@@ -9,7 +9,7 @@ import org.joml.Vector3i;
 /**
  * Which way a display faces and where a customer stands at it, in the same turn the copies on it use
  * ({@link com.hexvane.aetherhaven.tenancy.TenancyDisplays#place}). A display's front is its model's +Z at the default
- * facing (the shipped counter, shelf and stand open that way; the Corner Shop's own shelves face into the room at
+ * facing (the shipped counter, shelf and stand open that way; the shop's shelves face into the room at
  * Ninety and TwoSeventy only under this rule). Pure, so the four facings are proven by a unit test.
  */
 public final class ShopDisplayGeometry {

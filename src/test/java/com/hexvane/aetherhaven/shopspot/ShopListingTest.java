@@ -200,6 +200,25 @@ class ShopListingTest {
         assertEquals(2, boughtBag.used());
     }
 
+    @Test void chestRefillsAnEmptyDisplayWithAPricedMatchingLotOnlyOnce() {
+        var chest = new SimpleItemContainer((short) 3);
+        chest.setItemStackForSlot((short) 0, wornPickaxe(), false);
+        chest.setItemStackForSlot((short) 1, flask(), false);
+        chest.setItemStackForSlot((short) 2, blessedPotions(), false);
+        var prices = ShopPriceCatalog.parseJson("{\"prices\":{\"Tool_Pickaxe_Iron\":18,\"Potion_Health\":{\"gold\":30,\"batchSize\":8}}}");
+        var display = stall(1);
+        java.util.function.Predicate<String> accepts = id -> !id.equals("Tool_Pickaxe_Iron");
+        assertTrue(ShopSpotPurchaseService.listFirstMatchingSlot(prices, display, chest, SELLER, "Seller", accepts));
+        assertEquals(16, display.getStock());
+        assertEquals(4, chest.getItemStack((short) 2).getQuantity());
+        assertFalse(ShopSpotPurchaseService.listFirstMatchingSlot(prices, display, chest, SELLER, "Seller", id -> true));
+        ShopListing.sold(display, 16);
+        assertFalse(ShopSpotPurchaseService.listFirstMatchingSlot(prices, display, chest, SELLER, "Seller", accepts));
+        assertTrue(ShopSpotPurchaseService.listFirstMatchingSlot(prices, display, chest, SELLER, "Seller", id -> true));
+        assertSameStack(wornPickaxe(), ShopListing.stack(display, 1), "restock after sellout");
+        assertSameStack(flask(), chest.getItemStack((short) 1), "unpriced item stays in chest");
+    }
+
     @Test void theStallInteractionTakesTheStackOutOfTheSellersSlotAndKeepsItWhole() {
         // The step ShopSpotPurchaseService.handleListOrRemove runs once it knows the player may sell here.
         var prices = ShopPriceCatalog.parseJson("{\"prices\":{\"Tool_Pickaxe_Iron\":18,\"Potion_Health\":{\"gold\":30,\"batchSize\":8}}}");

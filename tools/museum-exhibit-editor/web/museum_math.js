@@ -477,7 +477,7 @@ export function contextBlocks(prefab, o) {
   // chain slings hang below the rig layer, round the exhibit: a chain block over the same plan, down to 1.5 blocks
   // under the highest seat, is rig too
   const slingBox = supportBox && { min: [supportBox.min[0], supportBox.min[1] - 2.25, supportBox.min[2]], max: supportBox.max };
-  const inSupport = (c, name) => inBox(c) || (!!slingBox && /Chain|Sling/i.test(name || '')
+  const inSupport = (c, name) => (inBox(c) && name !== 'Deco_Lantern_Ceiling') || (!!slingBox && /Chain|Sling/i.test(name || '')
     && [0, 1, 2].every(i => c[i] >= slingBox.min[i] - 1e-9 && c[i] <= slingBox.max[i] + 1e-9));
   const blocks = [];
   for (const b of prefab && Array.isArray(prefab.blocks) ? prefab.blocks : []) {

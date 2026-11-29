@@ -68,8 +68,16 @@ for (const s of hoists) {
     const seat = [0, B - 0.75, own[1]];
     const got = M.contextBlocks(prefab, { cell: s.cell, facing: s.facing, kindCells: hoist.cells, points: [seat], seats: [seat], radius: 6, hang: true });
     const sup = new Set(got.blocks.filter(e => e.support).map(e => e.cellF.join(',')));
-    for (const e of got.blocks) if (e.cellF[1] === B && Math.abs(e.cellF[0]) <= 2 && e.cellF[2] >= 0 && e.cellF[2] <= own[1] + 1.5) assert.ok(e.support, 'rig layer support ' + e.cellF);
-    for (const e of got.blocks) if (e.block.name === 'Aetherhaven_Museum_Sling_Chain' && Math.abs(e.cellF[0]) <= 2) assert.ok(e.support, 'sling support ' + e.cellF);
+    const rigMembers = got.blocks.filter(e => e.block.name === 'Metal_Iron_Decorative' || e.block.name === 'Wood_Darkwood_Beam');
+    for (const e of rigMembers) if (e.cellF[1] === B && Math.abs(e.cellF[0]) <= 2 && e.cellF[2] >= 0 && e.cellF[2] <= own[1] + 1.5) assert.ok(e.support, 'rig layer support ' + e.cellF);
+    // The other exhibit can be visible behind this rig. Check both V slings on this pair of rails.
+    const ownSlings = vees.filter(([x, z]) => Math.abs(x) <= 2 && z === own[1]);
+    assert.equal(ownSlings.length, 2, 'two V slings cradle the specimen');
+    for (const [x, z] of ownSlings) {
+      for (const link of [z - 0.5, z + 0.5]) {
+        assert.ok(sup.has([x, B - 1, link].join(',')), 'sling support ' + [x, B - 1, link]);
+      }
+    }
     for (let y = B - 2; y < B; y++) assert.ok(sup.has(`0,${y},0`), 'winch chain support at y ' + y);
     // under the rig layer only chain is rig: the lantern, the tank rims and hatches beside it are room
     assert.ok(got.blocks.every(e => !e.support || e.cellF[1] >= B || /Chain|Sling/.test(e.block.name)),

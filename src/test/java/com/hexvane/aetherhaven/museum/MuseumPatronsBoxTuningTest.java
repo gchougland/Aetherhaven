@@ -72,7 +72,7 @@ class MuseumPatronsBoxTuningTest {
         assertEquals(0.1, t.perExhibit());
         assertEquals(3, t.capDays());
         assertEquals(1, t.base());
-        assertArrayEquals(new int[] {16, 1, 21}, t.cell());
+        assertArrayEquals(new int[] {16, 1, 20}, t.cell());
         // Read twice, the same file changes nothing more.
         MuseumPatronsBoxTuning twice = t.with(JsonParser.parseString("{\"priority\": 5, \"perExhibit\": 0.1, \"capDays\": 3}").getAsJsonObject(), "pack");
         assertEquals(t.describe(), twice.describe());

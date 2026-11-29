@@ -1439,13 +1439,6 @@
       "rotation": 1
     },
     {
-      "x": 7,
-      "y": 1,
-      "z": 6,
-      "name": "Furniture_Goblin_Brazier",
-      "support": 15
-    },
-    {
       "x": 0,
       "y": 1,
       "z": 7,
@@ -3811,8 +3804,7 @@
       "x": 10,
       "y": 6,
       "z": 3,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Decorative"
     },
     {
       "x": 11,
@@ -4077,8 +4069,7 @@
       "x": 10,
       "y": 6,
       "z": 9,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Decorative"
     },
     {
       "x": 11,

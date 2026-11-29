@@ -1382,13 +1382,13 @@
       "x": 0,
       "y": 0,
       "z": 2,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 1,
       "y": 0,
       "z": 2,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 2,
@@ -1496,13 +1496,13 @@
       "x": 0,
       "y": 0,
       "z": 3,
-      "name": "Soil_Grass_Deep"
+      "name": "Soil_Pathway"
     },
     {
       "x": 1,
       "y": 0,
       "z": 3,
-      "name": "Soil_Grass_Deep"
+      "name": "Soil_Pathway"
     },
     {
       "x": 2,
@@ -1610,13 +1610,13 @@
       "x": 0,
       "y": 0,
       "z": 4,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 1,
       "y": 0,
       "z": 4,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 2,
@@ -1724,13 +1724,13 @@
       "x": 0,
       "y": 0,
       "z": 5,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 1,
       "y": 0,
       "z": 5,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 2,
@@ -1838,13 +1838,13 @@
       "x": 0,
       "y": 0,
       "z": 6,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 1,
       "y": 0,
       "z": 6,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 2,
@@ -1952,13 +1952,13 @@
       "x": 0,
       "y": 0,
       "z": 7,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 1,
       "y": 0,
       "z": 7,
-      "name": "Soil_Grass"
+      "name": "Soil_Pathway"
     },
     {
       "x": 2,
@@ -3622,8 +3622,7 @@
       "x": 1,
       "y": 1,
       "z": 2,
-      "name": "Plant_Grass_Lush_Short",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -3742,8 +3741,7 @@
       "x": 1,
       "y": 1,
       "z": 3,
-      "name": "Plant_Grass_Lush_Short",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -3862,8 +3860,7 @@
       "x": 1,
       "y": 1,
       "z": 4,
-      "name": "Plant_Grass_Lush_Short",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -4105,8 +4102,7 @@
       "x": 1,
       "y": 1,
       "z": 6,
-      "name": "Plant_Flower_Common_Yellow",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -6106,7 +6102,8 @@
       "x": 5,
       "y": 2,
       "z": 4,
-      "name": "Empty"
+      "name": "Plant_Flower_Common_Yellow",
+      "support": 15
     },
     {
       "x": 6,
@@ -9469,8 +9466,7 @@
       "x": 3,
       "y": 4,
       "z": -5,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 4,
@@ -9494,8 +9490,7 @@
       "x": 7,
       "y": 4,
       "z": -5,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 8,
@@ -9519,8 +9514,7 @@
       "x": -8,
       "y": 4,
       "z": -4,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": -7,
@@ -9544,8 +9538,7 @@
       "x": -4,
       "y": 4,
       "z": -4,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": -3,
@@ -9569,8 +9562,7 @@
       "x": 0,
       "y": 4,
       "z": -4,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 1,
@@ -9832,2377 +9824,2376 @@
       "x": 5,
       "y": 4,
       "z": -2,
+      "name": "Wood_Softwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": -2,
+      "name": "Wood_Softwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": -2,
+      "name": "Wood_Softwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": -1,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": -1,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": -1,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": -1,
+      "name": "Plant_Crop_Apple_Block",
+      "support": 15
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": -1,
+      "name": "Wood_Hardwood_Planks"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": -1,
+      "name": "Wood_Hardwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": -1,
+      "name": "Wood_Hardwood_Planks"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 0,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 0,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 0,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Softwood_Roof"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Softwood_Roof"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 0,
+      "name": "Wood_Softwood_Roof"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 2,
+      "name": "Plant_Crop_Apple_Block",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 3,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 3,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 3,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 4,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 4,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 4,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 4,
+      "name": "Plant_Crop_Apple_Block",
+      "support": 15
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 8,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 9,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": -9,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": -9,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": -9,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 5,
+      "z": -8,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 5,
+      "z": -8,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": -8,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": -8,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": -8,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": -8,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": -8,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 5,
+      "z": -7,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 5,
+      "z": -7,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": -7,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": -7,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": -7,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": -7,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": -7,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": -7,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 5,
+      "z": -6,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -7,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": -6,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": -6,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": -6,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": -6,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": -6,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": -6,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 5,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -7,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": -5,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 5,
+      "z": -4,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": -4,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": -4,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": -7,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 5,
+      "z": -3,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 5,
+      "z": -2,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -7,
+      "y": 5,
+      "z": -2,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 5,
+      "z": -2,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 5,
+      "z": -2,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 9,
+      "y": 5,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": -9,
+      "y": 5,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -8,
+      "y": 5,
+      "z": -1,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -7,
+      "y": 5,
+      "z": -1,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -6,
+      "y": 5,
+      "z": -1,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -5,
+      "y": 5,
+      "z": -1,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -4,
+      "y": 5,
+      "z": -1,
+      "name": "Plant_Leaves_Apple",
+      "support": 15
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 5,
+      "z": -1,
       "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 6,
-      "y": 4,
-      "z": -2,
-      "name": "Wood_Hardwood_Planks_Half"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": -2,
-      "name": "Wood_Hardwood_Planks_Half"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": -1,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": -1,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": -1,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": -1,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": -1,
-      "name": "Wood_Hardwood_Planks_Half"
-    },
-    {
-      "x": 6,
-      "y": 4,
+      "y": 5,
       "z": -1,
       "name": "Wood_Hardwood_Planks_Half"
     },
     {
       "x": 7,
-      "y": 4,
+      "y": 5,
       "z": -1,
       "name": "Wood_Hardwood_Planks_Half"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 0,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 0,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 0,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 0,
-      "name": "Wood_Hardwood_Planks_Half"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 0,
-      "name": "Wood_Hardwood_Planks_Half"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 0,
-      "name": "Wood_Hardwood_Planks_Half"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 1,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 1,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 2,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 3,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 3,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 3,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 4,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 4,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 4,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 4,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 6,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 6,
-      "name": "Plant_Crop_Apple_Block",
-      "support": 15
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 8,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 9,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": -9,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": -9,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": -9,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 5,
-      "z": -8,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 5,
-      "z": -8,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": -8,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": -8,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": -8,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": -8,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": -8,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 5,
-      "z": -7,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 5,
-      "z": -7,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": -7,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": -7,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": -7,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": -7,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": -7,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": -7,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 5,
-      "z": -6,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -7,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": -6,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": -6,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": -6,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": -6,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": -6,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": -6,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 5,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -7,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": -5,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 5,
-      "z": -4,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": -4,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": -4,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": -7,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 5,
-      "z": -3,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 5,
-      "z": -2,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -7,
-      "y": 5,
-      "z": -2,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 5,
-      "z": -2,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 5,
-      "z": -2,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -9,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -8,
-      "y": 5,
-      "z": -1,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -7,
-      "y": 5,
-      "z": -1,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -6,
-      "y": 5,
-      "z": -1,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -5,
-      "y": 5,
-      "z": -1,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": -1,
-      "name": "Plant_Leaves_Apple",
-      "support": 15
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": -1,
-      "name": "Empty"
     },
     {
       "x": 8,

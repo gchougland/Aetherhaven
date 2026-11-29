@@ -1481,14 +1481,14 @@
       "y": 1,
       "z": 5,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 5,
       "y": 1,
       "z": 5,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 0,
@@ -1509,14 +1509,14 @@
       "y": 1,
       "z": 6,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 5,
       "y": 1,
       "z": 6,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 0,
@@ -1536,14 +1536,14 @@
       "y": 1,
       "z": 7,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 11
+      "rotation": 9
     },
     {
       "x": 5,
       "y": 1,
       "z": 7,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 9
+      "rotation": 11
     },
     {
       "x": 0,
@@ -3472,36 +3472,31 @@
       "x": 9,
       "y": 5,
       "z": 1,
-      "name": "Wood_Darkwood_Stairs",
-      "rotation": 8
+      "name": "Wood_Darkwood_Stairs"
     },
     {
       "x": 10,
       "y": 5,
       "z": 1,
-      "name": "Wood_Darkwood_Stairs",
-      "rotation": 8
+      "name": "Wood_Darkwood_Stairs"
     },
     {
       "x": 11,
       "y": 5,
       "z": 1,
-      "name": "Wood_Darkwood_Stairs",
-      "rotation": 8
+      "name": "Wood_Darkwood_Stairs"
     },
     {
       "x": 12,
       "y": 5,
       "z": 1,
-      "name": "Wood_Darkwood_Stairs",
-      "rotation": 8
+      "name": "Wood_Darkwood_Stairs"
     },
     {
       "x": 13,
       "y": 5,
       "z": 1,
-      "name": "Wood_Darkwood_Stairs",
-      "rotation": 8
+      "name": "Wood_Darkwood_Stairs"
     },
     {
       "x": 14,
@@ -3576,7 +3571,7 @@
       "y": 5,
       "z": 4,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 8
+      "rotation": 10
     },
     {
       "x": 14,
@@ -3673,7 +3668,7 @@
       "y": 5,
       "z": 8,
       "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 10
+      "rotation": 8
     },
     {
       "x": 14,
@@ -3755,35 +3750,35 @@
       "y": 5,
       "z": 11,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 10
+      "rotation": 2
     },
     {
       "x": 10,
       "y": 5,
       "z": 11,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 10
+      "rotation": 2
     },
     {
       "x": 11,
       "y": 5,
       "z": 11,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 10
+      "rotation": 2
     },
     {
       "x": 12,
       "y": 5,
       "z": 11,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 10
+      "rotation": 2
     },
     {
       "x": 13,
       "y": 5,
       "z": 11,
       "name": "Wood_Darkwood_Stairs",
-      "rotation": 10
+      "rotation": 2
     },
     {
       "x": 14,

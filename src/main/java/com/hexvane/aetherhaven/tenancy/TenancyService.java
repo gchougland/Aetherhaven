@@ -109,7 +109,9 @@ public final class TenancyService {
     @Nullable
     public static Site site(@Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull PlotInstance plot) {
         ConstructionDefinition def = definition(plugin, plot);
-        if (!isRentable(def) || plot.getState() != PlotInstanceState.COMPLETE) {
+        ShopLease existing = leaseOf(town, plot.getPlotId());
+        if (def == null || (!isRentable(def) && (existing == null || !existing.hasPlacedSign()))
+            || plot.getState() != PlotInstanceState.COMPLETE) {
             return null;
         }
         return new Site(town, plot, def, town.getShops().getOrCreate(plot.getPlotId()));
@@ -244,10 +246,13 @@ public final class TenancyService {
         refs.put(REF_PLOT, plot.getPlotId().toString());
         refs.put(REF_REASON, reason.name());
         TenancyReturns.freeze(lease);
-        StockChestUseInteraction.drainLive(plot.getPlotId(), lease);
+        StockChestUseInteraction.drainLive(lease);
         // Every listing of the tenant, and every display they placed, go into the one custody entry.
-        List<TenancyReturns.Listing> goods = new ArrayList<>(listings(registry, plot.getPlotId(), lease.getTenantUuid()));
-        goods.addAll(placedDisplays(registry, plot.getPlotId(), lease.getTenantUuid()));
+        List<TenancyReturns.Listing> goods = new ArrayList<>();
+        if (lease.commercial()) {
+            goods.addAll(listings(registry, plot.getPlotId(), lease.getTenantUuid()));
+            goods.addAll(placedDisplays(registry, plot.getPlotId(), lease.getTenantUuid()));
+        }
         Custody.Draft draft = TenancyReturns.draft(lease, goods, reason, refs);
         ledger.create(draft, Custody.State.HELD).whenComplete((entry, error) -> world.execute(() -> {
             if (error != null || entry == null) {
@@ -276,8 +281,8 @@ public final class TenancyService {
                          @Nonnull PlotInstance plot, @Nonnull ShopLease lease, @Nonnull Custody.Entry entry) {
         ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
         Store<EntityStore> store = world.getEntityStore().getStore();
-        List<RecordListing> shown = listings(registry, plot.getPlotId(), entry.owner());
-        List<PlacedDisplay> placed = placedDisplays(registry, plot.getPlotId(), entry.owner());
+        List<RecordListing> shown = lease.commercial() ? listings(registry, plot.getPlotId(), entry.owner()) : List.of();
+        List<PlacedDisplay> placed = lease.commercial() ? placedDisplays(registry, plot.getPlotId(), entry.owner()) : List.of();
         List<TenancyReturns.Listing> all = new ArrayList<>(shown);
         all.addAll(placed);
         town.addTreasuryGoldCoins(TenancyReturns.clear(lease, entry, all));
@@ -291,7 +296,7 @@ public final class TenancyService {
             }
         }
         // The building goes back to its own state: no goods, and no Sold out cards either.
-        for (ShopSpotRecord r : registry.listForPlot(plot.getPlotId())) {
+        for (ShopSpotRecord r : lease.commercial() ? registry.listForPlot(plot.getPlotId()) : List.<ShopSpotRecord>of()) {
             if (r.isSoldOut() && !r.hasStock()) {
                 r.setSoldOut(false);
             }

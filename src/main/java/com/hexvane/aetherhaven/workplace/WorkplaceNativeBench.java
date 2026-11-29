@@ -29,6 +29,7 @@ import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.windows.BlockWindow;
+import com.hypixel.hytale.server.core.entity.entities.player.windows.MaterialExtraResourcesSection;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.block.BlockModule;
@@ -149,27 +150,44 @@ public final class WorkplaceNativeBench {
         return Outcome.OPENED;
     }
 
+    static Outcome openForTenant(Ref<EntityStore> ref, Store<EntityStore> store, CommandBuffer<EntityStore> buffer,
+                                 PlayerRef player, Player entity, Vector3i pos) {
+        if (!com.hexvane.aetherhaven.tenancy.PlacedRentSign.tenantAt(store.getExternalData().getWorld(), pos, player.getUuid()))
+            return Outcome.NOT_ALLOWED;
+        return OpenSystem.open(ref, store, buffer, player, entity, new Open(pos), true);
+    }
+
+    private static com.hypixel.hytale.server.core.entity.entities.player.windows.MaterialExtraResourcesSection personalMaterials() {
+        var materials = new com.hypixel.hytale.server.core.entity.entities.player.windows.MaterialExtraResourcesSection();
+        materials.setItemContainer(com.hypixel.hytale.server.core.inventory.container.EmptyItemContainer.INSTANCE);
+        materials.setExtraMaterials(new com.hypixel.hytale.protocol.ItemQuantity[0]);
+        materials.setValid(true);
+        return materials;
+    }
+
     public static final class OpenSystem extends EntityEventSystem<EntityStore,Open> {
         public OpenSystem() { super(Open.class); }
         @Override public Query<EntityStore> getQuery() { return Query.and(Player.getComponentType(),PlayerRef.getComponentType()); }
         @Override public void handle(int index,ArchetypeChunk<EntityStore> chunk,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,Open event) {
             var ref=chunk.getReferenceTo(index);var player=chunk.getComponent(index,PlayerRef.getComponentType());
             var entity=chunk.getComponent(index,Player.getComponentType());
-            event.outcome=open(ref,store,buffer,player,entity,event);
+            event.outcome=open(ref,store,buffer,player,entity,event,false);
             // A bench that stays shut is worth a line: it is otherwise invisible from the server's side.
             if(event.outcome!=Outcome.OPENED)LOG.atInfo().log("Workplace bench at %s,%s,%s (page opened at %s,%s,%s) did not open for %s: %s",
                 event.pos.x,event.pos.y,event.pos.z,event.from.x,event.from.y,event.from.z,player.getUuid(),event.outcome);
         }
         private static Outcome open(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,PlayerRef player,
-                Player entity,Open event) {
+                Player entity,Open event,boolean tenant) {
             var world=store.getExternalData().getWorld();
             // The same people who may open the site's tasks, standing at the bench they used, as for every other button there.
-            var from=WorkplaceBenchAccess.find(world,event.from);
-            var target=event.from.equals(event.pos)?from:WorkplaceBenchAccess.find(world,event.pos);
-            if(from==null||target==null||!sameSite(from,target))return Outcome.GONE;
-            if(!WorkplaceBenchAccess.allowed(target,player.getUuid()))return Outcome.NOT_ALLOWED;
-            if(!WorkplaceBenchAccess.inReach(ref,buffer,from.pos()))return Outcome.TOO_FAR;
-            var pos=new Vector3i(target.pos());
+            if (!tenant) {
+                var from=WorkplaceBenchAccess.find(world,event.from);
+                var target=event.from.equals(event.pos)?from:WorkplaceBenchAccess.find(world,event.pos);
+                if(from==null||target==null||!sameSite(from,target))return Outcome.GONE;
+                if(!WorkplaceBenchAccess.allowed(target,player.getUuid()))return Outcome.NOT_ALLOWED;
+            }
+            if(!WorkplaceBenchAccess.inReach(ref,buffer,event.from))return Outcome.TOO_FAR;
+            var pos=new Vector3i(event.pos);
             var chunks=world.getChunkStore();var section=chunks.getChunkSectionReferenceAtBlock(pos.x,pos.y,pos.z);
             if(section==null||!section.isValid())return Outcome.GONE;
             var cs=chunks.getStore();var blocks=cs.getComponent(section,BlockSection.getComponentType());if(blocks==null)return Outcome.GONE;
@@ -186,8 +204,8 @@ public final class WorkplaceNativeBench {
             if(event.askOnly)return Outcome.OPENED;
             int rotation=blocks.getRotationIndex(pos.x,pos.y,pos.z);
             return block.getBench().getType()==BenchType.Processing
-                ?openProcessing(ref,store,buffer,world,player,entity,pos,rotation,block,benchRef,bench)
-                :openCrafting(ref,store,buffer,world,player,entity,pos,rotation,block,benchRef,bench);
+                ?openProcessing(ref,store,buffer,world,player,entity,pos,rotation,block,benchRef,bench,tenant)
+                :openCrafting(ref,store,buffer,world,player,entity,pos,rotation,block,benchRef,bench,tenant);
         }
     }
     private static boolean sameSite(WorkplaceBenchAccess.Target a,WorkplaceBenchAccess.Target b) {
@@ -214,17 +232,23 @@ public final class WorkplaceNativeBench {
 
     /** As {@code OpenBenchPageInteraction}, choosing the Warehouse Supply Link window where the bench would have one. */
     private static Outcome openCrafting(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,World world,
-            PlayerRef player,Player entity,Vector3i pos,int rotation,BlockType block,Ref<ChunkStore> benchRef,BenchBlock bench) {
+            PlayerRef player,Player entity,Vector3i pos,int rotation,BlockType block,Ref<ChunkStore> benchRef,BenchBlock bench,boolean tenant) {
         BenchBlock.refreshGrantedAugmentTags(world.getChunkStore().getStore(),benchRef,pos);
         if(!BenchBlock.tryOpen(ref,buffer,benchRef,pos))return Outcome.REFUSED;
         UUID uuid=player.getUuid();
-        var link=supplyLink(ref,buffer,world,uuid,pos,rotation,block);
+        var link=tenant ? null : supplyLink(ref,buffer,world,uuid,pos,rotation,block);
         BenchWindow window=switch(block.getBench().getType()) {
-            case Crafting -> link==null?new SimpleCraftingWindow(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench)
+            case Crafting -> tenant ? new SimpleCraftingWindow(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench) {
+                @Override public MaterialExtraResourcesSection getExtraResourcesSection() { return personalMaterials(); }
+            } : link==null?new SimpleCraftingWindow(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench)
                 :new WarehouseLinkedWindow.Simple(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench,link);
-            case DiagramCrafting -> link==null?new DiagramCraftingWindow(ref,buffer,world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench)
+            case DiagramCrafting -> tenant ? new DiagramCraftingWindow(ref,buffer,world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench) {
+                @Override public MaterialExtraResourcesSection getExtraResourcesSection() { return personalMaterials(); }
+            } : link==null?new DiagramCraftingWindow(ref,buffer,world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench)
                 :new WarehouseLinkedWindow.Diagram(ref,buffer,world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench,link);
-            case StructuralCrafting -> link==null?new StructuralCraftingWindow(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench)
+            case StructuralCrafting -> tenant ? new StructuralCraftingWindow(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench) {
+                @Override public MaterialExtraResourcesSection getExtraResourcesSection() { return personalMaterials(); }
+            } : link==null?new StructuralCraftingWindow(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench)
                 :new WarehouseLinkedWindow.Structural(world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block,bench,link);
             case Processing -> throw new IllegalStateException("A processing bench has its own window");
         };
@@ -248,11 +272,15 @@ public final class WorkplaceNativeBench {
     }
     /** As {@code OpenProcessingBenchInteraction}: furnaces, tanning racks and salvager's benches. */
     private static Outcome openProcessing(Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,World world,
-            PlayerRef player,Player entity,Vector3i pos,int rotation,BlockType block,Ref<ChunkStore> benchRef,BenchBlock bench) {
+            PlayerRef player,Player entity,Vector3i pos,int rotation,BlockType block,Ref<ChunkStore> benchRef,BenchBlock bench,boolean tenant) {
         var cs=world.getChunkStore().getStore();
         var state=cs.getComponent(benchRef,ProcessingBenchBlock.getComponentType());if(state==null)return Outcome.NO_SCREEN;
         var info=cs.getComponent(benchRef,BlockModule.BlockStateInfo.getComponentType());
-        var window=new ProcessingBenchWindow(state,bench,info,world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block);
+        var window=new ProcessingBenchWindow(state,bench,info,world.getChunkStore(),pos.x,pos.y,pos.z,rotation,block) {
+            @Override public MaterialExtraResourcesSection getExtraResourcesSection() {
+                return tenant ? personalMaterials() : super.getExtraResourcesSection();
+            }
+        };
         reach(window,ref,buffer);
         UUID uuid=player.getUuid();var windows=bench.getWindows();
         if(windows.putIfAbsent(uuid,window)!=null)return Outcome.BUSY;

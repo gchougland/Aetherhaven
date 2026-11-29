@@ -20,9 +20,9 @@
       "mount": "bed_red",
       "itemId": "Plant_Flower_Common_Red",
       "cell": [
-        10,
+        12,
         1,
-        5
+        3
       ],
       "kind": "planter_bed",
       "facing": "south"
@@ -31,9 +31,9 @@
       "mount": "bed_yellow",
       "itemId": "Plant_Flower_Common_Yellow",
       "cell": [
-        12,
+        10,
         1,
-        5
+        3
       ],
       "kind": "planter_bed",
       "facing": "south"
@@ -42,12 +42,12 @@
       "mount": "bed_blue",
       "itemId": "Plant_Flower_Common_Blue",
       "cell": [
-        12,
+        8,
         1,
         3
       ],
       "kind": "planter_bed",
-      "facing": "east"
+      "facing": "south"
     },
     {
       "mount": "bed_orchid",
@@ -55,7 +55,7 @@
       "cell": [
         10,
         1,
-        7
+        9
       ],
       "kind": "planter_bed",
       "facing": "north"
@@ -66,7 +66,7 @@
       "cell": [
         12,
         1,
-        7
+        9
       ],
       "kind": "planter_bed",
       "facing": "north"
@@ -75,12 +75,12 @@
       "mount": "bed_flax",
       "itemId": "Plant_Flower_Flax_Blue",
       "cell": [
-        12,
+        5,
         1,
-        9
+        3
       ],
       "kind": "planter_bed",
-      "facing": "east"
+      "facing": "south"
     },
     {
       "mount": "bed_cactus",
@@ -88,20 +88,20 @@
       "cell": [
         3,
         1,
-        5
+        3
       ],
       "kind": "planter_bed",
-      "facing": "south"
+      "facing": "north"
     },
     {
       "mount": "bed_spare_dry",
       "cell": [
-        6,
+        4,
         1,
         3
       ],
       "kind": "planter_bed",
-      "facing": "east",
+      "facing": "south",
       "seats": 1
     },
     {
@@ -110,7 +110,7 @@
       "cell": [
         4,
         1,
-        7
+        9
       ],
       "kind": "planter_bed",
       "facing": "north"
@@ -119,12 +119,12 @@
       "mount": "bed_glow_cap",
       "itemId": "Plant_Crop_Mushroom_Glowing_Blue",
       "cell": [
-        2,
+        3,
         1,
         9
       ],
       "kind": "planter_bed",
-      "facing": "west"
+      "facing": "south"
     },
     {
       "mount": "bed_water_lily",
@@ -132,16 +132,16 @@
       "cell": [
         8,
         1,
-        6
+        9
       ],
       "kind": "planter_bed",
-      "facing": "east"
+      "facing": "north"
     },
     {
       "mount": "trug_apple",
       "itemId": "Plant_Fruit_Apple",
       "cell": [
-        8,
+        3,
         1,
         1
       ],
@@ -152,7 +152,7 @@
       "mount": "trug_berries",
       "itemId": "Plant_Fruit_Berries_Red",
       "cell": [
-        9,
+        5,
         1,
         1
       ],
@@ -163,7 +163,7 @@
       "mount": "trug_mango",
       "itemId": "Plant_Fruit_Mango",
       "cell": [
-        11,
+        7,
         1,
         1
       ],
@@ -174,7 +174,7 @@
       "mount": "trug_coconut",
       "itemId": "Plant_Fruit_Coconut",
       "cell": [
-        12,
+        9,
         1,
         1
       ],
@@ -185,7 +185,7 @@
       "mount": "trug_azure",
       "itemId": "Plant_Fruit_Azure",
       "cell": [
-        13,
+        11,
         1,
         1
       ],
@@ -196,7 +196,7 @@
       "mount": "trug_windwillow",
       "itemId": "Plant_Fruit_Windwillow",
       "cell": [
-        8,
+        3,
         1,
         11
       ],
@@ -207,7 +207,7 @@
       "mount": "trug_pumpkin",
       "itemId": "Plant_Crop_Pumpkin_Item",
       "cell": [
-        9,
+        5,
         1,
         11
       ],
@@ -218,7 +218,7 @@
       "mount": "trug_corn",
       "itemId": "Plant_Crop_Corn_Item",
       "cell": [
-        11,
+        7,
         1,
         11
       ],
@@ -229,7 +229,7 @@
       "mount": "trug_wheat",
       "itemId": "Plant_Crop_Wheat_Item",
       "cell": [
-        12,
+        9,
         1,
         11
       ],
@@ -240,7 +240,7 @@
       "mount": "trug_cotton",
       "itemId": "Plant_Crop_Cotton_Item",
       "cell": [
-        13,
+        11,
         1,
         11
       ],
@@ -255,14 +255,14 @@
   ],
   "patrons": [
     [
-      12,
-      1,
-      6
-    ],
-    [
-      1,
+      8,
       1,
       4
+    ],
+    [
+      5,
+      1,
+      8
     ]
   ]
 }

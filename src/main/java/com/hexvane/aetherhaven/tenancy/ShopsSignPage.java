@@ -111,7 +111,10 @@ public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<Shop
         if (town == null) {
             return null;
         }
-        TenancyService.Site site = siteForSign(plugin, town);
+        TenancyService.Site site = siteForSign(plugin, world, town);
+        if (site == null && PlacedRentSign.bind(plugin, world, tm, town, uuid, sign)) {
+            site = TenancyService.siteAt(plugin, town, sign);
+        }
         if (site == null) {
             return null;
         }
@@ -121,10 +124,10 @@ public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<Shop
 
     /** The shop whose recorded sign is this block; a sign standing just outside its footprint still counts. */
     @Nullable
-    private TenancyService.Site siteForSign(@Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town) {
+    private TenancyService.Site siteForSign(@Nonnull AetherhavenPlugin plugin, @Nonnull World world, @Nonnull TownRecord town) {
         for (PlotInstance plot : town.getPlotInstances()) {
             TenancyService.Site site = plot == null ? null : TenancyService.site(plugin, town, plot);
-            if (site != null && sign.equals(TenancyService.worldPos(plot, site.def(), site.def().getTenancy().getSignLocalPos()))) {
+            if (site != null && sign.equals(TenancySigns.position(world, site))) {
                 return site;
             }
         }
@@ -162,11 +165,17 @@ public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<Shop
         long today = TenancyService.today(store);
         boolean open = TenancyService.isOpen(store, lease);
         boolean let = lease.hasTenant();
-        String name = TenancyRules.signName(lease);
+        boolean commercial = lease.commercial();
+        String name = commercial ? TenancyRules.signName(lease) : c.site().def().getDisplayName();
+        b.set("#HoursControls.Visible", commercial);
+        b.set("#ShopSafeRow.Visible", commercial);
+        b.set("#GetDisplays.TextSpans", text(commercial ? "visitor.getDisplays" : "visitor.workstations"));
+        b.set("#GetSafe.TextSpans", text(commercial ? "visitor.getSafe" : "visitor.storage"));
+        b.set("#GetRent.TextSpans", text(commercial ? "visitor.getRent" : "visitor.prepay"));
         b.set("#ShopName.TextSpans", name != null ? Message.raw(name) : text(ShopLease.OFFER_RENT.equals(lease.getOffer()) ? "name.toLet" : "name.closed"));
         String stateKey = lease.isEnding() ? "state.ending"
             : !let ? (ShopLease.OFFER_RENT.equals(lease.getOffer()) ? "state.toLet" : "state.private")
-            : TenancyRules.isBehind(lease) ? "state.behind" : open ? "state.open" : "state.closed";
+            : TenancyRules.isBehind(lease) ? "state.behind" : !commercial ? "state.leased" : open ? "state.open" : "state.closed";
         b.set("#ShopState.TextSpans", text(stateKey).param("hours", text("hours." + lease.getHours())));
         boolean priced = let || ShopLease.OFFER_RENT.equals(lease.getOffer());
         b.set("#RentBox.Visible", priced);
@@ -220,7 +229,7 @@ public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<Shop
             b.set("#" + id + ".Disabled", !editing);
         }
         b.set("#PriceValue.Text", Integer.toString(editing ? draftPrice : lease.getPrice()));
-        b.set("#OfferHint.TextSpans", text(editing ? "landlord.hint" : "landlord.letHint"));
+        b.set("#OfferHint.TextSpans", text(editing ? (lease.commercial() ? "landlord.hint" : "landlord.plotHint") : "landlord.letHint"));
         b.set("#Notice.Disabled", !let || lease.getNoticeEndsDay() != null || lease.isEnding());
         b.set("#StatsLine.TextSpans", text("landlord.stats")
             .param("sales", Integer.toString(lease.getSales()))
@@ -315,9 +324,9 @@ public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<Shop
                     note = text("note.notice");
                 }
             }
-            case "HoursDay" -> hours(c, tenant, ShopLease.HOURS_DAY);
-            case "HoursAll" -> hours(c, tenant, ShopLease.HOURS_ALL);
-            case "HoursEvening" -> hours(c, tenant, ShopLease.HOURS_EVENING);
+            case "HoursDay" -> hours(c, tenant && lease.commercial(), ShopLease.HOURS_DAY);
+            case "HoursAll" -> hours(c, tenant && lease.commercial(), ShopLease.HOURS_ALL);
+            case "HoursEvening" -> hours(c, tenant && lease.commercial(), ShopLease.HOURS_EVENING);
             case "Prepay" -> prepay(c, ref, store, tenant);
             case "GiveBack" -> giveBack(c, ref, store, tenant);
             case "Rent" -> rent(c, ref, store);

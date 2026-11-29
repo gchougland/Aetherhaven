@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "harvest_table",
+  "block": "Aetherhaven_Museum_Harvest_Table",
+  "cells": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      -1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "show": "posed",
+  "fallbackShow": "item",
+  "seats": [
+    {
+      "point": [
+        -0.5,
+        1.0938,
+        -0.0312
+      ]
+    },
+    {
+      "point": [
+        0.5,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "fallbackSeats": [
+    {
+      "point": [
+        -0.5,
+        1.0156,
+        0.0
+      ]
+    },
+    {
+      "point": [
+        0.5,
+        1.0156,
+        0.0
+      ]
+    }
+  ],
+  "pose": {
+    "pitch": 15,
+    "yaw": 105,
+    "roll": -60,
+    "scale": 1.55
+  },
+  "accepts": [
+    "Aetherhaven_Trophy_*"
+  ],
+  "sound": "Aetherhaven_Museum_Place_Fanfare_Small"
+}

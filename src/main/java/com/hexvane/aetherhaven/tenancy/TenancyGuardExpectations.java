@@ -15,15 +15,14 @@ final class TenancyGuardExpectations {
     static String judge(@Nonnull Map<String, Boolean> refused, boolean daylight) {
         List<String> wrong = new ArrayList<>();
         expect(refused, "town shop spot", !daylight, wrong);
-        expect(refused, "town shop door", !daylight, wrong);
+        expect(refused, "town shop door", false, wrong);
         expect(refused, "town shop safe", true, wrong);
         expect(refused, "town shop chest", true, wrong);
         expect(refused, "rented shop spot", !daylight, wrong);
-        expect(refused, "rented shop door", !daylight, wrong);
+        expect(refused, "rented shop door", false, wrong);
         expect(refused, "rented shop sign", false, wrong);
         expect(refused, "rented shop safe", true, wrong);
         expect(refused, "rented stock chest", true, wrong);
-        expect(refused, "rented strongroom door", true, wrong);
         return wrong.isEmpty() ? null : String.join(", ", wrong);
     }
 

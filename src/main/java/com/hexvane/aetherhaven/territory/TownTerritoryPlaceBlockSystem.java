@@ -53,6 +53,20 @@ public final class TownTerritoryPlaceBlockSystem extends EntityEventSystem<Entit
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         Vector3i pos = event.getTargetBlock();
         TownRecord town = TownTerritoryGuard.findClaimTown(tm, world.getName(), pos);
+        var placed = event.getItemInHand();
+        if (placed != null && com.hexvane.aetherhaven.tenancy.TenancyConstants.isSign(placed.getItemId())) {
+            var editor = com.hexvane.aetherhaven.plotcreator.PlotCreatorSessions.get(playerUuid);
+            if (editor != null && editor.getDraft().isInsideBounds(pos)) return;
+            if (!com.hexvane.aetherhaven.tenancy.PlacedRentSign.canPlace(plugin, world, town, playerUuid, pos)) {
+                event.setCancelled(true);
+                var pr = store.getComponent(ref, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());
+                if (pr != null) pr.sendMessage(com.hypixel.hytale.server.core.Message.translation("aetherhaven_shops.sign.placement"));
+            } else {
+                var cell = new Vector3i(pos);
+                world.execute(() -> com.hexvane.aetherhaven.tenancy.PlacedRentSign.bind(plugin, world, tm, town, playerUuid, cell));
+            }
+            return;
+        }
         if (town == null) {
             return;
         }

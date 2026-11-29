@@ -1459,7 +1459,7 @@
       "x": 7,
       "y": 1,
       "z": 6,
-      "name": "Rail_Kart",
+      "name": "Rail",
       "rotation": 1,
       "support": 15
     },
@@ -5764,6 +5764,22 @@
       "y": 7,
       "z": 12,
       "name": "Rock_Stone"
+    }
+  ],
+  "entities": [
+    {
+      "Components": {
+        "Transform": {
+          "Position": { "X": 7.5, "Y": 1.1, "Z": 6.5 },
+          "Rotation": { "Pitch": 0, "Yaw": 1.5707964, "Roll": 0 }
+        },
+        "Minecart": { "SourceItem": "Rail_Kart" },
+        "Model": { "Model": { "Id": "Minecart", "Scale": 2, "Static": false } },
+        "Interactable": {},
+        "Interactions": {
+          "Interactions": { "Use": "***Rail_Kart_Interactions_Secondary_Interactions_0_CartInteractions_Use" }
+        }
+      }
     }
   ]
 }

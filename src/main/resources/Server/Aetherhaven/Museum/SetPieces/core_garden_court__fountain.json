@@ -12,52 +12,34 @@
   "writes": [
     [
       [
-        6,
+        1,
         1,
         5,
         "fluid:Water_Source"
       ],
       [
+        1,
+        1,
         7,
+        "fluid:Water_Source"
+      ],
+      [
+        2,
         1,
         5,
         "fluid:Water_Source"
       ],
       [
-        8,
-        1,
-        5,
-        "fluid:Water_Source"
-      ],
-      [
-        6,
+        2,
         1,
         6,
         "fluid:Water_Source"
       ],
       [
-        6,
+        2,
         1,
         7,
         "fluid:Water_Source"
-      ],
-      [
-        7,
-        1,
-        7,
-        "fluid:Water_Source"
-      ],
-      [
-        8,
-        1,
-        7,
-        "fluid:Water_Source"
-      ],
-      [
-        9,
-        1,
-        6,
-        "Rock_Marble_Brick_Smooth_Half"
       ]
     ]
   ]

@@ -19,7 +19,7 @@
     {
       "mount": "hide_light",
       "cell": [
-        1,
+        7,
         1,
         2
       ],
@@ -30,7 +30,7 @@
     {
       "mount": "hide_medium",
       "cell": [
-        3,
+        4,
         1,
         2
       ],
@@ -52,12 +52,12 @@
     {
       "mount": "hide_soft",
       "cell": [
-        7,
+        6,
         1,
-        3
+        2
       ],
       "kind": "hide_frame",
-      "facing": "east",
+      "facing": "south",
       "itemId": "Ingredient_Hide_Soft"
     },
     {
@@ -65,10 +65,10 @@
       "cell": [
         8,
         1,
-        4
+        2
       ],
       "kind": "hide_frame",
-      "facing": "east",
+      "facing": "south",
       "itemId": "Ingredient_Hide_Scaled"
     },
     {
@@ -76,21 +76,21 @@
       "cell": [
         8,
         1,
-        8
+        10
       ],
       "kind": "hide_frame",
-      "facing": "east",
+      "facing": "north",
       "itemId": "Ingredient_Hide_Dark"
     },
     {
       "mount": "hide_storm",
       "cell": [
-        7,
+        6,
         1,
-        9
+        10
       ],
       "kind": "hide_frame",
-      "facing": "east",
+      "facing": "north",
       "itemId": "Ingredient_Hide_Storm"
     },
     {
@@ -107,7 +107,7 @@
     {
       "mount": "hide_voidtaken",
       "cell": [
-        3,
+        4,
         1,
         10
       ],
@@ -118,7 +118,7 @@
     {
       "mount": "hide_spare",
       "cell": [
-        1,
+        7,
         1,
         10
       ],

@@ -118,7 +118,10 @@ public final class MuseumFixtureKinds {
         add(kind("larder_dresser", LARDER_DRESSER, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 4));
         add(kind("apothecary_rack", APOTHECARY_RACK, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 6));
         add(kind("prize_table", PRIZE_TABLE, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}), MuseumShows.POSED, 2));
-        add(kind("keepsake_mantel", KEEPSAKE_MANTEL, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 7));
+        add(kind("harvest_table", "Aetherhaven_Museum_Harvest_Table",
+            List.of(new int[] {0, 0, 0}, new int[] {-1, 0, 0}, new int[] {1, 0, 0}), MuseumShows.POSED, 2));
+        add(kind("keepsake_mantel", KEEPSAKE_MANTEL, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0},
+            new int[] {1, 1, 0}, new int[] {-1, 0, 0}, new int[] {-1, 1, 0}), MuseumShows.ITEM, 7));
         add(kind("founders_desk", FOUNDERS_DESK, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}, new int[] {0, 1, 0}, new int[] {1, 1, 0}), MuseumShows.ITEM, 3));
         add(kind("floor_roundel", FLOOR_ROUNDEL, List.of(new int[] {0, 0, 0}), MuseumShows.BLOCK, 1));
         add(kind("series_shelf", SERIES_SHELF, List.of(new int[] {0, 0, 0}, new int[] {1, 0, 0}), MuseumShows.STAGE, 6).state("empty", SERIES_SHELF).state("1", "Aetherhaven_Museum_Series_Shelf_1").state("2", "Aetherhaven_Museum_Series_Shelf_2").state("3", "Aetherhaven_Museum_Series_Shelf_3").state("4", "Aetherhaven_Museum_Series_Shelf_4").state("5", "Aetherhaven_Museum_Series_Shelf_5").state("6", "Aetherhaven_Museum_Series_Shelf_6"));

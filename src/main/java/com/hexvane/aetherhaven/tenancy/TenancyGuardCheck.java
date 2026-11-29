@@ -96,7 +96,7 @@ public final class TenancyGuardCheck extends AbstractAsyncCommand {
         town.setDisplayName("Tenancy Guard Fixture");
         PlotInstance townShop = new PlotInstance(UUID.randomUUID(), "plot_player_shop", PlotInstanceState.COMPLETE,
             new PlotFootprintRecord(at.x - 6, at.y - 2, at.z + 2, at.x - 1, at.y + 6, at.z + 8), at.x - 3, at.y, at.z + 2, 0);
-        PlotInstance rented = new PlotInstance(UUID.randomUUID(), TenancyConstants.CORNER_SHOP_ID, PlotInstanceState.COMPLETE,
+        PlotInstance rented = new PlotInstance(UUID.randomUUID(), "plot_player_shop", PlotInstanceState.COMPLETE,
             new PlotFootprintRecord(at.x + 1, at.y - 2, at.z + 2, at.x + 7, at.y + 6, at.z + 10), at.x + 4, at.y, at.z + 2, 0);
         town.getPlotInstances().add(townShop);
         town.getPlotInstances().add(rented);
@@ -119,7 +119,6 @@ public final class TenancyGuardCheck extends AbstractAsyncCommand {
                 {"rented shop sign", TenancyConstants.SIGN_ID, "R"},
                 {"rented shop safe", "Aetherhaven_Shop_Safe", "R"},
                 {"rented stock chest", TenancyConstants.STOCK_CHEST_ID, "R"},
-                {"rented strongroom door", TenancyConstants.STRONGROOM_DOOR_ID, "R"},
             };
             for (String[] probe : probes) {
                 BlockType block = BlockType.getAssetMap().getAsset(probe[1]);

@@ -4,7 +4,7 @@
   "materials": [
     {
       "resourceTypeId": "Rock",
-      "count": 254
+      "count": 253
     },
     {
       "itemId": "Rock_Stone_Cobble",
@@ -40,6 +40,14 @@
     },
     {
       "itemId": "Furniture_Village_Brazier",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 1
+    },
+    {
+      "resourceTypeId": "Soils",
       "count": 1
     }
   ]

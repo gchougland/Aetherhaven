@@ -1,0 +1,12 @@
+{
+  "Parent": "Aetherhaven_Museum_Tank_Glass",
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Tank_Glass_Post.name",
+    "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Tank_Glass_Post.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Tank_Glass_Post.png",
+  "BlockType": {
+    "CustomModel": "Blocks/Aetherhaven/Museum/Tank_Glass_Post.blockymodel",
+    "HitboxType": "Aetherhaven_Museum_Tank_Glass_Post"
+  }
+}

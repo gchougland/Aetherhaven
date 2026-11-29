@@ -1,0 +1,28 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_stablemaster.items.waterTrough.name"
+  },
+  "Icon": "Icons/ItemsGenerated/Bench_Trough.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Farming/Trough.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Stable_Water_Trough.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Bench_Trough",
+    "VariantRotation": "NESW",
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    }
+  }
+}

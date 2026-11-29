@@ -13,13 +13,13 @@
     10
   ],
   "managementBlockLocalPos": [
-    -3,
+    -2,
     1,
-    -8
+    -7
   ],
   "rotationYaw": "None",
   "autonomyNavFloorYAboveMinY": 3,
-  "autonomyNavMaxStandYSpanAboveMinY": 4,
+  "autonomyNavMaxStandYSpanAboveMinY": 5,
   "autonomyNavRoofExclusionYBelowMaxY": 5,
   "treasuryGoldCoinCost": 45,
   "materials": [

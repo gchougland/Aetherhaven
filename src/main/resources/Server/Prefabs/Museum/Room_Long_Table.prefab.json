@@ -2695,7 +2695,7 @@
       "x": 1,
       "y": 4,
       "z": 5,
-      "name": "Rock_Marble_Brick_Smooth_Half"
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 13,
@@ -2720,7 +2720,7 @@
       "x": 1,
       "y": 4,
       "z": 6,
-      "name": "Rock_Marble_Brick_Smooth_Half"
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 13,
@@ -2746,7 +2746,7 @@
       "x": 1,
       "y": 4,
       "z": 7,
-      "name": "Rock_Marble_Brick_Smooth_Half"
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 13,
@@ -3520,11 +3520,25 @@
       "name": "Rock_Marble_Brick_Ornate"
     },
     {
+      "x": 5,
+      "y": 6,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Base",
+      "rotation": 8
+    },
+    {
       "x": 7,
       "y": 6,
       "z": 1,
       "name": "Deco_Lantern_Ceiling",
       "support": 15
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 1,
+      "name": "Rock_Marble_Brick_Pillar_Base",
+      "rotation": 8
     },
     {
       "x": 14,
@@ -4017,11 +4031,25 @@
       "name": "Rock_Marble_Brick_Ornate"
     },
     {
+      "x": 5,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Pillar_Base",
+      "rotation": 8
+    },
+    {
       "x": 7,
       "y": 6,
       "z": 11,
       "name": "Deco_Lantern_Ceiling",
       "support": 15
+    },
+    {
+      "x": 9,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Marble_Brick_Pillar_Base",
+      "rotation": 8
     },
     {
       "x": 14,

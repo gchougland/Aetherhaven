@@ -354,6 +354,22 @@ public final class ShopSpotPurchaseService {
         }
     }
 
+    /** Fills one empty display from the first eligible stack in the shop's stock chest. */
+    public static boolean listFirstMatchingSlot(ShopPriceCatalog prices, ShopSpotRecord record, ItemContainer chest,
+                                                UUID seller, @Nullable String name, java.util.function.Predicate<String> accepts) {
+        if (record.hasStock()) {
+            return false;
+        }
+        for (short slot = 0; slot < chest.getCapacity(); slot++) {
+            ItemStack stack = chest.getItemStack(slot);
+            if (!ItemStack.isEmpty(stack) && accepts.test(stack.getItemId())
+                && listFromSlot(prices, record, chest, slot, seller, name).done()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * Moves the stack in one inventory slot onto an empty player stall: the price gate, whole lots only, the stack
      * taken out of the slot and kept whole on the stall with the price it went up at. The caller has checked who may

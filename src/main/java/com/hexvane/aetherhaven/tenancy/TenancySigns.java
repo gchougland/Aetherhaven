@@ -63,6 +63,7 @@ public final class TenancySigns {
         if (TenancyRules.isBehind(lease)) {
             return TenancyConstants.SIGN_STATE_BEHIND;
         }
+        if (!lease.commercial()) return StateData.NULL_STATE_ID;
         return open ? TenancyConstants.SIGN_STATE_OPEN : TenancyConstants.SIGN_STATE_CLOSED;
     }
 
@@ -76,16 +77,32 @@ public final class TenancySigns {
         }
     }
 
+    @Nullable
+    static Vector3i position(World world, TenancyService.Site site) {
+        if (site.lease().hasPlacedSign()) {
+            return TenancyService.worldPos(site.plot(), site.def(), site.lease().placedSignLocal());
+        }
+        return TenancyService.worldPos(site.plot(), site.def(), site.def().getTenancy().getSignLocalPos());
+    }
+
+    static boolean isSignAt(World world, Vector3i at) {
+        if (at == null || !ChunkSectionBlockUtil.isChunkInMemory(world, at.x, at.z)) {
+            return false;
+        }
+        var block = ChunkSectionBlockUtil.blockType(world, at.x, at.y, at.z);
+        return block != null && TenancyConstants.isSign(block.getId());
+    }
+
     /** Redraws one sign and its nameplate. Returns the sign's world position, or null when it could not be drawn. */
     @Nullable
     public static Vector3i draw(@Nonnull World world, @Nonnull TenancyService.Site site) {
-        Vector3i at = TenancyService.worldPos(site.plot(), site.def(), site.def().getTenancy().getSignLocalPos());
+        Vector3i at = position(world, site);
         if (at == null || ChunkSectionBlockUtil.worldChunkIfInMemory(world, at.x, at.z) == null) {
             return null;
         }
         Store<EntityStore> store = world.getEntityStore().getStore();
         boolean open = TenancyService.isOpen(store, site.lease());
-        setState(world, at, stateFor(site.lease(), open));
+        if (!setState(world, at, stateFor(site.lease(), open))) return null;
         plate(world, store, site.plot().getPlotId(), at, TenancyRules.signName(site.lease()));
         return at;
     }

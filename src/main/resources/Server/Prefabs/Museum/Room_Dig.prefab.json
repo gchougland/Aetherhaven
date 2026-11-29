@@ -1574,18 +1574,6 @@
       "support": 15
     },
     {
-      "x": 6,
-      "y": 1,
-      "z": 5,
-      "name": "Wood_Lightwood_Planks_Half"
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "z": 5,
-      "name": "Wood_Lightwood_Planks_Half"
-    },
-    {
       "x": 0,
       "y": 1,
       "z": 6,
@@ -1598,46 +1586,18 @@
       "name": "Wood_Lightwood_Planks_Half"
     },
     {
-      "x": 5,
-      "y": 1,
-      "z": 6,
-      "name": "Wood_Lightwood_Planks_Half"
-    },
-    {
       "x": 6,
       "y": 1,
       "z": 6,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 7,
       "y": 1,
       "z": 6,
-      "name": "Wood_Lightwood_Planks_Half"
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "z": 6,
-      "name": "Wood_Lightwood_Planks_Half"
-    },
-    {
-      "x": 9,
-      "y": 1,
-      "z": 6,
-      "name": "Wood_Lightwood_Planks_Half"
-    },
-    {
-      "x": 10,
-      "y": 1,
-      "z": 6,
-      "name": "Wood_Lightwood_Planks_Half"
-    },
-    {
-      "x": 11,
-      "y": 1,
-      "z": 6,
-      "name": "Wood_Lightwood_Planks_Half"
+      "name": "Furniture_Lumberjack_Sign",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 0,
@@ -1658,16 +1618,13 @@
       "name": "Furniture_Village_Crate"
     },
     {
-      "x": 6,
-      "y": 1,
-      "z": 7,
-      "name": "Wood_Lightwood_Planks_Half"
-    },
-    {
       "x": 7,
       "y": 1,
       "z": 7,
-      "name": "Wood_Lightwood_Planks_Half"
+      "name": "Furniture_Lumberjack_Sign",
+      "rotation": 1,
+      "support": 15,
+      "filler": 32
     },
     {
       "x": 0,
@@ -2102,13 +2059,31 @@
       "x": 6,
       "y": 2,
       "z": 6,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Hardwood_Planks"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 6,
+      "name": "Furniture_Lumberjack_Sign",
+      "rotation": 1,
+      "support": 15,
+      "filler": 1024
     },
     {
       "x": 0,
       "y": 2,
       "z": 7,
       "name": "Rock_Sandstone_Red_Cobble"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 7,
+      "name": "Furniture_Lumberjack_Sign",
+      "rotation": 1,
+      "support": 15,
+      "filler": 1056
     },
     {
       "x": 0,
@@ -2455,7 +2430,7 @@
       "x": 6,
       "y": 3,
       "z": 6,
-      "name": "Wood_Hardwood_Beam"
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 7,
@@ -2463,7 +2438,8 @@
       "z": 6,
       "name": "Furniture_Lumberjack_Sign",
       "rotation": 1,
-      "support": 15
+      "support": 15,
+      "filler": 2048
     },
     {
       "x": 0,
@@ -2478,7 +2454,7 @@
       "name": "Furniture_Lumberjack_Sign",
       "rotation": 1,
       "support": 15,
-      "filler": 32
+      "filler": 2080
     },
     {
       "x": 0,
@@ -2642,85 +2618,73 @@
       "x": 0,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 1,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 2,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 3,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 4,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 5,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 6,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 7,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 8,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 9,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 10,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 11,
       "y": 4,
       "z": 0,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 12,
@@ -2744,8 +2708,7 @@
       "x": 0,
       "y": 4,
       "z": 1,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 2,
@@ -2769,8 +2732,7 @@
       "x": 0,
       "y": 4,
       "z": 2,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 14,
@@ -2782,8 +2744,7 @@
       "x": 0,
       "y": 4,
       "z": 3,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 14,
@@ -2795,8 +2756,7 @@
       "x": 0,
       "y": 4,
       "z": 4,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 14,
@@ -2808,8 +2768,7 @@
       "x": 0,
       "y": 4,
       "z": 5,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 6,
@@ -2829,23 +2788,13 @@
       "x": 0,
       "y": 4,
       "z": 6,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 6,
       "y": 4,
       "z": 6,
-      "name": "Wood_Hardwood_Beam"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 6,
-      "name": "Furniture_Lumberjack_Sign",
-      "rotation": 1,
-      "support": 15,
-      "filler": 1024
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 14,
@@ -2859,23 +2808,13 @@
       "x": 0,
       "y": 4,
       "z": 7,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 6,
       "y": 4,
       "z": 7,
       "name": "Aetherhaven_Museum_Bay_Lamp"
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 7,
-      "name": "Furniture_Lumberjack_Sign",
-      "rotation": 1,
-      "support": 15,
-      "filler": 1056
     },
     {
       "x": 14,
@@ -2889,8 +2828,7 @@
       "x": 0,
       "y": 4,
       "z": 8,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 14,
@@ -2902,8 +2840,7 @@
       "x": 0,
       "y": 4,
       "z": 9,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 14,
@@ -2915,8 +2852,7 @@
       "x": 0,
       "y": 4,
       "z": 10,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 14,
@@ -2928,8 +2864,7 @@
       "x": 0,
       "y": 4,
       "z": 11,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 2,
@@ -2953,85 +2888,73 @@
       "x": 0,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 1,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 2,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 3,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 4,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 5,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 6,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 7,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 8,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 9,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 10,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 11,
       "y": 4,
       "z": 12,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 5
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 12,
@@ -3151,8 +3074,8 @@
       "x": 2,
       "y": 5,
       "z": 1,
-      "name": "Cloth_Roof_White",
-      "rotation": 2
+      "name": "*Cloth_Roof_White_State_Definitions_Corner_Right",
+      "rotation": 3
     },
     {
       "x": 3,
@@ -3207,7 +3130,7 @@
       "x": 10,
       "y": 5,
       "z": 1,
-      "name": "Cloth_Roof_White",
+      "name": "*Cloth_Roof_White_State_Definitions_Corner_Right",
       "rotation": 2
     },
     {
@@ -3358,16 +3281,7 @@
       "x": 6,
       "y": 5,
       "z": 6,
-      "name": "Wood_Hardwood_Beam"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 6,
-      "name": "Furniture_Lumberjack_Sign",
-      "rotation": 1,
-      "support": 15,
-      "filler": 2048
+      "name": "Wood_Hardwood_Planks"
     },
     {
       "x": 10,
@@ -3397,15 +3311,6 @@
       "rotation": 3
     },
     {
-      "x": 7,
-      "y": 5,
-      "z": 7,
-      "name": "Furniture_Lumberjack_Sign",
-      "rotation": 1,
-      "support": 15,
-      "filler": 2080
-    },
-    {
       "x": 10,
       "y": 5,
       "z": 7,
@@ -3527,7 +3432,8 @@
       "x": 2,
       "y": 5,
       "z": 11,
-      "name": "Cloth_Roof_White"
+      "name": "*Cloth_Roof_White_State_Definitions_Corner_Right",
+      "rotation": 0
     },
     {
       "x": 3,
@@ -3575,7 +3481,8 @@
       "x": 10,
       "y": 5,
       "z": 11,
-      "name": "Cloth_Roof_White"
+      "name": "*Cloth_Roof_White_State_Definitions_Corner_Right",
+      "rotation": 1
     },
     {
       "x": 14,

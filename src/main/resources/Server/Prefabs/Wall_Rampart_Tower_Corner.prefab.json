@@ -1203,7 +1203,7 @@
       "x": -3,
       "y": 2,
       "z": 0,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Soil_Pathway"
     },
     {
       "x": -2,
@@ -1693,7 +1693,8 @@
       "x": -3,
       "y": 3,
       "z": 0,
-      "name": "Empty"
+      "name": "Furniture_Village_Door",
+      "rotation": 3
     },
     {
       "x": -2,
@@ -2186,7 +2187,9 @@
       "x": -3,
       "y": 4,
       "z": 0,
-      "name": "Empty"
+      "name": "Furniture_Village_Door",
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": -2,

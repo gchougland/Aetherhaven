@@ -74,7 +74,7 @@ public final class TenancyDisplayCheck extends AbstractAsyncCommand {
             ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
             TownRecord town = new TownRecord(UUID.randomUUID(), UUID.randomUUID(), world.getName(), at.x, at.y, at.z, 1, 2, 0);
             town.setDisplayName("Tenancy Display Fixture " + System.currentTimeMillis() % 100000);
-            PlotInstance plot = new PlotInstance(UUID.randomUUID(), TenancyConstants.CORNER_SHOP_ID, PlotInstanceState.COMPLETE,
+            PlotInstance plot = new PlotInstance(UUID.randomUUID(), "plot_player_shop", PlotInstanceState.COMPLETE,
                 new PlotFootprintRecord(at.x - 3, at.y - 1, at.z - 3, at.x + 3, at.y + 4, at.z + 3), at.x, at.y, at.z + 3, 0);
             Vector3i signAt = new Vector3i(at.x, at.y + 1, at.z - 2);
             plot.setPrefabWorldPlacement(signAt.x - 2, signAt.y - 3, signAt.z, com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.None);

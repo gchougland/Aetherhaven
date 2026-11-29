@@ -75,10 +75,8 @@
       "id": "plot_market_stall"
     },
     {
-      "id": "plot_player_shop"
-    },
-    {
-      "id": "plot_shop_corner"
+      "id": "plot_player_shop",
+      "count": 2
     },
     {
       "id": "plot_gaia_altar"

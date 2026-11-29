@@ -1,5 +1,7 @@
 package com.hexvane.aetherhaven.plotcreator;
 
+import com.hexvane.aetherhaven.AetherhavenConstants;
+
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.community.CommunitySubmissionService;
 import com.hexvane.aetherhaven.prop.PropIconRenderClient;
@@ -671,7 +673,7 @@ public final class PlotCreatorService {
         boolean hasInnBell = false;
         boolean hasGaiaStatue = false;
         boolean hasPriestessWork = false;
-        boolean hasShopSafe = false;
+        boolean hasShopSafe = CoreBuildingSpecialties.required(draft, plugin).contains(AetherhavenConstants.SHOP_SAFE_BLOCK_TYPE_ID);
         boolean hasShopSpot = false;
         boolean hasShopPoi = false;
         boolean hasTouristVisit = false;

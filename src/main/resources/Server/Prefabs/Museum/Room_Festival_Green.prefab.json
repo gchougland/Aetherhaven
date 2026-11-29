@@ -1356,12 +1356,6 @@
       "support": 15
     },
     {
-      "x": 13,
-      "y": 1,
-      "z": 1,
-      "name": "Wood_Darkwood_Fence"
-    },
-    {
       "x": 14,
       "y": 1,
       "z": 1,
@@ -1437,12 +1431,6 @@
       "support": 15
     },
     {
-      "x": 13,
-      "y": 1,
-      "z": 2,
-      "name": "Wood_Darkwood_Fence"
-    },
-    {
       "x": 14,
       "y": 1,
       "z": 2,
@@ -1502,12 +1490,6 @@
       "filler": 1
     },
     {
-      "x": 13,
-      "y": 1,
-      "z": 3,
-      "name": "Wood_Darkwood_Fence"
-    },
-    {
       "x": 14,
       "y": 1,
       "z": 3,
@@ -1531,24 +1513,6 @@
       "y": 1,
       "z": 4,
       "name": "Wood_Darkwood_Beam"
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "z": 4,
-      "name": "Wood_Darkwood_Fence"
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "z": 4,
-      "name": "Wood_Darkwood_Fence"
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "z": 4,
-      "name": "Wood_Darkwood_Fence"
     },
     {
       "x": 9,
@@ -1583,10 +1547,12 @@
       "support": 15
     },
     {
-      "x": 5,
+      "x": 7,
       "y": 1,
       "z": 5,
-      "name": "Wood_Darkwood_Fence"
+      "name": "Aetherhaven_Museum_Harvest_Table",
+      "rotation": 1,
+      "filler": 992
     },
     {
       "x": 12,
@@ -1612,9 +1578,8 @@
       "x": 7,
       "y": 1,
       "z": 6,
-      "name": "Aetherhaven_Museum_Prize_Table",
-      "rotation": 1,
-      "filler": 992
+      "name": "Aetherhaven_Museum_Harvest_Table",
+      "rotation": 1
     },
     {
       "x": 0,
@@ -1630,17 +1595,12 @@
       "support": 15
     },
     {
-      "x": 5,
-      "y": 1,
-      "z": 7,
-      "name": "Wood_Darkwood_Fence"
-    },
-    {
       "x": 7,
       "y": 1,
       "z": 7,
-      "name": "Aetherhaven_Museum_Prize_Table",
-      "rotation": 1
+      "name": "Aetherhaven_Museum_Harvest_Table",
+      "rotation": 1,
+      "filler": 32
     },
     {
       "x": 0,
@@ -1660,24 +1620,6 @@
       "y": 1,
       "z": 8,
       "name": "Wood_Darkwood_Beam"
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "z": 8,
-      "name": "Wood_Darkwood_Fence"
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "z": 8,
-      "name": "Wood_Darkwood_Fence"
-    },
-    {
-      "x": 8,
-      "y": 1,
-      "z": 8,
-      "name": "Wood_Darkwood_Fence"
     },
     {
       "x": 9,
@@ -1749,12 +1691,6 @@
       "rotation": 2
     },
     {
-      "x": 13,
-      "y": 1,
-      "z": 9,
-      "name": "Wood_Darkwood_Fence"
-    },
-    {
       "x": 14,
       "y": 1,
       "z": 9,
@@ -1812,12 +1748,6 @@
       "z": 10,
       "name": "Plant_Bush_Winter_Snow",
       "support": 15
-    },
-    {
-      "x": 13,
-      "y": 1,
-      "z": 10,
-      "name": "Wood_Darkwood_Fence"
     },
     {
       "x": 14,
@@ -1914,12 +1844,6 @@
       "z": 11,
       "name": "Plant_Leaves_Snow",
       "support": 15
-    },
-    {
-      "x": 13,
-      "y": 1,
-      "z": 11,
-      "name": "Wood_Darkwood_Fence"
     },
     {
       "x": 14,
@@ -3180,13 +3104,6 @@
       "y": 4,
       "z": 6,
       "name": "Plant_Leaves_Oak",
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 4,
-      "z": 6,
-      "name": "Deco_Lantern_Ceiling",
       "support": 15
     },
     {
@@ -3586,31 +3503,36 @@
       "x": 5,
       "y": 5,
       "z": 4,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "*Cloth_Roof_Red_State_Definitions_Corner_Right",
+      "rotation": 3
     },
     {
       "x": 6,
       "y": 5,
       "z": 4,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White",
+      "rotation": 2
     },
     {
       "x": 7,
       "y": 5,
       "z": 4,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_Red",
+      "rotation": 2
     },
     {
       "x": 8,
       "y": 5,
       "z": 4,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White",
+      "rotation": 2
     },
     {
       "x": 9,
       "y": 5,
       "z": 4,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "*Cloth_Roof_Red_State_Definitions_Corner_Right",
+      "rotation": 2
     },
     {
       "x": 14,
@@ -3642,31 +3564,15 @@
       "x": 5,
       "y": 5,
       "z": 5,
-      "name": "Cloth_Block_Wool_White"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": 5,
-      "name": "Cloth_Block_Wool_White"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 5,
-      "name": "Cloth_Block_Wool_White"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 5,
-      "name": "Cloth_Block_Wool_White"
+      "name": "Cloth_Roof_Red",
+      "rotation": 3
     },
     {
       "x": 9,
       "y": 5,
       "z": 5,
-      "name": "Cloth_Block_Wool_White"
+      "name": "Cloth_Roof_Red",
+      "rotation": 1
     },
     {
       "x": 14,
@@ -3698,31 +3604,22 @@
       "x": 5,
       "y": 5,
       "z": 6,
-      "name": "Cloth_Block_Wool_Red"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": 6,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_Red",
+      "rotation": 3
     },
     {
       "x": 7,
       "y": 5,
       "z": 6,
-      "name": "Cloth_Block_Wool_Red"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 6,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
     },
     {
       "x": 9,
       "y": 5,
       "z": 6,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_Red",
+      "rotation": 1
     },
     {
       "x": 13,
@@ -3761,31 +3658,15 @@
       "x": 5,
       "y": 5,
       "z": 7,
-      "name": "Cloth_Block_Wool_White"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": 7,
-      "name": "Cloth_Block_Wool_White"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 7,
-      "name": "Cloth_Block_Wool_White"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 7,
-      "name": "Cloth_Block_Wool_White"
+      "name": "Cloth_Roof_Red",
+      "rotation": 3
     },
     {
       "x": 9,
       "y": 5,
       "z": 7,
-      "name": "Cloth_Block_Wool_White"
+      "name": "Cloth_Roof_Red",
+      "rotation": 1
     },
     {
       "x": 14,
@@ -3803,31 +3684,32 @@
       "x": 5,
       "y": 5,
       "z": 8,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "*Cloth_Roof_Red_State_Definitions_Corner_Right"
     },
     {
       "x": 6,
       "y": 5,
       "z": 8,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White"
     },
     {
       "x": 7,
       "y": 5,
       "z": 8,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_Red"
     },
     {
       "x": 8,
       "y": 5,
       "z": 8,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White"
     },
     {
       "x": 9,
       "y": 5,
       "z": 8,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "*Cloth_Roof_Red_State_Definitions_Corner_Right",
+      "rotation": 1
     },
     {
       "x": 14,
@@ -4133,13 +4015,6 @@
       "name": "Cloth_Block_Wool_Black"
     },
     {
-      "x": 2,
-      "y": 6,
-      "z": 2,
-      "name": "Furniture_Flag_Small_Red",
-      "support": 15
-    },
-    {
       "x": 6,
       "y": 6,
       "z": 2,
@@ -4161,13 +4036,6 @@
       "support": 15
     },
     {
-      "x": 12,
-      "y": 6,
-      "z": 2,
-      "name": "Furniture_Flag_Small_Red",
-      "support": 15
-    },
-    {
       "x": 14,
       "y": 6,
       "z": 2,
@@ -4184,20 +4052,6 @@
       "y": 6,
       "z": 3,
       "name": "Deco_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 3,
-      "name": "Furniture_Flag_Small_Red",
-      "support": 15
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 3,
-      "name": "Furniture_Flag_Small_Red",
       "support": 15
     },
     {
@@ -4249,19 +4103,19 @@
       "x": 6,
       "y": 6,
       "z": 5,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White_Flat"
     },
     {
       "x": 7,
       "y": 6,
       "z": 5,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_Red_Flat"
     },
     {
       "x": 8,
       "y": 6,
       "z": 5,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White_Flat"
     },
     {
       "x": 14,
@@ -4293,19 +4147,19 @@
       "x": 6,
       "y": 6,
       "z": 6,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White_Flat"
     },
     {
       "x": 7,
       "y": 6,
       "z": 6,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_Red_Flat"
     },
     {
       "x": 8,
       "y": 6,
       "z": 6,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White_Flat"
     },
     {
       "x": 14,
@@ -4337,19 +4191,19 @@
       "x": 6,
       "y": 6,
       "z": 7,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White_Flat"
     },
     {
       "x": 7,
       "y": 6,
       "z": 7,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_Red_Flat"
     },
     {
       "x": 8,
       "y": 6,
       "z": 7,
-      "name": "Cloth_Block_Wool_Red"
+      "name": "Cloth_Roof_White_Flat"
     },
     {
       "x": 14,
@@ -4383,20 +4237,6 @@
       "support": 15
     },
     {
-      "x": 4,
-      "y": 6,
-      "z": 9,
-      "name": "Furniture_Flag_Small_Red",
-      "support": 15
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 9,
-      "name": "Furniture_Flag_Small_Red",
-      "support": 15
-    },
-    {
       "x": 11,
       "y": 6,
       "z": 9,
@@ -4414,20 +4254,6 @@
       "y": 6,
       "z": 10,
       "name": "Cloth_Block_Wool_Black"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 10,
-      "name": "Furniture_Flag_Small_Red",
-      "support": 15
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 10,
-      "name": "Deco_Rope",
-      "support": 15
     },
     {
       "x": 6,
@@ -4448,20 +4274,6 @@
       "y": 6,
       "z": 10,
       "name": "Plant_Leaves_Oak",
-      "support": 15
-    },
-    {
-      "x": 11,
-      "y": 6,
-      "z": 10,
-      "name": "Deco_Rope",
-      "support": 15
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 10,
-      "name": "Furniture_Flag_Small_Red",
       "support": 15
     },
     {

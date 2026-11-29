@@ -333,7 +333,7 @@ public final class TenancyRules {
             return lease.getShopName();
         }
         String who = lease.getTenantName() == null || lease.getTenantName().isBlank() ? "A merchant" : lease.getTenantName();
-        return who + "'s Shop";
+        return lease.commercial() ? who + "'s Shop" : who;
     }
 
     /** A shop name a tenant may choose: 1 to 24 letters, digits, spaces and simple punctuation. */

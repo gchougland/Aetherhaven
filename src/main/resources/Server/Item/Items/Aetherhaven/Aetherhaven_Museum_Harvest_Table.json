@@ -1,0 +1,7 @@
+{
+  "Parent": "Aetherhaven_Museum_Prize_Table",
+  "BlockType": {
+    "CustomModel": "Blocks/Aetherhaven/Museum/Harvest_Table.blockymodel",
+    "HitboxType": "Aetherhaven_Museum_Harvest_Table"
+  }
+}

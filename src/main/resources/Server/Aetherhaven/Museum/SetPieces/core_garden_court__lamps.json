@@ -14,42 +14,42 @@
   "writes": [
     [
       [
-        7,
-        6,
         5,
+        6,
+        3,
         "Deco_Lantern_Ceiling"
       ],
       [
-        7,
+        5,
         6,
-        7,
-        "Deco_Lantern_Ceiling"
-      ]
-    ],
-    [
-      [
-        6,
-        6,
-        6,
-        "Deco_Lantern_Ceiling"
-      ],
-      [
-        8,
-        6,
-        6,
-        "Deco_Lantern_Ceiling"
-      ]
-    ],
-    [
-      [
-        3,
-        3,
         9,
         "Deco_Lantern_Ceiling"
+      ]
+    ],
+    [
+      [
+        9,
+        6,
+        3,
+        "Deco_Lantern_Ceiling"
       ],
       [
-        5,
+        9,
+        6,
+        9,
+        "Deco_Lantern_Ceiling"
+      ]
+    ],
+    [
+      [
+        13,
+        6,
         3,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        13,
+        6,
         9,
         "Deco_Lantern_Ceiling"
       ]

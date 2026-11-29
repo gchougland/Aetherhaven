@@ -90,7 +90,7 @@ $C.@PageOverlay { LayoutMode: Middle;
    // For the tenant: hours, takings, rent paid ahead, and giving the shop back.
    Group #TenantPanel { LayoutMode: Top; Anchor: (Height: 300, Bottom: 10); Background: $B.@Paper; Padding: (Left: 20, Right: 20, Top: 16, Bottom: 16);
     Label #HoursHead { Text: ""; Anchor: (Height: 18, Bottom: 8); Style: $B.@NoteHead; }
-    Group { LayoutMode: Left; Anchor: (Height: 50, Bottom: 10);
+    Group #HoursControls { LayoutMode: Left; Anchor: (Height: 50, Bottom: 10);
      Button #HoursDay { Anchor: (Width: 200, Right: 10); Style: $B.@QuietStyle;
       Group #DayChosen { Anchor: (Full: 0); Background: $B.@Chosen; Visible: false; HitTestVisible: false; }
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
@@ -113,7 +113,7 @@ $C.@PageOverlay { LayoutMode: Middle;
       }
      }
     }
-    Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 6);
+    Group #ShopSafeRow { LayoutMode: Left; Anchor: (Height: 40, Bottom: 6);
      @IconSlot { Anchor: (Width: 34, Height: 34, Right: 12); ItemIcon { Anchor: (Left: 4, Top: 4, Width: 26, Height: 26); ItemId: "Aetherhaven_Shop_Safe"; } }
      Label #SafeLine { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
     }

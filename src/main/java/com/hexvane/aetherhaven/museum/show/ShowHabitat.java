@@ -477,9 +477,8 @@ public final class ShowHabitat implements MuseumShow {
      * p3-rotate. A swimmer's own home point, spread through the volume of its habitat at different depths and fixed by
      * the plan alone (so a reconcile never moves it): the residents of the habitat are ranked by a hash of their item
      * id (a new donation does not reshuffle the others' order much) and the resident of rank r takes the r-th point of
-     * a Halton sequence (bases 2, 3, 5) over the boxes, each box weighted by its volume. Boxes under two cells high (the
-     * Reef's top channel) are left to swim through, not to live in, when the habitat has taller ones. Null when the
-     * habitat has no box.
+     * a Halton sequence (bases 2, 3, 5) over the boxes, each box weighted by its volume. Home points go in boxes
+     * at least two cells high when available. Returns null when the habitat has no box.
      */
     @Nullable
     public static Vector3d swimHome(@Nonnull MuseumHabitat habitat, @Nonnull MuseumSeat seat) {

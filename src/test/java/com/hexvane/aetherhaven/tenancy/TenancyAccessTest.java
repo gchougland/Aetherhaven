@@ -33,18 +33,19 @@ class TenancyAccessTest {
         assertEquals(ALLOW, TenancyAccess.inRentableShop(TenancyConstants.SIGN_ID, Use.OTHER, lease, VISITOR, false));
         assertEquals(ALLOW, TenancyAccess.inRentableShop("*Aetherhaven_Shop_Sign_State_Definitions_Open", Use.OTHER, lease, VISITOR, false),
             "the sign in any of its states");
-        assertEquals(TOWN, TenancyAccess.inRentableShop(DOOR, Use.DOOR, lease, VISITOR, false), "closed: the town decides (a visitor is refused)");
+        assertEquals(ALLOW, TenancyAccess.inRentableShop(DOOR, Use.DOOR, lease, VISITOR, false), "the door remains usable after closing");
     }
 
     @Test
-    void theSafeChestAndStrongroomAreTheTenantsAloneEvenAgainstTheLandlord() {
+    void onlyTheTenantCanUseTheSafeAndStockChest() {
         ShopLease lease = let();
-        for (String block : new String[] {TenancyConstants.SAFE_ID, TenancyConstants.STOCK_CHEST_ID, TenancyConstants.STRONGROOM_DOOR_ID}) {
+        for (String block : new String[] {TenancyConstants.SAFE_ID, TenancyConstants.STOCK_CHEST_ID}) {
             assertEquals(DENY, TenancyAccess.inRentableShop(block, Use.CONTAINER, lease, LANDLORD, true), "landlord at " + block);
             assertEquals(DENY, TenancyAccess.inRentableShop(block, Use.CONTAINER, lease, VISITOR, true), "visitor at " + block);
             assertEquals(ALLOW, TenancyAccess.inRentableShop(block, Use.CONTAINER, lease, PIP, false), "tenant at " + block);
         }
         assertEquals(DENY, TenancyAccess.inRentableShop("Furniture_Tavern_Chest_Large", Use.CONTAINER, lease, LANDLORD, true));
+        assertEquals(ALLOW, TenancyAccess.inRentableShop(TenancyConstants.STRONGROOM_DOOR_ID, Use.DOOR, lease, VISITOR, false));
         assertEquals(ALLOW, TenancyAccess.inRentableShop(DOOR, Use.DOOR, lease, PIP, false), "the tenant always gets in");
     }
 
@@ -52,8 +53,8 @@ class TenancyAccessTest {
     void aShopNobodyRentsIsTheTownsAsBefore() {
         ShopLease empty = new ShopLease(UUID.randomUUID());
         assertEquals(TOWN, TenancyAccess.inRentableShop(TenancyConstants.SAFE_ID, Use.CONTAINER, empty, VISITOR, true));
-        assertEquals(TOWN, TenancyAccess.inRentableShop(DOOR, Use.DOOR, empty, VISITOR, true));
-        assertEquals(TOWN, TenancyAccess.inRentableShop(DOOR, Use.DOOR, null, VISITOR, true));
+        assertEquals(ALLOW, TenancyAccess.inRentableShop(DOOR, Use.DOOR, empty, VISITOR, true));
+        assertEquals(ALLOW, TenancyAccess.inRentableShop(DOOR, Use.DOOR, null, VISITOR, true));
     }
 
     @Test
@@ -73,6 +74,29 @@ class TenancyAccessTest {
         assertEquals(TOWN, TenancyAccess.inTownShop("Furniture_Tavern_Chest_Large", Use.CONTAINER, true));
         assertEquals(TOWN, TenancyAccess.inTownShop(TenancyConstants.SAFE_ID, Use.OTHER, true));
         assertEquals(TOWN, TenancyAccess.inTownShop(DOOR, Use.DOOR, false), "at night the town decides");
+    }
+
+    @Test
+    void placedSignOnWorkshopSurvivesReloadAndOnlyGrantsTenantUseOfDoorsAndBenches() {
+        var workshop = let();
+        workshop.bindSign(new int[]{-3, 2, 4}, false);
+        var gson = new com.google.gson.Gson();
+        var saved = gson.fromJson(gson.toJson(workshop), ShopLease.class);
+        assertArrayEquals(new int[]{-3, 2, 4}, saved.placedSignLocal());
+        assertFalse(saved.commercial());
+        assertTrue(saved.isTenant(PIP));
+        assertEquals(ALLOW, TenancyAccess.placedSignUse(saved, PIP, Use.DOOR, false, false));
+        assertEquals(ALLOW, TenancyAccess.placedSignUse(saved, PIP, Use.OTHER, true, false));
+        assertEquals(DENY, TenancyAccess.placedSignUse(saved, PIP, Use.CONTAINER, false, false));
+        assertEquals(ALLOW, TenancyAccess.placedSignUse(saved, LANDLORD, Use.CONTAINER, false, true));
+        assertEquals(TOWN, TenancyAccess.placedSignUse(saved, VISITOR, Use.OTHER, true, false));
+        assertEquals(TOWN, TenancyAccess.placedSignUse(saved, PIP, Use.OTHER, false, false));
+        TenancyRules.release(saved, TenancyRules.EndReason.GIVEN_BACK);
+        assertTrue(saved.hasPlacedSign());
+        saved.detachSign();
+        assertFalse(saved.hasPlacedSign());
+        assertEquals(ShopLease.OFFER_PRIVATE, saved.getOffer());
+        assertEquals(0, saved.getPrice());
     }
 
     @Test

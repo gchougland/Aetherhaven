@@ -143,7 +143,7 @@
       "x": 7,
       "y": 0,
       "z": 1,
-      "name": "Rock_Slate_Brick"
+      "name": "Rock_Crystal_Blue_Block"
     },
     {
       "x": 8,
@@ -233,7 +233,7 @@
       "x": 6,
       "y": 0,
       "z": 2,
-      "name": "Rock_Slate_Brick"
+      "name": "Rock_Slate_Brick_Smooth"
     },
     {
       "x": 7,
@@ -898,32 +898,28 @@
       "name": "Wood_Darkwood_Planks"
     },
     {
+      "name": "Wood_Darkwood_Planks",
       "x": 9,
       "y": 0,
-      "z": 9,
-      "name": "Soil_Sand_White",
-      "support": 15
+      "z": 9
     },
     {
+      "name": "Wood_Darkwood_Planks",
       "x": 10,
       "y": 0,
-      "z": 9,
-      "name": "Soil_Sand_White",
-      "support": 15
+      "z": 9
     },
     {
+      "name": "Wood_Darkwood_Planks",
       "x": 11,
       "y": 0,
-      "z": 9,
-      "name": "Soil_Sand_White",
-      "support": 15
+      "z": 9
     },
     {
+      "name": "Wood_Darkwood_Planks",
       "x": 12,
       "y": 0,
-      "z": 9,
-      "name": "Soil_Sand_White",
-      "support": 15
+      "z": 9
     },
     {
       "x": 13,
@@ -947,13 +943,13 @@
       "x": 1,
       "y": 0,
       "z": 10,
-      "name": "Rock_Slate_Brick_Smooth"
+      "name": "Rock_Volcanic_Cracked_Lava"
     },
     {
       "x": 2,
       "y": 0,
       "z": 10,
-      "name": "Rock_Slate_Brick"
+      "name": "Rock_Volcanic_Cracked_Lava"
     },
     {
       "x": 3,
@@ -977,7 +973,7 @@
       "x": 6,
       "y": 0,
       "z": 10,
-      "name": "Rock_Slate_Brick"
+      "name": "Rock_Slate_Brick_Smooth"
     },
     {
       "x": 7,
@@ -1041,13 +1037,13 @@
       "x": 1,
       "y": 0,
       "z": 11,
-      "name": "Rock_Slate_Brick"
+      "name": "Rock_Volcanic_Cracked_Lava"
     },
     {
       "x": 2,
       "y": 0,
       "z": 11,
-      "name": "Rock_Slate_Brick_Smooth"
+      "name": "Rock_Volcanic_Cracked_Lava"
     },
     {
       "x": 3,
@@ -1077,7 +1073,7 @@
       "x": 7,
       "y": 0,
       "z": 11,
-      "name": "Rock_Slate_Brick"
+      "name": "Rock_Crystal_Purple_Block"
     },
     {
       "x": 8,
@@ -1326,25 +1322,18 @@
       "rotation": 3
     },
     {
-      "x": 6,
-      "y": 1,
-      "z": 1,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
       "x": 7,
       "y": 1,
       "z": 1,
-      "name": "Deco_Lantern",
+      "name": "Rock_Crystal_Blue_Small",
       "support": 15
     },
     {
       "x": 8,
       "y": 1,
       "z": 1,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
     },
     {
       "x": 13,
@@ -1382,22 +1371,15 @@
       "x": 6,
       "y": 1,
       "z": 2,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "z": 2,
-      "name": "Deco_Lantern",
-      "support": 15
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2
     },
     {
       "x": 8,
       "y": 1,
       "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
     },
     {
       "x": 13,
@@ -1428,13 +1410,13 @@
       "x": 5,
       "y": 1,
       "z": 3,
-      "name": "Rock_Slate_Brick_Pillar_Base"
+      "name": "Aetherhaven_Museum_Tank_Glass_Post"
     },
     {
       "x": 6,
       "y": 1,
       "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Aetherhaven_Museum_Resident_Board"
     },
     {
       "x": 7,
@@ -1443,11 +1425,11 @@
       "name": "Aetherhaven_Museum_Tank_Glass"
     },
     {
-      "x": 8,
+      "x": 9,
       "y": 1,
       "z": 3,
       "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "rotation": 1
     },
     {
       "x": 13,
@@ -1485,7 +1467,7 @@
       "x": 8,
       "y": 1,
       "z": 4,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
+      "name": "Aetherhaven_Museum_Tank_Glass_Post"
     },
     {
       "x": 9,
@@ -1510,12 +1492,6 @@
       "y": 1,
       "z": 4,
       "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 13,
-      "y": 1,
-      "z": 4,
-      "name": "Rock_Slate_Brick_Smooth"
     },
     {
       "x": 14,
@@ -1576,53 +1552,13 @@
       "rotation": 1
     },
     {
-      "x": 7,
+      "x": 11,
       "y": 1,
       "z": 8,
       "name": "Aetherhaven_Museum_Hoist_Winch",
       "rotation": 3
     },
     {
-      "x": 8,
-      "y": 1,
-      "z": 8,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
-    },
-    {
-      "x": 9,
-      "y": 1,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 10,
-      "y": 1,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 11,
-      "y": 1,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 12,
-      "y": 1,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 13,
-      "y": 1,
-      "z": 8,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
       "x": 14,
       "y": 1,
       "z": 8,
@@ -1638,31 +1574,26 @@
       "x": 1,
       "y": 1,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider"
     },
     {
       "x": 2,
       "y": 1,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Pillar_Base"
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 5,
       "y": 1,
       "z": 9,
-      "name": "Rock_Slate_Brick_Pillar_Base"
+      "name": "Aetherhaven_Museum_Tank_Glass_Post",
+      "rotation": 3
     },
     {
       "x": 6,
       "y": 1,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
+      "name": "Aetherhaven_Museum_Resident_Board",
       "rotation": 2
     },
     {
@@ -1673,11 +1604,32 @@
       "rotation": 2
     },
     {
-      "x": 8,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2,
+      "x": 9,
+      "y": 1,
+      "z": 9
+    },
+    {
+      "x": 10,
       "y": 1,
       "z": 9,
       "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "rotation": 2
+    },
+    {
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2,
+      "x": 11,
+      "y": 1,
+      "z": 9
+    },
+    {
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2,
+      "x": 12,
+      "y": 1,
+      "z": 9
     },
     {
       "x": 13,
@@ -1698,18 +1650,6 @@
       "name": "Rock_Basalt_Brick"
     },
     {
-      "x": 1,
-      "y": 1,
-      "z": 10,
-      "name": "Rock_Volcanic_Cracked_Lava"
-    },
-    {
-      "x": 2,
-      "y": 1,
-      "z": 10,
-      "name": "Rock_Volcanic_Cracked_Lava"
-    },
-    {
       "x": 3,
       "y": 1,
       "z": 10,
@@ -1727,22 +1667,14 @@
       "x": 6,
       "y": 1,
       "z": 10,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "z": 10,
-      "name": "Deco_Lantern",
-      "support": 15
+      "name": "Aetherhaven_Museum_Tank_Glass"
     },
     {
       "x": 8,
       "y": 1,
       "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
     },
     {
       "x": 13,
@@ -1763,18 +1695,6 @@
       "name": "Rock_Basalt_Brick"
     },
     {
-      "x": 1,
-      "y": 1,
-      "z": 11,
-      "name": "Rock_Volcanic_Cracked_Lava"
-    },
-    {
-      "x": 2,
-      "y": 1,
-      "z": 11,
-      "name": "Rock_Volcanic_Cracked_Lava"
-    },
-    {
       "x": 3,
       "y": 1,
       "z": 11,
@@ -1789,25 +1709,18 @@
       "rotation": 3
     },
     {
-      "x": 6,
-      "y": 1,
-      "z": 11,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
       "x": 7,
       "y": 1,
       "z": 11,
-      "name": "Deco_Lantern",
+      "name": "Rock_Crystal_Purple_Small",
       "support": 15
     },
     {
       "x": 8,
       "y": 1,
       "z": 11,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
     },
     {
       "x": 13,
@@ -2015,12 +1928,6 @@
       "rotation": 1
     },
     {
-      "x": 4,
-      "y": 2,
-      "z": 1,
-      "name": "Aetherhaven_Museum_Resident_Board"
-    },
-    {
       "x": 5,
       "y": 2,
       "z": 1,
@@ -2031,8 +1938,8 @@
       "x": 8,
       "y": 2,
       "z": 1,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
     },
     {
       "x": 13,
@@ -2067,11 +1974,18 @@
       "rotation": 3
     },
     {
-      "x": 8,
+      "x": 6,
       "y": 2,
       "z": 2,
       "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "rotation": 2
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
     },
     {
       "x": 13,
@@ -2102,13 +2016,14 @@
       "x": 5,
       "y": 2,
       "z": 3,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
+      "name": "Aetherhaven_Museum_Tank_Glass_Post"
     },
     {
       "x": 6,
       "y": 2,
       "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Aetherhaven_Museum_Resident_Board",
+      "filler": 1024
     },
     {
       "x": 7,
@@ -2117,11 +2032,11 @@
       "name": "Aetherhaven_Museum_Tank_Glass"
     },
     {
-      "x": 8,
+      "x": 9,
       "y": 2,
       "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Aetherhaven_Museum_Tank_Glass_Corner",
+      "rotation": 2
     },
     {
       "x": 13,
@@ -2142,10 +2057,17 @@
       "name": "Rock_Basalt_Brick"
     },
     {
-      "x": 3,
+      "x": 2,
       "y": 2,
       "z": 4,
       "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 3
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Resident_Board",
       "rotation": 1
     },
     {
@@ -2158,7 +2080,7 @@
       "x": 8,
       "y": 2,
       "z": 4,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
+      "name": "Aetherhaven_Museum_Tank_Glass_Post"
     },
     {
       "x": 9,
@@ -2188,7 +2110,8 @@
       "x": 13,
       "y": 2,
       "z": 4,
-      "name": "Aetherhaven_Museum_Banner_Furled"
+      "name": "Aetherhaven_Museum_Banner_Furled",
+      "rotation": 3
     },
     {
       "x": 14,
@@ -2249,51 +2172,17 @@
       "rotation": 1
     },
     {
-      "x": 7,
-      "y": 2,
-      "z": 8,
-      "name": "Deco_Iron_Chain_Small"
-    },
-    {
-      "x": 8,
-      "y": 2,
-      "z": 8,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
-    },
-    {
-      "x": 9,
-      "y": 2,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 10,
-      "y": 2,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
       "x": 11,
       "y": 2,
       "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 12,
-      "y": 2,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
+      "name": "Deco_Iron_Chain_Small"
     },
     {
       "x": 13,
       "y": 2,
       "z": 8,
       "name": "Aetherhaven_Museum_Banner_Furled",
-      "rotation": 2
+      "rotation": 3
     },
     {
       "x": 14,
@@ -2311,631 +2200,614 @@
       "x": 1,
       "y": 2,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider"
     },
     {
       "x": 2,
       "y": 2,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 3,
-      "y": 2,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Pillar_Middle"
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Resident_Board",
-      "rotation": 1
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 5,
       "y": 2,
       "z": 9,
-      "name": "Aetherhaven_Museum_Resident_Board",
+      "name": "Aetherhaven_Museum_Tank_Glass_Post",
       "rotation": 3
     },
     {
       "x": 6,
       "y": 2,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 7,
-      "y": 2,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 8,
-      "y": 2,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 2,
-      "z": 9,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 14,
-      "y": 2,
-      "z": 9,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 0,
-      "y": 2,
-      "z": 10,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 2,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 5,
-      "y": 2,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 8,
-      "y": 2,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 2,
-      "z": 10,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 14,
-      "y": 2,
-      "z": 10,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 0,
-      "y": 2,
-      "z": 11,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 2,
-      "z": 11,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "z": 11,
       "name": "Aetherhaven_Museum_Resident_Board",
-      "rotation": 2
-    },
-    {
-      "x": 5,
-      "y": 2,
-      "z": 11,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 8,
-      "y": 2,
-      "z": 11,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 2,
-      "z": 11,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 14,
-      "y": 2,
-      "z": 11,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 0,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 2,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Basalt_Brick_Decorative"
-    },
-    {
-      "x": 3,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 5,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Basalt_Brick_Decorative"
-    },
-    {
-      "x": 6,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 7,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 8,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 9,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 10,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 11,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 12,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 13,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 14,
-      "y": 2,
-      "z": 12,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 1,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 2,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Basalt_Brick_Decorative"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 4,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 5,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Basalt_Brick_Decorative"
-    },
-    {
-      "x": 6,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 7,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 9,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 10,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 11,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 12,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 13,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 14,
-      "y": 3,
-      "z": 0,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 1,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 1,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 4,
-      "y": 3,
-      "z": 1,
-      "name": "Aetherhaven_Museum_Resident_Board",
-      "filler": 1024
-    },
-    {
-      "x": 5,
-      "y": 3,
-      "z": 1,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "z": 1,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 3,
-      "z": 1,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 14,
-      "y": 3,
-      "z": 1,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 2,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 5,
-      "y": 3,
-      "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 3,
-      "z": 2,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 14,
-      "y": 3,
-      "z": 2,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 3,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 5,
-      "y": 3,
-      "z": 3,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
-    },
-    {
-      "x": 6,
-      "y": 3,
-      "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 7,
-      "y": 3,
-      "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 3,
-      "z": 3,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 14,
-      "y": 3,
-      "z": 3,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 4,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 7,
-      "y": 3,
-      "z": 4,
-      "name": "Deco_Iron_Chain_Small"
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "z": 4,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
-    },
-    {
-      "x": 9,
-      "y": 3,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Resident_Board",
-      "filler": 1024
-    },
-    {
-      "x": 10,
-      "y": 3,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 11,
-      "y": 3,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 12,
-      "y": 3,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 13,
-      "y": 3,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Banner_Furled",
-      "filler": 1024
-    },
-    {
-      "x": 14,
-      "y": 3,
-      "z": 4,
-      "name": "Rock_Slate_Brick_Decorative"
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 5,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 5,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 6,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 6,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 7,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 7,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 8,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 7,
-      "y": 3,
-      "z": 8,
-      "name": "Deco_Iron_Chain_Small"
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "z": 8,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
-    },
-    {
-      "x": 9,
-      "y": 3,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 10,
-      "y": 3,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 11,
-      "y": 3,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 12,
-      "y": 3,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 13,
-      "y": 3,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Banner_Furled",
       "rotation": 2,
       "filler": 1024
     },
     {
+      "x": 7,
+      "y": 2,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2
+    },
+    {
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2,
+      "x": 9,
+      "y": 2,
+      "z": 9
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2
+    },
+    {
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2,
+      "x": 11,
+      "y": 2,
+      "z": 9
+    },
+    {
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2,
+      "x": 12,
+      "y": 2,
+      "z": 9
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 9,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 9,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 3
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Tank_Glass"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 10,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 3
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Resident_Board",
+      "rotation": 1
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 3
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 11,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Basalt_Brick_Decorative"
+    },
+    {
+      "x": 3,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 4,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Basalt_Brick_Decorative"
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 9,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 10,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 11,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 12,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 12,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Basalt_Brick_Decorative"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 4,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Basalt_Brick_Decorative"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 0,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 3
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 1,
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 1,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 3
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 2,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 3,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Tank_Glass_Post"
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Tank_Glass"
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Tank_Glass"
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 3,
+      "name": "Aetherhaven_Museum_Tank_Glass_Corner",
+      "rotation": 2
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 3,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 3,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 4,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 3
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Resident_Board",
+      "rotation": 1,
+      "filler": 1024
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 4,
+      "name": "Deco_Iron_Chain_Small"
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Tank_Glass_Post"
+    },
+    {
+      "x": 9,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Resident_Board",
+      "filler": 1024
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Tank_Glass"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Tank_Glass"
+    },
+    {
+      "x": 12,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Tank_Glass"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Banner_Furled",
+      "filler": 1024,
+      "rotation": 3
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 4,
+      "name": "Rock_Slate_Brick_Decorative"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 5,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 5,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 6,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 6,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 7,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 7,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 8,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 8,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "z": 8,
+      "name": "Deco_Iron_Chain_Small"
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 8,
+      "name": "Aetherhaven_Museum_Banner_Furled",
+      "rotation": 3,
+      "filler": 1024
+    },
+    {
       "x": 14,
       "y": 3,
       "z": 8,
@@ -2951,24 +2823,131 @@
       "x": 1,
       "y": 3,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider"
     },
     {
       "x": 2,
       "y": 3,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Tank_Glass_Post",
+      "rotation": 3
+    },
+    {
+      "x": 6,
+      "y": 3,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2
+    },
+    {
+      "x": 7,
+      "y": 3,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2
+    },
+    {
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2,
+      "x": 9,
+      "y": 3,
+      "z": 9
+    },
+    {
+      "x": 10,
+      "y": 3,
+      "z": 9,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2
+    },
+    {
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2,
+      "x": 11,
+      "y": 3,
+      "z": 9
+    },
+    {
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 2,
+      "x": 12,
+      "y": 3,
+      "z": 9
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 9,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 9,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 3,
       "y": 3,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Pillar_Middle"
+      "z": 10,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
     },
     {
-      "x": 4,
+      "x": 5,
       "y": 3,
-      "z": 9,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 3
+    },
+    {
+      "x": 8,
+      "y": 3,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
+      "rotation": 1
+    },
+    {
+      "x": 13,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 14,
+      "y": 3,
+      "z": 10,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "z": 11,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 11,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 3
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 11,
       "name": "Aetherhaven_Museum_Resident_Board",
       "rotation": 1,
       "filler": 1024
@@ -2976,117 +2955,16 @@
     {
       "x": 5,
       "y": 3,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Resident_Board",
-      "rotation": 3,
-      "filler": 1024
-    },
-    {
-      "x": 6,
-      "y": 3,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 7,
-      "y": 3,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "z": 9,
+      "z": 11,
       "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 3
     },
     {
-      "x": 13,
+      "x": 8,
       "y": 3,
-      "z": 9,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 14,
-      "y": 3,
-      "z": 9,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 10,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass",
+      "z": 11,
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider",
       "rotation": 1
-    },
-    {
-      "x": 5,
-      "y": 3,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 3,
-      "z": 10,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 14,
-      "y": 3,
-      "z": 10,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 0,
-      "y": 3,
-      "z": 11,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 3,
-      "z": 11,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 1
-    },
-    {
-      "x": 4,
-      "y": 3,
-      "z": 11,
-      "name": "Aetherhaven_Museum_Resident_Board",
-      "rotation": 2,
-      "filler": 1024
-    },
-    {
-      "x": 5,
-      "y": 3,
-      "z": 11,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 8,
-      "y": 3,
-      "z": 11,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
     },
     {
       "x": 13,
@@ -3294,18 +3172,40 @@
       "rotation": 1
     },
     {
-      "x": 5,
+      "x": 6,
       "y": 4,
       "z": 1,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Rock_Slate_Brick_Smooth_Half"
     },
     {
-      "x": 8,
+      "x": 7,
       "y": 4,
       "z": 1,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Rock_Slate_Brick_Smooth_Half"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks_Half"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks_Half"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks_Half"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 1,
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
       "x": 13,
@@ -3333,18 +3233,40 @@
       "rotation": 1
     },
     {
-      "x": 5,
+      "x": 6,
       "y": 4,
       "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Aetherhaven_Museum_Keepers_Hatch"
     },
     {
-      "x": 8,
+      "x": 7,
       "y": 4,
       "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Rock_Slate_Brick_Smooth_Half"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks_Half"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks_Half"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks_Half"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 2,
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
       "x": 13,
@@ -3372,29 +3294,28 @@
       "rotation": 1
     },
     {
-      "x": 5,
+      "x": 9,
       "y": 4,
       "z": 3,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
-      "x": 6,
+      "x": 10,
       "y": 4,
       "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Aetherhaven_Museum_Keepers_Hatch"
     },
     {
-      "x": 7,
+      "x": 11,
       "y": 4,
       "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
-      "x": 8,
+      "x": 12,
       "y": 4,
       "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
       "x": 13,
@@ -3428,42 +3349,6 @@
       "name": "Deco_Iron_Chain_Small"
     },
     {
-      "x": 8,
-      "y": 4,
-      "z": 4,
-      "name": "Rock_Slate_Brick_Decorative"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 4,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 10,
-      "y": 4,
-      "z": 4,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 11,
-      "y": 4,
-      "z": 4,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 12,
-      "y": 4,
-      "z": 4,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 13,
-      "y": 4,
-      "z": 4,
-      "name": "Rock_Slate_Brick"
-    },
-    {
       "x": 14,
       "y": 4,
       "z": 4,
@@ -3481,36 +3366,6 @@
       "z": 5,
       "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 1
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 5,
-      "name": "Rock_Slate_Brick_Decorative"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 5,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 10,
-      "y": 4,
-      "z": 5,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 11,
-      "y": 4,
-      "z": 5,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 12,
-      "y": 4,
-      "z": 5,
-      "name": "Glass_Test_White"
     },
     {
       "x": 13,
@@ -3537,36 +3392,6 @@
       "z": 6,
       "name": "Aetherhaven_Museum_Tank_Glass",
       "rotation": 1
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 6,
-      "name": "Rock_Slate_Brick_Decorative"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 6,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 10,
-      "y": 4,
-      "z": 6,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 11,
-      "y": 4,
-      "z": 6,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 12,
-      "y": 4,
-      "z": 6,
-      "name": "Glass_Test_White"
     },
     {
       "x": 13,
@@ -3596,36 +3421,6 @@
       "rotation": 1
     },
     {
-      "x": 8,
-      "y": 4,
-      "z": 7,
-      "name": "Rock_Slate_Brick_Decorative"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 7,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 10,
-      "y": 4,
-      "z": 7,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 11,
-      "y": 4,
-      "z": 7,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 12,
-      "y": 4,
-      "z": 7,
-      "name": "Glass_Test_White"
-    },
-    {
       "x": 13,
       "y": 4,
       "z": 7,
@@ -3653,48 +3448,12 @@
       "rotation": 1
     },
     {
-      "x": 7,
+      "x": 11,
       "y": 4,
       "z": 8,
       "name": "Deco_Iron_Chain_Small"
     },
     {
-      "x": 8,
-      "y": 4,
-      "z": 8,
-      "name": "Rock_Slate_Brick_Decorative"
-    },
-    {
-      "x": 9,
-      "y": 4,
-      "z": 8,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 10,
-      "y": 4,
-      "z": 8,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 11,
-      "y": 4,
-      "z": 8,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 12,
-      "y": 4,
-      "z": 8,
-      "name": "Glass_Test_White"
-    },
-    {
-      "x": 13,
-      "y": 4,
-      "z": 8,
-      "name": "Rock_Slate_Brick"
-    },
-    {
       "x": 14,
       "y": 4,
       "z": 8,
@@ -3710,92 +3469,75 @@
       "x": 1,
       "y": 4,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Aetherhaven_Museum_Tank_Glass_Divider"
     },
     {
       "x": 2,
       "y": 4,
       "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 13,
+      "y": 4,
+      "z": 9,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 4,
+      "z": 9,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "z": 10,
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 3,
       "y": 4,
-      "z": 9,
-      "name": "Rock_Basalt_Brick_Pillar_Middle"
-    },
-    {
-      "x": 5,
-      "y": 4,
-      "z": 9,
-      "name": "Rock_Slate_Brick_Pillar_Middle"
+      "z": 10,
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
     },
     {
       "x": 6,
       "y": 4,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
+      "z": 10,
+      "name": "Aetherhaven_Museum_Keepers_Hatch",
       "rotation": 2
     },
     {
       "x": 7,
       "y": 4,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
+      "z": 10,
+      "name": "Rock_Slate_Brick_Smooth_Half"
     },
     {
-      "x": 8,
-      "y": 4,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 4,
-      "z": 9,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 14,
-      "y": 4,
-      "z": 9,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 0,
+      "x": 9,
       "y": 4,
       "z": 10,
-      "name": "Rock_Basalt_Brick"
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
-      "x": 1,
+      "x": 10,
       "y": 4,
       "z": 10,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
-      "x": 3,
+      "x": 11,
       "y": 4,
       "z": 10,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
-      "rotation": 1,
-      "support": 15
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
-      "x": 5,
+      "x": 12,
       "y": 4,
       "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 8,
-      "y": 4,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
       "x": 13,
@@ -3816,36 +3558,47 @@
       "name": "Rock_Basalt_Brick"
     },
     {
-      "x": 1,
-      "y": 4,
-      "z": 11,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
-      "x": 2,
-      "y": 4,
-      "z": 11,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
       "x": 3,
       "y": 4,
       "z": 11,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Aetherhaven_Museum_Tank_Glass",
+      "rotation": 1
     },
     {
-      "x": 5,
+      "x": 6,
       "y": 4,
       "z": 11,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Rock_Slate_Brick_Smooth_Half"
     },
     {
-      "x": 8,
+      "x": 7,
       "y": 4,
       "z": 11,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Rock_Slate_Brick_Smooth_Half"
+    },
+    {
+      "x": 9,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks_Half"
+    },
+    {
+      "x": 10,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks_Half"
+    },
+    {
+      "x": 11,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks_Half"
+    },
+    {
+      "x": 12,
+      "y": 4,
+      "z": 11,
+      "name": "Wood_Darkwood_Planks_Half"
     },
     {
       "x": 13,
@@ -4049,74 +3802,13 @@
       "x": 1,
       "y": 5,
       "z": 1,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 2,
       "y": 5,
       "z": 1,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": 1,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": 1,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": 1,
-      "name": "Rock_Slate_Brick_Smooth_Half"
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": 1,
-      "name": "Rock_Slate_Brick_Smooth_Half"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 1,
-      "name": "Rock_Slate_Brick_Smooth_Half"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 1,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": 1,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 10,
-      "y": 5,
-      "z": 1,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 11,
-      "y": 5,
-      "z": 1,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 12,
-      "y": 5,
-      "z": 1,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 13,
@@ -4140,63 +3832,13 @@
       "x": 1,
       "y": 5,
       "z": 2,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 2,
       "y": 5,
       "z": 2,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": 2,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
-      "x": 5,
-      "y": 5,
-      "z": 2,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
-      "rotation": 3,
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 2,
-      "name": "Rock_Slate_Brick_Smooth_Half"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 2,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": 2,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 10,
-      "y": 5,
-      "z": 2,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 11,
-      "y": 5,
-      "z": 2,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 12,
-      "y": 5,
-      "z": 2,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 13,
@@ -4220,26 +3862,13 @@
       "x": 1,
       "y": 5,
       "z": 3,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 2,
       "y": 5,
       "z": 3,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": 3,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 13,
@@ -4263,19 +3892,13 @@
       "x": 1,
       "y": 5,
       "z": 4,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 2,
       "y": 5,
       "z": 4,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": 4,
-      "name": "Rock_Basalt_Brick"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 5,
@@ -4298,19 +3921,6 @@
       "name": "Deco_Iron_Chain_Small"
     },
     {
-      "x": 8,
-      "y": 5,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 5,
-      "z": 4,
-      "name": "Rock_Slate_Brick"
-    },
-    {
       "x": 14,
       "y": 5,
       "z": 4,
@@ -4326,39 +3936,13 @@
       "x": 1,
       "y": 5,
       "z": 5,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 2,
       "y": 5,
       "z": 5,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": 5,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
-      "x": 4,
-      "y": 5,
-      "z": 5,
-      "name": "Deco_Lantern_Ceiling",
-      "support": 15
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 5,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 5,
-      "z": 5,
-      "name": "Rock_Slate_Brick"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 14,
@@ -4376,10 +3960,10 @@
       "x": 1,
       "y": 5,
       "z": 6,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
-      "x": 3,
+      "x": 2,
       "y": 5,
       "z": 6,
       "name": "Aetherhaven_Museum_Keepers_Hatch",
@@ -4387,10 +3971,17 @@
       "support": 15
     },
     {
-      "x": 8,
+      "x": 5,
       "y": 5,
       "z": 6,
-      "name": "Aetherhaven_Museum_Tank_Glass",
+      "name": "Aetherhaven_Museum_Sling_Chain",
+      "rotation": 1
+    },
+    {
+      "x": 6,
+      "y": 5,
+      "z": 6,
+      "name": "Aetherhaven_Museum_Sling_Chain",
       "rotation": 3
     },
     {
@@ -4416,46 +4007,27 @@
       "x": 1,
       "y": 5,
       "z": 7,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 2,
       "y": 5,
       "z": 7,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
-      "x": 3,
-      "y": 5,
-      "z": 7,
-      "name": "Rock_Basalt_Brick"
-    },
-    {
-      "x": 5,
+      "x": 9,
       "y": 5,
       "z": 7,
       "name": "Aetherhaven_Museum_Sling_Chain",
       "rotation": 1
     },
     {
-      "x": 6,
+      "x": 10,
       "y": 5,
       "z": 7,
       "name": "Aetherhaven_Museum_Sling_Chain",
       "rotation": 3
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 7,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 5,
-      "z": 7,
-      "name": "Rock_Slate_Brick"
     },
     {
       "x": 14,
@@ -4473,54 +4045,35 @@
       "x": 1,
       "y": 5,
       "z": 8,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 2,
       "y": 5,
       "z": 8,
-      "name": "Rock_Basalt_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
-      "x": 3,
-      "y": 5,
-      "z": 8,
-      "name": "Rock_Basalt_Brick_Smooth"
-    },
-    {
-      "x": 5,
+      "x": 9,
       "y": 5,
       "z": 8,
       "name": "Aetherhaven_Museum_Sling_Chain",
       "rotation": 1
     },
     {
-      "x": 6,
+      "x": 10,
       "y": 5,
       "z": 8,
       "name": "Aetherhaven_Museum_Sling_Chain",
       "rotation": 3
     },
     {
-      "x": 7,
+      "x": 11,
       "y": 5,
       "z": 8,
       "name": "Deco_Iron_Chain_Small"
     },
     {
-      "x": 8,
-      "y": 5,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 5,
-      "z": 8,
-      "name": "Rock_Slate_Brick"
-    },
-    {
       "x": 14,
       "y": 5,
       "z": 8,
@@ -4533,25 +4086,10 @@
       "name": "Rock_Basalt_Brick"
     },
     {
-      "x": 5,
+      "x": 2,
       "y": 5,
       "z": 9,
-      "name": "Aetherhaven_Museum_Sling_Chain",
-      "rotation": 1
-    },
-    {
-      "x": 6,
-      "y": 5,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Sling_Chain",
-      "rotation": 3
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 13,
@@ -4572,48 +4110,18 @@
       "name": "Rock_Basalt_Brick"
     },
     {
-      "x": 5,
+      "x": 1,
+      "y": 5,
+      "z": 10,
+      "name": "Rock_Basalt_Brick_Smooth_Half"
+    },
+    {
+      "x": 2,
       "y": 5,
       "z": 10,
       "name": "Aetherhaven_Museum_Keepers_Hatch",
-      "rotation": 3,
+      "rotation": 1,
       "support": 15
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 10,
-      "name": "Rock_Slate_Brick_Smooth_Half"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 10,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": 10,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 10,
-      "y": 5,
-      "z": 10,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 11,
-      "y": 5,
-      "z": 10,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 12,
-      "y": 5,
-      "z": 10,
-      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 13,
@@ -4634,52 +4142,16 @@
       "name": "Rock_Basalt_Brick"
     },
     {
-      "x": 5,
+      "x": 1,
       "y": 5,
       "z": 11,
-      "name": "Rock_Slate_Brick_Smooth_Half"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
-      "x": 6,
+      "x": 2,
       "y": 5,
       "z": 11,
-      "name": "Rock_Slate_Brick_Smooth_Half"
-    },
-    {
-      "x": 7,
-      "y": 5,
-      "z": 11,
-      "name": "Rock_Slate_Brick_Smooth_Half"
-    },
-    {
-      "x": 8,
-      "y": 5,
-      "z": 11,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 9,
-      "y": 5,
-      "z": 11,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 10,
-      "y": 5,
-      "z": 11,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 11,
-      "y": 5,
-      "z": 11,
-      "name": "Wood_Darkwood_Planks"
-    },
-    {
-      "x": 12,
-      "y": 5,
-      "z": 11,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Rock_Basalt_Brick_Smooth_Half"
     },
     {
       "x": 13,
@@ -4893,26 +4365,6 @@
       "rotation": 4
     },
     {
-      "x": 8,
-      "y": 6,
-      "z": 1,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 1,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 1,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
       "x": 13,
       "y": 6,
       "z": 1,
@@ -4931,6 +4383,13 @@
       "name": "Rock_Slate_Brick_Ornate"
     },
     {
+      "x": 3,
+      "y": 6,
+      "z": 2,
+      "name": "Deco_Lantern_Ceiling",
+      "support": 15
+    },
+    {
       "x": 4,
       "y": 6,
       "z": 2,
@@ -4943,423 +4402,329 @@
       "z": 2,
       "name": "Wood_Darkwood_Beam",
       "rotation": 4
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 2,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
     },
     {
       "x": 11,
       "y": 6,
       "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 2,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 2
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 2,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 2,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 3,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 3,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 3,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 3,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 4,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 4,
-      "name": "Metal_Iron_Decorative"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 4,
-      "name": "Metal_Iron_Decorative"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 4,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 4,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 5,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 5,
-      "name": "Metal_Iron_Decorative"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 5,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 5,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 5,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 5,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 6,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 6,
-      "name": "Wood_Darkwood_Beam",
-      "rotation": 4
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 6,
-      "name": "Aetherhaven_Museum_Keepers_Hatch",
-      "rotation": 3,
+      "name": "Deco_Lantern_Ceiling",
       "support": 15
     },
     {
       "x": 13,
       "y": 6,
-      "z": 6,
+      "z": 2,
       "name": "Rock_Slate_Brick"
     },
     {
       "x": 14,
       "y": 6,
-      "z": 6,
+      "z": 2,
       "name": "Rock_Slate_Brick_Ornate"
     },
     {
       "x": 0,
       "y": 6,
-      "z": 7,
+      "z": 3,
       "name": "Rock_Slate_Brick_Ornate"
     },
     {
       "x": 4,
       "y": 6,
-      "z": 7,
-      "name": "Metal_Iron_Decorative"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 7,
-      "name": "Metal_Iron_Decorative"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 7,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 7,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 7,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 8,
-      "name": "Metal_Iron_Decorative"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 8,
-      "name": "Metal_Iron_Decorative"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 8,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 9,
-      "name": "Metal_Iron_Decorative"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 9,
-      "name": "Metal_Iron_Decorative"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Tank_Glass",
-      "rotation": 3
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 14,
-      "y": 6,
-      "z": 9,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Slate_Brick_Ornate"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 10,
+      "z": 3,
       "name": "Wood_Darkwood_Beam",
       "rotation": 4
     },
     {
       "x": 7,
       "y": 6,
-      "z": 10,
+      "z": 3,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 3,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 3,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 4,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 4,
+      "name": "Metal_Iron_Decorative"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 4,
+      "name": "Metal_Iron_Decorative"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 4,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 5,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 5,
+      "name": "Metal_Iron_Decorative"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 5,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 5,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 6,
+      "name": "Metal_Iron_Decorative"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 6,
+      "name": "Metal_Iron_Decorative"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 6,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 7,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 7,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 7,
       "name": "Wood_Darkwood_Beam",
       "rotation": 4
     },
     {
       "x": 8,
       "y": 6,
-      "z": 10,
-      "name": "Rock_Slate_Brick"
-    },
-    {
-      "x": 9,
-      "y": 6,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 10,
-      "y": 6,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass"
+      "z": 7,
+      "name": "Metal_Iron_Decorative"
     },
     {
       "x": 11,
       "y": 6,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 12,
-      "y": 6,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Tank_Glass"
-    },
-    {
-      "x": 13,
-      "y": 6,
-      "z": 10,
-      "name": "Rock_Slate_Brick"
+      "z": 7,
+      "name": "Metal_Iron_Decorative"
     },
     {
       "x": 14,
       "y": 6,
-      "z": 10,
+      "z": 7,
       "name": "Rock_Slate_Brick_Ornate"
     },
     {
       "x": 0,
       "y": 6,
-      "z": 11,
+      "z": 8,
       "name": "Rock_Slate_Brick_Ornate"
     },
     {
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4,
       "x": 4,
       "y": 6,
-      "z": 11,
+      "z": 8
+    },
+    {
       "name": "Wood_Darkwood_Beam",
-      "rotation": 4
+      "rotation": 4,
+      "x": 7,
+      "y": 6,
+      "z": 8
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 8,
+      "name": "Metal_Iron_Decorative"
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 8,
+      "name": "Metal_Iron_Decorative"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 8,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4,
+      "x": 4,
+      "y": 6,
+      "z": 9
     },
     {
       "x": 7,
       "y": 6,
-      "z": 11,
+      "z": 9,
       "name": "Wood_Darkwood_Beam",
       "rotation": 4
     },
     {
       "x": 8,
       "y": 6,
-      "z": 11,
-      "name": "Rock_Slate_Brick"
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
     },
     {
-      "x": 9,
+      "x": 11,
       "y": 6,
-      "z": 11,
-      "name": "Deco_Lantern",
+      "z": 9,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 13,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Slate_Brick_Smooth"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 9,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 10,
+      "name": "Deco_Lantern_Ceiling",
       "support": 15
     },
     {
-      "x": 12,
+      "x": 4,
       "y": 6,
-      "z": 11,
-      "name": "Deco_Lantern",
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 10,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 11,
+      "y": 6,
+      "z": 10,
+      "name": "Deco_Lantern_Ceiling",
       "support": 15
     },
     {
       "x": 13,
       "y": 6,
+      "z": 10,
+      "name": "Rock_Slate_Brick"
+    },
+    {
+      "x": 14,
+      "y": 6,
+      "z": 10,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 11,
+      "name": "Rock_Slate_Brick_Ornate"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 11,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 11,
+      "name": "Wood_Darkwood_Beam",
+      "rotation": 4
+    },
+    {
+      "x": 13,
+      "y": 6,
       "z": 11,
       "name": "Rock_Slate_Brick"
     },
@@ -6628,12 +5993,6 @@
       "y": 7,
       "z": 12,
       "name": "Rock_Slate_Brick_Smooth"
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "z": 5,
-      "name": "Wood_Darkwood_Planks_Half"
     }
   ]
 }

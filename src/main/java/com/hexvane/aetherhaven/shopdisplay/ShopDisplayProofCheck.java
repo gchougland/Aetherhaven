@@ -72,12 +72,12 @@ import org.joml.Vector3i;
  * by a (headless) player who owns the town. Every step prints one line and logs it.
  *
  * <ul>
- *   <li>{@code goto}: takes the player to the Corner Shop (so its chunks load and tick).</li>
- *   <li>{@code setup}: lets the Corner Shop to the player, then has the player place displays through the game's own
+ *   <li>{@code goto}: takes the player to the Player Shop for Rent (so its chunks load and tick).</li>
+ *   <li>{@code setup}: lets the Player Shop for Rent to the player, then has the player place displays through the game's own
  *       block placement (the real place event, the town guard and the display rules run): counter, shelf and stand in
  *       the shop, one past a lowered cap, one in the street; then lists goods on them (a sword on the shelf is refused)
  *       and does the same in the player shop.</li>
- *   <li>{@code shoppers}: spawns a tourist at the portal and sends it into the Corner Shop, sends a second into the player
+ *   <li>{@code shoppers}: spawns a tourist at the portal and sends it into the Player Shop for Rent, sends a second into the player
  *       shop, and brings the villagers who are out shopping to each shop's door. From here the game's own autonomy
  *       chooses a display, walks to it, looks at it and buys (or not).</li>
  *   <li>{@code report}: every display, its stock and the copies shown, the shop's safe and the seller's safe.</li>
@@ -135,9 +135,9 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
                     done.complete(null);
                     return;
                 }
-                Ctx c = new Ctx(ctx, plugin, world, store, who.getReference(), who, town, find(town, "plot_shop_corner"), find(town, "plot_player_shop"));
+                Ctx c = new Ctx(ctx, plugin, world, store, who.getReference(), who, town, playerShop(town, 1), playerShop(town, 0));
                 if (c.corner() == null || c.playerShop() == null) {
-                    say(ctx, P + "FAIL: the test town has no finished Corner Shop or player shop.");
+                    say(ctx, P + "FAIL: the test town has no finished Player Shop for Rent or player shop.");
                     done.complete(null);
                     return;
                 }
@@ -198,8 +198,8 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
                     }
                     case "boxin" -> {
                         // A display walled in on its customer sides: never chosen, and the owner is warned.
-                        Ctx c2 = new Ctx(ctx, plugin, world, store, who.getReference(), who, town, find(town, "plot_shop_corner"), find(town, "plot_player_shop"));
-                        Vector3i at = local(c2, c2.corner(), new int[] {6, 1, -4});
+                        Ctx c2 = new Ctx(ctx, plugin, world, store, who.getReference(), who, town, playerShop(town, 1), playerShop(town, 0));
+                        Vector3i at = local(c2, c2.corner(), new int[] {9, 2, -3});
                         Rotation yaw = c2.corner().resolvePrefabYaw();
                         for (Vector3i o : ShopDisplayGeometry.standOffsets(yaw)) {
                             ChunkSectionBlockUtil.setBlockByKey(world, at.x + o.x, at.y, at.z + o.z, "Rock_Stone", 0);
@@ -240,9 +240,9 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
     }
 
     @Nullable
-    private static PlotInstance find(@Nonnull TownRecord town, @Nonnull String id) {
+    private static PlotInstance playerShop(@Nonnull TownRecord town, int index) {
         for (PlotInstance p : town.getPlotInstances()) {
-            if (p != null && id.equals(p.getConstructionId()) && p.getState() == PlotInstanceState.COMPLETE) {
+            if (p != null && "plot_player_shop".equals(p.getConstructionId()) && p.getState() == PlotInstanceState.COMPLETE && index-- == 0) {
                 return p;
             }
         }
@@ -252,10 +252,10 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
     // ---- goto ---------------------------------------------------------------------------------------------------
 
     private static void gotoShop(@Nonnull Ctx c, @Nonnull CompletableFuture<Void> done) {
-        Vector3i door = local(c, c.corner(), new int[] {4, 1, 2});
+        Vector3i door = local(c, c.corner(), new int[] {6, 2, -2});
         c.store().putComponent(c.ref(), Teleport.getComponentType(),
             Teleport.createForPlayer(c.world(), new Vector3d(door.x + 0.5, door.y, door.z + 0.5), new Rotation3f(0, 0, 0)));
-        say(c.cmd(), P + "goto: player sent to the Corner Shop door at " + door + "; player shop plot at "
+        say(c.cmd(), P + "goto: player sent to the Player Shop for Rent door at " + door + "; player shop plot at "
             + c.playerShop().toFootprint().getMinX() + "," + c.playerShop().toFootprint().getMinZ());
         done.complete(null);
     }
@@ -265,9 +265,19 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
     private static void setup(@Nonnull Ctx c, @Nonnull CompletableFuture<Void> done) {
         UUID me = uuid(c);
         List<String> lines = new ArrayList<>();
-        ShopLease lease = c.town().getShops().getOrCreate(c.corner().getPlotId());
-        lines.add("starter set in the Stock Chest " + lease.stockChest().stream().filter(s -> s != null && !s.isBlank()).count()
-            + " stacks (given " + lease.getStarterDisplaysGiven() + ")");
+        var sign = local(c, c.corner(), new int[]{12, 3, -9});
+        var site = TenancyService.site(c.plugin(), c.town(), c.corner());
+        if (site == null) {
+            var managers = AetherhavenWorldRegistries.getOrCreateTownManager(c.world(), c.plugin());
+            if (!placeAsPlayer(c, "Aetherhaven_Shop_Sign", sign, add(Rotation.Ninety, c.corner().resolvePrefabYaw()))
+                || !com.hexvane.aetherhaven.tenancy.PlacedRentSign.bind(c.plugin(), c.world(), managers, c.town(), me, sign)) {
+                say(c.cmd(), P + "FAIL: could not place the Rent Sign on the second Player Shop.");
+                done.complete(null);
+                return;
+            }
+            site = TenancyService.site(c.plugin(), c.town(), c.corner());
+        }
+        ShopLease lease = site.lease();
         if (!lease.hasTenant()) {
             lease.setOffer(ShopLease.OFFER_RENT);
             lease.setPrice(25);
@@ -278,13 +288,13 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
         lines.add("lease: tenant " + c.player().getUsername() + ", hours all day");
         ShopDisplayRules saved = ShopDisplayRules.get();
         // Prove the cap with three: counter, shelf and stand fit, a fourth is refused.
-        ShopDisplayRules.use(saved.withCap("plot_shop_corner", 3));
+        ShopDisplayRules.use(saved.withCap("plot_player_shop", 3));
         Rotation yaw = c.corner().resolvePrefabYaw();
         List<Vector3i> corner = new ArrayList<>();
         Object[][] plan = {
-            {"Aetherhaven_Shop_Counter", new int[] {4, 1, -4}, Rotation.None},
-            {"Aetherhaven_Display_Shelf", new int[] {2, 1, -3}, Rotation.Ninety},
-            {"Aetherhaven_Display_Stand", new int[] {4, 1, -2}, Rotation.None}
+            {"Aetherhaven_Shop_Counter", new int[] {4, 2, -5}, Rotation.None},
+            {"Aetherhaven_Display_Shelf", new int[] {7, 2, -5}, Rotation.Ninety},
+            {"Aetherhaven_Display_Stand", new int[] {9, 2, -5}, Rotation.None}
         };
         for (Object[] row : plan) {
             Vector3i at = local(c, c.corner(), (int[]) row[1]);
@@ -309,7 +319,7 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
         // Records are made on the world thread once the blocks are in; look three tasks later.
         later(c.world(), 3, () -> {
             // The fourth, once the three are in: past the cap of three, refused.
-            Vector3i fourth = local(c, c.corner(), new int[] {6, 1, -3});
+            Vector3i fourth = local(c, c.corner(), new int[] {8, 2, -4});
             boolean ok4 = placeAsPlayer(c, "Aetherhaven_Display_Shelf", fourth, add(Rotation.TwoSeventy, yaw));
             BlockType bt4 = ChunkSectionBlockUtil.blockType(c.world(), fourth.x, fourth.y, fourth.z);
             List<String> after = new ArrayList<>();
@@ -499,7 +509,7 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
     @Nonnull
     private static Vector3i doorOf(@Nonnull Ctx c, @Nonnull PlotInstance plot) {
         if (plot == c.corner()) {
-            return local(c, plot, new int[] {4, 1, -3});
+            return local(c, plot, new int[] {5, 2, -4});
         }
         List<ShopSpotRecord> spots = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(c.world(), c.plugin()).listForPlot(plot.getPlotId());
         for (ShopSpotRecord r : spots) {
@@ -532,7 +542,7 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
             }
         }
         ShopLease lease = TenancyService.leaseOf(c.town(), c.corner().getPlotId());
-        lines.add("corner shop safe " + (lease == null ? "-" : lease.getSafeGold()) + " gold, sales " + (lease == null ? "-" : lease.getSales()));
+        lines.add("rental shop safe " + (lease == null ? "-" : lease.getSafeGold()) + " gold, sales " + (lease == null ? "-" : lease.getSales()));
         lines.add("player shop safe of " + c.player().getUsername() + ": " + c.town().getPlayerShopSafeGold(uuid(c)) + " gold");
         lines.add("treasury " + c.town().getTreasuryGoldCoinCount());
         say(c.cmd(), P + "report: " + String.join("; ", lines));

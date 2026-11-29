@@ -4,11 +4,11 @@
   "materials": [
     {
       "itemId": "Wood_Oak_Trunk",
-      "count": 269
+      "count": 268
     },
     {
       "resourceTypeId": "Soils",
-      "count": 168
+      "count": 169
     },
     {
       "itemId": "Wood_Softwood_Roof",
@@ -16,7 +16,7 @@
     },
     {
       "itemId": "Wood_Softwood_Planks",
-      "count": 63
+      "count": 70
     },
     {
       "itemId": "Wood_Hardwood_Planks",
@@ -35,12 +35,20 @@
       "count": 6
     },
     {
-      "itemId": "Wood_Darkwood_Fence",
+      "itemId": "Deco_Lantern",
+      "count": 2
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 1
+    },
+    {
+      "itemId": "Wood_Softwood_Planks_Half",
       "count": 4
     },
     {
-      "itemId": "Deco_Lantern",
-      "count": 2
+      "itemId": "Wood_Softwood_Stairs",
+      "count": 42
     }
   ]
 }

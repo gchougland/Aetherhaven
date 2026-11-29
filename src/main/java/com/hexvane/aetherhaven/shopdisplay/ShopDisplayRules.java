@@ -115,7 +115,6 @@ public final class ShopDisplayRules {
     @Nonnull
     public static ShopDisplayRules defaults() {
         ShopDisplayRules r = new ShopDisplayRules();
-        r.caps.put("plot_shop_corner", 10);
         r.caps.put("plot_player_shop", 16);
         return r;
     }

@@ -201,7 +201,7 @@ public final class PlotBuildingKindRequirements {
             }
         }
         List<PlotBuildingKind> kinds = effectiveKinds(draft, plugin);
-        return kinds.contains(PlotBuildingKind.SHOP) || kinds.contains(PlotBuildingKind.PLAYER_SHOP);
+        return kinds.contains(PlotBuildingKind.SHOP) && !kinds.contains(PlotBuildingKind.PLAYER_SHOP);
     }
 
     /** Gaia altar buildings need a placed Gaia statue block. */
@@ -469,7 +469,7 @@ public final class PlotBuildingKindRequirements {
     ) {
         List<SubstepRequirement> out = new ArrayList<>();
         out.add(new SubstepRequirement(PlotCreatorSubstepType.MANAGEMENT_BLOCK, 1));
-        if (requireSafe) {
+        if (requireSafe && !CoreBuildingSpecialties.required(draft, plugin).contains(AetherhavenConstants.SHOP_SAFE_BLOCK_TYPE_ID)) {
             out.add(new SubstepRequirement(PlotCreatorSubstepType.SHOP_SAFE_BLOCK, 1));
         }
         String role = null;

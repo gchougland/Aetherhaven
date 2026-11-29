@@ -10,7 +10,7 @@ import javax.annotation.Nullable;
  *
  * <p>Owner's ruling (2026-11-25, Q5): visitors from another town may use every shop, doors and displays, during its
  * opening hours; the town's own shops as well as rented ones. Containers, safes and everything else keep the town's
- * protection. Inside a rented shop the Safe, the Stock Chest and the Strongroom Door are the tenant's alone, so not
+ * protection. Inside a rented shop the Safe and the Stock Chest are the tenant's alone, so not
  * even the landlord or the town's owner may open them.
  */
 public final class TenancyAccess {
@@ -37,6 +37,12 @@ public final class TenancyAccess {
 
     private TenancyAccess() {}
 
+    public static Decision placedSignUse(ShopLease lease, UUID player, Use use, boolean workstation, boolean townStorage) {
+        if (lease.isTenant(player) && !lease.isEnding() && (use == Use.DOOR || workstation)) return Decision.ALLOW;
+        if (use == Use.CONTAINER) return townStorage ? Decision.ALLOW : Decision.DENY;
+        return Decision.TOWN;
+    }
+
     @Nonnull
     public static Role role(@Nullable ShopLease lease, @Nonnull UUID player, boolean managesTown) {
         if (lease != null && lease.isTenant(player)) {
@@ -53,6 +59,9 @@ public final class TenancyAccess {
     @Nonnull
     public static Decision inRentableShop(@Nullable String blockId, @Nonnull Use use, @Nullable ShopLease lease,
                                           @Nonnull UUID player, boolean open) {
+        if (use == Use.DOOR || TenancyConstants.isBlock(blockId, TenancyConstants.STRONGROOM_DOOR_ID)) {
+            return Decision.ALLOW;
+        }
         if (TenancyConstants.isSign(blockId)) {
             // Anyone may read the sign; its page decides what each player may do.
             return Decision.ALLOW;
@@ -71,7 +80,7 @@ public final class TenancyAccess {
         if (tenant) {
             return Decision.ALLOW;
         }
-        if (TenancyConstants.isFixture(blockId) || use == Use.DOOR) {
+        if (TenancyConstants.isFixture(blockId)) {
             return open ? Decision.ALLOW : Decision.TOWN;
         }
         if (use == Use.CONTAINER) {

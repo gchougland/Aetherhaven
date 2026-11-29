@@ -20,6 +20,18 @@ public final class WorkplaceBenchUseSystem extends EntityEventSystem<EntityStore
     @Override public void handle(int index,ArchetypeChunk<EntityStore> chunk,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,UseBlockEvent.Pre event) {
         if(event.isCancelled()||event.getInteractionType()!=InteractionType.Use)return;
         var world=store.getExternalData().getWorld();
+        var user = chunk.getComponent(index, PlayerRef.getComponentType());
+        var posUsed = event.getTargetBlock();
+        if (event.getBlockType().getBench() != null
+            && com.hexvane.aetherhaven.tenancy.PlacedRentSign.tenantAt(world, posUsed, user.getUuid())) {
+            event.setCancelled(true);
+            var origin = com.hexvane.aetherhaven.shopdisplay.ShopDisplays.origin(world, posUsed);
+            var result = WorkplaceNativeBench.openForTenant(chunk.getReferenceTo(index), store, buffer, user,
+                chunk.getComponent(index, Player.getComponentType()), origin);
+            if (result != WorkplaceNativeBench.Outcome.OPENED)
+                user.sendMessage(com.hypixel.hytale.server.core.Message.raw(result.message()));
+            return;
+        }
         var cauldron=com.hexvane.aetherhaven.alchemy.AlchemyCauldronAccess.find(world,event.getTargetBlock());
         if(cauldron!=null) {
             event.setCancelled(true);

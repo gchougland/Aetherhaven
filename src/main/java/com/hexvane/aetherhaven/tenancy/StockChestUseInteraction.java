@@ -2,6 +2,8 @@ package com.hexvane.aetherhaven.tenancy;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.museum.MuseumStacks;
+import com.hexvane.aetherhaven.shopspot.ShopSpotPurchaseService;
+import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
@@ -20,7 +22,7 @@ import com.hypixel.hytale.server.core.entity.entities.player.windows.ContainerWi
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.inventory.container.SimpleItemContainer;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHandler;
-import com.hypixel.hytale.server.core.modules.interaction.interaction.config.client.SimpleBlockInteraction;
+import com.hypixel.hytale.server.core.modules.interaction.interaction.config.server.OpenContainerInteraction;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.ChunkGrid;
@@ -35,12 +37,12 @@ import org.joml.Vector3i;
  * ends while the shop's chunk is unloaded still hands every stack back (design A.6). Saved with the town on every
  * change. Only the tenant may open it (the territory guard refuses everyone else, the landlord included).
  */
-public final class StockChestUseInteraction extends SimpleBlockInteraction {
+public final class StockChestUseInteraction extends OpenContainerInteraction {
     public static final int SLOTS = 18;
     @Nonnull
     public static final com.hypixel.hytale.codec.builder.BuilderCodec<StockChestUseInteraction> CODEC =
         com.hypixel.hytale.codec.builder.BuilderCodec
-            .builder(StockChestUseInteraction.class, StockChestUseInteraction::new, SimpleBlockInteraction.CODEC)
+            .builder(StockChestUseInteraction.class, StockChestUseInteraction::new, OpenContainerInteraction.CODEC)
             .documentation("Shops for rent: the tenant's Stock Chest.")
             .build();
 
@@ -52,7 +54,7 @@ public final class StockChestUseInteraction extends SimpleBlockInteraction {
         context.getState().state = InteractionState.Failed;
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
         Ref<EntityStore> ref = context.getEntity();
-        if (plugin == null || ref == null || type != InteractionType.Use || !TenancyHooks.enabled()) {
+        if (plugin == null || ref == null || type != InteractionType.Use) {
             return;
         }
         Store<EntityStore> store = commandBuffer.getStore();
@@ -64,12 +66,37 @@ public final class StockChestUseInteraction extends SimpleBlockInteraction {
         }
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord town = tm.findTownContainingBlock(world.getName(), targetBlock.x, targetBlock.z);
-        TenancyService.Site site = town == null ? null : TenancyService.siteAt(plugin, town, targetBlock);
+        PlotInstance plot = town == null ? null : TenancyService.plotAt(town, targetBlock.x, targetBlock.y, targetBlock.z);
+        TenancyService.Site site = plot == null || !TenancyHooks.enabled() ? null : TenancyService.site(plugin, town, plot);
+        if ((site == null || site.lease().hasPlacedSign() && !site.lease().hasTenant()) && plot != null && ShopSpotPurchaseService.isPlayerShopPlot(plugin, town, plot.getPlotId())) {
+            if (!town.playerCanOpenContainers(uc.getUuid())) {
+                TenancyHooks.tell(pr, "chest.notAllowed", NotificationStyle.Warning);
+                return;
+            }
+            context.getState().state = InteractionState.Finished;
+            super.interactWithBlock(world, commandBuffer, type, context, itemInHand, chunkGrid, targetBlock, cooldownHandler);
+            return;
+        }
         if (site == null || !site.lease().isTenant(uc.getUuid()) || site.lease().isEnding()) {
             TenancyHooks.tell(pr, "chest.notTenant", NotificationStyle.Warning);
             return;
         }
         ShopLease lease = site.lease();
+        SimpleItemContainer box = inventory(tm, town, lease);
+        LIVE.put(lease, new java.lang.ref.WeakReference<>(box));
+        UiSoundEffects.play3d(commandBuffer, TenancyConstants.SOUND_STOCK_CHEST, targetBlock.x + 0.5, targetBlock.y + 0.5, targetBlock.z + 0.5);
+        player.getPageManager().setPageWithWindows(ref, store, Page.Bench, true, new ContainerWindow(box));
+        context.getState().state = InteractionState.Finished;
+    }
+
+    /** Restocking and an open chest window must draw from the same slots. */
+    public static SimpleItemContainer inventory(TownManager tm, TownRecord town, ShopLease lease) {
+        var window = LIVE.get(lease);
+        SimpleItemContainer open = window == null ? null : window.get();
+        if (open != null) {
+            return open;
+        }
+        var tenant = lease.getTenantUuid();
         SimpleItemContainer box = new SimpleItemContainer((short) SLOTS);
         List<String> saved = lease.stockChest();
         for (short i = 0; i < Math.min(SLOTS, saved.size()); i++) {
@@ -79,7 +106,7 @@ public final class StockChestUseInteraction extends SimpleBlockInteraction {
             }
         }
         box.registerChangeEvent(event -> {
-            if (!lease.isTenant(uc.getUuid()) || lease.isEnding()) {
+            if (!lease.isTenant(tenant) || lease.isEnding()) {
                 return;
             }
             List<String> slots = lease.stockChest();
@@ -90,21 +117,20 @@ public final class StockChestUseInteraction extends SimpleBlockInteraction {
             }
             tm.updateTown(town);
         });
-        LIVE.put(site.plot().getPlotId(), box);
-        UiSoundEffects.play3d(commandBuffer, TenancyConstants.SOUND_STOCK_CHEST, targetBlock.x + 0.5, targetBlock.y + 0.5, targetBlock.z + 0.5);
-        player.getPageManager().setPageWithWindows(ref, store, Page.Bench, true, new ContainerWindow(box));
-        context.getState().state = InteractionState.Finished;
+        return box;
     }
 
     /** The chest windows open now, by plot: a lease that ends takes what is in them, so a window can never keep goods. */
-    private static final java.util.Map<java.util.UUID, SimpleItemContainer> LIVE = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.Map<ShopLease, java.lang.ref.WeakReference<SimpleItemContainer>> LIVE =
+        java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
     /**
      * Called when a lease starts to end, after it is frozen: whatever an open window holds becomes the lease's chest
      * (so it goes to custody), and the window is emptied. World thread.
      */
-    static void drainLive(@Nonnull java.util.UUID plotId, @Nonnull ShopLease lease) {
-        SimpleItemContainer box = LIVE.remove(plotId);
+    static void drainLive(@Nonnull ShopLease lease) {
+        var window = LIVE.remove(lease);
+        SimpleItemContainer box = window == null ? null : window.get();
         if (box == null) {
             return;
         }

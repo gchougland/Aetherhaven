@@ -14,6 +14,7 @@ final class TenancyFixtures {
     /** Lets the fixture town's rented plot to a made-up tenant at 25 gold a week. */
     static ShopLease leaseForCheck(@Nonnull TownRecord town, @Nonnull PlotInstance plot, @Nonnull UUID tenant, @Nonnull World world) {
         ShopLease lease = town.getShops().getOrCreate(plot.getPlotId());
+        lease.bindSign(new int[]{2, 3, 0}, true);
         lease.setOffer(ShopLease.OFFER_RENT);
         lease.setPrice(25);
         long today = VillagerReputationService.currentGameEpochDay(world.getEntityStore().getStore());

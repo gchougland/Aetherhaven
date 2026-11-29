@@ -64,6 +64,13 @@
           "FaceType": "Full"
         }
       ]
+    },
+    "BlockEntity": {
+      "Components": {
+        "ItemContainerBlock": {
+          "Capacity": 18
+        }
+      }
     }
   },
   "Tags": {

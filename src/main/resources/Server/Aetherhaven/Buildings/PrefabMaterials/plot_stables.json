@@ -8,7 +8,7 @@
     },
     {
       "itemId": "Wood_Beech_Trunk",
-      "count": 106
+      "count": 104
     },
     {
       "resourceTypeId": "Soils",
@@ -24,7 +24,7 @@
     },
     {
       "itemId": "Wood_Softwood_Planks",
-      "count": 65
+      "count": 61
     },
     {
       "resourceTypeId": "Rock",
@@ -32,11 +32,7 @@
     },
     {
       "itemId": "Wood_Hardwood_Fence",
-      "count": 23
-    },
-    {
-      "itemId": "Rock_Stone_Brick_Stairs",
-      "count": 15
+      "count": 22
     },
     {
       "itemId": "Rock_Stone_Brick",
@@ -44,7 +40,7 @@
     },
     {
       "itemId": "Furniture_Village_Window",
-      "count": 10
+      "count": 14
     },
     {
       "itemId": "Ingredient_Hay",
@@ -68,15 +64,15 @@
     },
     {
       "itemId": "Ingredient_Fibre",
-      "count": 2
-    },
-    {
-      "itemId": "Deco_Rope",
-      "count": 1
+      "count": 16
     },
     {
       "itemId": "Furniture_Village_Door",
       "count": 1
+    },
+    {
+      "itemId": "Wood_Softwood_Stairs",
+      "count": 8
     }
   ]
 }

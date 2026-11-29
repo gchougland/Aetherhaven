@@ -57,14 +57,14 @@ class ShopDisplaysTest {
     @Test
     void theCapRefusesTheDisplayPastIt() {
         ShopDisplayRules rules = ShopDisplayRules.defaults();
-        assertEquals(10, rules.capFor("plot_shop_corner"));
+        assertEquals(10, rules.capFor("example_shop"));
         assertEquals(16, rules.capFor("plot_player_shop"));
         assertEquals(16, rules.capFor("plot_community_player_shop", "plot_player_shop"), "a variant takes the cap of what it counts as");
         assertEquals(Verdict.RECORD, ShopDisplayAccess.place(ShopKind.RENTED, survival(TENANT, TENANT, false), 9, 10));
         assertEquals(Verdict.REFUSE_CAP, ShopDisplayAccess.place(ShopKind.RENTED, survival(TENANT, TENANT, false), 10, 10));
         assertEquals(Verdict.REFUSE_CAP, ShopDisplayAccess.place(ShopKind.PLAYER_SHOP, survival(STRANGER, null, true), 16, 16));
-        ShopDisplayRules packed = ShopDisplayRules.parse("{\"caps\":{\"plot_shop_corner\":4},\"rentedShopBuyChance\":0.25}");
-        assertEquals(4, packed.capFor("plot_shop_corner"), "another pack may change a cap");
+        ShopDisplayRules packed = ShopDisplayRules.parse("{\"caps\":{\"example_shop\":4},\"rentedShopBuyChance\":0.25}");
+        assertEquals(4, packed.capFor("example_shop"), "another pack may change a cap");
         assertEquals(16, packed.capFor("plot_player_shop"));
         assertEquals(0.25, packed.rentedShopBuyChance(), 1e-9);
         assertEquals(0.5, rules.rentedShopBuyChance(), 1e-9);
@@ -215,10 +215,10 @@ class ShopDisplaysTest {
         }
     }
 
-    /** The owner built the Corner Shop's counters and shelves facing into the room: under this rule their fronts are open floor. */
+    /** The rental shop has clear display sites and customer approaches under the Player Shop awning. */
     @Test
-    void theCornerShopsOwnLayoutFacesIntoTheRoomUnderTheSameRule() throws Exception {
-        var prefab = JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Prefabs/plot_shop_corner.prefab.json"))).getAsJsonObject();
+    void playerShopHasSupportedDisplaySitesWithClearApproaches() throws Exception {
+        var prefab = JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Prefabs/plot_player_shop.prefab.json"))).getAsJsonObject();
         Set<Vector3i> solid = new HashSet<>();
         for (var b : prefab.getAsJsonArray("blocks")) {
             var o = b.getAsJsonObject();
@@ -227,20 +227,17 @@ class ShopDisplaysTest {
             }
             solid.add(new Vector3i(o.get("x").getAsInt(), o.get("y").getAsInt(), o.get("z").getAsInt()));
         }
-        // Where the 4.x prefab stood its displays (x, z, rotation index) at floor level y 1.
-        int[][] v4 = {{4, -4, 0}, {5, -4, 0}, {2, -3, 1}, {6, -3, 3}};
-        for (int[] d : v4) {
-            Rotation yaw = FACINGS.get(d[2]);
-            Vector3i f = ShopDisplayGeometry.front(yaw);
-            assertFalse(solid.contains(new Vector3i(d[0] + f.x, 1, d[1] + f.z)), "the front of the display at " + d[0] + "," + d[1] + " is open floor");
-            assertFalse(solid.contains(new Vector3i(d[0], 1, d[1])), "the shipped shop floor is empty there now");
+        int[][] sites = {{4, -5, 0}, {7, -5, 1}, {9, -5, 0}, {8, -4, 3}};
+        for (int[] site : sites) {
+            Vector3i front = ShopDisplayGeometry.front(FACINGS.get(site[2]));
+            assertTrue(solid.contains(new Vector3i(site[0], 1, site[1])), "display has a floor");
+            assertFalse(solid.contains(new Vector3i(site[0], 2, site[1])), "display site is empty");
+            assertFalse(solid.contains(new Vector3i(site[0] + front.x, 2, site[1] + front.z)), "customer can approach");
         }
-        // The shelves stood against the walls: their backs are solid.
-        assertTrue(solid.contains(new Vector3i(1, 1, -3)) && solid.contains(new Vector3i(7, 1, -3)));
         for (var b : prefab.getAsJsonArray("blocks")) {
             String name = b.getAsJsonObject().get("name").getAsString();
             assertFalse(name.equals("Aetherhaven_Shop_Counter") || name.equals("Aetherhaven_Display_Shelf") || name.equals("Aetherhaven_Display_Stand"),
-                "the Corner Shop ships with an empty floor");
+                "the Player Shop ships with an empty floor");
         }
     }
 
@@ -317,9 +314,9 @@ class ShopDisplaysTest {
         assertEquals(ShopDisplays.Starter.MARK_ONLY, ShopDisplays.starterDecision(true, null, true), "an older save");
         assertEquals(ShopDisplays.Starter.MARK_ONLY, ShopDisplays.starterDecision(true, null, false), "an older save with no displays");
         assertEquals(ShopDisplays.Starter.MARK_ONLY, ShopDisplays.starterDecision(false, null, true), "a shop already holding displays");
-        ShopDisplayRules rules = ShopDisplayRules.parse("{\"starterDisplays\":{\"plot_shop_corner\":[{\"item\":\"Aetherhaven_Shop_Counter\",\"count\":1},"
+        ShopDisplayRules rules = ShopDisplayRules.parse("{\"starterDisplays\":{\"example_shop\":[{\"item\":\"Aetherhaven_Shop_Counter\",\"count\":1},"
             + "{\"item\":\"Aetherhaven_Display_Shelf\",\"count\":2},{\"item\":\"Aetherhaven_Display_Stand\",\"count\":1}]}}");
-        var set = rules.startersFor("plot_shop_corner");
+        var set = rules.startersFor("example_shop");
         assertEquals(3, set.size());
         assertEquals(4, set.stream().mapToInt(ShopDisplayRules.Starter::count).sum(), "1 counter, 2 shelves, 1 stand");
         List<String> chest = new ArrayList<>(java.util.Arrays.asList("held", null, "held2"));

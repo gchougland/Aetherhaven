@@ -6357,7 +6357,7 @@
       "x": 5,
       "y": 0,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Pillar_Base"
     },
     {
       "x": 6,
@@ -6375,7 +6375,7 @@
       "x": 8,
       "y": 0,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Pillar_Base"
     },
     {
       "x": -9,
@@ -6468,7 +6468,7 @@
       "x": 5,
       "y": 0,
       "z": 0,
-      "name": "Rock_Marble_Brick_Pillar_Base"
+      "name": "Empty"
     },
     {
       "x": 6,
@@ -6486,7 +6486,7 @@
       "x": 8,
       "y": 0,
       "z": 0,
-      "name": "Rock_Marble_Brick_Pillar_Base"
+      "name": "Empty"
     },
     {
       "x": -13,
@@ -6587,7 +6587,7 @@
       "x": 5,
       "y": 0,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Pillar_Base"
     },
     {
       "x": 6,
@@ -7464,7 +7464,7 @@
       "x": -10,
       "y": 1,
       "z": -14,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -9,
@@ -7578,7 +7578,7 @@
       "x": 9,
       "y": 1,
       "z": -14,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 10,
@@ -8090,7 +8090,7 @@
       "x": -10,
       "y": 1,
       "z": -10,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -9,
@@ -8204,7 +8204,7 @@
       "x": 9,
       "y": 1,
       "z": -10,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 10,
@@ -8994,7 +8994,7 @@
       "x": 5,
       "y": 1,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Pillar_Middle"
     },
     {
       "x": 6,
@@ -9012,7 +9012,7 @@
       "x": 8,
       "y": 1,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Pillar_Middle"
     },
     {
       "x": -9,
@@ -9102,7 +9102,7 @@
       "x": 5,
       "y": 1,
       "z": 0,
-      "name": "Rock_Marble_Brick_Pillar_Middle"
+      "name": "Empty"
     },
     {
       "x": 6,
@@ -9120,7 +9120,7 @@
       "x": 8,
       "y": 1,
       "z": 0,
-      "name": "Rock_Marble_Brick_Pillar_Middle"
+      "name": "Empty"
     },
     {
       "x": -9,
@@ -9210,13 +9210,13 @@
       "x": 5,
       "y": 1,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Pillar_Middle"
     },
     {
       "x": 6,
       "y": 1,
       "z": 1,
-      "name": "Empty"
+      "name": "Deco_Book_Pile_Small"
     },
     {
       "x": 7,
@@ -9686,7 +9686,7 @@
       "x": -8,
       "y": 2,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -7,
@@ -9722,7 +9722,7 @@
       "x": -2,
       "y": 2,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -1,
@@ -9740,7 +9740,7 @@
       "x": 1,
       "y": 2,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 2,
@@ -9776,7 +9776,7 @@
       "x": 7,
       "y": 2,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 8,
@@ -9962,7 +9962,7 @@
       "x": -10,
       "y": 2,
       "z": -14,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -9,
@@ -10076,7 +10076,7 @@
       "x": 9,
       "y": 2,
       "z": -14,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 10,
@@ -10588,7 +10588,7 @@
       "x": -10,
       "y": 2,
       "z": -10,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -9,
@@ -10702,7 +10702,7 @@
       "x": 9,
       "y": 2,
       "z": -10,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 10,
@@ -10894,7 +10894,7 @@
       "x": -7,
       "y": 2,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -6,
@@ -10906,7 +10906,7 @@
       "x": -5,
       "y": 2,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -4,
@@ -10960,7 +10960,7 @@
       "x": 4,
       "y": 2,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 5,
@@ -10972,7 +10972,7 @@
       "x": 6,
       "y": 2,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 7,
@@ -11466,7 +11466,8 @@
       "x": 5,
       "y": 2,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Pillar_Base",
+      "rotation": 8
     },
     {
       "x": 6,
@@ -11484,7 +11485,8 @@
       "x": 8,
       "y": 2,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Pillar_Base",
+      "rotation": 8
     },
     {
       "x": -9,
@@ -11574,8 +11576,7 @@
       "x": 5,
       "y": 2,
       "z": 0,
-      "name": "Rock_Marble_Brick_Pillar_Base",
-      "rotation": 8
+      "name": "Empty"
     },
     {
       "x": 6,
@@ -11593,8 +11594,7 @@
       "x": 8,
       "y": 2,
       "z": 0,
-      "name": "Rock_Marble_Brick_Pillar_Base",
-      "rotation": 8
+      "name": "Empty"
     },
     {
       "x": -9,
@@ -11684,7 +11684,8 @@
       "x": 5,
       "y": 2,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Pillar_Base",
+      "rotation": 8
     },
     {
       "x": 6,
@@ -12165,7 +12166,7 @@
       "x": -8,
       "y": 3,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -7,
@@ -12201,7 +12202,7 @@
       "x": -2,
       "y": 3,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -1,
@@ -12219,7 +12220,7 @@
       "x": 1,
       "y": 3,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 2,
@@ -12255,7 +12256,7 @@
       "x": 7,
       "y": 3,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 8,
@@ -13371,7 +13372,7 @@
       "x": -7,
       "y": 3,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -6,
@@ -13383,7 +13384,7 @@
       "x": -5,
       "y": 3,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -4,
@@ -13437,7 +13438,7 @@
       "x": 4,
       "y": 3,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 5,
@@ -13449,7 +13450,7 @@
       "x": 6,
       "y": 3,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 7,
@@ -13855,25 +13856,29 @@
       "x": 5,
       "y": 3,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Peach_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 6,
       "y": 3,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Peach_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 7,
       "y": 3,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Peach_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 8,
       "y": 3,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Peach_Brick_Half",
+      "rotation": 8
     },
     {
       "x": -9,
@@ -13963,25 +13968,25 @@
       "x": 5,
       "y": 3,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 6,
       "y": 3,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 7,
       "y": 3,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 8,
       "y": 3,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": -9,
@@ -14071,29 +14076,25 @@
       "x": 5,
       "y": 3,
       "z": 0,
-      "name": "Cloth_Roof_Red_Shallow",
-      "filler": 992
+      "name": "Rock_Marble_Brick_Ornate"
     },
     {
       "x": 6,
       "y": 3,
       "z": 0,
-      "name": "Cloth_Roof_Red_Shallow",
-      "filler": 992
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 7,
       "y": 3,
       "z": 0,
-      "name": "Cloth_Roof_Red_Shallow",
-      "filler": 992
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 8,
       "y": 3,
       "z": 0,
-      "name": "Cloth_Roof_Red_Shallow",
-      "filler": 992
+      "name": "Rock_Marble_Brick_Ornate"
     },
     {
       "x": -9,
@@ -14183,25 +14184,25 @@
       "x": 5,
       "y": 3,
       "z": 1,
-      "name": "Cloth_Roof_Red_Shallow"
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 6,
       "y": 3,
       "z": 1,
-      "name": "Cloth_Roof_Red_Shallow"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 7,
       "y": 3,
       "z": 1,
-      "name": "Cloth_Roof_Red_Shallow"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 8,
       "y": 3,
       "z": 1,
-      "name": "Cloth_Roof_Red_Shallow"
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": -9,
@@ -14291,25 +14292,29 @@
       "x": 5,
       "y": 3,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Peach_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 6,
       "y": 3,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Peach_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 7,
       "y": 3,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Peach_Brick_Half",
+      "rotation": 8
     },
     {
       "x": 8,
       "y": 3,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Peach_Brick_Half",
+      "rotation": 8
     },
     {
       "x": -9,
@@ -14695,7 +14700,7 @@
       "x": -8,
       "y": 4,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -7,
@@ -14731,7 +14736,7 @@
       "x": -2,
       "y": 4,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -1,
@@ -14749,7 +14754,7 @@
       "x": 1,
       "y": 4,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 2,
@@ -14785,7 +14790,7 @@
       "x": 7,
       "y": 4,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 8,
@@ -16067,7 +16072,7 @@
       "x": -7,
       "y": 4,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -6,
@@ -16079,7 +16084,7 @@
       "x": -5,
       "y": 4,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -4,
@@ -16133,7 +16138,7 @@
       "x": 4,
       "y": 4,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 5,
@@ -16145,7 +16150,7 @@
       "x": 6,
       "y": 4,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 7,
@@ -16470,6 +16475,78 @@
       "name": "Rock_Marble_Brick_Ornate"
     },
     {
+      "x": 5,
+      "y": 4,
+      "z": -1,
+      "name": "Rock_Peach_Brick_Half"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": -1,
+      "name": "Rock_Peach_Brick_Half"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": -1,
+      "name": "Rock_Peach_Brick_Half"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": -1,
+      "name": "Rock_Peach_Brick_Half"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 0,
+      "name": "Rock_Peach_Brick"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 0,
+      "name": "Rock_Peach_Brick"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 0,
+      "name": "Rock_Peach_Brick"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 0,
+      "name": "Rock_Peach_Brick"
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Peach_Brick_Half"
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Peach_Brick_Half"
+    },
+    {
+      "x": 7,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Peach_Brick_Half"
+    },
+    {
+      "x": 8,
+      "y": 4,
+      "z": 1,
+      "name": "Rock_Peach_Brick_Half"
+    },
+    {
       "x": -1,
       "y": 5,
       "z": -18,
@@ -16603,7 +16680,7 @@
       "x": -8,
       "y": 5,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -7,
@@ -16639,7 +16716,7 @@
       "x": -2,
       "y": 5,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -1,
@@ -16657,7 +16734,7 @@
       "x": 1,
       "y": 5,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 2,
@@ -16693,7 +16770,7 @@
       "x": 7,
       "y": 5,
       "z": -16,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 8,
@@ -17797,7 +17874,7 @@
       "x": -7,
       "y": 5,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -6,
@@ -17809,7 +17886,7 @@
       "x": -5,
       "y": 5,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": -4,
@@ -17863,7 +17940,7 @@
       "x": 4,
       "y": 5,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 5,
@@ -17875,7 +17952,7 @@
       "x": 6,
       "y": 5,
       "z": -8,
-      "name": "Empty"
+      "name": "Rock_Chalk_Brick"
     },
     {
       "x": 7,
@@ -19699,15 +19776,13 @@
       "x": -1,
       "y": 7,
       "z": -18,
-      "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 8
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 0,
       "y": 7,
       "z": -18,
-      "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 8
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 1,
@@ -21151,8 +21226,7 @@
       "x": -5,
       "y": 7,
       "z": -6,
-      "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 10
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": -4,
@@ -21214,8 +21288,7 @@
       "x": 4,
       "y": 7,
       "z": -6,
-      "name": "Rock_Marble_Brick_Stairs",
-      "rotation": 10
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 5,

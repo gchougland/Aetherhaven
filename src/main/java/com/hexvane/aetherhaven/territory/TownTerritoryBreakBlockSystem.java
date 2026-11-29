@@ -63,6 +63,11 @@ public final class TownTerritoryBreakBlockSystem extends EntityEventSystem<Entit
             event.setCancelled(true);
             return;
         }
+        if (event.getBlockType() != null && com.hexvane.aetherhaven.tenancy.TenancyConstants.isSign(event.getBlockType().getId())
+            && !com.hexvane.aetherhaven.tenancy.PlacedRentSign.allowBreak(plugin, world, tm, town, playerUuid, pos)) {
+            event.setCancelled(true);
+            return;
+        }
         if (TownTerritoryGuard.shouldBypassPlayer(player, playerUuid, pos, store, ref)) {
             return;
         }

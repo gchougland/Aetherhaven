@@ -1793,8 +1793,8 @@
       "y": 8,
       "z": -14,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 3
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": 3,
@@ -1858,8 +1858,8 @@
       "y": 8,
       "z": -13,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 3
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": 3,
@@ -1924,8 +1924,8 @@
       "y": 8,
       "z": -12,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 3
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": 3,
@@ -1989,8 +1989,8 @@
       "y": 8,
       "z": -11,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 3
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": 3,
@@ -2066,8 +2066,8 @@
       "y": 8,
       "z": -10,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 3
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": 3,
@@ -2091,7 +2091,10 @@
       "x": 3,
       "y": 2,
       "z": -9,
-      "name": "Empty"
+      "name": "Furniture_Tavern_Chest_Large",
+      "rotation": 1,
+      "support": 15,
+      "filler": 32
     },
     {
       "x": 3,
@@ -2130,8 +2133,8 @@
       "y": 8,
       "z": -9,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 3
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": 3,
@@ -2194,8 +2197,8 @@
       "y": 8,
       "z": -8,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 3
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": 3,
@@ -2226,25 +2229,7 @@
       "x": 3,
       "y": 3,
       "z": -7,
-      "name": "Aetherhaven_Shop_Spot",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "e96d1f81-a34f-42c9-acf2-ac24013d18ed",
-            "TownId": "d87b9d18-a6de-42a7-9697-90f4c2aa0d9f",
-            "PlotId": "00000000-0000-0000-0000-000000000000",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      }
+      "name": "Empty"
     },
     {
       "x": 3,
@@ -2279,8 +2264,8 @@
       "y": 8,
       "z": -7,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 3
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": 3,
@@ -2342,8 +2327,8 @@
       "y": 8,
       "z": -6,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 3
+      "rotation": 3,
+      "filler": 1024
     },
     {
       "x": 3,
@@ -2794,7 +2779,15 @@
       "x": 4,
       "y": 2,
       "z": -12,
-      "name": "Empty"
+      "name": "Aetherhaven_Management_Block",
+      "components": {
+        "Components": {
+          "AetherhavenManagementBlock": {
+            "PlotId": "",
+            "TownId": ""
+          }
+        }
+      }
     },
     {
       "x": 4,
@@ -3115,25 +3108,7 @@
       "x": 4,
       "y": 3,
       "z": -7,
-      "name": "Aetherhaven_Shop_Spot",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "10332bd6-5a2d-4f83-8fb2-242824b7bee2",
-            "TownId": "d87b9d18-a6de-42a7-9697-90f4c2aa0d9f",
-            "PlotId": "00000000-0000-0000-0000-000000000000",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      }
+      "name": "Empty"
     },
     {
       "x": 4,
@@ -3677,21 +3652,7 @@
       "x": 5,
       "y": 2,
       "z": -12,
-      "name": "Aetherhaven_Shop_Safe",
-      "components": {
-        "Components": {
-          "AetherhavenShopSafeBlock": {
-            "PlotId": "",
-            "TownId": ""
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      },
+      "name": "Aetherhaven_Stock_Chest",
       "support": 15
     },
     {
@@ -4007,25 +3968,7 @@
       "x": 5,
       "y": 3,
       "z": -7,
-      "name": "Aetherhaven_Shop_Spot",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "2816e0ab-e552-40ca-b601-5fcebe72daf6",
-            "TownId": "d87b9d18-a6de-42a7-9697-90f4c2aa0d9f",
-            "PlotId": "00000000-0000-0000-0000-000000000000",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      }
+      "name": "Empty"
     },
     {
       "x": 5,
@@ -4566,29 +4509,22 @@
       "x": 6,
       "y": 2,
       "z": -12,
-      "name": "Furniture_Village_Counter",
-      "support": 15,
-      "filler": 31
+      "name": "Aetherhaven_Shop_Safe",
+      "components": {
+        "Components": {
+          "AetherhavenShopSafeBlock": {
+            "PlotId": "",
+            "TownId": ""
+          }
+        }
+      },
+      "support": 15
     },
     {
       "x": 6,
       "y": 3,
       "z": -12,
-      "name": "Aetherhaven_Management_Block",
-      "components": {
-        "Components": {
-          "AetherhavenManagementBlock": {
-            "PlotId": "",
-            "TownId": ""
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      }
+      "name": "Empty"
     },
     {
       "x": 6,
@@ -4897,25 +4833,7 @@
       "x": 6,
       "y": 3,
       "z": -7,
-      "name": "Aetherhaven_Shop_Spot",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "a251397d-e43b-49b2-8fdb-96822036e50e",
-            "TownId": "d87b9d18-a6de-42a7-9697-90f4c2aa0d9f",
-            "PlotId": "00000000-0000-0000-0000-000000000000",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      }
+      "name": "Empty"
     },
     {
       "x": 6,
@@ -5457,13 +5375,12 @@
       "x": 7,
       "y": 2,
       "z": -12,
-      "name": "Furniture_Village_Counter",
-      "support": 15
+      "name": "Empty"
     },
     {
-      "x": 7,
+      "x": 8,
       "y": 3,
-      "z": -12,
+      "z": -7,
       "name": "Furniture_Crude_Candle",
       "support": 15
     },
@@ -5767,33 +5684,15 @@
       "y": 2,
       "z": -7,
       "name": "Furniture_Village_Counter",
+      "rotation": 2,
       "support": 15,
-      "filler": 1,
-      "rotation": 2
+      "filler": 1
     },
     {
       "x": 7,
       "y": 3,
       "z": -7,
-      "name": "Aetherhaven_Shop_Spot",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "988af15e-1e2e-4bf7-868c-110eaee81fd8",
-            "TownId": "d87b9d18-a6de-42a7-9697-90f4c2aa0d9f",
-            "PlotId": "00000000-0000-0000-0000-000000000000",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      }
+      "name": "Empty"
     },
     {
       "x": 7,
@@ -6335,7 +6234,9 @@
       "x": 8,
       "y": 2,
       "z": -12,
-      "name": "Empty"
+      "name": "Furniture_Tavern_Chest_Large",
+      "support": 15,
+      "filler": 31
     },
     {
       "x": 8,
@@ -6646,28 +6547,10 @@
       "rotation": 8
     },
     {
-      "x": 8,
+      "x": 7,
       "y": 3,
-      "z": -7,
-      "name": "Aetherhaven_Shop_Spot",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "64911c12-57c4-417f-8c8f-df698706b602",
-            "TownId": "d87b9d18-a6de-42a7-9697-90f4c2aa0d9f",
-            "PlotId": "00000000-0000-0000-0000-000000000000",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      }
+      "z": -12,
+      "name": "Empty"
     },
     {
       "x": 8,
@@ -7545,25 +7428,7 @@
       "x": 9,
       "y": 3,
       "z": -7,
-      "name": "Aetherhaven_Shop_Spot",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "c6e794bb-2192-4506-a6b4-e140c7dd7600",
-            "TownId": "d87b9d18-a6de-42a7-9697-90f4c2aa0d9f",
-            "PlotId": "00000000-0000-0000-0000-000000000000",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      }
+      "name": "Empty"
     },
     {
       "x": 9,
@@ -8021,8 +7886,8 @@
       "y": 8,
       "z": -14,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 10,
@@ -8086,8 +7951,8 @@
       "y": 8,
       "z": -13,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 10,
@@ -8152,8 +8017,8 @@
       "y": 8,
       "z": -12,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 10,
@@ -8216,8 +8081,8 @@
       "y": 8,
       "z": -11,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 10,
@@ -8280,8 +8145,8 @@
       "y": 8,
       "z": -10,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 10,
@@ -8346,8 +8211,8 @@
       "y": 8,
       "z": -9,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 10,
@@ -8411,8 +8276,8 @@
       "y": 8,
       "z": -8,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 10,
@@ -8443,25 +8308,7 @@
       "x": 10,
       "y": 3,
       "z": -7,
-      "name": "Aetherhaven_Shop_Spot",
-      "components": {
-        "Components": {
-          "AetherhavenShopSpotBlock": {
-            "SpotId": "af0c73f8-aea1-4992-8a05-127ca5d13d8b",
-            "TownId": "d87b9d18-a6de-42a7-9697-90f4c2aa0d9f",
-            "PlotId": "00000000-0000-0000-0000-000000000000",
-            "PlayerControlled": true,
-            "LootTableId": "",
-            "Configured": true
-          },
-          "PlacedByInteraction": {
-            "WhoPlacedUuid": {
-              "$binary": "v7RyWIT/TYKnXA2XcxdQtw==",
-              "$type": "04"
-            }
-          }
-        }
-      }
+      "name": "Empty"
     },
     {
       "x": 10,
@@ -8496,8 +8343,8 @@
       "y": 8,
       "z": -7,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 10,
@@ -8559,8 +8406,8 @@
       "y": 8,
       "z": -6,
       "name": "Wood_Softwood_Roof_Steep",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 10,
@@ -9146,8 +8993,8 @@
       "y": 3,
       "z": -10,
       "name": "Furniture_Village_Door",
-      "filler": 1024,
-      "rotation": 1
+      "rotation": 1,
+      "filler": 1024
     },
     {
       "x": 11,

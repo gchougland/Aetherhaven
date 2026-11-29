@@ -10,6 +10,7 @@ import com.hexvane.aetherhaven.plugin.AetherhavenFeatures;
 import com.hexvane.aetherhaven.plugin.AetherhavenPluginIds;
 import com.hexvane.aetherhaven.shopspot.ShopSpotOpenService;
 import com.hexvane.aetherhaven.shopspot.ShopSpotRecord;
+import com.hexvane.aetherhaven.shopspot.ShopSpotPurchaseService;
 import com.hexvane.aetherhaven.territory.TownTerritoryGuard;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.PlotInstance;
@@ -47,7 +48,7 @@ public final class TenancyHooks {
 
     private TenancyHooks() {}
 
-    static boolean enabled() {
+    public static boolean enabled() {
         return AetherhavenFeatures.isLoaded(AetherhavenPluginIds.RENTABLE_SHOPS)
             && AetherhavenFeatures.isLoaded(AetherhavenPluginIds.COMMERCE);
     }
@@ -62,7 +63,7 @@ public final class TenancyHooks {
     public static TenancyAccess.Decision use(@Nonnull AetherhavenPlugin plugin, @Nonnull Store<EntityStore> store,
                                              @Nonnull TownRecord town, @Nonnull UUID player, @Nonnull Vector3i pos,
                                              @Nullable BlockType block, @Nonnull TownTerritoryGuard.UseKind kind) {
-        if (!enabled() || block == null) {
+        if (block == null) {
             return TenancyAccess.Decision.TOWN;
         }
         PlotInstance plot = TenancyService.plotAt(town, pos.x, pos.y, pos.z);
@@ -74,7 +75,23 @@ public final class TenancyHooks {
             case CONTAINER -> TenancyAccess.Use.CONTAINER;
             default -> TenancyAccess.Use.OTHER;
         };
+        if (use == TenancyAccess.Use.DOOR && (ShopSpotPurchaseService.isPlayerShopPlot(plugin, town, plot.getPlotId())
+            || TenancyService.isRentable(TenancyService.definition(plugin, plot)))) {
+            return TenancyAccess.Decision.ALLOW;
+        }
+        if (!enabled()) {
+            return TenancyAccess.Decision.TOWN;
+        }
         TenancyService.Site site = TenancyService.site(plugin, town, plot);
+        if (site != null && site.lease().hasPlacedSign()) {
+            ShopLease lease = site.lease();
+            if (TenancyConstants.isSign(block.getId())) return TenancyAccess.Decision.ALLOW;
+            if (!lease.hasTenant()) return TenancyAccess.Decision.TOWN;
+            if (lease.commercial() && (TenancyConstants.isTenantOnly(block.getId()) || TenancyConstants.isFixture(block.getId()))) {
+                return TenancyAccess.inRentableShop(block.getId(), use, lease, player, TenancyService.isOpen(store, lease));
+            }
+            return TenancyAccess.placedSignUse(lease, player, use, block.getBench() != null, town.playerCanOpenContainers(player));
+        }
         if (site != null) {
             return TenancyAccess.inRentableShop(block.getId(), use, site.lease(), player, TenancyService.isOpen(store, site.lease()));
         }
@@ -117,7 +134,7 @@ public final class TenancyHooks {
             return ListRole.NOT_LET;
         }
         ShopLease lease = TenancyService.leaseOf(town, record.getPlotId());
-        if (lease == null || !lease.hasTenant() && !lease.isEnding()) {
+        if (lease == null || !lease.commercial() || !lease.hasTenant() && !lease.isEnding()) {
             return ListRole.NOT_LET;
         }
         return TenancyAccess.mayList(lease, player) ? ListRole.TENANT : ListRole.REFUSED;
@@ -139,7 +156,7 @@ public final class TenancyHooks {
             return null;
         }
         ShopLease lease = TenancyService.leaseOf(town, record.getPlotId());
-        if (lease == null || !lease.hasTenant() && !lease.isEnding()) {
+        if (lease == null || !lease.commercial() || !lease.hasTenant() && !lease.isEnding()) {
             return null;
         }
         return TenancyService.isOpen(store, lease);
@@ -147,7 +164,9 @@ public final class TenancyHooks {
 
     /** {@code ShopSpotPurchaseService.creditSellerPayout}: true when the sale went to a let shop's safe. */
     public static boolean creditSale(@Nonnull TownRecord town, @Nonnull ShopSpotRecord record, long total) {
-        return enabled() && TenancyService.creditSale(town, record.getPlotId(), total);
+        ShopLease lease = TenancyService.leaseOf(town, record.getPlotId());
+        return enabled() && lease != null && lease.commercial() && lease.isTenant(record.getSellerUuid())
+            && TenancyService.creditSale(town, record.getPlotId(), total);
     }
 
     // ---- The Shop Safe ------------------------------------------------------------------------------------------
@@ -166,7 +185,7 @@ public final class TenancyHooks {
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord town = tm.getTown(townId);
         ShopLease lease = TenancyService.leaseOf(town, plotId);
-        if (town == null || lease == null || !lease.hasTenant() && !lease.isEnding()) {
+        if (town == null || lease == null || !lease.commercial() || !lease.hasTenant() && !lease.isEnding()) {
             return false;
         }
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());

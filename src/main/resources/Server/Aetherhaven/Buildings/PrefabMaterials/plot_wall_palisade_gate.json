@@ -20,7 +20,7 @@
     },
     {
       "itemId": "Wood_Softwood_Planks",
-      "count": 15
+      "count": 21
     },
     {
       "itemId": "Wood_Darkwood_Fence",
@@ -41,6 +41,10 @@
     {
       "itemId": "Deco_Lantern",
       "count": 2
+    },
+    {
+      "itemId": "Wood_Softwood_Stairs",
+      "count": 12
     }
   ]
 }

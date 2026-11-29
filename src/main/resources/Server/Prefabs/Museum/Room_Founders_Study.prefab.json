@@ -201,7 +201,7 @@
       "x": 6,
       "y": 0,
       "z": 2,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Aetherhaven_Museum_Floor_Roundel"
     },
     {
       "x": 7,
@@ -219,13 +219,13 @@
       "x": 9,
       "y": 0,
       "z": 2,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Aetherhaven_Museum_Floor_Roundel"
     },
     {
       "x": 10,
       "y": 0,
       "z": 2,
-      "name": "Aetherhaven_Museum_Floor_Roundel"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 11,
@@ -261,13 +261,13 @@
       "x": 3,
       "y": 0,
       "z": 3,
-      "name": "Wood_Blackwood_Planks"
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 4,
       "y": 0,
       "z": 3,
-      "name": "Wood_Blackwood_Planks"
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 5,
@@ -285,7 +285,7 @@
       "x": 7,
       "y": 0,
       "z": 3,
-      "name": "Aetherhaven_Museum_Floor_Roundel"
+      "name": "Wood_Blackwood_Planks"
     },
     {
       "x": 8,
@@ -339,7 +339,7 @@
       "x": 3,
       "y": 0,
       "z": 4,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Basalt_Brick_Smooth"
     },
     {
       "x": 4,
@@ -351,31 +351,31 @@
       "x": 5,
       "y": 0,
       "z": 4,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Wood_Blackwood_Planks"
     },
     {
       "x": 6,
       "y": 0,
       "z": 4,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Wood_Blackwood_Planks"
     },
     {
       "x": 7,
       "y": 0,
       "z": 4,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Wood_Blackwood_Planks"
     },
     {
       "x": 8,
       "y": 0,
       "z": 4,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Wood_Blackwood_Planks"
     },
     {
       "x": 9,
       "y": 0,
       "z": 4,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Wood_Blackwood_Planks"
     },
     {
       "x": 10,
@@ -411,7 +411,7 @@
       "x": 2,
       "y": 0,
       "z": 5,
-      "name": "Wood_Darkwood_Planks"
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 3,
@@ -435,19 +435,19 @@
       "x": 6,
       "y": 0,
       "z": 5,
-      "name": "Wood_Blackwood_Planks"
+      "name": "Cloth_Block_Wool_Red"
     },
     {
       "x": 7,
       "y": 0,
       "z": 5,
-      "name": "Wood_Blackwood_Planks"
+      "name": "Cloth_Block_Wool_Red"
     },
     {
       "x": 8,
       "y": 0,
       "z": 5,
-      "name": "Wood_Blackwood_Planks"
+      "name": "Cloth_Block_Wool_Red"
     },
     {
       "x": 9,
@@ -537,7 +537,7 @@
       "x": 10,
       "y": 0,
       "z": 6,
-      "name": "Wood_Blackwood_Planks"
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 11,
@@ -1144,6 +1144,25 @@
       "name": "Wood_Darkwood_Decorative"
     },
     {
+      "x": 1,
+      "y": 1,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 1,
+      "z": 3,
+      "name": "Deco_Lantern",
+      "support": 15
+    },
+    {
       "x": 11,
       "y": 1,
       "z": 3,
@@ -1172,45 +1191,38 @@
       "x": 2,
       "y": 1,
       "z": 4,
-      "name": "Rock_Marble_Brick_Smooth"
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "z": 4,
-      "name": "Deco_Lantern",
-      "support": 15
-    },
-    {
-      "x": 12,
-      "y": 1,
-      "z": 4,
-      "name": "Rock_Marble_Brick_Smooth"
-    },
-    {
-      "x": 0,
-      "y": 1,
-      "z": 5,
-      "name": "Wood_Darkwood_Decorative"
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Marble_Brick_Smooth"
-    },
-    {
-      "x": 2,
-      "y": 1,
-      "z": 5,
       "name": "Rock_Marble_Brick_Pillar_Base"
     },
     {
       "x": 5,
       "y": 1,
-      "z": 5,
+      "z": 4,
       "name": "Furniture_Tavern_Chair",
       "support": 15
+    },
+    {
+      "x": 12,
+      "y": 1,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 5,
+      "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "z": 5,
+      "name": "Rock_Basalt_Brick"
+    },
+    {
+      "x": 2,
+      "y": 1,
+      "z": 5,
+      "name": "Deco_Fire"
     },
     {
       "x": 0,
@@ -1572,6 +1584,14 @@
       "name": "Wood_Darkwood_Decorative"
     },
     {
+      "x": 1,
+      "y": 2,
+      "z": 1,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
+    },
+    {
       "x": 12,
       "y": 2,
       "z": 1,
@@ -1584,6 +1604,14 @@
       "name": "Wood_Darkwood_Decorative"
     },
     {
+      "x": 1,
+      "y": 2,
+      "z": 2,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
+    },
+    {
       "x": 12,
       "y": 2,
       "z": 2,
@@ -1594,6 +1622,18 @@
       "y": 2,
       "z": 3,
       "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 12,
@@ -1617,7 +1657,7 @@
       "x": 2,
       "y": 2,
       "z": 4,
-      "name": "Rock_Marble_Brick_Smooth"
+      "name": "Rock_Marble_Brick_Pillar_Middle"
     },
     {
       "x": 11,
@@ -1642,13 +1682,7 @@
       "x": 1,
       "y": 2,
       "z": 5,
-      "name": "Rock_Marble_Brick_Smooth"
-    },
-    {
-      "x": 2,
-      "y": 2,
-      "z": 5,
-      "name": "Rock_Marble_Brick_Pillar_Middle"
+      "name": "Rock_Basalt_Brick"
     },
     {
       "x": 0,
@@ -1734,6 +1768,14 @@
       "y": 2,
       "z": 10,
       "name": "Wood_Darkwood_Decorative"
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 10,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 6,
@@ -1764,6 +1806,14 @@
       "name": "Wood_Darkwood_Decorative"
     },
     {
+      "x": 1,
+      "y": 2,
+      "z": 11,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
+    },
+    {
       "x": 4,
       "y": 2,
       "z": 11,
@@ -1966,6 +2016,14 @@
       "y": 3,
       "z": 1,
       "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 1,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 12,
@@ -1978,6 +2036,14 @@
       "y": 3,
       "z": 2,
       "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 2,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 12,
@@ -1990,6 +2056,18 @@
       "y": 3,
       "z": 3,
       "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Ornate"
     },
     {
       "x": 12,
@@ -2048,27 +2126,9 @@
       "name": "Rock_Marble_Brick_Ornate"
     },
     {
-      "x": 0,
-      "y": 3,
-      "z": 6,
-      "name": "Wood_Darkwood_Ornate"
-    },
-    {
-      "x": 1,
-      "y": 3,
-      "z": 6,
-      "name": "Rock_Marble_Brick_Smooth"
-    },
-    {
-      "x": 2,
-      "y": 3,
-      "z": 6,
-      "name": "Rock_Marble_Brick_Ornate"
-    },
-    {
       "x": 3,
       "y": 3,
-      "z": 6,
+      "z": 5,
       "name": "Aetherhaven_Museum_Keepsake_Mantel",
       "rotation": 1,
       "filler": 992
@@ -2076,6 +2136,31 @@
     {
       "x": 0,
       "y": 3,
+      "z": 6,
+      "name": "Wood_Darkwood_Ornate"
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "z": 6,
+      "name": "Rock_Marble_Brick_Ornate"
+    },
+    {
+      "x": 3,
+      "y": 3,
+      "z": 6,
+      "name": "Aetherhaven_Museum_Keepsake_Mantel",
+      "rotation": 1
+    },
+    {
+      "x": 0,
+      "y": 3,
       "z": 7,
       "name": "Wood_Darkwood_Ornate"
     },
@@ -2096,7 +2181,8 @@
       "y": 3,
       "z": 7,
       "name": "Aetherhaven_Museum_Keepsake_Mantel",
-      "rotation": 1
+      "rotation": 1,
+      "filler": 32
     },
     {
       "x": 0,
@@ -2161,6 +2247,14 @@
       "name": "Wood_Darkwood_Ornate"
     },
     {
+      "x": 1,
+      "y": 3,
+      "z": 10,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
+    },
+    {
       "x": 12,
       "y": 3,
       "z": 10,
@@ -2173,6 +2267,14 @@
       "name": "Wood_Darkwood_Ornate"
     },
     {
+      "x": 1,
+      "y": 3,
+      "z": 11,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
+    },
+    {
       "x": 4,
       "y": 3,
       "z": 11,
@@ -2375,6 +2477,14 @@
       "y": 4,
       "z": 1,
       "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 1,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 12,
@@ -2387,6 +2497,14 @@
       "y": 4,
       "z": 2,
       "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 2,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 12,
@@ -2399,6 +2517,18 @@
       "y": 4,
       "z": 3,
       "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
     },
     {
       "x": 12,
@@ -2447,6 +2577,14 @@
       "y": 4,
       "z": 5,
       "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "z": 5,
+      "name": "Aetherhaven_Museum_Keepsake_Mantel",
+      "rotation": 1,
+      "filler": 2016
     },
     {
       "x": 11,
@@ -2485,7 +2623,7 @@
       "z": 6,
       "name": "Aetherhaven_Museum_Keepsake_Mantel",
       "rotation": 1,
-      "filler": 2016
+      "filler": 1024
     },
     {
       "x": 11,
@@ -2525,7 +2663,7 @@
       "z": 7,
       "name": "Aetherhaven_Museum_Keepsake_Mantel",
       "rotation": 1,
-      "filler": 1024
+      "filler": 1056
     },
     {
       "x": 11,
@@ -2596,6 +2734,14 @@
       "name": "Rock_Marble_Brick"
     },
     {
+      "x": 1,
+      "y": 4,
+      "z": 10,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
+    },
+    {
       "x": 12,
       "y": 4,
       "z": 10,
@@ -2608,6 +2754,14 @@
       "name": "Rock_Marble_Brick"
     },
     {
+      "x": 1,
+      "y": 4,
+      "z": 11,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
+    },
+    {
       "x": 4,
       "y": 4,
       "z": 11,
@@ -2810,6 +2964,14 @@
       "y": 5,
       "z": 1,
       "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 1,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 12,
@@ -2822,6 +2984,14 @@
       "y": 5,
       "z": 2,
       "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 2,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
     },
     {
       "x": 12,
@@ -2834,6 +3004,18 @@
       "y": 5,
       "z": 3,
       "name": "Rock_Marble_Brick"
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Decorative"
     },
     {
       "x": 12,
@@ -3071,6 +3253,14 @@
       "name": "Rock_Marble_Brick"
     },
     {
+      "x": 1,
+      "y": 5,
+      "z": 10,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
+    },
+    {
       "x": 12,
       "y": 5,
       "z": 10,
@@ -3083,10 +3273,19 @@
       "name": "Rock_Marble_Brick"
     },
     {
+      "x": 1,
+      "y": 5,
+      "z": 11,
+      "name": "Furniture_Village_Bookcase",
+      "rotation": 1,
+      "support": 15
+    },
+    {
       "x": 4,
       "y": 5,
       "z": 11,
-      "name": "Rock_Marble_Brick_Pillar_Middle"
+      "name": "Rock_Marble_Brick_Pillar_Base",
+      "rotation": 8
     },
     {
       "x": 5,
@@ -3116,7 +3315,8 @@
       "x": 9,
       "y": 5,
       "z": 11,
-      "name": "Rock_Marble_Brick_Pillar_Middle"
+      "name": "Rock_Marble_Brick_Pillar_Base",
+      "rotation": 8
     },
     {
       "x": 12,
@@ -3290,7 +3490,7 @@
       "x": 1,
       "y": 6,
       "z": 1,
-      "name": "Wood_Darkwood_Stairs",
+      "name": "*Wood_Darkwood_Stairs_State_Definitions_Inverted_Corner_Right",
       "rotation": 10
     },
     {
@@ -3360,7 +3560,7 @@
       "x": 11,
       "y": 6,
       "z": 1,
-      "name": "Wood_Darkwood_Stairs",
+      "name": "*Wood_Darkwood_Stairs_State_Definitions_Inverted_Corner_Left",
       "rotation": 10
     },
     {
@@ -3419,8 +3619,13 @@
       "x": 1,
       "y": 6,
       "z": 3,
-      "name": "Wood_Darkwood_Stairs",
-      "rotation": 11
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 3,
+      "name": "Rock_Marble_Brick_Ornate"
     },
     {
       "x": 7,
@@ -3742,7 +3947,7 @@
       "x": 1,
       "y": 6,
       "z": 11,
-      "name": "Wood_Darkwood_Stairs",
+      "name": "*Wood_Darkwood_Stairs_State_Definitions_Inverted_Corner_Left",
       "rotation": 8
     },
     {
@@ -3782,7 +3987,7 @@
       "x": 11,
       "y": 6,
       "z": 11,
-      "name": "Wood_Darkwood_Stairs",
+      "name": "*Wood_Darkwood_Stairs_State_Definitions_Inverted_Corner_Right",
       "rotation": 8
     },
     {

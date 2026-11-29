@@ -23,9 +23,9 @@
       "cell": [
         7,
         1,
-        7
+        6
       ],
-      "kind": "prize_table",
+      "kind": "harvest_table",
       "facing": "east"
     },
     {

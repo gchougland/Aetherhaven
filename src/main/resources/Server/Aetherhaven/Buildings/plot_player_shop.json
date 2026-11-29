@@ -86,12 +86,13 @@
     }
   ],
   "managementBlockLocalPos": [
-    6,
-    3,
+    4,
+    2,
     -12
   ],
+  "stockChestLocalPos": [5, 2, -12],
   "shopSafeLocalPos": [
-    5,
+    6,
     2,
     -12
   ],

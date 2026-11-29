@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.hexvane.aetherhaven.museum.show.ShowHabitat;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -65,6 +66,19 @@ class MuseumGalleryLayoutTest {
             List.of(), PREFABS, 30, true, lines);
         assertTrue(made.checked());
         return made;
+    }
+
+    @Test
+    void reefFishHaveHomesInBothSeparateTanks() {
+        MuseumHabitat reef = shipped().plan().habitats().stream()
+            .filter(h -> h.key().equals("core_angler_reef/reef")).findFirst().orElseThrow();
+        assertEquals(2, reef.boxes().size());
+        for (int[] tank : reef.boxes()) {
+            long fish = reef.residents().stream().map(seat -> ShowHabitat.home(reef, seat))
+                .filter(p -> p.x >= tank[0] && p.x < tank[3] + 1 && p.y >= tank[1] && p.y < tank[4] + 1
+                    && p.z >= tank[2] && p.z < tank[5] + 1).count();
+            assertEquals(3, fish, "each reef tank houses three of the six donated species");
+        }
     }
 
     private static long key(int x, int y, int z) {
@@ -139,6 +153,10 @@ class MuseumGalleryLayoutTest {
 
     /** Thin things a visitor walks through or over: plants, rugs, rails, chains overhead are not, so only these few. */
     private static boolean passable(String name) {
+        // The aquarium corner post occupies 1/16 of a block at the outer corner, clear of the walking line.
+        if ("Aetherhaven_Museum_Tank_Glass_Post".equals(name)) {
+            return true;
+        }
         return name == null || name.startsWith("Plant_Grass") || name.startsWith("Plant_Moss_Rug") || name.startsWith("Plant_Moss_Short") || name.startsWith("Plant_Fern")
             || name.startsWith("Plant_Flower") || name.startsWith("Plant_Seaweed") || name.startsWith("Plant_Reeds") || name.startsWith("Plant_Vine") || name.startsWith("Rail");
     }
@@ -185,6 +203,69 @@ class MuseumGalleryLayoutTest {
             }
         }
         return seen;
+    }
+
+    @Test
+    void archStairsOpenTowardTheMiddleOfEachGalleryPassage() {
+        MuseumPlanGenerator.Spine spine = shipped().spine();
+        for (String prefab : List.of(spine.end(), spine.bay(), spine.hub(), spine.rotunda())) {
+            boolean entranceRoom = prefab.equals(spine.hub()) || prefab.equals(spine.rotunda());
+            List<MuseumPlanGenerator.PrefabCell> stairs = PREFABS.cells(prefab).stream()
+                .filter(cell -> cell.block().equals("Rock_Marble_Brick_Stairs"))
+                .filter(cell -> !prefab.equals(spine.bay()) || cell.y() >= 9) // Vault above the lantern shelves.
+                .filter(cell -> !entranceRoom || cell.z() < 24) // The entrance door has an upright pediment.
+                .toList();
+            assertFalse(stairs.isEmpty(), prefab);
+            for (var stair : stairs) {
+                boolean sideArch = entranceRoom && stair.z() > 1;
+                // With inverted stairs the full-depth half belongs against the jamb, the cutout toward the opening.
+                int expected;
+                if (sideArch) {
+                    expected = stair.z() < 12.5 ? 10 : 8;
+                } else {
+                    double centerX = entranceRoom ? 12.5 : 5.5;
+                    expected = stair.x() < centerX ? 11 : 9;
+                }
+                assertEquals(expected, stair.turn(), prefab + " " + stair);
+            }
+        }
+    }
+
+    @Test
+    void glassBacksEveryResidentBoardInTheGlasshouse() {
+        checkBoardBacking("Glasshouse", MuseumFixtureKinds.PEN_GLASS, false);
+    }
+
+    @Test
+    void aquariumBoardsSitFlushAgainstGlassOrMasonry() {
+        checkBoardBacking("Angler_Rivers", MuseumFixtureKinds.TANK_GLASS, true);
+        checkBoardBacking("Angler_Reef", MuseumFixtureKinds.TANK_GLASS, false);
+    }
+
+    private static void checkBoardBacking(String room, String glassType, boolean allowMasonry) {
+        var cells = PREFABS.cells("Museum/Room_" + room + ".prefab.json");
+        var byPosition = new HashMap<Long, MuseumPlanGenerator.PrefabCell>();
+        for (var cell : cells) {
+            byPosition.put(key(cell.x(), cell.y(), cell.z()), cell);
+        }
+        var boards = cells.stream().filter(c -> c.filler() == 0 && MuseumFixtureKinds.RESIDENT_BOARD.equals(c.block())).toList();
+        assertFalse(boards.isEmpty());
+        for (var board : boards) {
+            int[] front = MuseumPlanGenerator.frontOf(List.of("south", "east", "north", "west").get(board.turn()));
+            int touchingEdge = (board.turn() + 2) % 4;
+            for (int dy = 0; dy < 2; dy++) {
+                var glass = byPosition.get(key(board.x() - front[0], board.y() + dy, board.z() - front[1]));
+                assertNotNull(glass, room + " has no backing behind " + board);
+                if (allowMasonry && fullCube(glass.block()) && glass.block().startsWith("Rock_")) {
+                    continue;
+                }
+                boolean corner = glass.block().equals(glassType + "_Corner");
+                assertTrue(corner || glassType.equals(glass.block()), room + " has no pane behind " + board);
+                // A straight pane touches the north face at yaw zero. A corner also touches its east face.
+                assertTrue(glass.turn() == touchingEdge || (corner && (glass.turn() + 3) % 4 == touchingEdge),
+                    "The pane faces away from " + board);
+            }
+        }
     }
 
     @Test

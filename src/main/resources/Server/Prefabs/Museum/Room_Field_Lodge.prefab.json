@@ -1330,19 +1330,31 @@
       "name": "Rock_Stone_Cobble"
     },
     {
-      "x": 1,
-      "y": 1,
-      "z": 2,
-      "name": "Aetherhaven_Museum_Hide_Frame"
-    },
-    {
-      "x": 3,
+      "x": 4,
       "y": 1,
       "z": 2,
       "name": "Aetherhaven_Museum_Hide_Frame"
     },
     {
       "x": 5,
+      "y": 1,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Hide_Frame"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Hide_Frame"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Hide_Frame"
+    },
+    {
+      "x": 8,
       "y": 1,
       "z": 2,
       "name": "Aetherhaven_Museum_Hide_Frame"
@@ -1358,13 +1370,6 @@
       "y": 1,
       "z": 3,
       "name": "Rock_Stone_Cobble"
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "z": 3,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 1
     },
     {
       "x": 14,
@@ -1391,13 +1396,6 @@
       "name": "Rock_Stone_Brick"
     },
     {
-      "x": 8,
-      "y": 1,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 1
-    },
-    {
       "x": 14,
       "y": 1,
       "z": 4,
@@ -1420,31 +1418,6 @@
       "y": 1,
       "z": 5,
       "name": "Rock_Stone_Brick_Smooth_Half"
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Stone_Cobble_Mossy_Half"
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Stone"
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "z": 5,
-      "name": "Rock_Stone_Cobble_Mossy_Half"
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "z": 5,
-      "name": "Plant_Fern_Forest",
-      "support": 15
     },
     {
       "x": 0,
@@ -1466,24 +1439,6 @@
       "support": 15
     },
     {
-      "x": 4,
-      "y": 1,
-      "z": 6,
-      "name": "Rock_Stone"
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "z": 6,
-      "name": "Rock_Stone_Cobble_Mossy"
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "z": 6,
-      "name": "Rock_Stone"
-    },
-    {
       "x": 0,
       "y": 1,
       "z": 7,
@@ -1500,38 +1455,6 @@
       "y": 1,
       "z": 7,
       "name": "Rock_Stone_Brick_Smooth_Half"
-    },
-    {
-      "x": 3,
-      "y": 1,
-      "z": 7,
-      "name": "Plant_Fern_Forest",
-      "support": 15
-    },
-    {
-      "x": 4,
-      "y": 1,
-      "z": 7,
-      "name": "Rock_Stone_Cobble_Mossy_Half"
-    },
-    {
-      "x": 5,
-      "y": 1,
-      "z": 7,
-      "name": "Rock_Stone"
-    },
-    {
-      "x": 6,
-      "y": 1,
-      "z": 7,
-      "name": "Rock_Stone_Cobble_Mossy_Half"
-    },
-    {
-      "x": 7,
-      "y": 1,
-      "z": 7,
-      "name": "Plant_Fern_Forest",
-      "support": 15
     },
     {
       "x": 0,
@@ -1552,13 +1475,6 @@
       "name": "Rock_Stone_Brick"
     },
     {
-      "x": 8,
-      "y": 1,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 1
-    },
-    {
       "x": 14,
       "y": 1,
       "z": 8,
@@ -1571,13 +1487,6 @@
       "name": "Rock_Stone_Cobble"
     },
     {
-      "x": 7,
-      "y": 1,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 1
-    },
-    {
       "x": 14,
       "y": 1,
       "z": 9,
@@ -1590,14 +1499,7 @@
       "name": "Rock_Stone_Cobble"
     },
     {
-      "x": 1,
-      "y": 1,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 2
-    },
-    {
-      "x": 3,
+      "x": 4,
       "y": 1,
       "z": 10,
       "name": "Aetherhaven_Museum_Hide_Frame",
@@ -1605,6 +1507,27 @@
     },
     {
       "x": 5,
+      "y": 1,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Hide_Frame",
+      "rotation": 2
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Hide_Frame",
+      "rotation": 2
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Hide_Frame",
+      "rotation": 2
+    },
+    {
+      "x": 8,
       "y": 1,
       "z": 10,
       "name": "Aetherhaven_Museum_Hide_Frame",
@@ -1936,14 +1859,7 @@
       "support": 15
     },
     {
-      "x": 1,
-      "y": 2,
-      "z": 2,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "filler": 1024
-    },
-    {
-      "x": 3,
+      "x": 4,
       "y": 2,
       "z": 2,
       "name": "Aetherhaven_Museum_Hide_Frame",
@@ -1955,106 +1871,98 @@
       "z": 2,
       "name": "Aetherhaven_Museum_Hide_Frame",
       "filler": 1024
-    },
-    {
-      "x": 14,
-      "y": 2,
-      "z": 2,
-      "name": "Wood_Fir_Trunk",
-      "rotation": 4,
-      "support": 15
-    },
-    {
-      "x": 0,
-      "y": 2,
-      "z": 3,
-      "name": "Wood_Fir_Trunk",
-      "rotation": 4,
-      "support": 15
-    },
-    {
-      "x": 7,
-      "y": 2,
-      "z": 3,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 1,
-      "filler": 1024
-    },
-    {
-      "x": 14,
-      "y": 2,
-      "z": 3,
-      "name": "Wood_Fir_Trunk",
-      "rotation": 4,
-      "support": 15
-    },
-    {
-      "x": 0,
-      "y": 2,
-      "z": 4,
-      "name": "Wood_Fir_Trunk",
-      "rotation": 4,
-      "support": 15
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "z": 4,
-      "name": "Rock_Stone_Cobble"
-    },
-    {
-      "x": 2,
-      "y": 2,
-      "z": 4,
-      "name": "Rock_Stone_Brick"
-    },
-    {
-      "x": 8,
-      "y": 2,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 1,
-      "filler": 1024
-    },
-    {
-      "x": 13,
-      "y": 2,
-      "z": 4,
-      "name": "Aetherhaven_Museum_Banner_Furled",
-      "rotation": 3
-    },
-    {
-      "x": 14,
-      "y": 2,
-      "z": 4,
-      "name": "Rock_Marble_Brick_Smooth"
-    },
-    {
-      "x": 0,
-      "y": 2,
-      "z": 5,
-      "name": "Wood_Fir_Trunk",
-      "rotation": 4,
-      "support": 15
-    },
-    {
-      "x": 1,
-      "y": 2,
-      "z": 5,
-      "name": "Rock_Stone_Brick_Smooth"
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "z": 5,
-      "name": "Rock_Stone_Mossy"
     },
     {
       "x": 6,
       "y": 2,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Hide_Frame",
+      "filler": 1024
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Hide_Frame",
+      "filler": 1024
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Hide_Frame",
+      "filler": 1024
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 2,
+      "name": "Wood_Fir_Trunk",
+      "rotation": 4,
+      "support": 15
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 3,
+      "name": "Wood_Fir_Trunk",
+      "rotation": 4,
+      "support": 15
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 3,
+      "name": "Wood_Fir_Trunk",
+      "rotation": 4,
+      "support": 15
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "z": 4,
+      "name": "Wood_Fir_Trunk",
+      "rotation": 4,
+      "support": 15
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 4,
+      "name": "Rock_Stone_Cobble"
+    },
+    {
+      "x": 2,
+      "y": 2,
+      "z": 4,
+      "name": "Rock_Stone_Brick"
+    },
+    {
+      "x": 13,
+      "y": 2,
+      "z": 4,
+      "name": "Aetherhaven_Museum_Banner_Furled",
+      "rotation": 3
+    },
+    {
+      "x": 14,
+      "y": 2,
+      "z": 4,
+      "name": "Rock_Marble_Brick_Smooth"
+    },
+    {
+      "x": 0,
+      "y": 2,
       "z": 5,
-      "name": "Plant_Moss_Rug_Green",
+      "name": "Wood_Fir_Trunk",
+      "rotation": 4,
       "support": 15
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "z": 5,
+      "name": "Rock_Stone_Brick_Smooth"
     },
     {
       "x": 0,
@@ -2083,12 +1991,6 @@
       "y": 2,
       "z": 7,
       "name": "Rock_Stone_Brick_Smooth"
-    },
-    {
-      "x": 4,
-      "y": 2,
-      "z": 7,
-      "name": "Rock_Stone_Mossy"
     },
     {
       "x": 0,
@@ -2109,14 +2011,6 @@
       "y": 2,
       "z": 8,
       "name": "Rock_Stone_Brick"
-    },
-    {
-      "x": 8,
-      "y": 2,
-      "z": 8,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 1,
-      "filler": 1024
     },
     {
       "x": 13,
@@ -2140,14 +2034,6 @@
       "support": 15
     },
     {
-      "x": 7,
-      "y": 2,
-      "z": 9,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 1,
-      "filler": 1024
-    },
-    {
       "x": 14,
       "y": 2,
       "z": 9,
@@ -2164,28 +2050,44 @@
       "support": 15
     },
     {
-      "x": 1,
+      "x": 4,
       "y": 2,
       "z": 10,
       "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 2,
-      "filler": 1024
-    },
-    {
-      "x": 3,
-      "y": 2,
-      "z": 10,
-      "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 2,
-      "filler": 1024
+      "filler": 1024,
+      "rotation": 2
     },
     {
       "x": 5,
       "y": 2,
       "z": 10,
       "name": "Aetherhaven_Museum_Hide_Frame",
-      "rotation": 2,
-      "filler": 1024
+      "filler": 1024,
+      "rotation": 2
+    },
+    {
+      "x": 6,
+      "y": 2,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Hide_Frame",
+      "filler": 1024,
+      "rotation": 2
+    },
+    {
+      "x": 7,
+      "y": 2,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Hide_Frame",
+      "filler": 1024,
+      "rotation": 2
+    },
+    {
+      "x": 8,
+      "y": 2,
+      "z": 10,
+      "name": "Aetherhaven_Museum_Hide_Frame",
+      "filler": 1024,
+      "rotation": 2
     },
     {
       "x": 14,
@@ -2618,13 +2520,6 @@
       "name": "Wood_Darkwood_Ornate"
     },
     {
-      "x": 4,
-      "y": 3,
-      "z": 5,
-      "name": "Rubble_Stone_Mossy",
-      "support": 15
-    },
-    {
       "x": 0,
       "y": 3,
       "z": 6,
@@ -2679,13 +2574,6 @@
       "y": 3,
       "z": 7,
       "name": "Wood_Darkwood_Ornate"
-    },
-    {
-      "x": 4,
-      "y": 3,
-      "z": 7,
-      "name": "Rubble_Stone_Mossy_Medium",
-      "support": 15
     },
     {
       "x": 0,

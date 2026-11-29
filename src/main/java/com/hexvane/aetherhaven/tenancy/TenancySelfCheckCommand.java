@@ -76,21 +76,17 @@ public final class TenancySelfCheckCommand extends AbstractAsyncCommand {
             result.complete(null);
             return;
         }
-        if (!TenancyService.isRentable(plugin.getConstructionCatalog().get(TenancyConstants.CORNER_SHOP_ID))) {
-            say(ctx, PREFIX + "FAIL at setup: " + TenancyConstants.CORNER_SHOP_ID + " has no complete tenancy block.");
-            result.complete(null);
-            return;
-        }
         UUID landlord = UUID.fromString("00000000-0000-4000-8000-00000000a001");
         UUID pip = UUID.fromString("00000000-0000-4000-8000-00000000b002");
         UUID bo = UUID.fromString("00000000-0000-4000-8000-00000000c003");
         Vector3i at = new Vector3i(9000, 100, 9000);
         TownRecord town = new TownRecord(UUID.randomUUID(), landlord, world.getName(), at.x, at.y, at.z, 1, 2, 0);
         town.setDisplayName("Tenancy Check Fixture " + System.currentTimeMillis() % 100000);
-        PlotInstance plot = new PlotInstance(UUID.randomUUID(), TenancyConstants.CORNER_SHOP_ID, PlotInstanceState.COMPLETE,
+        PlotInstance plot = new PlotInstance(UUID.randomUUID(), "plot_player_shop", PlotInstanceState.COMPLETE,
             new PlotFootprintRecord(at.x + 1, at.y, at.z + 1, at.x + 9, at.y + 8, at.z + 11), at.x + 4, at.y, at.z + 1, 0);
         plot.setPrefabWorldPlacement(at.x + 4, at.y, at.z + 1, com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.None);
         town.getPlotInstances().add(plot);
+        town.getShops().getOrCreate(plot.getPlotId()).bindSign(new int[]{2, 3, 0}, true);
         tm.putTown(town);
         ShopSpotRecord spot = new ShopSpotRecord();
         spot.setSpotId(UUID.randomUUID());

@@ -1,5 +1,7 @@
 package com.hexvane.aetherhaven.plotcreator;
 
+import com.hexvane.aetherhaven.AetherhavenConstants;
+
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.production.ProductionWorkplaceKinds;
 import com.hexvane.aetherhaven.villager.TownVillagerBinding;
@@ -43,6 +45,9 @@ public final class PlotCreatorProductionRules {
             draft.getSelectedSpots().add(PlotCreatorSpotEntry.of(PlotCreatorSubstepType.PRODUCTION_STORAGE,1));
         }
         for(String block:CoreBuildingSpecialties.required(draft,AetherhavenPlugin.get())) {
+            if (AetherhavenConstants.SHOP_SAFE_BLOCK_TYPE_ID.equals(block)) {
+                draft.getSelectedSpots().removeIf(s -> s.type() == PlotCreatorSubstepType.SHOP_SAFE_BLOCK);
+            }
             draft.getSelectedSpots().removeIf(s->s.type()==PlotCreatorSubstepType.SPECIALTY_BLOCK&&block.equals(s.workResidentKind()));
             draft.getSelectedSpots().add(new PlotCreatorSpotEntry(PlotCreatorSubstepType.SPECIALTY_BLOCK,1,block));
         }

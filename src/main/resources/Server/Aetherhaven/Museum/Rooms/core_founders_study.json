@@ -23,7 +23,7 @@
       "cell": [
         3,
         3,
-        7
+        6
       ],
       "kind": "keepsake_mantel",
       "facing": "east"
@@ -85,9 +85,9 @@
       "seat": 0,
       "itemId": "Aetherhaven_Scarecrow",
       "cell": [
-        7,
+        6,
         0,
-        3
+        2
       ],
       "kind": "floor_roundel",
       "facing": "south"
@@ -97,7 +97,7 @@
       "seat": 0,
       "itemId": "Aetherhaven_Rootstone",
       "cell": [
-        10,
+        9,
         0,
         2
       ],

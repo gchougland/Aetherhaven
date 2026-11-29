@@ -24,6 +24,15 @@ public final class ShopLease {
     public static final String HOURS_EVENING = "evening";
 
     private String plotId;
+    private int[] placedSignLocal;
+    private boolean shopPlot;
+
+    public boolean hasPlacedSign() { return placedSignLocal != null && placedSignLocal.length == 3; }
+    public boolean commercial() { return !hasPlacedSign() || shopPlot; }
+    public int[] placedSignLocal() { return hasPlacedSign() ? placedSignLocal.clone() : null; }
+    void bindSign(int[] local, boolean shop) { placedSignLocal = local.clone(); shopPlot = shop; }
+    void detachSign() { placedSignLocal = null; setOffer(OFFER_PRIVATE); setPrice(0); }
+
     private String offer;
     private int price;
     private int periodDays;

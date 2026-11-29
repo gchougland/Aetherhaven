@@ -210,6 +210,10 @@ public final class ConstructionDefinition {
     @Nullable
     private int[] treasuryLocalPos;
 
+    @SerializedName("stockChestLocalPos")
+    @Nullable
+    private int[] stockChestLocalPos;
+
     /** Prefab-local position of the player shop safe block; optional. */
     @SerializedName("shopSafeLocalPos")
     @Nullable
@@ -638,6 +642,11 @@ public final class ConstructionDefinition {
     }
 
     /** @return prefab-local x,y,z of player shop safe block, or null */
+    @Nullable
+    public int[] getStockChestLocalPos() {
+        return stockChestLocalPos != null && stockChestLocalPos.length == 3 ? stockChestLocalPos : null;
+    }
+
     @Nullable
     public int[] getShopSafeLocalPos() {
         return shopSafeLocalPos != null && shopSafeLocalPos.length == 3 ? shopSafeLocalPos : null;

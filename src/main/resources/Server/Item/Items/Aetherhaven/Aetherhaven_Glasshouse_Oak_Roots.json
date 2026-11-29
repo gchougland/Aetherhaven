@@ -1,0 +1,9 @@
+{
+  "Parent": "Wood_Oak_Roots",
+  "TranslationProperties": {
+    "Name": "server.items.Wood_Oak_Roots.name"
+  },
+  "BlockType": {
+    "VariantRotation": "UpDown"
+  }
+}

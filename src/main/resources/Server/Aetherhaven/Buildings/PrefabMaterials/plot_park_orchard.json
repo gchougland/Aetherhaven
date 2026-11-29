@@ -4,7 +4,7 @@
   "materials": [
     {
       "itemId": "Ingredient_Fibre",
-      "count": 520
+      "count": 496
     },
     {
       "resourceTypeId": "Soils",
@@ -24,11 +24,11 @@
     },
     {
       "itemId": "Wood_Hardwood_Planks",
-      "count": 14
+      "count": 17
     },
     {
       "itemId": "Wood_Hardwood_Planks_Half",
-      "count": 9
+      "count": 3
     },
     {
       "itemId": "Deco_Lantern",
@@ -61,6 +61,10 @@
     {
       "itemId": "Furniture_Village_Table",
       "count": 1
+    },
+    {
+      "itemId": "Wood_Softwood_Roof",
+      "count": 6
     }
   ]
 }

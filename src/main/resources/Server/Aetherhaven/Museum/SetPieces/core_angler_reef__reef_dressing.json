@@ -7,7 +7,7 @@
   "when": { "habitatCount": { "reef": [2, 4, 6] } },
   "writes": [
     [[9, 0, 1, "Plant_Coral_Block_White"], [11, 0, 2, "Plant_Coral_Block_White"], [10, 0, 10, "Plant_Coral_Block_White"], [12, 0, 11, "Plant_Coral_Block_White"]],
-    [[10, 0, 1, "Plant_Coral_Block_Pink"], [12, 0, 3, "Plant_Coral_Block_Orange"], [9, 0, 11, "Plant_Coral_Block_Pink"], [11, 0, 9, "Plant_Coral_Block_Orange"]],
-    [[12, 0, 1, "Plant_Coral_Block_Red"], [9, 0, 3, "Plant_Coral_Block_Yellow"], [12, 0, 10, "Plant_Coral_Block_Purple"], [10, 0, 9, "Plant_Coral_Block_Red"]]
+    [[10, 0, 1, "Plant_Coral_Block_Pink"], [12, 0, 3, "Plant_Coral_Block_Orange"], [9, 0, 11, "Plant_Coral_Block_Pink"], [11, 0, 10, "Plant_Coral_Block_Orange"]],
+    [[12, 0, 1, "Plant_Coral_Block_Red"], [9, 0, 3, "Plant_Coral_Block_Yellow"], [12, 0, 10, "Plant_Coral_Block_Purple"], [10, 0, 10, "Plant_Coral_Block_Red"]]
   ]
 }

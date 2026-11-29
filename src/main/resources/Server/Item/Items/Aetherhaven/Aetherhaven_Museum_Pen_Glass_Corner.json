@@ -1,0 +1,12 @@
+{
+  "Parent": "Aetherhaven_Museum_Pen_Glass",
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Pen_Glass_Corner.name",
+    "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Museum_Pen_Glass_Corner.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Pen_Glass_Corner.png",
+  "BlockType": {
+    "CustomModel": "Blocks/Aetherhaven/Museum/Pen_Glass_Corner.blockymodel",
+    "HitboxType": "Aetherhaven_Museum_Pen_Glass_Corner"
+  }
+}

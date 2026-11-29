@@ -4,8 +4,23 @@
   "room": "core_angler_reef",
   "wing": "angler",
   "sticky": true,
-  "when": { "wingComplete": "angler" },
+  "when": {
+    "wingComplete": "angler"
+  },
   "writes": [
-    [[3, 6, 2, "Deco_Lantern"], [3, 6, 5, "Deco_Lantern"], [3, 6, 8, "Deco_Lantern"]]
+    [
+      [
+        3,
+        6,
+        6,
+        "Deco_Lantern_Ceiling"
+      ],
+      [
+        11,
+        6,
+        6,
+        "Deco_Lantern_Ceiling"
+      ]
+    ]
   ]
 }
