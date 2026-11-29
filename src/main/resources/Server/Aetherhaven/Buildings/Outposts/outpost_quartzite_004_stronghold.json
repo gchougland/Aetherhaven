@@ -163,9 +163,9 @@
       "capacity": 1
     },
     {
-      "localX": 7,
+      "localX": 9,
       "localY": 12,
-      "localZ": -10,
+      "localZ": -11,
       "blockTypeId": "Furniture_Tavern_Bed",
       "interactionKind": "SLEEP",
       "tags": [
@@ -175,9 +175,9 @@
       "capacity": 1
     },
     {
-      "localX": 7,
+      "localX": 9,
       "localY": 12,
-      "localZ": -8,
+      "localZ": -9,
       "blockTypeId": "Furniture_Tavern_Bed",
       "interactionKind": "SLEEP",
       "tags": [

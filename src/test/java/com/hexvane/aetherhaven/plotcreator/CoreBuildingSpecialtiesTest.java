@@ -89,7 +89,11 @@ class CoreBuildingSpecialtiesTest {
                 var at=e.getAsJsonObject().getAsJsonArray("localPos");
                 for(int up=0;up<=4;up++) {
                     String cell=at.get(0).getAsInt()+","+(at.get(1).getAsInt()+up)+","+at.get(2).getAsInt();
-                    assertNull(cells.get(cell),id+" writes into the standard's place at "+cell);
+                    if(up==0) {
+                        assertEquals("Rock_Quartzite_Cobble",cells.get(cell),id+" needs a flush courtyard floor at "+cell);
+                    } else {
+                        assertNull(cells.get(cell),id+" writes into the standard's place at "+cell);
+                    }
                 }
             }
         }

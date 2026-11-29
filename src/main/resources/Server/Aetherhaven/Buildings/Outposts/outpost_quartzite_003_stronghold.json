@@ -127,32 +127,8 @@
       "capacity": 1
     },
     {
-      "localX": 9,
+      "localX": 11,
       "localY": 7,
-      "localZ": -13,
-      "blockTypeId": "Furniture_Tavern_Bed",
-      "interactionKind": "SLEEP",
-      "tags": [
-        "SLEEP",
-        "ENERGY"
-      ],
-      "capacity": 1
-    },
-    {
-      "localX": 9,
-      "localY": 7,
-      "localZ": -11,
-      "blockTypeId": "Furniture_Tavern_Bed",
-      "interactionKind": "SLEEP",
-      "tags": [
-        "SLEEP",
-        "ENERGY"
-      ],
-      "capacity": 1
-    },
-    {
-      "localX": 9,
-      "localY": 12,
       "localZ": -14,
       "blockTypeId": "Furniture_Tavern_Bed",
       "interactionKind": "SLEEP",
@@ -163,9 +139,33 @@
       "capacity": 1
     },
     {
-      "localX": 9,
-      "localY": 12,
+      "localX": 11,
+      "localY": 7,
       "localZ": -12,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 11,
+      "localY": 12,
+      "localZ": -15,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 11,
+      "localY": 12,
+      "localZ": -13,
       "blockTypeId": "Furniture_Tavern_Bed",
       "interactionKind": "SLEEP",
       "tags": [

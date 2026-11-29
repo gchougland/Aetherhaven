@@ -45,7 +45,19 @@
     {
       "localX": -6,
       "localY": 2,
-      "localZ": -3,
+      "localZ": 1,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -6,
+      "localY": 2,
+      "localZ": -2,
       "blockTypeId": "Furniture_Tavern_Bed",
       "interactionKind": "SLEEP",
       "tags": [
@@ -57,19 +69,7 @@
     {
       "localX": -3,
       "localY": 2,
-      "localZ": -3,
-      "blockTypeId": "Furniture_Tavern_Bed",
-      "interactionKind": "SLEEP",
-      "tags": [
-        "SLEEP",
-        "ENERGY"
-      ],
-      "capacity": 1
-    },
-    {
-      "localX": -4,
-      "localY": 2,
-      "localZ": 0,
+      "localZ": -1,
       "blockTypeId": "Editor_Empty",
       "interactionKind": "NONE",
       "tags": [

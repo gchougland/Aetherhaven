@@ -5253,7 +5253,7 @@
       "x": 0,
       "y": 0,
       "z": 3,
-      "name": "Rock_Stone_Brick_Half"
+      "name": "Rock_Stone_Brick"
     },
     {
       "x": 1,
@@ -5764,18 +5764,15 @@
       "y": 1,
       "z": -3,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
-      "support": 15,
-      "filler": 991
+      "support": 15
     },
     {
       "x": -2,
       "y": 1,
       "z": -3,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 960
+      "filler": 1
     },
     {
       "x": -1,
@@ -5838,18 +5835,16 @@
       "y": 1,
       "z": -2,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 1023
+      "filler": 32
     },
     {
       "x": -2,
       "y": 1,
       "z": -2,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 992
+      "filler": 33
     },
     {
       "x": -1,
@@ -5910,17 +5905,16 @@
       "y": 1,
       "z": -1,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 31
+      "filler": 64
     },
     {
       "x": -2,
       "y": 1,
       "z": -1,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
-      "support": 15
+      "support": 15,
+      "filler": 65
     },
     {
       "x": -1,
@@ -6176,7 +6170,8 @@
       "x": -5,
       "y": 1,
       "z": 3,
-      "name": "Rock_Stone_Cobble_Wall"
+      "name": "Rock_Stone_Cobble_Wall",
+      "rotation": 1
     },
     {
       "x": -4,
@@ -6314,7 +6309,8 @@
       "x": -5,
       "y": 1,
       "z": 5,
-      "name": "Rock_Stone_Cobble_Wall"
+      "name": "Rock_Stone_Cobble_Wall",
+      "rotation": 1
     },
     {
       "x": -4,
@@ -6381,7 +6377,8 @@
       "x": -5,
       "y": 1,
       "z": 6,
-      "name": "Rock_Stone_Cobble_Wall"
+      "name": "Rock_Stone_Cobble_Wall",
+      "rotation": 1
     },
     {
       "x": -4,
@@ -6448,7 +6445,7 @@
       "x": -5,
       "y": 1,
       "z": 7,
-      "name": "Rock_Stone_Cobble_Wall"
+      "name": "Rock_Stone_Cobble"
     },
     {
       "x": -4,
@@ -6725,18 +6722,16 @@
       "y": 2,
       "z": -3,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 2015
+      "filler": 1024
     },
     {
       "x": -2,
       "y": 2,
       "z": -3,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 1984
+      "filler": 1025
     },
     {
       "x": -1,
@@ -6797,18 +6792,16 @@
       "y": 2,
       "z": -2,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 2047
+      "filler": 1056
     },
     {
       "x": -2,
       "y": 2,
       "z": -2,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 2016
+      "filler": 1057
     },
     {
       "x": -1,
@@ -6870,18 +6863,16 @@
       "y": 2,
       "z": -1,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 1055
+      "filler": 1088
     },
     {
       "x": -2,
       "y": 2,
       "z": -1,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 1024
+      "filler": 1089
     },
     {
       "x": -1,
@@ -8537,8 +8528,7 @@
       "x": -2,
       "y": 4,
       "z": -4,
-      "name": "Wood_Oak_Trunk",
-      "rotation": 4,
+      "name": "Rock_Stone_Cobble",
       "support": 15
     },
     {
@@ -8557,8 +8547,7 @@
       "x": 1,
       "y": 4,
       "z": -4,
-      "name": "Wood_Oak_Trunk",
-      "rotation": 4,
+      "name": "Rock_Stone_Cobble",
       "support": 15
     },
     {
@@ -8957,8 +8946,7 @@
       "x": -2,
       "y": 4,
       "z": 2,
-      "name": "Wood_Oak_Trunk",
-      "rotation": 4,
+      "name": "Rock_Stone_Cobble",
       "support": 15
     },
     {
@@ -8977,8 +8965,7 @@
       "x": 1,
       "y": 4,
       "z": 2,
-      "name": "Wood_Oak_Trunk",
-      "rotation": 4,
+      "name": "Rock_Stone_Cobble",
       "support": 15
     },
     {
@@ -9481,73 +9468,82 @@
       "x": -5,
       "y": 5,
       "z": -4,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -4,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble_Mossy"
     },
     {
       "x": -3,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -2,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 0,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 4,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble"
     },
     {
       "x": 5,
       "y": 5,
       "z": -4,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -5,
       "y": 5,
       "z": -3,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -9607,13 +9603,13 @@
       "x": 5,
       "y": 5,
       "z": -3,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 5,
       "z": -2,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -9673,13 +9669,13 @@
       "x": 5,
       "y": 5,
       "z": -2,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 5,
       "z": -1,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -9739,13 +9735,13 @@
       "x": 5,
       "y": 5,
       "z": -1,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 5,
       "z": 0,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -9805,13 +9801,13 @@
       "x": 5,
       "y": 5,
       "z": 0,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 5,
       "z": 1,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -9871,73 +9867,82 @@
       "x": 5,
       "y": 5,
       "z": 1,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 5,
       "z": 2,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -4,
       "y": 5,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble"
     },
     {
       "x": -3,
       "y": 5,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -2,
       "y": 5,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -1,
       "y": 5,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 0,
       "y": 5,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 5,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 5,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
       "y": 5,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 4,
       "y": 5,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble"
     },
     {
       "x": 5,
       "y": 5,
       "z": 2,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -5,
@@ -10482,73 +10487,82 @@
       "x": -5,
       "y": 6,
       "z": -3,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -4,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble_Mossy"
     },
     {
       "x": -3,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -2,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 0,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 4,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble_Mossy"
     },
     {
       "x": 5,
       "y": 6,
       "z": -3,
-      "name": "Rock_Stone_Cobble_Mossy"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -5,
       "y": 6,
       "z": -2,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -10608,13 +10622,13 @@
       "x": 5,
       "y": 6,
       "z": -2,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 6,
       "z": -1,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -10683,13 +10697,13 @@
       "x": 5,
       "y": 6,
       "z": -1,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 6,
       "z": 0,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -10749,73 +10763,82 @@
       "x": 5,
       "y": 6,
       "z": 0,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 6,
       "z": 1,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -4,
       "y": 6,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble"
     },
     {
       "x": -3,
       "y": 6,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -2,
       "y": 6,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -1,
       "y": 6,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 0,
       "y": 6,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 6,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 6,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
       "y": 6,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 4,
       "y": 6,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble"
     },
     {
       "x": 5,
       "y": 6,
       "z": 1,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -5,
@@ -11490,75 +11513,84 @@
     },
     {
       "x": -5,
+      "y": 7,
+      "z": -2,
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": -4,
       "y": 7,
       "z": -2,
       "name": "Rock_Stone_Cobble_Mossy"
     },
     {
-      "x": -4,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
       "x": -3,
       "y": 7,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -2,
       "y": 7,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
       "y": 7,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 0,
       "y": 7,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 7,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 7,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
       "y": 7,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": 4,
       "y": 7,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble"
     },
     {
       "x": 5,
       "y": 7,
       "z": -2,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -5,
       "y": 7,
       "z": -1,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -11618,73 +11650,82 @@
       "x": 5,
       "y": 7,
       "z": -1,
-      "name": "Rock_Stone_Cobble"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 7,
       "z": 0,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -4,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble"
     },
     {
       "x": -3,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -2,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -1,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 0,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": 4,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Stone_Cobble"
     },
     {
       "x": 5,
       "y": 7,
       "z": 0,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Slate_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -5,
@@ -12493,69 +12534,69 @@
       "x": -5,
       "y": 8,
       "z": -1,
-      "name": "Rock_Stone_Cobble"
+      "name": "Rock_Slate_Cobble"
     },
     {
       "x": -4,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
       "y": 8,
       "z": -1,
       "name": "Rock_Stone_Cobble"
     },
     {
+      "x": -3,
+      "y": 8,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 8,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 8,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 8,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 8,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 8,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "z": -1,
+      "name": "Rock_Stone_Cobble"
+    },
+    {
+      "x": 5,
+      "y": 8,
+      "z": -1,
+      "name": "Rock_Slate_Cobble"
+    },
+    {
       "x": -5,
       "y": 8,
       "z": 0,
@@ -13195,7 +13236,7 @@
       "x": 2,
       "y": 9,
       "z": -5,
-      "name": "Rock_Stone_Brick"
+      "name": "Rock_Slate_Brick_Half"
     },
     {
       "x": 3,

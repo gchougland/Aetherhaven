@@ -349,13 +349,18 @@ class OutpostUpgradeTest {
                     }
                 }
                 assertTrue(lost * 100 < standing * 3, id + " removes " + lost + " of " + standing + " standing blocks; a stage grows the fort");
-                // The standard's place stays unwritten.
+                // Pave both footings and keep headroom clear for the active standard.
                 for (var e : type.getAsJsonArray("sockets")) {
                     JsonArray at = e.getAsJsonObject().getAsJsonArray("localPos");
                     for (int up = 0; up <= 4; up++) {
                         String cell = (at.get(0).getAsInt() + cur.get("anchorX").getAsInt()) + "," + (at.get(1).getAsInt() + up + cur.get("anchorY").getAsInt())
                             + "," + (at.get(2).getAsInt() + cur.get("anchorZ").getAsInt());
-                        assertFalse(after.containsKey(cell), id + " writes into the standard's place at " + cell);
+                        if (up == 0) {
+                            assertNotNull(after.get(cell), id + " has a hole in the courtyard at " + cell);
+                            assertEquals("Rock_Quartzite_Cobble", after.get(cell).get("name").getAsString());
+                        } else {
+                            assertFalse(after.containsKey(cell), id + " writes into the standard's place at " + cell);
+                        }
                     }
                 }
                 // Beds: the stage's count, the definition's, and every bed declared; more than the stage before.

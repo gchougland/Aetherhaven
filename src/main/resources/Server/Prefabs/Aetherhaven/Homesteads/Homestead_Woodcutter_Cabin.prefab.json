@@ -6609,7 +6609,7 @@
       "x": -1,
       "y": 0,
       "z": 3,
-      "name": "Wood_Softwood_Planks_Half"
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 0,
@@ -7276,18 +7276,15 @@
       "y": 1,
       "z": -3,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
-      "support": 15,
-      "filler": 991
+      "support": 15
     },
     {
       "x": 2,
       "y": 1,
       "z": -3,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 960
+      "filler": 1
     },
     {
       "x": 3,
@@ -7381,18 +7378,16 @@
       "y": 1,
       "z": -2,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 1023
+      "filler": 32
     },
     {
       "x": 2,
       "y": 1,
       "z": -2,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 992
+      "filler": 33
     },
     {
       "x": 3,
@@ -7488,17 +7483,16 @@
       "y": 1,
       "z": -1,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 31
+      "filler": 64
     },
     {
       "x": 2,
       "y": 1,
       "z": -1,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
-      "support": 15
+      "support": 15,
+      "filler": 65
     },
     {
       "x": 3,
@@ -8551,18 +8545,16 @@
       "y": 2,
       "z": -3,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 2015
+      "filler": 1024
     },
     {
       "x": 2,
       "y": 2,
       "z": -3,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 1984
+      "filler": 1025
     },
     {
       "x": 3,
@@ -8652,18 +8644,16 @@
       "y": 2,
       "z": -2,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 2047
+      "filler": 1056
     },
     {
       "x": 2,
       "y": 2,
       "z": -2,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 2016
+      "filler": 1057
     },
     {
       "x": 3,
@@ -8755,18 +8745,16 @@
       "y": 2,
       "z": -1,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 1055
+      "filler": 1088
     },
     {
       "x": 2,
       "y": 2,
       "z": -1,
       "name": "Furniture_Village_Bed",
-      "rotation": 2,
       "support": 15,
-      "filler": 1024
+      "filler": 1089
     },
     {
       "x": 3,
@@ -10903,7 +10891,7 @@
       "y": 4,
       "z": -4,
       "name": "Wood_Oak_Trunk",
-      "rotation": 4,
+      "rotation": 5,
       "support": 15
     },
     {
@@ -10927,7 +10915,7 @@
       "y": 4,
       "z": -4,
       "name": "Wood_Oak_Trunk",
-      "rotation": 4,
+      "rotation": 5,
       "support": 15
     },
     {
@@ -11504,7 +11492,7 @@
       "y": 4,
       "z": 2,
       "name": "Wood_Oak_Trunk",
-      "rotation": 4,
+      "rotation": 5,
       "support": 15
     },
     {
@@ -11528,7 +11516,7 @@
       "y": 4,
       "z": 2,
       "name": "Wood_Oak_Trunk",
-      "rotation": 4,
+      "rotation": 5,
       "support": 15
     },
     {
@@ -12139,67 +12127,76 @@
       "x": -6,
       "y": 5,
       "z": -4,
-      "name": "Wood_Softwood_Planks"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": -5,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": -4,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": -3,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": -2,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 0,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
       "y": 5,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Planks"
     },
     {
       "x": 4,
       "y": 5,
       "z": -4,
-      "name": "Wood_Softwood_Planks"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 5,
@@ -12229,7 +12226,7 @@
       "x": -6,
       "y": 5,
       "z": -3,
-      "name": "Wood_Softwood_Planks"
+      "name": "Empty"
     },
     {
       "x": -5,
@@ -12320,7 +12317,7 @@
       "x": -6,
       "y": 5,
       "z": -2,
-      "name": "Wood_Hardwood_Planks"
+      "name": "Empty"
     },
     {
       "x": -5,
@@ -12411,7 +12408,7 @@
       "x": -6,
       "y": 5,
       "z": -1,
-      "name": "Wood_Softwood_Planks"
+      "name": "Empty"
     },
     {
       "x": -5,
@@ -12502,7 +12499,7 @@
       "x": -6,
       "y": 5,
       "z": 0,
-      "name": "Wood_Softwood_Planks"
+      "name": "Empty"
     },
     {
       "x": -5,
@@ -12593,7 +12590,7 @@
       "x": -6,
       "y": 5,
       "z": 1,
-      "name": "Wood_Softwood_Planks"
+      "name": "Empty"
     },
     {
       "x": -5,
@@ -12684,69 +12681,78 @@
       "x": -6,
       "y": 5,
       "z": 2,
-      "name": "Wood_Softwood_Planks"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
     },
     {
       "x": -5,
-      "y": 5,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 5,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 5,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 5,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 5,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 5,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 5,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 5,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 5,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
       "y": 5,
       "z": 2,
       "name": "Wood_Softwood_Planks"
     },
     {
+      "x": -4,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -3,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -2,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -1,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 0,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 1,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 2,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 5,
+      "z": 2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
       "x": 5,
       "y": 5,
       "z": 2,
@@ -13413,71 +13419,80 @@
     },
     {
       "x": -6,
+      "y": 6,
+      "z": -3,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": -5,
       "y": 6,
       "z": -3,
       "name": "Wood_Hardwood_Planks"
     },
     {
-      "x": -5,
-      "y": 6,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
       "x": -4,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": -3,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": -2,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 0,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 6,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
-      "y": 6,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
       "y": 6,
       "z": -3,
       "name": "Wood_Softwood_Planks"
     },
     {
+      "x": 4,
+      "y": 6,
+      "z": -3,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
       "x": 5,
       "y": 6,
       "z": -3,
@@ -13505,7 +13520,7 @@
       "x": -6,
       "y": 6,
       "z": -2,
-      "name": "Wood_Hardwood_Planks"
+      "name": "Empty"
     },
     {
       "x": -5,
@@ -13565,7 +13580,7 @@
       "x": 4,
       "y": 6,
       "z": -2,
-      "name": "Wood_Hardwood_Planks"
+      "name": "Empty"
     },
     {
       "x": 5,
@@ -13595,7 +13610,7 @@
       "x": -6,
       "y": 6,
       "z": -1,
-      "name": "Wood_Softwood_Planks"
+      "name": "Empty"
     },
     {
       "x": -5,
@@ -13664,7 +13679,7 @@
       "x": 4,
       "y": 6,
       "z": -1,
-      "name": "Wood_Hardwood_Planks"
+      "name": "Empty"
     },
     {
       "x": 5,
@@ -13694,7 +13709,7 @@
       "x": -6,
       "y": 6,
       "z": 0,
-      "name": "Wood_Softwood_Planks"
+      "name": "Empty"
     },
     {
       "x": -5,
@@ -13754,1190 +13769,1217 @@
       "x": 4,
       "y": 6,
       "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 0,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -5,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": -4,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -3,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -2,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -1,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 1,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 1,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": -5,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": -4,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": -3,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": -2,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": -1,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 2,
+      "name": "Wood_Darkwood_Roof"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 2,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 3,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 4,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 5,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 6,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 6,
+      "z": 7,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": -5,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": -4,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -5,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -4,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -3,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -2,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -1,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": -3,
+      "name": "Wood_Darkwood_Roof",
+      "rotation": 2
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": -3,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": -5,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": -4,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": -3,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": -2,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": -1,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 7,
+      "z": -2,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": 5,
+      "y": 7,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": -2,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -5,
+      "y": 7,
+      "z": -1,
+      "name": "Wood_Softwood_Planks"
+    },
+    {
+      "x": -4,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -3,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -2,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -1,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": -1,
       "name": "Wood_Hardwood_Planks"
     },
     {
+      "x": 4,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
       "x": 5,
-      "y": 6,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 6,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 7,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": 8,
+      "y": 7,
+      "z": -1,
+      "name": "Empty"
+    },
+    {
+      "x": -6,
+      "y": 7,
       "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 6,
-      "z": 1,
-      "name": "Wood_Softwood_Planks"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
     },
     {
       "x": -5,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 1,
-      "name": "Wood_Softwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 1,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": -5,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": -4,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": -3,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": -2,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": -1,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 2,
-      "name": "Wood_Darkwood_Roof"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 2,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 3,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 4,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 5,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 6,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 6,
-      "z": 7,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": -5,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -5,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": -4,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": -5,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": -4,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": -3,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": -2,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": -1,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": -3,
-      "name": "Wood_Darkwood_Roof",
-      "rotation": 2
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": -3,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 7,
-      "z": -2,
-      "name": "Wood_Softwood_Planks"
-    },
-    {
-      "x": -5,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -4,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": -2,
-      "name": "Wood_Softwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": -2,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
-      "y": 7,
-      "z": -1,
-      "name": "Wood_Softwood_Planks"
-    },
-    {
-      "x": -5,
-      "y": 7,
-      "z": -1,
-      "name": "Wood_Softwood_Planks"
-    },
-    {
-      "x": -4,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -3,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -2,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -1,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 0,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 1,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 2,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 3,
-      "y": 7,
-      "z": -1,
-      "name": "Wood_Hardwood_Planks"
-    },
-    {
-      "x": 4,
-      "y": 7,
-      "z": -1,
-      "name": "Wood_Softwood_Planks"
-    },
-    {
-      "x": 5,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 6,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 7,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 8,
-      "y": 7,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": -6,
       "y": 7,
       "z": 0,
       "name": "Wood_Hardwood_Planks"
     },
     {
-      "x": -5,
-      "y": 7,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
       "x": -4,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
     },
     {
       "x": -3,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
     },
     {
       "x": -2,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
     },
     {
       "x": -1,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 0,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 7,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
-      "y": 7,
-      "z": 0,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
       "y": 7,
       "z": 0,
       "name": "Wood_Softwood_Planks"
     },
     {
+      "x": 4,
+      "y": 7,
+      "z": 0,
+      "name": "Wood_Darkwood_Stairs",
+      "rotation": 8
+    },
+    {
       "x": 5,
       "y": 7,
       "z": 0,
@@ -15964,17 +16006,17 @@
     },
     {
       "x": -6,
+      "y": 8,
+      "z": -1,
+      "name": "Wood_Darkwood_Planks"
+    },
+    {
+      "x": -5,
       "y": 8,
       "z": -1,
       "name": "Wood_Softwood_Planks"
     },
     {
-      "x": -5,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
       "x": -4,
       "y": 8,
       "z": -1,
@@ -16018,15 +16060,15 @@
     },
     {
       "x": 3,
-      "y": 8,
-      "z": -1,
-      "name": "Empty"
-    },
-    {
-      "x": 4,
       "y": 8,
       "z": -1,
       "name": "Wood_Hardwood_Planks"
+    },
+    {
+      "x": 4,
+      "y": 8,
+      "z": -1,
+      "name": "Wood_Darkwood_Planks"
     },
     {
       "x": 5,

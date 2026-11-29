@@ -324,7 +324,7 @@ public final class OutpostRepairService {
     /**
      * Cells the repair never clears and never builds over: the standard's own cell (the socket cell the landmark
      * really saved, which can lie a few blocks from where its type puts it) with the four cells above it, and the
-     * type's nominal socket cells. The finishing pass skips them too.
+     * type's nominal socket cells only if the actual footing is unknown. The finishing pass skips them too.
      */
     @Nonnull
     static List<int[]> protectedCellList(@Nonnull World world, @Nonnull OutpostRecord outpost) {
@@ -344,8 +344,10 @@ public final class OutpostRepairService {
                     out.add(new int[] {saved.x(), saved.y() + up, saved.z()});
                 }
             }
-            for (int[] cell : OutpostClaimService.socketCells(landmark)) {
-                out.add(new int[] {cell[0], cell[1], cell[2]});
+            if (at == null && saved == null) {
+                for (int[] cell : OutpostClaimService.socketCells(landmark)) {
+                    out.add(new int[] {cell[0], cell[1], cell[2]});
+                }
             }
         }
         return out;

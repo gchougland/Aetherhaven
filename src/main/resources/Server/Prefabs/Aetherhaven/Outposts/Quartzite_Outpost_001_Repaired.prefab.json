@@ -25956,6 +25956,12 @@
       "name": "Rock_Quartzite_Cobble"
     },
     {
+      "x": 10,
+      "y": 6,
+      "z": 5,
+      "name": "Rock_Quartzite_Cobble"
+    },
+    {
       "x": 11,
       "y": 6,
       "z": 5,
@@ -26071,6 +26077,12 @@
     },
     {
       "x": 2,
+      "y": 6,
+      "z": 6,
+      "name": "Rock_Quartzite_Cobble"
+    },
+    {
+      "x": 3,
       "y": 6,
       "z": 6,
       "name": "Rock_Quartzite_Cobble"
@@ -29320,7 +29332,7 @@
       "x": 11,
       "y": 7,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -30109,7 +30121,7 @@
       "x": 11,
       "y": 7,
       "z": 2,
-      "name": "Rock_Quartzite_Brick_Stairs"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -30278,7 +30290,7 @@
       "x": 11,
       "y": 7,
       "z": 3,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -30452,7 +30464,7 @@
       "x": 11,
       "y": 7,
       "z": 4,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick_Stairs"
     },
     {
       "x": 12,
@@ -33980,7 +33992,7 @@
       "x": 11,
       "y": 8,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -34615,7 +34627,7 @@
       "x": 11,
       "y": 8,
       "z": 1,
-      "name": "Rock_Quartzite_Brick_Stairs"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -34767,7 +34779,7 @@
       "x": 11,
       "y": 8,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -34936,7 +34948,7 @@
       "x": 11,
       "y": 8,
       "z": 3,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick_Stairs"
     },
     {
       "x": 12,
@@ -38620,7 +38632,7 @@
       "x": 11,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -39082,7 +39094,7 @@
       "x": 11,
       "y": 9,
       "z": 0,
-      "name": "Rock_Quartzite_Brick_Stairs"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -39240,7 +39252,7 @@
       "x": 11,
       "y": 9,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -39394,7 +39406,7 @@
       "x": 11,
       "y": 9,
       "z": 2,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick_Stairs"
     },
     {
       "x": 12,
@@ -42399,8 +42411,7 @@
       "x": 1,
       "y": 10,
       "z": -8,
-      "name": "Wood_Torch_Wall",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -42436,8 +42447,7 @@
       "x": 7,
       "y": 10,
       "z": -8,
-      "name": "Wood_Torch_Wall",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 8,
@@ -43165,9 +43175,7 @@
       "x": -3,
       "y": 10,
       "z": -3,
-      "name": "Wood_Torch_Wall",
-      "rotation": 1,
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": -2,
@@ -43255,9 +43263,7 @@
       "x": 11,
       "y": 10,
       "z": -3,
-      "name": "Wood_Torch_Wall",
-      "rotation": 3,
-      "support": 15
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -43574,7 +43580,7 @@
       "x": 11,
       "y": 10,
       "z": -1,
-      "name": "Rock_Quartzite_Brick_Stairs"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -43729,7 +43735,7 @@
       "x": 11,
       "y": 10,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -43885,7 +43891,7 @@
       "x": 11,
       "y": 10,
       "z": 1,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick_Stairs"
     },
     {
       "x": 12,
@@ -44224,9 +44230,7 @@
       "x": 11,
       "y": 10,
       "z": 3,
-      "name": "Wood_Torch_Wall",
-      "rotation": 3,
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 12,
@@ -45012,9 +45016,7 @@
       "x": 1,
       "y": 10,
       "z": 8,
-      "name": "Wood_Torch_Wall",
-      "rotation": 2,
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 2,
@@ -45050,9 +45052,7 @@
       "x": 7,
       "y": 10,
       "z": 8,
-      "name": "Wood_Torch_Wall",
-      "rotation": 2,
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 8,
@@ -46980,8 +46980,7 @@
       "x": -2,
       "y": 11,
       "z": -8,
-      "name": "Wood_Torch_Wall",
-      "support": 15
+      "name": "Wood_Torch_Wall"
     },
     {
       "x": -1,
@@ -47017,8 +47016,7 @@
       "x": 4,
       "y": 11,
       "z": -8,
-      "name": "Wood_Torch_Wall",
-      "support": 15
+      "name": "Wood_Torch_Wall"
     },
     {
       "x": 5,
@@ -47048,14 +47046,13 @@
       "x": 9,
       "y": 11,
       "z": -8,
-      "name": "Wood_Torch_Wall",
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 10,
       "y": 11,
       "z": -8,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall"
     },
     {
       "x": 11,
@@ -47282,8 +47279,7 @@
       "y": 11,
       "z": -6,
       "name": "Wood_Torch_Wall",
-      "rotation": 1,
-      "support": 15
+      "rotation": 1
     },
     {
       "x": -2,
@@ -47368,8 +47364,7 @@
       "y": 11,
       "z": -6,
       "name": "Wood_Torch_Wall",
-      "rotation": 3,
-      "support": 15
+      "rotation": 3
     },
     {
       "x": 12,
@@ -47835,7 +47830,7 @@
       "x": 11,
       "y": 11,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -47996,7 +47991,7 @@
       "x": 11,
       "y": 11,
       "z": -2,
-      "name": "Rock_Quartzite_Brick_Stairs"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -48064,9 +48059,7 @@
       "x": -3,
       "y": 11,
       "z": -1,
-      "name": "Wood_Torch_Wall",
-      "rotation": 1,
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": -2,
@@ -48156,7 +48149,7 @@
       "x": 11,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -48310,7 +48303,7 @@
       "x": 11,
       "y": 11,
       "z": 0,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick_Stairs"
     },
     {
       "x": 12,
@@ -49227,8 +49220,7 @@
       "y": 11,
       "z": 6,
       "name": "Wood_Torch_Wall",
-      "rotation": 3,
-      "support": 15
+      "rotation": 3
     },
     {
       "x": 12,
@@ -49458,9 +49450,7 @@
       "x": -2,
       "y": 11,
       "z": 8,
-      "name": "Wood_Torch_Wall",
-      "rotation": 2,
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": -1,
@@ -49497,8 +49487,7 @@
       "y": 11,
       "z": 8,
       "name": "Wood_Torch_Wall",
-      "rotation": 2,
-      "support": 15
+      "rotation": 2
     },
     {
       "x": 5,
@@ -49528,15 +49517,14 @@
       "x": 9,
       "y": 11,
       "z": 8,
-      "name": "Wood_Torch_Wall",
-      "rotation": 2,
-      "support": 15
+      "name": "Empty"
     },
     {
       "x": 10,
       "y": 11,
       "z": 8,
-      "name": "Empty"
+      "name": "Wood_Torch_Wall",
+      "rotation": 2
     },
     {
       "x": 11,
@@ -52260,7 +52248,7 @@
       "x": 11,
       "y": 12,
       "z": -3,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -52411,7 +52399,7 @@
       "x": 11,
       "y": 12,
       "z": -2,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick"
     },
     {
       "x": 12,
@@ -52564,7 +52552,7 @@
       "x": 11,
       "y": 12,
       "z": -1,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Brick_Stairs"
     },
     {
       "x": 12,
@@ -53389,6 +53377,12 @@
       "name": "Rock_Quartzite_Brick"
     },
     {
+      "x": -4,
+      "y": 12,
+      "z": 5,
+      "name": "Rock_Quartzite_Cobble"
+    },
+    {
       "x": -3,
       "y": 12,
       "z": 5,
@@ -53530,7 +53524,7 @@
       "x": -4,
       "y": 12,
       "z": 6,
-      "name": "Empty"
+      "name": "Rock_Quartzite_Cobble"
     },
     {
       "x": -3,
@@ -57721,6 +57715,12 @@
       "name": "Empty"
     },
     {
+      "x": -4,
+      "y": 13,
+      "z": 5,
+      "name": "Rock_Stone_Brick_Smooth"
+    },
+    {
       "x": -3,
       "y": 13,
       "z": 5,
@@ -57857,6 +57857,12 @@
       "y": 13,
       "z": 6,
       "name": "Empty"
+    },
+    {
+      "x": -4,
+      "y": 13,
+      "z": 6,
+      "name": "Rock_Stone_Brick_Smooth"
     },
     {
       "x": -3,
@@ -70674,6 +70680,13 @@
       "name": "Empty"
     },
     {
+      "x": -2,
+      "y": 17,
+      "z": -6,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
       "x": -1,
       "y": 17,
       "z": -6,
@@ -70751,6 +70764,20 @@
       "rotation": 2
     },
     {
+      "x": 10,
+      "y": 17,
+      "z": -6,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -2,
+      "y": 17,
+      "z": -5,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 10
+    },
+    {
       "x": -1,
       "y": 17,
       "z": -5,
@@ -70833,6 +70860,13 @@
       "z": -5,
       "name": "Wood_Beech_Trunk_Full",
       "support": 15
+    },
+    {
+      "x": 10,
+      "y": 17,
+      "z": -5,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
@@ -71264,6 +71298,13 @@
       "support": 15
     },
     {
+      "x": -2,
+      "y": 17,
+      "z": 2,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 8
+    },
+    {
       "x": -1,
       "y": 17,
       "z": 2,
@@ -71348,6 +71389,19 @@
       "support": 15
     },
     {
+      "x": 10,
+      "y": 17,
+      "z": 2,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -2,
+      "y": 17,
+      "z": 3,
+      "name": "Rock_Stone_Cobble_Roof"
+    },
+    {
       "x": -1,
       "y": 17,
       "z": 3,
@@ -71409,6 +71463,12 @@
     },
     {
       "x": 9,
+      "y": 17,
+      "z": 3,
+      "name": "Rock_Stone_Cobble_Roof"
+    },
+    {
+      "x": 10,
       "y": 17,
       "z": 3,
       "name": "Rock_Stone_Cobble_Roof"
@@ -71678,6 +71738,13 @@
       "name": "Empty"
     },
     {
+      "x": -2,
+      "y": 18,
+      "z": -5,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
       "x": -1,
       "y": 18,
       "z": -5,
@@ -71753,6 +71820,20 @@
       "z": -5,
       "name": "Rock_Stone_Cobble_Roof",
       "rotation": 2
+    },
+    {
+      "x": 10,
+      "y": 18,
+      "z": -5,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -2,
+      "y": 18,
+      "z": -4,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
@@ -71764,61 +71845,77 @@
       "x": 0,
       "y": 18,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 18,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 18,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
       "y": 18,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 4,
       "y": 18,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 5,
       "y": 18,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 6,
       "y": 18,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 7,
       "y": 18,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 8,
       "y": 18,
       "z": -4,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 9,
       "y": 18,
       "z": -4,
       "name": "Wood_Village_Wall_Full"
+    },
+    {
+      "x": 10,
+      "y": 18,
+      "z": -4,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
@@ -72091,6 +72188,13 @@
       "name": "Wood_Village_Wall_Full"
     },
     {
+      "x": -2,
+      "y": 18,
+      "z": 1,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 8
+    },
+    {
       "x": -1,
       "y": 18,
       "z": 1,
@@ -72100,55 +72204,64 @@
       "x": 0,
       "y": 18,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 18,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 18,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
       "y": 18,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 4,
       "y": 18,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 5,
       "y": 18,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 6,
       "y": 18,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 7,
       "y": 18,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 8,
       "y": 18,
       "z": 1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 9,
@@ -72157,6 +72270,19 @@
       "name": "Wood_Village_Wall_Full"
     },
     {
+      "x": 10,
+      "y": 18,
+      "z": 1,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -2,
+      "y": 18,
+      "z": 2,
+      "name": "Rock_Stone_Cobble_Roof"
+    },
+    {
       "x": -1,
       "y": 18,
       "z": 2,
@@ -72223,6 +72349,12 @@
       "name": "Rock_Stone_Cobble_Roof"
     },
     {
+      "x": 10,
+      "y": 18,
+      "z": 2,
+      "name": "Rock_Stone_Cobble_Roof"
+    },
+    {
       "x": -1,
       "y": 19,
       "z": -5,
@@ -72289,6 +72421,13 @@
       "name": "Empty"
     },
     {
+      "x": -2,
+      "y": 19,
+      "z": -4,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
       "x": -1,
       "y": 19,
       "z": -4,
@@ -72364,6 +72503,20 @@
       "z": -4,
       "name": "Rock_Stone_Cobble_Roof",
       "rotation": 2
+    },
+    {
+      "x": 10,
+      "y": 19,
+      "z": -4,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -2,
+      "y": 19,
+      "z": -3,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
@@ -72375,61 +72528,77 @@
       "x": 0,
       "y": 19,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 19,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 19,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
       "y": 19,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 4,
       "y": 19,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 5,
       "y": 19,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 6,
       "y": 19,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 7,
       "y": 19,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 8,
       "y": 19,
       "z": -3,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 9,
       "y": 19,
       "z": -3,
       "name": "Wood_Village_Wall_Full"
+    },
+    {
+      "x": 10,
+      "y": 19,
+      "z": -3,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
@@ -72570,6 +72739,13 @@
       "name": "Rock_Quartzite_Brick"
     },
     {
+      "x": -2,
+      "y": 19,
+      "z": 0,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 8
+    },
+    {
       "x": -1,
       "y": 19,
       "z": 0,
@@ -72579,55 +72755,64 @@
       "x": 0,
       "y": 19,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 19,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 19,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
       "y": 19,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 4,
       "y": 19,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 5,
       "y": 19,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 6,
       "y": 19,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 7,
       "y": 19,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 8,
       "y": 19,
       "z": 0,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 9,
@@ -72636,6 +72821,19 @@
       "name": "Wood_Village_Wall_Full"
     },
     {
+      "x": 10,
+      "y": 19,
+      "z": 0,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 8
+    },
+    {
+      "x": -2,
+      "y": 19,
+      "z": 1,
+      "name": "Rock_Stone_Cobble_Roof"
+    },
+    {
       "x": -1,
       "y": 19,
       "z": 1,
@@ -72702,6 +72900,12 @@
       "name": "Rock_Stone_Cobble_Roof"
     },
     {
+      "x": 10,
+      "y": 19,
+      "z": 1,
+      "name": "Rock_Stone_Cobble_Roof"
+    },
+    {
       "x": -1,
       "y": 19,
       "z": 2,
@@ -72900,6 +73104,13 @@
       "name": "Empty"
     },
     {
+      "x": -2,
+      "y": 20,
+      "z": -3,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
       "x": -1,
       "y": 20,
       "z": -3,
@@ -72975,6 +73186,20 @@
       "z": -3,
       "name": "Rock_Stone_Cobble_Roof",
       "rotation": 2
+    },
+    {
+      "x": 10,
+      "y": 20,
+      "z": -3,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -2,
+      "y": 20,
+      "z": -2,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
@@ -72986,61 +73211,84 @@
       "x": 0,
       "y": 20,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 20,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 20,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
       "y": 20,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 4,
       "y": 20,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 5,
       "y": 20,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 6,
       "y": 20,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 7,
       "y": 20,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 8,
       "y": 20,
       "z": -2,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 10
     },
     {
       "x": 9,
       "y": 20,
       "z": -2,
       "name": "Wood_Village_Wall_Full"
+    },
+    {
+      "x": 10,
+      "y": 20,
+      "z": -2,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 10
+    },
+    {
+      "x": -2,
+      "y": 20,
+      "z": -1,
+      "name": "Rock_Stone_Cobble_Stairs",
+      "rotation": 8
     },
     {
       "x": -1,
@@ -73052,55 +73300,64 @@
       "x": 0,
       "y": 20,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 20,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 20,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
       "y": 20,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 4,
       "y": 20,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 5,
       "y": 20,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 6,
       "y": 20,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 7,
       "y": 20,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 8,
       "y": 20,
       "z": -1,
-      "name": "Empty"
+      "name": "Wood_Softwood_Stairs",
+      "rotation": 8
     },
     {
       "x": 9,
@@ -73115,6 +73372,12 @@
       "name": "Rock_Quartzite_Brick"
     },
     {
+      "x": -2,
+      "y": 20,
+      "z": 0,
+      "name": "Rock_Stone_Cobble_Roof"
+    },
+    {
       "x": -1,
       "y": 20,
       "z": 0,
@@ -73181,6 +73444,12 @@
       "name": "Rock_Stone_Cobble_Roof"
     },
     {
+      "x": 10,
+      "y": 20,
+      "z": 0,
+      "name": "Rock_Stone_Cobble_Roof"
+    },
+    {
       "x": -1,
       "y": 20,
       "z": 1,
@@ -73511,6 +73780,13 @@
       "name": "Empty"
     },
     {
+      "x": -2,
+      "y": 21,
+      "z": -2,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
       "x": -1,
       "y": 21,
       "z": -2,
@@ -73586,6 +73862,19 @@
       "z": -2,
       "name": "Rock_Stone_Cobble_Roof",
       "rotation": 2
+    },
+    {
+      "x": 10,
+      "y": 21,
+      "z": -2,
+      "name": "Rock_Stone_Cobble_Roof",
+      "rotation": 2
+    },
+    {
+      "x": -2,
+      "y": 21,
+      "z": -1,
+      "name": "Rock_Stone_Cobble_Roof"
     },
     {
       "x": -1,
@@ -75259,7 +75548,7 @@
       "x": 10,
       "y": 24,
       "z": -1,
-      "name": "Rock_Quartzite_Brick_Half"
+      "name": "Rock_Stone_Brick_Smooth_Half"
     },
     {
       "x": -1,
