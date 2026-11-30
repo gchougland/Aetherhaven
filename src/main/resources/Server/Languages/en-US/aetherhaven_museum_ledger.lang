@@ -30,3 +30,4 @@ wanted.line={item}. {hint} Place it this week for a bounty, and the Curator's th
 arrivals=NEW ARRIVALS
 storage={count} pieces wait in storage until their room returns.
 go=Go to room
+collection=The collection

@@ -1,0 +1,6 @@
+$M = "MuseumLedgerTheme_Diamond.ui";
+Group { Anchor: (Width: 50, Height: 48);
+ Group #Arrival { Anchor: (Width: 46, Height: 46, Left: 0); Background: $M.@Slot;
+  ItemIcon #ArrivalIcon { Anchor: (Left: 9, Top: 9, Width: 28, Height: 28); }
+ }
+}

@@ -1,0 +1,19 @@
+$C = "../Common.ui";
+$M = "MuseumLedgerTheme_Diamond.ui";
+Group { Anchor: (Height: 66);
+ Button #WingCard { Anchor: (Height: 60); TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: $M.@CardStyle;
+  Group #WingChosen { OutlineSize: 1; OutlineColor: #d6b46a; Background: $M.@CardChosen; Visible: false; HitTestVisible: false;
+   Group { Anchor: (Left: 0, Width: 4); Background: #d6b46a; }
+  }
+  Group { Anchor: (Left: 8, Top: 4, Width: 52, Height: 52); Background: $M.@Slot; HitTestVisible: false;
+   ItemIcon #WingIcon { Anchor: (Left: 10, Top: 10, Width: 32, Height: 32); }
+  }
+  Label #WingName { Anchor: (Left: 70, Top: 8, Right: 96, Height: 20); Style: (...$M.@InkLabel, FontSize: 14, RenderBold: true); HitTestVisible: false; }
+  Label #WingDone { Text: "COMPLETE"; Anchor: (Right: 10, Top: 9, Width: 84, Height: 16); Visible: false; Style: (...$M.@SmallHead, FontSize: 11, HorizontalAlignment: End); HitTestVisible: false; }
+  Label #WingCount { Anchor: (Right: 10, Top: 31, Width: 70, Height: 18); Style: (...$M.@InkLabel, FontSize: 13, RenderBold: true, HorizontalAlignment: End, TextColor: #b7b6b1); HitTestVisible: false; }
+  Group { Anchor: (Left: 70, Right: 86, Top: 34, Height: 5); Background: $M.@Track; OutlineSize: 1; OutlineColor: #343434; Padding: (Full: 0); HitTestVisible: false;
+   ProgressBar #WingSelectedBar { Bar: $M.@Fill; Value: 0.0; Visible: false; }
+   ProgressBar #WingBar { Bar: (Color: #808080); Value: 0.0; }
+  }
+ }
+}

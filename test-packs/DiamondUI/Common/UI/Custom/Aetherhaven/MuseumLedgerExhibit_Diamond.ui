@@ -1,0 +1,12 @@
+$M = "MuseumLedgerTheme_Diamond.ui";
+Group { Anchor: (Width: 326, Height: 82);
+ Group #Card { Anchor: (Width: 318, Height: 76, Left: 0); Background: $M.@Card;
+  Group { Anchor: (Left: 6, Top: 9, Width: 58, Height: 58); Background: $M.@Slot;
+   ItemIcon #ExIcon { Anchor: (Left: 11, Top: 11, Width: 36, Height: 36); }
+   Group #ExDim { Anchor: (Left: 7, Top: 7, Width: 44, Height: 44); Background: #090909(0.62); Visible: false; }
+  }
+  Label #ExName { Anchor: (Left: 74, Top: 6, Right: 8, Height: 20); Style: (...$M.@InkLabel, FontSize: 14, RenderBold: true); }
+  Label #ExHint { Anchor: (Left: 74, Top: 27, Right: 8, Height: 46); Style: (...$M.@InkLabel, FontSize: 12, Wrap: true, TextColor: #acaba7); }
+  Label #ExGiven { Anchor: (Left: 74, Top: 27, Right: 8, Height: 46); Visible: false; Style: (...$M.@InkLabel, FontSize: 12, Wrap: true, TextColor: #b7b6b1); }
+ }
+}

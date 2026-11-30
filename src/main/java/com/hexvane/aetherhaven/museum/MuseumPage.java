@@ -41,6 +41,12 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
     private static final int COLUMNS = 2, MAX_STEPS = 4, MAX_ARRIVALS = 5;
     static final String L = "aetherhaven_museum_ledger.";
     private final UUID townId;
+    private final boolean diamond;
+
+    private String ledgerDocument(String part) {
+        return "Aetherhaven/MuseumLedger" + part + (diamond ? "_Diamond.ui" : ".ui");
+    }
+
     private final boolean requireBuilding;
     /** True when opened from the ledger inside the town's galleries, which guests may read. */
     private final boolean guestsMayRead;
@@ -55,6 +61,8 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
     public MuseumPage(PlayerRef player, UUID townId, boolean requireBuilding, boolean guestsMayRead) {
         super(player, CustomPageLifetime.CanDismiss, Data.CODEC);
         this.townId = townId;
+        var styles = com.hexvane.aetherhaven.ui.PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(player);
         this.requireBuilding = requireBuilding;
         this.guestsMayRead = guestsMayRead;
     }
@@ -114,12 +122,16 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
     private boolean fill(Ref<EntityStore> ref, UICommandBuilder b, UIEventBuilder e, Store<EntityStore> store) {
         var c = current(ref, store);
         if (c == null) { close(); return false; }
-        if (!appended) { b.append("Aetherhaven/MuseumLedger.ui"); appended = true; }
+        if (!appended) { b.append(ledgerDocument("")); appended = true; }
         var catalog = MuseumCatalog.current();
         var wings = catalog.wings();
         var museum = c.town().peekMuseum();
         if (selected == null || catalog.wing(selected) == null) selected = wings.isEmpty() ? null : wings.getFirst().id();
 
+        if (diamond) {
+            b.set("#LedgerMuseumName.TextSpans", Message.translation("aetherhaven_museum_ui.hud.museumName").param("town", c.town().getDisplayName()));
+            b.set("#LedgerCollection.TextSpans", Message.translation(L + "collection"));
+        }
         int total = MuseumPolicy.donatedTotal(museum, wings);
         b.set("#LedgerSummary.TextSpans", Message.translation(L + "summary")
             .param("donated", Integer.toString(total)).param("total", Integer.toString(catalog.totalExhibits())));
@@ -140,7 +152,7 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
         b.clear("#Wings");
         for (int index = 0; index < wings.size(); index++) {
             var wing = wings.get(index);
-            b.append("#Wings", "Aetherhaven/MuseumLedgerWing.ui");
+            b.append("#Wings", ledgerDocument("Wing"));
             String card = "#Wings[" + index + "] #WingCard";
             int donated = MuseumPolicy.donatedCount(museum, wing);
             b.set(card + " #WingIcon.ItemId", icon(wing));
@@ -149,6 +161,11 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
             b.set(card + " #WingBar.Value", MuseumPolicy.progress(museum, wing));
             b.set(card + " #WingDone.Visible", donated >= wing.exhibits().size());
             b.set(card + " #WingDone.TextSpans", Message.translation(L + "complete"));
+            if (diamond) {
+                b.set(card + " #WingBar.Visible", !wing.id().equals(selected));
+                b.set(card + " #WingSelectedBar.Visible", wing.id().equals(selected));
+                b.set(card + " #WingSelectedBar.Value", MuseumPolicy.progress(museum, wing));
+            }
             b.set(card + " #WingChosen.Visible", wing.id().equals(selected));
             b.set(card + ".TooltipTextSpans", wing.descriptionLangKey().isEmpty() ? name(wing) : Message.translation(wing.descriptionLangKey()));
             e.addEventBinding(CustomUIEventBindingType.Activating, card, EventData.of("Action", "Wing").append("Key", wing.id()), false);
@@ -190,7 +207,7 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
             var exhibit = wing.exhibits().get(index);
             if (index % COLUMNS == 0) b.append("#Exhibits", "Aetherhaven/MuseumLedgerRow.ui");
             String row = "#Exhibits[" + index / COLUMNS + "]";
-            b.append(row, "Aetherhaven/MuseumLedgerExhibit.ui");
+            b.append(row, ledgerDocument("Exhibit"));
             String card = row + "[" + index % COLUMNS + "] #Card";
             var donation = museum == null ? null : museum.donation(wing.id(), exhibit.itemId());
             b.set(card + " #ExIcon.ItemId", exhibit.itemId());
@@ -219,7 +236,7 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
         for (int index = 0; index < shown; index++) {
             var reward = wing.rewards().get(index);
             var stepState = states.get(index);
-            b.append("#Rewards", "Aetherhaven/MuseumLedgerStep.ui");
+            b.append("#Rewards", ledgerDocument("Step"));
             String step = "#Rewards[" + index + "] #Step";
             String count = Integer.toString(needed.get(index));
             b.set(step + " #StepAt.TextSpans", Message.translation(L + "step.at").param("count", count));
@@ -237,6 +254,7 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
             b.set(step + " #StepItem.ItemId", first == null ? GoldCoinPayment.coinItemId() : first.itemId());
             b.set(step + " #StepItemCount.Text", first == null ? "" : Integer.toString(first.count()));
             boolean collectHere = stepState == MuseumLedgerRules.StepState.READY && c.member() && c.inTownWorld();
+            if (diamond) b.set(step + " #StepReady.Visible", collectHere);
             String tip = stepState == MuseumLedgerRules.StepState.READY && !collectHere ? "tooltip.readyInTown"
                 : "tooltip." + stepState.name().toLowerCase(java.util.Locale.ROOT);
             b.set(step + ".TooltipTextSpans", Message.translation(L + tip).param("count", count));
@@ -273,7 +291,7 @@ public final class MuseumPage extends AetherhavenInteractiveCustomUIPage<MuseumP
         if (!newest.isEmpty()) {
             b.set("#ArrivalsHead.TextSpans", Message.translation(L + "arrivals"));
             for (int index = 0; index < newest.size(); index++) {
-                b.append("#Arrivals", "Aetherhaven/MuseumLedgerArrival.ui");
+                b.append("#Arrivals", ledgerDocument("Arrival"));
                 b.set("#Arrivals[" + index + "] #ArrivalIcon.ItemId", newest.get(index));
             }
         }
