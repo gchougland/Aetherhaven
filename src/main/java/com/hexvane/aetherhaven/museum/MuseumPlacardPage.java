@@ -37,9 +37,12 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
     static final String U = "aetherhaven_museum_ui.";
     /** This wave's own new lines (m2-fix-letters). */
     static final String L = "aetherhaven_museum_letters.";
-    static final String DOC = "Aetherhaven/MuseumPlacard.ui";
-    static final String SEAT_DOC = "Aetherhaven/MuseumPlacardSeat.ui";
-    static final String RESIDENT_DOC = "Aetherhaven/MuseumPlacardResident.ui";
+    private final boolean diamond;
+
+    private String document(String part) {
+        return "Aetherhaven/MuseumPlacard" + part + (diamond ? "_Diamond.ui" : ".ui");
+    }
+
 
     private final UUID townId;
     private final String roomId;
@@ -54,6 +57,8 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
 
     private MuseumPlacardPage(@Nonnull PlayerRef player, @Nonnull UUID townId, @Nonnull String roomId, @Nullable String mountId, @Nullable String habitatId) {
         super(player, CustomPageLifetime.CanDismiss, Data.CODEC);
+        var styles = com.hexvane.aetherhaven.ui.PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(player);
         this.townId = townId;
         this.roomId = roomId;
         this.mountId = mountId;
@@ -102,7 +107,7 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
 
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store) {
-        b.append(DOC);
+        b.append(document(""));
         if (!fill(b, e)) {
             close();
         }
@@ -169,7 +174,7 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
             String itemId = seat.itemId();
             TownMuseum.Donation donation = museum == null ? null : museum.donation(seat.wingId(), itemId);
             String row = "#PlacardSeats[" + index + "]";
-            b.append("#PlacardSeats", SEAT_DOC);
+            b.append("#PlacardSeats", document("Seat"));
             b.set(row + " #SeatIcon.ItemId", itemId);
             b.set(row + " #SeatShade.Visible", donation == null);
             b.set(row + " #SeatName.Visible", donation != null);
@@ -251,7 +256,7 @@ public final class MuseumPlacardPage extends AetherhavenInteractiveCustomUIPage<
             String itemId = seat.itemId();
             TownMuseum.Donation donation = museum == null ? null : museum.donation(seat.wingId(), itemId);
             String card = "#PlacardCards[" + index + "]";
-            b.append("#PlacardCards", RESIDENT_DOC);
+            b.append("#PlacardCards", document("Resident"));
             b.set(card + " #ResIcon.ItemId", itemId);
             b.set(card + " #ResShade.Visible", donation == null);
             if (donation != null) {

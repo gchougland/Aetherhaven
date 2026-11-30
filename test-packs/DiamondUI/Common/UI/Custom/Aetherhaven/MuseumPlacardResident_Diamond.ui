@@ -1,0 +1,14 @@
+$M = "MuseumLedgerTheme_Diamond.ui";
+Group { Anchor: (Width: 200, Height: 252);
+ Group #Resident { Anchor: (Left: 3, Right: 3, Bottom: 6); Background: $M.@Card; OutlineSize: 1; OutlineColor: #363636;
+  Group #ResSlot { Anchor: (Top: 12, Width: 108, Height: 108); Background: $M.@Slot;
+   ItemIcon #ResIcon { Anchor: (Left: 4, Top: 4, Width: 100, Height: 100); }
+   Group #ResShade { Anchor: (Left: 0, Top: 0, Right: 0, Bottom: 0); Background: #090909(0.55); Visible: false; }
+  }
+  Label #ResName { Anchor: (Left: 6, Right: 6, Top: 124, Height: 36); Style: (...$M.@InkLabel, FontName: "Secondary", FontSize: 19, RenderBold: true, Wrap: true, HorizontalAlignment: Center); }
+  Label #ResNote { Anchor: (Left: 6, Right: 6, Top: 161, Height: 46); Style: (...$M.@InkLabel, FontSize: 13, Wrap: true, HorizontalAlignment: Center, TextColor: #b7b6b1); }
+  Button #ResTake { Anchor: (Left: 30, Right: 30, Top: 209, Height: 31); Style: $M.@CardStyle; OutlineSize: 1; OutlineColor: #685f4c; Visible: false;
+   Label #ResTakeText { Text: "Take back"; Style: (...$M.@ButtonLabel, FontSize: 14, TextColor: #f3e5c5); HitTestVisible: false; }
+  }
+ }
+}
