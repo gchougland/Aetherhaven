@@ -41,4 +41,9 @@ Group #OutpostMaterialEntry {
     Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, HorizontalAlignment: End, TextColor: #c98a84);
     Text: "";
   }
+  $C.@SecondaryTextButton #SubmitMaterial {
+    Anchor: (Width: 90, Height: 32, Left: 8, Top: 5);
+    Visible: false;
+    Text: "";
+  }
 }
