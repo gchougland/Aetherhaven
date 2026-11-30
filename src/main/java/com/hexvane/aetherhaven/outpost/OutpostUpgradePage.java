@@ -7,6 +7,7 @@ import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hexvane.aetherhaven.ui.PlayerUiStyle;
 import com.hexvane.aetherhaven.ui.UiMaterialIcons;
 import com.hexvane.aetherhaven.ui.UiMaterialLabels;
 import com.hypixel.hytale.codec.Codec;
@@ -45,12 +46,15 @@ public final class OutpostUpgradePage extends AetherhavenInteractiveCustomUIPage
     private final UUID townId;
     @Nonnull
     private final String outpostId;
+    private final boolean diamond;
     private boolean templateAppended;
     @Nullable
     private Message notice;
 
     public OutpostUpgradePage(@Nonnull PlayerRef playerRef, @Nonnull UUID townId, @Nonnull String outpostId) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction, PageData.CODEC);
+        var styles = PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(playerRef);
         this.townId = townId;
         this.outpostId = outpostId;
     }
@@ -111,7 +115,7 @@ public final class OutpostUpgradePage extends AetherhavenInteractiveCustomUIPage
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder c, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store) {
         if (!templateAppended) {
-            c.append("Aetherhaven/OutpostUpgradePage.ui");
+            c.append(diamond ? "Aetherhaven/OutpostUpgradePage_Diamond.ui" : "Aetherhaven/OutpostUpgradePage.ui");
             templateAppended = true;
         }
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
@@ -166,7 +170,7 @@ public final class OutpostUpgradePage extends AetherhavenInteractiveCustomUIPage
         c.clear(BILL_ROWS);
         for (int i = 0; i < lines.size(); i++) {
             MaterialRequirement line = lines.get(i);
-            c.append(BILL_ROWS, "Aetherhaven/OutpostMaterialRow.ui");
+            c.append(BILL_ROWS, diamond ? "Aetherhaven/OutpostMaterialRow_Diamond.ui" : "Aetherhaven/OutpostMaterialRow.ui");
             String row = BILL_ROWS + "[" + i + "]";
             String icon = UiMaterialIcons.assetPathFor(line);
             if (icon != null && !icon.isBlank()) {
@@ -191,6 +195,12 @@ public final class OutpostUpgradePage extends AetherhavenInteractiveCustomUIPage
             status = OutpostUpgradeService.refusalMessage(d, v.next());
         }
         c.set("#UpgradeStatus.Text", status);
+        if (diamond) {
+            c.set("#StandardButton.Text", text("button.standard"));
+            c.set("#StartButton.Visible", !last && v.running() == null);
+            c.set("#CostPanel.Visible", !last);
+            e.addEventBinding(CustomUIEventBindingType.Activating, "#StandardButton", new EventData().append("Action", "Standard"), false);
+        }
         c.set("#StartButton.Text", v.running() != null ? text("button.standard") : text("button.start").param("stage", stageName(v.next())));
         c.set("#StartButton.Disabled", v.running() == null && !d.ok());
         e.addEventBinding(CustomUIEventBindingType.Activating, "#StartButton", new EventData().append("Action", v.running() != null ? "Standard" : "Start"), false);

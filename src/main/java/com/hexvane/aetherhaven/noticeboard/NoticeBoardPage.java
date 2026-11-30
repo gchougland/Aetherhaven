@@ -13,6 +13,7 @@ import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
 import com.hexvane.aetherhaven.ui.NpcPortraitProvider;
 import com.hexvane.aetherhaven.ui.UiMaterialLabels;
+import com.hexvane.aetherhaven.ui.PlayerUiStyle;
 import com.hexvane.aetherhaven.villager.data.VillagerDefinition;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
@@ -54,11 +55,14 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
     static final String LANG = "aetherhaven_noticeboard.page.";
 
     private final UUID townId;
+    private final boolean diamond;
 
 
     public NoticeBoardPage(@Nonnull PlayerRef player, @Nonnull UUID townId) {
         super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
         this.townId = townId;
+        var styles = PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(player);
     }
 
     @Override
@@ -80,7 +84,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
     }
 
     private void fill(@Nonnull UICommandBuilder b, @Nonnull Store<EntityStore> store) {
-        b.append(LAYOUT);
+        b.append(diamond ? "Aetherhaven/NoticeBoardPage_Diamond.ui" : LAYOUT);
         b.set("#NoticeTitle.TextSpans", text("title"));
         b.set("#FestivalHead.TextSpans", text("festivalHead"));
         b.set("#BirthdayHead.TextSpans", text("birthdayHead"));
@@ -143,7 +147,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
                 if (rows >= BIRTHDAY_ROWS || !living.contains(def.getNpcRoleId())) {
                     continue;
                 }
-                b.append("#Birthdays", BIRTHDAY_ROW);
+                b.append("#Birthdays", diamond ? "Aetherhaven/NoticeBoardBirthdayRow_Diamond.ui" : BIRTHDAY_ROW);
                 String row = "#Birthdays[" + rows + "]";
                 b.set(row + " #BdayFace.AssetPath", NpcPortraitProvider.portraitPathForRoleId(def.getNpcRoleId()));
                 // Loves are earned: only what someone in this town has found out by giving is shown.
@@ -166,7 +170,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
             }
         }
         if (rows == 0) {
-            b.append("#Birthdays", BIRTHDAY_ROW);
+            b.append("#Birthdays", diamond ? "Aetherhaven/NoticeBoardBirthdayRow_Diamond.ui" : BIRTHDAY_ROW);
             b.set("#Birthdays[0] #BdayFace.Visible", false);
             b.set("#Birthdays[0] #Gift.ItemId", ICON_TODAY);
             b.set("#Birthdays[0] #Who.TextSpans", text("bdayNone"));
@@ -190,14 +194,14 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
         b.set("#TreasuryText.TextSpans", text("treasury").param("gold", Long.toString(town.getTreasuryGoldCoinCount())));
     }
 
-    private static void fillNews(@Nonnull UICommandBuilder b, @Nonnull TownRecord town) {
+    private void fillNews(@Nonnull UICommandBuilder b, @Nonnull TownRecord town) {
         List<TownLogEntry> log = town.getTownLog();
         List<TownLogEntry> latest = new ArrayList<>();
         for (int i = log.size() - 1; i >= 0 && latest.size() < NEWS_LINES; i--) {
             latest.add(log.get(i));
         }
         if (latest.isEmpty()) {
-            b.append("#News", NEWS_ROW);
+            b.append("#News", diamond ? "Aetherhaven/NoticeBoardNewsRow_Diamond.ui" : NEWS_ROW);
             b.set("#News[0] #Pin.ItemId", ICON_NEWS);
             b.set("#News[0] #When.Text", "");
             b.set("#News[0] #Line.TextSpans", text("newsNone"));
@@ -205,7 +209,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
         }
         for (int i = 0; i < latest.size(); i++) {
             TownLogEntry entry = latest.get(i);
-            b.append("#News", NEWS_ROW);
+            b.append("#News", diamond ? "Aetherhaven/NoticeBoardNewsRow_Diamond.ui" : NEWS_ROW);
             String row = "#News[" + i + "]";
             b.set(row + " #Pin.ItemId", ICON_NEWS);
             b.set(row + " #When.Text", AetherhavenCalendar.formatDateFromEpochDay(entry.getGameEpochDay()));

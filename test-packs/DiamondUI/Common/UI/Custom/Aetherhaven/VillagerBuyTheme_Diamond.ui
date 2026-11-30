@@ -1,0 +1,8 @@
+$B = "MailboxTheme_Diamond.ui";
+$C = "../Common.ui";
+@SellButton = TextButtonStyle(
+ Default: (Background: $B.@Paper, LabelStyle: $B.@QuietLabel),
+ Hovered: (Background: $B.@PaperYellow, LabelStyle: $B.@QuietLabel),
+ Pressed: (Background: $B.@Chosen, LabelStyle: $B.@QuietLabel),
+ Disabled: (Background: $B.@PaperOff, LabelStyle: $B.@QuietLabelOff),
+ Sounds: $C.@ButtonSounds);

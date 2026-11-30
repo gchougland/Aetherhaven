@@ -1,0 +1,69 @@
+$C = "../Common.ui";
+$B = "MailboxTheme_Diamond.ui";
+
+Group #OutpostCrewEntry {
+  Anchor: (Height: 76, Bottom: 6);
+  Background: #121212; OutlineSize: 1; OutlineColor: #363636;
+  Group #OnCrew { Anchor: (Full: 0); Visible: false; HitTestVisible: false; Background: #1c1b18; OutlineSize: 1; OutlineColor: #776749; }
+  Group { Anchor: (Full: 0); LayoutMode: Left;
+  Padding: (Horizontal: 10, Vertical: 6);
+
+
+  AssetImage #CrewPortrait {
+    Anchor: (Width: 60, Height: 60, Right: 12, Top: 2);
+    FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+  }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    Label #CrewName {
+      Anchor: (Height: 24);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, TextColor: #f3e5c5);
+      Text: "";
+    }
+
+    Label #CrewPosting {
+      Anchor: (Height: 20);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #b7b6b1);
+      Text: "";
+    }
+
+    Label #CrewWhy {
+      Anchor: (Height: 18);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #c98a84);
+      Text: "";
+    }
+  }
+
+  Group #CrewSkill {
+    LayoutMode: Left;
+    Anchor: (Width: 190, Top: 10);
+
+    Group {
+      LayoutMode: Top;
+      FlexWeight: 1;
+
+      Label #CrewSkillLevel {
+        Anchor: (Height: 20);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #d6b46a);
+        Text: "";
+      }
+
+      Label #CrewSkillRate {
+        Anchor: (Height: 18);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7b6b1);
+        Text: "";
+      }
+    }
+  }
+
+  Group #CrewTick {
+    Anchor: (Width: 40, Top: 14);
+
+    $C.@CheckBox #CrewCheck {
+    }
+  }
+}
+}

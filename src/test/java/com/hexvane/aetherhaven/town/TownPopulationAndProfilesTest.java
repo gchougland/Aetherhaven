@@ -4,6 +4,10 @@ import com.google.gson.Gson;
 import com.hexvane.aetherhaven.AetherhavenConstants;
 import com.hexvane.aetherhaven.construction.ConstructionCatalog;
 import com.hexvane.aetherhaven.construction.ConstructionDefinition;
+import com.hexvane.aetherhaven.outpost.OutpostRecord;
+import com.hexvane.aetherhaven.posting.NpcPosting;
+import com.hexvane.aetherhaven.posting.PostingDuty;
+import com.hexvane.aetherhaven.posting.PostingPlace;
 import com.hexvane.aetherhaven.townsfolk.*;
 import com.hexvane.aetherhaven.townsfolk.data.TownsfolkCharacterDefinition;
 import com.hexvane.aetherhaven.villager.TownVillagerBinding;
@@ -17,6 +21,33 @@ import static org.junit.jupiter.api.Assertions.*;
 @Tag("town")
 class TownPopulationAndProfilesTest {
     private final Gson gson = new Gson();
+
+    @Test void eachStaffedFarmingOutpostSupportsTenMoreResidents() {
+        var town = founders();
+        var catalog = ConstructionCatalog.empty();
+        for (int i = 0; i < 2; i++) {
+            var outpost = new OutpostRecord(UUID.randomUUID(), UUID.randomUUID(), 0, 0, 1, 1);
+            town.addOutpost(outpost);
+            outpost.production().specialty = "farming";
+            outpost.setStage(OutpostRecord.STAGE_CAMP);
+            assertEquals(20 * i, TownPopulation.snapshot(town, catalog).foodPoints());
+            var place = PostingPlace.outpost(outpost.id());
+            for (int n = 0; n < 2; n++) {
+                String key = "worker-" + i + "-" + n;
+                town.getOrCreatePostings().put(key, new NpcPosting(key, place, PostingDuty.RESIDENT, 0L));
+            }
+            assertEquals(10 * (i + 1), TownPopulation.snapshot(town, catalog).capacity());
+            outpost.production().specialty = "mining";
+            assertEquals(20 * i, TownPopulation.snapshot(town, catalog).foodPoints());
+            outpost.production().specialty = "farming";
+        }
+        town = gson.fromJson(gson.toJson(town), TownRecord.class);
+        assertEquals(40, TownPopulation.snapshot(town, catalog).foodPoints());
+        town.removeOutpost(town.peekOutposts().getFirst().id());
+        assertEquals(20, TownPopulation.snapshot(town, catalog).foodPoints());
+        town.getOrCreatePostings().clear();
+        assertEquals(0, TownPopulation.snapshot(town, catalog).foodPoints());
+    }
 
     @Test void foundersConsumeTwoPlacesAndMarketplaceFoodSourcesWorkWithoutUpdatingTheBuilding() {
         TownRecord town = founders();

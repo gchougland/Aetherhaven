@@ -9,6 +9,7 @@ import com.hexvane.aetherhaven.town.PlotInstanceState;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hexvane.aetherhaven.ui.PlayerUiStyle;
 import com.hexvane.aetherhaven.ui.UiMaterialLabels;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
@@ -68,6 +69,7 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
     private final UUID townId;
     @Nonnull
     private final String outpostId;
+    private final boolean diamond;
     private boolean templateAppended;
     private long lowerAskedAtMs;
     @Nullable
@@ -75,6 +77,8 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
 
     public OutpostStandardPage(@Nonnull PlayerRef playerRef, @Nonnull UUID townId, @Nonnull String outpostId) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction, PageData.CODEC);
+        var styles = PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(playerRef);
         this.townId = townId;
         this.outpostId = outpostId;
     }
@@ -117,7 +121,7 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
         @Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder c, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store
     ) {
         if (!templateAppended) {
-            c.append("Aetherhaven/OutpostStandardPage.ui");
+            c.append(diamond ? "Aetherhaven/OutpostStandardPage_Diamond.ui" : "Aetherhaven/OutpostStandardPage.ui");
             templateAppended = true;
         }
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
@@ -174,7 +178,7 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
             int have = Math.min(line.getCount(), PlotMaterialDepositService.depositedCount(plot, line));
             boolean ok = have >= line.getCount();
             missingLines += ok ? 0 : 1;
-            c.append(MATERIAL_ROWS, "Aetherhaven/OutpostMaterialRow.ui");
+            c.append(MATERIAL_ROWS, diamond ? "Aetherhaven/OutpostMaterialRow_Diamond.ui" : "Aetherhaven/OutpostMaterialRow.ui");
             String row = MATERIAL_ROWS + "[" + i + "]";
             // The picture the plot construction page uses: an item's icon, or the icon of a kind for "any wood".
             String picture = com.hexvane.aetherhaven.ui.UiMaterialIcons.assetPathFor(line);
@@ -205,12 +209,20 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
         e.addEventBinding(CustomUIEventBindingType.Activating, "#CrewButton", new EventData().append("Action", "Crew"), false);
 
         // ---- the outpost rows ----
+        if (diamond) {
+            c.set("#LockedNote.Visible", !repaired);
+            c.set("#LockedNote.Text", text("row.locked"));
+        }
         c.set("#OutpostHeading.Text", text("outpost.heading"));
         for (int i = 0; i < ROWS.size(); i++) {
             String id = ROWS.get(i);
             boolean ready = repaired && OPENERS.containsKey(id);
             c.set("#" + id + "Name.Text", text("row." + id.toLowerCase(Locale.ROOT)));
             c.set("#" + id + "Note.Text", !repaired ? text("row.locked") : ready ? text("row.open") : text("row.coming"));
+            if (diamond) {
+                c.set("#" + id + "Note.Visible", repaired);
+                c.set("#" + id + "Row.Disabled", !ready || !repaired);
+            }
             c.set("#" + id + "Icon.AssetPath", repaired ? ROW_ICONS[i] : LOCKED_ICON);
             e.addEventBinding(CustomUIEventBindingType.Activating, "#" + id + "Row",
                 new EventData().append("Action", "Row").append("Row", id), false);

@@ -6,6 +6,7 @@ import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.townsfolk.TownsfolkSkill;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hexvane.aetherhaven.ui.PlayerUiStyle;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -44,12 +45,15 @@ public final class OutpostResidentsPage extends AetherhavenInteractiveCustomUIPa
     private final UUID townId;
     @Nonnull
     private final String outpostId;
+    private final boolean diamond;
     private boolean templateAppended;
     @Nullable
     private Message notice;
 
     public OutpostResidentsPage(@Nonnull PlayerRef playerRef, @Nonnull UUID townId, @Nonnull String outpostId) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction, PageData.CODEC);
+        var styles = PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(playerRef);
         this.townId = townId;
         this.outpostId = outpostId;
     }
@@ -86,7 +90,7 @@ public final class OutpostResidentsPage extends AetherhavenInteractiveCustomUIPa
         @Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder c, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store
     ) {
         if (!templateAppended) {
-            c.append("Aetherhaven/OutpostResidentsPage.ui");
+            c.append(diamond ? "Aetherhaven/OutpostResidentsPage_Diamond.ui" : "Aetherhaven/OutpostResidentsPage.ui");
             templateAppended = true;
         }
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
@@ -118,7 +122,7 @@ public final class OutpostResidentsPage extends AetherhavenInteractiveCustomUIPa
         double base = specialty == null ? 0.0 : specialty.perResidentPerHour();
         for (int i = 0; i < rows.size(); i++) {
             OutpostResidentsService.Candidate who = rows.get(i);
-            c.append(PEOPLE, "Aetherhaven/OutpostResidentRow.ui");
+            c.append(PEOPLE, diamond ? "Aetherhaven/OutpostResidentRow_Diamond.ui" : "Aetherhaven/OutpostResidentRow.ui");
             String row = PEOPLE + "[" + i + "]";
             c.set(row + " #PersonPortrait.AssetPath", who.portrait());
             c.set(row + " #PersonName.Text", Message.raw(who.name()));
@@ -148,10 +152,17 @@ public final class OutpostResidentsPage extends AetherhavenInteractiveCustomUIPa
         long now = OutpostResidentsService.gameNow(world);
         for (int i = 0; i < choices.size(); i++) {
             OutpostProduction.Specialty s = choices.get(i);
-            c.append(SPECIALTIES, "Aetherhaven/OutpostSpecialtyRow.ui");
+            c.append(SPECIALTIES, diamond ? "Aetherhaven/OutpostSpecialtyRow_Diamond.ui" : "Aetherhaven/OutpostSpecialtyRow.ui");
             String row = SPECIALTIES + "[" + i + "]";
             boolean chosen = specialty != null && specialty.id().equals(s.id());
-            c.set(row + " #SpecialtyItem.ItemId", s.icon());
+            String icon = diamond ? switch (s.id()) {
+                case "mining" -> "Tool_Pickaxe_Iron";
+                case "woodcutting" -> "Tool_Hatchet_Iron";
+                case "farming" -> "Tool_Hoe_Iron";
+                default -> s.icon();
+            } : s.icon();
+            c.set(row + " #SpecialtyItem.ItemId", icon);
+            if (diamond) c.set(row + " #Chosen.Visible", chosen);
             c.set(row + " #SpecialtyName.Text", text("specialty." + s.id()));
             Message note;
             if (chosen && p.idleUntil != null && p.idleUntil > now) {
@@ -161,9 +172,15 @@ public final class OutpostResidentsPage extends AetherhavenInteractiveCustomUIPa
             } else {
                 note = specialty == null ? text("specialty.note.pick." + s.id()) : text("specialty.note.change");
             }
-            c.set(row + " #SpecialtyNote.Text", note);
+            c.set(row + " #SpecialtyNote.Text", diamond ? text("specialty.note.pick." + s.id()) : note);
             e.addEventBinding(CustomUIEventBindingType.Activating, row,
                 new EventData().append("Action", "Specialty").append("Specialty", s.id()), false);
+        }
+
+        if (diamond) {
+            boolean settling = p.idleUntil != null && p.idleUntil > now;
+            c.set("#SpecialtyHint.Visible", settling || (specialty != null && choices.size() > 1));
+            c.set("#SpecialtyHint.Text", text(settling ? "specialty.note.settling" : "specialty.note.change"));
         }
 
         // ---- stockpile ----
@@ -174,7 +191,7 @@ public final class OutpostResidentsPage extends AetherhavenInteractiveCustomUIPa
             if (good.getValue() <= 0) {
                 continue;
             }
-            c.append(STOCK, "Aetherhaven/OutpostStockRow.ui");
+            c.append(STOCK, diamond ? "Aetherhaven/OutpostStockRow_Diamond.ui" : "Aetherhaven/OutpostStockRow.ui");
             String row = STOCK + "[" + n++ + "]";
             c.set(row + " #StockItem.ItemId", good.getKey());
             c.set(row + " #StockName.Text", itemName(good.getKey()));

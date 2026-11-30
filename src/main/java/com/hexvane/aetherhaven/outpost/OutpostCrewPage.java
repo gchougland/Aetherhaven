@@ -5,6 +5,7 @@ import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hexvane.aetherhaven.ui.PlayerUiStyle;
 import com.hexvane.aetherhaven.workplace.BuildingOrders;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
@@ -38,12 +39,15 @@ public final class OutpostCrewPage extends AetherhavenInteractiveCustomUIPage<Ou
     private final UUID townId;
     @Nonnull
     private final String outpostId;
+    private final boolean diamond;
     private boolean templateAppended;
     @Nullable
     private Message notice;
 
     public OutpostCrewPage(@Nonnull PlayerRef playerRef, @Nonnull UUID townId, @Nonnull String outpostId) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction, PageData.CODEC);
+        var styles = PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(playerRef);
         this.townId = townId;
         this.outpostId = outpostId;
     }
@@ -70,7 +74,7 @@ public final class OutpostCrewPage extends AetherhavenInteractiveCustomUIPage<Ou
         @Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder c, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store
     ) {
         if (!templateAppended) {
-            c.append("Aetherhaven/OutpostCrewPage.ui");
+            c.append(diamond ? "Aetherhaven/OutpostCrewPage_Diamond.ui" : "Aetherhaven/OutpostCrewPage.ui");
             templateAppended = true;
         }
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
@@ -89,7 +93,7 @@ public final class OutpostCrewPage extends AetherhavenInteractiveCustomUIPage<Ou
         List<OutpostRepairService.Candidate> rows = OutpostRepairService.candidates(world, plugin, town, outpost);
         for (int i = 0; i < rows.size(); i++) {
             OutpostRepairService.Candidate who = rows.get(i);
-            c.append(ROWS, "Aetherhaven/OutpostCrewRow.ui");
+            c.append(ROWS, diamond ? "Aetherhaven/OutpostCrewRow_Diamond.ui" : "Aetherhaven/OutpostCrewRow.ui");
             String row = ROWS + "[" + i + "]";
             c.set(row + " #CrewPortrait.AssetPath", who.portrait());
             c.set(row + " #CrewName.Text", Message.raw(who.name()));
@@ -99,6 +103,9 @@ public final class OutpostCrewPage extends AetherhavenInteractiveCustomUIPage<Ou
             c.set(row + " #CrewSkillLevel.Text", text("skill").param("level", Integer.toString(who.buildingSkill())));
             c.set(row + " #CrewSkillRate.Text", text("pace").param("seconds",
                 String.format(Locale.ROOT, "%.1f", BuildingOrders.duration(who.buildingSkill(), OutpostRepair.BENCH_TIER))));
+            if (diamond) {
+                c.set(row + " #OnCrew.Visible", who.onCrew());
+            }
             c.set(row + " #CrewCheck.Value", who.onCrew());
             c.set(row + " #CrewCheck.Disabled", who.why() != null);
             e.addEventBinding(CustomUIEventBindingType.ValueChanged, row + " #CrewCheck",

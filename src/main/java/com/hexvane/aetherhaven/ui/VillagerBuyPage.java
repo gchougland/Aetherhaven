@@ -65,6 +65,7 @@ public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<Vi
     private final Ref<EntityStore> npcRef;
     @Nonnull
     private final String villagerName;
+    private final boolean diamond;
     private boolean appended;
     /** Goes up with every list sent. A press that carries an older number was aimed at a list that is gone. */
     private long frame;
@@ -75,6 +76,8 @@ public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<Vi
 
     public VillagerBuyPage(@Nonnull PlayerRef player, @Nonnull String npcRoleId, @Nullable Ref<EntityStore> npcRef) {
         super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
+        var styles = PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(player);
         this.npcRoleId = npcRoleId.trim();
         this.npcRef = npcRef;
         this.villagerName = AetherhavenRoleLabels.displayNameForRoleId(this.npcRoleId);
@@ -88,7 +91,7 @@ public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<Vi
         @Nonnull Store<EntityStore> store
     ) {
         if (!appended) {
-            c.append("Aetherhaven/VillagerBuyPage.ui");
+            c.append(diamond ? "Aetherhaven/VillagerBuyPage_Diamond.ui" : "Aetherhaven/VillagerBuyPage.ui");
             appended = true;
         }
         CombinedItemContainer bag = InventoryComponent.getCombined(store, ref, InventoryComponent.HOTBAR_FIRST);
@@ -99,7 +102,7 @@ public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<Vi
 
         c.set("#BuyerTitle.TextSpans", Message.translation(MSG + "title").param("name", villagerName));
         c.set("#BuyerPortrait.AssetPath", NpcPortraitProvider.portraitPathForRoleId(npcRoleId));
-        c.set("#BuyerName.TextSpans", Message.raw(villagerName));
+        if (!diamond) c.set("#BuyerName.TextSpans", Message.raw(villagerName));
         c.set("#BuyerNote.TextSpans", Message.translation(MSG + "note"));
         c.set("#PurseIcon.ItemId", coin);
         c.set("#PurseLabel.TextSpans", Message.translation(MSG + "purse"));
@@ -108,7 +111,7 @@ public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<Vi
         c.clear("#SellRows");
         for (int i = 0; i < shown.size(); i++) {
             VillagerBuying.Offer offer = shown.get(i);
-            c.append("#SellRows", "Aetherhaven/VillagerBuyRow.ui");
+            c.append("#SellRows", diamond ? "Aetherhaven/VillagerBuyRow_Diamond.ui" : "Aetherhaven/VillagerBuyRow.ui");
             String row = "#SellRows[" + i + "]";
             Message name = ShopListingText.name(offer.stack());
             Message details = ShopListingText.details(offer.stack());

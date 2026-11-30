@@ -1,0 +1,16 @@
+$B = "MailboxTheme_Diamond.ui";
+Button #OutpostSpecialtyEntry {
+  FlexWeight: 1; Anchor: (Right: 4); Style: $B.@QuietStyle;
+  OutlineSize: 1; OutlineColor: #363636;
+  Group #Chosen { Anchor: (Full: 0); Visible: false; HitTestVisible: false;
+    OutlineSize: 1; OutlineColor: #aa9059; Background: #201e18;
+    Group { Anchor: (Bottom: 0, Left: 0, Right: 0, Height: 3); Background: #d6b46a; }
+  }
+  Group { Anchor: (Full: 4); LayoutMode: Top; HitTestVisible: false;
+    Group { LayoutMode: Center; Anchor: (Height: 48);
+      ItemIcon #SpecialtyItem { Anchor: (Width: 44, Height: 44); }
+    }
+    Label #SpecialtyName { Anchor: (Height: 26); Style: (...$B.@InkBold, HorizontalAlignment: Center); }
+    Label #SpecialtyNote { FlexWeight: 1; Style: (...$B.@InkSoftLabel, HorizontalAlignment: Center, Wrap: true); }
+  }
+}

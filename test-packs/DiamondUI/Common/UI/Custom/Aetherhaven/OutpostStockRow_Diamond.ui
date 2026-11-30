@@ -1,0 +1,34 @@
+$C = "../Common.ui";
+$B = "MailboxTheme_Diamond.ui";
+
+Group #OutpostStockEntry {
+  LayoutMode: Left;
+  Anchor: (Height: 40, Bottom: 4);
+  Padding: (Horizontal: 6, Vertical: 3);
+  Background: $B.@Paper;
+
+  Group #StockIconBox {
+    LayoutMode: Full;
+    Anchor: (Width: 34, Height: 34, Right: 10);
+    Background: #121212;
+    Padding: 2;
+
+    ItemIcon #StockItem {
+      Anchor: (Full: 0);
+      ItemId: "Ore_Iron";
+    }
+  }
+
+  Label #StockName {
+    FlexWeight: 1;
+    Anchor: (Height: 34);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 14, VerticalAlignment: Center, TextColor: #f3e5c5);
+    Text: "";
+  }
+
+  Label #StockCount {
+    Anchor: (Width: 70, Height: 34);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, HorizontalAlignment: End, VerticalAlignment: Center, TextColor: #d6b46a);
+    Text: "";
+  }
+}

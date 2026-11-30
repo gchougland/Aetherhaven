@@ -2,6 +2,7 @@ package com.hexvane.aetherhaven.town;
 
 import com.hexvane.aetherhaven.AetherhavenConstants;
 import com.hexvane.aetherhaven.construction.ConstructionCatalog;
+import com.hexvane.aetherhaven.outpost.OutpostResidentsService;
 import com.hexvane.aetherhaven.villager.TownVillagerBinding;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -12,6 +13,7 @@ import java.util.UUID;
 /** Pure population rules shared by the journal, admission checks, and recruitment. */
 public final class TownPopulation {
     public static final int FOOD_PER_RESIDENT = 2;
+    private static final int FARMING_OUTPOST_FOOD = 20;
     private static final int[] LEVEL_STARTS = {0, 4, 7, 11, 16, 21};
     private TownPopulation() {}
 
@@ -24,7 +26,7 @@ public final class TownPopulation {
     public static Snapshot snapshot(TownRecord town, ConstructionCatalog catalog) {
         int residents = count(town);
         int farmAndRanchFood = farmAndRanchFood(town, catalog);
-        int food = farmAndRanchFood;
+        int food = farmAndRanchFood + farmingOutpostFood(town);
         for (String source : new String[]{"plot_inn", "plot_restaurant"}) {
             if (town.hasCompletePlotWithConstruction(catalog, source)) food += 10;
         }
@@ -36,6 +38,21 @@ public final class TownPopulation {
         int start = LEVEL_STARTS[level - 1];
         float progress = next == 0 ? 1f : Math.clamp((float) (residents - start) / (next - start), 0f, 1f);
         return new Snapshot(residents, food, food / FOOD_PER_RESIDENT, level, next, progress);
+    }
+
+    private static int farmingOutpostFood(TownRecord town) {
+        var outposts = town.peekOutposts();
+        if (outposts == null) return 0;
+        int food = 0;
+        for (var outpost : outposts) {
+            if (outpost == null || !outpost.isRepaired()) continue;
+            var production = outpost.productionOrNull();
+            if (production != null && "farming".equalsIgnoreCase(production.specialty)
+                && !OutpostResidentsService.residentKeys(town, outpost).isEmpty()) {
+                food += FARMING_OUTPOST_FOOD;
+            }
+        }
+        return food;
     }
 
     /** Food points grown or raised: the core farm, the core barn and every tended farm or ranch site. */

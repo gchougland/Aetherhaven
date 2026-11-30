@@ -6,6 +6,7 @@ import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownPopulation;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hexvane.aetherhaven.ui.PlayerUiStyle;
 import com.hypixel.hytale.codec.Codec;
 import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
@@ -44,10 +45,13 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
     private final UUID townId;
     private String selected;
     private Message note;
+    private final boolean diamond;
     private boolean appended;
 
     public TownProjectsPage(@Nonnull PlayerRef player, @Nonnull UUID townId) {
         super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
+        var styles = PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(player);
         this.townId = townId;
     }
 
@@ -76,7 +80,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         var c = current(ref, store);
         if (c == null) { close(); return false; }
         if (!appended) {
-            b.append(PAGE);
+            b.append(diamond ? "Aetherhaven/ProjectsPage_Diamond.ui" : PAGE);
             appended = true;
             b.set("#ProjectsTitle.TextSpans", text("title"));
             b.set("#Intro.TextSpans", text("intro"));
@@ -93,9 +97,9 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         b.clear("#Grid");
         for (int index = 0; index < projects.size(); index++) {
             ProjectDefinition def = projects.get(index);
-            if (index % COLUMNS == 0) b.append("#Grid", CARD_ROW);
+            if (index % COLUMNS == 0) b.append("#Grid", diamond ? "Aetherhaven/ProjectsCardRow_Diamond.ui" : CARD_ROW);
             String row = "#Grid[" + index / COLUMNS + "]";
-            b.append(row, CARD);
+            b.append(row, diamond ? "Aetherhaven/ProjectsCard_Diamond.ui" : CARD);
             String card = row + "[" + index % COLUMNS + "] #Card";
             boolean finished = state != null && state.isCompleted(def.id);
             boolean locked = !finished && TownProjectRules.lockedReason(def, c.level()) != null;
@@ -148,7 +152,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
             if (finished) delivered = need.getValue();
             int have = TownProjectsService.carried(c.inventory(), def, key);
             int remaining = finished ? 0 : TownProjectRules.remaining(state, def, key);
-            b.append("#Needs", NEED);
+            b.append("#Needs", diamond ? "Aetherhaven/ProjectsNeed_Diamond.ui" : NEED);
             String path = "#Needs[" + line++ + "]";
             ProjectDefinition.Requirement req = requirement(def, key);
             String icon = req == null ? com.hexvane.aetherhaven.economy.GoldCoinPayment.coinItemId() : req.icon();
@@ -157,6 +161,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
             b.set(path + " #NeedCount.Text", delivered + " / " + need.getValue());
             b.set(path + " #NeedCarried.TextSpans", remaining > 0 ? text("carry").param("count", Integer.toString(have)) : text("covered"));
             b.set(path + " #Give.Text", giveWord);
+            if (diamond) b.set(path + " #Give.Visible", remaining > 0);
             b.set(path + " #Give.Disabled", remaining <= 0 || have <= 0 || locked != null);
             e.addEventBinding(CustomUIEventBindingType.Activating, path + " #Give",
                 EventData.of("Action", "Give").append("Key", def.id + "|" + key), false);

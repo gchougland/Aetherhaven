@@ -10,6 +10,7 @@ import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hexvane.aetherhaven.ui.PlayerUiStyle;
 import com.hexvane.aetherhaven.ui.UiSoundEffects;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.codec.Codec;
@@ -62,10 +63,13 @@ public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<Shop
     private boolean confirmGiveBack;
     private String shownOffer = "";
     private Message note = Message.raw("");
+    private final boolean diamond;
     private boolean appended;
 
     private ShopsSignPage(@Nonnull PlayerRef player, @Nonnull Vector3i sign) {
         super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
+        var styles = PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(player);
         this.sign = sign;
     }
 
@@ -148,7 +152,7 @@ public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<Shop
             return false;
         }
         if (!appended) {
-            b.append("Aetherhaven/ShopsSignPage.ui");
+            b.append(diamond ? "Aetherhaven/ShopsSignPage_Diamond.ui" : "Aetherhaven/ShopsSignPage.ui");
             appended = true;
             for (String action : ACTIONS) {
                 e.addEventBinding(CustomUIEventBindingType.Activating, "#" + action, EventData.of("Action", action), false);

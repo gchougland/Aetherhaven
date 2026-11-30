@@ -1,0 +1,61 @@
+$C = "../Common.ui";
+$B = "MailboxTheme_Diamond.ui";
+$L = "LockpickTheme_Diamond.ui";
+$C.@PageOverlay { LayoutMode: Middle;
+  Group { Anchor: (Width: 862, Height: 510); LayoutMode: Top; Background: #080808; OutlineSize: 1; OutlineColor: #75694f; Padding: (Full: 24);
+    Label #CrewTitle { Anchor: (Height: 52); Style: (...$B.@NoteTitle, FontSize: 30); }
+      Label #CrewIntro {
+        Anchor: (Height: 44, Bottom: 8);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 14, Wrap: true, TextColor: #f3e5c5);
+        Text: "";
+      }
+
+      Group #CrewScroll {
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        FlexWeight: 1;
+
+        Group #CrewRows {
+          LayoutMode: Top;
+        }
+      }
+
+      Label #CrewEmpty {
+        Anchor: (Height: 30);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 14, HorizontalAlignment: Center, TextColor: #b7b6b1);
+        Text: "";
+        Visible: false;
+      }
+
+      Group #CrewSummary {
+        LayoutMode: Left;
+        Anchor: (Height: 66, Top: 10);
+        Padding: (Full: 10);
+        OutlineSize: 1; OutlineColor: #363636;
+
+        Group {
+          LayoutMode: Top;
+          FlexWeight: 1;
+
+          Label #SummaryCrew {
+            Anchor: (Height: 22);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #f3e5c5);
+            Text: "";
+          }
+
+          Label #SummaryTime {
+            Anchor: (Height: 20);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #d6b46a);
+            Text: "";
+          }
+        }
+
+        TextButton #CrewDone {
+          Style: $L.@ButtonStyle;
+          Anchor: (Width: 150);
+          Text: "";
+        }
+      }
+  }
+}
+$C.@BackButton {}

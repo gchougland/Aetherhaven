@@ -1,0 +1,85 @@
+$C = "../Common.ui";
+$B = "MailboxTheme_Diamond.ui";
+$L = "LockpickTheme_Diamond.ui";
+@Secondary = TextButtonStyle(
+  Default: (Background: $B.@Paper, LabelStyle: $B.@QuietLabel),
+  Hovered: (Background: $B.@PaperYellow, LabelStyle: $B.@QuietLabel),
+  Pressed: (Background: $B.@Chosen, LabelStyle: $B.@QuietLabel),
+  Sounds: $C.@ButtonSounds);
+$C.@PageOverlay { LayoutMode: Middle;
+  Group { LayoutMode: Top; Anchor: (Width: 990, Height: 620); Padding: (Full: 22); Background: #080808; OutlineSize: 1; OutlineColor: #75694f;
+    Group { LayoutMode: Left; Anchor: (Height: 66);
+      ItemIcon { ItemId: "Aetherhaven_Town_Standard"; Anchor: (Width: 54, Height: 54, Right: 12); }
+      Group { LayoutMode: Top; FlexWeight: 1;
+        Label #UpgradeTitle { Anchor: (Height: 38); Style: (...$B.@NoteTitle, FontSize: 30); }
+        Label #UpgradeOutpostName { Anchor: (Height: 24); Style: $B.@InkSoftLabel; }
+      }
+      Label #UpgradeOutpostState { Anchor: (Width: 290); Style: (...$B.@PlankLabel, Wrap: true, HorizontalAlignment: End); }
+    }
+    Group { Anchor: (Height: 1, Bottom: 16); Background: #363636; }
+    Group { LayoutMode: Left; FlexWeight: 1;
+      Group { LayoutMode: Top; FlexWeight: 1; Padding: (Full: 15); Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
+        Group { LayoutMode: Left; Anchor: (Height: 195);
+          Group { LayoutMode: Top; FlexWeight: 1;
+            Label #NowLabel { Anchor: (Height: 20); Style: $B.@NoteHead; }
+            Label #NowName { Anchor: (Height: 32); Style: $B.@NoteTitle; }
+            Group { Anchor: (Height: 130); LayoutMode: Center;
+              AssetImage #NowPicture { Anchor: (Width: 196, Height: 118); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+            }
+          }
+          Group { LayoutMode: Top; FlexWeight: 1;
+            Label #NextLabel { Anchor: (Height: 20); Style: $B.@NoteHead; }
+            Label #NextName { Anchor: (Height: 32); Style: $B.@NoteTitle; }
+            Group { Anchor: (Height: 130); LayoutMode: Center;
+              AssetImage #NextPicture { Anchor: (Width: 196, Height: 118); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+            }
+          }
+        }
+        Label #ChangesHeading { Anchor: (Height: 38); Style: $B.@NoteTitle; }
+        Group { LayoutMode: Left; Anchor: (Height: 31);
+          Label #RingName { FlexWeight: 1; Style: $B.@InkSoftLabel; }
+          Label #RingNow { Anchor: (Width: 142); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
+          Label { Text: "›"; Anchor: (Width: 28); Style: (...$B.@NoteHead, HorizontalAlignment: Center); }
+          Label #RingNext { Anchor: (Width: 164); Style: $B.@InkLabel; }
+        }
+        Group { LayoutMode: Left; Anchor: (Height: 31);
+          Label #BedsName { FlexWeight: 1; Style: $B.@InkSoftLabel; }
+          Label #BedsNow { Anchor: (Width: 142); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
+          Label { Text: "›"; Anchor: (Width: 28); Style: (...$B.@NoteHead, HorizontalAlignment: Center); }
+          Label #BedsNext { Anchor: (Width: 164); Style: $B.@InkLabel; }
+        }
+        Group { LayoutMode: Left; Anchor: (Height: 31);
+          Label #CrewName { FlexWeight: 1; Style: $B.@InkSoftLabel; }
+          Label #CrewNow { Anchor: (Width: 142); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
+          Label { Text: "›"; Anchor: (Width: 28); Style: (...$B.@NoteHead, HorizontalAlignment: Center); }
+          Label #CrewNext { Anchor: (Width: 164); Style: $B.@InkLabel; }
+        }
+        Group { LayoutMode: Left; Anchor: (Height: 52);
+          Label #PlotsName { FlexWeight: 1; Style: $B.@InkSoftLabel; }
+          Label #PlotsNow { Anchor: (Width: 142); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
+          Label { Text: "›"; Anchor: (Width: 28); Style: (...$B.@NoteHead, HorizontalAlignment: Center); }
+          Label #PlotsNext { Anchor: (Width: 164); Style: $B.@InkLabel; }
+        }
+      }
+      Group #CostPanel { LayoutMode: Top; Anchor: (Width: 338, Left: 14); Padding: (Full: 15); Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
+        Label #CostHeading { Anchor: (Height: 38); Style: $B.@NoteTitle; }
+        Group { LayoutMode: Left; Anchor: (Height: 34);
+          Label #GoldName { FlexWeight: 1; Style: $B.@InkLabel; }
+          Label #GoldCount { Anchor: (Width: 180); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
+        }
+        Group { Anchor: (Height: 1, Bottom: 8); Background: #363636; }
+        Label #BillHeading { Anchor: (Height: 36); Style: $B.@InkBold; }
+        Group #BillScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
+          Group #BillRows { LayoutMode: Top; }
+        }
+      }
+    }
+    Label #UpgradeStatus { Anchor: (Height: 44, Top: 6); Style: (...$B.@InkSoftLabel, VerticalAlignment: Center); }
+    Group { LayoutMode: Left; Anchor: (Height: 40);
+      TextButton #StandardButton { Anchor: (Width: 190); Style: @Secondary; }
+      Group { FlexWeight: 1; }
+      TextButton #StartButton { Anchor: (Width: 182); Style: $L.@ButtonStyle; }
+    }
+  }
+}
+$C.@BackButton {}
