@@ -1,0 +1,7 @@
+$M = "MuseumLedgerTheme_Diamond.ui";
+Group { Anchor: (Width: 58, Height: 58);
+ Group #Piece { Anchor: (Width: 54, Height: 54, Left: 0, Top: 0); Background: $M.@Slot;
+  ItemIcon #PieceIcon { Anchor: (Left: 10, Top: 10, Width: 34, Height: 34); }
+  Group #PieceSeal { Anchor: (Right: -4, Bottom: -4, Width: 24, Height: 24); Background: $M.@Seal; Visible: false; }
+ }
+}

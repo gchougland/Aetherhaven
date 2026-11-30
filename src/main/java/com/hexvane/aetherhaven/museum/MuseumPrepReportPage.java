@@ -33,10 +33,12 @@ import javax.annotation.Nullable;
  */
 public final class MuseumPrepReportPage extends AetherhavenInteractiveCustomUIPage<MuseumPrepReportPage.Data> {
     static final String U = MuseumPlacardPage.U;
-    static final String DOC = "Aetherhaven/MuseumPrepReport.ui";
-    static final String ROOM_DOC = "Aetherhaven/MuseumPrepRoom.ui";
-    static final String PIECE_DOC = "Aetherhaven/MuseumPrepPiece.ui";
-    static final String REFUSED_DOC = "Aetherhaven/MuseumPrepRefused.ui";
+    private final boolean diamond;
+
+    private String document(String part) {
+        return "Aetherhaven/MuseumPrep" + part + (diamond ? "_Diamond.ui" : ".ui");
+    }
+
 
     /** One piece the desk placed. {@code setCompleted} is the set id this piece finished, or null. */
     public record Placed(@Nonnull String roomId, @Nonnull String wingId, @Nonnull String itemId, @Nullable String setCompleted) {}
@@ -57,6 +59,8 @@ public final class MuseumPrepReportPage extends AetherhavenInteractiveCustomUIPa
 
     private MuseumPrepReportPage(@Nonnull PlayerRef player, @Nonnull UUID townId, @Nonnull Report report) {
         super(player, CustomPageLifetime.CanDismiss, Data.CODEC);
+        var styles = com.hexvane.aetherhaven.ui.PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(player);
         this.townId = townId;
         this.report = report;
     }
@@ -96,7 +100,7 @@ public final class MuseumPrepReportPage extends AetherhavenInteractiveCustomUIPa
 
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store) {
-        b.append(DOC);
+        b.append(document("Report"));
         MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.current();
         MuseumCatalog catalog = MuseumCatalog.current();
         boolean inside = townId.equals(MuseumLedgerRules.townIdFromWorldName(store.getExternalData().getWorld().getName()));
@@ -114,7 +118,7 @@ public final class MuseumPrepReportPage extends AetherhavenInteractiveCustomUIPa
             String roomId = pieces.getFirst().roomId();
             MuseumPlanGenerator.Room room = roomId.isEmpty() ? null : plan.room(roomId);
             String card = "#PrepRooms[" + roomIndex + "]";
-            b.append("#PrepRooms", ROOM_DOC);
+            b.append("#PrepRooms", document("Room"));
             b.set(card + " #PrepRoomName.TextSpans", room == null ? wingName(catalog.wing(pieces.getFirst().wingId()), pieces.getFirst().wingId()) : MuseumScreenUse.roomName(room));
             b.set(card + " #PrepRoomCount.TextSpans", Message.translation(U + "prep.roomCount").param("count", Integer.toString(pieces.size())));
             boolean go = inside && room != null;
@@ -127,7 +131,7 @@ public final class MuseumPrepReportPage extends AetherhavenInteractiveCustomUIPa
             for (int index = 0; index < pieces.size(); index++) {
                 Placed piece = pieces.get(index);
                 String cell = card + " #PrepRoomPieces[" + index + "]";
-                b.append(card + " #PrepRoomPieces", PIECE_DOC);
+                b.append(card + " #PrepRoomPieces", document("Piece"));
                 b.set(cell + " #PieceIcon.ItemId", piece.itemId());
                 b.set(cell + " #PieceSeal.Visible", piece.setCompleted() != null);
                 if (piece.setCompleted() != null) {
@@ -147,7 +151,7 @@ public final class MuseumPrepReportPage extends AetherhavenInteractiveCustomUIPa
         for (int index = 0; index < report.refused().size(); index++) {
             Refused refused = report.refused().get(index);
             String row = "#PrepRefused[" + index + "]";
-            b.append("#PrepRefused", REFUSED_DOC);
+            b.append("#PrepRefused", document("Refused"));
             b.set(row + " #RefusedIcon.ItemId", refused.itemId());
             b.set(row + " #RefusedName.TextSpans", UiMaterialLabels.itemNameMessage(refused.itemId()));
             // m2-mounts' reasons name the piece ({item}, e.g. aetherhaven_museum.display.busy); a reason without it ignores the param.

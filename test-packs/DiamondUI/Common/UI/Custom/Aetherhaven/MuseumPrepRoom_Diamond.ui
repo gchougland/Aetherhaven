@@ -1,0 +1,14 @@
+$M = "MuseumLedgerTheme_Diamond.ui";
+Group { LayoutMode: Top; Padding: (Bottom: 8);
+ Group #PrepRoomCard { LayoutMode: Top; Background: $M.@Card; OutlineSize: 1; OutlineColor: #363636; Padding: (Full: 14);
+  Group { Anchor: (Height: 34); LayoutMode: Left;
+   Label #PrepRoomName { FlexWeight: 1; Style: (FontName: "Secondary", FontSize: 21, TextColor: #f3e5c5, VerticalAlignment: Center); }
+   Label #PrepRoomCount { Anchor: (Width: 90, Right: 8); Style: (...$M.@InkLabel, FontSize: 13, RenderBold: true, HorizontalAlignment: End, VerticalAlignment: Center); }
+   Button #PrepRoomGo { Anchor: (Width: 132, Height: 32); OutlineSize: 1; OutlineColor: #685f4c; Style: $M.@CardStyle;
+    Label #PrepRoomGoText { Text: "Take me there"; Style: (...$M.@ButtonLabel, TextColor: #f3e5c5); HitTestVisible: false; }
+   }
+  }
+  Group #PrepRoomPieces { LayoutMode: LeftWrap; Padding: (Top: 6); }
+  Label #PrepRoomSets { Anchor: (Height: 20, Top: 2); Visible: false; Style: (...$M.@InkLabel, FontSize: 12, RenderBold: true, TextColor: #f3e5c5); }
+ }
+}
