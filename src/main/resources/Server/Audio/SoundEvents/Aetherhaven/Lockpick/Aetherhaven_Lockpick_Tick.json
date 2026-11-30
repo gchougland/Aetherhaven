@@ -3,17 +3,12 @@
   "Layers": [
     {
       "Files": [
-        "Sounds/UI/Inventory/Drag_Items_Metal_Stereo.ogg"
+        "Sounds/Aetherhaven/Lockpick/Tick.ogg"
       ],
-      "Volume": -5.0,
-      "RandomSettings": {
-        "MinVolume": -1,
-        "MinPitch": -1,
-        "MaxPitch": 1
-      }
+      "Volume": 0
     }
   ],
-  "Volume": 0,
+  "Volume": -1,
   "PreventSoundInterruption": false,
   "MaxInstance": 4,
   "Parent": "SFX_Attn_Quiet"
