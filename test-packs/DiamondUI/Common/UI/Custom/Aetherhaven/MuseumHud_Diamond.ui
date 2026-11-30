@@ -1,0 +1,20 @@
+$M = "MuseumLedgerTheme_Diamond.ui";
+Group #MuseumHudPlaque {
+ Anchor: (Top: 16, Width: 480, Height: 68); Background: $M.@Frame;
+ OutlineSize: 1; OutlineColor: #75694f; Padding: (Full: 5);
+ Group {
+  LayoutMode: Left; OutlineSize: 1; OutlineColor: #333333; Padding: (Horizontal: 10, Vertical: 4);
+  ItemIcon #MuseumHudIcon { Anchor: (Width: 48, Height: 48); }
+  Group {
+   FlexWeight: 1; LayoutMode: Top; Padding: (Left: 12, Right: 5);
+   Group {
+    LayoutMode: Left; Anchor: (Height: 36);
+    Label #MuseumHudText { FlexWeight: 1; Style: (...$M.@HeadLabel, FontSize: 19, HorizontalAlignment: Start); }
+    Label #MuseumHudCount { Anchor: (Width: 93); Style: (...$M.@InkLabel, FontSize: 16, TextColor: #d6b46a, HorizontalAlignment: End, VerticalAlignment: Center); }
+   }
+   Group { Anchor: (Height: 4); Background: $M.@Track;
+    ProgressBar #MuseumHudBar { Bar: $M.@Fill; Value: 0.0; }
+   }
+  }
+ }
+}

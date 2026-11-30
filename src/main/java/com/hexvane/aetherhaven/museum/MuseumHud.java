@@ -42,25 +42,35 @@ public final class MuseumHud {
         @Nullable
         private String last;
 
-        Plaque(@Nonnull PlayerRef playerRef) {
+        private final boolean diamond;
+
+        Plaque(@Nonnull PlayerRef playerRef, boolean diamond) {
             super(playerRef, HUD_KEY, 0);
+            this.diamond = diamond;
         }
 
         @Override
         protected void build(@Nonnull UICommandBuilder b) {
-            b.append(DOC);
+            b.append(diamond ? "Aetherhaven/MuseumHud_Diamond.ui" : DOC);
             last = null;
         }
 
-        void show(@Nonnull String signature, @Nonnull Message text, @Nonnull String icon, float fraction) {
+        void show(@Nonnull String signature, @Nonnull Message name, boolean room, @Nonnull String icon, int shown, int total) {
             if (signature.equals(last)) {
                 return;
             }
             last = signature;
             UICommandBuilder b = new UICommandBuilder();
-            b.set("#MuseumHudText.TextSpans", text);
+            if (diamond) {
+                b.set("#MuseumHudText.TextSpans", name);
+                b.set("#MuseumHudCount.Text", shown + " / " + total);
+            } else {
+                b.set("#MuseumHudText.TextSpans", Message.translation(U + (room ? "hud.room" : "hud.museum"))
+                    .param(room ? "room" : "museum", name)
+                    .param("shown", Integer.toString(shown)).param("total", Integer.toString(total)));
+            }
             b.set("#MuseumHudIcon.ItemId", icon);
-            b.set("#MuseumHudBar.Value", fraction);
+            b.set("#MuseumHudBar.Value", MuseumLedgerRules.fraction(shown, total));
             update(false, b);
         }
     }
@@ -97,16 +107,14 @@ public final class MuseumHud {
                 if (room != null) {
                     int[] count = MuseumScreenUse.roomCount(plan, museum, room.id());
                     plaque.show("room:" + room.id() + ":" + count[0] + ":" + count[1],
-                        Message.translation(U + "hud.room").param("room", MuseumScreenUse.roomName(room))
-                            .param("shown", Integer.toString(count[0])).param("total", Integer.toString(count[1])),
-                        MuseumDirectoryPage.icon(catalog.wing(room.wingId()), plan, room), MuseumLedgerRules.fraction(count[0], count[1]));
+                        MuseumScreenUse.roomName(room), true, MuseumDirectoryPage.icon(catalog.wing(room.wingId()), plan, room),
+                        count[0], count[1]);
                 } else {
                     int shown = MuseumPolicy.donatedTotal(museum, catalog.wings());
                     int total = catalog.totalExhibits();
-                    plaque.show("museum:" + shown + ":" + total,
-                        Message.translation(U + "hud.museum").param("museum", Message.translation(U + "hud.museumName").param("town", town.getDisplayName()))
-                            .param("shown", Integer.toString(shown)).param("total", Integer.toString(total)),
-                        MuseumDirectoryPage.FALLBACK_ICON, MuseumLedgerRules.fraction(shown, total));
+                    plaque.show("museum:" + town.getDisplayName() + ":" + shown + ":" + total,
+                        Message.translation(U + "hud.museumName").param("town", town.getDisplayName()), false,
+                        MuseumDirectoryPage.FALLBACK_ICON, shown, total);
                 }
             }
             Set<PlayerRef> before = SHOWN.put(townId, here);
@@ -130,10 +138,15 @@ public final class MuseumHud {
 
     @Nonnull
     private static Plaque plaque(@Nonnull Player player, @Nonnull PlayerRef playerRef) {
+        var styles = com.hexvane.aetherhaven.ui.PlayerUiStyle.available();
+        boolean diamond = styles != null && styles.usesDiamond(playerRef);
         if (player.getHudManager().getCustomHud(HUD_KEY) instanceof Plaque plaque) {
-            return plaque;
+            if (plaque.diamond == diamond) {
+                return plaque;
+            }
+            player.getHudManager().removeCustomHud(playerRef, HUD_KEY);
         }
-        Plaque created = new Plaque(playerRef);
+        Plaque created = new Plaque(playerRef, diamond);
         player.getHudManager().addCustomHud(playerRef, created);
         return created;
     }
