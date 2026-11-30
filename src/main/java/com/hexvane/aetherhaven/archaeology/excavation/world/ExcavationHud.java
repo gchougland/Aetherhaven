@@ -40,13 +40,16 @@ public final class ExcavationHud {
         @Nullable
         private String last;
 
-        Strip(@Nonnull PlayerRef playerRef) {
+        private final boolean diamond;
+
+        Strip(@Nonnull PlayerRef playerRef, boolean diamond) {
             super(playerRef, HUD_KEY, 0);
+            this.diamond = diamond;
         }
 
         @Override
         protected void build(@Nonnull UICommandBuilder b) {
-            b.append(DOC);
+            b.append(diamond ? "Aetherhaven/DigStrip_Diamond.ui" : DOC);
             b.set("#DigHeadPatience.TextSpans", Message.translation(L + "strip.patience"));
             b.set("#DigHeadProbes.TextSpans", Message.translation(L + "strip.probes"));
             b.set("#DigHeadCondition.TextSpans", Message.translation(L + "strip.condition"));
@@ -99,6 +102,7 @@ public final class ExcavationHud {
         LAST_LINE.put(playerRef.getUuid(), line);
         Board board = site.board();
         UICommandBuilder b = new UICommandBuilder();
+        Strip hud = strip(player, playerRef);
         int full = pips(board.patience());
         for (int i = 0; i < PIP_VISIBLE.length; i++) {
             b.set(PIP_VISIBLE[i], i < full);
@@ -111,7 +115,12 @@ public final class ExcavationHud {
         b.set("#DigCondition.TextSpans", Message.translation(L + "strip.conditionValue")
             .param("grade", Message.translation(L + "grade." + grade.id()))
             .param("condition", Integer.toString(board.condition()))
-            .color(gradeColour(grade)));
+            .color(hud.diamond ? switch (grade) {
+                case PRISTINE -> "#f3e5c5";
+                case FINE -> "#dfc38b";
+                case WORN -> "#e8ae82";
+                case CHIPPED -> "#f19791";
+            } : gradeColour(grade)));
         String findItemId = site.findItemId();
         boolean shown = board.uncovered() && findItemId != null;
         b.set("#DigIcon.Visible", shown);
@@ -121,7 +130,7 @@ public final class ExcavationHud {
         b.set("#DigLine.TextSpans", line);
         String signature = site.id() + "|" + board.patience() + "|" + board.probesLeft() + "|" + board.condition() + "|" + shown
             + "|" + System.identityHashCode(line);
-        strip(player, playerRef).show(signature, b);
+        hud.show(signature, b);
     }
 
     /** After the lift: the last line stays while the player is near, then the strip goes with the pit. */
@@ -176,10 +185,15 @@ public final class ExcavationHud {
 
     @Nonnull
     private static Strip strip(@Nonnull Player player, @Nonnull PlayerRef playerRef) {
+        var styles = com.hexvane.aetherhaven.ui.PlayerUiStyle.available();
+        boolean diamond = styles != null && styles.usesDiamond(playerRef);
         if (player.getHudManager().getCustomHud(HUD_KEY) instanceof Strip strip) {
-            return strip;
+            if (strip.diamond == diamond) {
+                return strip;
+            }
+            player.getHudManager().removeCustomHud(playerRef, HUD_KEY);
         }
-        Strip created = new Strip(playerRef);
+        Strip created = new Strip(playerRef, diamond);
         player.getHudManager().addCustomHud(playerRef, created);
         return created;
     }
