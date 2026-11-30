@@ -121,6 +121,10 @@ Open the **Town Journal** anytime for the full walkthrough and detailed explanat
 
 ---
 
+## Audio credits
+
+Dialogue and selected UI sound effects by [Atelier Magicae](https://ateliermagicae.itch.io/).
+
 ## License
 
 See [LICENSE.md](LICENSE.md).
