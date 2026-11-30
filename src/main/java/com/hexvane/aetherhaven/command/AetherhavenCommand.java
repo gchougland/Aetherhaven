@@ -9,6 +9,7 @@ public final class AetherhavenCommand extends AbstractCommandCollection {
         super("aetherhaven", "aetherhaven_commands_root.commands.aetherhaven.root.desc");
         this.setPermissionGroups("hytale:Adventurer");
         this.addAliases("ah");
+        this.addSubCommand(new AetherhavenUiCommand());
         this.addSubCommand(new AetherhavenStarterKitCommand());
         this.addSubCommand(new AetherhavenStarterTownCommand());
         this.addSubCommand(new AetherhavenTownsCommand());

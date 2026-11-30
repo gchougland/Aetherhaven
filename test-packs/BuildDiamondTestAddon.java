@@ -46,8 +46,12 @@ class BuildDiamondTestAddon {
     }
 
     public static void main(String[] args) throws Exception {
-        if (args.length != 3) throw new IllegalArgumentException("Expected original addon jar, reviewed pack directory, and new output jar");
+        if (args.length != 4) throw new IllegalArgumentException("Expected original addon jar, reviewed pack directory, new output jar, and compiled runtime adapter directory");
         Path pack = Path.of(args[1]);
+        Path adapters = Path.of(args[3]);
+        if (!Files.isRegularFile(adapters.resolve("dev/diamondui/DiamondUiPlugin.class"))
+                || !Files.isRegularFile(adapters.resolve("dev/diamondui/DuiCommand.class")))
+            throw new IllegalArgumentException("Compile the two test-packs/runtime adapters first");
         try (var source = new ZipFile(args[0]);
              var out = new ZipOutputStream(Files.newOutputStream(Path.of(args[2]), StandardOpenOption.CREATE_NEW))) {
             for (var e : Collections.list(source.entries())) {
@@ -55,7 +59,9 @@ class BuildDiamondTestAddon {
                 byte[] bytes;
                 try (var in = source.getInputStream(e)) { bytes = in.readAllBytes(); }
                 out.putNextEntry(new ZipEntry(e.getName()));
-                out.write(e.getName().endsWith(".class") ? adapt(bytes) : bytes);
+                if (e.getName().equals("dev/diamondui/DiamondUiPlugin.class") || e.getName().equals("dev/diamondui/DuiCommand.class")) {
+                    Files.copy(adapters.resolve(e.getName()), out);
+                } else out.write(e.getName().endsWith(".class") ? adapt(bytes) : bytes);
                 out.closeEntry();
             }
             try (var paths = Files.walk(pack.resolve("Common"))) {
@@ -68,4 +74,3 @@ class BuildDiamondTestAddon {
         }
     }
 }
-

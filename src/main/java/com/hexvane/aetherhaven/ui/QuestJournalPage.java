@@ -1,9 +1,5 @@
 package com.hexvane.aetherhaven.ui;
 
-import com.hypixel.hytale.common.plugin.PluginIdentifier;
-import com.hypixel.hytale.server.core.command.system.CommandManager;
-import com.hypixel.hytale.server.core.plugin.PluginManager;
-import com.hypixel.hytale.server.core.plugin.PluginState;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 
 import com.hexvane.aetherhaven.AetherhavenConstants;
@@ -119,12 +115,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<QuestJournalPage.PageData> {
-    private static final PluginIdentifier DIAMOND_UI = new PluginIdentifier("Jacobwasbeast", "DiamondUI");
 
-    private static boolean hasDiamondUi() {
-        var addon = PluginManager.get().getPlugin(DIAMOND_UI);
-        return addon != null && addon.getState() == PluginState.ENABLED;
-    }
 
     private static final String QUEST_ROWS = "#QuestsPage #QuestsSplit #QuestListPane #QuestRowList";
     private static final String GUIDE_TOPIC_ROWS = "#GuidePage #GuideSplit #GuideListPane #GuideTopicRowList";
@@ -926,9 +917,12 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
         @Nonnull World world,
         @Nonnull PlayerTownJournalState journalPrefs
     ) {
-        boolean styleAvailable = hasDiamondUi();
-        commandBuilder.set("#JournalStyleRow.Visible", styleAvailable);
-        if (styleAvailable) {
+        var styles = PlayerUiStyle.available();
+        commandBuilder.set("#JournalStyleRow.Visible", styles != null);
+        if (styles != null) {
+            boolean diamond = styles.usesDiamond(playerRef);
+            commandBuilder.set("#JournalStyleClassic.Disabled", !diamond);
+            commandBuilder.set("#JournalStyleDiamond.Disabled", diamond);
             eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#JournalStyleClassic",
                 new EventData().append("Action", "JournalStyleClassic"), false);
             eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#JournalStyleDiamond",
@@ -3459,16 +3453,11 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             return;
         }
         if (action.equals("JournalStyleClassic") || action.equals("JournalStyleDiamond")) {
-            if (!hasDiamondUi()) return;
-            var world = store.getExternalData().getWorld();
-            String command = action.equals("JournalStyleDiamond") ? "dui hud on" : "dui hud off";
-            CommandManager.get().handleCommand(playerRef, command).thenRun(() -> world.execute(() -> {
-                if (!ref.isValid()) return;
-                var player = store.getComponent(ref, Player.getComponentType());
-                if (player != null && player.getPageManager().getCustomPage() == this) {
-                    player.getPageManager().openCustomPage(ref, store, new QuestJournalPage(playerRef));
-                }
-            }));
+            var styles = PlayerUiStyle.available();
+            if (styles == null) return;
+            styles.setDiamond(playerRef, action.equals("JournalStyleDiamond"));
+            var player = store.getComponent(ref, Player.getComponentType());
+            if (player != null) player.getPageManager().openCustomPage(ref, store, new QuestJournalPage(playerRef));
             return;
         }
         if (action.equalsIgnoreCase("UseEnglishTranslations")) {
