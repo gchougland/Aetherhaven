@@ -1,5 +1,9 @@
 package com.hexvane.aetherhaven.ui;
 
+import com.hypixel.hytale.common.plugin.PluginIdentifier;
+import com.hypixel.hytale.server.core.command.system.CommandManager;
+import com.hypixel.hytale.server.core.plugin.PluginManager;
+import com.hypixel.hytale.server.core.plugin.PluginState;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 
 import com.hexvane.aetherhaven.AetherhavenConstants;
@@ -115,6 +119,13 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<QuestJournalPage.PageData> {
+    private static final PluginIdentifier DIAMOND_UI = new PluginIdentifier("Jacobwasbeast", "DiamondUI");
+
+    private static boolean hasDiamondUi() {
+        var addon = PluginManager.get().getPlugin(DIAMOND_UI);
+        return addon != null && addon.getState() == PluginState.ENABLED;
+    }
+
     private static final String QUEST_ROWS = "#QuestsPage #QuestsSplit #QuestListPane #QuestRowList";
     private static final String GUIDE_TOPIC_ROWS = "#GuidePage #GuideSplit #GuideListPane #GuideTopicRowList";
     private static final String GUIDE_MD_ROWS = "#GuidePage #GuideSplit #GuideDetailPane #GuideMarkdownHost";
@@ -915,6 +926,14 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
         @Nonnull World world,
         @Nonnull PlayerTownJournalState journalPrefs
     ) {
+        boolean styleAvailable = hasDiamondUi();
+        commandBuilder.set("#JournalStyleRow.Visible", styleAvailable);
+        if (styleAvailable) {
+            eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#JournalStyleClassic",
+                new EventData().append("Action", "JournalStyleClassic"), false);
+            eventBuilder.addEventBinding(CustomUIEventBindingType.Activating, "#JournalStyleDiamond",
+                new EventData().append("Action", "JournalStyleDiamond"), false);
+        }
         commandBuilder.set("#SettingsPersonalStatus.TextSpans", journalSettingsPersonalStatus != null ? journalSettingsPersonalStatus : Message.raw(""));
         commandBuilder.set("#SettingsEnglishCheck #CheckBox.Value", journalPrefs.isUseEnglishTranslations());
         eventBuilder.addEventBinding(CustomUIEventBindingType.ValueChanged, "#SettingsEnglishCheck #CheckBox",
@@ -2013,7 +2032,7 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
                 String titleStyle = row + " #Select #TopicTitle.Style";
                 commandBuilder.set(titleStyle + ".FontSize", 13);
                 commandBuilder.set(titleStyle + ".RenderBold", true);
-                // Depth 0 = welcome; depth 1 = main sections (Mechanics, Villagers). Deeper = leaf subpages — muted only.
+                // Depth 0 = welcome; depth 1 = main sections (Mechanics, Villagers). Deeper = leaf subpages â€” muted only.
                 if (depth <= 1) {
                     commandBuilder.set(titleStyle + ".TextColor", sel ? "#f4e8c8" : "#e8dcc8");
                 } else {
@@ -3437,6 +3456,19 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             UICommandBuilder cmd = new UICommandBuilder();
             cmd.set("#SettingsHudOpacityValue.TextSpans", Message.raw(opacityPercent + "%"));
             sendUpdate(cmd, new UIEventBuilder(), false);
+            return;
+        }
+        if (action.equals("JournalStyleClassic") || action.equals("JournalStyleDiamond")) {
+            if (!hasDiamondUi()) return;
+            var world = store.getExternalData().getWorld();
+            String command = action.equals("JournalStyleDiamond") ? "dui hud on" : "dui hud off";
+            CommandManager.get().handleCommand(playerRef, command).thenRun(() -> world.execute(() -> {
+                if (!ref.isValid()) return;
+                var player = store.getComponent(ref, Player.getComponentType());
+                if (player != null && player.getPageManager().getCustomPage() == this) {
+                    player.getPageManager().openCustomPage(ref, store, new QuestJournalPage(playerRef));
+                }
+            }));
             return;
         }
         if (action.equalsIgnoreCase("UseEnglishTranslations")) {
