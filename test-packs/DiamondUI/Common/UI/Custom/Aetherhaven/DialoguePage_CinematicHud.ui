@@ -1,0 +1,734 @@
+@AWKeyStyle = LabelStyle(FontName: "Secondary", FontSize: 15, LetterSpacing: 0.6, TextColor: #f3e5c5, RenderBold: true, VerticalAlignment: Center);
+@NameStyle = LabelStyle(FontName: "Secondary", FontSize: 19, LetterSpacing: 1.5, TextColor: #f3e5c5, RenderBold: true, VerticalAlignment: Center);
+@MeetNameStyle = LabelStyle(FontName: "Secondary", FontSize: 32, LetterSpacing: 2.5, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@MeetJobStyle = LabelStyle(FontName: "Secondary", FontSize: 17, LetterSpacing: 1, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@JobWordStyle = LabelStyle(FontName: "Secondary", FontSize: 11, LetterSpacing: 2.6, TextColor: #d6b46a, RenderBold: true, RenderUppercase: true, VerticalAlignment: Center);
+@JobLvStyle = LabelStyle(FontName: "Secondary", FontSize: 9, LetterSpacing: 1.6, TextColor: #8a7f64, RenderBold: true, RenderUppercase: true, VerticalAlignment: Center);
+@JobTaskStyle = LabelStyle(FontName: "Secondary", FontSize: 11, LetterSpacing: 0.4, TextColor: #8a7f64, HorizontalAlignment: End, VerticalAlignment: Center);
+@GiftTopStyle = LabelStyle(FontName: "Secondary", FontSize: 14, LetterSpacing: 0.5, TextColor: #beb08c, VerticalAlignment: Center);
+@GiftNameStyle = LabelStyle(FontName: "Secondary", FontSize: 19, LetterSpacing: 0.6, TextColor: #f3e5c5, RenderBold: true, VerticalAlignment: Center);
+@BodyTextStyle = LabelStyle(FontName: "Secondary", FontSize: 17, LetterSpacing: 0.3, TextColor: #f3e5c5, Wrap: true);
+@AWPopStyle = LabelStyle(FontName: "Secondary", FontSize: 18, LetterSpacing: 0.5, TextColor: #ff9ec7, RenderBold: true, VerticalAlignment: Center);
+@RepLabelStyle = LabelStyle(FontName: "Secondary", FontSize: 13, LetterSpacing: 0.4, TextColor: #f3e5c5, RenderBold: true, VerticalAlignment: Center);
+
+Group #AWDialogue {
+  Anchor: (Full: 0);
+  HitTestVisible: false;
+  LayoutMode: Full;
+
+  Group #TopBar {
+    Anchor: (Left: 0, Right: 0, Top: 0, Height: 110);
+    Background: (TexturePath: "AetherWalk/TopFade.png");
+  }
+
+  Group #DialoguePanel {
+    Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 280);
+    LayoutMode: Left;
+    Padding: (Left: 0, Right: 64, Top: 56, Bottom: 10);
+    Background: (TexturePath: "AetherWalk/PanelFade.png");
+
+    Group #AWLead {
+      FlexWeight: 3;
+    }
+
+    Group #DialogueFill {
+      LayoutMode: Left;
+      FlexWeight: 7;
+
+      // 0.18.11 (idea 3): the villager's side (name, line, text) | a short divider | the choices at full height
+      Group #DialogueColumns {
+        FlexWeight: 1;
+        LayoutMode: Left;
+
+        Group #DialogueLeftColumn {
+          FlexWeight: 18;
+          LayoutMode: Top;
+          Anchor: (Right: 40);
+
+      Group #AWHeaderStack {
+      LayoutMode: Full;
+      Anchor: (Bottom: 2, Height: 56);
+
+      Group #HeaderRow {
+        LayoutMode: Left;
+        Anchor: (Full: 0);
+        Padding: (Horizontal: 0, Vertical: 0);
+        HitTestVisible: false;
+
+        // name tag 3: with friendship the heart sits in a diamond frame, then the name in beige (no plaque)
+        Group #SpeakerNameWrap {
+          LayoutMode: Left;
+          Anchor: (Height: 56, Right: 12);
+
+          Group #RepHeartFrame {
+            Visible: false;
+            LayoutMode: Full;
+            Anchor: (Top: 6, Width: 56, Height: 56);
+            Background: (TexturePath: "AetherWalk/Clear.png");
+
+            // friendship badge (tools/gen_badge.py), in layers so it needs few pictures: base (frame, heart, lit gems),
+            // the meter line (white, tinted the level colour), the glowing tip while it fills, a gem's flash
+            AssetImage #RepHeart {
+              Anchor: (Left: 0, Top: 0, Width: 56, Height: 56);
+              AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Badge_B0.png";
+            }
+
+            Group #RepLine {
+              Anchor: (Left: 0, Top: 0, Width: 56, Height: 56);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/Clear.png");
+            }
+
+            Group #RepGemFlash {
+              Visible: false;
+              Anchor: (Left: 16, Top: 0, Width: 24, Height: 24);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/Clear.png");
+            }
+
+            Group #RepSpark {
+              Visible: false;
+              Anchor: (Left: 21, Top: 3, Width: 14, Height: 14);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/BadgeSpark.png");
+            }
+
+            Group #RepStar0 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 8, Height: 8);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/BadgeStar.png");
+            }
+
+            Group #RepStar1 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 8, Height: 8);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/BadgeStar.png");
+            }
+
+            Group #RepStar2 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 8, Height: 8);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/BadgeStar.png");
+            }
+
+            Group #RepPt0 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+
+            Group #RepPt1 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+
+            Group #RepPt2 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+
+            Group #RepPt3 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+
+            Group #RepPt4 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+
+            Group #RepPt5 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+
+            Group #RepPt6 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+
+            Group #RepPt7 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+
+            Group #RepPt8 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+
+            Group #RepPt9 {
+              Visible: false;
+              Anchor: (Left: 0, Top: 0, Width: 12, Height: 12);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/PointGem.png");
+            }
+          }
+
+          Group #SpeakerNameFrame {
+            LayoutMode: Left;
+            Anchor: (Left: 2, Height: 56);
+            Padding: (Horizontal: 0, Vertical: 0);
+
+            Label #Speaker {
+              Anchor: (Top: 26, Height: 29);
+              Style: @NameStyle;
+              Text: "";
+            }
+
+            // the name in its own font (tools/gen_name_font.py): one small picture per letter, placed by the server
+            Group #AWNameGlyphs {
+              Visible: false;
+              LayoutMode: Full;
+              Anchor: (Width: 1, Height: 56);
+              HitTestVisible: false;
+                Group #AWN0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                Group #AWN27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            }
+          }
+        }
+
+        Group #PortraitFrame {
+          Visible: false;
+          LayoutMode: Middle;
+          Anchor: (Width: 1, Height: 1);
+
+          AssetImage #Portrait {
+            Anchor: (Width: 1, Height: 1);
+            FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+          }
+        }
+
+        Group #HeaderSpacer {
+          FlexWeight: 1;
+        }
+
+        Group #ReputationBlock {
+          Visible: false;
+          LayoutMode: Middle;
+          Anchor: (Vertical: 0);
+
+          Label #ReputationLabel {
+            Anchor: (Right: 8);
+            Style: @RepLabelStyle;
+            Text: "";
+          }
+
+          Group #HeartSlots {
+            LayoutMode: Left;
+          }
+        }
+      }
+
+      // 0.62.24: the villager's job under the name, in the job's colour (the server fills it: DialogueJob)
+      Group #AWJobGlow { Visible: false; HitTestVisible: false; Anchor: (Left: -56, Top: -14, Width: 70, Height: 84); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #8a7440); }
+      Group #AWJobEdge { Visible: false; HitTestVisible: false; Anchor: (Left: -20, Top: 2, Width: 3, Height: 56); Background: #d6b46a; }
+      Group #AWJobLine {
+        Visible: false;
+        HitTestVisible: false;
+        Anchor: (Left: 2, Right: 0, Top: 46, Height: 14);
+
+        Label #AWJobWord { Anchor: (Left: 0, Top: 0, Width: 200, Height: 14); Style: @JobWordStyle; Text: ""; }
+        Group #AWJobBar {
+          Visible: false;
+          LayoutMode: Left;
+          Anchor: (Left: 150, Top: 3, Width: 116, Height: 8);
+          Group #AWJS0 { Anchor: (Width: 8, Height: 8, Right: 4); Background: #42392c; }
+          Group #AWJS1 { Anchor: (Width: 8, Height: 8, Right: 4); Background: #42392c; }
+          Group #AWJS2 { Anchor: (Width: 8, Height: 8, Right: 4); Background: #42392c; }
+          Group #AWJS3 { Anchor: (Width: 8, Height: 8, Right: 4); Background: #42392c; }
+          Group #AWJS4 { Anchor: (Width: 8, Height: 8, Right: 4); Background: #42392c; }
+          Group #AWJS5 { Anchor: (Width: 8, Height: 8, Right: 4); Background: #42392c; }
+          Group #AWJS6 { Anchor: (Width: 8, Height: 8, Right: 4); Background: #42392c; }
+          Group #AWJS7 { Anchor: (Width: 8, Height: 8, Right: 4); Background: #42392c; }
+          Group #AWJS8 { Anchor: (Width: 8, Height: 8, Right: 4); Background: #42392c; }
+          Group #AWJS9 { Anchor: (Width: 8, Height: 8); Background: #42392c; }
+        }
+        Label #AWJobLv { Visible: false; Anchor: (Left: 276, Top: 1, Width: 60, Height: 12); Style: @JobLvStyle; Text: ""; }
+        Label #AWJobTask { Visible: false; Anchor: (Right: 0, Top: 0, Width: 330, Height: 14); Style: @JobTaskStyle; Text: ""; }
+      }
+      }
+
+      // divider c: spans the text column, fading at both ends, a hollow diamond in the middle
+      Group #NameRule {
+        LayoutMode: Left;
+        Anchor: (Height: 14, Bottom: 2);
+        HitTestVisible: false;
+
+        Group #NameRuleCol {
+          FlexWeight: 1;
+          Anchor: (Height: 14);
+          LayoutMode: Left;
+            Group #NameRuleL { FlexWeight: 1; Anchor: (Height: 14); LayoutMode: Full; Background: (TexturePath: "AetherWalk/RuleL_a8.png");
+              // 0.62.29: the job's colour over the left half, fading into the beige towards the diamond (DialogueJob tints and shows it)
+              Group #AWRuleTint { Visible: false; HitTestVisible: false; Anchor: (Full: 0); Background: PatchStyle(TexturePath: "AetherWalk/RuleTintL.png", Color: #d6b46a); }
+            }
+            Group #NameRuleD { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+            Group #NameRuleR { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+        }
+
+      }
+
+          Group #TextBlock {
+            LayoutMode: Full;
+            FlexWeight: 1;
+            Padding: (Horizontal: 2, Vertical: 2);
+
+            Label #BodyText {
+              Anchor: (Full: 0);
+              Style: @BodyTextStyle;
+            }
+
+            Group #TextMask {
+              Visible: false;
+              Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 0);
+              LayoutMode: Full;
+              HitTestVisible: false;
+
+              Group #MaskBelow {
+                Anchor: (Left: 0, Right: 0, Top: 24, Bottom: 0);
+                Background: #05070a;
+              }
+
+              Group #MaskLine {
+                Anchor: (Left: 0, Right: 0, Top: 0, Height: 24);
+                LayoutMode: Full;
+                Group { Anchor: (Left: 0, Width: 9, Top: 0, Bottom: 0); Background: #05070a(0.125); }
+                Group { Anchor: (Left: 9, Width: 9, Top: 0, Bottom: 0); Background: #05070a(0.25); }
+                Group { Anchor: (Left: 18, Width: 9, Top: 0, Bottom: 0); Background: #05070a(0.375); }
+                Group { Anchor: (Left: 27, Width: 9, Top: 0, Bottom: 0); Background: #05070a(0.5); }
+                Group { Anchor: (Left: 36, Width: 9, Top: 0, Bottom: 0); Background: #05070a(0.625); }
+                Group { Anchor: (Left: 45, Width: 9, Top: 0, Bottom: 0); Background: #05070a(0.75); }
+                Group { Anchor: (Left: 54, Width: 9, Top: 0, Bottom: 0); Background: #05070a(0.875); }
+                Group { Anchor: (Left: 63, Right: 0, Top: 0, Bottom: 0); Background: #05070a; }
+              }
+            }
+
+          }
+        }
+
+        // the side divider: a short vertical line with the diamond, centred beside the choices
+        Group #AWSide {
+          FlexWeight: 1;
+          LayoutMode: Left;
+          Padding: (Top: 25);
+          HitTestVisible: false;
+
+          Group { FlexWeight: 1; }
+          Group #AWSideCol {
+            Anchor: (Width: 14);
+            LayoutMode: Top;
+            Group { FlexWeight: 1; }
+            Group #AWSideRule { Anchor: (Width: 14, Height: 92); Background: (TexturePath: "AetherWalk/RuleV.png"); }
+            Group { FlexWeight: 1; }
+          }
+          Group { FlexWeight: 1; }
+        }
+
+        Group #DialogueRightColumn {
+          FlexWeight: 11;
+          LayoutMode: Top;
+          Padding: (Top: 25);
+
+          Group #AWUp {
+            Visible: false;
+            LayoutMode: Middle;
+            Anchor: (Height: 14);
+            HitTestVisible: false;
+            AssetImage { Anchor: (Width: 16, Height: 9); AssetPath: "UI/Custom/Aetherhaven/AetherWalk/MoreUp.png"; }
+          }
+
+          Group #ChoicesFrame {
+            FlexWeight: 1;
+            LayoutMode: Full;
+            Padding: (Horizontal: 0, Vertical: 0);
+
+            Group #ChoicesScroll {
+              Anchor: (Full: 0);
+              LayoutMode: Top;
+
+              Group #ChoicesRoot {
+                LayoutMode: Top;
+              }
+            }
+
+            Group #CM1 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM2 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM3 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM4 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM5 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM6 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM7 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM8 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM9 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM10 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM11 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM12 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM13 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM14 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM15 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM16 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #05070a(0.25);
+              HitTestVisible: false;
+            }
+          }
+
+          Group #AWDown {
+            Visible: false;
+            LayoutMode: Middle;
+            Anchor: (Height: 14);
+            HitTestVisible: false;
+            AssetImage { Anchor: (Width: 16, Height: 9); AssetPath: "UI/Custom/Aetherhaven/AetherWalk/MoreDown.png"; }
+          }
+        }
+
+        Group #AWChoicesPad {
+          FlexWeight: 8;
+        }
+      }
+    }
+  }
+
+  Group #AWPopLayer {
+    Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 280);
+    LayoutMode: Left;
+    HitTestVisible: false;
+    Padding: (Left: 0, Right: 64, Top: 56, Bottom: 10);
+
+    Group {
+      FlexWeight: 3;
+    }
+
+    Group #AWPopCol {
+      FlexWeight: 7;
+      LayoutMode: Full;
+
+      Group #AWPop {
+        Visible: false;
+        LayoutMode: Left;
+        Anchor: (Left: 8, Top: 0, Width: 180, Height: 30);
+        HitTestVisible: false;
+
+        AssetImage #AWPopIcon {
+          Anchor: (Width: 30, Height: 24, Right: 4);
+          AssetPath: "UI/Custom/Aetherhaven/AetherWalk/PopHeart.png";
+        }
+
+        Label #AWPopText {
+          Style: @AWPopStyle;
+          Text: "";
+        }
+      }
+    }
+  }
+
+  // first meeting: name and job as a title card over the world, above the panel
+  Group #AWMeet {
+    Visible: false;
+    Anchor: (Left: 0, Right: 0, Bottom: 315, Height: 136);
+    LayoutMode: Left;
+    HitTestVisible: false;
+
+    Group { FlexWeight: 1; }
+
+    Group #AWMeetBox {
+      Anchor: (Width: 760, Height: 136);
+      LayoutMode: Top;
+      Padding: (Left: 150, Right: 150, Top: 14, Bottom: 10);
+      Background: (TexturePath: "AetherWalk/MeetGlow_a1.png");
+
+      Label #AWMeetName {
+        Anchor: (Height: 50);
+        Style: @MeetNameStyle;
+        Text: "";
+      }
+
+      Group #AWMeetGlyphRow {
+        Visible: false;
+        Anchor: (Height: 50);
+        LayoutMode: Left;
+        Group { FlexWeight: 1; }
+        Group #AWMeetGlyphs {
+          LayoutMode: Full;
+          Anchor: (Width: 1, Height: 50);
+            Group #AWM0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #AWM27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+        }
+        Group { FlexWeight: 1; }
+      }
+
+      Group #AWMeetRule {
+        Anchor: (Height: 14, Top: 2, Bottom: 6);
+        LayoutMode: Left;
+            Group #AWMeetRuleL { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+            Group #AWMeetRuleD { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+            Group #AWMeetRuleR { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+      }
+
+      Label #AWMeetJob {
+        Anchor: (Height: 28);
+        Style: @MeetJobStyle;
+        Text: "";
+      }
+    }
+
+    Group { FlexWeight: 1; }
+  }
+
+  // gift banner: what you handed over, sliding in above the panel
+  Group #AWGiftLayer {
+    Anchor: (Left: 0, Right: 0, Bottom: 276, Height: 64);
+    LayoutMode: Left;
+    HitTestVisible: false;
+    Padding: (Left: 0, Right: 64);
+
+    Group {
+      FlexWeight: 3;
+    }
+
+    Group #AWGiftCol {
+      FlexWeight: 7;
+      LayoutMode: Full;
+
+      Group #AWGift {
+        Visible: false;
+        Anchor: (Left: 0, Top: 0, Width: 360, Height: 64);
+        LayoutMode: Left;
+        Padding: (Left: 9, Right: 14);
+        Background: (TexturePath: "AetherWalk/GiftPlate_a1.png", Border: 14);
+
+        Group #AWGiftRing {
+          Anchor: (Width: 48, Height: 48, Top: 8);
+          LayoutMode: Middle;
+          Background: (TexturePath: "AetherWalk/GiftRing_a1.png");
+
+          AssetImage #AWGiftIcon {
+            Visible: false;
+            Anchor: (Width: 34, Height: 34);
+            AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+            FallbackTexturePath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+          }
+        }
+
+        Group #AWGiftText {
+          LayoutMode: Top;
+          Anchor: (Left: 12);
+          Padding: (Top: 9);
+
+          Label #AWGiftTop {
+            Anchor: (Height: 20);
+            Style: @GiftTopStyle;
+            Text: "You gave";
+          }
+
+          Label #AWGiftName {
+            Anchor: (Height: 26);
+            Style: @GiftNameStyle;
+            Text: "";
+          }
+        }
+      }
+    }
+  }
+
+  Group #AWControls {
+    Anchor: (Left: 34, Bottom: 18, Width: 340, Height: 36);
+    LayoutMode: Left;
+    HitTestVisible: false;
+    Padding: (Left: 12, Right: 12, Top: 4, Bottom: 4);
+
+    AssetImage #AWKey0 {
+      Anchor: (Width: 22, Height: 28, Right: 7);
+      AssetPath: "UI/Custom/Aetherhaven/AetherWalk/KeyWheel.png";
+    }
+    Label #AWKeyText0 {
+      Anchor: (Right: 22);
+      Style: @AWKeyStyle;
+      Text: "Choose";
+    }
+
+    AssetImage #AWKey1 {
+      Anchor: (Width: 22, Height: 28, Right: 7);
+      AssetPath: "UI/Custom/Aetherhaven/AetherWalk/KeyLeft.png";
+    }
+    Label #AWKeyText1 {
+      Anchor: (Right: 22);
+      Style: @AWKeyStyle;
+      Text: "Select";
+    }
+
+    AssetImage #AWKey2 {
+      Anchor: (Width: 22, Height: 28, Right: 7);
+      AssetPath: "UI/Custom/Aetherhaven/AetherWalk/KeyRight.png";
+    }
+    Label #AWKeyText2 {
+      Anchor: (Right: 0);
+      Style: @AWKeyStyle;
+      Text: "Leave";
+    }
+  }
+}

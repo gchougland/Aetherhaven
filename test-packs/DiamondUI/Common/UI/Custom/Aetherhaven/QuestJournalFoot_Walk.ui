@@ -1,0 +1,100 @@
+$C = "../Common.ui";
+$Sounds = "../Sounds.ui";
+
+@JFHead = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10.5, LetterSpacing: 2.6, TextColor: #d6b46a, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Start, VerticalAlignment: Center);
+@JFName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13.5, TextColor: #e8dcc8, RenderBold: true, HorizontalAlignment: Start, VerticalAlignment: Center);
+@JFSmall = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10.5, LetterSpacing: 2, TextColor: #beb08c, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@JFOn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, LetterSpacing: 2, TextColor: #1a1208, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@JFOff = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, LetterSpacing: 2, TextColor: #8f866e, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+Group #AFFoot {
+  LayoutMode: Top;
+  Anchor: (Top: 8, Height: 50);
+
+  Group #AFPlaces {
+    LayoutMode: Top;
+    Visible: false;
+    Anchor: (Height: 22);
+
+    Label #AFPlHead { Anchor: (Height: 20, Bottom: 2); Style: @JFHead; Text: "Pinned places"; }
+
+    Group #AFPl1 {
+      LayoutMode: Left;
+      Visible: false;
+      Anchor: (Bottom: 3, Height: 30);
+      Background: PatchStyle(TexturePath: "AetherWalk/QB_Fill9.png", Border: 14);
+
+      Group { Anchor: (Left: 6, Top: 7, Width: 16, Height: 16); HitTestVisible: false; Background: (TexturePath: "AetherWalk/NB_Dia.png", Color: #a89a6e); }
+      Label #AFPlName { Style: @JFName; FlexWeight: 1; Padding: (Left: 8); Text: ""; }
+      Button #AFPlOff {
+        LayoutMode: Full;
+        Anchor: (Width: 70);
+        Style: (
+          Default: (Background: #000000(0.0)),
+          Hovered: (Background: #ffffff(0.10)),
+          Pressed: (Background: #ffffff(0.16))
+        );
+        Label { Anchor: (Full: 0); HitTestVisible: false; Style: @JFSmall; Text: "Unpin"; }
+      }
+    }
+
+    Group #AFPl2 {
+      LayoutMode: Left;
+      Visible: false;
+      Anchor: (Bottom: 3, Height: 30);
+      Background: PatchStyle(TexturePath: "AetherWalk/QB_Fill9.png", Border: 14);
+
+      Group { Anchor: (Left: 6, Top: 7, Width: 16, Height: 16); HitTestVisible: false; Background: (TexturePath: "AetherWalk/NB_Dia.png", Color: #a89a6e); }
+      Label #AFPlName { Style: @JFName; FlexWeight: 1; Padding: (Left: 8); Text: ""; }
+      Button #AFPlOff {
+        LayoutMode: Full;
+        Anchor: (Width: 70);
+        Style: (
+          Default: (Background: #000000(0.0)),
+          Hovered: (Background: #ffffff(0.10)),
+          Pressed: (Background: #ffffff(0.16))
+        );
+        Label { Anchor: (Full: 0); HitTestVisible: false; Style: @JFSmall; Text: "Unpin"; }
+      }
+    }
+
+    Group #AFPl3 {
+      LayoutMode: Left;
+      Visible: false;
+      Anchor: (Bottom: 3, Height: 30);
+      Background: PatchStyle(TexturePath: "AetherWalk/QB_Fill9.png", Border: 14);
+
+      Group { Anchor: (Left: 6, Top: 7, Width: 16, Height: 16); HitTestVisible: false; Background: (TexturePath: "AetherWalk/NB_Dia.png", Color: #a89a6e); }
+      Label #AFPlName { Style: @JFName; FlexWeight: 1; Padding: (Left: 8); Text: ""; }
+      Button #AFPlOff {
+        LayoutMode: Full;
+        Anchor: (Width: 70);
+        Style: (
+          Default: (Background: #000000(0.0)),
+          Hovered: (Background: #ffffff(0.10)),
+          Pressed: (Background: #ffffff(0.16))
+        );
+        Label { Anchor: (Full: 0); HitTestVisible: false; Style: @JFSmall; Text: "Unpin"; }
+      }
+    }
+  }
+
+  Group #AFListRow {
+    LayoutMode: Left;
+    Anchor: (Height: 38);
+
+    Label #AFQLTitle { Style: @JFName; FlexWeight: 1; Text: "Quest list on screen"; }
+    Button #AFQL {
+      LayoutMode: Full;
+      Anchor: (Width: 72, Height: 28);
+      Style: (
+        Default: (Background: #000000(0.0)),
+        Hovered: (Background: #ffffff(0.10)),
+        Pressed: (Background: #ffffff(0.16))
+      );
+
+      Group #AFQLOn { Anchor: (Full: 0); HitTestVisible: false; Background: #d6b46a; Label { Anchor: (Full: 0); HitTestVisible: false; Style: @JFOn; Text: "On"; } }
+      Group #AFQLOff { Visible: false; Anchor: (Full: 0); HitTestVisible: false; Background: #2a2d30; Label { Anchor: (Full: 0); HitTestVisible: false; Style: @JFOff; Text: "Off"; } }
+    }
+  }
+}

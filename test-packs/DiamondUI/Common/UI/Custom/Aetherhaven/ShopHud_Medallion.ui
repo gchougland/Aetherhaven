@@ -1,0 +1,144 @@
+@SHNameStyle = LabelStyle(FontName: "Secondary", FontSize: 19, LetterSpacing: 1.0, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@SHPriceNumStyle = LabelStyle(FontName: "Secondary", FontSize: 18, TextColor: #d6b46a, RenderBold: true, VerticalAlignment: Center);
+@SHPriceForStyle = LabelStyle(FontName: "Secondary", FontSize: 14, LetterSpacing: 0.3, TextColor: #f3e5c5, VerticalAlignment: Center);
+@SHStockStyle = LabelStyle(FontName: "Secondary", FontSize: 13, LetterSpacing: 0.3, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: End, VerticalAlignment: Center);
+@SHDimStyle = LabelStyle(FontName: "Secondary", FontSize: 14, TextColor: #beb08c, VerticalAlignment: Center);
+@SHClosedStyle = LabelStyle(FontName: "Secondary", FontSize: 16, LetterSpacing: 0.6, TextColor: #f3e5c5, RenderBold: true, VerticalAlignment: Center);
+
+Group #ShopSpotStatusRoot {
+  Anchor: (Full: 0);
+  HitTestVisible: false;
+  LayoutMode: Full;
+
+  // 0.19.7: centred on the screen, just above the status bars (ShopHud.apply moves #ShopWrap's Bottom from the shopHudBottom setting)
+  Group #ShopWrap {
+    Anchor: (Left: 0, Right: 0, Bottom: 160, Height: 124);
+    LayoutMode: Middle;
+    HitTestVisible: false;
+
+  Group #ShopPanel {
+    Anchor: (Width: 464, Height: 124);
+    LayoutMode: Top;
+    HitTestVisible: false;
+    Padding: (Left: 40, Right: 51, Top: 19, Bottom: 11);
+    Background: (TexturePath: "AetherWalk/ShopPanel.png");
+
+    // the pieces Aetherhaven's own code writes to; ours are filled in from them (ShopHud.java)
+    Group #ShopLegacy {
+      Visible: false;
+      Label #ShopSpotHudTitle { Text: ""; }
+      Label #ItemLine { Text: " "; }
+      Label #PriceLine { Text: " "; }
+      Label #StockLine { Text: " "; }
+    }
+
+    Group #OpenPanel {
+      Visible: true;
+      LayoutMode: Left;
+      Anchor: (Height: 90);
+
+      Group #ShopMedal {
+        LayoutMode: Full;
+        Anchor: (Width: 90, Height: 90);
+
+        Group #ShopDiamond { Anchor: (Left: 10, Top: 10, Width: 70, Height: 70); Background: (TexturePath: "AetherWalk/ShopDiamond.png"); }
+        AssetImage #ShopIcon {
+          Visible: false;
+          Anchor: (Left: 29, Top: 29, Width: 32, Height: 32);
+          AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+          FallbackTexturePath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+        }
+      }
+
+      Group #ShopText {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Anchor: (Left: 11);
+
+        Group #ShopNameRow {
+          Anchor: (Height: 34);
+          LayoutMode: Full;
+          Label #SHNameFallback { Visible: false; Anchor: (Left: 0, Top: 0, Right: 0, Height: 34); Style: @SHNameStyle; Text: ""; }
+          Group #SHNameGlyphs {
+            Visible: false;
+            LayoutMode: Full;
+            Anchor: (Left: 0, Top: 0, Width: 1, Height: 34);
+            HitTestVisible: false;
+          Group #SHN0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #SHN27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          }
+        }
+
+        Group #ShopRule {
+          LayoutMode: Left;
+          Anchor: (Height: 11);
+          Group { FlexWeight: 1; Anchor: (Height: 11); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+          Group { Anchor: (Width: 11, Height: 11); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+          Group { FlexWeight: 1; Anchor: (Height: 11); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+        }
+
+        Group #ShopPriceRow {
+          LayoutMode: Left;
+          Anchor: (Top: 5, Height: 24);
+          Label #ShopPriceNum { Anchor: (Width: 13, Height: 24); Style: @SHPriceNumStyle; Text: ""; }
+          Group #ShopCoinWrap {
+            LayoutMode: Middle;
+            Anchor: (Width: 21, Height: 24);
+            Group #ShopCoin { Anchor: (Width: 16, Height: 16); Background: (TexturePath: "AetherWalk/ShopCoin.png"); }
+          }
+          Label #ShopPriceFor { Anchor: (Width: 72, Height: 24); Style: @SHPriceForStyle; Text: ""; }
+          Label #ShopStock { FlexWeight: 1; Anchor: (Height: 24); Style: @SHStockStyle; Text: ""; }
+        }
+
+        Group #DetailRow {
+          Visible: false;
+          LayoutMode: Left;
+          Anchor: (Height: 20);
+          Label #DetailLine { FlexWeight: 1; Anchor: (Height: 20); Style: @SHDimStyle; Text: " "; }
+        }
+        Label #SellerLine { Visible: false; Anchor: (Height: 20); Style: @SHDimStyle; Text: " "; }
+      }
+    }
+
+    Group #ClosedPanel {
+      Visible: false;
+      LayoutMode: Left;
+      Anchor: (Height: 90);
+      Group #ClosedMedal { Anchor: (Width: 52, Height: 90); LayoutMode: Middle; Group { Anchor: (Width: 45, Height: 45); Background: (TexturePath: "AetherWalk/ShopDiamond.png"); } }
+      Label #ClosedLine { FlexWeight: 1; Anchor: (Left: 11, Height: 90); Style: @SHClosedStyle; Text: " "; }
+    }
+
+    // 0.19.8: Aetherhaven's two hint lines ("Use the shop spot to buy", "NPC stock restocks at dawn") are written here but not shown
+    Group #HintRows {
+      LayoutMode: Top;
+      Visible: false;
+    }
+  }
+  }
+}

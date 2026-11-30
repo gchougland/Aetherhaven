@@ -1,0 +1,58 @@
+$C = "../Common.ui";
+
+@DialogueItemSlotSize = 40;
+@DialogueItemSlotSpacing = 4;
+@DialogueItemSlotsPerRow = 4;
+@DialogueItemGridWidth = @DialogueItemSlotSize * @DialogueItemSlotsPerRow + @DialogueItemSlotSpacing * (@DialogueItemSlotsPerRow - 1);
+@DialogueItemGridHeight = @DialogueItemSlotSize;
+@RowLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, LetterSpacing: 0.4, TextColor: #f3e5c5, Wrap: true, VerticalAlignment: Center);
+@RowLblOn = (...@RowLbl, TextColor: #1b1f29);
+@RowLblOff = (...@RowLbl, TextColor: #6d6658);
+@RowStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@RowLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/BeigePlain.png", Border: 10), LabelStyle: (...@RowLblOn)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/BeigePlainPressed.png", Border: 10), LabelStyle: (...@RowLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@RowLblOff))
+);
+
+// The text is a TextButton so the highlight can turn it dark on the client (Aetherhaven's text and click are moved onto #RowBtn).
+Group #Row {
+  LayoutMode: Left;
+  Anchor: (Bottom: 2);
+
+  AssetImage #ChoiceIcon {
+    Anchor: (Width: 22, Height: 22, Right: 6);
+    Visible: false;
+    FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+  }
+
+  TextButton #RowBtn {
+    Style: @RowStyle;
+    FlexWeight: 1;
+    Padding: (Left: 12, Right: 10, Top: 4, Bottom: 4);
+    Text: "";
+  }
+
+  Group #ItemRequirementsPanel {
+    LayoutMode: Middle;
+    Anchor: (Width: @DialogueItemGridWidth, Height: @DialogueItemGridHeight);
+
+    ItemGrid #RequirementItems {
+      Anchor: (Width: @DialogueItemGridWidth, Height: @DialogueItemGridHeight);
+      SlotsPerRow: @DialogueItemSlotsPerRow;
+      Style: (
+        SlotSize: @DialogueItemSlotSize,
+        SlotIconSize: 26,
+        SlotSpacing: @DialogueItemSlotSpacing,
+        SlotBackground: "AetherWalk/ShopDiamond.png"
+      );
+    }
+  }
+
+  Label #ItemName {
+    Visible: false;
+    Anchor: (Left: 10);
+    Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, LetterSpacing: 0.4, TextColor: #f6d66b, RenderBold: true, VerticalAlignment: Center);
+    Text: "";
+  }
+}

@@ -1,0 +1,41 @@
+$C = "../Common.ui";
+$Sounds = "../Sounds.ui";
+
+@JRTitle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #e8dcc8, RenderBold: true, Wrap: true, HorizontalAlignment: Start, VerticalAlignment: Center);
+
+Group #QuestRow {
+  LayoutMode: Left;
+  Anchor: (Bottom: 6, Height: 50);
+  Background: PatchStyle(TexturePath: "AetherWalk/QB_Fill9.png", Border: 14);
+
+  Group { Anchor: (Left: 6, Top: 8, Width: 3, Bottom: 8); HitTestVisible: false; Background: #d6b46a; }
+
+  Button #Select {
+    LayoutMode: Left;
+    FlexWeight: 1;
+    Padding: (Horizontal: 12, Vertical: 4);
+    Style: (
+      Default: (Background: #000000(0.0)),
+      Hovered: (Background: #ffffff(0.08)),
+      Pressed: (Background: #ffffff(0.12))
+    );
+
+    Label #QuestTitle {
+      Style: @JRTitle;
+      FlexWeight: 1;
+    }
+  }
+
+  Button #PinRow {
+    LayoutMode: Middle;
+    Anchor: (Width: 46);
+    Style: (
+      Default: (Background: #000000(0.0)),
+      Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #d6b46a(0.55))),
+      Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #d6b46a(0.8)))
+    );
+
+    Group #PinOff { Anchor: (Width: 22, Height: 22); HitTestVisible: false; Background: (TexturePath: "AetherWalk/WDia.png", Color: #8a7440); }
+    Group #PinOn { Visible: false; Anchor: (Width: 22, Height: 22); HitTestVisible: false; Background: (TexturePath: "AetherWalk/NB_Dia.png", Color: #d6b46a); }
+  }
+}

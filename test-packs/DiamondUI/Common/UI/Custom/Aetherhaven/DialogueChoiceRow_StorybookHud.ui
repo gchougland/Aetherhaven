@@ -1,0 +1,18 @@
+Group #Row {
+  LayoutMode: Left;
+  Anchor: (Bottom: 2);
+  Padding: (Left: 24, Right: 14, Top: 5, Bottom: 5);
+  Background: #000000(0);
+  HitTestVisible: false;
+
+  AssetImage #ChoiceIcon {
+    Anchor: (Width: 22, Height: 22, Right: 10);
+    Visible: false;
+    FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+  }
+
+  Label #Text {
+    Style: LabelStyle(FontName: "Secondary", FontSize: 17, LetterSpacing: 0.4, TextColor: #4a3626, Wrap: true);
+    FlexWeight: 1;
+  }
+}

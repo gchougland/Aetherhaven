@@ -1,0 +1,30 @@
+Group #Row {
+  LayoutMode: Left;
+  Anchor: (Bottom: 2);
+  Padding: (Left: 6, Right: 10, Top: 4, Bottom: 4);
+  Background: #000000(0);
+  HitTestVisible: false;
+
+  Group #AWArrowBox {
+    LayoutMode: Middle;
+    Anchor: (Width: 12, Height: 20, Right: 6);
+
+    AssetImage #AWArrow {
+      Visible: false;
+      Anchor: (Width: 9, Height: 12);
+      AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Tri.png";
+    }
+  }
+
+  AssetImage #ChoiceIcon {
+    Anchor: (Width: 22, Height: 22, Right: 8);
+    Visible: false;
+    FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+  }
+
+  Label #Text {
+    Style: LabelStyle(FontName: "Secondary", FontSize: 16, LetterSpacing: 0.4, TextColor: #f3e5c5, Wrap: true, VerticalAlignment: Center);
+    FlexWeight: 1;
+    Anchor: (Right: 8);
+  }
+}

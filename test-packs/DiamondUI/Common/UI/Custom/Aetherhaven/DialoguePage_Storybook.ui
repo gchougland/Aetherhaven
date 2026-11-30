@@ -1,0 +1,297 @@
+$C = "../Common.ui";
+
+@NameStyle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 20, LetterSpacing: 0.6, TextColor: #ffffff, RenderBold: true, VerticalAlignment: Center);
+@BodyTextStyle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 20, LetterSpacing: 0.3, TextColor: #4a3626, RenderBold: true, Wrap: true);
+@RepLabelStyle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, LetterSpacing: 0.4, TextColor: #4a3626, RenderBold: true, VerticalAlignment: Center);
+
+$C.@PageOverlay {
+  Background: #000000(0);
+  LayoutMode: Full;
+
+  // No cinema bars in the storybook look; the group stays so the entrance animation has something to move.
+  Group #TopBar {
+    Anchor: (Left: 0, Right: 0, Top: 0, Height: 110);
+    LayoutMode: Full;
+  }
+
+  Group #DialoguePanel {
+    Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 560);
+    LayoutMode: Full;
+
+    Group #DialogueFill {
+      LayoutMode: Full;
+      Anchor: (Full: 0);
+
+      Group #DialogueColumns {
+        LayoutMode: Full;
+        Anchor: (Full: 0);
+
+        // Choices: their own bubble, top right (like Animal Crossing)
+        Group #DialogueRightColumn {
+          LayoutMode: Full;
+          Anchor: (Right: 150, Top: 0, Width: 520, Height: 292);
+          Background: (TexturePath: "AetherWalk/StoryBubble.png", Border: 30);
+          Padding: (Left: 16, Right: 16, Top: 16, Bottom: 22);
+
+          Group #ChoicesFrame {
+            LayoutMode: Full;
+            Anchor: (Full: 0);
+
+            Group #ChoicesScroll {
+              Anchor: (Full: 0);
+              LayoutMode: TopScrolling;
+              ScrollbarStyle: $C.@DefaultScrollbarStyle;
+
+              Group #ChoicesRoot {
+                LayoutMode: Top;
+              }
+            }
+
+            Group #CM1 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM2 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM3 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM4 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM5 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM6 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM7 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM8 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM9 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM10 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM11 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM12 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM13 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM14 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM15 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+            Group #CM16 {
+              Visible: false;
+              Anchor: (Full: 0);
+              Background: #fff6df(0.25);
+              HitTestVisible: false;
+            }
+
+          }
+        }
+
+        // The speech card
+        Group #DialogueLeftColumn {
+          LayoutMode: Full;
+          Anchor: (Left: 330, Right: 330, Bottom: 34, Height: 196);
+          Background: (TexturePath: "AetherWalk/StoryCard.png", Border: 56);
+
+          Group #TextBlock {
+            LayoutMode: Full;
+            Anchor: (Left: 64, Right: 64, Top: 46, Bottom: 34);
+
+            Label #BodyText {
+              Anchor: (Full: 0);
+              Style: @BodyTextStyle;
+            }
+
+            Group #TextMask {
+              Visible: false;
+              Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 0);
+              LayoutMode: Full;
+              HitTestVisible: false;
+
+              Group #MaskBelow {
+                Anchor: (Left: 0, Right: 0, Top: 24, Bottom: 0);
+                Background: #fff6df;
+              }
+
+              Group #MaskLine {
+                Anchor: (Left: 0, Right: 0, Top: 0, Height: 24);
+                LayoutMode: Full;
+                Group { Anchor: (Left: 0, Width: 9, Top: 0, Bottom: 0); Background: #fff6df(0.125); }
+                Group { Anchor: (Left: 9, Width: 9, Top: 0, Bottom: 0); Background: #fff6df(0.25); }
+                Group { Anchor: (Left: 18, Width: 9, Top: 0, Bottom: 0); Background: #fff6df(0.375); }
+                Group { Anchor: (Left: 27, Width: 9, Top: 0, Bottom: 0); Background: #fff6df(0.5); }
+                Group { Anchor: (Left: 36, Width: 9, Top: 0, Bottom: 0); Background: #fff6df(0.625); }
+                Group { Anchor: (Left: 45, Width: 9, Top: 0, Bottom: 0); Background: #fff6df(0.75); }
+                Group { Anchor: (Left: 54, Width: 9, Top: 0, Bottom: 0); Background: #fff6df(0.875); }
+                Group { Anchor: (Left: 63, Right: 0, Top: 0, Bottom: 0); Background: #fff6df; }
+              }
+            }
+          }
+        }
+
+        // Season ornament along the bottom edge of the card
+        Group {
+          LayoutMode: Middle;
+          Anchor: (Left: 0, Right: 0, Bottom: 23, Height: 22);
+          HitTestVisible: false;
+
+          Group #StoryOrnament {
+            Anchor: (Width: 472, Height: 22);
+            Background: "../ContainerDecorationBottomSpring.png";
+          }
+        }
+      }
+
+      // Name tag sitting on the card's top edge
+      Group #HeaderRow {
+        LayoutMode: Left;
+        Anchor: (Left: 380, Bottom: 208, Height: 44, Width: 900);
+        HitTestVisible: true;
+
+        Group #RepHeartFrame {
+          Visible: false;
+          LayoutMode: Middle;
+          Anchor: (Width: 34, Height: 34, Right: 6);
+          TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+          TooltipText: "";
+
+          AssetImage #RepHeart {
+            Anchor: (Width: 28, Height: 26);
+            AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Heart_0_00.png";
+          }
+        }
+
+        Group #PortraitFrame {
+          Visible: false;
+          LayoutMode: Middle;
+          Anchor: (Width: 1, Height: 1);
+
+          AssetImage #Portrait {
+            Anchor: (Width: 1, Height: 1);
+            FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+          }
+        }
+
+        Group #SpeakerNameWrap {
+          LayoutMode: Middle;
+          Anchor: (Right: 12, Vertical: 0);
+
+          Group #SpeakerNameFrame {
+            LayoutMode: Middle;
+            Anchor: (Height: 44);
+            Padding: (Left: 24, Right: 24, Top: 0, Bottom: 5);
+            Background: (TexturePath: "AetherWalk/TagPill.png", Border: 16, Color: #a777e0);
+
+            Label #Speaker {
+              Style: @NameStyle;
+              Text: "";
+            }
+          }
+        }
+
+        Group #HeaderSpacer {
+          FlexWeight: 1;
+        }
+
+        Group #ReputationBlock {
+          Visible: false;
+          LayoutMode: Middle;
+          Anchor: (Vertical: 0);
+
+          Label #ReputationLabel {
+            Anchor: (Right: 8);
+            Style: @RepLabelStyle;
+            Text: "";
+          }
+
+          Group #HeartSlots {
+            TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+            LayoutMode: Left;
+          }
+        }
+      }
+
+      Group #NameRule {
+        Visible: false;
+        Anchor: (Left: 0, Width: 1, Height: 1, Top: 0);
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

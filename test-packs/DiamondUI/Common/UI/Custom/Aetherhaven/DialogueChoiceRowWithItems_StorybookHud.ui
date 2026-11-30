@@ -1,0 +1,60 @@
+Group #Row {
+  LayoutMode: Left;
+  Anchor: (Bottom: 2);
+  Padding: (Left: 24, Right: 14, Top: 5, Bottom: 5);
+  Background: #000000(0);
+  HitTestVisible: false;
+
+  Group #ChoiceIconFrame {
+    LayoutMode: Middle;
+    Anchor: (Width: 24, Height: 24, Right: 8);
+
+    AssetImage #ChoiceIcon {
+      Anchor: (Width: 24, Height: 24);
+      Visible: false;
+      FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+    }
+  }
+
+  Label #Text {
+    Style: LabelStyle(FontName: "Secondary", FontSize: 17, LetterSpacing: 0.4, TextColor: #4a3626, Wrap: true, VerticalAlignment: Center);
+    FlexWeight: 1;
+    Anchor: (Right: 8);
+  }
+
+  Group #AWItems {
+    LayoutMode: Left;
+    Anchor: (Height: 40);
+    AssetImage #AWItem0 {
+      Visible: false;
+      Anchor: (Width: 36, Height: 36, Right: 4);
+      AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+      FallbackTexturePath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+    }
+    AssetImage #AWItem1 {
+      Visible: false;
+      Anchor: (Width: 36, Height: 36, Right: 4);
+      AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+      FallbackTexturePath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+    }
+    AssetImage #AWItem2 {
+      Visible: false;
+      Anchor: (Width: 36, Height: 36, Right: 4);
+      AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+      FallbackTexturePath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+    }
+    AssetImage #AWItem3 {
+      Visible: false;
+      Anchor: (Width: 36, Height: 36, Right: 4);
+      AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+      FallbackTexturePath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+    }
+  }
+
+  Label #ItemName {
+    Visible: false;
+    Anchor: (Left: 10);
+    Style: LabelStyle(FontName: "Secondary", FontSize: 16, LetterSpacing: 0.4, TextColor: #8a4f1c, RenderBold: true, VerticalAlignment: Center);
+    Text: "";
+  }
+}

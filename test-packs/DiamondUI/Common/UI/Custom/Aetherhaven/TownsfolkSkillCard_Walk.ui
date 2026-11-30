@@ -1,0 +1,75 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+@PfBtnLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, LetterSpacing: 0.3, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfBtnLblDim = (...@PfBtnLbl, TextColor: #6d6658);
+@PfBuyLbl = (...@PfBtnLbl, FontSize: 14, LetterSpacing: 1.5, RenderUppercase: true, TextColor: #1b1f29);
+@PfLinkLbl = (...@PfBtnLbl, FontSize: 11, TextColor: #beb08c);
+@PfLinkLblOn = (...@PfLinkLbl, TextColor: #f3e5c5);
+@PfLinkLblDim = (...@PfLinkLbl, TextColor: #5a5242);
+@PfLink = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@PfPrimary = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@PfEyebrow = (FontName: "Secondary", FontSize: 11, LetterSpacing: 2.5, TextColor: #96896c, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfEyebrowL = (...@PfEyebrow, HorizontalAlignment: Start);
+@PfEyebrowR = (...@PfEyebrow, HorizontalAlignment: End);
+@PfDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfDimWrap = (...@PfDim, Wrap: true);
+@PfTown = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, LetterSpacing: 1, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfKit = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, RenderBold: true, TextColor: #e6dcc0, Wrap: true, VerticalAlignment: Center);
+@PfAttrNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 28, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfAttrName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfSkillName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfSkillNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+Group {
+  LayoutMode: Top;
+  Anchor: (Width: 188, Height: 106);
+  Group { Anchor: (Height: 60); LayoutMode: Middle;
+    Group {
+      Anchor: (Width: 58, Height: 58);
+      LayoutMode: Full;
+      Background: PatchStyle(TexturePath: "AetherWalk/ShopDiamond.png", Border: 0);
+      AssetImage #Icon { Anchor: (Left: 15, Top: 15, Width: 28, Height: 28); }
+    }
+  }
+  Label #Name { Anchor: (Height: 16); Style: @PfSkillName; Text: ""; }
+  Group { Anchor: (Height: 18); LayoutMode: Middle;
+    Group {
+      LayoutMode: Left;
+      Anchor: (Width: 138, Height: 18);
+      Label #Level { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Anchor: (Width: 28, Height: 18); Style: @PfSkillNum; Text: ""; }
+        Group #Pip0 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+        Group #Pip1 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+        Group #Pip2 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+        Group #Pip3 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+        Group #Pip4 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+        Group #Pip5 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+        Group #Pip6 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+        Group #Pip7 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+        Group #Pip8 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+        Group #Pip9 { Anchor: (Width: 11, Height: 11, Top: 3); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+    }
+  }
+  Label #Tier { Visible: false; Anchor: (Height: 1); Style: @PfDim; Text: ""; }
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 18, Left: 12);
+    TextButton #Train { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: @PfLink; Anchor: (Width: 90, Height: 18); Padding: (Full: 0); Text: ""; }
+    TextButton #SpendPoint { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: @PfLink; Anchor: (Width: 70, Height: 18); Padding: (Full: 0); Text: "Point +1"; }
+  }
+}

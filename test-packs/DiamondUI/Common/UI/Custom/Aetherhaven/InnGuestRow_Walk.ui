@@ -1,0 +1,8 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+Group {
+  Anchor: (Bottom: 8, Height: 84);
+  LayoutMode: Left;
+}

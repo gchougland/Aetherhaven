@@ -1,0 +1,83 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+@PfBtnLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, LetterSpacing: 0.3, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfBtnLblDim = (...@PfBtnLbl, TextColor: #6d6658);
+@PfBuyLbl = (...@PfBtnLbl, FontSize: 14, LetterSpacing: 1.5, RenderUppercase: true, TextColor: #1b1f29);
+@PfLinkLbl = (...@PfBtnLbl, FontSize: 11, TextColor: #beb08c);
+@PfLinkLblOn = (...@PfLinkLbl, TextColor: #f3e5c5);
+@PfLinkLblDim = (...@PfLinkLbl, TextColor: #5a5242);
+@PfLink = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@PfPrimary = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@PfEyebrow = (FontName: "Secondary", FontSize: 11, LetterSpacing: 2.5, TextColor: #96896c, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfEyebrowL = (...@PfEyebrow, HorizontalAlignment: Start);
+@PfEyebrowR = (...@PfEyebrow, HorizontalAlignment: End);
+@PfDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfDimWrap = (...@PfDim, Wrap: true);
+@PfTown = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, LetterSpacing: 1, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfKit = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, RenderBold: true, TextColor: #e6dcc0, Wrap: true, VerticalAlignment: Center);
+@PfAttrNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 28, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfAttrName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfSkillName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfSkillNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+
+@CmProf = (...@PfEyebrow, TextColor: #d6b46a);
+@CmRep = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #f0b4c0, HorizontalAlignment: Center, VerticalAlignment: Center);
+@CmLevel = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@CmNote = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, TextColor: #96896c, Wrap: true, VerticalAlignment: Center);
+@CmPerk = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, RenderBold: true, TextColor: #d6b46a, Wrap: true, HorizontalAlignment: Center);
+@CmNeedNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@CmNeed = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@CmHead = (...@PfEyebrowL, FontSize: 12, TextColor: #d6b46a);
+@CmSub = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
+@CmThr = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 1.8, RenderUppercase: true, TextColor: #96896c);
+@CmRew = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5);
+@CmCraft = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, TextColor: #96896c);
+@CmStatus = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 1.8, RenderBold: true, RenderUppercase: true, TextColor: #8fd18f, HorizontalAlignment: End, VerticalAlignment: Center, Wrap: true);
+@CmGift = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #e6dcc0, VerticalAlignment: Center);
+@CmPref = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 1.6, RenderBold: true, RenderUppercase: true, HorizontalAlignment: End, VerticalAlignment: Center);
+@CmEmpty = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #6d6658, Wrap: true, VerticalAlignment: Center);
+@CmTab = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@PfBtnLbl, TextColor: #beb08c)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl, TextColor: #d6b46a)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@CmGhost = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@PfBtnLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+
+Group {
+  LayoutMode: Full;
+  Anchor: (Width: 26, Height: 26, Right: 4);
+  Background: PatchStyle(TexturePath: "AetherWalk/PfHeart.png", Color: #3a3225);
+  Group #FgWrap {
+    LayoutMode: Middle;
+    Anchor: (Full: 0);
+    Group #Fg {
+      Anchor: (Width: 20, Height: 20);
+      Background: (TexturePath: "AetherWalk/PfHeart.png");
+    }
+  }
+}

@@ -1,0 +1,13 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+Group {
+  Anchor: (Height: 40);
+  Label #FootText {
+    Anchor: (Left: 4, Top: 8, Width: 224, Height: 30);
+    Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, RenderBold: true, TextColor: #96896c, HorizontalAlignment: Start, VerticalAlignment: Start, Wrap: true);
+    HitTestVisible: false;
+    Text: "";
+  }
+}

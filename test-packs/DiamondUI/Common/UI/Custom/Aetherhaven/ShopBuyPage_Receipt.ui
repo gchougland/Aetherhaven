@@ -1,0 +1,333 @@
+$C = "../Common.ui";
+$Sounds = "../Sounds.ui";
+
+@BQBtnLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, LetterSpacing: 0.4, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@BQBtnLblDim = (...@BQBtnLbl, TextColor: #6d6658);
+@BQRoundLbl = (...@BQBtnLbl, FontSize: 22);
+@BQBuyLbl = (...@BQBtnLbl, FontSize: 14, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Start);
+@BQBuyLblOn = (...@BQBuyLbl, TextColor: #fff4dc);
+@BQBuyLblOff = (...@BQBuyLbl, TextColor: #5e5644);
+@BQCancelLbl = (...@BQBtnLbl, FontSize: 14, TextColor: #beb08c);
+@BQCancelLblOn = (...@BQCancelLbl, TextColor: #f3e5c5);
+
+@BQGhost = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@BQBtnLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@BQBtnLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@BQBtnLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@BQBtnLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@BQRound = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopRound.png"), LabelStyle: (...@BQRoundLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopRoundHover.png"), LabelStyle: (...@BQRoundLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopRoundHover.png"), LabelStyle: (...@BQRoundLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopRound.png"), LabelStyle: (...@BQBtnLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@BQBuy = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@BQBuyLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@BQBuyLblOn)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@BQBuyLblOn)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@BQBuyLblOff)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@BQCancel = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@BQCancelLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@BQCancelLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@BQCancelLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@BQCancelLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+// 0.62.89 quantity: diamond keys on the plate's ends, clickable bar segments
+@BQKeyMinus = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_DiaMinus.png"), LabelStyle: (...@BQBtnLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_DiaMinusHot.png"), LabelStyle: (...@BQBtnLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_DiaMinusPress.png"), LabelStyle: (...@BQBtnLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_DiaMinusOff.png"), LabelStyle: (...@BQBtnLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@BQKeyPlus = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_DiaPlus.png"), LabelStyle: (...@BQBtnLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_DiaPlusHot.png"), LabelStyle: (...@BQBtnLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_DiaPlusPress.png"), LabelStyle: (...@BQBtnLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_DiaPlusOff.png"), LabelStyle: (...@BQBtnLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@BQSeg = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@BQBtnLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_SegHot.png", Border: 2), LabelStyle: (...@BQBtnLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/AfQ_SegPress.png", Border: 2), LabelStyle: (...@BQBtnLbl)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@BQBtnLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@BQNameStyle = LabelStyle(FontName: "Secondary", FontSize: 22, LetterSpacing: 1.2, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@BQSubStyle = LabelStyle(FontName: "Secondary", FontSize: 13, LetterSpacing: 0.3, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@BQNumStyle = LabelStyle(FontName: "Secondary", FontSize: 32, TextColor: #d6b46a, RenderBold: true, HorizontalAlignment: End, VerticalAlignment: Center);
+@BQMaxStyle = LabelStyle(FontName: "Secondary", FontSize: 14, LetterSpacing: 0.3, TextColor: #beb08c, HorizontalAlignment: Start, VerticalAlignment: Center);
+@BQPriceNum = LabelStyle(FontName: "Secondary", FontSize: 18, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: End, VerticalAlignment: Center);
+@BQMultStyle = LabelStyle(FontName: "Secondary", FontSize: 16, TextColor: #beb08c, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@BQUnitStyle = LabelStyle(FontName: "Secondary", FontSize: 12, LetterSpacing: 0.4, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@BQTotalLbl = LabelStyle(FontName: "Secondary", FontSize: 15, LetterSpacing: 0.3, TextColor: #beb08c, VerticalAlignment: Center);
+@BQNoteStyle = LabelStyle(FontName: "Secondary", FontSize: 13, TextColor: #e8a0a0, HorizontalAlignment: Center, VerticalAlignment: Center);
+@BQBtnPriceStyle = LabelStyle(FontName: "Secondary", FontSize: 18, TextColor: #d6b46a, RenderBold: true, HorizontalAlignment: End, VerticalAlignment: Center);
+@BQHidden = LabelStyle(FontSize: 6, TextColor: #ffffff(0));
+
+$C.@PageOverlay {
+  LayoutMode: Middle;
+
+  Group #BQCard {
+    Anchor: (Width: 340, Height: 460);
+    LayoutMode: Full;
+    Background: (TexturePath: "AetherWalk/ShopCard.png");
+
+    Group #BQGlow { Anchor: (Left: 50, Top: 0, Width: 240, Height: 190); HitTestVisible: false; Background: (TexturePath: "AetherWalk/ShopGlow.png"); }
+
+    // the pieces Aetherhaven's own code writes to; ours are filled in from them (ShopBuy.java)
+    Group #BQLegacy {
+      Visible: false;
+      Label #BuyTitle { Style: @BQHidden; Text: ""; }
+      Label #ItemLine { Style: @BQHidden; Text: ""; }
+      Label #PriceLine { Style: (...@BQHidden, TextColor: #dce4ec); Text: ""; }
+      Label #StockLine { Style: @BQHidden; Text: ""; }
+      Label #QtyValue { Style: (...@BQHidden, TextColor: #e8dcc8); Text: ""; }
+      Label #Dec10Hint { Style: @BQHidden; Text: ""; }
+      Label #Inc10Hint { Style: @BQHidden; Text: ""; }
+    }
+
+    Group #BQCol {
+      LayoutMode: Top;
+      Padding: (Left: 44, Right: 44, Top: 30, Bottom: 20);
+
+      Group #BQMedal {
+        LayoutMode: Middle;
+        Anchor: (Height: 92);
+        Group #BQMedalBox {
+          LayoutMode: Full;
+          Anchor: (Width: 92, Height: 92);
+          Group #BQDiamond { Anchor: (Left: 4, Top: 4, Width: 84, Height: 84); Background: (TexturePath: "AetherWalk/ShopDiamond.png"); }
+          Button #ItemCell {
+            Anchor: (Left: 28, Top: 28, Width: 36, Height: 36);
+            TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+            Style: (Default: (Background: PatchStyle(Color: #000000(0))), Hovered: (Background: PatchStyle(Color: #000000(0))), Pressed: (Background: PatchStyle(Color: #000000(0))), Disabled: (Background: PatchStyle(Color: #000000(0))));
+            ItemIcon #Icon { Anchor: (Left: 0, Top: 0, Width: 36, Height: 36); }
+            AssetImage #Art { Anchor: (Left: 0, Top: 0, Width: 36, Height: 36); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; HitTestVisible: false; Visible: false; }
+          }
+        }
+      }
+
+      Group #BQNameRow {
+        LayoutMode: Middle;
+        Anchor: (Top: 6, Height: 32);
+        Label #SBNFallback { Visible: false; Anchor: (Width: 252, Height: 32); Style: @BQNameStyle; Text: ""; }
+        Group #SBNGlyphs {
+          Visible: false;
+          LayoutMode: Full;
+          Anchor: (Width: 1, Height: 32);
+          HitTestVisible: false;
+            Group #SBN0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #SBN27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+        }
+      }
+
+      Group #BQRule {
+        LayoutMode: Left;
+        Anchor: (Height: 14);
+        Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+        Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+        Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+      }
+
+      Group #DetailRow {
+        Visible: false;
+        LayoutMode: Left;
+        Anchor: (Height: 18);
+        Label #DetailLine { FlexWeight: 1; Anchor: (Height: 18); Style: @BQSubStyle; Text: " "; }
+      }
+
+      Group #BQQty {
+        LayoutMode: Left;
+        Anchor: (Top: 10, Height: 46);
+        Group {
+          FlexWeight: 1;
+          LayoutMode: Top;
+          Group {
+            LayoutMode: Middle;
+            Anchor: (Height: 30);
+            Group #BQNumRow {
+              LayoutMode: Left;
+              Anchor: (Width: 60, Height: 30);
+              Label #BQNum { Anchor: (Width: 40, Height: 30); Style: @BQNumStyle; Text: "1"; }
+              Label #BQMax { Anchor: (Top: 11, Width: 30, Height: 18); Style: @BQMaxStyle; Text: ""; }
+            }
+          }
+          Label #BQUnit { Anchor: (Height: 14); Style: @BQUnitStyle; Text: ""; }
+        }
+      }
+
+      Group #BQBarRow {
+        LayoutMode: Full;
+        Anchor: (Top: 8, Height: 50);
+        Group { Anchor: (Left: 0, Top: 10, Width: 252, Height: 30); HitTestVisible: false; Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+        Group #BQTrack {
+          LayoutMode: Full;
+          Anchor: (Left: 34, Top: 19, Width: 184, Height: 12);
+          Group #BQ0 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ1 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ2 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ3 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ4 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ5 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ6 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ7 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ8 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ9 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ10 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ11 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ12 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ13 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ14 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ15 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ16 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ17 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ18 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ19 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ20 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ21 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ22 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BQ23 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #42392c; }
+          Group #BL0 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL1 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL2 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL3 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL4 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL5 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL6 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL7 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL8 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL9 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL10 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL11 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL12 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL13 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL14 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL15 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL16 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL17 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL18 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL19 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL20 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL21 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL22 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          Group #BL23 { Visible: false; HitTestVisible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 12); Background: #d6b46a; }
+          TextButton #BQH0 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH1 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH2 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH3 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH4 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH5 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH6 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH7 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH8 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH9 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH10 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH11 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH12 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH13 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH14 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH15 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH16 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH17 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH18 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH19 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH20 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH21 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH22 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+          TextButton #BQH23 { Visible: false; Anchor: (Left: 0, Top: -3, Width: 8, Height: 18); Style: @BQSeg; Text: ""; }
+        }
+        TextButton #Dec1Btn { Anchor: (Left: -27, Top: 0, Width: 50, Height: 50); Style: @BQKeyMinus; Text: ""; }
+        TextButton #Inc1Btn { Anchor: (Left: 229, Top: 0, Width: 50, Height: 50); Style: @BQKeyPlus; Text: ""; }
+      }
+
+      Group #BQSteps {
+        Visible: false;
+        LayoutMode: Left;
+        Anchor: (Top: 10, Height: 26);
+        TextButton #Dec10Btn { FlexWeight: 1; Anchor: (Right: 8, Height: 26); Style: @BQGhost; Text: "-10"; }
+        TextButton #MaxBtn { FlexWeight: 1; Anchor: (Right: 8, Height: 26); Style: @BQGhost; Text: ""; }
+        TextButton #Inc10Btn { FlexWeight: 1; Anchor: (Height: 26); Style: @BQGhost; Text: "+10"; }
+      }
+
+      Group #BQTotalRule { Anchor: (Top: 12, Height: 1); Background: #d6b46a(0.28); }
+
+      Group #BQPriceRow {
+        LayoutMode: Middle;
+        Anchor: (Top: 6, Height: 26);
+        Group #BQPriceBox {
+          LayoutMode: Left;
+          Anchor: (Width: 56, Height: 26);
+          Label #BQUnitPrice { Anchor: (Width: 30, Height: 26); Style: @BQPriceNum; Text: ""; }
+          Group {
+            LayoutMode: Middle;
+            Anchor: (Width: 26, Height: 26);
+            Group { Anchor: (Width: 18, Height: 18); Background: (TexturePath: "AetherWalk/ShopCoin.png"); }
+          }
+        }
+      }
+
+      Group #BQMultRow {
+        LayoutMode: Left;
+        Anchor: (Height: 22);
+        Label #BQMult { FlexWeight: 1; Anchor: (Height: 22); Style: @BQMultStyle; Text: ""; }
+      }
+
+      Label #BQNote { Visible: false; Anchor: (Height: 16); Style: @BQNoteStyle; Text: "Not enough gold"; }
+
+      Group #BQBuyWrap {
+        LayoutMode: Full;
+        Anchor: (Top: 6, Height: 38);
+        TextButton #BuyBtn { Anchor: (Full: 0); Style: @BQBuy; Padding: (Left: 26, Right: 76); Text: ""; }
+        Group #BQBuyPrice {
+          LayoutMode: Left;
+          Anchor: (Full: 0);
+          Padding: (Right: 24);
+          HitTestVisible: false;
+          Group { FlexWeight: 1; }
+          Label #BQBtnPrice { Anchor: (Width: 30, Height: 38); Style: @BQBtnPriceStyle; Text: ""; }
+          Group {
+            LayoutMode: Middle;
+            Anchor: (Width: 26, Height: 38);
+            Group { Anchor: (Width: 18, Height: 18); Background: (TexturePath: "AetherWalk/ShopCoin.png"); }
+          }
+        }
+      }
+
+      TextButton #CancelBtn { Anchor: (Top: 6, Height: 26); Style: @BQCancel; Text: ""; }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+// 0.62.89: Aetherhaven puts the townsfolk two to a row (InnGuestRow); for the shop staff list the two sit one above the other,
+// so the list reads as one row per townsfolk. Each card is 64 tall with 8 under it.
+Group {
+  Anchor: (Height: 144);
+  LayoutMode: Top;
+}

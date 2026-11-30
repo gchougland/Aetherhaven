@@ -1,0 +1,15 @@
+$C = "../Common.ui";
+
+// 0.21.1: a row of material slots, centred (same ids as Aetherhaven's own PlotConstructionMaterialRow.ui).
+Group #MaterialGridRow {
+  LayoutMode: Left;
+  Anchor: (Height: 96);
+
+  Group { FlexWeight: 1; }
+
+  Group #Strip {
+    LayoutMode: Left;
+  }
+
+  Group { FlexWeight: 1; }
+}

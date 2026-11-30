@@ -1,0 +1,1817 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+// 0.25.0: the checkbox as the gold-edged diamond; ticked = the diamond with a gold tick (CB_On)
+@WDiaCheck = (
+  Unchecked: (
+    DefaultBackground: (TexturePath: "AetherWalk/ShopDiamond.png"),
+    HoveredBackground: (TexturePath: "AetherWalk/ShopDiamond.png"),
+    PressedBackground: (TexturePath: "AetherWalk/ShopDiamond.png"),
+    DisabledBackground: (TexturePath: "AetherWalk/ShopDiamond.png")
+  ),
+  Checked: (
+    DefaultBackground: (TexturePath: "AetherWalk/CB_On.png"),
+    HoveredBackground: (TexturePath: "AetherWalk/CB_On.png"),
+    PressedBackground: (TexturePath: "AetherWalk/CB_On.png"),
+    DisabledBackground: (TexturePath: "AetherWalk/CB_On.png")
+  )
+);
+
+@TabIconLbl = (
+  FontSize: 6,
+  TextColor: #ffffff(0.01),
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center
+);
+
+@MgmtTabIconStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../house_icon_256.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "../house_icon_256.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "../house_icon_256.png", Border: 0, Color: #b8a578), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "../house_icon_256.png", Border: 0, Color: #6d6658(0.85)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@MgmtTabFoodStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../food_icon_256.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "../food_icon_256.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "../food_icon_256.png", Border: 0, Color: #b8a578), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "../food_icon_256.png", Border: 0, Color: #6d6658(0.85)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@MgmtTabGroupStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../group_icon_256.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "../group_icon_256.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "../group_icon_256.png", Border: 0, Color: #b8a578), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "../group_icon_256.png", Border: 0, Color: #6d6658(0.85)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@MgmtTabMoveStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../move_icon_256.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "../move_icon_256.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "../move_icon_256.png", Border: 0, Color: #b8a578), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "../move_icon_256.png", Border: 0, Color: #6d6658(0.85)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@MgmtTabDialogueStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../dialogue.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "../dialogue.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "../dialogue.png", Border: 0, Color: #b8a578), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "../dialogue.png", Border: 0, Color: #6d6658(0.85)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@MgmtTabPaintStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../paintbrush.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "../paintbrush.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "../paintbrush.png", Border: 0, Color: #b8a578), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "../paintbrush.png", Border: 0, Color: #6d6658(0.85)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@RescueTeleportButtonStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "../teleport.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "../teleport.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "../teleport.png", Border: 0, Color: #b8a578), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "../teleport.png", Border: 0, Color: #6d6658(0.85)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+
+// --- Aetherfolk (0.21.0): the look of the receipt card and the info panel ---
+@WLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", TextColor: #e6dcc0);
+@WSmallTitle = (FontName: "Secondary", FontSize: 13, LetterSpacing: 3, TextColor: #beb08c, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@WTitleStyle = (FontName: "Secondary", FontSize: 20, LetterSpacing: 1.2, TextColor: #f3e5c5, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@WBtnLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, LetterSpacing: 0.3, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@WBtnLblDim = (...@WBtnLbl, TextColor: #6d6658);
+@WBuyLbl = (...@WBtnLbl, TextColor: #1b1f29);
+@WGhost = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight);
+@WLinkLbl = (...@WBtnLbl, FontSize: 13, TextColor: #beb08c);
+@WLinkLblOn = (...@WLinkLbl, TextColor: #f3e5c5);
+@WLink = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WBtnLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@WBuild = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 15, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 15, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 15, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 15, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@WPrimary = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@WGhostS1 = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight);
+
+
+@TmTitle = (FontName: "Secondary", FontSize: 13, LetterSpacing: 3, TextColor: #b89b55, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TmEyebrow = (FontName: "Secondary", FontSize: 10, LetterSpacing: 2.5, TextColor: #beb08c, RenderBold: true, RenderUppercase: true, VerticalAlignment: Center);
+@TmEyebrowDim = (...@TmEyebrow, TextColor: #96896c);
+@TmEyebrowC = (...@TmEyebrow, HorizontalAlignment: Center);
+@TmNeedHunger = (...@TmEyebrow, TextColor: #e8a24a);
+@TmNeedEnergy = (...@TmEyebrow, TextColor: #5fb3e6);
+@TmNeedFun = (...@TmEyebrow, TextColor: #b48be8);
+@TmDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, VerticalAlignment: Center);
+@TmDimC = (...@TmDim, HorizontalAlignment: Center, Wrap: true);
+@TmBody = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #e6dcc0, VerticalAlignment: Center);
+@TmBodyC = (...@TmBody, HorizontalAlignment: Center, Wrap: true);
+@TmRowName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center, Wrap: true);
+@TmBig = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, LetterSpacing: 1, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TmGold = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 20, RenderBold: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TmRed = (...@TmDim, TextColor: #e8a0a0, Wrap: true);
+@TmAmount = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 18, RenderBold: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TmChance = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 36, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TmName22 = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 22, LetterSpacing: 1, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TmCardName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TmCardStatus = (...@TmEyebrow, FontSize: 9, TextColor: #d6b46a);
+@TmDimWrap = (...@TmDim, Wrap: true, VerticalAlignment: Start);
+@WLinkLblRed = (...@WLinkLbl, TextColor: #c98a84);
+@WLinkLblRedOn = (...@WLinkLbl, TextColor: #e8a0a0);
+@TmFilterLbl = (...@TmEyebrow, TextColor: #96896c, LetterSpacing: 1.5, HorizontalAlignment: Center);
+@TmFilterLblOn = (...@TmFilterLbl, TextColor: #f3e5c5);
+@TmFilterLblSel = (...@TmFilterLbl, TextColor: #d6b46a);
+@TmLinkRed = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblRed)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblRedOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblRedOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WBtnLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmFilter = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@TmFilterLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@TmFilterLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@TmFilterLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@TmFilterLblSel)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmSelectRow = (
+  Default: (Background: #000000(0.0)),
+  Hovered: (Background: #ffffff(0.045)),
+  Pressed: (Background: #ffffff(0.07)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #ffffff(0.5)))
+);
+@TmTabHouse = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_house.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_house.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_house.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_house.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabNeeds = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_needs.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_needs.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_needs.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_needs.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabPlayers = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_players.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_players.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_players.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_players.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabLog = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_log.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_log.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_log.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_log.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabPaint = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_paint.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_paint.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_paint.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_paint.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabMove = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_move.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_move.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_move.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_move.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmBtnGift = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnGift.png", Border: 0, Color: #d8c9a4), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnGift.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnGift.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnGift.png", Border: 0, Color: #6d6658(0.8)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmBtnTele = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnTele.png", Border: 0, Color: #d8c9a4), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnTele.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnTele.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnTele.png", Border: 0, Color: #6d6658(0.8)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmArrowL = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowL.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowL.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowL.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowL.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmArrowR = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowR.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowR.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowR.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowR.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+
+$C.@PageOverlay {
+  LayoutMode: Top;
+
+  Group {
+    FlexWeight: 1;
+    Anchor: (Top: 0, Left: 0, Right: 0, Bottom: 0);
+
+    Group {
+      LayoutMode: Middle;
+      Anchor: (Full: 0);
+
+    Group #RecordsWindow {
+      Anchor: (Width: 620, Height: 628);
+      LayoutMode: Full;
+      Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+            // (old title glow removed)
+            // title plate with sub-title (0.62.89 E1): two-line plate, divider + gold diamond, sub-title in gold caps
+            Group { Anchor: (Left: 0, Right: 0, Top: 2, Height: 80); LayoutMode: Center; HitTestVisible: false;
+              Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+            }
+            Group #AfERow { Anchor: (Left: 0, Right: 0, Top: 14, Height: 64); LayoutMode: Center; HitTestVisible: false;
+              Group #AfERL { Anchor: (Width: 116, Height: 64); Group { Anchor: (Left: 0, Right: 0, Top: 25, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+              Group #AfECl { Anchor: (Width: 334, Height: 64); LayoutMode: Full;
+                Group { Anchor: (Left: 14, Right: 14, Top: 0, Bottom: 0); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+                Group { Anchor: (Left: 1, Top: 19, Width: 26, Height: 26); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+                Group { Anchor: (Right: 1, Top: 19, Width: 26, Height: 26); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+                Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 17); LayoutMode: Center;
+                  Group #AfTShellTitleTextG { Anchor: (Width: 1, Height: 17); LayoutMode: Full;
+                    Group #AfTShellTitleTextg0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg28 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg29 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg30 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg31 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg32 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg33 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg34 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg35 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg36 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg37 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg38 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                    Group #AfTShellTitleTextg39 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                  }
+                }
+                Group { Anchor: (Left: 0, Right: 0, Top: 28, Height: 8); LayoutMode: Center;
+                  Group { Anchor: (Width: 66, Height: 8); Group { Anchor: (Left: 0, Right: 0, Top: 4, Height: 1); Background: PatchStyle(Color: #967c46); } }
+                  Group { Anchor: (Width: 3, Height: 8); }
+                  Group { Anchor: (Width: 8, Height: 8); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #d6b46a); }
+                  Group { Anchor: (Width: 3, Height: 8); }
+                  Group { Anchor: (Width: 66, Height: 8); Group { Anchor: (Left: 0, Right: 0, Top: 4, Height: 1); Background: PatchStyle(Color: #967c46); } }
+                }
+                Label #AfESub { Anchor: (Left: 14, Right: 14, Top: 39, Height: 14); Style: (FontName: "Secondary", FontSize: 11, LetterSpacing: 4.5, TextColor: #d6b46a, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: ""; }
+              }
+              Group #AfERR { Anchor: (Width: 116, Height: 64); Group { Anchor: (Left: 0, Right: 0, Top: 25, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+            }
+
+      Group #WTitleBar {
+        Visible: false;
+        Anchor: (Top: 38, Left: 0, Right: 0, Height: 22);
+        LayoutMode: Middle;
+        HitTestVisible: false;
+        Label #ShellTitleText { Anchor: (Width: 460, Height: 22);
+          Style: (...@WTitleStyle, HorizontalAlignment: Center);
+          Padding: (Horizontal: 19);
+          Text: "";
+        }
+        Group #WTitleGlyphs {
+          Visible: false;
+          LayoutMode: Full;
+          Anchor: (Width: 1, Height: 22);
+          HitTestVisible: false;
+          Group #WTG0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #WTG27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+        }
+      }
+
+      Group #Content {
+        Anchor: (Top: 38, Bottom: 0, Left: 0, Right: 0);
+  LayoutMode: Top;
+  Padding: (Left: 24, Right: 24, Top: 34, Bottom: 16);
+
+  Group #ManagementTabStrip {
+  Anchor: (Left: 0, Right: 0, Bottom: 6, Height: 64);
+  LayoutMode: Left;
+  Visible: false;
+  Group {
+    FlexWeight: 1;
+  }
+  Group {
+    Anchor: (Width: 504, Height: 64);
+    LayoutMode: Full;
+    Group {
+      Anchor: (Left: 22, Top: 31, Width: 460, Height: 3);
+      HitTestVisible: false;
+      Background: (TexturePath: "AetherWalk/TM_Dash420.png");
+    }
+    Group {
+      Anchor: (Left: 0, Top: 10, Width: 44, Height: 44);
+      HitTestVisible: false;
+      Background: PatchStyle(TexturePath: "AetherWalk/ShopDiamond.png", Border: 0, Color: #9a8d6c);
+    }
+    TextButton #TabPlotButton {
+      Style: @TmTabHouse;
+      Anchor: (Left: 0, Top: 10, Width: 44, Height: 44);
+      Padding: (Full: 0);
+      TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+      Text: ".";
+      TooltipText: "";
+    }
+    Group {
+      Anchor: (Left: 92, Top: 10, Width: 44, Height: 44);
+      HitTestVisible: false;
+      Background: PatchStyle(TexturePath: "AetherWalk/ShopDiamond.png", Border: 0, Color: #9a8d6c);
+    }
+    TextButton #TabNeedsButton {
+      Style: @TmTabNeeds;
+      Anchor: (Left: 92, Top: 10, Width: 44, Height: 44);
+      Padding: (Full: 0);
+      TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+      Text: ".";
+      TooltipText: "";
+    }
+    Group {
+      Anchor: (Left: 184, Top: 10, Width: 44, Height: 44);
+      HitTestVisible: false;
+      Background: PatchStyle(TexturePath: "AetherWalk/ShopDiamond.png", Border: 0, Color: #9a8d6c);
+    }
+    TextButton #TabPlayersButton {
+      Style: @TmTabPlayers;
+      Anchor: (Left: 184, Top: 10, Width: 44, Height: 44);
+      Padding: (Full: 0);
+      TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+      Text: ".";
+      TooltipText: "";
+    }
+    Group {
+      Anchor: (Left: 276, Top: 10, Width: 44, Height: 44);
+      HitTestVisible: false;
+      Background: PatchStyle(TexturePath: "AetherWalk/ShopDiamond.png", Border: 0, Color: #9a8d6c);
+    }
+    TextButton #TabLogButton {
+      Style: @TmTabLog;
+      Anchor: (Left: 276, Top: 10, Width: 44, Height: 44);
+      Padding: (Full: 0);
+      TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+      Text: ".";
+      TooltipText: "";
+    }
+    Group {
+      Anchor: (Left: 368, Top: 10, Width: 44, Height: 44);
+      HitTestVisible: false;
+      Background: PatchStyle(TexturePath: "AetherWalk/ShopDiamond.png", Border: 0, Color: #9a8d6c);
+    }
+    TextButton #TabPaintButton {
+      Style: @TmTabPaint;
+      Anchor: (Left: 368, Top: 10, Width: 44, Height: 44);
+      Padding: (Full: 0);
+      TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+      Text: ".";
+      TooltipText: "";
+    }
+    Group {
+      Anchor: (Left: 460, Top: 10, Width: 44, Height: 44);
+      HitTestVisible: false;
+      Background: PatchStyle(TexturePath: "AetherWalk/ShopDiamond.png", Border: 0, Color: #9a8d6c);
+    }
+    TextButton #TabMoveButton {
+      Style: @TmTabMove;
+      Anchor: (Left: 460, Top: 10, Width: 44, Height: 44);
+      Padding: (Full: 0);
+      TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+      Text: ".";
+      TooltipText: "";
+    }
+    Group #TabPlotCur {
+      Anchor: (Left: -28, Top: 0, Width: 100, Height: 64);
+      LayoutMode: Full;
+      HitTestVisible: false;
+      Visible: false;
+      Group {
+        Anchor: (Left: 0, Top: 0, Width: 100, Height: 64);
+        HitTestVisible: false;
+        Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #ffffff(0.5));
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/TM_Ico_house.png");
+      }
+    }
+    Group #TabNeedsCur {
+      Anchor: (Left: 64, Top: 0, Width: 100, Height: 64);
+      LayoutMode: Full;
+      HitTestVisible: false;
+      Visible: false;
+      Group {
+        Anchor: (Left: 0, Top: 0, Width: 100, Height: 64);
+        HitTestVisible: false;
+        Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #ffffff(0.5));
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/TM_Ico_needs.png");
+      }
+    }
+    Group #TabPlayersCur {
+      Anchor: (Left: 156, Top: 0, Width: 100, Height: 64);
+      LayoutMode: Full;
+      HitTestVisible: false;
+      Visible: false;
+      Group {
+        Anchor: (Left: 0, Top: 0, Width: 100, Height: 64);
+        HitTestVisible: false;
+        Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #ffffff(0.5));
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/TM_Ico_players.png");
+      }
+    }
+    Group #TabLogCur {
+      Anchor: (Left: 248, Top: 0, Width: 100, Height: 64);
+      LayoutMode: Full;
+      HitTestVisible: false;
+      Visible: false;
+      Group {
+        Anchor: (Left: 0, Top: 0, Width: 100, Height: 64);
+        HitTestVisible: false;
+        Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #ffffff(0.5));
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/TM_Ico_log.png");
+      }
+    }
+    Group #TabPaintCur {
+      Anchor: (Left: 340, Top: 0, Width: 100, Height: 64);
+      LayoutMode: Full;
+      HitTestVisible: false;
+      Visible: false;
+      Group {
+        Anchor: (Left: 0, Top: 0, Width: 100, Height: 64);
+        HitTestVisible: false;
+        Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #ffffff(0.5));
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/TM_Ico_paint.png");
+      }
+    }
+    Group #TabMoveCur {
+      Anchor: (Left: 432, Top: 0, Width: 100, Height: 64);
+      LayoutMode: Full;
+      HitTestVisible: false;
+      Visible: false;
+      Group {
+        Anchor: (Left: 0, Top: 0, Width: 100, Height: 64);
+        HitTestVisible: false;
+        Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #ffffff(0.5));
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+      }
+      Group {
+        Anchor: (Left: 21, Top: 3, Width: 58, Height: 58);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/TM_Ico_move.png");
+      }
+    }
+  }
+  Group {
+    FlexWeight: 1;
+  }
+}
+
+  Group #PlotTabContent {
+    LayoutMode: TopScrolling;
+    ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Anchor: (Left: 16, Height: 540);   // 0.25.2: the scroll bar keeps room on the right, so start 16 further right to sit in the middle
+
+    Group #PlotTabScrollBody {
+      LayoutMode: Top;
+
+    Group #WNameBox {
+            LayoutMode: Top;
+            Anchor: (Bottom: 12);
+            Group { Anchor: (Height: 54); }
+            Group { Visible: false;
+              LayoutMode: Left;
+              Anchor: (Height: 40);
+              Group { FlexWeight: 1; }
+              Group {
+                LayoutMode: Middle;
+                Anchor: (Width: 20, Height: 40);
+                HitTestVisible: false;
+                Group { Anchor: (Width: 20, Height: 20); HitTestVisible: false; Background: (TexturePath: "AetherWalk/NB_Stud.png"); }
+              }
+              Group #WNameSlot {
+                LayoutMode: Middle;
+                Anchor: (Width: 328, Height: 40);
+                Label #BuildingTitle {
+                  Anchor: (Width: 300, Height: 40);
+                  Style: (...@WLbl, FontSize: 26, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+                  Text: "";
+                }
+                Group #WNameGlyphs {
+                  Visible: false;
+                  LayoutMode: Full;
+                  Anchor: (Width: 1, Height: 40);
+                  HitTestVisible: false;
+            Group #WNG0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #WNG27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+                }
+              }
+              Group {
+                LayoutMode: Middle;
+                Anchor: (Width: 20, Height: 40);
+                HitTestVisible: false;
+                Group { Anchor: (Width: 20, Height: 20); HitTestVisible: false; Background: (TexturePath: "AetherWalk/NB_Stud.png"); }
+              }
+              Group { FlexWeight: 1; }
+            }
+            Group { Visible: false;
+              Anchor: (Top: 0, Left: 150, Right: 150, Height: 14);
+              LayoutMode: Left;
+              HitTestVisible: false;
+              Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+              Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+              Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+            }
+          }
+
+    Label #Description {
+            Anchor: (Left: 40, Right: 40, Bottom: 16);
+            Style: (...@WLbl, FontSize: 14, Wrap: true, TextColor: #c8bea0, HorizontalAlignment: Center);
+          }
+
+    Group #PlayerShopNpcBuyRow {
+      LayoutMode: Top;
+      Visible: false;
+      Anchor: (Bottom: 12);
+      Padding: (Horizontal: 8, Vertical: 8);
+      Background: (TexturePath: "AetherWalk/ShopBtn.png", Border: 8);
+
+      TextButton #ShopStaff { Style: @WGhost; Text: "Manage shop staff"; Anchor: (Height: 38, Bottom: 10); }
+
+      Group #PlayerShopNpcBuyAllowRow {
+        LayoutMode: Left;
+
+        CheckBox #PlayerShopNpcBuyToggle { Anchor: (Width: 26, Height: 26); Style: @WDiaCheck; }
+
+        Label #PlayerShopNpcBuyLabel {
+          Text: "";
+          Style: (...@WLbl, VerticalAlignment: Center, TextColor: #e8dcc8, Wrap: true);
+          Anchor: (Left: 11);
+          FlexWeight: 1;
+        }
+      }
+    }
+
+    Group #TouristManifestRow {
+      LayoutMode: Top;
+      Visible: false;
+      Anchor: (Bottom: 12);
+
+      Label #TouristManifestHeader {
+        Style: (...@WLbl, RenderBold: true);
+        Anchor: (Bottom: 6);
+      }
+
+      Label #TouristManifestEmpty {
+        Style: (...@WLbl, TextColor: #a89878, Wrap: true);
+        Anchor: (Bottom: 8);
+        Visible: false;
+      }
+
+      Group #TouristManifestScroll {
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Anchor: (Height: 220, Bottom: 8);
+
+        Group #TouristManifestRows {
+          LayoutMode: Top;
+        }
+      }
+
+      TextButton #ClearVisitingTouristsButton { Style: @WGhostS1;
+        Text: "";
+        Anchor: (Width: 200, Height: 36);
+      }
+
+      Group #VisitorPortalTravelRow {
+        LayoutMode: Top;
+        Anchor: (Top: 10);
+        Padding: (Horizontal: 8, Vertical: 8);
+        Background: (TexturePath: "AetherWalk/ShopBtn.png", Border: 8);
+
+        Group #VisitorPortalTravelAllowRow {
+          LayoutMode: Left;
+          Anchor: (Bottom: 8);
+
+          CheckBox #VisitorPortalTravelToggle { Anchor: (Width: 26, Height: 26); Style: @WDiaCheck; }
+
+          Label #VisitorPortalTravelLabel {
+            Text: "";
+            Style: (...@WLbl, VerticalAlignment: Center, TextColor: #e8dcc8, Wrap: true);
+            Anchor: (Left: 11);
+            FlexWeight: 1;
+          }
+        }
+
+        Group #VisitorPortalMembersOnlyRow {
+          LayoutMode: Left;
+          Anchor: (Bottom: 8);
+
+          CheckBox #VisitorPortalMembersOnlyToggle { Anchor: (Width: 26, Height: 26); Style: @WDiaCheck; }
+
+          Label #VisitorPortalMembersOnlyLabel {
+            Text: "";
+            Style: (...@WLbl, VerticalAlignment: Center, TextColor: #e8dcc8, Wrap: true);
+            Anchor: (Left: 11);
+            FlexWeight: 1;
+          }
+        }
+
+        Group #VisitorPortalColorRow {
+          LayoutMode: Left;
+
+          TextButton #VisitorPortalColorPreviewIcon {
+            Anchor: (Width: 32, Height: 32, Right: 10);
+            Style: @RescueTeleportButtonStyle;
+            Text: "";
+            Disabled: true;
+            HitTestVisible: false;
+          }
+
+          Label #VisitorPortalColorLabel {
+            Text: "";
+            Style: (...@WLbl, VerticalAlignment: Center, TextColor: #e8dcc8, Wrap: true);
+            Anchor: (Right: 10);
+            FlexWeight: 1;
+          }
+
+          TextButton #ChooseVisitorPortalColorButton { Style: @WGhost;
+            Text: "";
+            Anchor: (Width: 200, Height: 36);
+          }
+        }
+      }
+    }
+
+    Group #GuardManifestRow {
+      LayoutMode: Top;
+      Visible: false;
+      Anchor: (Bottom: 12);
+
+      Label #GuardManifestHeader {
+        Style: (...@WLbl, RenderBold: true);
+        Anchor: (Bottom: 6);
+      }
+
+      Label #GuardManifestEmpty {
+        Style: (...@WLbl, TextColor: #a89878, Wrap: true);
+        Anchor: (Bottom: 8);
+        Visible: false;
+      }
+
+      Group #GuardManifestScroll {
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Anchor: (Height: 220, Bottom: 8);
+
+        Group #GuardManifestRows {
+          LayoutMode: Top;
+        }
+      }
+    }
+
+    Group #VillagerRow {
+      LayoutMode: Top;
+      Visible: false;
+      Anchor: (Bottom: 12);
+
+      Label #VillagerLabel {
+        Style: @WLbl;
+      }
+    }
+
+    Group #TreasuryRow {
+            LayoutMode: Top;
+            Visible: false;
+            Anchor: (Bottom: 14);
+            Label #TreasuryLabel {
+              Anchor: (Height: 22);
+              Style: (...@WLbl, FontSize: 14, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+            }
+            Group #WGoldBox {
+              Visible: false;
+              LayoutMode: Middle;
+              Anchor: (Height: 28);
+              Group #WGoldRow {
+                LayoutMode: Left;
+                Anchor: (Width: 80, Height: 28);
+                Group {
+                  LayoutMode: Middle;
+                  Anchor: (Width: 26, Height: 28);
+                  Group { Anchor: (Width: 20, Height: 20); Background: (TexturePath: "AetherWalk/ShopCoin.png"); }
+                }
+                Label #WGoldNeed {
+                  Anchor: (Width: 54, Height: 28);
+                  Style: (...@WLbl, FontSize: 20, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Start, VerticalAlignment: Center);
+                  Text: "";
+                }
+              }
+            }
+            Label #WGoldHave {
+              Visible: false;
+              Anchor: (Height: 16);
+              Style: (...@WLbl, FontSize: 12, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+              Text: "";
+            }
+          }
+
+    Label #MaterialsHeader {
+            Text: "";
+            Anchor: (Top: 6, Bottom: 10);
+            Style: (...@WLbl, FontSize: 12, LetterSpacing: 2, RenderUppercase: true, RenderBold: true, TextColor: #beb08c, HorizontalAlignment: Center);
+          }
+
+          Group #MaterialsScroll {
+            LayoutMode: TopScrolling;
+            Anchor: (Height: 200, Bottom: 4);
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+
+            Group #MaterialsGrid {
+              LayoutMode: Top;
+            }
+          }
+
+          Group #WTrackWrap {
+            LayoutMode: Middle;
+            Anchor: (Top: 0, Height: 0);
+            Group #WTrack {
+              Visible: false;
+              LayoutMode: Full;
+              Anchor: (Width: 252, Height: 6);
+              HitTestVisible: false;
+              Group #WS0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WS23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #42392c; }
+              Group #WL0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+              Group #WL23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 8, Height: 6); Background: #d6b46a; }
+            }
+          }
+
+          Label #MaterialsProgress {
+            Text: "";
+            Anchor: (Top: 8, Bottom: 16);
+            Style: (...@WLbl, FontSize: 12, TextColor: #beb08c, HorizontalAlignment: Center);
+            Visible: false;
+          }
+
+    Group #WTearFlow {
+            Visible: false;
+            Anchor: (Height: 3, Bottom: 14, Left: 40, Right: 40);
+            HitTestVisible: false;
+            Background: (TexturePath: "AetherWalk/TM_Dash800.png");
+          }
+          Group #ManagementPlotActions {
+            LayoutMode: Left;
+            Visible: false;
+            Anchor: (Height: 28, Bottom: 12);
+            Group { FlexWeight: 1; }
+            Group {
+              LayoutMode: Left;
+              TextButton #ReconstructBuildingButton { Style: @WLink; Anchor: (Width: 170, Height: 28); Text: ""; }
+              TextButton #GetMoveTokenButton { Style: @WLink; Anchor: (Width: 170, Height: 28); Text: ""; }
+              TextButton #ExpandTerritoryButton { Style: @WLink; Anchor: (Width: 170, Height: 28); Text: ""; Visible: false; }
+            }
+            Group { FlexWeight: 1; }
+          }
+
+    Group #WorkplaceAssignSection {
+      LayoutMode: Top;
+      Visible: false;
+      Anchor: (Bottom: 12);
+
+      Label #WorkplaceAssignHint {
+        Style: (...@WLbl, Wrap: true);
+        Anchor: (Bottom: 8);
+      }
+
+      Group #WorkplaceAssignRoleScroll {
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Anchor: (Height: 280, Bottom: 4);
+
+        Group #WorkplaceAssignRoleRows {
+          LayoutMode: Top;
+        }
+      }
+    }
+
+    Group #PerkTreeTabStrip {
+      LayoutMode: Left;
+      Visible: false;
+      Anchor: (Bottom: 8);
+
+      TextButton #PerkTabProductionButton { Style: @WGhost;
+        Text: "";
+        Anchor: (Right: 8, Height: 36, Width: 140);
+      }
+
+      TextButton #PerkTabRestaurantButton { Style: @WGhost;
+        Text: "";
+        Anchor: (Height: 36, Width: 140);
+      }
+    }
+
+    Group #ProductionUpgradeTreeSlot {
+      LayoutMode: Top;
+      Visible: false;
+      Anchor: (Bottom: 12);
+    }
+
+    Group #HouseResidentRow {
+      LayoutMode: Top;
+      Visible: false;
+      Anchor: (Bottom: 12);
+
+      Label #HouseResidentHint {
+        Style: (...@WLbl, Wrap: true);
+        Anchor: (Bottom: 8);
+      }
+
+      Group #HouseResidentHideElsewhereCheckbox {
+        LayoutMode: Left;
+        Anchor: (Bottom: 8);
+
+        CheckBox #CheckBox { Anchor: (Width: 26, Height: 26); Style: @WDiaCheck; }
+
+        Label #HouseResidentHideElsewhereLabel {
+          Text: "";
+          TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+          Anchor: (Right: 30, Left: 11);
+          Style: (...@WLbl, VerticalAlignment: Center);
+        }
+      }
+
+      Group #HouseResidentSlotScroll {
+        LayoutMode: TopScrolling;
+        ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        Anchor: (Height: 220, Bottom: 4);
+
+        Group #HouseResidentSlotRows {
+          LayoutMode: Top;
+        }
+      }
+    }
+
+    Group #DecorationBuildRow {
+            LayoutMode: Top;
+            Visible: false;
+            Anchor: (Bottom: 12);
+            Group #DecorationBuildAllowRow {
+              LayoutMode: Left;
+              Anchor: (Height: 28);
+              Group { FlexWeight: 1; }
+              Group { Anchor: (Width: 10, Height: 1); }   // 0.25.2: the pair sat a little left of the middle
+              CheckBox #DecorationBuildToggle { Anchor: (Width: 26, Height: 26); Style: @WDiaCheck; }
+              Label #DecorationBuildLabel {
+                Text: "";
+                TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+                Style: (...@WLbl, FontSize: 13, TextColor: #beb08c, VerticalAlignment: Center);
+                Anchor: (Left: 10, Width: 138, Height: 28);   // 0.25.1: as wide as the words, so the checkbox and its words sit centred together
+              }
+              Group { FlexWeight: 1; }
+            }
+            Label #DecorationBuildHint {
+              Text: "";
+              Visible: false;
+              Style: (...@WLbl, FontSize: 12, TextColor: #a89878, Wrap: true, HorizontalAlignment: Center);
+              Anchor: (Top: 6, Left: 40, Right: 40);
+            }
+          }
+
+    Group #PlotActionRow {
+            LayoutMode: Left;
+            Visible: false;
+            Anchor: (Height: 78, Bottom: 8, Left: 0, Right: 0);
+            Group { FlexWeight: 1; }
+            Group #PlotActionButtons {
+              LayoutMode: Top;
+              Anchor: (Width: 240);
+              TextButton #BuildButton { Style: @WBuild; Anchor: (Height: 40); Text: ""; }
+              Group {
+                LayoutMode: Left;
+                Anchor: (Top: 10, Height: 26);
+                Group { FlexWeight: 1; }
+                TextButton #PickUpPlotButton { Style: @WLink; Anchor: (Width: 100, Height: 26); Text: ""; }
+                TextButton #DepositMaterialsButton { Style: @WLink; Anchor: (Width: 100, Height: 26); Text: ""; }
+                Group { FlexWeight: 1; }
+              }
+            }
+            Group { FlexWeight: 1; }
+          }
+    }
+  }
+
+  Group #PlayersTabContent {
+    Anchor: (Height: 540);
+    LayoutMode: TopScrolling;
+    ScrollbarStyle: $C.@DefaultScrollbarStyle;
+    Visible: false;
+
+    Label #PlayersHint {
+      Anchor: (Bottom: 10);
+      Style: @TmDim;
+      Text: "";
+    }
+
+    Group {
+      Anchor: (Height: 3, Bottom: 8);
+      HitTestVisible: false;
+      Background: (TexturePath: "AetherWalk/TM_Dash800.png");
+    }
+
+    Group #MemberRows {
+      LayoutMode: Top;
+    }
+
+    Label #InviteLabel {
+      Text: "";
+      Anchor: (Top: 20, Bottom: 8);
+      Style: @TmEyebrow;
+    }
+
+    $C.@TextField #InvitePlayerInput {
+      Anchor: (Top: 4, Height: 44, Left: 0, Right: 0);
+      PlaceholderText: "";
+      Style: (FontName: "Secondary", FontSize: 14, TextColor: #f3e5c5);
+      PlaceholderStyle: (FontName: "Secondary", FontSize: 14, TextColor: #786e58);
+      Decoration: (Default: (Background: PatchStyle(Color: #1b1915)), Focused: (Background: PatchStyle(Color: #29231a)));
+    }
+
+    TextButton #InviteSendButton { Style: @WPrimary;
+      Text: "";
+      Anchor: (Top: 14, Height: 40);
+    }
+  }
+      }
+    }
+    }
+
+    Group #MoveBuildingModal {
+      LayoutMode: Middle;
+      Visible: false;
+      Anchor: (Top: 0, Left: 0, Right: 0, Bottom: 0);
+      Background: #000000(0.55);
+
+      Group {
+        Anchor: (Width: 480, Height: 366);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+        Group {
+          Anchor: (Full: 12);
+          HitTestVisible: false;
+          Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8, Color: #ffffff(0.6));
+        }
+
+                // title plate (0.62.89 titles): plate, pinned diamonds, gold fades, glow
+        Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+        }
+        Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 46, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+          Group { Anchor: (Width: 303, Height: 34); LayoutMode: Full;
+            Group { Anchor: (Left: 14, Top: 0, Width: 275, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+            Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 277, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 59, Top: 8, Width: 18, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004d.png"); }
+            Group { Anchor: (Left: 78, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 94, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0076.png"); }
+            Group { Anchor: (Left: 107, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 128, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0042.png"); }
+            Group { Anchor: (Left: 142, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0075.png"); }
+            Group { Anchor: (Left: 157, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+            Group { Anchor: (Left: 166, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006c.png"); }
+            Group { Anchor: (Left: 178, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0064.png"); }
+            Group { Anchor: (Left: 194, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+            Group { Anchor: (Left: 203, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006e.png"); }
+            Group { Anchor: (Left: 219, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0067.png"); }
+            Group { Anchor: (Left: 234, Top: 8, Width: 10, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_003f.png"); }
+          }
+          Group { Anchor: (Width: 46, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+        }
+
+        Group {
+          Anchor: (Top: 22, Left: 0, Right: 0, Height: 32);
+          LayoutMode: Full;
+          HitTestVisible: false;
+          Label #MoveBuildingModalTitle { Visible: false; Anchor: (Full: 0);
+            Style: (...@WTitleStyle, HorizontalAlignment: Center);
+            Padding: (Horizontal: 12);
+            Text: "";
+          }
+        }
+
+        Group {
+          Anchor: (Top: 58, Left: 28, Right: 28, Height: 14);
+          LayoutMode: Left;
+          HitTestVisible: false;
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+          Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+        }
+
+        Group #Content {
+          Anchor: (Top: 66, Bottom: 0, Left: 0, Right: 0);
+    LayoutMode: Top;
+    Padding: (Horizontal: 64, Top: 18, Bottom: 28);
+
+    Label #MoveBuildingModalText {
+      Anchor: (Bottom: 16);
+      Style: (...@WLbl, Wrap: true);
+      Text: "";
+    }
+
+    Group {
+      LayoutMode: Left;
+
+      TextButton #MoveBuildingConfirmButton { Style: @WPrimary;
+        Text: "";
+        FlexWeight: 1;
+        Anchor: (Right: 8, Height: 40);
+      }
+
+      TextButton #MoveBuildingCancelButton { Style: @WLink;
+        Text: "";
+        FlexWeight: 1;
+        Anchor: (Left: 8);
+      }
+    }
+        }
+      }
+    }
+
+    Group #ReconstructBuildingModal {
+      LayoutMode: Middle;
+      Visible: false;
+      Anchor: (Top: 0, Left: 0, Right: 0, Bottom: 0);
+      Background: #000000(0.55);
+
+      Group {
+        Anchor: (Width: 480, Height: 366);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+        Group {
+          Anchor: (Full: 12);
+          HitTestVisible: false;
+          Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8, Color: #ffffff(0.6));
+        }
+
+                // title plate (0.62.89 titles): plate, pinned diamonds, gold fades, glow
+        Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+        }
+        Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 398, Height: 34); LayoutMode: Full;
+            Group { Anchor: (Left: 14, Top: 0, Width: 370, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+            Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 372, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 59, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0052.png"); }
+            Group { Anchor: (Left: 74, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 87, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0063.png"); }
+            Group { Anchor: (Left: 101, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 117, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006e.png"); }
+            Group { Anchor: (Left: 133, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+            Group { Anchor: (Left: 145, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+            Group { Anchor: (Left: 158, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+            Group { Anchor: (Left: 172, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0075.png"); }
+            Group { Anchor: (Left: 187, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0063.png"); }
+            Group { Anchor: (Left: 202, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+            Group { Anchor: (Left: 222, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0042.png"); }
+            Group { Anchor: (Left: 237, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0075.png"); }
+            Group { Anchor: (Left: 252, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+            Group { Anchor: (Left: 261, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006c.png"); }
+            Group { Anchor: (Left: 273, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0064.png"); }
+            Group { Anchor: (Left: 289, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+            Group { Anchor: (Left: 298, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006e.png"); }
+            Group { Anchor: (Left: 314, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0067.png"); }
+            Group { Anchor: (Left: 329, Top: 8, Width: 10, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_003f.png"); }
+          }
+        }
+
+        Group {
+          Anchor: (Top: 22, Left: 0, Right: 0, Height: 32);
+          LayoutMode: Full;
+          HitTestVisible: false;
+          Label #ReconstructBuildingModalTitle { Visible: false; Anchor: (Full: 0);
+            Style: (...@WTitleStyle, HorizontalAlignment: Center);
+            Padding: (Horizontal: 12);
+            Text: "";
+          }
+        }
+
+        Group {
+          Anchor: (Top: 58, Left: 28, Right: 28, Height: 14);
+          LayoutMode: Left;
+          HitTestVisible: false;
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+          Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+        }
+
+        Group #Content {
+          Anchor: (Top: 66, Bottom: 0, Left: 0, Right: 0);
+    LayoutMode: Top;
+    Padding: (Horizontal: 64, Top: 18, Bottom: 28);
+
+    Label #ReconstructBuildingModalText {
+      Anchor: (Bottom: 16);
+      Style: (...@WLbl, Wrap: true);
+      Text: "";
+    }
+
+    Group {
+      LayoutMode: Left;
+
+      TextButton #ReconstructBuildingConfirmButton { Style: @WPrimary;
+        Text: "";
+        FlexWeight: 1;
+        Anchor: (Right: 8, Height: 40);
+      }
+
+      TextButton #ReconstructBuildingCancelButton { Style: @WLink;
+        Text: "";
+        FlexWeight: 1;
+        Anchor: (Left: 8);
+      }
+    }
+        }
+      }
+    }
+
+    Group #GetMoveTokenModal {
+      LayoutMode: Middle;
+      Visible: false;
+      Anchor: (Top: 0, Left: 0, Right: 0, Bottom: 0);
+      Background: #000000(0.55);
+
+      Group {
+        Anchor: (Width: 480, Height: 366);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+        Group {
+          Anchor: (Full: 12);
+          HitTestVisible: false;
+          Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8, Color: #ffffff(0.6));
+        }
+
+                // title plate (0.62.89 titles): plate, pinned diamonds, gold fades, glow
+        Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+        }
+        Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 341, Height: 34); LayoutMode: Full;
+            Group { Anchor: (Left: 14, Top: 0, Width: 313, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+            Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 315, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 59, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0047.png"); }
+            Group { Anchor: (Left: 76, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 88, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+            Group { Anchor: (Left: 109, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+            Group { Anchor: (Left: 131, Top: 8, Width: 18, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004d.png"); }
+            Group { Anchor: (Left: 149, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 165, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0076.png"); }
+            Group { Anchor: (Left: 179, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 199, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0054.png"); }
+            Group { Anchor: (Left: 214, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 229, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006b.png"); }
+            Group { Anchor: (Left: 244, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 256, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006e.png"); }
+            Group { Anchor: (Left: 272, Top: 8, Width: 10, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_003f.png"); }
+          }
+        }
+
+        Group {
+          Anchor: (Top: 22, Left: 0, Right: 0, Height: 32);
+          LayoutMode: Full;
+          HitTestVisible: false;
+          Label #GetMoveTokenModalTitle { Visible: false; Anchor: (Full: 0);
+            Style: (...@WTitleStyle, HorizontalAlignment: Center);
+            Padding: (Horizontal: 12);
+            Text: "";
+          }
+        }
+
+        Group {
+          Anchor: (Top: 58, Left: 28, Right: 28, Height: 14);
+          LayoutMode: Left;
+          HitTestVisible: false;
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+          Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+        }
+
+        Group #Content {
+          Anchor: (Top: 66, Bottom: 0, Left: 0, Right: 0);
+    LayoutMode: Top;
+    Padding: (Horizontal: 64, Top: 18, Bottom: 28);
+
+    Label #GetMoveTokenModalText {
+      Anchor: (Bottom: 16);
+      Style: (...@WLbl, Wrap: true);
+      Text: "";
+    }
+
+    Group {
+      LayoutMode: Left;
+
+      TextButton #GetMoveTokenConfirmButton { Style: @WPrimary;
+        Text: "";
+        FlexWeight: 1;
+        Anchor: (Right: 8, Height: 40);
+      }
+
+      TextButton #GetMoveTokenCancelButton { Style: @WLink;
+        Text: "";
+        FlexWeight: 1;
+        Anchor: (Left: 8);
+      }
+    }
+        }
+      }
+    }
+
+    Group #PickUpPlotModal {
+      LayoutMode: Middle;
+      Visible: false;
+      Anchor: (Top: 0, Left: 0, Right: 0, Bottom: 0);
+      Background: #000000(0.55);
+
+      Group {
+        Anchor: (Width: 480, Height: 366);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+        Group {
+          Anchor: (Full: 12);
+          HitTestVisible: false;
+          Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8, Color: #ffffff(0.6));
+        }
+
+                // title plate (0.62.89 titles): plate, pinned diamonds, gold fades, glow
+        Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+        }
+        Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 58, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+          Group { Anchor: (Width: 280, Height: 34); LayoutMode: Full;
+            Group { Anchor: (Left: 14, Top: 0, Width: 252, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+            Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 254, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 59, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0050.png"); }
+            Group { Anchor: (Left: 73, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+            Group { Anchor: (Left: 82, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0063.png"); }
+            Group { Anchor: (Left: 97, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006b.png"); }
+            Group { Anchor: (Left: 119, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0055.png"); }
+            Group { Anchor: (Left: 135, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0070.png"); }
+            Group { Anchor: (Left: 156, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0050.png"); }
+            Group { Anchor: (Left: 170, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006c.png"); }
+            Group { Anchor: (Left: 182, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 198, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+            Group { Anchor: (Left: 211, Top: 8, Width: 10, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_003f.png"); }
+          }
+          Group { Anchor: (Width: 58, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+        }
+
+        Group {
+          Anchor: (Top: 22, Left: 0, Right: 0, Height: 32);
+          LayoutMode: Full;
+          HitTestVisible: false;
+          Label #PickUpPlotModalTitle { Visible: false; Anchor: (Full: 0);
+            Style: (...@WTitleStyle, HorizontalAlignment: Center);
+            Padding: (Horizontal: 12);
+            Text: "";
+          }
+        }
+
+        Group {
+          Anchor: (Top: 58, Left: 28, Right: 28, Height: 14);
+          LayoutMode: Left;
+          HitTestVisible: false;
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+          Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+        }
+
+        Group #Content {
+          Anchor: (Top: 66, Bottom: 0, Left: 0, Right: 0);
+    LayoutMode: Top;
+    Padding: (Horizontal: 64, Top: 18, Bottom: 28);
+
+    Label #PickUpPlotModalText {
+      Anchor: (Bottom: 16);
+      Style: (...@WLbl, Wrap: true);
+      Text: "";
+    }
+
+    Group {
+      LayoutMode: Left;
+
+      TextButton #PickUpPlotCancelButton { Style: @WLink;
+        Text: "";
+        FlexWeight: 1;
+        Anchor: (Right: 8);
+      }
+
+      TextButton #PickUpPlotConfirmButton { Style: @WPrimary;
+        Text: "";
+        FlexWeight: 1;
+        Anchor: (Left: 8, Height: 40);
+      }
+    }
+        }
+      }
+    }
+
+    Group #VisitorPortalColorPickerModal {
+      LayoutMode: Middle;
+      Visible: false;
+      Anchor: (Top: 0, Left: 0, Right: 0, Bottom: 0);
+      Background: #000000(0.55);
+
+      Group {
+        Anchor: (Width: 400, Height: 444);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+        Group {
+          Anchor: (Full: 12);
+          HitTestVisible: false;
+          Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8, Color: #ffffff(0.6));
+        }
+
+                // title plate (0.62.89 titles): plate, pinned diamonds, gold fades, glow
+        Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+        }
+        Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 351, Height: 34); LayoutMode: Full;
+            Group { Anchor: (Left: 14, Top: 0, Width: 323, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+            Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 325, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 45, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0043.png"); }
+            Group { Anchor: (Left: 61, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0068.png"); }
+            Group { Anchor: (Left: 76, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 92, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 108, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+            Group { Anchor: (Left: 120, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 140, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+            Group { Anchor: (Left: 162, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0054.png"); }
+            Group { Anchor: (Left: 176, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 192, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0077.png"); }
+            Group { Anchor: (Left: 209, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006e.png"); }
+            Group { Anchor: (Left: 233, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0043.png"); }
+            Group { Anchor: (Left: 249, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 265, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006c.png"); }
+            Group { Anchor: (Left: 277, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 293, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+          }
+        }
+
+        Group {
+          Anchor: (Top: 22, Left: 0, Right: 0, Height: 32);
+          LayoutMode: Full;
+          HitTestVisible: false;
+          Label #VisitorPortalColorPickerTitle { Visible: false; Anchor: (Full: 0);
+            Style: (...@WTitleStyle, HorizontalAlignment: Center);
+            Padding: (Horizontal: 12);
+            Text: "";
+          }
+        }
+
+        Group {
+          Anchor: (Top: 58, Left: 28, Right: 28, Height: 14);
+          LayoutMode: Left;
+          HitTestVisible: false;
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+          Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+        }
+
+        Group #Content {
+          Anchor: (Top: 66, Bottom: 0, Left: 0, Right: 0);
+    LayoutMode: Top;
+    Padding: (Full: 16);
+
+    Label #VisitorPortalColorPickerHint {
+      Style: (...@WLbl, TextColor: #a89878, Wrap: true);
+      Anchor: (Bottom: 12);
+      Text: "";
+    }
+
+    Group #VisitorPortalColorPresetGrid {
+      LayoutMode: Top;
+      Anchor: (Bottom: 14);
+    }
+
+    TextButton #VisitorPortalColorPickerCancelButton { Style: @WLink;
+      Text: "";
+      Anchor: (Width: 160, Height: 36);
+    }
+        }
+      }
+    }
+
+    Group #WorkplaceWorkerPickerModal {
+      LayoutMode: Middle;
+      Visible: false;
+      Anchor: (Top: 0, Left: 0, Right: 0, Bottom: 0);
+      Background: #000000(0.55);
+
+      Group {
+        Anchor: (Width: 480, Height: 554);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+        Group {
+          Anchor: (Full: 12);
+          HitTestVisible: false;
+          Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8, Color: #ffffff(0.6));
+        }
+
+                // title plate (0.62.89 titles): plate, pinned diamonds, gold fades, glow
+        Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+        }
+        Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 36, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+          Group { Anchor: (Width: 324, Height: 34); LayoutMode: Full;
+            Group { Anchor: (Left: 14, Top: 0, Width: 296, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+            Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 298, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 59, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0043.png"); }
+            Group { Anchor: (Left: 75, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0068.png"); }
+            Group { Anchor: (Left: 90, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 106, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 122, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+            Group { Anchor: (Left: 134, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 154, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+            Group { Anchor: (Left: 176, Top: 8, Width: 18, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0057.png"); }
+            Group { Anchor: (Left: 195, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 211, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+            Group { Anchor: (Left: 225, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006b.png"); }
+            Group { Anchor: (Left: 239, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 252, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+          }
+          Group { Anchor: (Width: 36, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+        }
+
+        Group {
+          Anchor: (Top: 22, Left: 0, Right: 0, Height: 32);
+          LayoutMode: Full;
+          HitTestVisible: false;
+          Label #WorkplaceWorkerPickerTitle { Visible: false; Anchor: (Full: 0);
+            Style: (...@WTitleStyle, HorizontalAlignment: Center);
+            Padding: (Horizontal: 12);
+            Text: "";
+          }
+        }
+
+        Group {
+          Anchor: (Top: 58, Left: 28, Right: 28, Height: 14);
+          LayoutMode: Left;
+          HitTestVisible: false;
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+          Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+        }
+
+        Group #Content {
+          Anchor: (Top: 66, Bottom: 0, Left: 0, Right: 0);
+    LayoutMode: Top;
+    Padding: (Full: 16);
+
+    $C.@TextField #WorkplaceWorkerSearch {
+      Anchor: (Height: 36, Bottom: 12);
+      PlaceholderText: "Search by name";
+      Style: (FontName: "Secondary", FontSize: 14, TextColor: #f3e5c5);
+      PlaceholderStyle: (FontName: "Secondary", FontSize: 14, TextColor: #786e58);
+      Decoration: (Default: (Background: PatchStyle(Color: #1b1915)), Focused: (Background: PatchStyle(Color: #29231a)));
+    }
+
+    Label #WorkplaceWorkerSearchEmpty {
+      Visible: false;
+      Anchor: (Height: 24, Bottom: 6);
+      Style: @WLbl;
+      Text: "No matching residents";
+    }
+
+    Group #WorkplaceWorkerListScroll {
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Anchor: (Height: 320, Bottom: 12);
+
+      Group #WorkplaceWorkerRows {
+        LayoutMode: Top;
+      }
+    }
+
+    TextButton #WorkplaceWorkerPickerCancelButton { Style: @WLink;
+      Text: "";
+    }
+        }
+      }
+    }
+
+    Group #HouseResidentPickerModal {
+      LayoutMode: Middle;
+      Visible: false;
+      Anchor: (Top: 0, Left: 0, Right: 0, Bottom: 0);
+      Background: #000000(0.55);
+
+      Group {
+        Anchor: (Width: 480, Height: 554);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+        Group {
+          Anchor: (Full: 12);
+          HitTestVisible: false;
+          Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8, Color: #ffffff(0.6));
+        }
+
+                // title plate (0.62.89 titles): plate, pinned diamonds, gold fades, glow
+        Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+        }
+        Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 340, Height: 34); LayoutMode: Full;
+            Group { Anchor: (Left: 14, Top: 0, Width: 312, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+            Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 314, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group { Anchor: (Left: 59, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0043.png"); }
+            Group { Anchor: (Left: 75, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0068.png"); }
+            Group { Anchor: (Left: 90, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 106, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+            Group { Anchor: (Left: 122, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+            Group { Anchor: (Left: 134, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 154, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+            Group { Anchor: (Left: 176, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0052.png"); }
+            Group { Anchor: (Left: 191, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 204, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+            Group { Anchor: (Left: 216, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+            Group { Anchor: (Left: 225, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0064.png"); }
+            Group { Anchor: (Left: 240, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+            Group { Anchor: (Left: 253, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006e.png"); }
+            Group { Anchor: (Left: 269, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+          }
+        }
+
+        Group {
+          Anchor: (Top: 22, Left: 0, Right: 0, Height: 32);
+          LayoutMode: Full;
+          HitTestVisible: false;
+          Label #HouseResidentPickerTitle { Visible: false; Anchor: (Full: 0);
+            Style: (...@WTitleStyle, HorizontalAlignment: Center);
+            Padding: (Horizontal: 12);
+            Text: "";
+          }
+        }
+
+        Group {
+          Anchor: (Top: 58, Left: 28, Right: 28, Height: 14);
+          LayoutMode: Left;
+          HitTestVisible: false;
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+          Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+          Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+        }
+
+        Group #Content {
+          Anchor: (Top: 66, Bottom: 0, Left: 0, Right: 0);
+    LayoutMode: Top;
+    Padding: (Full: 16);
+
+    $C.@TextField #HouseResidentSearch {
+      Anchor: (Height: 36, Bottom: 12);
+      PlaceholderText: "Search by name";
+      Style: (FontName: "Secondary", FontSize: 14, TextColor: #f3e5c5);
+      PlaceholderStyle: (FontName: "Secondary", FontSize: 14, TextColor: #786e58);
+      Decoration: (Default: (Background: PatchStyle(Color: #1b1915)), Focused: (Background: PatchStyle(Color: #29231a)));
+    }
+
+    Label #HouseResidentSearchEmpty {
+      Visible: false;
+      Anchor: (Height: 24, Bottom: 6);
+      Style: @WLbl;
+      Text: "No matching residents";
+    }
+
+    Group #HouseResidentListScroll {
+      LayoutMode: TopScrolling;
+      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+      Anchor: (Height: 320, Bottom: 12);
+
+      Group #HouseResidentRows {
+        LayoutMode: Top;
+      }
+    }
+
+    TextButton #HouseResidentPickerCancelButton { Style: @WLink;
+      Text: "";
+    }
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

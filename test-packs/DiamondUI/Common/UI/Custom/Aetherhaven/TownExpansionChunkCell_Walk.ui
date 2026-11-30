@@ -1,0 +1,34 @@
+$C = "../Common.ui";
+
+@CellHitStyle = (
+  Default: (Background: #000000(0.01)),
+  Hovered: (Background: #d6b46a(0.22)),
+  Pressed: (Background: #d6b46a(0.36)),
+  Disabled: (Background: #000000(0.01))
+);
+
+Group #TownExpansionChunkCell {
+  LayoutMode: Top;
+
+  Button #CellButton {
+    LayoutMode: Top;
+    Style: @CellHitStyle;
+    Anchor: (Width: 44, Height: 44);
+    Padding: (Full: 0);
+
+    Group #CellFrame {
+      LayoutMode: Full;
+      Background: #2a2a22;
+      Padding: (Full: 1);
+      Anchor: (Width: 44, Height: 44);
+      HitTestVisible: false;
+
+      AssetImage #MapThumb {
+        Anchor: (Full: 0);
+        AssetPath: "";
+        FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+        HitTestVisible: false;
+      }
+    }
+  }
+}

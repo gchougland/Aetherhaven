@@ -1,0 +1,79 @@
+$C = "../Common.ui";
+
+@RowLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, LetterSpacing: 0.4, TextColor: #f3e5c5, Wrap: true, VerticalAlignment: Center);
+@RowLblOn = (...@RowLbl, TextColor: #1b1f29);
+@RowLblOff = (...@RowLbl, TextColor: #6d6658);
+@RowStyle = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@RowLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/BeigePlain.png", Border: 10), LabelStyle: (...@RowLblOn)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/BeigePlainPressed.png", Border: 10), LabelStyle: (...@RowLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@RowLblOff))
+);
+
+// 0.27.6: the item sits in our diamond (like the item slots of the other choices), smaller, and the row is as high as the other options (32, was 52).
+// The gift row: ONE button covers the whole row (text, item, item name), and the item is drawn over it without taking the pointer.
+// So the beige highlight lights the button and the item together, at the same moment, and pointing at the item or its name counts as pointing at the row.
+// (Aetherhaven's text and click are moved onto #RowBtn.)
+Group #Row {
+  LayoutMode: Left;
+  Anchor: (Height: 32, Bottom: 2);
+
+  AssetImage #ChoiceIcon {
+    Anchor: (Width: 22, Height: 22, Right: 6);
+    Visible: false;
+    FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+  }
+
+  Group #AWMain {
+    LayoutMode: Full;
+    FlexWeight: 1;
+
+    TextButton #RowBtn {
+      Anchor: (Full: 0);
+      Style: @RowStyle;
+      Padding: (Left: 12, Right: 200, Top: 4, Bottom: 4);
+      Text: "";
+    }
+
+    Group #AWOver {
+      Anchor: (Full: 0);
+      LayoutMode: Left;
+      Padding: (Right: 10);
+      HitTestVisible: false;
+
+      Group #AWSpacer {
+        FlexWeight: 1;
+        HitTestVisible: false;
+      }
+
+      Group #AWSlot {
+        LayoutMode: Full;
+        Visible: false;
+        Anchor: (Width: 32, Height: 32);
+        HitTestVisible: false;
+
+        AssetImage #AWFrame {
+          Anchor: (Full: 0);
+          AssetPath: "UI/Custom/Aetherhaven/AetherWalk/ShopDiamond.png";
+          FallbackTexturePath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+          HitTestVisible: false;
+        }
+
+        AssetImage #AWItem0 {
+          Anchor: (Width: 20, Height: 20, Left: 6, Top: 6);
+          AssetPath: "UI/Custom/Aetherhaven/AetherWalk/Clear.png";
+          FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+          HitTestVisible: false;
+        }
+      }
+
+      Label #ItemName {
+        Visible: false;
+        Anchor: (Left: 10);
+        Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, LetterSpacing: 0.4, TextColor: #9a6200, RenderBold: true, VerticalAlignment: Center);
+        Text: "";
+        HitTestVisible: false;
+      }
+    }
+  }
+}

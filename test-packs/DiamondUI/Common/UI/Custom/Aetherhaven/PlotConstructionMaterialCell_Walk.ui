@@ -1,0 +1,48 @@
+$C = "../Common.ui";
+
+// 0.21.1: a material as a diamond slot with its count under it (same ids as Aetherhaven's own PlotConstructionMaterialCell.ui).
+Button #DepositCell {
+  LayoutMode: Full;
+  Anchor: (Width: 72, Height: 96, Right: 6);
+  TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+  TextTooltipShowDelay: 0.1;
+  Style: (
+    Default: (Background: PatchStyle(Color: #000000(0))),
+    Hovered: (Background: PatchStyle(Color: #d6b46a(0.10))),
+    Pressed: (Background: PatchStyle(Color: #d6b46a(0.18))),
+    Disabled: (Background: PatchStyle(Color: #000000(0)))
+  );
+
+  Group {
+    LayoutMode: Top;
+    Anchor: (Full: 0);
+    HitTestVisible: false;
+
+    // 0.46.0: the slot grows with the count text; the icon stays in its middle
+    Group {
+      LayoutMode: Middle;
+      Anchor: (Height: 72);
+      HitTestVisible: false;
+
+      Group #IconBox {
+        LayoutMode: Full;
+        Anchor: (Width: 70, Height: 70);
+        HitTestVisible: false;
+
+        Group { Anchor: (Left: 0, Top: 0, Width: 70, Height: 70); HitTestVisible: false; Background: (TexturePath: "AetherWalk/ShopDiamond.png"); }
+
+        AssetImage #Icon {
+          Anchor: (Left: 18, Top: 18, Width: 34, Height: 34);
+          FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+          HitTestVisible: false;
+        }
+      }
+    }
+
+    Label #Count {
+      Anchor: (Height: 18);
+      Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, RenderBold: true, HorizontalAlignment: Center, TextColor: #e6dcc0);
+      Text: "";
+    }
+  }
+}

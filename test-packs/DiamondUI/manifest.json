@@ -1,0 +1,7 @@
+{
+  "Group": "AetherhavenTest",
+  "Name": "DiamondUI",
+  "Version": "1.0.0",
+  "Description": "Full-resolution Diamond UI asset pack for atlas comparison",
+  "IncludesAssetPack": true
+}

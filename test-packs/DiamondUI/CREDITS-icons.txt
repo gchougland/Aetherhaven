@@ -1,0 +1,17 @@
+Aetherfolk - icon credits
+
+The town journal icons below come from game-icons.net (https://game-icons.net),
+licensed under Creative Commons Attribution 3.0 (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/).
+They were recoloured (cream-to-gold fill, dark outline) and resized for Aetherfolk.
+
+  Town tab        castle           by Lorc        https://game-icons.net/1x1/lorc/castle.html
+  Guide tab       bookmarklet      by Lorc        https://game-icons.net/1x1/lorc/bookmarklet.html
+  Quests tab      notebook         by Delapouite  https://game-icons.net/1x1/delapouite/notebook.html
+  Work tab        gear-hammer      by Lorc        https://game-icons.net/1x1/lorc/gear-hammer.html
+  Bills tab       scales           by Lorc        https://game-icons.net/1x1/lorc/scales.html
+  Settings tab    settings-knobs   by Delapouite  https://game-icons.net/1x1/delapouite/settings-knobs.html
+  Walk to it      journey          by Lorc        https://game-icons.net/1x1/lorc/journey.html
+  Repair          tinker           by Lorc        https://game-icons.net/1x1/lorc/tinker.html
+  Remove          demolish         by Lorc        https://game-icons.net/1x1/lorc/demolish.html
+
+Lorc: http://lorcblog.blogspot.com    Delapouite: https://delapouite.com

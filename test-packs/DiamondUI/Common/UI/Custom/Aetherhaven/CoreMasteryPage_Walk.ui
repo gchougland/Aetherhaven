@@ -1,0 +1,268 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+@PfBtnLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, LetterSpacing: 0.3, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfBtnLblDim = (...@PfBtnLbl, TextColor: #6d6658);
+@PfBuyLbl = (...@PfBtnLbl, FontSize: 14, LetterSpacing: 1.5, RenderUppercase: true, TextColor: #1b1f29);
+@PfLinkLbl = (...@PfBtnLbl, FontSize: 11, TextColor: #beb08c);
+@PfLinkLblOn = (...@PfLinkLbl, TextColor: #f3e5c5);
+@PfLinkLblDim = (...@PfLinkLbl, TextColor: #5a5242);
+@PfLink = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@PfPrimary = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@PfEyebrow = (FontName: "Secondary", FontSize: 11, LetterSpacing: 2.5, TextColor: #96896c, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfEyebrowL = (...@PfEyebrow, HorizontalAlignment: Start);
+@PfEyebrowR = (...@PfEyebrow, HorizontalAlignment: End);
+@PfDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfDimWrap = (...@PfDim, Wrap: true);
+@PfTown = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, LetterSpacing: 1, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfKit = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, RenderBold: true, TextColor: #e6dcc0, Wrap: true, VerticalAlignment: Center);
+@PfAttrNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 28, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfAttrName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfSkillName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfSkillNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+
+@CmProf = (...@PfEyebrow, TextColor: #d6b46a);
+@CmRep = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #f0b4c0, HorizontalAlignment: Center, VerticalAlignment: Center);
+@CmLevel = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@CmNote = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, TextColor: #96896c, Wrap: true, VerticalAlignment: Center);
+@CmPerk = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, RenderBold: true, TextColor: #d6b46a, Wrap: true, HorizontalAlignment: Center);
+@CmNeedNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@CmNeed = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@CmHead = (...@PfEyebrowL, FontSize: 12, TextColor: #d6b46a);
+@CmSub = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
+@CmThr = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 1.8, RenderUppercase: true, TextColor: #96896c);
+@CmRew = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5);
+@CmCraft = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, TextColor: #96896c);
+@CmStatus = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 1.8, RenderBold: true, RenderUppercase: true, TextColor: #8fd18f, HorizontalAlignment: End, VerticalAlignment: Center, Wrap: true);
+@CmGift = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #e6dcc0, VerticalAlignment: Center);
+@CmPref = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 1.6, RenderBold: true, RenderUppercase: true, HorizontalAlignment: End, VerticalAlignment: Center);
+@CmEmpty = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #6d6658, Wrap: true, VerticalAlignment: Center);
+@CmTab = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@PfBtnLbl, TextColor: #beb08c)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl, TextColor: #d6b46a)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@CmGhost = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@PfBtnLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@PfBtnLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+
+// Tabs: the selected one (the game disables it) gets a gold line with light rising from it (AetherWalk/AfF_Sel<w>x<h>).
+@FDim2 = (FontName: "Secondary", FontSize: 10.5, LetterSpacing: 1.8, TextColor: #6d6658, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@FHov2 = (...@FDim2, TextColor: #beb08c);
+@FSel2 = (...@FDim2, TextColor: #f7e2ae);
+@AfSel150x38 = TextButtonStyle(Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@FDim2)), Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@FHov2)), Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@FHov2)), Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/AfF_Sel150x38.png"), LabelStyle: (...@FSel2)), Sounds: $Sounds.@ButtonsLight);
+$C.@PageOverlay {
+  LayoutMode: Top;
+
+  Group {
+    Anchor: (Full: 0);
+    FlexWeight: 1;
+    Group {
+      Anchor: (Full: 0);
+      LayoutMode: Middle;
+      Group #MasteryWindow {
+        Anchor: (Width: 1200, Height: 840);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+        Group {
+          Anchor: (Left: 400, Top: 6, Width: 400, Height: 98);
+          HitTestVisible: false;
+          Background: (TexturePath: "AetherWalk/ShopGlow.png");
+        }
+        Label { Anchor: (Left: 0, Right: 0, Top: 12, Height: 18); Style: @PfEyebrow; Text: "Villager profile"; }
+
+        // ---------------------------------------------------------------- the card (left)
+        Group #CmCard {
+          Anchor: (Left: 30, Top: 30, Width: 380, Height: 764);
+          LayoutMode: Top;
+          Padding: (Horizontal: 28, Top: 22, Bottom: 18);
+          Background: PatchStyle(TexturePath: "AetherWalk/PfCard.png", Border: 28);
+
+          Label #Profession { Anchor: (Height: 18); Style: @CmProf; Text: ""; }
+          Group {
+            Anchor: (Top: 6, Height: 218);
+            LayoutMode: Middle;
+            Group {
+              Anchor: (Width: 214, Height: 214);
+              LayoutMode: Full;
+              AssetImage #Portrait { Anchor: (Left: 0, Top: 0, Width: 214, Height: 214); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+              Group { Anchor: (Left: 0, Top: 0, Width: 214, Height: 214); HitTestVisible: false; Background: (TexturePath: "AetherWalk/PfDiamondMask.png"); }
+            }
+          }
+          Group {
+            Anchor: (Top: 4, Height: 40);
+            LayoutMode: Middle;
+            Label #VillagerName { Anchor: (Width: 320, Height: 40); Style: @PfName; Text: ""; }
+            Group #CmNameGlyphs {
+              Visible: false;
+              LayoutMode: Full;
+              Anchor: (Width: 1, Height: 40);
+              HitTestVisible: false;
+            Group #CMG0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            Group #CMG27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            }
+          }
+          Group { Anchor: (Left: 10, Right: 10, Top: 2, Height: 14); LayoutMode: Left;
+              Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+              Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+              Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+            }
+          Label #Town { Anchor: (Top: 2, Height: 22); Style: @PfTown; Text: ""; }
+          Label #Reputation { Anchor: (Top: 10, Height: 24); Style: @CmRep; Text: ""; }
+          Group {
+            Anchor: (Height: 32);
+            LayoutMode: Middle;
+            Group #Hearts { Anchor: (Width: 300, Height: 28); LayoutMode: Left; }
+          }
+
+          Group #MasteryPanel {
+            LayoutMode: Top;
+            Anchor: (Top: 10);
+            Label #Level { Anchor: (Height: 24); Style: @CmLevel; Text: ""; }
+            Group {
+              Anchor: (Height: 22);
+              LayoutMode: Middle;
+              Group #MasterySegments {
+                Anchor: (Width: 300, Height: 22);
+                LayoutMode: Left;
+            Group #Pip0 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #Pip1 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #Pip2 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #Pip3 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #Pip4 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #Pip5 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #Pip6 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #Pip7 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #Pip8 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #Pip9 { Anchor: (Width: 22, Height: 22, Right: 8); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+              }
+            }
+            Label #MasteryXp { TextTooltipStyle: $C.@DefaultTextTooltipStyle; TooltipText: "Earn XP when production reaches storage, a potion is bottled or the Builder places a block. Catalysts grant one level and keep your earned XP."; Anchor: (Top: 4, Height: 20); Style: @PfDim; Text: ""; }
+            Group { Anchor: (Left: 6, Right: 6, Height: 6, Bottom: 12); Background: #2c261d;
+              Group #XpFill { Anchor: (Left: 0, Top: 0, Width: 0, Height: 6); Background: #d6b46a; }
+            }
+            $C.@ProgressBar #MasteryXpBar {
+              Visible: false;
+              Anchor: (Height: 1);
+              Value: 0.0;
+              Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
+              Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
+              BarTexturePath: "AetherWalk/AF_Bar.png";
+              EffectTexturePath: "AetherWalk/Clear.png";
+              EffectWidth: 1;
+              EffectHeight: 1;
+              EffectOffset: 0;
+            }
+            TextButton #Train { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: @PfPrimary; Anchor: (Height: 38, Bottom: 8); Padding: (Full: 0); Text: "Train +1 Mastery"; }
+            Group { LayoutMode: Left; Anchor: (Height: 28);
+              ItemIcon { ItemId: "Aetherhaven_Verdant_Catalyst"; Anchor: (Width: 24, Height: 24, Right: 8); }
+              Label { Text: "One Verdant Catalyst per level"; FlexWeight: 1; Style: @CmNote; }
+            }
+            Label #MasteryPerk { Visible: false; Anchor: (Top: 6, Height: 34); Style: @CmPerk; Text: ""; }
+          }
+
+          Group #NeedsHost { LayoutMode: Top; Anchor: (Top: 12); }
+        }
+
+        // ---------------------------------------------------------------- the right side
+        Group {
+          Anchor: (Left: 440, Top: 40, Right: 34, Bottom: 76);
+          LayoutMode: Top;
+
+          Group {
+            LayoutMode: Left;
+            Anchor: (Height: 38, Bottom: 20);
+            TextButton #FriendshipTab { Style: @AfSel150x38; Anchor: (Width: 150, Height: 38, Right: 10); Padding: (Bottom: 8); Text: "Friendship"; }
+            TextButton #EquipmentTab { Style: @AfSel150x38; Anchor: (Width: 150, Height: 38, Right: 10); Padding: (Bottom: 8); Text: "Equipment"; }
+            TextButton #ReturnToJournal { Visible: false; Style: @PfLink; Anchor: (Width: 130, Height: 38); Padding: (Full: 0); Text: "Back to Journal"; }
+            Group { FlexWeight: 1; }
+            TextButton #Refresh { Style: @PfLink; Anchor: (Width: 90, Height: 38); Padding: (Full: 0); Text: "Refresh"; }
+          }
+
+          Group #FriendshipPanel {
+            LayoutMode: Top;
+            FlexWeight: 1;
+            Label { Anchor: (Height: 20); Style: @CmHead; Text: "Reputation rewards"; }
+            Label { Anchor: (Height: 22, Bottom: 8); Style: @CmSub; Text: "Keep growing your friendship. Claim unlocked rewards through dialogue."; }
+            Group #Rewards { LayoutMode: Left; Anchor: (Height: 262, Bottom: 6); }
+            Label #NoRewards { Anchor: (Height: 44); Style: @CmEmpty; Text: "No reputation milestones are available."; }
+            Label { Anchor: (Top: 16, Height: 20); Style: @CmHead; Text: "Discovered gift preferences"; }
+            Label { Anchor: (Height: 22, Bottom: 8); Style: @CmSub; Text: "Only gifts you have personally given appear here."; }
+            Label #NoGifts { Anchor: (Height: 60); Style: @CmEmpty; Text: "Give a gift to discover what this villager enjoys."; }
+            Group #Gifts { LayoutMode: TopScrolling; FlexWeight: 1; ScrollbarStyle: $C.@DefaultScrollbarStyle; }
+          }
+
+          Group #ToolPanel {
+            LayoutMode: Top;
+            FlexWeight: 1;
+            Visible: false;
+            Label { Anchor: (Height: 20, Bottom: 8); Style: @CmHead; Text: "Equipped tool"; }
+            Group {
+              LayoutMode: Left;
+              Anchor: (Height: 88, Bottom: 14);
+              Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8);
+              Padding: (Full: 12);
+              ItemIcon #ToolIcon { Anchor: (Width: 64, Height: 64, Right: 14); }
+              Label #ToolName { FlexWeight: 1; Style: @PfKit; Text: ""; }
+            }
+            Label { Anchor: (Height: 44, Bottom: 10); Style: @CmSub; Text: "Choose a tool from your inventory. Your previous tool returns to the same slot. Better tools can gather lower tier resources too."; }
+            Group #Tools { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle; }
+            Label #Empty { Anchor: (Height: 44); Style: @CmEmpty; Text: "Carry a suitable pickaxe or hatchet to equip it here."; }
+          }
+        }
+
+        Label #Hint { Anchor: (Left: 440, Right: 34, Bottom: 22, Height: 40); Style: @PfDimWrap; Text: ""; }
+      }
+    }
+  }
+}
+$C.@BackButton {}
