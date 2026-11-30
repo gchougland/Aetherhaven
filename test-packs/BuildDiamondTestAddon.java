@@ -40,7 +40,35 @@ class BuildDiamondTestAddon {
                 code.invokevirtual(SERVER, "getTaskScheduler", MethodTypeDesc.of(SCHEDULER));
             } else code.with(element);
         };
-        var result = cf.transformClass(model, ClassTransform.transformingMethodBodies(scheduler));
+        var transform = ClassTransform.transformingMethodBodies(scheduler);
+        if (model.thisClass().asInternalName().equals("dev/diamondui/Config")) {
+            // Enable face framing by default while respecting saved preferences.
+            transform = transform.andThen(ClassTransform.transformingMethodBodies(
+                    method -> method.methodName().equalsString("<init>"), (code, element) -> {
+                        if (element instanceof FieldInstruction f && f.opcode() == Opcode.PUTFIELD
+                                && f.name().equalsString("dialogueFaceNpc")) code.pop().iconst_1();
+                        code.with(element);
+                    }));
+        }
+        int[] targets = {0};
+        if (cameraClass) {
+            var modelType = ClassDesc.of("com.hypixel.hytale.server.core.asset.type.model.config.Model");
+            var eyeHeight = MethodTypeDesc.of(ConstantDescs.CD_float,
+                    ClassDesc.of("com.hypixel.hytale.component.Ref"),
+                    ClassDesc.of("com.hypixel.hytale.component.ComponentAccessor"));
+            transform = transform.andThen(ClassTransform.transformingMethodBodies(
+                    method -> method.methodName().equalsString("run"), (code, element) -> {
+                        if (element instanceof java.lang.classfile.instruction.InvokeInstruction call
+                                && call.owner().asSymbol().equals(modelType)
+                                && call.name().equalsString("getEyeHeight") && call.type().equalsString("()F")) {
+                            // In this addon version slot 11 is the speaker and slot 4 is its store.
+                            code.aload(11).aload(4).invokevirtual(modelType, "getEyeHeight", eyeHeight);
+                            targets[0]++;
+                        } else code.with(element);
+                    }));
+        }
+        var result = cf.transformClass(model, transform);
+        if (cameraClass && targets[0] != 1) throw new IllegalStateException("Expected one speaker eye-height lookup");
         if (cameraClass && changed[0] != 1) throw new IllegalStateException("Expected exactly one camera style gate");
         return result;
     }
