@@ -48,6 +48,9 @@ public final class QuestsBootstrap {
         plugin.getEntityStoreRegistry().registerSystem(new PlayerQuestProgressInitSystem());
         plugin.getEntityStoreRegistry().registerSystem(new QuestCraftProgressSystem(core));
         plugin.getEntityStoreRegistry().registerSystem(new WorkplaceQuestPlaceSystem());
+        // Landmarks in quests and dialogue (design 14). Inert while the Landmarks feature is off.
+        QuestLandmarks.install();
+        QuestLandmarkDialogue.register(core.getDialogueConditionRegistry(), core.getDialogueActionRegistry());
         core.registerAetherhavenSubcommand(new AetherhavenQuestDebugCommand());
         core.registerAetherhavenSubcommand(new AetherhavenQuestBoardDebugCommand());
         core.registerAetherhavenSubcommand(new AetherhavenTownRankDebugCommand());

@@ -1,0 +1,35 @@
+{
+  "Quality": "Developer",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Landmark_Socket.png",
+  "MaxStack": 1,
+  "Categories": [
+    "Tool.PrefabEditing"
+  ],
+  "SubCategory": "PrefabBlocks",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Empty",
+    "DrawType": "Empty",
+    "Opacity": "Transparent",
+    "VariantRotation": "NESW",
+    "Support": {
+      "Down": [
+        {
+          "Support": "Ignored"
+        }
+      ]
+    },
+    "BlockEntity": {
+      "Components": {
+        "AetherhavenHomesteadMark": {
+          "Type": "",
+          "Registered": false
+        }
+      }
+    }
+  },
+  "TranslationProperties": {
+    "Name": "aetherhaven_homestead.items.Aetherhaven_Homestead_Mark.name",
+    "Description": "aetherhaven_homestead.items.Aetherhaven_Homestead_Mark.description"
+  }
+}

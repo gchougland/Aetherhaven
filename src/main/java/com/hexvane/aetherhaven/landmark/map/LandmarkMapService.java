@@ -211,7 +211,7 @@ public final class LandmarkMapService {
             boolean loaded = ChunkSectionBlockUtil.chunkRefIfInMemory(world, (int) Math.floor(x), (int) Math.floor(z)) != null;
             sites.add(new LandmarkMarkerRules.Site(r.id(), type == null ? "" : type.nameKey(),
                 type == null ? null : type.knownIcon(), type == null ? null : type.clearedIcon(),
-                r.state(), r.claimedBy(), r.insideTown(), type != null, loaded, x, y, z));
+                r.state(), r.claimedBy(), r.insideTown(), type != null, loaded, x, y, z, vacantHomestead(r)));
             if (box != null && !r.insideTown()) {
                 boxes.put(r.id(), box);
             }
@@ -249,7 +249,16 @@ public final class LandmarkMapService {
                     }
                 }
             }
-            LandmarkMarkerRules.Viewer viewer = new LandmarkMarkerRules.Viewer(known, mine, pos.x, pos.z);
+            Set<UUID> questTargets = new HashSet<>();
+            if (towns != null) {
+                for (UUID townId : mine) {
+                    TownRecord town = towns.getTown(townId);
+                    if (town != null) {
+                        questTargets.addAll(com.hexvane.aetherhaven.quest.QuestLandmarks.activeTargets(town));
+                    }
+                }
+            }
+            LandmarkMarkerRules.Viewer viewer = new LandmarkMarkerRules.Viewer(known, mine, pos.x, pos.z, questTargets);
             List<Built> built = new ArrayList<>();
             for (LandmarkMarkerRules.Choice c : LandmarkMarkerRules.chooseAll(sites, viewer)) {
                 built.add(new Built(toMarker(c, townNames), c.always(), c.questionMark()));
@@ -257,6 +266,12 @@ public final class LandmarkMapService {
             byPlayer.put(uuid, List.copyOf(built));
         }
         s.byPlayer = Map.copyOf(byPlayer);
+    }
+
+    /** A found house standing empty: its homestead block says so ({@code "vacant": true}). */
+    private static boolean vacantHomestead(@Nonnull LandmarkRecord r) {
+        com.google.gson.JsonObject h = r.homestead();
+        return h != null && h.has("vacant") && h.get("vacant").getAsBoolean();
     }
 
     /** The fallback where trigger volumes are off: a player standing in an entry box enters it. */
@@ -316,7 +331,11 @@ public final class LandmarkMapService {
         if (type == null) {
             return;
         }
-        if (!LandmarkDiscovery.discover(world, ref, uuid, r)) {
+        // Every entry, known or not: a quest step "go there" must count for a place the player already knew.
+        com.hexvane.aetherhaven.landmark.LandmarkEntryHooks.fire(world, ref, uuid, r);
+        boolean first = LandmarkDiscovery.discover(world, ref, uuid, r);
+        com.hexvane.aetherhaven.api.AddonLandmarks.playerInside(world, r, uuid, "proximity".equals(how));
+        if (!first) {
             return;
         }
         LOG.atInfo().log("Landmark %s discovered by %s (%s)", r, uuid, how);
@@ -363,8 +382,11 @@ public final class LandmarkMapService {
             case NAME, OWN_OUTPOST -> Message.translation(c.nameKey());
             case CLEARED -> Message.translation(LANG + "marker.cleared").param("name", Message.translation(c.nameKey()));
             case ABANDONED -> Message.translation(LANG + "marker.abandoned").param("name", Message.translation(c.nameKey()));
+            case VACANT -> Message.translation(LANG + "marker.vacant").param("name", Message.translation(c.nameKey()));
             case OTHER_OUTPOST -> Message.translation(LANG + "marker.otherOutpost")
                 .param("town", c.town() != null && townNames.containsKey(c.town()) ? townNames.get(c.town()) : "?");
+            case QUEST -> Message.translation(com.hexvane.aetherhaven.landmark.LandmarkTokens.LANG + "marker.quest")
+                .param(com.hexvane.aetherhaven.landmark.LandmarkTokens.NAME, Message.translation(c.nameKey()));
         };
     }
 

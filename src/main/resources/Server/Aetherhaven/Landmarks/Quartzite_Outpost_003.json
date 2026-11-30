@@ -84,6 +84,16 @@
   },
   "clearable": true,
   "respawn": null,
+  "hosts": {
+    "strongbox": {
+      "source": "landmarkRuin",
+      "key": "*",
+      "look": "washed"
+    },
+    "digMound": {
+      "chance": 0.5
+    }
+  },
   "claimable": true,
   "outpost": {
     "id": "aetherhaven:quartzite_outpost_003",
@@ -91,7 +101,24 @@
     "constructionId": "outpost_quartzite_003",
     "beds": 3,
     "keystone": "Aetherhaven_Ruin_Keystone",
-    "materials": [],
+    "materials": [
+      {
+        "item": "resource:Wood_All",
+        "count": 150
+      },
+      {
+        "item": "resource:Rock",
+        "count": 375
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 10
+      },
+      {
+        "item": "Ingredient_Fibre",
+        "count": 50
+      }
+    ],
     "product": null,
     "specialties": [
       "mining",
@@ -108,24 +135,62 @@
         "radius": 40,
         "prefab": "Aetherhaven.Outposts.Quartzite_Outpost_003_Hold",
         "gold": 400,
-        "materials": [],
+        "materials": [
+          {
+            "item": "resource:Rock",
+            "count": 400
+          },
+          {
+            "item": "resource:Wood_All",
+            "count": 150
+          },
+          {
+            "item": "Ingredient_Bar_Iron",
+            "count": 16
+          },
+          {
+            "item": "Ingredient_Fibre",
+            "count": 40
+          }
+        ],
         "plotKinds": [
           "house",
           "storage"
-        ]
+        ],
+        "constructionId": "outpost_quartzite_003_hold",
+        "beds": 7
       },
       {
         "id": "stronghold",
         "radius": 64,
         "prefab": "Aetherhaven.Outposts.Quartzite_Outpost_003_Stronghold",
         "gold": 1200,
-        "materials": [],
+        "materials": [
+          {
+            "item": "resource:Rock",
+            "count": 400
+          },
+          {
+            "item": "resource:Wood_All",
+            "count": 120
+          },
+          {
+            "item": "Ingredient_Bar_Iron",
+            "count": 24
+          },
+          {
+            "item": "Ingredient_Fibre",
+            "count": 40
+          }
+        ],
         "plotKinds": [
           "house",
           "storage",
           "production",
           "guard"
-        ]
+        ],
+        "constructionId": "outpost_quartzite_003_stronghold",
+        "beds": 11
       }
     ]
   },

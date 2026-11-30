@@ -76,15 +76,12 @@ public final class PlotPlacementValidator {
                     }
                 }
             }
-            // Outposts (design 9.4): a plot lies wholly inside one region. Until outposts take buildings, that region
-            // is the town itself, so nothing is placed inside a ring or across its edge.
-            if (town.peekOutposts() != null
-                && (!com.hexvane.aetherhaven.outpost.OutpostTerritory.REGION_TOWN.equals(
-                        com.hexvane.aetherhaven.outpost.OutpostTerritory.regionOf(town, groundedSignCell.x, groundedSignCell.z))
-                    || !com.hexvane.aetherhaven.outpost.OutpostTerritory.REGION_TOWN.equals(
-                        com.hexvane.aetherhaven.outpost.OutpostTerritory.singleRegionOf(
-                            town, fp.getMinX(), fp.getMinZ(), fp.getMaxX(), fp.getMaxZ())))) {
-                return "Buildings cannot be placed on outpost land yet.";
+            // Outposts (design 9.4, 13.2): a plot lies wholly inside one region, the town's land or one outpost ring; in a
+            // ring only the kinds the outpost's stage allows (a house from a Hold), never over the fort as it will grow.
+            String regionErr = com.hexvane.aetherhaven.outpost.OutpostUpgradeService.placementError(
+                world, plugin, town, def, groundedSignCell.x, groundedSignCell.z, fp);
+            if (regionErr != null) {
+                return regionErr;
             }
             if (CharterFootprintGuard.buildingCoversCharter(town, fp, buf, buildingPrefabAnchor, prefabYaw)) {
                 return "This plot would overlap the town charter.";
@@ -145,15 +142,12 @@ public final class PlotPlacementValidator {
                     }
                 }
             }
-            // Outposts (design 9.4): a plot lies wholly inside one region. Until outposts take buildings, that region
-            // is the town itself, so nothing is placed inside a ring or across its edge.
-            if (town.peekOutposts() != null
-                && (!com.hexvane.aetherhaven.outpost.OutpostTerritory.REGION_TOWN.equals(
-                        com.hexvane.aetherhaven.outpost.OutpostTerritory.regionOf(town, signPosition.x, signPosition.z))
-                    || !com.hexvane.aetherhaven.outpost.OutpostTerritory.REGION_TOWN.equals(
-                        com.hexvane.aetherhaven.outpost.OutpostTerritory.singleRegionOf(
-                            town, fp.getMinX(), fp.getMinZ(), fp.getMaxX(), fp.getMaxZ())))) {
-                return "Buildings cannot be placed on outpost land yet.";
+            // Outposts (design 9.4, 13.2): a plot lies wholly inside one region, the town's land or one outpost ring; in a
+            // ring only the kinds the outpost's stage allows (a house from a Hold), never over the fort as it will grow.
+            String regionErr = com.hexvane.aetherhaven.outpost.OutpostUpgradeService.placementError(
+                world, plugin, town, def, signPosition.x, signPosition.z, fp);
+            if (regionErr != null) {
+                return regionErr;
             }
             if (CharterFootprintGuard.buildingCoversCharter(town, fp, buf, prefabOrigin, prefabYaw)) {
                 return "This plot would overlap the town charter.";

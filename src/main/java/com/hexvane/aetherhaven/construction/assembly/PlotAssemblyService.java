@@ -136,6 +136,145 @@ public final class PlotAssemblyService {
 
     private PlotAssemblyService() {}
 
+    /** Set only while an outpost's own crew places a piece; see {@link #advanceCrewPlacementAtIndex}. */
+    private static final ThreadLocal<Boolean> CREW_CALL = ThreadLocal.withInitial(() -> Boolean.FALSE);
+
+    /**
+     * The one way a piece of a {@link PlotInstance#isCrewOnly() crew only} plot is placed: by the outpost's posted
+     * crew. Every other caller of {@link #advancePlacementAtIndex} is refused for such a plot.
+     */
+    @Nonnull
+    public static PlacementAdvanceOutcome advanceCrewPlacementAtIndex(
+        @Nonnull World world,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull Store<EntityStore> entityStore,
+        @Nonnull TownRecord town,
+        @Nonnull PlotInstance plot,
+        @Nonnull PlotAssemblyJob job,
+        int placementIndex,
+        boolean persistProgress
+    ) {
+        CREW_CALL.set(Boolean.TRUE);
+        try {
+            return advancePlacementAtIndex(
+                world, plugin, entityStore, town, plot, job, placementIndex, false, null, true, persistProgress, null
+            );
+        } finally {
+            CREW_CALL.set(Boolean.FALSE);
+        }
+    }
+
+    /** World cells the finishing pass of a plot must not write, by plot id. Kept in memory; set again by the crew. */
+    private static final ConcurrentHashMap<UUID, java.util.Set<Vector3i>> COMPLETION_KEEP = new ConcurrentHashMap<>();
+
+    /**
+     * Cells the finishing pass leaves exactly as they are for this plot (an outpost's raised standard stands inside
+     * its own building). Null or empty clears them.
+     */
+    public static void setCompletionKeepCells(@Nonnull UUID plotId, @Nullable java.util.Collection<int[]> worldCells) {
+        if (worldCells == null || worldCells.isEmpty()) {
+            COMPLETION_KEEP.remove(plotId);
+            return;
+        }
+        java.util.Set<Vector3i> keep = new java.util.HashSet<>();
+        for (int[] c : worldCells) {
+            keep.add(new Vector3i(c[0], c[1], c[2]));
+        }
+        COMPLETION_KEEP.put(plotId, keep);
+    }
+
+    /** Asked for a crew only plot's keep cells when none are set (after a restart, or before its crew ever worked). */
+    @Nullable
+    private static volatile java.util.function.BiFunction<World, PlotInstance, java.util.Collection<int[]>> completionKeepProvider;
+
+    public static void setCompletionKeepProvider(
+        @Nullable java.util.function.BiFunction<World, PlotInstance, java.util.Collection<int[]>> provider
+    ) {
+        completionKeepProvider = provider;
+    }
+
+    private static void ensureCompletionKeepCells(@Nonnull World world, @Nonnull PlotInstance plot) {
+        java.util.function.BiFunction<World, PlotInstance, java.util.Collection<int[]>> provider = completionKeepProvider;
+        if (provider != null && plot.isCrewOnly() && !COMPLETION_KEEP.containsKey(plot.getPlotId())) {
+            setCompletionKeepCells(plot.getPlotId(), provider.apply(world, plot));
+        }
+    }
+
+    @Nonnull
+    static List<PendingBlock> withoutKeptCells(@Nonnull UUID plotId, @Nonnull Vector3i anchor, @Nonnull List<PendingBlock> cells) {
+        java.util.Set<Vector3i> keep = COMPLETION_KEEP.get(plotId);
+        if (keep == null) {
+            return cells;
+        }
+        List<PendingBlock> out = new ArrayList<>(cells.size());
+        Vector3i probe = new Vector3i();
+        for (PendingBlock pb : cells) {
+            if (!keep.contains(probe.set(anchor.x + pb.x(), anchor.y + pb.y(), anchor.z + pb.z()))) {
+                out.add(pb);
+            }
+        }
+        return out;
+    }
+
+    /** The crew's own call to finish a crew only plot whose every piece is in (for example after a restart). */
+    public static void finalizeCrewAssemblyWhenDone(
+        @Nonnull World world,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull TownRecord town,
+        @Nonnull PlotInstance plot,
+        @Nonnull PlotAssemblyJob job
+    ) {
+        CREW_CALL.set(Boolean.TRUE);
+        try {
+            tryFinalizeWhenFrontierExhausted(world, plugin, town, plot, job);
+        } finally {
+            CREW_CALL.set(Boolean.FALSE);
+        }
+    }
+
+    /**
+     * Starts a crew only plot (an outpost repair): no sign to break, no gold, no clearing phase and no passive clock.
+     * The plot's stored prefab anchor and yaw must already be set. Cells that already hold their block cost nothing,
+     * so a ruin's standing walls are kept as they are.
+     *
+     * @return the registered job, or null when the construction or its prefab is missing or the paste was refused
+     */
+    @Nullable
+    public static PlotAssemblyJob startCrewOnlyAssembly(
+        @Nonnull World world,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull TownRecord town,
+        @Nonnull PlotInstance plot,
+        @Nonnull UUID ownerUuid
+    ) {
+        if (!plot.isCrewOnly() || world.getEntityStore() == null) {
+            return null;
+        }
+        Store<EntityStore> entityStore = world.getEntityStore().getStore();
+        if (plot.getState() == PlotInstanceState.ASSEMBLING) {
+            return ensureAssemblyJob(world, plugin, town, plot, entityStore);
+        }
+        if (plot.getState() != PlotInstanceState.BLUEPRINTING || !plot.hasStoredPrefabWorldAnchor()) {
+            return null;
+        }
+        plot.setState(PlotInstanceState.ASSEMBLING);
+        plot.setLastStateChangeEpochMs(System.currentTimeMillis());
+        plot.resetAssemblyPlacementProgress();
+        plot.resetAssemblyPassiveTimers();
+        plot.setAssemblySectionDivisions(1, 1, 1);
+        plot.setAssemblyActiveSectionIndex(null);
+        plot.setAssemblyOwnerUuid(ownerUuid);
+        // Never offered to a Builder's yard: only the posted crew works on it.
+        plot.setBuilderYardOffered(true);
+        PlotAssemblyJob job = rehydratePlotIfNeeded(world, plugin, town, plot, entityStore);
+        if (job == null) {
+            plot.setState(PlotInstanceState.BLUEPRINTING);
+            plot.clearAssemblyPersistence();
+        }
+        AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin).updateTown(town);
+        return job;
+    }
+
     private static void markAssemblyTownDirty(@Nonnull Map<UUID, TownRecord> dirty, @Nonnull TownRecord town) {
         dirty.put(town.getTownId(), town);
     }
@@ -277,6 +416,10 @@ public final class PlotAssemblyService {
         long goldCost,
         boolean creativeBypassPayment
     ) {
+        if (plot.isCrewOnly()) {
+            // An outpost repair is never started by the Build click: its crew starts it.
+            return PlotAssemblyBuildStartResult.BUILDER_UNAVAILABLE;
+        }
         if (world.getEntityStore() == null) {
             return PlotAssemblyBuildStartResult.BUILDER_UNAVAILABLE;
         }
@@ -623,7 +766,9 @@ public final class PlotAssemblyService {
         AssemblySectionMapper clearingMapper = clearingSectionMapper(job, plot);
         // Never clear soft blocks when rehydrating mid-placement: those cells are already in the placed set and
         // would not be written again (wall torches, plants, etc. would stay missing through completion).
-        if (!assemblyPastClearingPhase(plot)) {
+        // A crew only plot (an outpost repair) has no clearing phase at all: the whole ruin would count as in the way.
+        boolean pastClearing = plot.isCrewOnly() || assemblyPastClearingPhase(plot);
+        if (!pastClearing) {
             if (clearingMapper != null) {
                 AssemblyObstructionUtil.clearSoftSkippedBlocksInFootprint(
                     world, job, clearingMapper, plot.getAssemblyActiveSectionIndex()
@@ -633,7 +778,7 @@ public final class PlotAssemblyService {
             }
         }
         // Placed prefab cells are non-air; treating them as obstructions would restart CLEARING and break progress.
-        if (!assemblyPastClearingPhase(plot)
+        if (!pastClearing
             && AssemblyObstructionUtil.hasObstructionsInLoadedChunks(world, job, clearingMapper)) {
             registerClearingJob(world, tm, town, plot, job);
         } else {
@@ -653,7 +798,7 @@ public final class PlotAssemblyService {
                 null,
                 null
             );
-            if (plot.getAssemblyStartEpochMs() == 0L) {
+            if (plot.getAssemblyStartEpochMs() == 0L && !plot.isCrewOnly()) {
                 Instant simNow = entityStore.getResource(TimeResource.getResourceType()).getNow();
                 plot.setAssemblyStartEpochMs(simNow.toEpochMilli());
                 plot.setAssemblyNextPassiveDueSimMs(simNow.toEpochMilli() + slot);
@@ -836,6 +981,9 @@ public final class PlotAssemblyService {
                     AssemblyWorldRegistry.remove(world, job.plotId());
                     continue;
                 }
+                if (clearingPlot.isCrewOnly()) {
+                    continue;
+                }
                 PlotAssemblyClearingRuntime clearingRt = AssemblyWorldRegistry.clearingRuntime(world, job.plotId());
                 if (clearingRt != null) {
                     clearingRt.pruneStaleIfDue(world, job);
@@ -925,6 +1073,10 @@ public final class PlotAssemblyService {
             PlotInstance plot = town.findPlotById(job.plotId());
             if (plot == null || plot.getState() != PlotInstanceState.ASSEMBLING) {
                 AssemblyWorldRegistry.remove(world, job.plotId());
+                continue;
+            }
+            if (plot.isCrewOnly()) {
+                // Passive assembly never advances an outpost repair: its posted crew does.
                 continue;
             }
             List<PendingBlock> pending = job.pendingBlocks();
@@ -1099,6 +1251,10 @@ public final class PlotAssemblyService {
         @Nullable List<SiteBodies.Body> bodies
     ) {
         if (plot.getState() != PlotInstanceState.ASSEMBLING) {
+            return PlacementAdvanceOutcome.noProgress();
+        }
+        if (plot.isCrewOnly() && !CREW_CALL.get()) {
+            // The Building Staff, a yard builder or any other caller: only the outpost's crew places these.
             return PlacementAdvanceOutcome.noProgress();
         }
         if (AssemblyWorldRegistry.phase(world, job.plotId()) != PlotAssemblyPhase.PLACING) {
@@ -1288,6 +1444,7 @@ public final class PlotAssemblyService {
         }
         AssemblyCompletionProgress progress = AssemblyWorldRegistry.completionProgress(world, plotId);
         if (progress == null) {
+            ensureCompletionKeepCells(world, plot);
             IPrefabBuffer completionBuffer = acquireCompletionPrefabBuffer(plugin, job);
             boolean borrowed = completionBuffer != job.buffer();
             progress = new AssemblyCompletionProgress(completionBuffer, borrowed);
@@ -1299,8 +1456,8 @@ public final class PlotAssemblyService {
                     if (progress.solidCells == null) {
                         ConstructionPrefabSequence seq =
                             DecorationBuild.sequenceFor(progress.completionBuffer, job.yaw(), plot);
-                        progress.solidCells =
-                            ConstructionPasteOps.withoutPureAirCells(seq.pendingBlocks());
+                        progress.solidCells = withoutKeptCells(
+                            plotId, job.anchor(), ConstructionPasteOps.withoutPureAirCells(seq.pendingBlocks()));
                     }
                     // The finishing pass writes whatever stands there. Villagers are sent out of its way first.
                     SiteRefuge.clearTheWay(
@@ -1327,8 +1484,8 @@ public final class PlotAssemblyService {
                     if (progress.interactiveCells == null) {
                         ConstructionPrefabSequence seq =
                             DecorationBuild.sequenceFor(progress.completionBuffer, job.yaw(), plot);
-                        progress.interactiveCells =
-                            ConstructionPasteOps.withoutPureAirCells(seq.pendingBlocks());
+                        progress.interactiveCells = withoutKeptCells(
+                            plotId, job.anchor(), ConstructionPasteOps.withoutPureAirCells(seq.pendingBlocks()));
                     }
                     SiteRefuge.clearTheWay(
                         world, entityStore, job.anchor(), progress.interactiveCells, progress.index,
@@ -1432,8 +1589,10 @@ public final class PlotAssemblyService {
         @Nonnull PlotInstance plot,
         @Nonnull PlotAssemblyJob job
     ) {
-        if (plot.isBuildAsDecoration()) {
-            // The force paste below rereads the whole prefab and would put the working blocks back.
+        ensureCompletionKeepCells(world, plot);
+        if (plot.isBuildAsDecoration() || COMPLETION_KEEP.containsKey(plot.getPlotId())) {
+            // The force paste below rereads the whole prefab: it would put the working blocks back, and it would
+            // write over cells this plot must keep (an outpost's raised standard). The stepped pass leaves both out.
             completeAssembly(world, plugin, entityStore, town, plot, job);
             return;
         }
@@ -1491,7 +1650,8 @@ public final class PlotAssemblyService {
         UUID notifyUuid =
             finisher != null && town.playerCanManageConstructions(finisher) ? finisher : town.getOwnerUuid();
         try {
-            if (notifyUuid != null) {
+            // An outpost repair announces itself to the whole town when its crew is done.
+            if (notifyUuid != null && !plot.isCrewOnly()) {
                 AssemblyCompletionEffects.tryNotifyFinisher(world, plugin, entityStore, notifyUuid, plot);
             }
         } catch (RuntimeException e) {
@@ -1520,7 +1680,7 @@ public final class PlotAssemblyService {
         @Nonnull PlotInstance plot,
         @Nonnull PlotAssemblyJob job
     ) {
-        if (plot.getState() != PlotInstanceState.ASSEMBLING) {
+        if (plot.getState() != PlotInstanceState.ASSEMBLING || (plot.isCrewOnly() && !CREW_CALL.get())) {
             return;
         }
         if (AssemblyWorldRegistry.phase(world, job.plotId()) != PlotAssemblyPhase.PLACING) {
@@ -2038,7 +2198,7 @@ public final class PlotAssemblyService {
         @Nullable UUID staffActor,
         @Nullable PlotAssemblyClearingFrontierRuntime clearingFrontierRt
     ) {
-        if (plot.getState() != PlotInstanceState.ASSEMBLING) {
+        if (plot.getState() != PlotInstanceState.ASSEMBLING || plot.isCrewOnly()) {
             return ClearingAdvanceOutcome.noProgress();
         }
         if (AssemblyWorldRegistry.phase(world, job.plotId()) != PlotAssemblyPhase.CLEARING) {

@@ -379,7 +379,7 @@ public final class BuildingEditorPage extends AetherhavenInteractiveCustomUIPage
         List<ConstructionDefinition> out = new ArrayList<>();
         String q = searchQuery.trim().toLowerCase(Locale.ROOT);
         for (ConstructionDefinition def : catalog.list()) {
-            if (def == null || def.getId() == null || def.isWallSegment()) {
+            if (def == null || def.getId() == null || def.isWallSegment() || def.isNotPlaceable()) {
                 continue;
             }
             if (!q.isEmpty()) {

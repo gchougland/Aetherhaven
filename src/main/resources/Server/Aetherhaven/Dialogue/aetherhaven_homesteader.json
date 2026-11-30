@@ -1,0 +1,349 @@
+{
+  "id": "aetherhaven_homesteader",
+  "entry": "root",
+  "nodes": {
+    "root": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.root.body",
+      "choices": [
+        {
+          "id": "ask_stone",
+          "text": "aetherhaven_homestead.dialogue.root.c_ask",
+          "visibilityCondition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "homestead.kind",
+                "kind": "stone"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "homestead.favour_done"
+                }
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "next": "ask_stone"
+        },
+        {
+          "id": "ask_woodcutter",
+          "text": "aetherhaven_homestead.dialogue.root.c_ask",
+          "visibilityCondition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "homestead.kind",
+                "kind": "woodcutter"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "homestead.favour_done"
+                }
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "next": "ask_woodcutter"
+        },
+        {
+          "id": "ask_herb",
+          "text": "aetherhaven_homestead.dialogue.root.c_ask",
+          "visibilityCondition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "homestead.kind",
+                "kind": "herb"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "homestead.favour_done"
+                }
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "next": "ask_herb"
+        },
+        {
+          "id": "invite",
+          "text": "aetherhaven_homestead.dialogue.root.c_invite",
+          "visibilityCondition": {
+            "type": "homestead.favour_done"
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "homestead.invite"
+            }
+          ]
+        },
+        {
+          "id": "about",
+          "text": "aetherhaven_homestead.dialogue.root.c_about",
+          "next": "about"
+        },
+        {
+          "id": "bye",
+          "text": "aetherhaven_homestead.dialogue.root.c_bye",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "ask_stone": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.ask_stone.body",
+      "choices": [
+        {
+          "id": "give",
+          "text": "aetherhaven_homestead.dialogue.ask.c_give",
+          "itemRequirements": [
+            {
+              "itemId": "Rock_Stone_Cobble",
+              "count": 20
+            }
+          ],
+          "condition": {
+            "type": "item",
+            "itemId": "Rock_Stone_Cobble",
+            "count": 20
+          },
+          "whenFalse": "disabled",
+          "disabledReason": "aetherhaven_homestead.dialogue.ask.short",
+          "actions": [
+            {
+              "type": "homestead.do_favour"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "text": "aetherhaven_homestead.dialogue.ask.c_later",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "ask_woodcutter": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.ask_woodcutter.body",
+      "choices": [
+        {
+          "id": "give",
+          "text": "aetherhaven_homestead.dialogue.ask.c_give",
+          "itemRequirements": [
+            {
+              "itemId": "Ingredient_Bar_Iron",
+              "count": 2
+            }
+          ],
+          "condition": {
+            "type": "item",
+            "itemId": "Ingredient_Bar_Iron",
+            "count": 2
+          },
+          "whenFalse": "disabled",
+          "disabledReason": "aetherhaven_homestead.dialogue.ask.short",
+          "actions": [
+            {
+              "type": "homestead.do_favour"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "text": "aetherhaven_homestead.dialogue.ask.c_later",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "ask_herb": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.ask_herb.body",
+      "choices": [
+        {
+          "id": "give",
+          "text": "aetherhaven_homestead.dialogue.ask.c_give",
+          "itemRequirements": [
+            {
+              "itemId": "Ingredient_Fibre",
+              "count": 12
+            }
+          ],
+          "condition": {
+            "type": "item",
+            "itemId": "Ingredient_Fibre",
+            "count": 12
+          },
+          "whenFalse": "disabled",
+          "disabledReason": "aetherhaven_homestead.dialogue.ask.short",
+          "actions": [
+            {
+              "type": "homestead.do_favour"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "text": "aetherhaven_homestead.dialogue.ask.c_later",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "thanks": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.thanks.body",
+      "choices": [
+        {
+          "id": "invite",
+          "text": "aetherhaven_homestead.dialogue.root.c_invite",
+          "actions": [
+            {
+              "type": "homestead.invite"
+            }
+          ]
+        },
+        {
+          "id": "later",
+          "text": "aetherhaven_homestead.dialogue.thanks.c_later",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "short": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.short.body",
+      "choices": [
+        {
+          "id": "ok",
+          "text": "aetherhaven_homestead.dialogue.ask.c_later",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "no_room": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.no_room.body",
+      "choices": [
+        {
+          "id": "ok",
+          "text": "aetherhaven_homestead.dialogue.refused.c_ok",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "no_town": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.no_town.body",
+      "choices": [
+        {
+          "id": "ok",
+          "text": "aetherhaven_homestead.dialogue.refused.c_ok",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "no_permission": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.no_permission.body",
+      "choices": [
+        {
+          "id": "ok",
+          "text": "aetherhaven_homestead.dialogue.refused.c_ok",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "in_town": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.in_town.body",
+      "choices": [
+        {
+          "id": "ok",
+          "text": "aetherhaven_homestead.dialogue.refused.c_ok",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "favour_first": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.favour_first.body",
+      "choices": [
+        {
+          "id": "ok",
+          "text": "aetherhaven_homestead.dialogue.refused.c_ok",
+          "next": null,
+          "actions": [
+            {
+              "type": "close"
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "speaker": "",
+      "text": "aetherhaven_homestead.dialogue.about.body",
+      "choices": [
+        {
+          "id": "back",
+          "text": "aetherhaven_homestead.dialogue.about.c_back",
+          "next": "root"
+        }
+      ]
+    }
+  }
+}

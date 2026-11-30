@@ -23,6 +23,8 @@
  *   <li>{@link com.hexvane.aetherhaven.api.AddonQuestObjectives}: quest steps counted by an addon.</li>
  *   <li>{@link com.hexvane.aetherhaven.api.VillagerBuyers}: a villager who buys from the player, on the base's page.</li>
  *   <li>{@link com.hexvane.aetherhaven.api.CalendarDates}: the base's calendar (season, day, year).</li>
+ *   <li>{@link com.hexvane.aetherhaven.api.AddonLandmarks}: landmark types from code, per-landmark data, callbacks
+ *       when a landmark is discovered, entered, cleared or claimed, and the landmark lookups.</li>
  * </ul>
  *
  * <p>General rules: never write the entity store from a listener, a provider or a condition; defer with

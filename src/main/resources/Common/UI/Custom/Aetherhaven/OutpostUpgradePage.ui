@@ -1,0 +1,228 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+
+// The upgrade page of an outpost (landmarks design 13): the stage it stands at beside the next one, what changes,
+// what the next stage costs, and the button that starts it. The crew builds it like the repair.
+
+@StageCard = Group {
+  LayoutMode: Top;
+  FlexWeight: 1;
+  Padding: (Full: 10);
+  Background: $T.@Card;
+};
+
+@FactRow = Group {
+  LayoutMode: Left;
+  Anchor: (Height: 48, Bottom: 6);
+  Padding: (Horizontal: 8, Vertical: 4);
+  Background: $T.@Card;
+};
+
+@FactIconBox = Group {
+  LayoutMode: Full;
+  Anchor: (Width: 40, Height: 40, Right: 12);
+  Background: #1a2530;
+  Padding: 2;
+};
+
+@FactName = Label {
+  FlexWeight: 1;
+  Anchor: (Top: 9);
+  Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #d8ccb8);
+  Text: "";
+};
+
+@FactNow = Label {
+  Anchor: (Width: 110, Top: 9);
+  Style: (...$C.@DefaultLabelStyle, FontSize: 14, HorizontalAlignment: End, TextColor: #a9a399);
+  Text: "";
+};
+
+@FactNext = Label {
+  Anchor: (Width: 110, Top: 9);
+  Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, HorizontalAlignment: End, TextColor: #e8dcc8);
+  Text: "";
+};
+
+$C.@PageOverlay {
+  LayoutMode: Middle;
+
+  $C.@DecoratedContainer {
+    Anchor: (Width: 1000, Height: 720);
+
+    #Title {
+      Label #UpgradeTitle {
+        Style: (...$C.@TitleStyle, HorizontalAlignment: Center);
+        Padding: (Horizontal: 19);
+        Text: "";
+      }
+    }
+
+    #Content {
+      LayoutMode: Top;
+      Padding: (Full: 18);
+
+      Group #UpgradeHeader {
+        LayoutMode: Left;
+        Anchor: (Height: 62, Bottom: 10);
+
+        ItemIcon #UpgradeStandardIcon {
+          ItemId: "Aetherhaven_Town_Standard";
+          Anchor: (Width: 56, Height: 56, Right: 14);
+        }
+
+        Group {
+          LayoutMode: Top;
+          FlexWeight: 1;
+
+          Label #UpgradeOutpostName {
+            Anchor: (Height: 30);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 21, RenderBold: true, TextColor: #e8dcc8);
+            Text: "";
+          }
+
+          Label #UpgradeOutpostState {
+            Anchor: (Height: 24);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #a9a399);
+            Text: "";
+          }
+        }
+      }
+
+      Group #UpgradeBody {
+        LayoutMode: Left;
+        FlexWeight: 1;
+
+        Group #StagePanel {
+          LayoutMode: Top;
+          FlexWeight: 1;
+          Anchor: (Right: 14);
+          Padding: (Full: 16);
+          Background: $T.@Panel;
+
+          Group #StageCards {
+            LayoutMode: Left;
+            Anchor: (Height: 214, Bottom: 12);
+
+            @StageCard #NowCard {
+              Anchor: (Right: 10);
+              Label #NowLabel { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #a9a399); Text: ""; }
+              Label #NowName { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #d8ccb8); Text: ""; }
+              Group #NowPictureRow {
+                LayoutMode: Center;
+                FlexWeight: 1;
+                Background: #1a1416;
+                Group #NowPictureBox {
+                  LayoutMode: Full;
+                  Anchor: (Width: 196, Height: 118, Top: 14);
+                  AssetImage #NowPicture { Anchor: (Full: 0); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+                }
+              }
+            }
+
+            @StageCard #NextCard {
+              Label #NextLabel { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #c9a27e); Text: ""; }
+              Label #NextName { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #e8dcc8); Text: ""; }
+              Group #NextPictureRow {
+                LayoutMode: Center;
+                FlexWeight: 1;
+                Background: #1a1416;
+                Group #NextPictureBox {
+                  LayoutMode: Full;
+                  Anchor: (Width: 196, Height: 118, Top: 14);
+                  AssetImage #NextPicture { Anchor: (Full: 0); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+                }
+              }
+            }
+          }
+
+          Label #ChangesHeading {
+            Anchor: (Height: 24, Bottom: 4);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #c9a27e);
+            Text: "";
+          }
+
+          @FactRow #RingFact {
+            @FactIconBox { ItemIcon #RingIcon { Anchor: (Full: 0); ItemId: "Aetherhaven_Boundary_Post"; } }
+            @FactName #RingName {}
+            @FactNow #RingNow {}
+            @FactNext #RingNext {}
+          }
+
+          @FactRow #BedsFact {
+            @FactIconBox { ItemIcon #BedsIcon { Anchor: (Full: 0); ItemId: "Furniture_Tavern_Bed"; } }
+            @FactName #BedsName {}
+            @FactNow #BedsNow {}
+            @FactNext #BedsNext {}
+          }
+
+          @FactRow #CrewFact {
+            @FactIconBox { AssetImage #CrewIcon { Anchor: (Full: 0); AssetPath: "UI/Custom/hammer.png"; } }
+            @FactName #CrewName {}
+            @FactNow #CrewNow {}
+            @FactNext #CrewNext {}
+          }
+
+          @FactRow #PlotsFact {
+            @FactIconBox { AssetImage #PlotsIcon { Anchor: (Full: 0); AssetPath: "UI/Custom/blocks.png"; } }
+            @FactName #PlotsName {}
+            @FactNow #PlotsNow {}
+            @FactNext #PlotsNext {}
+          }
+        }
+
+        Group #CostPanel {
+          LayoutMode: Top;
+          Anchor: (Width: 380);
+          Padding: (Full: 16);
+          Background: $T.@Panel;
+
+          Label #CostHeading {
+            Anchor: (Height: 26, Bottom: 4);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #c9a27e);
+            Text: "";
+          }
+
+          @FactRow #GoldRow {
+            @FactIconBox { ItemIcon #GoldIcon { Anchor: (Full: 0); ItemId: "Aetherhaven_Gold_Coin"; } }
+            @FactName #GoldName {}
+            Label #GoldCount {
+              Anchor: (Width: 150, Top: 9);
+              Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, HorizontalAlignment: End, TextColor: #d8ccb8);
+              Text: "";
+            }
+          }
+
+          Label #BillHeading {
+            Anchor: (Height: 22, Top: 4);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a9a399);
+            Text: "";
+          }
+
+          Group #BillScroll {
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+            FlexWeight: 1;
+
+            Group #BillRows {
+              LayoutMode: Top;
+            }
+          }
+
+          Label #UpgradeStatus {
+            Anchor: (Height: 58, Top: 6);
+            Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #e8dcc8);
+            Text: "";
+          }
+
+          $C.@TextButton #StartButton {
+            Anchor: (Height: 46, Top: 4);
+            Text: "";
+          }
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

@@ -1,0 +1,99 @@
+{
+  "id": "outpost_quartzite_003",
+  "displayName": "Outpost House",
+  "description": "A ruined quartzite outpost made whole: a crenellated curtain wall with a gate and a wall walk, and a house with a hearth and three beds in its yard.",
+  "prefabPath": "Aetherhaven/Outposts/Quartzite_Outpost_003_Repaired.prefab.json",
+  "plotAnchorOffset": [
+    -1,
+    0,
+    -4
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 3,
+  "boundsLocal": {
+    "min": [
+      -14,
+      -6,
+      -15
+    ],
+    "max": [
+      10,
+      20,
+      15
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 150
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 375
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 10
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 50
+    }
+  ],
+  "pois": [
+    {
+      "localX": -6,
+      "localY": 1,
+      "localZ": -6,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -3,
+      "localY": 1,
+      "localZ": -6,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 0,
+      "localY": 1,
+      "localZ": -6,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -1,
+      "localY": 1,
+      "localZ": -3,
+      "blockTypeId": "Editor_Empty",
+      "interactionKind": "NONE",
+      "tags": [
+        "EAT"
+      ],
+      "capacity": 2
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_quartzite_003.displayName",
+  "styleId": "outpost",
+  "tags": [
+    "outpost"
+  ],
+  "notPlaceable": true
+}

@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "stacksPerResident": 4,
+  "specialties": [
+    {
+      "id": "mining",
+      "skill": "mining",
+      "charter": "mining",
+      "look": "Ore",
+      "icon": "Ore_Iron",
+      "perResidentPerHour": 0.75,
+      "items": {
+        "default": [
+          { "item": "Rock_Stone_Cobble", "share": 0.5 },
+          { "item": "Ore_Copper", "share": 0.3 },
+          { "item": "Ore_Iron", "share": 0.2 }
+        ],
+        "2": [
+          { "item": "Rock_Stone_Cobble", "share": 0.5 },
+          { "item": "Ore_Iron", "share": 0.3 },
+          { "item": "Ore_Thorium", "share": 0.2 }
+        ],
+        "3": [
+          { "item": "Rock_Stone_Cobble", "share": 0.5 },
+          { "item": "Ore_Thorium", "share": 0.3 },
+          { "item": "Ore_Cobalt", "share": 0.2 }
+        ]
+      }
+    },
+    {
+      "id": "woodcutting",
+      "skill": "farming",
+      "charter": "logging",
+      "look": "Logs",
+      "icon": "Wood_Oak_Trunk",
+      "perResidentPerHour": 0.75,
+      "items": {
+        "default": [
+          { "item": "Wood_Oak_Trunk", "share": 0.5 },
+          { "item": "Wood_Birch_Trunk", "share": 0.3 },
+          { "item": "Wood_Beech_Trunk", "share": 0.2 }
+        ],
+        "2": [
+          { "item": "Wood_Dry_Trunk", "share": 1.0 }
+        ],
+        "3": [
+          { "item": "Wood_Fir_Trunk", "share": 1.0 }
+        ]
+      }
+    },
+    {
+      "id": "farming",
+      "skill": "farming",
+      "charter": "farming",
+      "look": "Sacks",
+      "icon": "Plant_Seeds_Wheat",
+      "perResidentPerHour": 1.0,
+      "items": {
+        "default": [
+          { "item": "Plant_Crop_Wheat_Item", "share": 0.4 },
+          { "item": "Plant_Crop_Potato_Item", "share": 0.25 },
+          { "item": "Plant_Crop_Carrot_Item", "share": 0.2 },
+          { "item": "Plant_Crop_Corn_Item", "share": 0.15 }
+        ]
+      }
+    }
+  ],
+  "stockpiles": {
+    "outpost_quartzite_001": [6, 1, 4],
+    "outpost_quartzite_002": [11, 2, -4],
+    "outpost_quartzite_003": [4, 1, 6],
+    "outpost_quartzite_004": [-1, 1, 7],
+    "outpost_quartzite_001_hold": [6, 1, 4],
+    "outpost_quartzite_001_stronghold": [6, 1, 4],
+    "outpost_quartzite_002_hold": [11, 2, -4],
+    "outpost_quartzite_002_stronghold": [11, 2, -4],
+    "outpost_quartzite_003_hold": [4, 1, 6],
+    "outpost_quartzite_003_stronghold": [4, 1, 6],
+    "outpost_quartzite_004_hold": [-1, 1, 7],
+    "outpost_quartzite_004_stronghold": [-1, 1, 7]
+  }
+}

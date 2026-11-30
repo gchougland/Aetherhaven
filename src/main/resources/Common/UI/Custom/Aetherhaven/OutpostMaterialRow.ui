@@ -1,0 +1,44 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+
+Group #OutpostMaterialEntry {
+  LayoutMode: Left;
+  Anchor: (Height: 52, Bottom: 6);
+  Padding: (Horizontal: 8, Vertical: 4);
+  Background: $T.@Card;
+
+  // The same picture the plot construction page shows: the item's icon, or the picture of a kind ("any wood").
+  Group #MaterialIconBox {
+    LayoutMode: Full;
+    Anchor: (Width: 40, Height: 40, Right: 12, Top: 2);
+    Background: #1a2530;
+    Padding: 2;
+
+    AssetImage #MaterialImage {
+      Anchor: (Full: 0);
+      FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+    }
+  }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    Label #MaterialName {
+      Anchor: (Height: 22);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #e8dcc8);
+      Text: "";
+    }
+
+    $C.@ProgressBar #MaterialBar {
+      Anchor: (Height: 8, Top: 4);
+      Value: 0.0;
+    }
+  }
+
+  Label #MaterialCount {
+    Anchor: (Width: 110, Left: 12, Top: 10);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, HorizontalAlignment: End, TextColor: #c98a84);
+    Text: "";
+  }
+}

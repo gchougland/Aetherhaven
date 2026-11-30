@@ -537,6 +537,9 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
             return Message.translation(GREETING_FALLBACK_LANG);
         }
         String body = node.getText() != null ? node.getText() : "";
+        if (node.getLandmark() != null) {
+            return com.hexvane.aetherhaven.quest.QuestLandmarkDialogue.withTokens(dialogueMessage(body), node.getLandmark(), ref, store, npcRef);
+        }
         return withSnowballCollectParams(
             ref,
             store,

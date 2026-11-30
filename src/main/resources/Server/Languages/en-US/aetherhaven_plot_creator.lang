@@ -718,6 +718,7 @@ aetherhaven.plotcreator.spot.desc.SPECIALTY_BLOCK = Place the building's special
 aetherhaven.plotcreator.substep.SPECIALTY_BLOCK = Place and select the required specialty block.
 aetherhaven.plotcreator.error.specialtyRequired = Required specialty equipment is missing. Follow each named equipment step before saving.
 aetherhaven.plotcreator.error.tenancyRequired = A shop for rent needs its Shop Sign, Stock Chest and Shop Safe placed inside the bounds.
+aetherhaven.plotcreator.error.bedsRequired = This building must keep every one of its beds. Mark each bed before saving.
 aetherhaven.plotcreator.error.huntArenaRequired = Leave a clear 9 by 9 floor around the Hunt Beacon inside the building bounds. The portal and Hunter markers show where the fight happens.
 aetherhaven.plotcreator.spot.specialty.Aetherhaven_Hunt_Beacon = Hunt Beacon and arena
 aetherhaven.plotcreator.spot.specialty.Aetherhaven_Warehouse_Ledger_Desk = Warehouse Ledger Desk

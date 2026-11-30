@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:homestead_herb_hut",
+  "nameKey": "aetherhaven_homestead.type.herb_hut.name",
+  "descriptionKey": "aetherhaven_homestead.type.herb_hut.desc",
+  "tags": [
+    "homestead",
+    "zone1",
+    "found_house"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Homestead.png",
+    "cleared": "Aetherhaven_Landmark_Homestead_Vacant.png"
+  },
+  "prefabs": [
+    "Aetherhaven.Homesteads.Homestead_Herb_Hut"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        0,
+        5,
+        -2
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -7,
+      -5,
+      -6
+    ],
+    "max": [
+      7,
+      8,
+      8
+    ]
+  },
+  "entry": {
+    "min": [
+      -7,
+      0,
+      -6
+    ],
+    "max": [
+      7,
+      6,
+      8
+    ]
+  },
+  "clearable": false,
+  "claimable": false,
+  "hosts": {
+    "homestead": {
+      "kind": "herb",
+      "favour": {
+        "item": "Ingredient_Fibre",
+        "count": 12
+      },
+      "stand": [
+        1,
+        1,
+        2
+      ]
+    }
+  },
+  "placeOnDemand": false
+}

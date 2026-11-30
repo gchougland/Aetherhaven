@@ -3367,6 +3367,14 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
                     ? new Vector3d(tc.getPosition())
                     : new Vector3d(plot.getSignX() + 0.5, plot.getSignY(), plot.getSignZ() + 0.5);
             if (com.hexvane.aetherhaven.tenancy.TenancyHooks.refuseRemoval(town, plotUuid, playerRef)) { plotRemoveConfirmOpen = false; pendingRemovePlotId = null; return; }
+            if (plot.isOutpostFort() || (plot.isRingBuilding() && plot.getState() == PlotInstanceState.ASSEMBLING)) {
+                // An outpost is given up at its standard, never taken off the town's books from the journal; a
+                // building in its ring is not taken away while the outpost's crew is building it.
+                playerRef.sendMessage(Message.translation("aetherhaven_outposts.repair.journal_refused"));
+                plotRemoveConfirmOpen = false;
+                pendingRemovePlotId = null;
+                return;
+            }
             PoiRegistry reg = AetherhavenWorldRegistries.getOrCreatePoiRegistry(world, plugin);
             TownDissolutionService.clearPlotFromWorld(world, plugin, town, plot, store, reg, PlotBlockClearMode.FULL_FOOTPRINT, null, ref);
             FestivalService.onFestivalSquareRemoved(world, store, plugin, tm, town, plot);

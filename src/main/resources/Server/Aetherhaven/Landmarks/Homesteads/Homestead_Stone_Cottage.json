@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:homestead_stone_cottage",
+  "nameKey": "aetherhaven_homestead.type.stone_cottage.name",
+  "descriptionKey": "aetherhaven_homestead.type.stone_cottage.desc",
+  "tags": [
+    "homestead",
+    "zone1",
+    "found_house"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Homestead.png",
+    "cleared": "Aetherhaven_Landmark_Homestead_Vacant.png"
+  },
+  "prefabs": [
+    "Aetherhaven.Homesteads.Homestead_Stone_Cottage"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        0,
+        6,
+        -1
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -5,
+      -5,
+      -6
+    ],
+    "max": [
+      5,
+      9,
+      7
+    ]
+  },
+  "entry": {
+    "min": [
+      -5,
+      0,
+      -6
+    ],
+    "max": [
+      5,
+      7,
+      7
+    ]
+  },
+  "clearable": false,
+  "claimable": false,
+  "hosts": {
+    "homestead": {
+      "kind": "stone",
+      "favour": {
+        "item": "Rock_Stone_Cobble",
+        "count": 20
+      },
+      "stand": [
+        1,
+        1,
+        5
+      ]
+    }
+  },
+  "placeOnDemand": false
+}

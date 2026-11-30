@@ -695,6 +695,10 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
             sendError(store, ref, "This building now comes from the marketplace.");
             return false;
         }
+        if (def.isNotPlaceable()) {
+            sendError(store, ref, "This building cannot be placed as a plot.");
+            return false;
+        }
         String unloaded = unloadedBlocksError(def);
         if (unloaded != null) {
             sendError(store, ref, unloaded);
@@ -804,6 +808,8 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
                 inst.captureProductionLayout(def);
                 inst.setPrefabWorldPlacement(prefabOrigin.x, prefabOrigin.y, prefabOrigin.z, session.getPrefabYaw());
                 town.addPlotInstance(inst);
+                // Inside an outpost's ring the plot is the outpost's to build: only its posted crew builds it.
+                com.hexvane.aetherhaven.outpost.OutpostUpgradeService.adoptPlacedPlot(town, inst);
             } finally {
             }
         } else {

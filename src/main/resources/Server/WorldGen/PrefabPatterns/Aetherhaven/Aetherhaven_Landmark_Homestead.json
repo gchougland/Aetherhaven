@@ -1,0 +1,235 @@
+{
+  "$Comment": "Aetherhaven found houses (Landmarks stage 7): one of three cottages, a candidate in half of the 400 x 400 block grid cells (about one per 570 x 570 blocks), kept where it lands in Zone 1 forest or plains (all three tiers; not gorges, swamps or mountains) above sea level on flat enough ground. Own grid seed; every prefab named by file (BaseChecks with a folder key crashes chunks of a mod pack); no pins.",
+  "GridGenerator": {
+    "Seed": "Aetherhaven-Landmark-Homestead",
+    "Scale": 0.0025,
+    "Density": [
+      0,
+      0.5
+    ],
+    "Jitter": 0.5
+  },
+  "HeightThreshold": {
+    "Type": "Basic",
+    "Positions": [
+      113,
+      114
+    ],
+    "Values": [
+      0,
+      1
+    ]
+  },
+  "Mask": "Replace_All_For_Plants_And_Quartzite_Rocks",
+  "MaxSize": 16,
+  "ExclusionRadius": 300,
+  "BaseChecks": [
+    {
+      "PrefabSize": 1,
+      "BaseScale": 0.75,
+      "HeightTolerance": -2
+    }
+  ],
+  "Biomes": [
+    {
+      "Biome": "Tile_Forest_Birch",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Flower",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Birch",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Smooth",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Aspen",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Gully",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Plains_Tallgrass",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Autumn",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Moss",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    },
+    {
+      "Biome": "Tile_Forest_Azure",
+      "Prefabs": [
+        {
+          "SeedIndex": 0,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Stone_Cottage",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 1,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Woodcutter_Cabin",
+          "Weight": 1
+        },
+        {
+          "SeedIndex": 2,
+          "Prefab": "Aetherhaven.Homesteads.Homestead_Herb_Hut",
+          "Weight": 1
+        }
+      ]
+    }
+  ]
+}

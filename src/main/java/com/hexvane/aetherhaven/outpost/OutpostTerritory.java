@@ -203,7 +203,8 @@ public final class OutpostTerritory {
             }
             for (OutpostRecord o : outposts) {
                 for (long key : chunkIndices) {
-                    if (o.touchesChunk(ChunkUtil.xOfChunkIndex(key), ChunkUtil.zOfChunkIndex(key))) {
+                    // The ring a running upgrade will take is held too: land may not grow into it meanwhile.
+                    if (o.reservesChunk(ChunkUtil.xOfChunkIndex(key), ChunkUtil.zOfChunkIndex(key))) {
                         return new Hit(t, o);
                     }
                 }

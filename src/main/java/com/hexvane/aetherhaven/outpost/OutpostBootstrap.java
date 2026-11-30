@@ -46,6 +46,31 @@ public final class OutpostBootstrap {
         core.getCodecRegistry(Interaction.CODEC)
             .register(LowerStandardInteraction.TYPE_ID, LowerStandardInteraction.class, LowerStandardInteraction.CODEC);
         core.registerAetherhavenSubcommand(new OutpostCommand());
+        // Repairs: the driver, and the floating list's lines (seen by the town's members only).
+        host.getEntityRegistry().registerEntity(
+            "AetherhavenOutpostListLabel",
+            OutpostListLabelEntity.class,
+            world -> {
+                OutpostListLabelEntity e = new OutpostListLabelEntity();
+                if (world != null) {
+                    e.loadIntoWorld(world);
+                }
+                return e;
+            },
+            OutpostListLabelEntity.CODEC);
+        host.getEntityStoreRegistry().registerSystem(new OutpostRepairSystem(core));
+        // Residents and resources (stage 5): production on game time, the stockpile, and the resident page behind
+        // the standard's Residents, Specialty and Stockpile rows.
+        core.getCodecRegistry(Interaction.CODEC)
+            .register(UseStockpileInteraction.TYPE_ID, UseStockpileInteraction.class, UseStockpileInteraction.CODEC);
+        host.getEntityStoreRegistry().registerSystem(new OutpostProductionSystem(core));
+        for (String row : List.of("Residents", "Specialty", "Stockpile")) {
+            OutpostStandardPage.setRowOpener(row, (ref, store, townId, outpostId) -> OutpostResidentsPage.open(ref, store, townId, outpostId, null));
+        }
+        // Upgrades (stage 9): the Upgrade row opens the page that starts the next stage.
+        OutpostStandardPage.setRowOpener("Upgrade", (ref, store, townId, outpostId) -> OutpostUpgradePage.open(ref, store, townId, outpostId));
+        // Whoever finishes a repair plot (the crew, or an admin's instant finish) leaves the standard's cells alone.
+        com.hexvane.aetherhaven.construction.assembly.PlotAssemblyService.setCompletionKeepProvider(OutpostRepairService::keepCellsOf);
         PostingPlaceResolver.register(PostingPlace.Kind.OUTPOST, new OutpostResolver());
         // Using a landmark's socket raises a Town Standard there. Every answer, a refusal included, is ours to give.
         com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.setUseHandler((world, player, landmark, socket) -> {
@@ -95,6 +120,8 @@ public final class OutpostBootstrap {
                 try {
                     OutpostClaimService.reconcile(world, plugin);
                     OutpostPending.process(world, plugin);
+                    // Outposts claimed before repairs existed get their plot now.
+                    OutpostRepairService.ensurePlots(world, plugin);
                 } catch (RuntimeException e) {
                     LOG.atWarning().withCause(e).log("Outpost reconcile failed for world %s", world.getName());
                 }

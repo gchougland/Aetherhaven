@@ -1,0 +1,87 @@
+{
+  "id": "outpost_quartzite_002",
+  "displayName": "Outpost Lodge",
+  "description": "A ruined quartzite outpost made whole: a crenellated curtain wall with a gate and a wall walk, and a lodge with a hearth and two beds in its yard.",
+  "prefabPath": "Aetherhaven/Outposts/Quartzite_Outpost_002_Repaired.prefab.json",
+  "plotAnchorOffset": [
+    -6,
+    0,
+    -1
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 2,
+  "boundsLocal": {
+    "min": [
+      -15,
+      -6,
+      -12
+    ],
+    "max": [
+      17,
+      21,
+      12
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 100
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 400
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 8
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 25
+    }
+  ],
+  "pois": [
+    {
+      "localX": -6,
+      "localY": 2,
+      "localZ": 1,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -6,
+      "localY": 2,
+      "localZ": -2,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -3,
+      "localY": 2,
+      "localZ": -1,
+      "blockTypeId": "Editor_Empty",
+      "interactionKind": "NONE",
+      "tags": [
+        "EAT"
+      ],
+      "capacity": 2
+    }
+  ],
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_quartzite_002.displayName",
+  "styleId": "outpost",
+  "tags": [
+    "outpost"
+  ],
+  "notPlaceable": true
+}

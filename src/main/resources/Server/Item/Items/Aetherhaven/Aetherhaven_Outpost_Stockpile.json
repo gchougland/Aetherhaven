@@ -1,0 +1,149 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_outposts.items.Aetherhaven_Outpost_Stockpile.name",
+    "Description": "aetherhaven_outposts.items.Aetherhaven_Outpost_Stockpile.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Outpost_Stockpile.png",
+  "Categories": [
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Aetherhaven_Outpost_Stockpile",
+    "VariantRotation": "NESW",
+    "Group": "Wood",
+    "State": {
+      "Definitions": {
+        "Ore_Low": {
+          "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Ore_Low.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Ore_Low.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Logs_Low": {
+          "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Logs_Low.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Logs_Low.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Sacks_Low": {
+          "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Sacks_Low.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Sacks_Low.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Ore_Half": {
+          "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Ore_Half.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Ore_Half.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Logs_Half": {
+          "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Logs_Half.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Logs_Half.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Sacks_Half": {
+          "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Sacks_Half.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Sacks_Half.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Ore_Full": {
+          "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Ore_Full.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Ore_Full.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Logs_Full": {
+          "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Logs_Full.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Logs_Full.png",
+              "Weight": 1
+            }
+          ]
+        },
+        "Sacks_Full": {
+          "CustomModel": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Sacks_Full.blockymodel",
+          "CustomModelTexture": [
+            {
+              "Texture": "Blocks/Aetherhaven/Outposts/Outpost_Stockpile_Sacks_Full.png",
+              "Weight": 1
+            }
+          ]
+        }
+      }
+    },
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "DropList": "Empty"
+      }
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "ParticleColor": "#55301f",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "AetherhavenOutpostStockpile"
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_outposts.stockpile.hint"
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 1,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

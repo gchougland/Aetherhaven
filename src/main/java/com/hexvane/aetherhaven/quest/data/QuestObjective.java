@@ -87,6 +87,21 @@ public final class QuestObjective {
     @Nullable
     private JsonElement required;
 
+    /**
+     * For the landmark kinds (design 14.2): which landmark the step is about. Either a selector, resolved when the
+     * quest is offered ({@code {"tag": "ruin", "state": ["WILD"], "near": "town", "maxDistance": 600, "bind": "fort"}}),
+     * or only a binding name naming a landmark an earlier step chose ({@code {"bind": "fort"}}). Left out, the step
+     * uses the binding {@code landmark}.
+     */
+    @SerializedName("landmark")
+    @Nullable
+    private JsonObject landmark;
+
+    /** For {@code kind: outpost_stage}: the stage the outpost must have reached ({@code CAMP}, {@code HOLD} and so on). */
+    @SerializedName("stage")
+    @Nullable
+    private String stage;
+
     /** The objective exactly as its file wrote it, kept so an addon's provider can read fields of its own. */
     @Nullable
     private transient JsonObject raw;
@@ -135,6 +150,17 @@ public final class QuestObjective {
         }
         built.addProperty("required", required());
         return built;
+    }
+
+    /** The landmark selector or binding reference, as written; null when the file gave none. */
+    @Nullable
+    public JsonObject landmark() {
+        return landmark;
+    }
+
+    @Nullable
+    public String stage() {
+        return stage != null && !stage.isBlank() ? stage.trim() : null;
     }
 
     @Nullable

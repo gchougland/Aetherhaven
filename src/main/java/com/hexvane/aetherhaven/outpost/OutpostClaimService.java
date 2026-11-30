@@ -229,6 +229,11 @@ public final class OutpostClaimService {
 
         ChunkSectionBlockUtil.setBlockByKey(world, x, y, z, RAISED_BLOCK, outpost.replacedRotation(), 0);
         int posts = OutpostBorderPosts.placeAll(world, outpost);
+        // The repair is a plot on the town from the moment of the claim (design 10.2); its bill is worked out now,
+        // while the ruin is loaded around the player.
+        if (OutpostRepairService.ensurePlot(world, plugin, town, outpost) != null) {
+            OutpostRepairService.ensureBill(world, plugin, town, outpost);
+        }
         tm.updateTown(town);
         OutpostPending.refresh(world, plugin);
         markLandmarksInsideTowns(world, plugin);
@@ -443,6 +448,8 @@ public final class OutpostClaimService {
         @Nonnull String reason,
         boolean saveTown
     ) {
+        // The repair first: crew home, deposits refunded, the plot off the town's books. No block is touched.
+        OutpostRepairService.onAbandon(world, plugin, town, outpost, playerUuid);
         JsonArray waiting = new JsonArray();
         for (int[] cell : OutpostBorderPosts.removeAll(world, outpost)) {
             waiting.add(cleanupRow(cell[0], cell[1], cell[2], OutpostBorderPosts.POST_BLOCK, "", 0));
@@ -530,6 +537,32 @@ public final class OutpostClaimService {
         } else {
             ChunkSectionBlockUtil.setBlockByKey(world, x, y, z, set, rotation, 0);
         }
+    }
+
+    /**
+     * Old boundary posts in chunks that are not loaded (an upgrade moved the ring while they were away): noted on the
+     * landmark and taken away when their chunk loads, only where a post still stands.
+     */
+    static void queuePostCleanup(@Nonnull World world, @Nonnull OutpostRecord outpost, @Nonnull List<int[]> cells) {
+        UUID landmarkId = outpost.landmarkId();
+        LandmarkRecord landmark = cells.isEmpty() || landmarkId == null || !LandmarksFeature.enabled() ? null : LandmarkRegistry.get(world, landmarkId);
+        if (landmark == null) {
+            if (!cells.isEmpty()) {
+                LOG.atWarning().log("%d old posts of %s in unloaded chunks have no landmark to be noted on", cells.size(), outpost);
+            }
+            return;
+        }
+        JsonArray waiting = new JsonArray();
+        for (int[] cell : cells) {
+            waiting.add(cleanupRow(cell[0], cell[1], cell[2], OutpostBorderPosts.POST_BLOCK, "", 0));
+        }
+        LandmarkRegistry.edit(world, landmark.id(), edit -> {
+            JsonObject data = edit.addonData(ADDON_NAMESPACE);
+            JsonArray all = data.has(CLEANUP) && data.get(CLEANUP).isJsonArray() ? data.getAsJsonArray(CLEANUP) : new JsonArray();
+            all.addAll(waiting);
+            data.add(CLEANUP, all);
+        });
+        ModScheduler.execute(LandmarkRegistry::saveAll);
     }
 
     /** True when the landmark has cleanup waiting for a chunk to load. */

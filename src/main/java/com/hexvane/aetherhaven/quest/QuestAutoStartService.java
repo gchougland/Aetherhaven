@@ -170,6 +170,11 @@ public final class QuestAutoStartService {
             String id = def.idOrEmpty();
             switch (decide(def, town, catalog, proofs)) {
                 case START -> {
+                    // A quest naming a landmark starts only once one is known to bind; nobody is asking, so the
+                    // selectors measure from the town.
+                    if (!QuestLandmarks.bindOnStart(world, town, def, new QuestLandmarks.Asker(null, 0, 0, 0, 0))) {
+                        continue;
+                    }
                     town.addActiveQuest(id);
                     town.markQuestAutoStarted(id);
                     QuestProgressionService.initialize(plugin, town, id);

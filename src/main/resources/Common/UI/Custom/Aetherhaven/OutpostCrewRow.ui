@@ -1,0 +1,71 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+
+Group #OutpostCrewEntry {
+  LayoutMode: Left;
+  Anchor: (Height: 76, Bottom: 6);
+  Padding: (Horizontal: 10, Vertical: 6);
+  Background: $T.@Card;
+
+  AssetImage #CrewPortrait {
+    Anchor: (Width: 60, Height: 60, Right: 12, Top: 2);
+    FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+  }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    Label #CrewName {
+      Anchor: (Height: 24);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, TextColor: #e8dcc8);
+      Text: "";
+    }
+
+    Label #CrewPosting {
+      Anchor: (Height: 20);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a9a399);
+      Text: "";
+    }
+
+    Label #CrewWhy {
+      Anchor: (Height: 18);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #c98a84);
+      Text: "";
+    }
+  }
+
+  Group #CrewSkill {
+    LayoutMode: Left;
+    Anchor: (Width: 190, Top: 10);
+
+    AssetImage #CrewSkillIcon {
+      Anchor: (Width: 32, Height: 32, Right: 8);
+      AssetPath: "UI/Custom/hammer.png";
+    }
+
+    Group {
+      LayoutMode: Top;
+      FlexWeight: 1;
+
+      Label #CrewSkillLevel {
+        Anchor: (Height: 20);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #c9a27e);
+        Text: "";
+      }
+
+      Label #CrewSkillRate {
+        Anchor: (Height: 18);
+        Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #a9a399);
+        Text: "";
+      }
+    }
+  }
+
+  Group #CrewTick {
+    Anchor: (Width: 40, Top: 14);
+
+    $C.@CheckBox #CrewCheck {
+    }
+  }
+}

@@ -13,7 +13,8 @@
 - **Town Notice Board** See the day, festivals, birthdays and town news at a glance, and help three villagers with small requests each morning.
 - **Town projects** Work together on eight town projects, each giving your town a lasting perk such as more food or a bigger morning tithe.
 - **Building rentals** Craft a Rent Sign to let any completed building to another player, who can use its doors and workstations while your town keeps its storage private. The indoor Player Shop starts with seven displays that its Stock Chest can fill.
-- **Landmarks and outposts** Old outpost ruins in the wild now show on your map as you find them. Clear out their guardians, then raise a Town Standard there to claim the ruin and the land around it as an outpost of your town.
+- **Landmarks and outposts** Old outpost ruins in the wild show on your map as you find them, and Kael the monster hunter may send you to one. Clear out the guardians and raise a Town Standard to claim the ruin as an outpost, then have a crew rebuild it as a fort, later a Hold and a Stronghold, where townsfolk live and gather ore, logs or crops for your town.
+- **Found houses** Lone cottages now stand in the forests and plains, each home to a townsfolk who will move to your town once you do them a small favour.
 - **Stables** Recruit Wren Hartwell the Stablemaster, build her Stables and buy a town horse to ride.
 - **Charter Ring** Craft a ring that carries you home to your town charter.
 - **Sapling Shears** Snip leaves with these shears to collect saplings of any tree.

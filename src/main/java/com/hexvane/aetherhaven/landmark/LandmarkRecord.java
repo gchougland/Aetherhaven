@@ -232,6 +232,12 @@ public final class LandmarkRecord {
         return addonData.computeIfAbsent(namespace, ignored -> new JsonObject());
     }
 
+    /** One namespace's own data, or null when it has none. Never creates it (like {@code TownRecord.peekAddonData}). */
+    @Nullable
+    public JsonObject peekAddonData(@Nonnull String namespace) {
+        return addonData == null ? null : addonData.get(namespace);
+    }
+
     /** Every namespace with data, read only. */
     @Nonnull
     public Map<String, JsonObject> addonDataView() {

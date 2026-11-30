@@ -26,5 +26,18 @@
   "plot_barn": ["Bench_Farming"],
   "plot_stables": [],
   "plot_warehouse": ["Aetherhaven_Warehouse_Ledger_Desk"],
-  "plot_player_shop": ["Aetherhaven_Stock_Chest", "Aetherhaven_Shop_Safe", "Aetherhaven_Shop_Counter", "Aetherhaven_Market_Table", "Aetherhaven_Display_Stand", "Aetherhaven_Display_Shelf"]
+  "plot_player_shop": ["Aetherhaven_Stock_Chest", "Aetherhaven_Shop_Safe", "Aetherhaven_Shop_Counter", "Aetherhaven_Market_Table", "Aetherhaven_Display_Stand", "Aetherhaven_Display_Shelf"],
+  "outpost_quartzite_001": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 4 },
+  "outpost_quartzite_002": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 2 },
+  "outpost_quartzite_003": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 3 },
+  "outpost_quartzite_004": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 4 },
+  "outpost_quartzite_001_hold": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 8 },
+  "outpost_quartzite_001_stronghold": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 12 },
+  "outpost_quartzite_002_hold": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 6 },
+  "outpost_quartzite_002_stronghold": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 10 },
+  "outpost_quartzite_003_hold": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 7 },
+  "outpost_quartzite_003_stronghold": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 11 },
+  "outpost_quartzite_004_hold": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 8 },
+  "outpost_quartzite_004_stronghold": { "equipment": ["Aetherhaven_Outpost_Stockpile"], "beds": 12 },
+  "outpost_house_quartzite": { "equipment": [], "beds": 2 }
 }

@@ -1,0 +1,38 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+
+Button #OutpostSpecialtyEntry {
+  LayoutMode: Left;
+  Anchor: (Height: 58, Bottom: 6);
+  Padding: (Full: 7);
+  Style: (Default: (Background: $T.@CardLocked), Hovered: (Background: $T.@Card), Pressed: (Background: $T.@CardPressed));
+
+  Group #SpecialtyIconBox {
+    LayoutMode: Full;
+    Anchor: (Width: 44, Height: 44, Right: 10);
+    Background: #2a1d17;
+    Padding: 3;
+
+    ItemIcon #SpecialtyItem {
+      Anchor: (Full: 0);
+      ItemId: "Ore_Iron";
+    }
+  }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    Label #SpecialtyName {
+      Anchor: (Height: 22);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #d8ccb8);
+      Text: "";
+    }
+
+    Label #SpecialtyNote {
+      Anchor: (Height: 20);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #a9a399);
+      Text: "";
+    }
+  }
+}

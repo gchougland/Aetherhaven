@@ -50,6 +50,22 @@ public final class PrefabMaterialsGenerator {
         }
     }
 
+    /**
+     * The materials for a counted set of blocks, by block id, with the same rules a whole prefab gets. Used where
+     * only part of a prefab is built, such as an outpost repair that keeps a ruin's standing blocks.
+     */
+    @Nonnull
+    public List<MaterialRequirement> generateFromBlockCounts(@Nonnull Map<String, Integer> blockCounts) {
+        Map<String, Integer> items = new HashMap<>();
+        Map<String, Integer> resources = new HashMap<>();
+        for (Map.Entry<String, Integer> e : blockCounts.entrySet()) {
+            for (int i = 0; i < e.getValue(); i++) {
+                countBlock(e.getKey(), 0, items, resources);
+            }
+        }
+        return PrefabMaterialItemIds.mergeNormalized(toSortedRequirements(items, resources));
+    }
+
     private void countBlock(
         @Nullable String rawName,
         @Nullable Integer filler,

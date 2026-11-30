@@ -63,7 +63,7 @@ public final class BuildingProjectsPage extends AetherhavenInteractiveCustomUIPa
             b.set(path+" #Earlier.Disabled",queued==1);b.set(path+" #Later.Disabled",queued==plan.list().size());
         }
         for(var plot:c.town().getPlotInstances()) {
-            if(plot.getState()!=PlotInstanceState.ASSEMBLING||plan.list().stream().anyMatch(o->o.plot().equals(plot.getPlotId())))continue;
+            if(plot.getState()!=PlotInstanceState.ASSEMBLING||plot.isCrewOnly()||plan.list().stream().anyMatch(o->o.plot().equals(plot.getPlotId())))continue;
             String path="#Available["+(available++)+"]";b.append("#Available","Aetherhaven/BuildingProjectCard.ui");draw(b,path,plot,0,store);
             b.set(path+" #Status.Text","Construction already started");b.set(path+" #Ordering.Visible",false);b.set(path+" #Add.Disabled",plan.list().size()>=35);
             bind(e,path+" #Add","Add",plot.getPlotId(),()->{

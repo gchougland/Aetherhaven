@@ -167,6 +167,15 @@ public final class TownDissolutionService {
         @Nullable Ref<EntityStore> actingPlayer,
         boolean rebuildInPlace
     ) {
+        if (p.isOutpostFort()) {
+            // An outpost's repair plot has no sign (its cell holds the raised standard) and stands on a ruin that
+            // was there before the town: nothing of it is broken or cleared, whoever asks.
+            AssemblyWorldRegistry.remove(world, p.getPlotId());
+            if (p.getState() == PlotInstanceState.COMPLETE) {
+                reg.unregisterByPlotId(p.getPlotId());
+            }
+            return;
+        }
         if (p.getState() != PlotInstanceState.BLUEPRINTING) {
             // With nobody near, the decoration about to be cleared is parked in sections that have stopped ticking.
             PlotFootprintChunkUtil.ensureFootprintChunksLoaded(world, p.toFootprint());

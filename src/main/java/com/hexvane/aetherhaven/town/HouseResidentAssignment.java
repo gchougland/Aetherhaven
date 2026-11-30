@@ -84,6 +84,10 @@ public final class HouseResidentAssignment {
         @Nonnull ConstructionCatalog constructionCatalog
     ) {
         PlotInstance pi = town.findPlotById(plotId);
+        // Town housing never hands out a bed in an outpost's fort: those go only through the outpost's own page.
+        if (pi != null && pi.getOutpostId() != null) {
+            return Outcome.HOUSE_UNAVAILABLE;
+        }
         if (pi == null
             || !constructionCatalog.matchesGameplayConstruction(
                 pi.getConstructionId(),
@@ -98,6 +102,14 @@ public final class HouseResidentAssignment {
         if (slotIndex >= maxSlots) {
             return Outcome.HOUSE_UNAVAILABLE;
         }
+        return checkResident(town, residentUuid, constructionCatalog);
+    }
+
+    /** The rules about the resident alone, the same for a town house and an outpost bed. */
+    @Nonnull
+    private static Outcome checkResident(
+        @Nonnull TownRecord town, @Nullable UUID residentUuid, @Nonnull ConstructionCatalog constructionCatalog
+    ) {
         if (residentUuid == null) {
             return Outcome.CLEARED;
         }
@@ -136,9 +148,74 @@ public final class HouseResidentAssignment {
         if (!outcome.changed()) {
             return outcome;
         }
+        // A resident of an outpost who is given a house in town leaves the outpost: their posting there ends.
+        boolean leavesOutpost = residentUuid != null && world != null && homeOnOutpost(town, residentUuid);
+        apply(town, plotId, slotIndex, residentUuid, tm, world, store, constructionCatalog);
+        if (leavesOutpost) {
+            com.hexvane.aetherhaven.outpost.OutpostResidentsService.onHousedInTown(world, town, residentUuid);
+        }
+        return outcome;
+    }
+
+    /** True when the NPC sleeps in an outpost's fort. */
+    public static boolean homeOnOutpost(@Nonnull TownRecord town, @Nonnull UUID residentUuid) {
+        for (PlotInstance p : town.getPlotInstances()) {
+            if (p.getOutpostId() != null && p.hasHomeResident(residentUuid)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Whether {@code residentUuid} may take bed {@code slotIndex} in a repaired outpost's fort (design 12.1): the same
+     * rules about the resident as a town house; the plot must be the finished building of an outpost.
+     *
+     * @param beds the outpost's fixed bed count (its plan's {@code beds})
+     */
+    @Nonnull
+    public static Outcome checkOutpost(
+        @Nonnull TownRecord town, @Nonnull UUID plotId, int slotIndex, int beds, @Nullable UUID residentUuid,
+        @Nonnull ConstructionCatalog constructionCatalog
+    ) {
+        PlotInstance pi = town.findPlotById(plotId);
+        if (pi == null || pi.getOutpostId() == null || pi.getState() != PlotInstanceState.COMPLETE
+            || slotIndex < 0 || slotIndex >= beds) {
+            return Outcome.HOUSE_UNAVAILABLE;
+        }
+        return checkResident(town, residentUuid, constructionCatalog);
+    }
+
+    /**
+     * Gives (or clears) bed {@code slotIndex} in a repaired outpost's fort. Only the outpost resident page calls this.
+     * The housing quest and a visitor's promotion run as for a town house: an outpost bed counts as a home.
+     */
+    @Nonnull
+    public static Outcome assignOutpostResident(
+        @Nonnull TownRecord town, @Nonnull UUID plotId, int slotIndex, int beds, @Nullable UUID residentUuid,
+        @Nonnull TownManager tm, @Nullable World world, @Nullable Store<EntityStore> store,
+        @Nonnull ConstructionCatalog constructionCatalog
+    ) {
+        Outcome outcome = checkOutpost(town, plotId, slotIndex, beds, residentUuid, constructionCatalog);
+        if (outcome.changed()) {
+            apply(town, plotId, slotIndex, residentUuid, tm, world, store, constructionCatalog);
+        }
+        return outcome;
+    }
+
+    private static void apply(
+        @Nonnull TownRecord town,
+        @Nonnull UUID plotId,
+        int slotIndex,
+        @Nullable UUID residentUuid,
+        @Nonnull TownManager tm,
+        @Nullable World world,
+        @Nullable Store<EntityStore> store,
+        @Nonnull ConstructionCatalog constructionCatalog
+    ) {
         PlotInstance pi = town.findPlotById(plotId);
         ConstructionDefinition def = constructionCatalog.get(pi.getConstructionId());
-        int maxSlots = def != null ? def.getMaxHomeResidents() : 1;
+        int maxSlots = Math.max(slotIndex + 1, def != null ? def.getMaxHomeResidents() : 1);
         if (residentUuid != null) {
             town.clearHomeResidentFromOtherPlots(plotId, residentUuid);
             // Same house: clear other slots so a villager occupies at most one bed.
@@ -183,6 +260,5 @@ public final class HouseResidentAssignment {
                 ResidentRegistryService.syncHouseAssignment(town, tm, store, residentUuid);
             }
         }
-        return outcome;
     }
 }

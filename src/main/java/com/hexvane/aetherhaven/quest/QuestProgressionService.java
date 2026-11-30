@@ -56,7 +56,8 @@ public final class QuestProgressionService {
 
     /** Whether an objective's proof lies in the world, where only loaded chunks can be read. */
     public static boolean needsWorld(@Nonnull QuestObjective objective) {
-        return isKind(objective, WORKPLACE_BENCH_PLACED);
+        QuestObjectiveKinds.Kind kind = QuestObjectiveKinds.forObjective(objective);
+        return kind != null && kind.needsWorld();
     }
 
     public static boolean initialize(
@@ -169,21 +170,11 @@ public final class QuestProgressionService {
         @Nonnull QuestDefinition def,
         @Nonnull QuestObjective objective
     ) {
-        if (isKind(objective, TOURIST_MOVE_IN_ITEMS)) {
-            return false;
-        }
-        if (isKind(objective, PLOT_TOKEN_RECEIVED) && deferPlotTokenOnQuestStart(def)) {
-            return false;
-        }
-        // A player may mark an area before unlocking a type. A later step must not tick an earlier one for them.
-        if (isWorkplaceKind(objective)) {
-            return false;
-        }
-        // Only the addon that counts it can say an addon step is done.
-        if (AddonObjectives.is(objective)) {
-            return false;
-        }
-        return true;
+        // The rules live with each kind (QuestObjectiveKinds): a move in gift and a deferred plot token are the
+        // player's own steps; a player may mark an area before unlocking a type, so a later workplace step must not
+        // tick an earlier one; only the addon that counts it can say an addon step is done. Unknown kinds may be.
+        QuestObjectiveKinds.Kind kind = QuestObjectiveKinds.forObjective(objective);
+        return kind == null || kind.mayImpute(def, objective);
     }
 
     /** When the first gameplay objective is move in items, plot tokens are granted after delivery. */
@@ -672,31 +663,42 @@ public final class QuestProgressionService {
         @Nonnull QuestDefinition def,
         @Nonnull QuestObjective objective
     ) {
-        if (isKind(objective, WORKPLACE_TYPE_UNLOCKED)) {
-            return WorkplaceQuestSteps.typeUnlocked(town, WorkplaceQuestSteps.type(objective.workType()));
-        }
-        if (isKind(objective, WORKPLACE_FOOD_TENDED)) {
-            return WorkplaceQuestSteps.markedSites(town, WorkplaceQuestSteps.type(objective.workType())).stream()
-                .anyMatch(site -> com.hexvane.aetherhaven.workplace.WorkplaceFood.supports(site.type()) && site.food().completedVisits() > 0);
-        }
-        if (isKind(objective, WORKPLACE_MARKED) || isKind(objective, WORKPLACE_TYPE_CHOSEN)) {
-            return WorkplaceQuestSteps.siteExists(town, WorkplaceQuestSteps.type(objective.workType()));
-        }
-        String constructionId = objectiveConstruction(def, objective);
-        if (isKind(objective, CONSTRUCTION_PLACED)) {
-            return constructionId != null && hasPlot(town, catalog, constructionId, false);
-        }
-        if (isKind(objective, CONSTRUCTION_BUILT)) {
-            return constructionId != null && town.hasCompletePlotWithConstruction(catalog, constructionId);
-        }
-        if (isKind(objective, ASSIGN_HOUSE_RESIDENT)) {
-            UUID resident = assigneeUuid(town, def, objective);
-            return resident != null && town.isNpcHomeResidentOnHousePlot(resident, catalog);
-        }
-        if (isKillObjective(objective)) {
-            return isObjectiveComplete(town, def.idOrEmpty(), objective);
-        }
-        return false;
+        QuestObjectiveKinds.Kind kind = QuestObjectiveKinds.forObjective(objective);
+        return kind != null && kind.stateComplete(new QuestObjectiveKinds.Proof(catalog, town, def, objective));
+    }
+
+    // ---- the state proofs of the kinds that have one (registered in QuestObjectiveKinds) ----
+
+    static boolean workplaceUnlockedProof(@Nonnull QuestObjectiveKinds.Proof p) {
+        return WorkplaceQuestSteps.typeUnlocked(p.town(), WorkplaceQuestSteps.type(p.objective().workType()));
+    }
+
+    static boolean workplaceFoodProof(@Nonnull QuestObjectiveKinds.Proof p) {
+        return WorkplaceQuestSteps.markedSites(p.town(), WorkplaceQuestSteps.type(p.objective().workType())).stream()
+            .anyMatch(site -> com.hexvane.aetherhaven.workplace.WorkplaceFood.supports(site.type()) && site.food().completedVisits() > 0);
+    }
+
+    static boolean workplaceSiteProof(@Nonnull QuestObjectiveKinds.Proof p) {
+        return WorkplaceQuestSteps.siteExists(p.town(), WorkplaceQuestSteps.type(p.objective().workType()));
+    }
+
+    static boolean constructionPlacedProof(@Nonnull QuestObjectiveKinds.Proof p) {
+        String constructionId = objectiveConstruction(p.def(), p.objective());
+        return constructionId != null && hasPlot(p.town(), p.catalog(), constructionId, false);
+    }
+
+    static boolean constructionBuiltProof(@Nonnull QuestObjectiveKinds.Proof p) {
+        String constructionId = objectiveConstruction(p.def(), p.objective());
+        return constructionId != null && p.town().hasCompletePlotWithConstruction(p.catalog(), constructionId);
+    }
+
+    static boolean residentAssignedProof(@Nonnull QuestObjectiveKinds.Proof p) {
+        UUID resident = assigneeUuid(p.town(), p.def(), p.objective());
+        return resident != null && p.town().isNpcHomeResidentOnHousePlot(resident, p.catalog());
+    }
+
+    static boolean killProof(@Nonnull QuestObjectiveKinds.Proof p) {
+        return isObjectiveComplete(p.town(), p.def().idOrEmpty(), p.objective());
     }
 
     private static boolean hasPlot(
