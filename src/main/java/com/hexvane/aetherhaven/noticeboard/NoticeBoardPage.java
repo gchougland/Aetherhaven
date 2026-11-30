@@ -5,33 +5,24 @@ import com.hexvane.aetherhaven.calendar.VillagerBirthdayIndex;
 import com.hexvane.aetherhaven.economy.GoldCoinPayment;
 import com.hexvane.aetherhaven.festival.FestivalDefinition;
 import com.hexvane.aetherhaven.hud.AetherhavenCalendar;
-import com.hexvane.aetherhaven.inventory.InventoryMaterials;
-import com.hexvane.aetherhaven.reputation.VillagerReputationService;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.TownLogEntry;
 import com.hexvane.aetherhaven.town.TownLogMessage;
-import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownPopulation;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
 import com.hexvane.aetherhaven.ui.NpcPortraitProvider;
 import com.hexvane.aetherhaven.ui.UiMaterialLabels;
 import com.hexvane.aetherhaven.villager.data.VillagerDefinition;
-import com.hypixel.hytale.codec.Codec;
-import com.hypixel.hytale.codec.KeyedCodec;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.packets.interface_.CustomPageLifetime;
-import com.hypixel.hytale.protocol.packets.interface_.CustomUIEventBindingType;
 import com.hypixel.hytale.server.core.Message;
-import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
-import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.time.LocalDateTime;
 
@@ -44,11 +35,10 @@ import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/** The town's daily bulletin: today, the town at a glance, the latest news and three neighbourly requests. */
+/** The town's daily bulletin: today, the town at a glance, and the latest news. */
 public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<NoticeBoardPage.Data> {
     public static final String PAGE_ID = "AetherhavenNoticeBoard";
     static final String LAYOUT = "Aetherhaven/NoticeBoardPage.ui";
-    static final String REQUEST_CARD = "Aetherhaven/NoticeBoardRequestCard.ui";
     static final String BIRTHDAY_ROW = "Aetherhaven/NoticeBoardBirthdayRow.ui";
     static final String NEWS_ROW = "Aetherhaven/NoticeBoardNewsRow.ui";
     static final String ICON_TODAY = "Aetherhaven_Calendar";
@@ -64,9 +54,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
     static final String LANG = "aetherhaven_noticeboard.page.";
 
     private final UUID townId;
-    private boolean appended;
-    @Nullable
-    private Message note;
+
 
     public NoticeBoardPage(@Nonnull PlayerRef player, @Nonnull UUID townId) {
         super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
@@ -77,77 +65,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
     public void build(
         @Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store
     ) {
-        // A full build starts from an empty page, so the layout must be appended again.
-        appended = false;
-        fill(ref, b, e, store);
-    }
-
-    @Override
-    public void handleDataEvent(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull Data data) {
-        if ("Give".equals(data.action) && data.key != null) {
-            note = give(ref, store, data.key);
-        }
-        UICommandBuilder b = new UICommandBuilder();
-        UIEventBuilder e = new UIEventBuilder();
-        fill(ref, b, e, store);
-        sendUpdate(b, e, false);
-    }
-
-    @Nullable
-    private TownRecord town(@Nonnull Store<EntityStore> store, @Nonnull TownManager[] managerOut) {
-        AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        if (plugin == null) {
-            return null;
-        }
-        World world = store.getExternalData().getWorld();
-        TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
-        managerOut[0] = tm;
-        return tm.getTown(townId);
-    }
-
-    @Nonnull
-    private Message give(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull String key) {
-        int index;
-        Long shownDay;
-        try {
-            int sep = key.indexOf(':');
-            if (sep < 0) {
-                return null;
-            }
-            index = Integer.parseInt(key.substring(0, sep));
-            shownDay = Long.parseLong(key.substring(sep + 1));
-        } catch (NumberFormatException ex) {
-            return null;
-        }
-        TownManager[] tm = new TownManager[1];
-        TownRecord town = town(store, tm);
-        UUID playerUuid = playerRef.getUuid();
-        if (town == null || playerUuid == null || !town.hasMemberOrOwner(playerUuid)) {
-            return text("refuse.notMember");
-        }
-        World world = store.getExternalData().getWorld();
-        var result = NoticeBoardService.handOver(world, store, ref, playerUuid,
-            playerRef.getUsername() != null ? playerRef.getUsername() : "A neighbour", tm[0], town, index, shownDay);
-        return switch (result.refusal()) {
-            case OK -> thanks(result);
-            case STALE -> text("refuse.stale");
-            case ALREADY_DONE -> text("refuse.done");
-            case NOT_ENOUGH -> text("refuse.notEnough");
-            case UNKNOWN -> null;
-        };
-    }
-
-    @Nonnull
-    private static Message thanks(@Nonnull NoticeBoardService.HandOver result) {
-        List<Message> parts = new ArrayList<>();
-        for (String line : NoticeBoardRules.thanksLines(result.bonus(), result.reputation(), result.goldToTreasury())) {
-            if (!parts.isEmpty()) {
-                parts.add(Message.raw(" "));
-            }
-            parts.add(Message.translation(LANG + line)
-                .param("gold", Integer.toString(result.gold())).param("bonus", Integer.toString(result.bonus())));
-        }
-        return Message.join(parts.toArray(Message[]::new));
+        fill(b, store);
     }
 
     @Nonnull
@@ -161,39 +79,24 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
         return n == null || n.isBlank() ? fallback : n;
     }
 
-    private void fill(
-        @Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store
-    ) {
-        if (!appended) {
-            b.append(LAYOUT);
-            appended = true;
-            b.set("#NoticeTitle.TextSpans", text("title"));
-            b.set("#FestivalHead.TextSpans", text("festivalHead"));
-            b.set("#BirthdayHead.TextSpans", text("birthdayHead"));
-            b.set("#TownHead.TextSpans", text("townHead"));
-            b.set("#NewsHead.TextSpans", text("newsHead"));
-            b.set("#RequestsHead.TextSpans", text("requestsHead"));
-        }
+    private void fill(@Nonnull UICommandBuilder b, @Nonnull Store<EntityStore> store) {
+        b.append(LAYOUT);
+        b.set("#NoticeTitle.TextSpans", text("title"));
+        b.set("#FestivalHead.TextSpans", text("festivalHead"));
+        b.set("#BirthdayHead.TextSpans", text("birthdayHead"));
+        b.set("#TownHead.TextSpans", text("townHead"));
+        b.set("#NewsHead.TextSpans", text("newsHead"));
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        TownManager[] tm = new TownManager[1];
-        TownRecord town = town(store, tm);
-        b.clear("#Birthdays");
-        b.clear("#News");
-        b.clear("#Requests");
-        if (plugin == null || town == null) {
+        TownRecord town = plugin == null ? null : AetherhavenWorldRegistries
+            .getOrCreateTownManager(store.getExternalData().getWorld(), plugin).getTown(townId);
+        if (town == null) {
             b.set("#TownName.TextSpans", text("townGone"));
             return;
-        }
-        long today = VillagerReputationService.currentGameEpochDay(store);
-        if (NoticeBoardService.ensureToday(plugin, town, today)) {
-            tm[0].updateTown(town);
         }
         b.set("#TownName.TextSpans", Message.raw(town.getDisplayName() == null ? "" : town.getDisplayName()));
         fillToday(b, plugin, town, store);
         fillTown(b, plugin, town);
         fillNews(b, town);
-        fillRequests(ref, b, e, store, town);
-        b.set("#Note.TextSpans", note == null ? Message.raw("") : note);
     }
 
     private void fillToday(
@@ -227,8 +130,10 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
                 .param("name", name == null ? "" : name).param("days", Integer.toString(days)));
         }
         Set<String> living = new HashSet<>();
-        for (var r : NoticeBoardService.coreResidents(plugin, town)) {
-            living.add(r.roleId());
+        for (var r : town.getResidentNpcRecords()) {
+            if (r != null && r.getTownsfolkIdentity() == null && !r.isPendingDawnRevival() && r.getNpcRoleId() != null) {
+                living.add(r.getNpcRoleId());
+            }
         }
         VillagerBirthdayIndex index = VillagerBirthdayIndex.fromCatalog(plugin.getVillagerDefinitionCatalog());
         int rows = 0;
@@ -308,73 +213,7 @@ public final class NoticeBoardPage extends AetherhavenInteractiveCustomUIPage<No
         }
     }
 
-    private void fillRequests(
-        @Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e,
-        @Nonnull Store<EntityStore> store, @Nonnull TownRecord town
-    ) {
-        AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        TownNoticeBoard board = town.getNoticeBoard();
-        List<TownNoticeBoard.Request> requests = board.getRequests();
-        var pack = InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING);
-        int done = 0;
-        for (int i = 0; i < requests.size(); i++) {
-            TownNoticeBoard.Request r = requests.get(i);
-            if (r.isDone()) {
-                done++;
-            }
-            b.append("#Requests", REQUEST_CARD);
-            String card = "#Requests[" + i + "]";
-            VillagerDefinition def = plugin == null ? null : plugin.getVillagerDefinitionCatalog().byNpcRoleId(r.getVillagerRoleId());
-            // Each note on the board is a different paper with a different pin, so the cards do not look stamped out.
-            String[] variants = {"A", "B", "C"};
-            for (int v = 0; v < variants.length; v++) {
-                b.set(card + " #Paper" + variants[v] + ".Visible", v == i % variants.length);
-                b.set(card + " #Pin" + variants[v] + ".Visible", v == i % variants.length);
-            }
-            b.set(card + " #ReqFace.AssetPath", NpcPortraitProvider.portraitPathForRoleId(r.getVillagerRoleId()));
-            b.set(card + " #Villager.Text", nameOf(def, r.getKind()));
-            b.set(card + " #Ask.TextSpans", text(r.isDone() ? "askDone" : "ask"));
-            b.set(card + " #Item.ItemId", r.getItemId());
-            b.set(card + " #ItemName.TextSpans", text("itemCount").param("count", Integer.toString(r.getCount()))
-                .param("item", UiMaterialLabels.itemLabelForPlayer(playerRef, r.getItemId())));
-            int carried = InventoryMaterials.count(pack, r.getItemId());
-            b.set(card + " #Carry.TextSpans", r.isDone() ? Message.raw("") : text("carry").param("count", Integer.toString(carried)));
-            b.set(card + " #Coin.ItemId", GoldCoinPayment.coinItemId());
-            b.set(card + " #Reward.TextSpans", text("reward").param("gold", Integer.toString(r.getGold())));
-            b.set(card + " #GiveText.TextSpans", text(r.isDone() ? "giveDone" : "give"));
-            b.set(card + " #Give.Disabled", r.isDone() || carried < r.getCount());
-            e.addEventBinding(CustomUIEventBindingType.Activating, card + " #Give",
-                EventData.of("Action", "Give").append("Key", i + ":" + board.getDay()), false);
-        }
-        if (requests.isEmpty()) {
-            b.append("#Requests", REQUEST_CARD);
-            b.set("#Requests[0] #Villager.TextSpans", text("emptyTitle"));
-            b.set("#Requests[0] #Ask.TextSpans", text("emptyAsk"));
-            b.set("#Requests[0] #ReqFace.Visible", false);
-            b.set("#Requests[0] #Item.ItemId", ICON_NEWS);
-            b.set("#Requests[0] #ItemName.TextSpans", text("emptyItem"));
-            b.set("#Requests[0] #Carry.TextSpans", Message.raw(""));
-            b.set("#Requests[0] #Coin.ItemId", GoldCoinPayment.coinItemId());
-            b.set("#Requests[0] #Reward.TextSpans", text("emptyReward"));
-            b.set("#Requests[0] #Give.Visible", false);
-            b.set("#BonusText.TextSpans", text("bonusNoVillagers"));
-        } else if (board.isBonusPaid()) {
-            b.set("#BonusText.TextSpans", text("bonusPaid"));
-        } else if (requests.size() < NoticeBoardRules.REQUESTS_PER_DAY) {
-            b.set("#BonusText.TextSpans", text("bonusFew")
-                .param("done", Integer.toString(done)).param("count", Integer.toString(requests.size())));
-        } else {
-            b.set("#BonusText.TextSpans", text("bonusAll").param("done", Integer.toString(done))
-                .param("count", Integer.toString(requests.size())).param("gold", Integer.toString(NoticeBoardRules.ALL_DONE_BONUS_GOLD)));
-        }
-    }
-
     public static final class Data {
-        public static final BuilderCodec<Data> CODEC = BuilderCodec.builder(Data.class, Data::new)
-            .append(new KeyedCodec<>("Action", Codec.STRING), (d, v) -> d.action = v, d -> d.action).add()
-            .append(new KeyedCodec<>("Key", Codec.STRING), (d, v) -> d.key = v, d -> d.key).add()
-            .build();
-        String action;
-        String key;
+        public static final BuilderCodec<Data> CODEC = BuilderCodec.builder(Data.class, Data::new).build();
     }
 }

@@ -59,18 +59,17 @@ public final class NoticeBoardBootstrap {
                 }
                 return new NoticeBoardPage(playerRef, town.getTownId());
             });
-        AetherhavenTestCommand.addFeatureCheck(new NoticeBoardCheckCommand());
         AetherhavenTestCommand.addFeatureCheck(new NoticeBoardOpenCommand());
     }
 
     /** This feature's game-time listener, or null when it needs none. */
     @Nullable
     public static GameTimeTickListener createGameTimeListener(@Nonnull AetherhavenPlugin core) {
-        return NoticeBoardService.listener(core);
+        return null;
     }
 
     /** Runs on every asset catalog reload: server start, /ah reload and a pack registering. Load this feature's JSON here. */
     public static void reloadCatalogs(@Nonnull ClassLoader loader) {
-        NoticeBoardCatalog.reload(loader);
+        // The bulletin reads the town and festival catalogs directly.
     }
 }
