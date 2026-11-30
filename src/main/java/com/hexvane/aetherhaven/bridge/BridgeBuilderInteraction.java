@@ -25,7 +25,7 @@ import org.joml.Vector3i;
 
 /**
  * Every input of the Bridge Builder. Which input was pressed decides what happens: the first input marks an end, the
- * second cancels, the use input builds and the first extra key steps to the next style.
+ * second cancels, the use input builds, and the extra actions cycle style and width.
  *
  * <p>The interaction only reads what the player pressed on. The work itself is handed to the world thread, so no
  * block or inventory changes while interactions are being ticked.
@@ -38,7 +38,7 @@ public final class BridgeBuilderInteraction extends SimpleInstantInteraction {
     @Nonnull
     public static final BuilderCodec<BridgeBuilderInteraction> CODEC = BuilderCodec
         .builder(BridgeBuilderInteraction.class, BridgeBuilderInteraction::new, SimpleInstantInteraction.CODEC)
-        .documentation("Bridge Builder: mark an end, cancel, build, or step to the next style, by input.")
+        .documentation("Bridge Builder: mark an end, cancel, build, or change style or width.")
         .build();
 
     @Nonnull
@@ -81,6 +81,7 @@ public final class BridgeBuilderInteraction extends SimpleInstantInteraction {
             }
             case Secondary -> world.execute(() -> BridgeBuildService.cancel(player));
             case Use -> world.execute(() -> BridgeBuildService.confirm(world, ref, player));
+            case Ability4 -> world.execute(() -> BridgeBuildService.nextWidth(world, player));
             case Ability1 -> world.execute(() -> BridgeBuildService.nextStyle(world, player));
             default -> {
                 context.getState().state = InteractionState.Failed;

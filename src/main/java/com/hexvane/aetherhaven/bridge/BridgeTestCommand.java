@@ -176,7 +176,7 @@ final class BridgeTestCommand extends AbstractAsyncCommand {
             }
             int placed = 0;
             for (BridgePlan.Cell cell : plan.cells()) {
-                if (BridgeBuildService.placeCell(world, null, cell, style.blockId(cell.part()))) {
+                if (BridgeBuildService.placeCell(world, null, cell, style.blockId(cell.part()), plan.alongZ())) {
                     placed++;
                 }
             }
@@ -217,7 +217,7 @@ final class BridgeTestCommand extends AbstractAsyncCommand {
                         + ", expected " + protectedBlocks[i][1] + ". " + facts;
                 }
                 BridgePlan.Cell cell = new BridgePlan.Cell(x, y, Z0, BridgePlan.Part.DECK);
-                if (BridgeBuildService.placeCell(world, null, cell, style.deckBlockId())
+                if (BridgeBuildService.placeCell(world, null, cell, style.deckBlockId(), plan.alongZ())
                     || !protectedBlocks[i][0].equals(idAt(world, x, y, Z0))) {
                     return "Bridge world check: FAIL at protection: the bridge replaced " + protectedBlocks[i][0];
                 }

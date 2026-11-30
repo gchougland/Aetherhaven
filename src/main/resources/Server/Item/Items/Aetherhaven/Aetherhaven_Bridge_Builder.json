@@ -33,19 +33,19 @@
   "Quality": "Uncommon",
   "Model": "Items/Aetherhaven/Bridge_Builder/Bridge_Builder.blockymodel",
   "Texture": "Items/Aetherhaven/Bridge_Builder/Bridge_Builder.png",
-  "PlayerAnimationsId": "Staff",
+  "PlayerAnimationsId": "Item",
   "MaxStack": 1,
   "Set": "Aetherhaven",
   "IconProperties": {
-    "Scale": 0.28,
+    "Scale": 0.94,
     "Rotation": [
-      39,
-      171,
-      39
+      24,
+      34,
+      0
     ],
     "Translation": [
-      -47,
-      -41
+      -12,
+      -8
     ]
   },
   "Interactions": {
@@ -80,6 +80,14 @@
         }
       ],
       "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.bridgeBuilder.ability1"
+    },
+    "Ability4": {
+      "Interactions": [
+        {
+          "Type": "AetherhavenBridgeBuilder"
+        }
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.bridgeBuilder.ability4"
     }
   },
   "InteractionConfig": {

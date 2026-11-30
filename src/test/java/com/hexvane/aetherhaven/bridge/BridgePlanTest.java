@@ -21,6 +21,47 @@ class BridgePlanTest {
     private static final BridgePlan.Terrain VOID = (x, y, z) -> true;
 
     @Test
+    void hologramUsesEveryPlannedBlockAtItsWorldPositionAndTheSelectedStyle() {
+        var start = new BridgeSessions.End(50, 64, -27);
+        BridgePlan plan = BridgePlan.plan(start.x(), start.y(), start.z(), 50, 65, -14, 6, RIVER);
+        for (int palette : List.of(100, 200, 300)) {
+            var preview = BridgeBuildService.preview(plan, start, part -> palette + part.ordinal());
+            assertEquals(plan.cells().size(), preview.blocksChange.length);
+            for (int i = 0; i < preview.blocksChange.length; i++) {
+                var block = preview.blocksChange[i];
+                Cell cell = plan.cells().get(i);
+                assertEquals(cell.x(), (int) preview.position.x() + block.x);
+                assertEquals(cell.y(), (int) preview.position.y() + block.y);
+                assertEquals(cell.z(), (int) preview.position.z() + block.z);
+                assertEquals(palette + cell.part().ordinal(), block.block);
+            }
+        }
+    }
+
+    @Test
+    void everyWidthFillsTheDeckAndKeepsRailsAndPiersOnItsEdgesInBothDirections() {
+        for (int width = BridgePlan.DECK_WIDTH; width <= BridgePlan.MAX_WIDTH; width++) {
+            for (boolean alongZ : List.of(false, true)) {
+                int x = alongZ ? 0 : 13;
+                int z = alongZ ? -13 : 0;
+                BridgePlan plan = BridgePlan.plan(0, 64, 0, x, 64, z, width, RIVER);
+                assertEquals(width * 12, plan.count(Part.DECK));
+                assertEquals(24, plan.count(Part.RAIL));
+                assertEquals(8, plan.count(Part.POST));
+                assertEquals(alongZ, plan.alongZ());
+                int lower = -(width / 2);
+                for (Cell cell : plan.cells()) {
+                    int side = alongZ ? cell.x() : cell.z();
+                    assertTrue(side >= lower && side < lower + width);
+                    if (cell.part() != Part.DECK) {
+                        assertTrue(side == lower || side == lower + width - 1);
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
     void theSpanIsTheGapBetweenTheEndsAndHasLimits() {
         assertEquals(12, BridgeSpanRules.length(0, 0, 13, 0));
         assertEquals(BridgeSpanRules.Verdict.OK, BridgeSpanRules.check(0, 64, 0, 4, 64, 0));

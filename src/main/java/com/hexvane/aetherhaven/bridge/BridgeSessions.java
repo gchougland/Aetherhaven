@@ -1,5 +1,6 @@
 package com.hexvane.aetherhaven.bridge;
 
+import com.hypixel.hytale.protocol.packets.player.ShowTriggerVolumePastePrefabPreview;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -23,6 +24,9 @@ final class BridgeSessions {
         End second;
         /** Position in the style cycle. Kept after a bridge is built, so the next one starts in the same style. */
         int styleIndex;
+        int width = BridgePlan.DECK_WIDTH;
+        @Nullable
+        ShowTriggerVolumePastePrefabPreview preview;
         /**
          * Set while blocks are being placed, so a second bridge cannot start on top of the first. It is a deadline
          * and not a flag: if a world closes in the middle of a build, the player is not locked out for good.
@@ -60,6 +64,7 @@ final class BridgeSessions {
         }
 
         void clearPlan() {
+            preview = null;
             plannedLength = -1;
             plannedCost = null;
             plannedBlocker = null;

@@ -1,0 +1,28 @@
+$M = "MuseumLedgerTheme_Diamond.ui";
+@Line = LabelStyle(...$M.@InkLabel, FontSize: 14, Wrap: true, VerticalAlignment: Center);
+Group #BridgeHudRoot {
+ Anchor: (Top: 72, Left: 20, Width: 444); LayoutMode: Top;
+ Group { LayoutMode: Top; Padding: (Full: 16);
+ Background: $M.@Frame; OutlineSize: 1; OutlineColor: #75694f;
+ Group { LayoutMode: Left; Anchor: (Height: 52);
+  ItemIcon { Anchor: (Width: 46, Height: 46, Right: 12); ItemId: "Aetherhaven_Bridge_Builder"; }
+  Label #BridgeHudTitle { FlexWeight: 1; Style: (...$M.@HeadLabel, FontSize: 25, HorizontalAlignment: Start); }
+ }
+ $M.@Rule {}
+ Label #BridgeHelp { Style: @Line; Anchor: (Bottom: 6); }
+ Label #EndsLine { Style: @Line; Anchor: (Height: 24); }
+ Group { LayoutMode: Left; Anchor: (Height: 40);
+  Label #StyleLine { FlexWeight: 1; Style: (...$M.@HeadLabel, FontSize: 21, HorizontalAlignment: Start); }
+  Label #Dimensions { Anchor: (Width: 152); Style: (...@Line, TextColor: #d6b46a, HorizontalAlignment: End); }
+ }
+ Group #CostRow { LayoutMode: Left;
+  ItemIcon { Anchor: (Width: 24, Height: 24, Right: 8); ItemId: "Aetherhaven_Prop_Supply_Stack"; }
+  Label #CostLine { FlexWeight: 1; Style: @Line; }
+ }
+ Label #WarnLine { Style: (...@Line, TextColor: #efa18c); }
+ $M.@Rule {}
+ Group #BridgeRows { LayoutMode: Top; }
+ $M.@Rule {}
+ Label #KeysNote { Style: (...@Line, TextColor: #b7b6b1); }
+}
+}

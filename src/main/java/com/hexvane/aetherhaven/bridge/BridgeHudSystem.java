@@ -69,40 +69,51 @@ final class BridgeHudSystem extends EntityTickingSystem<EntityStore> {
         boolean holding = hand != null && !hand.isEmpty() && BridgeBuilderInteraction.ITEM_ID.equals(hand.getItemId());
         CustomUIHud existing = player.getHudManager().getCustomHud(BridgeBuilderHud.HUD_KEY);
         if (!holding || player.getPageManager().getCustomPage() != null) {
-            if (existing instanceof BridgeBuilderHud) {
+            if (existing instanceof BridgeBuilderHud shown) {
+                shown.preview(playerRef, null);
                 player.getHudManager().removeCustomHud(playerRef, BridgeBuilderHud.HUD_KEY);
             }
             SHOWN.remove(id);
             return;
         }
         BridgeSessions.Session session = BridgeSessions.peek(id);
+        if (session != null && session.first != null && !store.getExternalData().getWorld().getName().equals(session.worldName)) {
+            session.clearEnds();
+        }
         boolean free = player.getGameMode() == GameMode.Creative;
         BridgeBuilderHud.View view = view(playerRef, session, free);
         String signature = (session == null ? "-" : session.revision + "/" + session.styleIndex) + "/" + view.endsMarked()
             + "/" + view.building() + "/" + free;
+        var styles = com.hexvane.aetherhaven.ui.PlayerUiStyle.available();
+        boolean diamond = styles != null && styles.usesDiamond(playerRef);
         BridgeBuilderHud hud;
-        if (existing instanceof BridgeBuilderHud shown) {
+        if (existing instanceof BridgeBuilderHud shown && shown.isDiamond() == diamond) {
             hud = shown;
             if (Objects.equals(SHOWN.get(id), signature)) {
                 return;
             }
         } else {
-            hud = new BridgeBuilderHud(playerRef);
+            if (existing instanceof BridgeBuilderHud previous) {
+                previous.preview(playerRef, null);
+                player.getHudManager().removeCustomHud(playerRef, BridgeBuilderHud.HUD_KEY);
+            }
+            hud = new BridgeBuilderHud(playerRef, diamond);
             player.getHudManager().addCustomHud(playerRef, hud);
         }
         SHOWN.put(id, signature);
+        hud.preview(playerRef, session == null ? null : session.preview);
         hud.refresh(view);
     }
 
     @Nonnull
     static BridgeBuilderHud.View view(@Nonnull PlayerRef player, @Nullable BridgeSessions.Session session, boolean free) {
         if (session == null) {
-            return new BridgeBuilderHud.View(0, -1, BridgeBuilderHud.styleName(player, 0), null, free, null, false);
+            return new BridgeBuilderHud.View(0, -1, BridgePlan.DECK_WIDTH, BridgeBuilderHud.styleName(player, 0), null, free, null, false);
         }
         int ends = session.first == null ? 0 : session.second == null ? 1 : 2;
         int span = ends == 2 ? session.plannedLength : -1;
         return new BridgeBuilderHud.View(
-            ends, span, BridgeBuilderHud.styleName(player, session.styleIndex), session.plannedCost, free,
+            ends, span, session.width, BridgeBuilderHud.styleName(player, session.styleIndex), session.plannedCost, free,
             session.plannedBlocker, session.isBuilding()
         );
     }

@@ -59,10 +59,10 @@ class BridgeAssetsTest {
     }
 
     @Test
-    void theToolBindsOneInteractionOnFourInputsEachWithItsKeyPrompt() throws IOException {
+    void theToolBindsOneInteractionOnFiveInputsEachWithItsKeyPrompt() throws IOException {
         JsonObject item = JsonParser.parseString(Files.readString(ITEM, StandardCharsets.UTF_8)).getAsJsonObject();
         JsonObject interactions = item.getAsJsonObject("Interactions");
-        assertEquals(List.of("Primary", "Secondary", "Use", "Ability1"), List.copyOf(interactions.keySet()));
+        assertEquals(List.of("Primary", "Secondary", "Use", "Ability1", "Ability4"), List.copyOf(interactions.keySet()));
         for (String input : interactions.keySet()) {
             JsonObject root = interactions.getAsJsonObject(input);
             assertEquals(
@@ -108,7 +108,7 @@ class BridgeAssetsTest {
         while (hudLines.find()) {
             assertNotNull(lang.get("hud." + hudLines.group(1)), "aetherhaven_bridge.hud." + hudLines.group(1) + " has no text");
         }
-        for (String row : List.of("primary", "ability1", "use", "secondary")) {
+        for (String row : List.of("primary", "ability1", "ability4", "use", "secondary")) {
             assertNotNull(lang.get("hud.row." + row), "aetherhaven_bridge.hud.row." + row + " has no text");
         }
         assertTrue(Files.exists(RES.resolve("Common/UI/Custom/" + BridgeBuilderHud.DOCUMENT)), "the HUD document is missing");

@@ -12,21 +12,21 @@ The Bridge Builder raises a whole bridge between two banks in one go. It works i
 
 Craft the Bridge Builder at the Town Planning Desk, under Tools. It costs 5 sticks and 10 wood of any kind.
 
-While you hold it, a panel at the top left lists the steps and shows what you have marked, how long the bridge will be, its style and its cost. The game lists your own keys for the four actions at the bottom right of the screen: Mark end, Cancel, Build and Next style.
+While you hold it, a panel at the top left lists the steps and shows what you have marked, how long the bridge will be, its style and its cost. The game lists your own keys for the five actions at the bottom right of the screen: Mark end, Cancel, Build, Next style and Change width.
 
 ## Building a bridge
 
 1. Stand on one bank and use Mark end on the block where the bridge should start.
 2. Look across to the far bank and use Mark end on the block straight opposite. You do not have to cross first.
-3. Read the plan in chat. It tells you how long the bridge is and which blocks it needs. The ends and the line of the deck light up for a short while.
-4. Use Next style if you want a different look. The plan is shown again with the new blocks.
+3. Inspect the hologram between the banks. It shows the deck, rails and piers. The panel lists the materials you need.
+4. Use Next style to change the materials or Change width to cycle from 3 to 9 blocks. The hologram and cost update together.
 5. Use Build. The bridge goes up in a few moments.
 
 Use Cancel at any time to clear the plan and start over.
 
 ## What gets built
 
-The bridge fills the gap between the two blocks you marked, level with them. It has a deck three blocks wide and a railing on both sides. Every sixth block a pair of posts goes down to the ground or the bed of the water, up to 12 blocks deep. A bridge of 12 blocks or more rises by one block in the middle.
+The bridge fills the gap between the two blocks you marked, level with them. It has a deck of the width you chose and a railing on both sides. Every sixth block a pair of posts goes down to the ground or the bed of the water, up to 12 blocks deep. A bridge of 12 blocks or more rises by one block in the middle.
 
 ## Rules
 

@@ -79,3 +79,4 @@ aetherhaven.toolKeys.bridgeBuilder.primary = Mark end
 aetherhaven.toolKeys.bridgeBuilder.secondary = Cancel
 aetherhaven.toolKeys.bridgeBuilder.use = Build
 aetherhaven.toolKeys.bridgeBuilder.ability1 = Next style
+aetherhaven.toolKeys.bridgeBuilder.ability4 = Change width

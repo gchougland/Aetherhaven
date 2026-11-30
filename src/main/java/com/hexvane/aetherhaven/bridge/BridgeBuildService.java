@@ -17,9 +17,13 @@ import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.BlockMaterial;
+import com.hypixel.hytale.protocol.packets.interface_.BlockChange;
+import com.hypixel.hytale.protocol.packets.player.ShowTriggerVolumePastePrefabPreview;
 import com.hypixel.hytale.protocol.GameMode;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
+import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
+import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
@@ -38,6 +42,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.ToIntFunction;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.joml.Vector3d;
@@ -55,7 +60,6 @@ final class BridgeBuildService {
     /** How far below a pressed plant the bank is looked for. */
     private static final int MAX_PLANT_DROP = 3;
     private static final Vector3f END_COLOR = new Vector3f(1.0f, 0.78f, 0.2f);
-    private static final Vector3f DECK_COLOR = new Vector3f(0.55f, 0.85f, 1.0f);
 
     private BridgeBuildService() {}
 
@@ -178,6 +182,12 @@ final class BridgeBuildService {
             && world.getChunkStore().getStore().getComponent(block, ItemContainerBlock.getComponentType()) != null;
     }
 
+    private static int rotation(BridgePlan.Part part, boolean alongZ) {
+        return part == BridgePlan.Part.RAIL && alongZ
+            ? RotationTuple.index(Rotation.Ninety, Rotation.None, Rotation.None)
+            : RotationTuple.NONE_INDEX;
+    }
+
     /**
      * Puts one bridge block in, taking the place of whatever was there unless it is protected. A block that fills
      * several cells is taken out whole first, so no stray part of it is left behind.
@@ -185,7 +195,7 @@ final class BridgeBuildService {
      * @return whether the block went in
      */
     static boolean placeCell(
-        @Nonnull World world, @Nullable TownManager towns, @Nonnull BridgePlan.Cell cell, @Nonnull String blockId
+        @Nonnull World world, @Nullable TownManager towns, @Nonnull BridgePlan.Cell cell, @Nonnull String blockId, boolean alongZ
     ) {
         int x = cell.x();
         int y = cell.y();
@@ -199,7 +209,7 @@ final class BridgeBuildService {
             Vector3i main = mainCell(world, x, y, z);
             ChunkSectionBlockUtil.setBlockEmpty(world, main.x(), main.y(), main.z(), PLACE_SETTINGS);
         }
-        boolean placed = ChunkSectionBlockUtil.setBlockByKey(world, x, y, z, blockId, PLACE_SETTINGS);
+        boolean placed = ChunkSectionBlockUtil.setBlockByKey(world, x, y, z, blockId, rotation(cell.part(), alongZ), PLACE_SETTINGS);
         if (placed && cell.part() != BridgePlan.Part.RAIL) {
             clearFluid(world, x, y, z);
         }
@@ -270,7 +280,7 @@ final class BridgeBuildService {
         };
     }
 
-    /** Tells the player what a confirm would build and what it costs, and marks the two ends and the deck line. */
+    /** Tells the player what a confirm would build and what it costs, and assembles the hologram from that same plan. */
     private static void showPlan(@Nonnull World world, @Nonnull PlayerRef player, @Nonnull BridgeSessions.Session session) {
         BridgeSessions.End a = session.first;
         BridgeSessions.End b = session.second;
@@ -278,11 +288,12 @@ final class BridgeBuildService {
         if (a == null || b == null) {
             return;
         }
-        if (style == null) {
+        if (style == null || !blocksExist(style)) {
+            session.clearPlan();
             player.sendMessage(Message.translation(LANG + "noStyles"));
             return;
         }
-        BridgePlan plan = BridgePlan.plan(a.x(), a.y(), a.z(), b.x(), b.y(), b.z(), terrain(world));
+        BridgePlan plan = BridgePlan.plan(a.x(), a.y(), a.z(), b.x(), b.y(), b.z(), session.width, terrain(world));
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
         TownManager towns = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         Blocker blocker = firstBlocker(world, towns, plan);
@@ -292,20 +303,7 @@ final class BridgeBuildService {
         session.plannedBlocker = blocker == null ? null : blocker.message();
         session.revision++;
         PathDebugPreviewUtil.clear(player);
-        PathDebugPreviewUtil.drawPlannedBlock(player, a.x(), a.y(), a.z(), END_COLOR, world);
-        PathDebugPreviewUtil.drawPlannedBlock(player, b.x(), b.y(), b.z(), END_COLOR, world);
-        for (BridgePlan.Cell cell : plan.cells()) {
-            if (cell.part() == BridgePlan.Part.DECK) {
-                PathDebugPreviewUtil.drawPlannedBlock(player, cell.x(), cell.y(), cell.z(), DECK_COLOR, world);
-            }
-        }
-        PathDebugPreviewUtil.drawLine(
-            player,
-            new Vector3d(a.x() + 0.5, a.y() + 1.6, a.z() + 0.5),
-            new Vector3d(b.x() + 0.5, b.y() + 1.6, b.z() + 0.5),
-            END_COLOR,
-            0.06
-        );
+        session.preview = preview(plan, a, part -> BlockType.getAssetMap().getIndex(style.blockId(part)));
         player.sendMessage(Message.translation(LANG + "planned")
             .param("length", Integer.toString(plan.length()))
             .param("style", name(player, style.nameLangKey(), style.id()))
@@ -315,6 +313,19 @@ final class BridgeBuildService {
         } else {
             player.sendMessage(Message.translation(LANG + "plannedHint"));
         }
+    }
+
+    static ShowTriggerVolumePastePrefabPreview preview(BridgePlan plan, BridgeSessions.End a,
+                                                       ToIntFunction<BridgePlan.Part> blockIndex) {
+        var preview = new ShowTriggerVolumePastePrefabPreview();
+        preview.position = new Vector3f(a.x(), a.y(), a.z());
+        preview.biomeTint = 0xffffff;
+        preview.waterTint = 0xffffff;
+        preview.blocksChange = plan.cells().stream().map(cell -> new BlockChange(
+            cell.x() - a.x(), cell.y() - a.y(), cell.z() - a.z(),
+            blockIndex.applyAsInt(cell.part()), (byte) rotation(cell.part(), plan.alongZ())
+        )).toArray(BlockChange[]::new);
+        return preview;
     }
 
     static void cancel(@Nonnull PlayerRef player) {
@@ -327,6 +338,18 @@ final class BridgeBuildService {
         session.clearEnds();
         PathDebugPreviewUtil.clear(player);
         player.sendMessage(Message.translation(LANG + (had ? "cancelled" : "nothingMarked")));
+    }
+
+    static void nextWidth(@Nonnull World world, @Nonnull PlayerRef player) {
+        BridgeSessions.Session session = BridgeSessions.of(player.getUuid());
+        if (session.isBuilding()) {
+            return;
+        }
+        session.width = session.width == BridgePlan.MAX_WIDTH ? BridgePlan.DECK_WIDTH : session.width + 1;
+        session.revision++;
+        if (session.second != null && world.getName().equals(session.worldName)) {
+            showPlan(world, player, session);
+        }
     }
 
     static void nextStyle(@Nonnull World world, @Nonnull PlayerRef player) {
@@ -375,7 +398,7 @@ final class BridgeBuildService {
             player.sendMessage(Message.translation(LANG + "noStyles"));
             return;
         }
-        BridgePlan plan = BridgePlan.plan(a.x(), a.y(), a.z(), b.x(), b.y(), b.z(), terrain(world));
+        BridgePlan plan = BridgePlan.plan(a.x(), a.y(), a.z(), b.x(), b.y(), b.z(), session.width, terrain(world));
         TownManager towns = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord bridgeTown = null;
         for (BridgePlan.Cell cell : plan.cells()) {
@@ -460,14 +483,14 @@ final class BridgeBuildService {
 
     private static void placeBatch(@Nonnull Job job, int from) {
         List<BridgePlan.Cell> cells = job.plan().cells();
-        // The whole bridge goes in within the one world task that took the payment (at most 408 blocks), so a player
+        // The whole bridge goes in within the one world task that took the payment, so a player
         // who leaves or a server that stops cannot be left with paid blocks that were never placed.
         int to = cells.size();
         try {
             for (int i = from; i < to; i++) {
                 BridgePlan.Cell cell = cells.get(i);
                 String blockId = job.style().blockId(cell.part());
-                if (!placeCell(job.world(), job.towns(), cell, blockId)) {
+                if (!placeCell(job.world(), job.towns(), cell, blockId, job.plan().alongZ())) {
                     job.skipped().merge(blockId, 1, Integer::sum);
                 }
             }

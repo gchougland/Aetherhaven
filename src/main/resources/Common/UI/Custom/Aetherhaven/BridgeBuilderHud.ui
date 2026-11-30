@@ -45,6 +45,10 @@ Group #BridgeHudRoot {
         @Gap {}
         Label #StyleLine { Text: " "; FlexWeight: 1; Style: @Line; }
       }
+      @Row #WidthRow {
+        @Gap {}
+        Label #WidthLine { Text: " "; FlexWeight: 1; Style: @Line; }
+      }
       @Row #CostRow {
         AssetImage { Anchor: (Width: 22, Height: 22, Right: 8); AssetPath: "Icons/ItemsGenerated/Aetherhaven_Prop_Supply_Stack.png"; }
         Label #CostLine { Text: " "; FlexWeight: 1; Style: @Line; }

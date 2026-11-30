@@ -11,12 +11,13 @@ import javax.annotation.Nonnull;
  * Every block of one bridge, worked out from its two ends with no game code involved.
  *
  * <p>The ends are solid blocks on the two banks and are never touched. The deck fills the gap between them, flush with
- * them, three blocks wide. A railing stands on both outer rows of the deck. Every sixth deck block a pair of posts
+ * them, the chosen number of blocks wide. A railing stands on both outer rows of the deck. Every sixth deck block a pair of posts
  * goes down from under the outer rows to the ground or the water bed, at most {@link #MAX_POST_DEPTH} blocks. A span
  * of {@link #ARCH_MIN_LENGTH} or more lifts its middle half by one block.
  */
 public final class BridgePlan {
     public static final int DECK_WIDTH = 3;
+    public static final int MAX_WIDTH = 9;
     public static final int POST_SPACING = 6;
     public static final int MAX_POST_DEPTH = 12;
     public static final int ARCH_MIN_LENGTH = 12;
@@ -36,9 +37,11 @@ public final class BridgePlan {
 
     private final List<Cell> cells;
     private final int length;
+    private final boolean alongZ;
     private final Map<Part, Integer> counts;
 
-    private BridgePlan(@Nonnull List<Cell> cells, int length) {
+    private BridgePlan(@Nonnull List<Cell> cells, int length, boolean alongZ) {
+        this.alongZ = alongZ;
         this.cells = List.copyOf(cells);
         this.length = length;
         Map<Part, Integer> byPart = new EnumMap<>(Part.class);
@@ -60,6 +63,10 @@ public final class BridgePlan {
     /** Deck blocks from bank to bank. */
     public int length() {
         return length;
+    }
+
+    boolean alongZ() {
+        return alongZ;
     }
 
     public int count(@Nonnull Part part) {
@@ -107,6 +114,14 @@ public final class BridgePlan {
      */
     @Nonnull
     public static BridgePlan plan(int ax, int ay, int az, int bx, int by, int bz, @Nonnull Terrain terrain) {
+        return plan(ax, ay, az, bx, by, bz, DECK_WIDTH, terrain);
+    }
+
+    @Nonnull
+    public static BridgePlan plan(int ax, int ay, int az, int bx, int by, int bz, int width, @Nonnull Terrain terrain) {
+        if (width < DECK_WIDTH || width > MAX_WIDTH) {
+            throw new IllegalArgumentException("Unsupported bridge width: " + width);
+        }
         BridgeSpanRules.Verdict verdict = BridgeSpanRules.check(ax, ay, az, bx, by, bz);
         if (verdict != BridgeSpanRules.Verdict.OK) {
             throw new IllegalArgumentException("Not a bridge span: " + verdict);
@@ -117,7 +132,8 @@ public final class BridgePlan {
         // The deck widens across the line of travel.
         int sideX = stepX == 0 ? 1 : 0;
         int sideZ = stepZ == 0 ? 1 : 0;
-        int half = DECK_WIDTH / 2;
+        int firstSide = -(width / 2);
+        int lastSide = firstSide + width - 1;
         List<Cell> posts = new ArrayList<>();
         List<Cell> deck = new ArrayList<>();
         List<Cell> rails = new ArrayList<>();
@@ -125,11 +141,11 @@ public final class BridgePlan {
             int cx = ax + stepX * (i + 1);
             int cz = az + stepZ * (i + 1);
             int y = deckY(i, length, ay, by);
-            for (int side = -half; side <= half; side++) {
+            for (int side = firstSide; side <= lastSide; side++) {
                 int x = cx + sideX * side;
                 int z = cz + sideZ * side;
                 deck.add(new Cell(x, y, z, Part.DECK));
-                if (Math.abs(side) != half) {
+                if (side != firstSide && side != lastSide) {
                     continue;
                 }
                 rails.add(new Cell(x, y + 1, z, Part.RAIL));
@@ -146,6 +162,6 @@ public final class BridgePlan {
         all.addAll(posts);
         all.addAll(deck);
         all.addAll(rails);
-        return new BridgePlan(all, length);
+        return new BridgePlan(all, length, stepZ != 0);
     }
 }
