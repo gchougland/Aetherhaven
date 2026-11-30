@@ -87,7 +87,7 @@ class PlotCreatorMainConstructionsTest {
     }
 
     @Test
-    void playerShopVariant_requiresShopNpcSpotsAndTouristDestination() {
+    void playerShopVariant_requiresDisplayEquipmentAndTouristDestination() {
         PlotCreatorDraft draft = new PlotCreatorDraft();
         draft.setKinds(List.of(PlotBuildingKind.VARIANT));
         draft.setCountsAsConstructionIds(List.of(AetherhavenConstants.CONSTRUCTION_PLOT_PLAYER_SHOP));
@@ -96,9 +96,13 @@ class PlotCreatorMainConstructionsTest {
         PlotCreatorService.ensureRequiredSpots(draft);
         PlotCreatorService.applyDefaultTagsForKind(draft);
 
-        assertTrue(hasSpot(draft, PlotCreatorSubstepType.SHOP_SAFE_BLOCK));
+        for (String block : List.of(AetherhavenConstants.SHOP_SAFE_BLOCK_TYPE_ID, "Aetherhaven_Display_Shelf",
+            "Aetherhaven_Market_Table", "Aetherhaven_Display_Stand", "Aetherhaven_Shop_Counter")) {
+            assertTrue(draft.getSelectedSpots().stream().anyMatch(spot ->
+                spot.type() == PlotCreatorSubstepType.SPECIALTY_BLOCK && block.equals(spot.workResidentKind())), block);
+        }
         assertTrue(hasSpot(draft, PlotCreatorSubstepType.WORK_POI));
-        assertTrue(hasSpot(draft, PlotCreatorSubstepType.SHOP_SPOT));
+        assertFalse(hasSpot(draft, PlotCreatorSubstepType.SHOP_SPOT));
         assertTrue(hasSpot(draft, PlotCreatorSubstepType.SHOP_POI));
         assertTrue(hasSpot(draft, PlotCreatorSubstepType.TOURIST_VISIT_POI));
         assertTrue(draft.isTouristDestination());
