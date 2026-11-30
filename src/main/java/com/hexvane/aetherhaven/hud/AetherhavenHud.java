@@ -56,6 +56,12 @@ public final class AetherhavenHud extends CustomUIHud {
         applyQuestAlignment(commandBuilder, questPlacement);
     }
 
+    /** Resend the root document and let the next snapshot populate every field in the new layout. */
+    public void rebuildForStyle() {
+        previous = null;
+        show();
+    }
+
     /** Changes only the status panel placement. */
     public void setStatusPlacement(@Nonnull HudPanelPlacement placement) {
         if (statusPlacement.equals(placement)) {

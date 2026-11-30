@@ -50,6 +50,23 @@ class BuildDiamondTestAddon {
                         code.with(element);
                     }));
         }
+        if (model.thisClass().asInternalName().equals("dev/diamondui/InfoHud")) {
+            // Delayed Diamond-only animation packets may still be queued after a switch to Classic.
+            transform = transform.andThen(ClassTransform.transformingMethodBodies(
+                    method -> method.methodName().equalsString("send"), CodeTransform.ofStateful(() -> new CodeTransform() {
+                        boolean first = true;
+                        public void accept(CodeBuilder code, CodeElement element) {
+                            if (first) {
+                                first = false;
+                                var active = code.newLabel();
+                                var player = ClassDesc.of("com.hypixel.hytale.server.core.universe.PlayerRef");
+                                code.aload(0).invokestatic(ClassDesc.of("dev.diamondui.Switches"), "diamond",
+                                        MethodTypeDesc.of(ConstantDescs.CD_boolean, player)).ifne(active).return_().labelBinding(active);
+                            }
+                            code.with(element);
+                        }
+                    })));
+        }
         int[] targets = {0};
         if (cameraClass) {
             var modelType = ClassDesc.of("com.hypixel.hytale.server.core.asset.type.model.config.Model");
@@ -63,6 +80,8 @@ class BuildDiamondTestAddon {
                                 && call.name().equalsString("getEyeHeight") && call.type().equalsString("()F")) {
                             // In this addon version slot 11 is the speaker and slot 4 is its store.
                             code.aload(11).aload(4).invokevirtual(modelType, "getEyeHeight", eyeHeight);
+                            // Aim just below eye level so the face sits higher above the dialogue overlay.
+                            code.loadConstant(0.94f).fmul();
                             targets[0]++;
                         } else code.with(element);
                     }));
