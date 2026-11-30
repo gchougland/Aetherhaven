@@ -1,0 +1,9 @@
+$C = "../Common.ui";
+$B = "MailboxTheme_Diamond.ui";
+Group { Anchor: (Width: 64, Height: 58);
+ Group #Slot { Anchor: (Width: 56, Height: 56, Left: 0); Background: $B.@Slot;
+  ItemIcon #TileIcon { Anchor: (Left: 6, Top: 4, Width: 44, Height: 44); }
+  Label #TileCount { Anchor: (Right: 5, Bottom: 3, Width: 46, Height: 16); Style: (...$B.@InkBold, FontSize: 12, HorizontalAlignment: End); }
+  Group #TileTaken { Anchor: (Full: 0); Background: #343434(0.7); Visible: false; HitTestVisible: false; }
+ }
+}

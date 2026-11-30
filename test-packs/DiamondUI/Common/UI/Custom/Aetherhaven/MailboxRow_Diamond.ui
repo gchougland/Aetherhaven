@@ -1,0 +1,20 @@
+$C = "../Common.ui";
+$B = "MailboxTheme_Diamond.ui";
+Group { Anchor: (Height: 70, Bottom: 6);
+ Button #Cell { Anchor: (Full: 0); Style: (Default: (Background: $B.@Paper), Hovered: (Background: $B.@PaperYellow), Pressed: (Background: $B.@PaperBlue), Disabled: (Background: $B.@PaperYellow));
+  Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Left: 10, Right: 14, Top: 8, Bottom: 10); HitTestVisible: false;
+   Group { Anchor: (Width: 52, Height: 52, Right: 10); Background: $B.@Slot; HitTestVisible: false;
+    AssetImage #Portrait { Anchor: (Left: 4, Top: 4, Width: 44, Height: 44); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; HitTestVisible: false; }
+    ItemIcon #Envelope { Anchor: (Left: 6, Top: 6, Width: 40, Height: 40); Visible: false; HitTestVisible: false; }
+   }
+   Group { FlexWeight: 1; LayoutMode: Top; HitTestVisible: false;
+    Label #RowSubject { Anchor: (Height: 36); HitTestVisible: false; Style: (...$B.@InkBold, FontSize: 16, Wrap: true, WrapMaxLines: 2, VerticalAlignment: Center); }
+    Label #RowSender { Anchor: (Height: 16); HitTestVisible: false; Style: (...$B.@InkSoftLabel, FontSize: 13); }
+   }
+   Group { Anchor: (Width: 30); LayoutMode: Middle; HitTestVisible: false;
+    Group #UnreadMark { Anchor: (Width: 8, Height: 8); Background: "MailboxUnread_Diamond.png"; HitTestVisible: false; }
+    ItemIcon #GiftMark { Anchor: (Width: 26, Height: 26); Visible: false; HitTestVisible: false; }
+   }
+  }
+ }
+}

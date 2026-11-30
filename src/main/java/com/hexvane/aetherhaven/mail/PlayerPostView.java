@@ -40,6 +40,8 @@ import javax.annotation.Nullable;
  * "Make this my mailbox". Held by {@link MailboxPage}, which stays the owner's page and calls in here.
  */
 final class PlayerPostView {
+    private final boolean diamond;
+
     static final String WRITE_DOC = "Aetherhaven/MailboxWrite.ui";
     static final String PICK_DOC = "Aetherhaven/MailboxStackPicker.ui";
     static final String BLOCKED_ROW_DOC = "Aetherhaven/MailboxBlockedRow.ui";
@@ -76,9 +78,15 @@ final class PlayerPostView {
     private boolean pushFields;
 
     PlayerPostView(@Nonnull PlayerRef playerRef, @Nullable BlockPosition mailbox, @Nonnull Runnable refresh) {
+        var styles = com.hexvane.aetherhaven.ui.PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(playerRef);
         this.playerRef = playerRef;
         this.mailbox = mailbox;
         this.refresh = refresh;
+    }
+
+    String document(String classic) {
+        return diamond ? classic.substring(0, classic.length() - 3) + "_Diamond.ui" : classic;
     }
 
     static boolean on() {
@@ -297,7 +305,7 @@ final class PlayerPostView {
 
     void fillWrite(@Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref) {
         if (!writeAppended) {
-            b.append("#WriteSlot", WRITE_DOC);
+            b.append("#WriteSlot", document(WRITE_DOC));
             writeAppended = true;
             bindWrite(e);
             b.set("#WTitle.TextSpans", Message.translation(LANG + "write.title"));
@@ -356,7 +364,7 @@ final class PlayerPostView {
         b.clear("#BlockedList");
         for (int i = 0; i < blocked.size(); i++) {
             UUID who = blocked.get(i);
-            b.append("#BlockedList", BLOCKED_ROW_DOC);
+            b.append("#BlockedList", document(BLOCKED_ROW_DOC));
             String p = "#BlockedList[" + i + "]";
             b.set(p + " #BlockedFace.AssetPath", EMBLEM);
             b.set(p + " #BlockedName.Text", nameOr(dir == null ? null : dir.nameOf(who)));
@@ -429,7 +437,7 @@ final class PlayerPostView {
                 continue;
             }
             Enclosure enc = enclosureAt(i);
-            b.append("#Bag", PICK_DOC);
+            b.append("#Bag", document(PICK_DOC));
             String p = "#Bag[" + row + "]";
             b.set(p + " #PickIcon.ItemId", s.getItemId());
             Item item = Item.getAssetMap().getAsset(s.getItemId());
