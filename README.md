@@ -121,7 +121,9 @@ Open the **Town Journal** anytime for the full walkthrough and detailed explanat
 
 ---
 
-## Audio credits
+## Credits
+
+Diamond UI design by **Vann**.
 
 Dialogue and selected UI sound effects by [Atelier Magicae](https://ateliermagicae.itch.io/).
 

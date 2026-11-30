@@ -25,6 +25,7 @@ import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hexvane.aetherhaven.ui.PlayerUiStyle;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.ArrayList;
@@ -50,12 +51,15 @@ public final class MuseumDirectoryPage extends AetherhavenInteractiveCustomUIPag
     static final String FALLBACK_ICON = "Aetherhaven_Museum_Directory_Stand";
 
     private final UUID townId;
+    private final boolean diamond;
     @Nullable
     private String selected;
 
     private MuseumDirectoryPage(@Nonnull PlayerRef player, @Nonnull UUID townId) {
         super(player, CustomPageLifetime.CanDismiss, Data.CODEC);
         this.townId = townId;
+        var styles = PlayerUiStyle.available();
+        this.diamond = styles != null && styles.usesDiamond(player);
     }
 
     /** World thread of the interior, never inside an interaction tick. Returns false when nothing was opened. */
@@ -270,7 +274,7 @@ public final class MuseumDirectoryPage extends AetherhavenInteractiveCustomUIPag
 
     @Override
     public void build(@Nonnull Ref<EntityStore> ref, @Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store) {
-        b.append(DOC);
+        b.append(diamond ? "Aetherhaven/MuseumDirectory_Diamond.ui" : DOC);
         if (!fill(b, e, store)) {
             close();
         }
@@ -294,6 +298,7 @@ public final class MuseumDirectoryPage extends AetherhavenInteractiveCustomUIPag
         b.set("#DirDetailHead.TextSpans", Message.translation(U + "directory.head"));
         b.set("#DirGoText.TextSpans", Message.translation(U + "directory.go"));
         Message museumName = Message.translation(U + "hud.museumName").param("town", town.getDisplayName());
+        if (diamond) b.set("#DirMuseumName.TextSpans", museumName);
         b.set("#DirSummary.TextSpans", rooms.isEmpty() ? Message.translation(U + "directory.empty")
             : Message.translation(U + "directory.summary").param("museum", museumName)
                 .param("shown", Integer.toString(MuseumPolicy.donatedTotal(museum, catalog.wings())))
@@ -303,7 +308,7 @@ public final class MuseumDirectoryPage extends AetherhavenInteractiveCustomUIPag
         for (int index = 0; index < bays.size(); index++) {
             Bay bay = bays.get(index);
             String row = "#DirBays[" + index + "]";
-            b.append("#DirBays", BAY_DOC);
+            b.append("#DirBays", diamond ? "Aetherhaven/MuseumDirectoryBay_Diamond.ui" : BAY_DOC);
             String arm = bay.arm();
             b.set(row + " #BayHallLabel.TextSpans", Message.translation(U + "directory.arm."
                 + ("life".equals(arm) || "arms".equals(arm) || "town".equals(arm) ? arm : "hall")));
@@ -356,6 +361,10 @@ public final class MuseumDirectoryPage extends AetherhavenInteractiveCustomUIPag
             : Message.translation(U + "directory.pack").param("pack", room.pack()));
         b.set(p + "Bar.Value", MuseumLedgerRules.fraction(count[0], count[1]));
         b.set(p + "Chosen.Visible", room.id().equals(selected));
+        if (diamond) {
+            b.set(p + "ChosenBar.Visible", room.id().equals(selected));
+            b.set(p + "ChosenBar.Value", MuseumLedgerRules.fraction(count[0], count[1]));
+        }
         b.set(p + ".TooltipTextSpans", Message.translation(U + "directory.count")
             .param("shown", Integer.toString(count[0])).param("total", Integer.toString(count[1])));
         e.addEventBinding(CustomUIEventBindingType.Activating, p, EventData.of("Action", "Pick").append("Key", room.id()), false);

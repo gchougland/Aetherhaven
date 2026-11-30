@@ -111,9 +111,11 @@ class BuildDiamondTestAddon {
                 } else out.write(e.getName().endsWith(".class") ? adapt(bytes) : bytes);
                 out.closeEntry();
             }
-            out.putNextEntry(new ZipEntry("CREDITS-audio.txt"));
-            Files.copy(pack.resolve("CREDITS-audio.txt"), out);
-            out.closeEntry();
+            for (String credit : List.of("CREDITS-audio.txt", "CREDITS-design.txt")) {
+                out.putNextEntry(new ZipEntry(credit));
+                Files.copy(pack.resolve(credit), out);
+                out.closeEntry();
+            }
             try (var paths = Files.walk(pack.resolve("Common"))) {
                 for (var p : paths.filter(Files::isRegularFile).toList()) {
                     out.putNextEntry(new ZipEntry(pack.relativize(p).toString().replace(File.separatorChar, '/')));

@@ -1,0 +1,45 @@
+$C = "../Common.ui";
+@Ink = LabelStyle(FontSize: 15, TextColor: #f3e5c5, VerticalAlignment: Center);
+@Small = LabelStyle(FontSize: 13, TextColor: #b7b6b1, VerticalAlignment: Center);
+@Heading = LabelStyle(FontName: "Secondary", FontSize: 23, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+$C.@PageOverlay { LayoutMode: Middle;
+ Group #DirFrame { Anchor: (Width: 1120, Height: 728); Background: #050505; OutlineSize: 1; OutlineColor: #665b46; Padding: (Full: 24); LayoutMode: Top;
+  Label #DirMuseumName { Anchor: (Height: 24); Style: (...@Small, TextColor: #d6b46a, RenderUppercase: true, LetterSpacing: 2, HorizontalAlignment: Center); }
+  Label #DirTitle { Anchor: (Height: 49); Style: (...@Heading, FontSize: 32); }
+  Label #DirSummary { Anchor: (Height: 27); Style: (...@Small, HorizontalAlignment: Center); }
+  Group { Anchor: (Height: 20, Bottom: 12);
+   Group { Anchor: (Height: 1, Top: 10); Background: #343434; }
+   Group { LayoutMode: Middle; Group { Anchor: (Width: 48, Height: 12); Background: "AetherWalk/RuleDia_a8.png"; } }
+  }
+  Group { FlexWeight: 1; LayoutMode: Left;
+   Group #DirPlan { FlexWeight: 1; LayoutMode: Top; Background: #090909; OutlineSize: 1; OutlineColor: #343434; Padding: (Full: 14);
+    Group #DirScroll { FlexWeight: 1; LayoutMode: BottomScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle; Group #DirBays { LayoutMode: Top; } }
+    Group { LayoutMode: Middle; Anchor: (Height: 14); Group { Anchor: (Width: 3, Height: 14); Background: #545454; } }
+    Group { LayoutMode: Middle; Anchor: (Height: 74);
+     Group #DirRotunda { Anchor: (Width: 300, Height: 70); Background: #121212; OutlineSize: 1; OutlineColor: #514e47;
+      Label #DirRotundaName { Anchor: (Top: 7, Height: 28); Style: @Heading; }
+      Label #DirRotundaNote { Anchor: (Top: 38, Height: 22); Style: (...@Small, HorizontalAlignment: Center); }
+     }
+    }
+   }
+   Group { Anchor: (Width: 18); }
+   Group #DirDetail { Anchor: (Width: 300); Background: #111111; OutlineSize: 1; OutlineColor: #343434; Padding: (Full: 18); LayoutMode: Top;
+    Label #DirDetailHead { Anchor: (Height: 24); Style: (...@Small, TextColor: #d6b46a, RenderUppercase: true, LetterSpacing: 2); }
+    Group { Anchor: (Height: 1, Top: 6); Background: #343434; }
+    Group { Anchor: (Height: 130); LayoutMode: Middle; ItemIcon #DirDetailIcon { Anchor: (Width: 94, Height: 94); } }
+    Label #DirDetailName { Anchor: (Height: 62); Style: (...@Heading, Wrap: true); }
+    Label #DirDetailWing { Anchor: (Height: 23); Style: (...@Small, HorizontalAlignment: Center); }
+    Group { FlexWeight: 1; }
+    Label #DirDetailCount { Anchor: (Height: 25); Style: @Ink; }
+    Group { Anchor: (Height: 6, Top: 4); Background: #343434; ProgressBar #DirDetailBar { Bar: (Color: #d6b46a); Value: 0.0; } }
+    Label #DirDetailPack { Anchor: (Top: 8, Height: 36); Style: (...@Small, Wrap: true); }
+    Group { FlexWeight: 1; }
+    Label #DirDetailNote { Anchor: (Height: 38); Style: (...@Small, Wrap: true, HorizontalAlignment: Center); }
+    Button #DirGo { Anchor: (Height: 40); Style: (Default: (Background: #d6bb82), Hovered: (Background: #ecd5a0), Pressed: (Background: #c9a567));
+     Label #DirGoText { Style: (...@Heading, TextColor: #211e18, FontSize: 18); HitTestVisible: false; }
+    }
+   }
+  }
+ }
+}
+$C.@BackButton {}
