@@ -1,0 +1,45 @@
+// The strongbox lock screen's own look (p3-lock): an iron-bound oak frame, walnut boards, a padlock drawn in the
+// metal of its tier, blackened iron slots, maroon for strain and slate for "sits higher". No gold fields, no teal.
+$C = "../Common.ui";
+
+@Frame = PatchStyle(Color: #080808);
+@Board = PatchStyle(Color: #121212);
+@Recess = PatchStyle(Color: #111416);
+@BodyBronze = PatchStyle(TexturePath: "LockpickBronzeBody_Diamond.png", Border: 32);
+@BodyIron = PatchStyle(TexturePath: "LockpickBodyIron_Diamond.png", Border: 32);
+@BodyGilded = PatchStyle(TexturePath: "LockpickGildedBody_Diamond.png", Border: 32);
+@Plug = PatchStyle(TexturePath: "LockpickKeyway_Diamond.png", HorizontalBorder: 12, VerticalBorder: 8);
+@Shaft = PatchStyle(TexturePath: "LockpickShaft_Diamond.png", HorizontalBorder: 12);
+@ShaftBroken = PatchStyle(TexturePath: "LockpickBroken_Diamond.png", HorizontalBorder: 12);
+@Slot = PatchStyle(Color: #141414);
+@SlotBonus = PatchStyle(Color: #39352b);
+@Note = PatchStyle(Color: #181818);
+@Button = PatchStyle(Color: #d6bb82);
+@ButtonHover = PatchStyle(Color: #ecd5a0);
+
+@Cream = #f2e8d2;
+@Brass = #c9a86a;
+@Ink = #3a2418;
+@Oxblood = #7a2430;
+
+@NameLabel = LabelStyle(FontName: "Secondary", FontSize: 30, TextColor: #f2e8d2, VerticalAlignment: Center);
+@SmallHead = LabelStyle(FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1, TextColor: #c9a86a);
+@Body = LabelStyle(FontSize: 13, Wrap: true, TextColor: #d8ccb4);
+@BigValue = LabelStyle(FontSize: 18, RenderBold: true, TextColor: #f2e8d2, VerticalAlignment: Center);
+@Engraved = LabelStyle(FontSize: 12, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, TextColor: #e8dcc0);
+@EngravedSoft = LabelStyle(FontSize: 11, HorizontalAlignment: Center, TextColor: #b4a68c);
+@InkLabel = LabelStyle(FontSize: 14, Wrap: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@ButtonLabel = LabelStyle(FontSize: 15, RenderBold: true, RenderUppercase: true, TextColor: #211e18, HorizontalAlignment: Center, VerticalAlignment: Center);
+@ButtonStyle = TextButtonStyle(
+  Default: (Background: @Button, LabelStyle: @ButtonLabel),
+  Hovered: (Background: @ButtonHover, LabelStyle: @ButtonLabel),
+  Pressed: (Background: @ButtonHover, LabelStyle: @ButtonLabel),
+  Disabled: (Background: @Button, LabelStyle: @ButtonLabel),
+  Sounds: $C.@ButtonSounds,
+);
+@CellStyle = ButtonStyle(
+  Default: (Background: "LockpickCell.png"),
+  Hovered: (Background: "LockpickCellHover.png"),
+  Pressed: (Background: "LockpickCellPress.png"),
+  Disabled: (Background: "LockpickCellDim.png"),
+);

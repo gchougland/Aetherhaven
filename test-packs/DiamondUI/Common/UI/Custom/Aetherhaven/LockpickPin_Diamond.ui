@@ -1,0 +1,9 @@
+$L = "LockpickTheme_Diamond.ui";
+// One bore of the lock: its name and what is known, its spring, then one cell per height, highest first, resting on
+// the plug.
+Group { Anchor: (Width: 84); LayoutMode: Bottom;
+  Label #PinName { Anchor: (Width: 84, Height: 16); Style: $L.@Engraved; }
+  Label #PinState { Anchor: (Width: 84, Height: 14, Bottom: 9); Style: $L.@EngravedSoft; }
+  Group { Anchor: (Width: 36, Height: 26, Bottom: 3); Background: "LockpickSpring_Diamond.png"; }
+  Group #PinCells { Anchor: (Width: 84); LayoutMode: Top; }
+}

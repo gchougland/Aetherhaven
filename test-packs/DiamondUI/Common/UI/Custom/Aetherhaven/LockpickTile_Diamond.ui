@@ -1,0 +1,25 @@
+$C = "../Common.ui";
+$L = "LockpickTheme_Diamond.ui";
+// One height of one bore. The pin answers with a mark: slate pointing up (it sits higher), maroon pointing down (it
+// sits lower), a brass pin when it sets, a dropped bronze pin when it slipped, an iron plug where it cannot be.
+Group { Anchor: (Width: 84, Height: 42);
+  Button #Tile { Anchor: (Width: 76, Height: 42); TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: $L.@CellStyle;
+    Group #TileLow { Anchor: (Left: 6, Right: 6, Top: 4, Bottom: 4); Background: #283340; OutlineSize: 1; OutlineColor: #50647a; Visible: false; HitTestVisible: false; LayoutMode: Center;
+      Group { Anchor: (Width: 10, Height: 10, Right: 3); Background: "LockpickUp_Diamond.png"; }
+      Label { Text: "Too low"; Style: (FontSize: 11, RenderBold: true, TextColor: #bfd4eb, VerticalAlignment: Center); }
+    }
+    Group #TileHigh { Anchor: (Left: 6, Right: 6, Top: 4, Bottom: 4); Background: #422e32; OutlineSize: 1; OutlineColor: #87575c; Visible: false; HitTestVisible: false; LayoutMode: Center;
+      Group { Anchor: (Width: 10, Height: 10, Right: 3); Background: "LockpickDown_Diamond.png"; }
+      Label { Text: "Too high"; Style: (FontSize: 11, RenderBold: true, TextColor: #efb3a6, VerticalAlignment: Center); }
+    }
+    Group #TileOff { Anchor: (Full: 0); Background: "LockpickCellOff.png"; Visible: false; HitTestVisible: false; }
+    Group #TileSet { Anchor: (Left: 6, Right: 6, Top: 4, Bottom: 4); Background: #39352b; OutlineSize: 1; OutlineColor: #867247; Visible: false; HitTestVisible: false; LayoutMode: Center;
+      Group { Anchor: (Width: 10, Height: 10, Right: 3); Background: "LockpickCheck_Diamond.png"; }
+      Label { Text: "Set"; Style: (FontSize: 11, RenderBold: true, TextColor: #ecd394, VerticalAlignment: Center); }
+    }
+    Group #TileSlipped { Anchor: (Left: 6, Right: 6, Top: 4, Bottom: 4); Background: #352e29; OutlineSize: 1; OutlineColor: #715b46; Visible: false; HitTestVisible: false; LayoutMode: Center;
+      Label { Text: "Slipped"; Style: (FontSize: 11, RenderBold: true, TextColor: #dbb997, VerticalAlignment: Center); }
+    }
+    Label #TileHeight { Anchor: (Full: 0); Style: (FontName: "Secondary", FontSize: 18, TextColor: #b8ad98, HorizontalAlignment: Center, VerticalAlignment: Center); HitTestVisible: false; }
+  }
+}

@@ -49,6 +49,7 @@ import org.joml.Vector3i;
  */
 public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<LockpickPage.Data> {
     public static final String PAGE_ID = "AetherhavenLockpick";
+    private final boolean diamond;
     private static final String PIN = "Aetherhaven/LockpickPin.ui";
     private static final String TILE = "Aetherhaven/LockpickTile.ui";
     private static final String LOOT = "Aetherhaven/LockpickLoot.ui";
@@ -97,6 +98,8 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
      */
     public LockpickPage(@Nonnull PlayerRef player, @Nonnull String tierId, @Nullable Vector3i boxAt) {
         super(player, CustomPageLifetime.CanDismiss, Data.CODEC);
+        var styles = com.hexvane.aetherhaven.ui.PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(player);
         this.tierId = tierId;
         this.boxAt = boxAt == null ? null : new Vector3i(boxAt);
     }
@@ -167,7 +170,7 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         flourish = null;
         boolean showLoot = done && revealed;
         if (!appended) {
-            b.append("Aetherhaven/LockpickPage.ui");
+            b.append(diamond ? "Aetherhaven/LockpickPage_Diamond.ui" : "Aetherhaven/LockpickPage.ui");
             appended = true;
             e.addEventBinding(CustomUIEventBindingType.Activating, "#Done", EventData.of("Action", "Close"), false);
         }
@@ -218,7 +221,7 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
             : experience + " of " + next + " experience. Each level forgives one more wrong try.");
         b.clear("#Pins");
         for (int pin = 0; pin < puzzle.pins(); pin++) {
-            b.append("#Pins", PIN);
+            b.append("#Pins", diamond ? "Aetherhaven/LockpickPin_Diamond.ui" : PIN);
             String bore = "#Pins[" + pin + "]";
             b.set(bore + " #PinName.Text", "PIN " + (pin + 1));
             b.set(bore + " #PinState.Text", puzzle.isSet(pin) ? "Set"
@@ -227,7 +230,7 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
             boolean found = puzzle.isFound(pin);
             for (int row = 0; row < puzzle.heights(); row++) {
                 int height = puzzle.heights() - row;
-                b.append(cells, TILE);
+                b.append(cells, diamond ? "Aetherhaven/LockpickTile_Diamond.ui" : TILE);
                 String tile = cells + "[" + row + "] #Tile";
                 LockPuzzle.Cell cell = puzzle.cell(pin, height);
                 boolean pressable = !done && picks > 0 && puzzle.canProbe(pin, height);

@@ -1,0 +1,84 @@
+$C = "../Common.ui";
+$L = "LockpickTheme_Diamond.ui";
+// The strongbox lock (p3-lock): a padlock in the metal of its tier, cut away to show one bore per pin. Every bore is
+// a stack of buttons, one per height; the pick in the keyway moves to the pin last tried, the tension wrench bends as
+// wrong tries build up, and the shackle springs when the last pin sets.
+$C.@PageOverlay { LayoutMode: Middle;
+ Group #LockWindow { Anchor: (Width: 1040, Height: 744); Background: $L.@Frame; OutlineSize: 1; OutlineColor: #75694f; Padding: (Full: 26); LayoutMode: Top;
+  Group #LockHeader { Anchor: (Height: 64, Bottom: 10); LayoutMode: Left;
+   Group { Anchor: (Width: 62, Height: 62, Right: 14); Background: $L.@Slot;
+    ItemIcon #BoxIcon { Anchor: (Left: 9, Top: 9, Width: 44, Height: 44); }
+   }
+   Group { FlexWeight: 1; LayoutMode: Top;
+    Label #BoxName { Anchor: (Height: 36); Style: $L.@NameLabel; }
+    Label #BoxTier { Anchor: (Height: 20); Style: $L.@SmallHead; }
+   }
+   Group { Anchor: (Width: 54, Height: 54, Right: 12); Background: $L.@Slot;
+    ItemIcon #PickIcon { Anchor: (Left: 9, Top: 9, Width: 36, Height: 36); }
+   }
+   Group { Anchor: (Width: 236); LayoutMode: Top;
+    Label #PickCount { Anchor: (Height: 28); Style: $L.@BigValue; }
+    Group { Anchor: (Height: 26); LayoutMode: Left;
+     Group #BrokenTally { LayoutMode: Left; }
+     Label #PickBroken { FlexWeight: 1; Anchor: (Left: 4); Style: (...$L.@Body, Wrap: false, FontSize: 12, VerticalAlignment: Center, TextColor: #b4a68c); }
+    }
+   }
+  }
+  Group #LockMain { Anchor: (Height: 504, Bottom: 10); LayoutMode: Left;
+   Group #LockArea { Anchor: (Width: 640, Right: 12);
+    Group #ShackleShut { Anchor: (Left: 274, Top: -4, Width: 132, Height: 83); HitTestVisible: false; Background: "LockpickShackleShut_Diamond.png"; }
+    Group #ShackleOpen { Anchor: (Left: 274, Top: -12, Width: 132, Height: 112); HitTestVisible: false; Background: "LockpickShackleOpen_Diamond.png"; Visible: false; }
+    Group #ShackleFx { Anchor: (Left: 258, Top: -22, Width: 150, Height: 140); HitTestVisible: false; }
+    Group #BodyBronze { Anchor: (Left: 70, Top: 64, Width: 540, Height: 440); Background: $L.@BodyBronze; Visible: false; }
+    Group #BodyIron { Anchor: (Left: 70, Top: 64, Width: 540, Height: 440); Background: $L.@BodyIron; }
+    Group #BodyGilded { Anchor: (Left: 70, Top: 64, Width: 540, Height: 440); Background: $L.@BodyGilded; Visible: false; }
+    Group #LockFace { Anchor: (Left: 70, Top: 64, Width: 540, Height: 440);
+     Group #Recess { Anchor: (Left: 30, Right: 30, Top: 24, Bottom: 24); Background: $L.@Recess; Padding: (Full: 8); LayoutMode: Top;
+      Group #Pins { LayoutMode: Center; FlexWeight: 1; }
+      Group #Plug { Anchor: (Height: 56);
+       Group { Anchor: (Top: 17, Height: 23); Background: $L.@Plug; HitTestVisible: false; }
+       Group #PickHandle { Anchor: (Left: -70, Top: 14, Width: 64, Height: 28); HitTestVisible: false; Background: "LockpickHandle_Diamond.png"; }
+       Group #PickShaft { Anchor: (Left: -8, Top: 22, Width: 60, Height: 12); HitTestVisible: false; Background: $L.@Shaft; }
+       Group #PickShaftBroken { Anchor: (Left: -8, Top: 22, Width: 60, Height: 12); HitTestVisible: false; Background: $L.@ShaftBroken; Visible: false; }
+       Group #PickFx { Anchor: (Left: 4, Top: -4, Width: 96, Height: 64); HitTestVisible: false; }
+      }
+     }
+    }
+    Group #Wrench0 { Anchor: (Left: 60, Top: 444, Width: 60, Height: 60); HitTestVisible: false; Background: "LockpickWrench0.png"; }
+    Group #Wrench1 { Anchor: (Left: 60, Top: 444, Width: 60, Height: 60); HitTestVisible: false; Background: "LockpickWrench1.png"; Visible: false; }
+    Group #Wrench2 { Anchor: (Left: 60, Top: 444, Width: 60, Height: 60); HitTestVisible: false; Background: "LockpickWrench2.png"; Visible: false; }
+    Group #Wrench3 { Anchor: (Left: 60, Top: 444, Width: 60, Height: 60); HitTestVisible: false; Background: "LockpickWrench3.png"; Visible: false; }
+    Group #FlashFx { Anchor: (Left: 160, Top: 104, Width: 360, Height: 360); HitTestVisible: false; }
+   }
+   Group #LockSide { FlexWeight: 1; Background: $L.@Board; Padding: (Full: 16); LayoutMode: Top;
+    Label { Text: "TENSION"; Anchor: (Height: 18); Style: $L.@SmallHead; }
+    Group #TensionStuds { LayoutMode: Left; Anchor: (Height: 32, Top: 4, Bottom: 2); }
+    Label #TensionText { Anchor: (Height: 38); Style: $L.@Body; }
+    Label { Text: "LOCKPICKING SKILL"; Anchor: (Height: 18, Top: 10); Style: $L.@SmallHead; }
+    Label #SkillLevel { Anchor: (Height: 28); Style: $L.@BigValue; }
+    Group { Anchor: (Height: 12, Bottom: 6); Background: #393939; OutlineSize: 1; OutlineColor: #393939; Padding: (Full: 2);
+     ProgressBar #SkillBar { Bar: PatchStyle(Color: #a7813f); Value: 0.0; }
+    }
+    Label #SkillText { Anchor: (Height: 38); Style: $L.@Body; }
+    Group #StatusNote { Anchor: (Height: 92, Top: 12); Background: $L.@Note; Padding: (Horizontal: 14, Vertical: 8);
+     Label #Status { Style: (...$L.@InkLabel, FontSize: 15); }
+    }
+    Group { FlexWeight: 1; }
+    Label #LockHint { Text: "Press a height in a bore to push that pin. The pin tells you whether it sits higher or lower. Every wrong try adds tension."; Anchor: (Height: 58); Style: (...$L.@Body, TextColor: #a99b82); }
+   }
+  }
+  Group #LockTray { Anchor: (Height: 96); Background: $L.@Board; LayoutMode: Left; Padding: (Horizontal: 14, Vertical: 8);
+   Group { FlexWeight: 1; LayoutMode: Top;
+    Label #LootTitle { Text: "INSIDE THE BOX"; Anchor: (Height: 18); Style: $L.@SmallHead; }
+    Group { Anchor: (Height: 62);
+     Label #LootHint { Text: "Set every pin and the box opens. Its loot goes straight to your pack. Open it without breaking a lockpick for a bonus. If you close this page the box keeps its lock."; Anchor: (Full: 0); Style: (...$L.@Body, VerticalAlignment: Center); }
+     Group #Loot { LayoutMode: Left; Anchor: (Full: 0); Visible: false; }
+    }
+   }
+   Group { LayoutMode: Middle; Anchor: (Width: 180);
+    TextButton #Done { Text: "Close"; Anchor: (Width: 160, Height: 44); Style: $L.@ButtonStyle; }
+   }
+  }
+ }
+}
+$C.@BackButton {}
