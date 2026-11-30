@@ -1,0 +1,159 @@
+$C = "../Common.ui";
+$B = "MuseumLedgerTheme_Diamond.ui";
+// A small paper button for the size and price steps, marked with chevrons instead of a minus or plus sign.
+@Step = Button { Anchor: (Width: 40, Height: 34); Style: $B.@CardStyle; };
+@Less = Label { Anchor: (Width: 12, Height: 18); Text: "<"; Style: (...$B.@InkLabel, TextColor: #d6b46a, HorizontalAlignment: Center); HitTestVisible: false; };
+@More = Label { Anchor: (Width: 12, Height: 18); Text: ">"; Style: (...$B.@InkLabel, TextColor: #d6b46a, HorizontalAlignment: Center); HitTestVisible: false; };
+@Marks = Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false; };
+@RowLabel = LabelStyle(FontSize: 13, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@Value = LabelStyle(FontSize: 16, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+// A quiet button's words, in ink and in a faded twin shown while it cannot be pressed.
+@Words = Label { HitTestVisible: false; Style: (...$B.@InkLabel, HorizontalAlignment: Start); };
+@WordsOff = Label { HitTestVisible: false; Visible: false; Style: (...$B.@InkLabel, TextColor: #878782, HorizontalAlignment: Start); };
+$C.@PageOverlay { LayoutMode: Middle;
+ Group #LotsWindow { Anchor: (Width: 940, Height: 704); LayoutMode: Top; Background: #080808; OutlineSize: 1; OutlineColor: #75694f; Padding: (Full: 20);
+  Group { LayoutMode: Left; Anchor: (Height: 70);
+   ItemIcon #LotIcon { Anchor: (Width: 56, Height: 56, Right: 14); ItemId: "Aetherhaven_Lot_Sign"; }
+   Group { FlexWeight: 1; LayoutMode: Top;
+    Label #LotsTitle { Anchor: (Height: 36); Style: (...$B.@HeadLabel, FontSize: 29, HorizontalAlignment: Start); }
+    Label #LotTown { Anchor: (Height: 22); Style: (...$B.@InkLabel, TextColor: #b7b6b1); }
+   }
+  }
+  $B.@Rule {}
+  Group { LayoutMode: Top; FlexWeight: 1;
+   Group { LayoutMode: Left; Anchor: (Height: 42);
+    Label #LotState { FlexWeight: 1; Style: (...$B.@HeadLabel, FontSize: 23, HorizontalAlignment: Start); }
+    Group #PriceBox { LayoutMode: Right; Anchor: (Width: 330);
+     Label #PriceText { Anchor: (Right: 6); Style: (...$B.@InkLabel, FontSize: 17, TextColor: #d6b46a, VerticalAlignment: Center); }
+     Label #PriceKind { Style: (...$B.@InkLabel, TextColor: #d6b46a, VerticalAlignment: Center); }
+    }
+   }
+   Label #LotSize { Anchor: (Height: 32); Style: (...$B.@InkLabel, Wrap: true); }
+   Label #HolderLine { Anchor: (Height: 34); Style: (...$B.@InkLabel, TextColor: #b7b6b1, Wrap: true); }
+   // For a town manager: set the lot up.
+   Group #ManagePanel { LayoutMode: Top; Anchor: (Height: 316, Bottom: 10); Background: $B.@Page; OutlineSize: 1; OutlineColor: #363636; Padding: (Left: 20, Right: 20, Top: 16, Bottom: 16);
+    Label #ManageTitle { Text: ""; Anchor: (Height: 18, Bottom: 6); Style: $B.@SmallHead; }
+    Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 6);
+     Label #WidthLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
+     @Step #WidthDown { @Marks { @Less {} } }
+     Label #WidthValue { Anchor: (Width: 56); Style: @Value; }
+     @Step #WidthUp { Anchor: (Width: 40, Height: 34, Right: 40); @Marks { @More {} } }
+     Label #DepthLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
+     @Step #DepthDown { @Marks { @Less {} } }
+     Label #DepthValue { Anchor: (Width: 56); Style: @Value; }
+     @Step #DepthUp { @Marks { @More {} } }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 8);
+     Label #UpLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
+     @Step #AboveDown { @Marks { @Less {} } }
+     Label #AboveValue { Anchor: (Width: 56); Style: @Value; }
+     @Step #AboveUp { Anchor: (Width: 40, Height: 34, Right: 40); @Marks { @More {} } }
+     Label #DownLabel { Text: ""; Anchor: (Width: 80); Style: @RowLabel; }
+     @Step #BelowDown { @Marks { @Less {} } }
+     Label #BelowValue { Anchor: (Width: 56); Style: @Value; }
+     @Step #BelowUp { @Marks { @More {} } }
+    }
+    $B.@Rule {}
+    Group { LayoutMode: Left; Anchor: (Height: 50, Bottom: 8);
+     Button #OfferPrivate { Anchor: (Width: 176, Right: 10); Style: $B.@CardStyle;
+      Group #PrivateChosen { Anchor: (Full: 0); Background: #3c3423; Visible: false; HitTestVisible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       @Words #OfferPrivateText { Text: ""; }
+       @WordsOff #OfferPrivateTextOff { Text: ""; }
+      }
+      Group #PrivateMark { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 4); Background: #d6b46a; Visible: false; HitTestVisible: false; }
+     }
+     Button #OfferSale { Anchor: (Width: 176, Right: 10); Style: $B.@CardStyle;
+      Group #SaleChosen { Anchor: (Full: 0); Background: #3c3423; Visible: false; HitTestVisible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       @Words #OfferSaleText { Text: ""; }
+       @WordsOff #OfferSaleTextOff { Text: ""; }
+      }
+      Group #SaleMark { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 4); Background: #d6b46a; Visible: false; HitTestVisible: false; }
+     }
+     Button #OfferRent { Anchor: (Width: 176, Right: 10); Style: $B.@CardStyle;
+      Group #RentChosen { Anchor: (Full: 0); Background: #3c3423; Visible: false; HitTestVisible: false; }
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       @Words #OfferRentText { Text: ""; }
+       @WordsOff #OfferRentTextOff { Text: ""; }
+      }
+      Group #RentMark { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 4); Background: #d6b46a; Visible: false; HitTestVisible: false; }
+     }
+     Button #Turn { FlexWeight: 1; Style: $B.@CardStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       @Words #TurnText { Text: ""; }
+       @WordsOff #TurnTextOff { Text: ""; }
+      }
+     }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 12);
+     Label #AskLabel { Text: ""; Anchor: (Width: 130); Style: @RowLabel; }
+     @Step #PriceDownBig { Anchor: (Width: 48, Height: 34, Right: 6); @Marks { @Less {} @Less { Anchor: (Width: 12, Height: 18, Left: -3); } } }
+     @Step #PriceDown { Anchor: (Width: 40, Height: 34); @Marks { @Less {} } }
+     Label #PriceValue { Anchor: (Width: 90); Style: @Value; }
+     @Step #PriceUp { Anchor: (Width: 40, Height: 34, Right: 6); @Marks { @More {} } }
+     @Step #PriceUpBig { Anchor: (Width: 48, Height: 34); @Marks { @More {} @More { Anchor: (Width: 12, Height: 18, Left: -3); } } }
+     Label #PriceStep { Text: ""; FlexWeight: 1; Anchor: (Left: 14); Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 44);
+     Button #Save { Anchor: (Width: 260, Right: 12); Style: $B.@ButtonStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       Label #SaveText { Text: ""; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
+      }
+     }
+     Button #Evict { Anchor: (Width: 220, Right: 12); Style: $B.@CardStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       @Words #EvictText { Text: ""; }
+       @WordsOff #EvictTextOff { Text: ""; }
+      }
+     }
+     Button #Remove { FlexWeight: 1; Style: $B.@CardStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       @Words #RemoveText { Text: ""; }
+       @WordsOff #RemoveTextOff { Text: ""; }
+      }
+     }
+    }
+   }
+   // For everyone else: the offer, what a holder may do, and the button to take it.
+   Group #OfferPanel { LayoutMode: Top; Anchor: (Height: 360, Bottom: 10); Background: $B.@Page; OutlineSize: 1; OutlineColor: #363636; Padding: (Left: 22, Right: 22, Top: 18, Bottom: 18);
+    Label #OfferTitle { Anchor: (Height: 30); Style: (...$B.@HeadLabel, HorizontalAlignment: Start, FontSize: 20); }
+    Label #OfferText { Anchor: (Height: 78, Bottom: 4); Style: (...$B.@InkLabel, FontSize: 14); }
+    $B.@Rule {}
+    Label #PermHead { Text: ""; Anchor: (Height: 18, Bottom: 4); Style: $B.@SmallHead; }
+    Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 2);
+     Label #PermBreak { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 2);
+     Label #PermPlace { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+    }
+    Group { LayoutMode: Left; Anchor: (Height: 36, Bottom: 8);
+     Label #PermUse { Text: ""; FlexWeight: 1; Style: (...$B.@InkLabel, VerticalAlignment: Center); }
+    }
+    Group { FlexWeight: 1; }
+    Group { LayoutMode: Left; Anchor: (Height: 46);
+     Button #Take { Anchor: (Width: 360, Right: 12); Style: $B.@ButtonStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       Label #TakeText { Text: ""; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
+      }
+     }
+     Button #GiveBack { Anchor: (Width: 260); Style: $B.@CardStyle;
+      Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+       @Words #GiveBackText { Text: ""; }
+      }
+     }
+    }
+   }
+   Group { LayoutMode: Left; Anchor: (Height: 40);
+    Button #Bounds { Anchor: (Width: 210, Right: 14); Style: $B.@CardStyle;
+     Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
+      @Words #BoundsText { Text: ""; }
+      @WordsOff #BoundsTextOff { Text: ""; }
+     }
+    }
+    Label #Note { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #dec68d, VerticalAlignment: Center); }
+   }
+  }
+ }
+}
+$C.@BackButton {}

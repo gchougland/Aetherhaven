@@ -71,8 +71,12 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
     private String shownOffer = "";
     private boolean appended;
 
+    private final boolean diamond;
+
     private LotsSignPage(@Nonnull PlayerRef player, int x, int y, int z, int defaultFacing) {
         super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
+        var styles = com.hexvane.aetherhaven.ui.PlayerUiStyle.available();
+        diamond = styles != null && styles.usesDiamond(player);
         this.x = x;
         this.y = y;
         this.z = z;
@@ -162,7 +166,7 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
             return false;
         }
         if (!appended) {
-            b.append("Aetherhaven/LotsSignPage.ui");
+            b.append(diamond ? "Aetherhaven/LotsSignPage_Diamond.ui" : "Aetherhaven/LotsSignPage.ui");
             appended = true;
             for (String action : List.of(
                 "WidthDown", "WidthUp", "DepthDown", "DepthUp", "AboveDown", "AboveUp", "BelowDown", "BelowUp",
@@ -178,6 +182,9 @@ public final class LotsSignPage extends AetherhavenInteractiveCustomUIPage<LotsS
         ensureDraft(saved);
         Lot view = editing ? draft : saved;
         String townName = c.town().getDisplayName();
+        if (diamond) {
+            b.set("#LotTown.Text", townName);
+        }
         long today = VillagerReputationService.currentGameEpochDay(store);
 
         boolean rentOffer = view != null && Lot.OFFER_RENT.equals(view.getOffer());
