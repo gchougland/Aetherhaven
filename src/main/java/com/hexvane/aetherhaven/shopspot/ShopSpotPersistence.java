@@ -55,6 +55,7 @@ public final class ShopSpotPersistence {
     public static void loadFrom(@Nonnull Path path, @Nonnull ShopSpotRegistry registry) throws IOException {
         ShopSpotWorldFile file = ShopSpotWorldFile.readOrEmpty(path);
         registry.replaceAll(ShopSpotWorldFile.toRecords(file), ShopSpotWorldFile.toHeldReturns(file));
+        if (file.layouts != null) registry.layouts.putAll(file.layouts);
     }
 
     /** Everything a world save writes to its stall file, to any path. */

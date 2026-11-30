@@ -20,10 +20,7 @@ import org.junit.jupiter.api.io.TempDir;
 @Tag("curiosities")
 class RentableShopAuthoringTest {
     private static final List<String> EQUIPMENT = List.of("Aetherhaven_Stock_Chest",
-        "Aetherhaven_Shop_Safe");
-    /** Displays are the tenant's own now: placed by hand, never required equipment. */
-    private static final List<String> DISPLAYS = List.of("Aetherhaven_Shop_Counter", "Aetherhaven_Display_Shelf", "Aetherhaven_Display_Stand");
-
+        "Aetherhaven_Shop_Safe", "Aetherhaven_Shop_Counter", "Aetherhaven_Market_Table", "Aetherhaven_Display_Stand", "Aetherhaven_Display_Shelf");
     private static PlotCreatorDraft draft(String id) {
         var d = new PlotCreatorDraft();
         d.setConstructionId(id);
@@ -71,9 +68,6 @@ class RentableShopAuthoringTest {
         }
         assertNull(def.getTenancy());
         for (var d : List.of(fresh, edited, variant)) {
-            for (String display : DISPLAYS) {
-                assertFalse(CoreBuildingSpecialties.required(d, null).contains(display), display + " is no longer required in " + d.getConstructionId());
-            }
             assertFalse(PlotBuildingKindRequirements.requiresNpcShopSpots(d, null), "a shop for rent needs no built-in Shop Spot");
         }
     }
@@ -88,7 +82,8 @@ class RentableShopAuthoringTest {
             var block = entry.getAsJsonObject();
             String name = block.get("name").getAsString();
             if (!block.has("filler") && name.startsWith("Aetherhaven_")) {
-                assertNull(fixtures.put(name, new int[]{block.get("x").getAsInt(), block.get("y").getAsInt(), block.get("z").getAsInt()}), name);
+                var previous = fixtures.put(name, new int[]{block.get("x").getAsInt(), block.get("y").getAsInt(), block.get("z").getAsInt()});
+                if (!name.equals("Aetherhaven_Display_Shelf") && !name.equals("Aetherhaven_Market_Table")) assertNull(previous, name);
             }
         }
         assertArrayEquals(def.getManagementBlockLocalPos(), fixtures.get("Aetherhaven_Management_Block"));

@@ -36,7 +36,9 @@ public final class ShopSpotExtractor {
     ) {
         PlotFootprintRecord fp = plot.toFootprint();
         ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
+        if (registry.pastingLayouts.contains(plotId)) return;
         ConstructionDefinition def = plugin.getConstructionCatalog().get(plot.getConstructionId());
+        boolean layoutRestored = def != null && PlayerShopLayout.unpack(world, plugin, store, registry, town, plot, plot.resolvePrefabAnchorWorld(def));
         int activated = 0;
         WorldTimeResource wtr = store.getResource(WorldTimeResource.getResourceType());
         long epochDay = wtr != null ? wtr.getGameDateTime().toLocalDate().toEpochDay() : Long.MIN_VALUE;
@@ -44,7 +46,8 @@ public final class ShopSpotExtractor {
         for (int x = fp.getMinX(); x <= fp.getMaxX(); x++) {
             for (int y = fp.getMinY(); y <= fp.getMaxY(); y++) {
                 for (int z = fp.getMinZ(); z <= fp.getMaxZ(); z++) {
-                    if (!ShopSpotBlockUtil.isShopSpotBlock(ChunkSectionBlockUtil.blockType(world, x, y, z))) {
+                    if (!ShopSpotBlockUtil.isShopSpotBlock(ChunkSectionBlockUtil.blockType(world, x, y, z))
+                        || ChunkSectionBlockUtil.filler(world, x, y, z) != 0) {
                         continue;
                     }
                     // A display handed back to a former tenant, waiting for its chunk to be cleared: never a stall again.
@@ -89,7 +92,7 @@ public final class ShopSpotExtractor {
             ShopSpotListingReturns.retire(world, store, registry, record);
         }
 
-        if (activated > 0 || !gone.isEmpty()) {
+        if (layoutRestored || activated > 0 || !gone.isEmpty()) {
             ShopSpotPersistence.save(world, plugin, registry);
             LOGGER.atInfo().log(
                 "Activated %s shop spot(s) and retired %s for plot %s in town %s",
@@ -106,7 +109,8 @@ public final class ShopSpotExtractor {
         if (!ChunkSectionBlockUtil.isChunkInMemory(world, record.getBlockX(), record.getBlockZ())) {
             return true;
         }
-        return ShopSpotBlockUtil.isShopSpotBlock(
+        return ChunkSectionBlockUtil.filler(world, record.getBlockX(), record.getBlockY(), record.getBlockZ()) == 0
+            && ShopSpotBlockUtil.isShopSpotBlock(
             ChunkSectionBlockUtil.blockType(world, record.getBlockX(), record.getBlockY(), record.getBlockZ())
         );
     }

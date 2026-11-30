@@ -4,102 +4,90 @@
   "materials": [
     {
       "resourceTypeId": "Wood_All",
-      "count": 73
-    },
-    {
-      "itemId": "Cloth_Block_Wool_White",
-      "count": 66
-    },
-    {
-      "itemId": "Rock_Stone_Cobble",
-      "count": 64
+      "count": 90
     },
     {
       "itemId": "Wood_Softwood_Roof",
-      "count": 54
+      "count": 78
     },
     {
       "itemId": "Wood_Softwood_Planks",
-      "count": 51
+      "count": 74
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 70
     },
     {
       "itemId": "Wood_Beech_Trunk",
-      "count": 44
+      "count": 66
     },
     {
       "itemId": "Wood_Softwood_Stairs",
-      "count": 42
+      "count": 60
     },
     {
       "itemId": "Wood_Softwood_Roof_Flat",
-      "count": 36
+      "count": 52
     },
     {
-      "itemId": "Rock_Stone_Brick",
-      "count": 35
-    },
-    {
-      "itemId": "Wood_Hardwood_Planks",
-      "count": 28
+      "itemId": "Furniture_Village_Window",
+      "count": 34
     },
     {
       "itemId": "Ingredient_Fibre",
       "count": 28
     },
     {
-      "itemId": "Furniture_Village_Window",
-      "count": 18
+      "itemId": "Wood_Softwood_Roof_Steep",
+      "count": 26
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 25
     },
     {
       "itemId": "Wood_Softwood_Planks_Half",
-      "count": 18
-    },
-    {
-      "itemId": "Wood_Softwood_Roof_Steep",
-      "count": 18
+      "count": 22
     },
     {
       "resourceTypeId": "Rock",
-      "count": 17
-    },
-    {
-      "itemId": "Rock_Stone_Brick_Smooth",
       "count": 14
     },
     {
-      "itemId": "Furniture_Village_Platform",
-      "count": 8
+      "itemId": "Rock_Stone_Brick_Mossy",
+      "count": 7
     },
     {
-      "itemId": "Rock_Stone_Brick_Mossy",
+      "itemId": "Wood_Hardwood_Planks",
       "count": 6
     },
     {
-      "itemId": "Deco_Rope",
-      "count": 4
-    },
-    {
-      "itemId": "Furniture_Tavern_Chest_Small",
-      "count": 4
-    },
-    {
-      "itemId": "Wood_Softwood_Beam",
-      "count": 4
-    },
-    {
       "itemId": "Deco_Lantern",
+      "count": 4
+    },
+    {
+      "itemId": "Aetherhaven_Market_Table",
+      "count": 3
+    },
+    {
+      "itemId": "Aetherhaven_Display_Shelf",
       "count": 2
     },
     {
-      "itemId": "Furniture_Crude_Torch",
+      "itemId": "Deco_Rope",
       "count": 2
-    },
-    {
-      "itemId": "Furniture_Crude_Candle",
-      "count": 1
     },
     {
       "itemId": "Furniture_Village_Door",
+      "count": 2
+    },
+    {
+      "itemId": "Aetherhaven_Display_Stand",
+      "count": 1
+    },
+    {
+      "itemId": "Aetherhaven_Shop_Counter",
       "count": 1
     }
   ]

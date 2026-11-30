@@ -215,7 +215,7 @@ class ShopDisplaysTest {
         }
     }
 
-    /** The rental shop has clear display sites and customer approaches under the Player Shop awning. */
+    /** The indoor shop has room for extra displays and charges exactly once for each starter fixture. */
     @Test
     void playerShopHasSupportedDisplaySitesWithClearApproaches() throws Exception {
         var prefab = JsonParser.parseString(Files.readString(Path.of("src/main/resources/Server/Prefabs/plot_player_shop.prefab.json"))).getAsJsonObject();
@@ -234,10 +234,23 @@ class ShopDisplaysTest {
             assertFalse(solid.contains(new Vector3i(site[0], 2, site[1])), "display site is empty");
             assertFalse(solid.contains(new Vector3i(site[0] + front.x, 2, site[1] + front.z)), "customer can approach");
         }
-        for (var b : prefab.getAsJsonArray("blocks")) {
-            String name = b.getAsJsonObject().get("name").getAsString();
-            assertFalse(name.equals("Aetherhaven_Shop_Counter") || name.equals("Aetherhaven_Display_Shelf") || name.equals("Aetherhaven_Display_Stand"),
-                "the Player Shop ships with an empty floor");
+        var buildings = Path.of("src/main/resources/Server/Aetherhaven/Buildings");
+        var expected = java.util.Map.of("Aetherhaven_Shop_Counter", 1, "Aetherhaven_Market_Table", 3,
+            "Aetherhaven_Display_Stand", 1, "Aetherhaven_Display_Shelf", 2);
+        for (String fixture : expected.keySet()) {
+            long placed = prefab.getAsJsonArray("blocks").asList().stream()
+                .map(b -> b.getAsJsonObject())
+                .filter(b -> fixture.equals(b.get("name").getAsString()) && !b.has("filler"))
+                .count();
+            assertEquals(expected.get(fixture).longValue(), placed, fixture);
+            for (String file : List.of("plot_player_shop.json", "PrefabMaterials/plot_player_shop.json")) {
+                var costs = JsonParser.parseString(Files.readString(buildings.resolve(file))).getAsJsonObject();
+                int required = costs.getAsJsonArray("materials").asList().stream()
+                    .map(row -> row.getAsJsonObject())
+                    .filter(row -> row.has("itemId") && fixture.equals(row.get("itemId").getAsString()))
+                    .mapToInt(row -> row.get("count").getAsInt()).sum();
+                assertEquals(placed, required, file + " " + fixture);
+            }
         }
     }
 

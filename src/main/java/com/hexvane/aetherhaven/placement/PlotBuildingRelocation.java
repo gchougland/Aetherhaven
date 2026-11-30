@@ -10,6 +10,7 @@ import com.hexvane.aetherhaven.poi.PoiRegistry;
 import com.hexvane.aetherhaven.prefab.ConstructionAnimator;
 import com.hexvane.aetherhaven.prefab.PrefabResolveUtil;
 import com.hexvane.aetherhaven.prop.PropPlotTeardown;
+import com.hexvane.aetherhaven.shopspot.PlayerShopLayout;
 import com.hexvane.aetherhaven.shopspot.ShopSpotPlotRelocation;
 import com.hexvane.aetherhaven.shopspot.ShopSpotRegistry;
 import com.hexvane.aetherhaven.tourist.TouristAutonomySystem;
@@ -38,6 +39,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.UUID;
@@ -135,44 +137,45 @@ public final class PlotBuildingRelocation {
             return false;
         }
 
-        PoiRegistry reg = AetherhavenWorldRegistries.getOrCreatePoiRegistry(world, plugin);
-        com.hexvane.aetherhaven.halloween.HalloweenGameService.beforeBuildingMove(world, store, tm, town, movePlotId);
-        reg.unregisterByPlotId(movePlotId);
+        List<RebuildBenchCarry.Saved<ItemStack[]>> benchUpgrades = new ArrayList<>();
+        Runnable beforeFirstBlock = () -> {
+            PoiRegistry reg = AetherhavenWorldRegistries.getOrCreatePoiRegistry(world, plugin);
+            com.hexvane.aetherhaven.halloween.HalloweenGameService.beforeBuildingMove(world, store, tm, town, movePlotId);
+            reg.unregisterByPlotId(movePlotId);
 
-        ShopSpotRegistry shopRegistry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
-        ShopSpotPlotRelocation.beginPlotMove(world, plugin, store, shopRegistry, movePlotId, plot, def);
+            ShopSpotRegistry shopRegistry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
+            PlotFootprintChunkUtil.ensureFootprintChunksLoaded(world, oldFootprint);
+            PlayerShopLayout.pack(world, plugin, store, shopRegistry, town, plot, oldAnchor, PlayerShopLayout.Operation.MOVE);
+            ShopSpotPlotRelocation.beginPlotMove(world, plugin, store, shopRegistry, movePlotId, plot, def);
 
-        TouristPortalRegistry touristRegistry =
-            AetherhavenWorldRegistries.getOrCreateTouristPortalRegistry(world, plugin);
-        TouristPortalPlotRelocation.beginPlotMove(
-            world, plugin, store, touristRegistry, movePlotId, plot, def, town
-        );
-
-        // The player may be far from the old site, and its decoration can only be cleared once it is awake.
-        PlotFootprintChunkUtil.ensureFootprintChunksLoaded(world, oldFootprint);
-
-        relocateTownNpcsOutOfFootprint(store, town, oldFootprint);
-
-        PropPlotTeardown.packageIntersecting(world, plugin, oldFootprint, ref, store);
-
-        // Clearing the old site removes its workbenches. Their upgrades travel with the building instead.
-        List<RebuildBenchCarry.Saved<ItemStack[]>> benchUpgrades =
-            RebuildBenchCarry.capture(
-                world,
-                oldAnchor,
-                oldYaw,
-                ConstructionPasteOps.buildSequence(buffer, oldYaw, plot.getBlockPaletteSelections()).pendingBlocks()
+            TouristPortalRegistry touristRegistry =
+                AetherhavenWorldRegistries.getOrCreateTouristPortalRegistry(world, plugin);
+            TouristPortalPlotRelocation.beginPlotMove(
+                world, plugin, store, touristRegistry, movePlotId, plot, def, town
             );
 
-        PrefabFootprintClearUtil.removePrefabOnlyEntitiesInFootprint(store, oldFootprint, town);
-        PrefabFootprintClearUtil.clearPrefabCellsAtAnchor(
-            world, oldAnchor, oldYaw, buffer, def.isPreserveWater()
-        );
+            relocateTownNpcsOutOfFootprint(store, town, oldFootprint);
 
-        PlotFootprintRecord newFp = PlotFootprintUtil.computeFootprint(prefabOrigin, session.getPrefabYaw(), buffer, def);
-        plot.applySignAndFootprint(signPos.x, signPos.y, signPos.z, newFp);
-        plot.setPrefabWorldPlacement(prefabOrigin.x, prefabOrigin.y, prefabOrigin.z, session.getPrefabYaw());
-        tm.updateTown(town);
+            PropPlotTeardown.packageIntersecting(world, plugin, oldFootprint, ref, store);
+
+            // Clearing the old site removes its workbenches. Their upgrades travel with the building instead.
+            benchUpgrades.addAll(RebuildBenchCarry.capture(
+                    world,
+                    oldAnchor,
+                    oldYaw,
+                    ConstructionPasteOps.buildSequence(buffer, oldYaw, plot.getBlockPaletteSelections()).pendingBlocks()
+                ));
+
+            PrefabFootprintClearUtil.removePrefabOnlyEntitiesInFootprint(store, oldFootprint, town);
+            PrefabFootprintClearUtil.clearPrefabCellsAtAnchor(
+                world, oldAnchor, oldYaw, buffer, def.isPreserveWater()
+            );
+
+            PlotFootprintRecord newFp = PlotFootprintUtil.computeFootprint(prefabOrigin, session.getPrefabYaw(), buffer, def);
+            plot.applySignAndFootprint(signPos.x, signPos.y, signPos.z, newFp);
+            plot.setPrefabWorldPlacement(prefabOrigin.x, prefabOrigin.y, prefabOrigin.z, session.getPrefabYaw());
+            tm.updateTown(town);
+        };
 
         Runnable onComplete =
             () -> {
@@ -202,7 +205,8 @@ public final class PlotBuildingRelocation {
             INSTANT_BLOCKS_PER_BATCH,
             INSTANT_BATCH_DELAY_MS,
             onComplete,
-            plot.getBlockPaletteSelections()
+            plot.getBlockPaletteSelections(),
+            beforeFirstBlock
         );
 
         PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());

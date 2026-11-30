@@ -1,7 +1,7 @@
 {
   "id": "plot_player_shop",
   "displayName": "Player Shop",
-  "description": "A shop that players can sell their goods at.",
+  "description": "An indoor shop with a row of market tables, wall shelves and a staffed checkout.",
   "prefabPath": "plot_player_shop.prefab.json",
   "plotTokenItemId": "Aetherhaven_Plot_Token_Player_Shop",
   "plotAnchorOffset": [
@@ -20,6 +20,22 @@
     {
       "resourceTypeId": "Rock",
       "count": 130
+    },
+    {
+      "itemId": "Aetherhaven_Market_Table",
+      "count": 3
+    },
+    {
+      "itemId": "Aetherhaven_Display_Stand",
+      "count": 1
+    },
+    {
+      "itemId": "Aetherhaven_Display_Shelf",
+      "count": 2
+    },
+    {
+      "itemId": "Aetherhaven_Shop_Counter",
+      "count": 1
     }
   ],
   "pois": [
@@ -31,7 +47,7 @@
         "TOURIST_VISIT"
       ],
       "capacity": 1,
-      "blockTypeId": "Rock_Stone_Brick",
+      "blockTypeId": "Wood_Softwood_Planks",
       "interactionKind": "SIT",
       "interactionTargetYawDegrees": -1.0635071
     },
@@ -43,7 +59,7 @@
         "TOURIST_VISIT"
       ],
       "capacity": 1,
-      "blockTypeId": "Rock_Stone_Brick",
+      "blockTypeId": "Wood_Softwood_Planks",
       "interactionKind": "SIT",
       "interactionTargetYawDegrees": -7.093628
     },
@@ -68,7 +84,7 @@
         "SHOP"
       ],
       "capacity": 1,
-      "blockTypeId": "Rock_Stone_Brick",
+      "blockTypeId": "Wood_Softwood_Planks",
       "interactionKind": "SIT",
       "interactionTargetYawDegrees": -27.23645
     },
@@ -80,9 +96,79 @@
         "SHOP"
       ],
       "capacity": 1,
-      "blockTypeId": "Rock_Stone_Brick",
+      "blockTypeId": "Wood_Softwood_Planks",
       "interactionKind": "SIT",
       "interactionTargetYawDegrees": 11.182739
+    },
+    {
+      "localX": 5,
+      "localY": 2,
+      "localZ": -7,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Market_Table",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": 5,
+      "localY": 2,
+      "localZ": -8,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Market_Table",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": 5,
+      "localY": 2,
+      "localZ": -9,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Market_Table",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": 5,
+      "localY": 2,
+      "localZ": -6,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Display_Stand",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": 3,
+      "localY": 2,
+      "localZ": -9,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Display_Shelf",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": 10,
+      "localY": 2,
+      "localZ": -7,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Display_Shelf",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": 7,
+      "localY": 2,
+      "localZ": -10,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Shop_Counter",
+      "interactionKind": "NONE"
     }
   ],
   "managementBlockLocalPos": [
@@ -90,9 +176,13 @@
     2,
     -12
   ],
-  "stockChestLocalPos": [5, 2, -12],
+  "stockChestLocalPos": [
+    8,
+    2,
+    -12
+  ],
   "shopSafeLocalPos": [
-    6,
+    9,
     2,
     -12
   ],
@@ -116,7 +206,7 @@
     "max": [
       12,
       10,
-      -1
+      -2
     ]
   }
 }

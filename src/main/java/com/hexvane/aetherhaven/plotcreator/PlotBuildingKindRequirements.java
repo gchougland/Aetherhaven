@@ -184,7 +184,7 @@ public final class PlotBuildingKindRequirements {
      * not use {@link PlotCreatorSubstepType#SHOP_SPOT}.
      */
     public static boolean requiresNpcShopSpots(@Nonnull PlotCreatorDraft draft, @Nullable AetherhavenPlugin plugin) {
-        // A shop for rent ships with an empty floor: its tenant crafts and places the displays.
+        // Player shops use working display fixtures for their listings.
         if (com.hexvane.aetherhaven.tenancy.TenancyAuthoring.isRentable(draft, plugin)) {
             return false;
         }

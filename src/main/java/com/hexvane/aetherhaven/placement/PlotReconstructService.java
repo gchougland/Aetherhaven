@@ -1,6 +1,7 @@
 package com.hexvane.aetherhaven.placement;
 
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
+import com.hexvane.aetherhaven.shopspot.PlayerShopLayout;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.construction.ConstructionCompleter;
 import com.hexvane.aetherhaven.construction.ConstructionDefinition;
@@ -129,7 +130,14 @@ public final class PlotReconstructService {
             ConstructionPasteOps.buildSequence(buffer, yaw, plot.getBlockPaletteSelections()).pendingBlocks();
         List<RebuildBenchCarry.Saved<ItemStack[]>> benchUpgrades = new ArrayList<>();
         Runnable beforeFirstBlock =
-            () -> benchUpgrades.addAll(RebuildBenchCarry.capture(world, finalAnchor, yaw, prefabCells));
+            () -> {
+                if (plot.getState() == PlotInstanceState.COMPLETE) {
+                    var registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
+                    PlayerShopLayout.pack(world, plugin, entityStore, registry, town, plot,
+                        finalAnchor, PlayerShopLayout.Operation.RECONSTRUCT);
+                }
+                benchUpgrades.addAll(RebuildBenchCarry.capture(world, finalAnchor, yaw, prefabCells));
+            };
         Runnable onComplete =
             () -> {
                 if (plot.getState() == PlotInstanceState.BLUEPRINTING) {

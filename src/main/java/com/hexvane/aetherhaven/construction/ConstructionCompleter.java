@@ -158,6 +158,7 @@ public final class ConstructionCompleter {
                 if (com.hexvane.aetherhaven.plugin.AetherhavenFeatures.isLoaded(com.hexvane.aetherhaven.plugin.AetherhavenPluginIds.RENTABLE_SHOPS)) {
                     com.hexvane.aetherhaven.shopdisplay.ShopDisplays.grantStarterOnComplete(plugin, world, town, plot);
                 }
+                AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin).finishLayoutPaste(plotId);
                 ShopSpotExtractor.registerForCompletedBuild(world, plugin, entityStore, town, plotId, plot);
                 TouristPortalExtractor.registerForCompletedBuild(world, plugin, entityStore, town, plotId, plot);
             }

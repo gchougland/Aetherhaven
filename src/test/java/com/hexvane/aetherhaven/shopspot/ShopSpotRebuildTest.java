@@ -3,6 +3,9 @@ package com.hexvane.aetherhaven.shopspot;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.google.gson.Gson;
+import com.hexvane.aetherhaven.construction.PrefabLocalOffset;
+import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
+import com.hypixel.hytale.server.core.prefab.PrefabRotation;
 import java.util.List;
 import java.util.UUID;
 import org.joml.Vector3i;
@@ -137,6 +140,42 @@ class ShopSpotRebuildTest {
         assertEquals(35, reloaded.getPlayerShopSafeGold(OTHER_SELLER));
         assertEquals(120, reloaded.withdrawPlayerShopSafeGold(SELLER, 120));
         assertEquals(0, reloaded.getPlayerShopSafeGold(SELLER));
+    }
+
+    @Test void aPackedDisplayCarriesItsSellerAndPlacerSeparatelyAcrossSaveAndRotation() {
+        var source = listing(1, SELLER, "Food_Bread", 12);
+        source.setPlacedBy(OTHER_SELLER);
+        source.setPlacedItemId("Aetherhaven_Display_Shelf");
+        source.setStackData("stack-with-custom-metadata");
+        source.setQuote(new ShopPriceEntry(17, 3));
+        var registry = registry();
+        var oldAnchor = new Vector3i(28, 80, -14);
+        var newAnchor = new Vector3i(-60, 75, 94);
+        var local = new Vector3i(5, 2, -7);
+        for (var from : Rotation.VALUES) {
+            var oldPos = PrefabLocalOffset.rotate(from, local.x, local.y, local.z).add(oldAnchor);
+            int oldFacing = PrefabRotation.fromRotation(from).getRotation(1);
+            var packed = PlayerShopLayout.Fixture.capture(source.getPlacedItemId(), oldPos, oldFacing, oldAnchor, from, source);
+            registry.layouts.put(PLOT, List.of(packed));
+            var saved = GSON.fromJson(GSON.toJson(ShopSpotWorldFile.fromRegistry(registry)), ShopSpotWorldFile.class);
+            var fixture = saved.layouts.get(PLOT).getFirst();
+            for (var to : Rotation.VALUES) {
+                assertEquals(PrefabLocalOffset.rotate(to, local.x, local.y, local.z).add(newAnchor), fixture.position(newAnchor, to));
+                assertEquals(PrefabRotation.fromRotation(to).getRotation(1), PrefabRotation.fromRotation(to).getRotation(fixture.rotation()));
+            }
+            var listing = ShopSpotWorldFile.rowToRecord(fixture.listing());
+            assertEquals(source.getSpotId(), listing.getSpotId());
+            assertEquals(SELLER, listing.getSellerUuid());
+            assertEquals(OTHER_SELLER, listing.getPlacedBy());
+            assertEquals(12, listing.getStock());
+            assertEquals(source.getStackData(), listing.getStackData());
+            assertEquals(17, listing.getQuote().getGoldPerBatch());
+            var returned = PlayerShopLayout.fixtureReturn(listing, fixture.block(), listing.getPlacedBy());
+            assertEquals(OTHER_SELLER, returned.getSellerUuid());
+            assertEquals("Aetherhaven_Display_Shelf", returned.getItemId());
+            assertEquals(1, returned.getStock());
+            assertNull(returned.getStackData());
+        }
     }
 
     @Test void olderSaveFilesWithoutHeldReturnsStillLoad() {

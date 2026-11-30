@@ -57,7 +57,7 @@ public final class TenancyDisplays {
         List<Vector3d> places = places(at, yaw, fixture, record.getStock());
         List<double[]> turns = new ArrayList<>(places.size());
         for (int i = 0; i < places.size(); i++) {
-            turns.add(fixture.rotation(i));
+            turns.add(record.getItemId() != null && record.getItemId().startsWith("Potion_") ? null : fixture.rotation(i));
         }
         return new Plan(places, fixture.scale(), false, turns);
     }

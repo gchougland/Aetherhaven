@@ -22,6 +22,8 @@ public final class ShopSpotWorldFile {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
+    java.util.Map<UUID, List<PlayerShopLayout.Fixture>> layouts = new java.util.HashMap<>();
+
     @SerializedName("spots")
     private List<Row> spots = new ArrayList<>();
 
@@ -128,7 +130,9 @@ public final class ShopSpotWorldFile {
 
     @Nonnull
     public static ShopSpotWorldFile fromRegistry(@Nonnull ShopSpotRegistry registry) {
-        return fromRecords(registry.allRecords(), registry.heldReturns());
+        var file = fromRecords(registry.allRecords(), registry.heldReturns());
+        file.layouts.putAll(registry.layouts);
+        return file;
     }
 
     @Nonnull
@@ -143,38 +147,40 @@ public final class ShopSpotWorldFile {
     }
 
     private static void appendRows(@Nonnull List<Row> rows, @Nonnull List<ShopSpotRecord> records) {
-        for (ShopSpotRecord r : records) {
-            Row row = new Row();
-            row.spotId = r.getSpotId().toString();
-            row.worldName = r.getWorldName();
-            row.blockX = r.getBlockX();
-            row.blockY = r.getBlockY();
-            row.blockZ = r.getBlockZ();
-            row.townId = r.getTownId().toString();
-            row.plotId = r.getPlotId().toString();
-            float yaw = r.getDisplayYawRadians();
-            row.displayYawRadians = Float.isNaN(yaw) ? null : yaw;
-            row.playerControlled = r.isPlayerControlled();
-            row.lootTableId = r.getLootTableId();
-            row.itemId = r.getItemId();
-            row.stock = r.getStock();
-            row.stockEpochDay = r.getStockEpochDay();
-            row.jewelryMetaJson = r.getJewelryMetaJson();
-            row.stack = r.getStackData();
-            row.soldOut = r.isSoldOut() ? Boolean.TRUE : null;
-            ShopPriceEntry quote = r.getQuote();
-            row.quoteGold = quote != null ? quote.getGoldPerBatch() : null;
-            row.quoteBatch = quote != null ? quote.getBatchSize() : null;
-            UUID seller = r.getSellerUuid();
-            row.sellerUuid = seller != null ? seller.toString() : null;
-            row.sellerName = r.getSellerName();
-            UUID display = r.getDisplayEntityUuid();
-            row.displayEntityUuid = display != null ? display.toString() : null;
-            UUID placedBy = r.getPlacedBy();
-            row.placedBy = placedBy != null ? placedBy.toString() : null;
-            row.placedItemId = r.getPlacedItemId();
-            rows.add(row);
-        }
+        for (ShopSpotRecord r : records) rows.add(row(r));
+    }
+
+    static Row row(ShopSpotRecord r) {
+        Row row = new Row();
+        row.spotId = r.getSpotId().toString();
+        row.worldName = r.getWorldName();
+        row.blockX = r.getBlockX();
+        row.blockY = r.getBlockY();
+        row.blockZ = r.getBlockZ();
+        row.townId = r.getTownId().toString();
+        row.plotId = r.getPlotId().toString();
+        float yaw = r.getDisplayYawRadians();
+        row.displayYawRadians = Float.isNaN(yaw) ? null : yaw;
+        row.playerControlled = r.isPlayerControlled();
+        row.lootTableId = r.getLootTableId();
+        row.itemId = r.getItemId();
+        row.stock = r.getStock();
+        row.stockEpochDay = r.getStockEpochDay();
+        row.jewelryMetaJson = r.getJewelryMetaJson();
+        row.stack = r.getStackData();
+        row.soldOut = r.isSoldOut() ? Boolean.TRUE : null;
+        ShopPriceEntry quote = r.getQuote();
+        row.quoteGold = quote != null ? quote.getGoldPerBatch() : null;
+        row.quoteBatch = quote != null ? quote.getBatchSize() : null;
+        UUID seller = r.getSellerUuid();
+        row.sellerUuid = seller != null ? seller.toString() : null;
+        row.sellerName = r.getSellerName();
+        UUID display = r.getDisplayEntityUuid();
+        row.displayEntityUuid = display != null ? display.toString() : null;
+        UUID placedBy = r.getPlacedBy();
+        row.placedBy = placedBy != null ? placedBy.toString() : null;
+        row.placedItemId = r.getPlacedItemId();
+        return row;
     }
 
     @Nonnull
@@ -200,7 +206,7 @@ public final class ShopSpotWorldFile {
     }
 
     @Nullable
-    private static ShopSpotRecord rowToRecord(@Nonnull Row row) {
+    static ShopSpotRecord rowToRecord(@Nonnull Row row) {
         if (row.spotId == null || row.spotId.isBlank()) {
             return null;
         }

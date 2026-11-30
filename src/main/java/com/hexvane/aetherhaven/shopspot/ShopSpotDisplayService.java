@@ -19,6 +19,7 @@ import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.HeadRotation;
 import com.hypixel.hytale.server.core.modules.entity.component.Intangible;
+import com.hypixel.hytale.server.core.modules.entity.component.EntityScaleComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.modules.entity.component.PersistentModel;
 import com.hypixel.hytale.server.core.modules.entity.component.PropComponent;
@@ -139,7 +140,7 @@ public final class ShopSpotDisplayService {
             pos = new Vector3d(plan.places().get(0));
         }
         String signature = (card ? "card" : ShopSpotJewelrySupport.listingDisplaySignature(itemId, record))
-            + (plan != null ? "#" + plan.places().size() : "");
+            + (plan != null ? "#fixture:" + plan.places().size() + ":" + plan.scale() + ":" + java.util.Arrays.toString(plan.rotation(0)) : "");
         UUID existing = record.getDisplayEntityUuid();
         double[] turn = plan != null && !card ? plan.rotation(0) : null;
         if (existing != null) {
@@ -151,7 +152,7 @@ public final class ShopSpotDisplayService {
         }
         removeDisplayNow(world, store, plugin, registry, record, batch);
         float scale = plan != null ? DISPLAY_SCALE * plan.scale() : DISPLAY_SCALE;
-        Ref<EntityStore> spawned = spawnDisplay(writer, world, record, itemId, pos, scale, card, turn);
+        Ref<EntityStore> spawned = spawnDisplay(writer, world, record, itemId, pos, scale, plan != null, card, turn);
         if (spawned != null && spawned.isValid()) {
             record.setListingDisplaySignature(signature);
             UUIDComponent uc = store.getComponent(spawned, UUIDComponent.getComponentType());
@@ -161,7 +162,7 @@ public final class ShopSpotDisplayService {
         }
         if (plan != null) {
             for (int i = 1; i < plan.places().size(); i++) {
-                Ref<EntityStore> copy = spawnDisplay(writer, world, record, itemId, new Vector3d(plan.places().get(i)), scale, card, card ? null : plan.rotation(i));
+                Ref<EntityStore> copy = spawnDisplay(writer, world, record, itemId, new Vector3d(plan.places().get(i)), scale, true, card, card ? null : plan.rotation(i));
                 UUIDComponent cu = copy != null && copy.isValid() ? store.getComponent(copy, UUIDComponent.getComponentType()) : null;
                 if (cu != null) {
                     record.copyDisplayUuids().add(cu.getUuid());
@@ -418,6 +419,7 @@ public final class ShopSpotDisplayService {
         @Nonnull String itemId,
         @Nonnull Vector3d pos,
         float scale,
+        boolean fixture,
         boolean card,
         @Nullable double[] turn
     ) {
@@ -448,6 +450,9 @@ public final class ShopSpotDisplayService {
                     new PersistentModel(new Model.ModelReference(modelId, scale, null, true))
                 );
             }
+        }
+        if (fixture && model == null && !card) {
+            holder.addComponent(EntityScaleComponent.getComponentType(), new EntityScaleComponent(scale));
         }
         return writer.addEntity(holder);
     }

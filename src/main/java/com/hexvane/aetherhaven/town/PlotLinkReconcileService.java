@@ -181,7 +181,8 @@ public final class PlotLinkReconcileService {
         }
         boolean registryRefresh =
             journalRepair || blockResult.getRelinked() > 0 || report.placedBlocks > 0;
-        if (entityStore != null && registryRefresh) {
+        if (entityStore != null && (registryRefresh ||
+            AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin).hasLayoutToRecover(plot.getPlotId()))) {
             refreshPlotRegistries(plugin, world, entityStore, town, plot, def, anchor, yaw);
         }
         if (journalRepair && (report.relinked > 0 || report.placedBlocks > 0)) {

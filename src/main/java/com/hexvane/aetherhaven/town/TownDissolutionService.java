@@ -1,6 +1,7 @@
 package com.hexvane.aetherhaven.town;
 
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
+import com.hexvane.aetherhaven.shopspot.PlayerShopLayout;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.construction.ConstructionDefinition;
 import com.hexvane.aetherhaven.construction.assembly.AssemblyWorldRegistry;
@@ -26,6 +27,7 @@ import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import org.joml.Vector3i;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -183,6 +185,8 @@ public final class TownDissolutionService {
             if (rebuildInPlace) {
                 ShopSpotPlotRelocation.beginInPlaceRebuild(world, plugin, entityStore, shopRegistry, p.getPlotId());
             } else {
+                PlayerShopLayout.pack(world, plugin, entityStore, shopRegistry, town, p,
+                    new Vector3i(p.getSignX(), p.getSignY(), p.getSignZ()), PlayerShopLayout.Operation.DEMOLISH);
                 ShopSpotPlotRelocation.clearPlotSpots(world, plugin, entityStore, shopRegistry, p.getPlotId());
             }
             TouristPortalRegistry touristRegistry =

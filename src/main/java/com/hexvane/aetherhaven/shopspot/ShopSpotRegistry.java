@@ -11,6 +11,17 @@ import javax.annotation.Nullable;
 import org.joml.Vector3i;
 
 public final class ShopSpotRegistry {
+    final Map<UUID, List<PlayerShopLayout.Fixture>> layouts = new HashMap<>();
+    final java.util.Set<UUID> pastingLayouts = new java.util.HashSet<>();
+
+    public void finishLayoutPaste(UUID plotId) {
+        pastingLayouts.remove(plotId);
+    }
+
+    public boolean hasLayoutToRecover(UUID plotId) {
+        return layouts.containsKey(plotId) && !pastingLayouts.contains(plotId);
+    }
+
     private final World world;
     private final Map<UUID, ShopSpotRecord> byId = new HashMap<>();
     private final Map<Long, UUID> byBlockKey = new HashMap<>();
@@ -35,6 +46,8 @@ public final class ShopSpotRegistry {
     }
 
     public void replaceAll(@Nonnull List<ShopSpotRecord> records, @Nonnull List<ShopSpotRecord> held) {
+        layouts.clear();
+        pastingLayouts.clear();
         byId.clear();
         byBlockKey.clear();
         heldReturns.clear();

@@ -137,7 +137,7 @@ public final class PlotImportantBlockRestorer {
         for (BuildingPoisDefinition.PoiRow row : def.getPois()) {
             if (row.getBlockTypeId() != null && !row.getBlockTypeId().isBlank()) {
                 String id = row.getBlockTypeId().trim();
-                if (!isPlotCreatorEditorMarkerBlock(id)) {
+                if (!isPlotCreatorEditorMarkerBlock(id) && !com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog.isDisplay(id)) {
                     ids.add(id);
                 }
             }

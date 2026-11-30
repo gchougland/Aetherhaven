@@ -70,6 +70,11 @@
           "Id": "Aetherhaven_TownPlanning_Misc",
           "Icon": "Icons/CraftingCategories/Aetherhaven/Misc.png",
           "Name": "aetherhaven_items.benchCategories.aetherhaven.town_planning_misc"
+        },
+        {
+          "Id": "Aetherhaven_TownPlanning_ShopDisplays",
+          "Icon": "Icons/ItemsGenerated/Aetherhaven_Town_Planning_Desk.png",
+          "Name": "aetherhaven_items.benchCategories.aetherhaven.shop_displays"
         }
       ],
       "LocalOpenSoundEventId": "SFX_Workbench_Open",

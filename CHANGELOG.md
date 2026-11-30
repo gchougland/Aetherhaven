@@ -12,7 +12,7 @@
 - **Strongboxes and lockpicking** Find locked strongboxes left by raid leaders, washed up after rain, hidden at rescue camps and in ruin chests, then pick them pin by pin where they stand. Craft lockpicks at the Town Planning Desk.
 - **Town Notice Board** See the day, festivals, birthdays and town news at a glance, and help three villagers with small requests each morning.
 - **Town projects** Work together on eight town projects, each giving your town a lasting perk such as more food or a bigger morning tithe.
-- **Building rentals** Craft a Rent Sign to let any completed building to another player, who can use its doors and workstations while your town keeps its storage private. In a Player Shop, the Stock Chest fills compatible displays for customers.
+- **Building rentals** Craft a Rent Sign to let any completed building to another player, who can use its doors and workstations while your town keeps its storage private. The indoor Player Shop starts with seven displays that its Stock Chest can fill.
 - **Landmarks and outposts** Old outpost ruins in the wild now show on your map as you find them. Clear out their guardians, then raise a Town Standard there to claim the ruin and the land around it as an outpost of your town.
 - **Stables** Recruit Wren Hartwell the Stablemaster, build her Stables and buy a town horse to ride.
 - **Charter Ring** Craft a ring that carries you home to your town charter.
@@ -25,6 +25,8 @@
 - **Villagers who teach** Ask a villager about their work and your Town Journal opens at the guide page that explains it.
 
 ### Changed
+
+- **Player Shop** Moving your shop keeps its display layout and listings, and rebuilding or demolishing it returns displays and unsold goods to their owners.
 
 - **Festival chatter** The villagers who joined in 4.0 now have their own lines at every festival. Those with a trade give their own Wintertide gifts too.
 - **Geodes** Opening a geode now shows the stone split open with your find inside.
