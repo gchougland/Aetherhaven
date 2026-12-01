@@ -797,6 +797,7 @@ public final class UiSelectorAudit {
     public static Library library(Path project) throws IOException {
         var library = new Library();
         library.addFolder(project.resolve("src/main/resources/Common/UI/Custom"));
+        library.addFolder(project.resolve("test-packs/DiamondUI/Common/UI/Custom"));
         var packs = project.resolve("subplugin-assets");
         if (Files.isDirectory(packs)) {
             try (var list = Files.list(packs)) {

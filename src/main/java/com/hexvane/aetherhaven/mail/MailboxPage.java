@@ -109,7 +109,7 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
         lastStore = store;
         boolean firstAppend = !appended;
         if (!appended) {
-            b.append(post.document(DOC));
+            b.append(post.document(DOC, "Aetherhaven/MailboxPage_Diamond.ui"));
             appended = true;
             e.addEventBinding(CustomUIEventBindingType.Activating, "#TakeAll", EventData.of("Action", "TakeAll"), false);
             e.addEventBinding(CustomUIEventBindingType.Activating, "#Delete", EventData.of("Action", "Delete"), false);
@@ -173,12 +173,12 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
             }
         }
         // Player letters first, then the villagers' (rows after them).
-        post.appendRows(b, e, playerLetters, post.document(ROW));
+        post.appendRows(b, e, playerLetters, post.document(ROW, "Aetherhaven/MailboxRow_Diamond.ui"));
         int offset = playerLetters.size();
         for (int i = 0; i < letters.size(); i++) {
             TownMail.Entry entry = letters.get(i);
             MailLetter letter = MailCatalog.get().byId(entry.letterId());
-            b.append("#Letters", post.document(ROW));
+            b.append("#Letters", post.document(ROW, "Aetherhaven/MailboxRow_Diamond.ui"));
             String row = "#Letters[" + (offset + i) + "]";
             VillagerDefinition sender = sender(letter);
             if (sender != null) {
@@ -201,7 +201,7 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
                 CustomUIEventBindingType.Activating, row + " #Cell", EventData.of("Action", "Select").append("Key", String.valueOf(entry.number())), false
             );
         }
-        if (post.fillPaper(b, store, ref, post.document(TILE))) {
+        if (post.fillPaper(b, store, ref, post.document(TILE, "Aetherhaven/MailboxTile_Diamond.ui"))) {
             return;
         }
         if (chosen == null) {
@@ -240,7 +240,7 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
         List<String[]> tiles = attachments(letter);
         b.set("#EnclosedTitle.TextSpans", Message.translation(LANG + (tiles.isEmpty() ? "page.nothingEnclosed" : "page.enclosed")));
         for (int i = 0; i < tiles.size(); i++) {
-            b.append("#Tiles", post.document(TILE));
+            b.append("#Tiles", post.document(TILE, "Aetherhaven/MailboxTile_Diamond.ui"));
             String tile = "#Tiles[" + i + "]";
             b.set(tile + " #TileIcon.ItemId", tiles.get(i)[0]);
             b.set(tile + " #TileCount.Text", tiles.get(i)[1]);

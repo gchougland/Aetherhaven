@@ -42,6 +42,7 @@ import javax.annotation.Nullable;
 final class PlayerPostView {
     private final boolean diamond;
 
+    private static final String WRITE_FORM = "#WriteSlot[0] ";
     static final String WRITE_DOC = "Aetherhaven/MailboxWrite.ui";
     static final String PICK_DOC = "Aetherhaven/MailboxStackPicker.ui";
     static final String BLOCKED_ROW_DOC = "Aetherhaven/MailboxBlockedRow.ui";
@@ -85,8 +86,8 @@ final class PlayerPostView {
         this.refresh = refresh;
     }
 
-    String document(String classic) {
-        return diamond ? classic.substring(0, classic.length() - 3) + "_Diamond.ui" : classic;
+    String document(String classic, String diamondDocument) {
+        return diamond ? diamondDocument : classic;
     }
 
     static boolean on() {
@@ -305,22 +306,22 @@ final class PlayerPostView {
 
     void fillWrite(@Nonnull UICommandBuilder b, @Nonnull UIEventBuilder e, @Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref) {
         if (!writeAppended) {
-            b.append("#WriteSlot", document(WRITE_DOC));
+            b.append("#WriteSlot", document(WRITE_DOC, "Aetherhaven/MailboxWrite_Diamond.ui"));
             writeAppended = true;
             bindWrite(e);
-            b.set("#WTitle.TextSpans", Message.translation(LANG + "write.title"));
-            b.set("#WToLabel.TextSpans", Message.translation(LANG + "write.to"));
-            b.set("#WSubjectLabel.TextSpans", Message.translation(LANG + "write.subject"));
-            b.set("#WBodyLabel.TextSpans", Message.translation(LANG + "write.message"));
-            b.set("#WEncLabel.TextSpans", Message.translation(LANG + "write.enclosed"));
-            b.set("#WSendText.TextSpans", Message.translation(LANG + "write.send"));
+            b.set(WRITE_FORM + "#WTitle.TextSpans", Message.translation(LANG + "write.title"));
+            b.set(WRITE_FORM + "#WToLabel.TextSpans", Message.translation(LANG + "write.to"));
+            b.set(WRITE_FORM + "#WSubjectLabel.TextSpans", Message.translation(LANG + "write.subject"));
+            b.set(WRITE_FORM + "#WBodyLabel.TextSpans", Message.translation(LANG + "write.message"));
+            b.set(WRITE_FORM + "#WEncLabel.TextSpans", Message.translation(LANG + "write.enclosed"));
+            b.set(WRITE_FORM + "#WSendText.TextSpans", Message.translation(LANG + "write.send"));
             pushFields = true;
         }
         b.set("#Paper.Visible", false);
         if (pushFields) {
-            b.set("#WTo.Value", to);
-            b.set("#WSubject.Value", subject);
-            b.set("#WBody.Value", body);
+            b.set(WRITE_FORM + "#WTo.Value", to);
+            b.set(WRITE_FORM + "#WSubject.Value", subject);
+            b.set(WRITE_FORM + "#WBody.Value", body);
             pushFields = false;
         }
         fillRecipient(b);
@@ -328,7 +329,7 @@ final class PlayerPostView {
         dropStale(bag);
         int max = maxStacks();
         for (int i = 0; i < SLOTS; i++) {
-            String p = "#WEnc" + i;
+            String p = WRITE_FORM + "#WEnc" + i;
             Enclosure enc = i < enclosures.size() ? enclosures.get(i) : null;
             b.set(p + ".Visible", i < max);
             b.set(p + "Icon.Visible", enc != null);
@@ -343,13 +344,13 @@ final class PlayerPostView {
         long carried = bag == null ? 0 : InventoryMaterials.count(bag, GoldCoinPayment.coinItemId());
         gold = (int) Math.min(gold, carried - carried % PostRules.GOLD_STEP);
         gold = Math.max(0, gold);
-        b.set("#WGoldAmount.Text", String.valueOf(gold));
-        b.set("#WGoldLess.Disabled", gold <= 0);
-        b.set("#WGoldMore.Disabled", PostRules.stepGold(gold, 1, carried) == gold);
-        b.set("#WGoldCarry.TextSpans", Message.translation(LANG + "write.goldCarry").param("gold", String.valueOf(gold))
+        b.set(WRITE_FORM + "#WGoldAmount.Text", String.valueOf(gold));
+        b.set(WRITE_FORM + "#WGoldLess.Disabled", gold <= 0);
+        b.set(WRITE_FORM + "#WGoldMore.Disabled", PostRules.stepGold(gold, 1, carried) == gold);
+        b.set(WRITE_FORM + "#WGoldCarry.TextSpans", Message.translation(LANG + "write.goldCarry").param("gold", String.valueOf(gold))
             .param("carried", String.valueOf(carried)));
-        b.set("#WNotice.TextSpans", notice == null ? Message.raw("") : notice);
-        b.set("#WSend.Disabled", busy);
+        b.set(WRITE_FORM + "#WNotice.TextSpans", notice == null ? Message.raw("") : notice);
+        b.set(WRITE_FORM + "#WSend.Disabled", busy);
         fillBag(b, e, bag);
         fillBlocked(b, e, PostDesk.blockedBy(ref, store));
     }
@@ -364,7 +365,7 @@ final class PlayerPostView {
         b.clear("#BlockedList");
         for (int i = 0; i < blocked.size(); i++) {
             UUID who = blocked.get(i);
-            b.append("#BlockedList", document(BLOCKED_ROW_DOC));
+            b.append("#BlockedList", document(BLOCKED_ROW_DOC, "Aetherhaven/MailboxBlockedRow_Diamond.ui"));
             String p = "#BlockedList[" + i + "]";
             b.set(p + " #BlockedFace.AssetPath", EMBLEM);
             b.set(p + " #BlockedName.Text", nameOr(dir == null ? null : dir.nameOf(who)));
@@ -374,22 +375,22 @@ final class PlayerPostView {
     }
 
     private void bindWrite(@Nonnull UIEventBuilder e) {
-        e.addEventBinding(CustomUIEventBindingType.ValueChanged, "#WTo", fields("WTyped"), false);
-        e.addEventBinding(CustomUIEventBindingType.Activating, "#WSend", fields("WSend"), false);
-        e.addEventBinding(CustomUIEventBindingType.Activating, "#WGoldLess", fields("WGold").append("Key", "-1"), false);
-        e.addEventBinding(CustomUIEventBindingType.Activating, "#WGoldMore", fields("WGold").append("Key", "1"), false);
+        e.addEventBinding(CustomUIEventBindingType.ValueChanged, WRITE_FORM + "#WTo", fields("WTyped"), false);
+        e.addEventBinding(CustomUIEventBindingType.Activating, WRITE_FORM + "#WSend", fields("WSend"), false);
+        e.addEventBinding(CustomUIEventBindingType.Activating, WRITE_FORM + "#WGoldLess", fields("WGold").append("Key", "-1"), false);
+        e.addEventBinding(CustomUIEventBindingType.Activating, WRITE_FORM + "#WGoldMore", fields("WGold").append("Key", "1"), false);
         for (int i = 0; i < SLOTS; i++) {
-            e.addEventBinding(CustomUIEventBindingType.Activating, "#WEnc" + i + "Less", fields("WLess").append("Key", String.valueOf(i)), false);
-            e.addEventBinding(CustomUIEventBindingType.Activating, "#WEnc" + i + "More", fields("WMore").append("Key", String.valueOf(i)), false);
-            e.addEventBinding(CustomUIEventBindingType.Activating, "#WEnc" + i + "Drop", fields("WDrop").append("Key", String.valueOf(i)), false);
-            e.addEventBinding(CustomUIEventBindingType.Activating, "#WSug" + i, fields("WSuggest").append("Key", String.valueOf(i)), false);
+            e.addEventBinding(CustomUIEventBindingType.Activating, WRITE_FORM + "#WEnc" + i + "Less", fields("WLess").append("Key", String.valueOf(i)), false);
+            e.addEventBinding(CustomUIEventBindingType.Activating, WRITE_FORM + "#WEnc" + i + "More", fields("WMore").append("Key", String.valueOf(i)), false);
+            e.addEventBinding(CustomUIEventBindingType.Activating, WRITE_FORM + "#WEnc" + i + "Drop", fields("WDrop").append("Key", String.valueOf(i)), false);
+            e.addEventBinding(CustomUIEventBindingType.Activating, WRITE_FORM + "#WSug" + i, fields("WSuggest").append("Key", String.valueOf(i)), false);
         }
     }
 
     /** Event data that also carries what is typed, so nothing typed is lost when the page updates. */
     @Nonnull
     private static EventData fields(@Nonnull String action) {
-        return EventData.of("Action", action).append("@To", "#WTo.Value").append("@Subject", "#WSubject.Value").append("@Body", "#WBody.Value");
+        return EventData.of("Action", action).append("@To", WRITE_FORM + "#WTo.Value").append("@Subject", WRITE_FORM + "#WSubject.Value").append("@Body", WRITE_FORM + "#WBody.Value");
     }
 
     private void fillRecipient(@Nonnull UICommandBuilder b) {
@@ -411,15 +412,15 @@ final class PlayerPostView {
             status = days <= 0 ? Message.translation(LANG + "write.toSeenToday").param("name", found.best().name())
                 : Message.translation(LANG + "write.toSeenDays").param("name", found.best().name()).param("days", String.valueOf(days));
         }
-        b.set("#WToStatus.TextSpans", status);
-        b.set("#WToFace.AssetPath", found == null ? "UI/Custom/Pages/Memories/MissingIcon.png" : EMBLEM);
+        b.set(WRITE_FORM + "#WToStatus.TextSpans", status);
+        b.set(WRITE_FORM + "#WToFace.AssetPath", found == null ? "UI/Custom/Pages/Memories/MissingIcon.png" : EMBLEM);
         List<PlayerDirectory.Entry> suggestions = dir == null ? List.of() : new ArrayList<>(dir.suggest(typed, SLOTS + 1));
         suggestions.removeIf(s -> s.uuid().equals(me) || s.lowerName().equals(PlayerDirectory.lower(typed)));
-        b.set("#WSuggest.Visible", !suggestions.isEmpty());
+        b.set(WRITE_FORM + "#WSuggest.Visible", !suggestions.isEmpty());
         for (int i = 0; i < SLOTS; i++) {
             boolean has = i < suggestions.size();
-            b.set("#WSug" + i + ".Visible", has);
-            b.set("#WSug" + i + "Text.Text", has ? suggestions.get(i).name() : "");
+            b.set(WRITE_FORM + "#WSug" + i + ".Visible", has);
+            b.set(WRITE_FORM + "#WSug" + i + "Text.Text", has ? suggestions.get(i).name() : "");
         }
     }
 
@@ -437,7 +438,7 @@ final class PlayerPostView {
                 continue;
             }
             Enclosure enc = enclosureAt(i);
-            b.append("#Bag", document(PICK_DOC));
+            b.append("#Bag", document(PICK_DOC, "Aetherhaven/MailboxStackPicker_Diamond.ui"));
             String p = "#Bag[" + row + "]";
             b.set(p + " #PickIcon.ItemId", s.getItemId());
             Item item = Item.getAssetMap().getAsset(s.getItemId());
