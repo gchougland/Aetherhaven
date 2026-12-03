@@ -1,0 +1,22 @@
+{
+  "id": "cc_craftroom_metal",
+  "room": "craftroom",
+  "order": 0,
+  "nameLangKey": "aetherhaven_community.bundle.craftroom.metal.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.craftroom.metal.description",
+  "perkLangKey": "aetherhaven_community.bundle.craftroom.metal.reward",
+  "iconItemId": "Ingredient_Bar_Iron",
+  "minimumTownLevel": 4,
+  "requirements": [
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 60
+    },
+    {
+      "itemId": "Ingredient_Bar_Copper",
+      "count": 60
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 25
+}

@@ -306,6 +306,12 @@ public final class TownWarehouse {
         changed(); return true;
     }
     public void markProductionWithdrawal() { revision++; }
+    /** Items handed back to the town when a retired feature returns what players gave it. All or nothing. */
+    public boolean acceptRefund(ItemStack stack) {
+        if(ItemStack.isEmpty(stack))return false;
+        if(!storeAll(List.of(stack)))return false;
+        changed();return true;
+    }
     /** Patrol guards deliver only after physically reaching a town storage desk. */
     public boolean acceptGuardSpoils(ItemStack stack) {
         if(ItemStack.isEmpty(stack))return false;

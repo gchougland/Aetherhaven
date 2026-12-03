@@ -1,0 +1,26 @@
+{
+  "id": "cc_great_hall_cloth",
+  "room": "great_hall",
+  "order": 20,
+  "nameLangKey": "aetherhaven_community.bundle.great_hall.cloth.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.great_hall.cloth.description",
+  "perkLangKey": "aetherhaven_community.bundle.great_hall.cloth.reward",
+  "iconItemId": "Ingredient_Bolt_Wool",
+  "minimumTownLevel": 2,
+  "requirements": [
+    {
+      "itemId": "Ingredient_Bolt_Wool",
+      "count": 30
+    },
+    {
+      "itemId": "Ingredient_Bolt_Linen",
+      "count": 30
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 20
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 15
+}

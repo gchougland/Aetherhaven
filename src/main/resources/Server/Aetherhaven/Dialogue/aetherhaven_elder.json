@@ -331,6 +331,98 @@
           "speechClip": "Agree"
         },
         {
+          "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.root.cc_offer",
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "aetherhaven_has_town"
+              },
+              {
+                "type": "town_quest_completed",
+                "questId": "q_build_town_hall"
+              },
+              {
+                "type": "town_level_at_least",
+                "level": 2
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "or",
+                  "conditions": [
+                    {
+                      "type": "town_quest_active",
+                      "questId": "q_community_center"
+                    },
+                    {
+                      "type": "town_quest_completed",
+                      "questId": "q_community_center"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "npc_binding_is_visitor"
+                }
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "next": "community_offer"
+        },
+        {
+          "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.root.cc_remind",
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "town_quest_active",
+                "questId": "q_community_center"
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "town_has_complete_plot",
+                  "constructionId": "plot_civic_center"
+                }
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "next": "community_remind"
+        },
+        {
+          "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.root.cc_done",
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "aetherhaven_has_town"
+              },
+              {
+                "type": "town_quest_active",
+                "questId": "q_community_center"
+              },
+              {
+                "type": "town_has_complete_plot",
+                "constructionId": "plot_civic_center"
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "complete_quest",
+              "id": "q_community_center"
+            }
+          ],
+          "next": "community_done",
+          "speechClip": "Agree"
+        },
+        {
           "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.root.c11",
           "condition": {
             "type": "and",
@@ -1088,6 +1180,58 @@
         {
           "text": "aetherhaven_ui_town.aetherhaven.reputation.reward.continue",
           "next": "main_hub"
+        }
+      ]
+    },
+    "community_offer": {
+      "speaker": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_offer.speaker",
+      "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_offer.body",
+      "choices": [
+        {
+          "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_offer.c0",
+          "actions": [
+            {
+              "type": "start_quest",
+              "id": "q_community_center"
+            }
+          ],
+          "next": "community_accepted",
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_offer.c1",
+          "next": null
+        }
+      ],
+      "speechClip": "Question"
+    },
+    "community_accepted": {
+      "speaker": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_accepted.speaker",
+      "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_accepted.body",
+      "choices": [
+        {
+          "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_accepted.c0",
+          "next": null
+        }
+      ]
+    },
+    "community_remind": {
+      "speaker": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_remind.speaker",
+      "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_remind.body",
+      "choices": [
+        {
+          "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_remind.c0",
+          "next": null
+        }
+      ]
+    },
+    "community_done": {
+      "speaker": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_done.speaker",
+      "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_done.body",
+      "choices": [
+        {
+          "text": "aetherhaven_dialogue_elder.aetherhaven.dialogue.aetherhaven_elder.community_done.c0",
+          "next": null
         }
       ]
     }

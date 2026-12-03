@@ -1,0 +1,26 @@
+{
+  "id": "cc_basement_crystals",
+  "room": "basement",
+  "order": 10,
+  "nameLangKey": "aetherhaven_community.bundle.basement.crystals.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.basement.crystals.description",
+  "perkLangKey": "aetherhaven_community.bundle.basement.crystals.reward",
+  "iconItemId": "Ingredient_Crystal_Purple",
+  "minimumTownLevel": 5,
+  "requirements": [
+    {
+      "itemId": "Ingredient_Crystal_Purple",
+      "count": 30
+    },
+    {
+      "itemId": "Ingredient_Crystal_Yellow",
+      "count": 30
+    },
+    {
+      "itemId": "Ingredient_Charcoal",
+      "count": 60
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 30
+}

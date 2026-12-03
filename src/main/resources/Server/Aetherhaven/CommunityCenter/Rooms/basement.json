@@ -1,0 +1,16 @@
+{
+  "id": "basement",
+  "order": 60,
+  "nameLangKey": "aetherhaven_community.room.basement.name",
+  "descriptionLangKey": "aetherhaven_community.room.basement.description",
+  "perkLangKey": "aetherhaven_community.room.basement.perk",
+  "iconItemId": "Ingredient_Crystal_Purple",
+  "minimumTownLevel": 5,
+  "bundles": [
+    "cc_basement_vault",
+    "cc_basement_crystals",
+    "cc_basement_coffer"
+  ],
+  "legacyProjects": [],
+  "unlock": "geode_choice"
+}

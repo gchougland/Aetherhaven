@@ -1,0 +1,13 @@
+{
+  "id": "cc_craftroom_coffer",
+  "room": "craftroom",
+  "order": 20,
+  "nameLangKey": "aetherhaven_community.bundle.craftroom.coffer.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.craftroom.coffer.description",
+  "perkLangKey": "aetherhaven_community.bundle.craftroom.coffer.reward",
+  "iconItemId": "Ingredient_Bar_Gold",
+  "minimumTownLevel": 4,
+  "requirements": [],
+  "goldCoins": 400,
+  "giftGoldCoins": 30
+}

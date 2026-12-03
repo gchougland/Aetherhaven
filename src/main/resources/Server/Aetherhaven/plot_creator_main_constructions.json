@@ -115,6 +115,10 @@
     {
       "id": "plot_museum",
       "labelLang": "aetherhaven_curator.building.name"
+    },
+    {
+      "id": "plot_civic_center",
+      "labelLang": "aetherhaven_community.building.name"
     }
   ]
 }

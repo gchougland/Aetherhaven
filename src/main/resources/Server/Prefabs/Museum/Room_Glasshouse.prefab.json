@@ -4821,7 +4821,7 @@
       "x": 1,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -4833,19 +4833,19 @@
       "x": 3,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -4857,19 +4857,19 @@
       "x": 7,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -4881,19 +4881,19 @@
       "x": 11,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 1,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -4911,7 +4911,7 @@
       "x": 1,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -4923,19 +4923,19 @@
       "x": 3,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -4947,19 +4947,19 @@
       "x": 7,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -4971,19 +4971,19 @@
       "x": 11,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 2,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5001,7 +5001,7 @@
       "x": 1,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -5013,19 +5013,19 @@
       "x": 3,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -5037,19 +5037,19 @@
       "x": 7,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -5061,19 +5061,19 @@
       "x": 11,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 3,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5091,7 +5091,7 @@
       "x": 1,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -5103,19 +5103,19 @@
       "x": 3,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -5127,19 +5127,19 @@
       "x": 7,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -5151,19 +5151,19 @@
       "x": 11,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 4,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5181,7 +5181,7 @@
       "x": 1,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -5193,19 +5193,19 @@
       "x": 3,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -5217,19 +5217,19 @@
       "x": 7,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -5241,19 +5241,19 @@
       "x": 11,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 5,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5271,7 +5271,7 @@
       "x": 1,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -5283,19 +5283,19 @@
       "x": 3,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -5307,19 +5307,19 @@
       "x": 7,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -5331,19 +5331,19 @@
       "x": 11,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 6,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5361,7 +5361,7 @@
       "x": 1,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -5373,19 +5373,19 @@
       "x": 3,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -5397,19 +5397,19 @@
       "x": 7,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -5421,19 +5421,19 @@
       "x": 11,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 7,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5451,7 +5451,7 @@
       "x": 1,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -5463,19 +5463,19 @@
       "x": 3,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -5487,19 +5487,19 @@
       "x": 7,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -5511,19 +5511,19 @@
       "x": 11,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 8,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5541,7 +5541,7 @@
       "x": 1,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -5553,19 +5553,19 @@
       "x": 3,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -5577,19 +5577,19 @@
       "x": 7,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -5601,19 +5601,19 @@
       "x": 11,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 9,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5631,7 +5631,7 @@
       "x": 1,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -5643,19 +5643,19 @@
       "x": 3,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -5667,19 +5667,19 @@
       "x": 7,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -5691,19 +5691,19 @@
       "x": 11,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 10,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5721,7 +5721,7 @@
       "x": 1,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 2,
@@ -5733,19 +5733,19 @@
       "x": 3,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 4,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 5,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 6,
@@ -5757,19 +5757,19 @@
       "x": 7,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 8,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 9,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 10,
@@ -5781,19 +5781,19 @@
       "x": 11,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 12,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 13,
       "y": 7,
       "z": 11,
-      "name": "Glass_Test_White"
+      "name": "Barrier"
     },
     {
       "x": 14,
@@ -5890,6 +5890,5398 @@
       "y": 7,
       "z": 12,
       "name": "Rock_Slate_Brick_Smooth"
+    }
+  ],
+  "entities": [
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "4BXioCnSVkS298ol8TQj5g==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "CtQ2bXVOWRGsXduXGM3Mww==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "hK6NEfRJXwy2TQPNAeCD2g==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "mfA/7QikVumoXiO+1u75rA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "PSHj8fgtVl6HQpkFu5d+zA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "sdacxspTW06rct/t0dAUqA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "IhpQANvzV1e6g9jKzdenvA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "UP+tuHarU9yySEseW/GkcA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "RCgmi1L/VuqXJcHFm7wP8w==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 1.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "1yYth6ldXzy7OJ7uzWXGVQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "FOJqtCwoUqSTk9soXDyLZg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "uAF2hkydVbanFphUKwUVbQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "ETo696VGUUCzS8wxE4PWEw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "t22yzESjWxKJ7gq7uTsTDw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "3A1Es2i8UzeL4dpGA3FHJA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "Wp+ka5uUXDyOzQE0FyP9Bw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "J2KEMkEZXvWh8PCV2nzVdg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "I+lUPAobXcaymYgazlx5NQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "A+aOF43HVdqv3B/D9OgFUA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 2.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "5Mv4SOMXWi+KAM/r6HTISA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "LqnFezNcULu0ZnmJeFbHEw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "bsA8XneVXbmuU89iRrqSPA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "TLjItdu/VzCbIIAj7IK4Xg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "BnrYoHNsW9Wd+Q2rRNnz4A==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "pRDCbnvMW/uAttml4FA/3Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "6AjSqhbQWiym5cl6Fj8GCA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "yNXyd4MFVbCJYdfCCI76aA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "caTbNGsbV9KzhTnnrGsikw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "FiWzTmwaXOq9pw5+TSPDyw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 3.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "oj+9xyf6WWGpIVBJrhuPxQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "N1ZpqUbgV72y7wJQNXO7Gg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "u7Ye4+UxUNCrh4ow83+jLA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "LfNOS8IUVJ6KgSHLyCdgDg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "BhgHDGb1XuSm61KGqUP5xg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "zNIIyopfW7uwx8Glmorxrg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "U0BCkJpSUTiWPCBrCvHXVQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "YTOo4TqtX5WCNk5KsIG/yQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "zUJ8TTLDVDKk8NvASOcL5Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "4+g3fHQWU52JuVgzIxX0jA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 4.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "6joNz82fVIi9ATJX0ylk2w==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "IBMFtBFfVVGxVjKuIX92/A==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "FI7fbNa7VrWdAal5EHsl6w==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "lWXOicFuWQCkcfQYGF9yOA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "xHyvseabWvyBZWmQLujh0g==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "NFXsfgLgUeeZQcOtz1LCTA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "bxYak6I5XvKhIfSsqypYDA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "7HKxOwCOUgekFGo+KwrD7w==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "f4YEjfukWNasb7y9JGFENQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "/6auzqGSXf+8lF2ykmyMTg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 5.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "9wRNtSl1XXeGf7GpV9ZQ4A==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "Mtzm/wtPWOemPmzvbuKO/w==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "njYfDhYbVLyuKtkM/9I1lg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "LmO2pEeHWCqXTBSOkYkjEw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "vO3QfPSgUYGZmPrZ/Y2H2Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "IpCIlU4RVQ++Cajf16FXPA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "v5KdO39bV6izRZwP5QBA0g==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "X7ldsLxVWaGjxVO+bTrvxg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "7031yXVCW1eXpF4TE9v6Cg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "RbD3LgWbVM6/XuHjN8eTHg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 6.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "8WkiXcjPXBuZi1pWEkZ+tA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "8SSoTogHUPyjX+1RBCn94w==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "3XhOFHCLV+uIufsv19k6bw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "CmTwDLiLUlaPjQGLRwpa5Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "IWYXLLyaVaayb65Eqlt4Jg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "cl36n/nEXdqsxtY8oquiaQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "ue/10+fTXduwKa4F5ZMgng==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "O/Rme+WbU3GCZlHze9e16Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "EFLBcEd5WuuvrWEy6b5X2Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "vJZvYSwkVkah/0CjMCOzNQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 7.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "0jA9H+awXueqD2AX6omVkQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "W4AovOMqWKet8ZfNvWeiLQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "IqfXL3f9WzCpfvx1ZkVpSA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "xuGHqjw4XhWI6IuRoRZdhg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "JpumGquzUZGONJYTLaIKZA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "ycF5Tx7wUZmkrTO42VG05w==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "C59LUM7fWYSXNoy7tikm2Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "TdW+FkVNWeSul+BsnN6MIg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "Wq/jxk+bXHSmVQAPO8z6cA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "7fYGkqYdVnKfjwA+dQGrPw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 8.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "hHCEyHR7W7OkICVK8hvjGQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "nBtl98BcVvKIeoMej2bybg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "+L7P0r2lXPyFHmXIF37fwQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "v69qbtj1UxGU8Yml51qg0Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "VqfrcxFsUjKtRDEeJhA6cw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "Lqdgu2IyVTauLErDKJ6TJQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "lKNre5jKXYSoD6VWbidYLA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "p44d5gjYV0CPUWjib3Re5Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "T+OrhikIUO+BqHdE/8byQw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "jIs/Ocl7VIaRa5sagVtV8A==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 9.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "QQ8P51z+V1+irPCr6J1mZQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "FpnyV5eDUT+U6ijpMFFjGw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "8w0dHUBRW62nKhjV6Fo6Fw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "+86yqA+OXFauyNzYy7iucA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "VcfoCllIV2qw37qPSc3Cpg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "yRDrqrMIXmG778wT0JCOtA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "XHmTfRkjXa+OfJtf8ZT8LA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "Tbj6mXweWDeM3N9aJP7YuA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "FUQ4sCJNX1CLlG1O2JXiZg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "qB3OfosLXJKfCuXXNNTfRA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 10.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "N9olHt9xVu6mYhVpLjiPcg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 1.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "RLnef4pzWFS+zeEMwAraZw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 3.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "2Xhi44LYVDuuVKpFJP/CTw==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 4.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "/MR598a8WBmgwJzJxeeoPA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 5.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "nPcaV9ybVxamG096p7sOLg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 7.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "GBrMp78FUxup1r10hEc8/Q==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 8.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "CAKN5iHAXkqEPxVR0htkyQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 9.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "QdZPt0o0XZe/Mj4yZteS/A==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 11.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "NjZJsbg7XO+ZwbLQLcyAIg==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 12.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "HT774MyVWqmK4svjefuiLA==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
+    },
+    {
+      "Components": {
+        "AetherhavenBlockEntityScaleMigrated": {},
+        "Transform": {
+          "Position": {
+            "X": 13.5,
+            "Y": 7.5,
+            "Z": 11.5
+          },
+          "Rotation": {
+            "Pitch": 1.5707963267948966,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          }
+        },
+        "Prop": {},
+        "BlockEntity": {
+          "Version": 1,
+          "BlockTypeKey": "Furniture_Temple_Dark_Window"
+        },
+        "UUID": {
+          "UUID": {
+            "$binary": "TFKpdevVX4Wteu8EyuCsOQ==",
+            "$type": "04"
+          }
+        },
+        "EntityScale": {
+          "Scale": 1.0
+        },
+        "Item": {
+          "Item": {
+            "Id": "Furniture_Temple_Dark_Window",
+            "Quantity": 1,
+            "Durability": 0.0,
+            "MaxDurability": 0.0,
+            "Quality": 0,
+            "OverrideDroppedItemAnimation": true
+          },
+          "StackDelay": 1.5,
+          "PickupDelay": 0.5,
+          "PickupThrottle": 0.0,
+          "RemovedByPlayerPickup": false
+        },
+        "PrefabCopyable": {},
+        "Invulnerable": {},
+        "PreventItemMerging": {},
+        "PreventPickup": {}
+      }
     }
   ]
 }

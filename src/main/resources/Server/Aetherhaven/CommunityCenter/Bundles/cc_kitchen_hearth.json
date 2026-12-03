@@ -1,0 +1,26 @@
+{
+  "id": "cc_kitchen_hearth",
+  "room": "kitchen",
+  "order": 0,
+  "nameLangKey": "aetherhaven_community.bundle.kitchen.hearth.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.kitchen.hearth.description",
+  "perkLangKey": "aetherhaven_community.bundle.kitchen.hearth.reward",
+  "iconItemId": "Rock_Stone_Brick",
+  "minimumTownLevel": 2,
+  "requirements": [
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 120
+    },
+    {
+      "itemId": "Soil_Clay",
+      "count": 60
+    },
+    {
+      "itemId": "Ingredient_Charcoal",
+      "count": 40
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 15
+}

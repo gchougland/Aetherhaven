@@ -117,11 +117,17 @@ public final class ProjectDefinition {
     /** Why this definition cannot be used, or null when it is fine. */
     @Nullable
     public String problem() {
+        if (perk == null || perk.parsed() == null) return "unknown perk";
+        if (perk.amount <= 0) return "perk amount must be positive";
+        return rowsProblem();
+    }
+
+    /** Like {@link #problem()} without the perk, for definitions whose perk lives elsewhere (Community Center bundles). */
+    @Nullable
+    public String rowsProblem() {
         if (id == null || id.isBlank()) return "no id";
         if (id.indexOf('|') >= 0) return "id must not contain |";
         if (nameLangKey == null || nameLangKey.isBlank()) return "no nameLangKey";
-        if (perk == null || perk.parsed() == null) return "unknown perk";
-        if (perk.amount <= 0) return "perk amount must be positive";
         if (requirements().isEmpty() && goldCoins <= 0) return "needs nothing";
         if (goldCoins < 0 || goldCoins % 5 != 0) return "gold must be a multiple of five";
         if (giftGoldCoins < 0 || giftGoldCoins % 5 != 0) return "gift must be a multiple of five";

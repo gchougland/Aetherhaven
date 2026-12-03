@@ -1,0 +1,13 @@
+{
+  "id": "cc_kitchen_coffer",
+  "room": "kitchen",
+  "order": 20,
+  "nameLangKey": "aetherhaven_community.bundle.kitchen.coffer.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.kitchen.coffer.description",
+  "perkLangKey": "aetherhaven_community.bundle.kitchen.coffer.reward",
+  "iconItemId": "Ingredient_Bar_Gold",
+  "minimumTownLevel": 2,
+  "requirements": [],
+  "goldCoins": 200,
+  "giftGoldCoins": 20
+}

@@ -1,0 +1,22 @@
+{
+  "id": "cc_pantry_stores",
+  "room": "pantry",
+  "order": 10,
+  "nameLangKey": "aetherhaven_community.bundle.pantry.stores.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.pantry.stores.description",
+  "perkLangKey": "aetherhaven_community.bundle.pantry.stores.reward",
+  "iconItemId": "Plant_Crop_Wheat_Item",
+  "minimumTownLevel": 3,
+  "requirements": [
+    {
+      "itemId": "Plant_Crop_Wheat_Item",
+      "count": 100
+    },
+    {
+      "itemId": "Plant_Crop_Potato_Item",
+      "count": 80
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 20
+}

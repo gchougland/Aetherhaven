@@ -1,0 +1,24 @@
+{
+  "id": "cc_pantry_shelves",
+  "room": "pantry",
+  "order": 0,
+  "nameLangKey": "aetherhaven_community.bundle.pantry.shelves.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.pantry.shelves.description",
+  "perkLangKey": "aetherhaven_community.bundle.pantry.shelves.reward",
+  "iconItemId": "Wood_Hardwood_Planks",
+  "minimumTownLevel": 3,
+  "requirements": [
+    {
+      "resourceTypeId": "Wood_Planks",
+      "iconItemId": "Wood_Hardwood_Planks",
+      "labelLangKey": "aetherhaven_community.need.anyPlanks",
+      "count": 150
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 30
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 20
+}

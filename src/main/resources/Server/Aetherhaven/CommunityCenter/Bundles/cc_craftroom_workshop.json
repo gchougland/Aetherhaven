@@ -1,0 +1,28 @@
+{
+  "id": "cc_craftroom_workshop",
+  "room": "craftroom",
+  "order": 10,
+  "nameLangKey": "aetherhaven_community.bundle.craftroom.workshop.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.craftroom.workshop.description",
+  "perkLangKey": "aetherhaven_community.bundle.craftroom.workshop.reward",
+  "iconItemId": "Ingredient_Leather_Light",
+  "minimumTownLevel": 4,
+  "requirements": [
+    {
+      "resourceTypeId": "Wood_Planks",
+      "iconItemId": "Wood_Hardwood_Planks",
+      "labelLangKey": "aetherhaven_community.need.anyPlanks",
+      "count": 200
+    },
+    {
+      "itemId": "Ingredient_Leather_Light",
+      "count": 30
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 60
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 25
+}

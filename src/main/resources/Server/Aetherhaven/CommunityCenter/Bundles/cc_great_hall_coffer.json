@@ -1,0 +1,13 @@
+{
+  "id": "cc_great_hall_coffer",
+  "room": "great_hall",
+  "order": 30,
+  "nameLangKey": "aetherhaven_community.bundle.great_hall.coffer.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.great_hall.coffer.description",
+  "perkLangKey": "aetherhaven_community.bundle.great_hall.coffer.reward",
+  "iconItemId": "Ingredient_Bar_Gold",
+  "minimumTownLevel": 2,
+  "requirements": [],
+  "goldCoins": 250,
+  "giftGoldCoins": 20
+}

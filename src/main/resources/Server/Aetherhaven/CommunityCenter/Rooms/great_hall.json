@@ -1,0 +1,24 @@
+{
+  "id": "great_hall",
+  "order": 0,
+  "nameLangKey": "aetherhaven_community.room.great_hall.name",
+  "descriptionLangKey": "aetherhaven_community.room.great_hall.description",
+  "perkLangKey": "aetherhaven_community.room.great_hall.perk",
+  "iconItemId": "Rock_Stone_Brick",
+  "minimumTownLevel": 2,
+  "bundles": [
+    "cc_great_hall_timber",
+    "cc_great_hall_stone",
+    "cc_great_hall_cloth",
+    "cc_great_hall_coffer"
+  ],
+  "legacyProjects": [
+    "founders_bell",
+    "lantern_row"
+  ],
+  "perk": {
+    "type": "tithe",
+    "amount": 10
+  },
+  "reputationOnce": 5
+}

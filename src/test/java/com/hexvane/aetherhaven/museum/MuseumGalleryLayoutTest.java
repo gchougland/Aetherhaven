@@ -123,7 +123,9 @@ class MuseumGalleryLayoutTest {
         }
         boolean material = name.startsWith("Rock_") || name.startsWith("Wood_") || name.startsWith("Cloth_Block") || name.startsWith("Soil_") || name.startsWith("Metal_")
             || name.startsWith("Glass_") || name.startsWith("Plant_Leaves_") || name.startsWith("Plant_Moss_Block") || name.startsWith("Plant_Hay_Bundle")
-            || name.equals("Plant_Crop_Pumpkin_Block") || name.equals("Plant_Sunflower_Block");
+            || name.equals("Plant_Crop_Pumpkin_Block") || name.equals("Plant_Sunflower_Block")
+            // an invisible solid Barrier holds the cell under a pane laid flat as a block entity (no test glass)
+            || name.equals("Barrier");
         boolean shaped = name.contains("Pillar") || name.contains("_Beam") || name.endsWith("_Half") || name.contains("Stairs") || name.endsWith("_Large")
             || name.endsWith("_Medium") || name.endsWith("_Small") || name.contains("Fence") || name.endsWith("_Wall") || name.contains("Branch") || name.contains("Roots")
             || name.contains("Pipe") || name.contains("Stalactite") || name.contains("Tilled");
@@ -142,7 +144,7 @@ class MuseumGalleryLayoutTest {
         return name.startsWith("Rock_") || name.startsWith("Wood_") || name.startsWith("Cloth_") || name.startsWith("Soil_") || name.startsWith("Metal_")
             || name.startsWith("Glass_") || name.startsWith("Plant_Leaves_") || name.startsWith("Plant_Moss_Block") || name.equals("Furniture_Village_Window")
             || name.equals("Aetherhaven_Museum_Tank_Glass") || name.equals("Aetherhaven_Museum_Pen_Glass") || name.equals("Aetherhaven_Museum_Find_Square")
-            || name.equals("Aetherhaven_Museum_Floor_Roundel");
+            || name.equals("Aetherhaven_Museum_Floor_Roundel") || name.equals("Barrier");
     }
 
     /** Something to stand on: a full cube, a stair, a half slab, or the flat top of a floor fitting set into the floor. */

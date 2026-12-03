@@ -1,0 +1,21 @@
+{
+  "id": "garden_court",
+  "order": 30,
+  "nameLangKey": "aetherhaven_community.room.garden_court.name",
+  "descriptionLangKey": "aetherhaven_community.room.garden_court.description",
+  "perkLangKey": "aetherhaven_community.room.garden_court.perk",
+  "iconItemId": "Plant_Flower_Common_White",
+  "minimumTownLevel": 3,
+  "bundles": [
+    "cc_garden_court_beds",
+    "cc_garden_court_paving",
+    "cc_garden_court_coffer"
+  ],
+  "legacyProjects": [
+    "waterwheel"
+  ],
+  "perk": {
+    "type": "production",
+    "amount": 5
+  }
+}

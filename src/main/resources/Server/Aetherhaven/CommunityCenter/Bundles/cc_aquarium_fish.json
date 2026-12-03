@@ -1,0 +1,20 @@
+{
+  "id": "cc_aquarium_fish",
+  "room": "aquarium",
+  "order": 10,
+  "nameLangKey": "aetherhaven_community.bundle.aquarium.fish.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.aquarium.fish.description",
+  "perkLangKey": "aetherhaven_community.bundle.aquarium.fish.reward",
+  "iconItemId": "Fish_Bluegill_Item",
+  "minimumTownLevel": 4,
+  "requirements": [
+    {
+      "resourceTypeId": "Fish",
+      "iconItemId": "Fish_Bluegill_Item",
+      "labelLangKey": "aetherhaven_community.need.anyFish",
+      "count": 60
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 25
+}

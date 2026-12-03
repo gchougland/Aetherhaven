@@ -1,0 +1,21 @@
+{
+  "id": "craftroom",
+  "order": 40,
+  "nameLangKey": "aetherhaven_community.room.craftroom.name",
+  "descriptionLangKey": "aetherhaven_community.room.craftroom.description",
+  "perkLangKey": "aetherhaven_community.room.craftroom.perk",
+  "iconItemId": "Ingredient_Bar_Iron",
+  "minimumTownLevel": 4,
+  "bundles": [
+    "cc_craftroom_metal",
+    "cc_craftroom_workshop",
+    "cc_craftroom_coffer"
+  ],
+  "legacyProjects": [
+    "clocktower"
+  ],
+  "perk": {
+    "type": "production",
+    "amount": 5
+  }
+}

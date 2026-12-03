@@ -3,32 +3,6 @@
     "Name": "aetherhaven_projects.items.Aetherhaven_Project_Board.name",
     "Description": "aetherhaven_projects.items.Aetherhaven_Project_Board.description"
   },
-  "Recipe": {
-    "TimeSeconds": 0,
-    "Input": [
-      {
-        "ResourceTypeId": "Wood_All",
-        "Quantity": 10
-      },
-      {
-        "ItemId": "Ingredient_Stick",
-        "Quantity": 5
-      },
-      {
-        "ItemId": "Ingredient_Fabric_Scrap_Linen",
-        "Quantity": 5
-      }
-    ],
-    "BenchRequirement": [
-      {
-        "Id": "Aetherhaven_TownPlanningDesk",
-        "Type": "Crafting",
-        "Categories": [
-          "Aetherhaven_TownPlanning_Misc"
-        ]
-      }
-    ]
-  },
   "Icon": "Icons/ItemsGenerated/Aetherhaven_Project_Board.png",
   "Categories": [
     "Furniture.Benches",

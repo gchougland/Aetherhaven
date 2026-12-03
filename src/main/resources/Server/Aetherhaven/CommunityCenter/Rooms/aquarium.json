@@ -1,0 +1,21 @@
+{
+  "id": "aquarium",
+  "order": 50,
+  "nameLangKey": "aetherhaven_community.room.aquarium.name",
+  "descriptionLangKey": "aetherhaven_community.room.aquarium.description",
+  "perkLangKey": "aetherhaven_community.room.aquarium.perk",
+  "iconItemId": "Fish_Bluegill_Item",
+  "minimumTownLevel": 4,
+  "bundles": [
+    "cc_aquarium_tank",
+    "cc_aquarium_fish",
+    "cc_aquarium_coffer"
+  ],
+  "legacyProjects": [
+    "merchants_scales"
+  ],
+  "perk": {
+    "type": "tithe",
+    "amount": 10
+  }
+}

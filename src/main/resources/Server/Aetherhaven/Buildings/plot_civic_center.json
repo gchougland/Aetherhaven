@@ -1,0 +1,44 @@
+{
+  "id": "plot_civic_center",
+  "displayName": "Community Center",
+  "description": "An old timber-framed public hall with sound walls and roof and ruined rooms inside, for the whole town to restore room by room.",
+  "touristDestination": true,
+  "prefabPath": "Community_Center/Community_Center_Ruined.prefab.json",
+  "selfBuildGameDays": 1.5,
+  "plotTokenItemId": "Aetherhaven_Plot_Token_Community_Center",
+  "plotAnchorOffset": [
+    0,
+    1,
+    0
+  ],
+  "rotationYaw": "None",
+  "autonomyNavFloorYAboveMinY": 1.0,
+  "autonomyNavMaxStandYSpanAboveMinY": 1.0,
+  "autonomyNavRoofExclusionYBelowMaxY": 5.0,
+  "treasuryGoldCoinCost": 100,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 500
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 450
+    }
+  ],
+  "styleId": "core",
+  "displayNameLangKey": "aetherhaven_community.building.name",
+  "frontFacing": "South",
+  "boundsLocal": {
+    "min": [
+      -22,
+      -7,
+      -41
+    ],
+    "max": [
+      22,
+      26,
+      4
+    ]
+  }
+}

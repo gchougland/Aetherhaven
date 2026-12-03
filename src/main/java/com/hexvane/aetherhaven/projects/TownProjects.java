@@ -47,6 +47,11 @@ public final class TownProjects {
             return completed;
         }
 
+        /** Marks this entry done with the perk it gives (or none). Used by the Community Center's rooms. */
+        public void completeWith(@Nullable String perkType, int perkAmount) {
+            complete(perkType, perkAmount);
+        }
+
         void complete(@Nullable String perkType, int perkAmount) {
             this.completed = true;
             this.perkType = perkType;
@@ -66,8 +71,29 @@ public final class TownProjects {
     private Map<String, Progress> byProject;
     /** Thank-you gold waiting for contributors who were away, by player UUID string. */
     private Map<String, Integer> unclaimedGifts;
+    /**
+     * Community Center rooms whose repaired interior the world holds. A room is decided repaired by its progress entry;
+     * this records that the swap really happened, so an interrupted swap is redone.
+     */
+    private java.util.List<String> appliedRooms;
+    /** True once the old Town Projects contributions were handed back after the board was retired. */
+    private boolean legacyRefunded;
 
     public TownProjects() {}
+
+    @Nonnull
+    public java.util.List<String> appliedRooms() {
+        if (appliedRooms == null) appliedRooms = new java.util.ArrayList<>();
+        return appliedRooms;
+    }
+
+    public boolean isLegacyRefunded() {
+        return legacyRefunded;
+    }
+
+    public void setLegacyRefunded(boolean value) {
+        legacyRefunded = value;
+    }
 
     @Nonnull
     public Map<String, Progress> byProject() {

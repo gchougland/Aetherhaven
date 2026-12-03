@@ -1,0 +1,13 @@
+{
+  "id": "cc_pantry_coffer",
+  "room": "pantry",
+  "order": 20,
+  "nameLangKey": "aetherhaven_community.bundle.pantry.coffer.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.pantry.coffer.description",
+  "perkLangKey": "aetherhaven_community.bundle.pantry.coffer.reward",
+  "iconItemId": "Ingredient_Bar_Gold",
+  "minimumTownLevel": 3,
+  "requirements": [],
+  "goldCoins": 300,
+  "giftGoldCoins": 25
+}

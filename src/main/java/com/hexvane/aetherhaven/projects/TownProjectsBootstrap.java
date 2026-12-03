@@ -51,10 +51,13 @@ public final class TownProjectsBootstrap {
                 TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
                 TownRecord town = tm.findTownContainingBlock(world.getName(), target.x, target.z);
                 if (TownMemberBlockAccess.denyIfNotMember(playerRef, town, playerUuid) || town == null) return null;
-                return new TownProjectsPage(playerRef, town.getTownId());
+                // The board is retired: the Community Center took its place. Old boards stay as decoration and say so.
+                playerRef.sendMessage(com.hypixel.hytale.server.core.Message.translation("aetherhaven_projects.board.retired"));
+                return null;
             }
         );
         core.registerAetherhavenSubcommand(new TownProjectsCommand());
+        com.hexvane.aetherhaven.communitycenter.CommunityCenterBootstrap.register(core, host);
         AetherhavenTestCommand.addFeatureCheck(new TownProjectsCheckCommand());
     }
 
@@ -67,5 +70,6 @@ public final class TownProjectsBootstrap {
     /** Runs on every asset catalog reload: server start, /ah reload and a pack registering. Load this feature's JSON here. */
     public static void reloadCatalogs(@Nonnull ClassLoader loader) {
         TownProjectCatalog.reload(loader);
+        com.hexvane.aetherhaven.communitycenter.CommunityCenterBootstrap.reloadCatalogs(loader);
     }
 }

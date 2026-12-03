@@ -1,0 +1,90 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_community.items.Aetherhaven_Community_Crate.name",
+    "Description": "aetherhaven_community.items.Aetherhaven_Community_Crate.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Community_Crate.png",
+  "Categories": [
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Community/Crate.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Community/Crate.png",
+        "Weight": 1
+      }
+    ],
+    "State": {
+      "Definitions": {
+        "Part": {
+          "CustomModel": "Blocks/Aetherhaven/Community/Crate_Part.blockymodel"
+        },
+        "Full": {
+          "CustomModel": "Blocks/Aetherhaven/Community/Crate_Full.blockymodel"
+        }
+      }
+    },
+    "Group": "Wood",
+    "HitboxType": "Aetherhaven_Community_Crate",
+    "InteractionHitboxType": "Aetherhaven_Community_Crate",
+    "VariantRotation": "NESW",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "DropList": "Empty"
+      }
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "ParticleColor": "#5a3222",
+    "Interactions": {
+      "Use": {
+        "Interactions": [
+          {
+            "Type": "OpenCustomUI",
+            "Page": {
+              "Id": "AetherhavenCommunityStation"
+            }
+          }
+        ]
+      }
+    },
+    "InteractionHint": "aetherhaven_community.station.hint"
+  },
+  "IconProperties": {
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Scale": 0.55,
+    "Translation": [
+      0,
+      -15
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 1,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

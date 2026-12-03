@@ -14,7 +14,7 @@ sub-topics:
   - curiosity_shears
   - curiosity_bridges
   - curiosity_notice_board
-  - curiosity_town_projects
+  - curiosity_community_center
   - curiosity_stables
   - curiosity_trophies
   - curiosity_gardens

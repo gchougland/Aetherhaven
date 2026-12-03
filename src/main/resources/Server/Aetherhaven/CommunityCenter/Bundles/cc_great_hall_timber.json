@@ -1,0 +1,26 @@
+{
+  "id": "cc_great_hall_timber",
+  "room": "great_hall",
+  "order": 0,
+  "nameLangKey": "aetherhaven_community.bundle.great_hall.timber.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.great_hall.timber.description",
+  "perkLangKey": "aetherhaven_community.bundle.great_hall.timber.reward",
+  "iconItemId": "Wood_Hardwood_Planks",
+  "minimumTownLevel": 2,
+  "requirements": [
+    {
+      "resourceTypeId": "Wood_Planks",
+      "iconItemId": "Wood_Hardwood_Planks",
+      "labelLangKey": "aetherhaven_community.need.anyPlanks",
+      "count": 200
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "iconItemId": "Wood_Oak_Trunk",
+      "labelLangKey": "aetherhaven_community.need.anyLogs",
+      "count": 80
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 15
+}

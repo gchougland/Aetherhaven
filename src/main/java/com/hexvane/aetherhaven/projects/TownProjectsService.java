@@ -123,7 +123,7 @@ public final class TownProjectsService {
         if (type == ProjectDefinition.PerkType.REPUTATION) {
             // A failure here must never stop the project from being saved: the items are already taken.
             try {
-                grantReputation(world, store, tm, town, progress, def.perk.amount);
+                grantReputation(world, store, tm, town, progress.contributors().keySet(), def.perk.amount);
             } catch (RuntimeException ex) {
                 LOG.atWarning().withCause(ex).log("Town project %s could not give its reputation perk", def.id);
             }
@@ -135,12 +135,12 @@ public final class TownProjectsService {
      * Every contributor gains reputation with every core villager. A loaded villager goes through the usual check that
      * it can be befriended; one in an unloaded chunk is credited on its saved record.
      */
-    private static void grantReputation(
+    public static void grantReputation(
         @Nonnull World world, @Nonnull Store<EntityStore> store, @Nonnull TownManager tm, @Nonnull TownRecord town,
-        @Nonnull TownProjects.Progress progress, int amount
+        @Nonnull java.util.Collection<String> players, int amount
     ) {
         List<UUID> villagers = coreVillagers(town);
-        for (String player : progress.contributors().keySet()) {
+        for (String player : players) {
             UUID playerUuid;
             try { playerUuid = UUID.fromString(player); } catch (IllegalArgumentException bad) { continue; }
             for (UUID villager : villagers) {

@@ -1,0 +1,13 @@
+{
+  "id": "cc_garden_court_coffer",
+  "room": "garden_court",
+  "order": 20,
+  "nameLangKey": "aetherhaven_community.bundle.garden_court.coffer.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.garden_court.coffer.description",
+  "perkLangKey": "aetherhaven_community.bundle.garden_court.coffer.reward",
+  "iconItemId": "Ingredient_Bar_Gold",
+  "minimumTownLevel": 3,
+  "requirements": [],
+  "goldCoins": 300,
+  "giftGoldCoins": 25
+}

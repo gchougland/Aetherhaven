@@ -20,7 +20,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 final class TownProjectsCommand extends AbstractPlayerCommand {
     TownProjectsCommand() {
         super("projects", "aetherhaven_projects.commands.projects.desc");
-        setPermissionGroups("hytale:Adventurer");
+        setPermissionGroups("hytale:WorldEditor");
     }
 
     @Override

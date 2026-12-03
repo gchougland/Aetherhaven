@@ -1,0 +1,21 @@
+{
+  "id": "kitchen",
+  "order": 10,
+  "nameLangKey": "aetherhaven_community.room.kitchen.name",
+  "descriptionLangKey": "aetherhaven_community.room.kitchen.description",
+  "perkLangKey": "aetherhaven_community.room.kitchen.perk",
+  "iconItemId": "Food_Bread",
+  "minimumTownLevel": 2,
+  "bundles": [
+    "cc_kitchen_hearth",
+    "cc_kitchen_larder",
+    "cc_kitchen_coffer"
+  ],
+  "legacyProjects": [
+    "great_hearth"
+  ],
+  "perk": {
+    "type": "food",
+    "amount": 10
+  }
+}

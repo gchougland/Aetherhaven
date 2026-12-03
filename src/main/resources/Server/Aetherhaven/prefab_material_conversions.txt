@@ -83,3 +83,7 @@ Deco_Treasure = skip
 Furniture_Human_Ruins_Statue = resource:Rock:2
 Prototype_Wood_Hardwood_Fence_Platform = skip
 Prototype_Wood_Goldenwood_Fence_Platform = skip
+# Community Center ruin dressing: wear, not building material
+Deco_SpiderWeb = skip
+Deco_Pot_Clay_Broken = skip
+Barrier = skip

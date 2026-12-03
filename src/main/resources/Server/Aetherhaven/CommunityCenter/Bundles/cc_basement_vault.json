@@ -1,0 +1,22 @@
+{
+  "id": "cc_basement_vault",
+  "room": "basement",
+  "order": 0,
+  "nameLangKey": "aetherhaven_community.bundle.basement.vault.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.basement.vault.description",
+  "perkLangKey": "aetherhaven_community.bundle.basement.vault.reward",
+  "iconItemId": "Rock_Stone_Brick",
+  "minimumTownLevel": 5,
+  "requirements": [
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 200
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 60
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 30
+}

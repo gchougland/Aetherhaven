@@ -1,0 +1,24 @@
+{
+  "id": "cc_garden_court_paving",
+  "room": "garden_court",
+  "order": 10,
+  "nameLangKey": "aetherhaven_community.bundle.garden_court.paving.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.garden_court.paving.description",
+  "perkLangKey": "aetherhaven_community.bundle.garden_court.paving.reward",
+  "iconItemId": "Rock_Stone_Cobble",
+  "minimumTownLevel": 3,
+  "requirements": [
+    {
+      "resourceTypeId": "Rock",
+      "iconItemId": "Rock_Stone_Cobble",
+      "labelLangKey": "aetherhaven_community.need.anyStone",
+      "count": 150
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 100
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 20
+}

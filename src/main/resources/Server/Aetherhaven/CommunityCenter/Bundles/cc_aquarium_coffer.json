@@ -1,0 +1,13 @@
+{
+  "id": "cc_aquarium_coffer",
+  "room": "aquarium",
+  "order": 20,
+  "nameLangKey": "aetherhaven_community.bundle.aquarium.coffer.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.aquarium.coffer.description",
+  "perkLangKey": "aetherhaven_community.bundle.aquarium.coffer.reward",
+  "iconItemId": "Ingredient_Bar_Gold",
+  "minimumTownLevel": 4,
+  "requirements": [],
+  "goldCoins": 400,
+  "giftGoldCoins": 30
+}

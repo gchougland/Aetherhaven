@@ -1,7 +1,7 @@
 items.Aetherhaven_Project_Board.name=Project Board
-items.Aetherhaven_Project_Board.description=Shows the town projects everyone can help with. Place it inside your town.
-board.hint=Press [{key}] to see the town projects
-commands.projects.desc=Open your town's projects
+items.Aetherhaven_Project_Board.description=The old town projects board. The Community Center has taken its place.
+board.hint=Press [{key}] to read the old board
+commands.projects.desc=Inspect your town's old projects (admin)
 commands.projects.off=Town projects are turned off on this server.
 commands.projects.noTown=Join a town first to help with its projects.
 need.gold=Gold coins
@@ -64,3 +64,4 @@ page.helpersMore=Helped so far: {names} and {more} more
 page.noProjects=No projects are available in this world.
 page.hint=Pick a project, then give what you carry. Every bit counts.
 page.giftThanks=The town thanks you for your help with {gold} gold coins.
+board.retired=This board is retired. Town projects now happen at the Community Center: ask Elder Lyren about it.

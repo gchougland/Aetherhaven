@@ -1,0 +1,22 @@
+{
+  "id": "pantry",
+  "order": 20,
+  "nameLangKey": "aetherhaven_community.room.pantry.name",
+  "descriptionLangKey": "aetherhaven_community.room.pantry.description",
+  "perkLangKey": "aetherhaven_community.room.pantry.perk",
+  "iconItemId": "Plant_Crop_Wheat_Item",
+  "minimumTownLevel": 3,
+  "bundles": [
+    "cc_pantry_shelves",
+    "cc_pantry_stores",
+    "cc_pantry_coffer"
+  ],
+  "legacyProjects": [
+    "old_well",
+    "town_granary"
+  ],
+  "perk": {
+    "type": "food",
+    "amount": 15
+  }
+}

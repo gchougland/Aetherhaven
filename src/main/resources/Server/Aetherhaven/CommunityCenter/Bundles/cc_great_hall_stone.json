@@ -1,0 +1,24 @@
+{
+  "id": "cc_great_hall_stone",
+  "room": "great_hall",
+  "order": 10,
+  "nameLangKey": "aetherhaven_community.bundle.great_hall.stone.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.great_hall.stone.description",
+  "perkLangKey": "aetherhaven_community.bundle.great_hall.stone.reward",
+  "iconItemId": "Rock_Stone_Brick",
+  "minimumTownLevel": 2,
+  "requirements": [
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 150
+    },
+    {
+      "resourceTypeId": "Rock",
+      "iconItemId": "Rock_Stone_Cobble",
+      "labelLangKey": "aetherhaven_community.need.anyStone",
+      "count": 200
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 15
+}

@@ -1,0 +1,26 @@
+{
+  "id": "cc_aquarium_tank",
+  "room": "aquarium",
+  "order": 0,
+  "nameLangKey": "aetherhaven_community.bundle.aquarium.tank.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.aquarium.tank.description",
+  "perkLangKey": "aetherhaven_community.bundle.aquarium.tank.reward",
+  "iconItemId": "Ingredient_Crystal_Cyan",
+  "minimumTownLevel": 4,
+  "requirements": [
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 100
+    },
+    {
+      "itemId": "Ingredient_Crystal_Cyan",
+      "count": 40
+    },
+    {
+      "itemId": "Ingredient_Bar_Silver",
+      "count": 20
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 25
+}

@@ -1,0 +1,24 @@
+{
+  "id": "cc_kitchen_larder",
+  "room": "kitchen",
+  "order": 10,
+  "nameLangKey": "aetherhaven_community.bundle.kitchen.larder.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.kitchen.larder.description",
+  "perkLangKey": "aetherhaven_community.bundle.kitchen.larder.reward",
+  "iconItemId": "Plant_Crop_Carrot_Item",
+  "minimumTownLevel": 2,
+  "requirements": [
+    {
+      "resourceTypeId": "Vegetables",
+      "iconItemId": "Plant_Crop_Carrot_Item",
+      "labelLangKey": "aetherhaven_community.need.anyVegetables",
+      "count": 100
+    },
+    {
+      "itemId": "Food_Bread",
+      "count": 40
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 15
+}

@@ -43,16 +43,24 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
     private record Context(TownManager manager, TownRecord town, CombinedItemContainer inventory, int level) {}
 
     private final UUID townId;
+    private final ProjectSource source;
     private String selected;
     private Message note;
     private final boolean diamond;
     private boolean appended;
 
     public TownProjectsPage(@Nonnull PlayerRef player, @Nonnull UUID townId) {
+        this(player, townId, ProjectSource.BOARD, null);
+    }
+
+    /** A page over any set of projects, opened on {@code select} when it is one of them. */
+    public TownProjectsPage(@Nonnull PlayerRef player, @Nonnull UUID townId, @Nonnull ProjectSource source, @Nullable String select) {
         super(player, CustomPageLifetime.CanDismissOrCloseThroughInteraction, Data.CODEC);
         var styles = PlayerUiStyle.available();
         diamond = styles != null && styles.usesDiamond(player);
         this.townId = townId;
+        this.source = source;
+        this.selected = select;
     }
 
     @Nullable
@@ -82,12 +90,12 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         if (!appended) {
             b.append(diamond ? "Aetherhaven/ProjectsPage_Diamond.ui" : PAGE);
             appended = true;
-            b.set("#ProjectsTitle.TextSpans", text("title"));
-            b.set("#Intro.TextSpans", text("intro"));
+            b.set("#ProjectsTitle.TextSpans", source.title());
+            b.set("#Intro.TextSpans", source.intro());
         }
-        List<ProjectDefinition> projects = TownProjectCatalog.get().all();
+        List<ProjectDefinition> projects = source.all();
         @Nullable TownProjects state = c.town().peekProjects();
-        if (selected == null || TownProjectCatalog.get().byId(selected) == null) selected = projects.isEmpty() ? null : projects.getFirst().id;
+        if (selected == null || source.byId(selected) == null) selected = projects.isEmpty() ? null : projects.getFirst().id;
 
         int done = 0;
         for (ProjectDefinition def : projects) if (state != null && state.isCompleted(def.id)) done++;
@@ -125,7 +133,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
     }
 
     private void drawDetail(UICommandBuilder b, UIEventBuilder e, Context c, @Nullable TownProjects state) {
-        ProjectDefinition def = TownProjectCatalog.get().byId(selected);
+        ProjectDefinition def = source.byId(selected);
         b.clear("#Needs");
         if (def == null) {
             b.set("#DetailName.TextSpans", text("noneChosen"));
@@ -252,12 +260,12 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         if (c == null || data.action == null) { close(); return; }
         note = null;
         switch (data.action) {
-            case "Select" -> { if (TownProjectCatalog.get().byId(data.key) != null) selected = data.key; }
+            case "Select" -> { if (source.byId(data.key) != null) selected = data.key; }
             case "Give" -> {
                 int bar = data.key == null ? -1 : data.key.indexOf('|');
-                ProjectDefinition def = bar < 0 ? null : TownProjectCatalog.get().byId(data.key.substring(0, bar));
+                ProjectDefinition def = bar < 0 ? null : source.byId(data.key.substring(0, bar));
                 if (def != null) {
-                    note = Message.raw(TownProjectsService.contribute(store.getExternalData().getWorld(), store, c.manager(), c.town(),
+                    note = Message.raw(source.contribute(store.getExternalData().getWorld(), store, c.manager(), c.town(),
                         playerRef.getUuid(), playerRef.getUsername() == null ? "" : playerRef.getUsername(), c.inventory(), def,
                         data.key.substring(bar + 1)));
                     int gift = TownProjectsService.deliverGifts(c.manager(), c.town(), playerRef.getUuid(), c.inventory());

@@ -1,0 +1,339 @@
+{
+  "prefabFolder": "Community_Center",
+  "anchor": "Local origin (0,0,0) is the prefab anchor: centred east-west on the building and one block inside the front of the porch apron, on the ground-floor block layer (y 0; players stand at y 1). x runs east, y up, z south; the entrance faces south. Every room overlay uses this same anchor and frame.",
+  "size": [
+    45,
+    34,
+    46
+  ],
+  "extent": {
+    "min": [
+      -22,
+      -7,
+      -41
+    ],
+    "max": [
+      22,
+      26,
+      4
+    ]
+  },
+  "entrance": {
+    "x": 0,
+    "y": 1,
+    "z": -1,
+    "facing": "south"
+  },
+  "rooms": [
+    {
+      "id": "great_hall",
+      "box": {
+        "min": [
+          -7,
+          0,
+          -37
+        ],
+        "max": [
+          7,
+          13,
+          -2
+        ]
+      },
+      "ruined": "Community_Center/Great_Hall_Ruined.prefab.json",
+      "repaired": "Community_Center/Great_Hall_Repaired.prefab.json",
+      "stations": [
+        {
+          "at": [
+            -6,
+            1,
+            -35
+          ],
+          "facing": "south"
+        },
+        {
+          "at": [
+            5,
+            1,
+            -35
+          ],
+          "facing": "south"
+        },
+        {
+          "at": [
+            -7,
+            1,
+            -14
+          ],
+          "facing": "east"
+        },
+        {
+          "at": [
+            6,
+            1,
+            -14
+          ],
+          "facing": "west"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "box": {
+        "min": [
+          -20,
+          0,
+          -36
+        ],
+        "max": [
+          -9,
+          6,
+          -26
+        ]
+      },
+      "ruined": "Community_Center/Kitchen_Ruined.prefab.json",
+      "repaired": "Community_Center/Kitchen_Repaired.prefab.json",
+      "stations": [
+        {
+          "at": [
+            -18,
+            1,
+            -35
+          ],
+          "facing": "south"
+        },
+        {
+          "at": [
+            -11,
+            1,
+            -35
+          ],
+          "facing": "south"
+        },
+        {
+          "at": [
+            -18,
+            1,
+            -27
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "box": {
+        "min": [
+          -20,
+          0,
+          -24
+        ],
+        "max": [
+          -9,
+          6,
+          -16
+        ]
+      },
+      "ruined": "Community_Center/Pantry_Ruined.prefab.json",
+      "repaired": "Community_Center/Pantry_Repaired.prefab.json",
+      "stations": [
+        {
+          "at": [
+            -19,
+            1,
+            -24
+          ],
+          "facing": "east"
+        },
+        {
+          "at": [
+            -12,
+            1,
+            -17
+          ],
+          "facing": "north"
+        },
+        {
+          "at": [
+            -10,
+            1,
+            -22
+          ],
+          "facing": "west"
+        }
+      ]
+    },
+    {
+      "id": "aquarium",
+      "box": {
+        "min": [
+          9,
+          0,
+          -36
+        ],
+        "max": [
+          20,
+          6,
+          -21
+        ]
+      },
+      "ruined": "Community_Center/Aquarium_Ruined.prefab.json",
+      "repaired": "Community_Center/Aquarium_Repaired.prefab.json",
+      "stations": [
+        {
+          "at": [
+            9,
+            1,
+            -22
+          ],
+          "facing": "north"
+        },
+        {
+          "at": [
+            13,
+            1,
+            -22
+          ],
+          "facing": "north"
+        },
+        {
+          "at": [
+            18,
+            1,
+            -22
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "craftroom",
+      "box": {
+        "min": [
+          -20,
+          0,
+          -14
+        ],
+        "max": [
+          -9,
+          6,
+          -4
+        ]
+      },
+      "ruined": "Community_Center/Craftroom_Ruined.prefab.json",
+      "repaired": "Community_Center/Craftroom_Repaired.prefab.json",
+      "stations": [
+        {
+          "at": [
+            -10,
+            1,
+            -14
+          ],
+          "facing": "south"
+        },
+        {
+          "at": [
+            -10,
+            1,
+            -6
+          ],
+          "facing": "north"
+        },
+        {
+          "at": [
+            -19,
+            1,
+            -6
+          ],
+          "facing": "north"
+        }
+      ]
+    },
+    {
+      "id": "garden_court",
+      "box": {
+        "min": [
+          9,
+          0,
+          -19
+        ],
+        "max": [
+          20,
+          6,
+          -4
+        ]
+      },
+      "ruined": "Community_Center/Garden_Court_Ruined.prefab.json",
+      "repaired": "Community_Center/Garden_Court_Repaired.prefab.json",
+      "stations": [
+        {
+          "at": [
+            11,
+            1,
+            -19
+          ],
+          "facing": "south"
+        },
+        {
+          "at": [
+            18,
+            1,
+            -19
+          ],
+          "facing": "south"
+        },
+        {
+          "at": [
+            9,
+            1,
+            -15
+          ],
+          "facing": "east"
+        }
+      ]
+    },
+    {
+      "id": "basement",
+      "box": {
+        "min": [
+          -7,
+          -7,
+          -33
+        ],
+        "max": [
+          7,
+          -1,
+          -4
+        ]
+      },
+      "ruined": "Community_Center/Basement_Ruined.prefab.json",
+      "repaired": "Community_Center/Basement_Repaired.prefab.json",
+      "stations": [
+        {
+          "at": [
+            -1,
+            -6,
+            -33
+          ],
+          "facing": "south"
+        },
+        {
+          "at": [
+            -7,
+            -6,
+            -22
+          ],
+          "facing": "east"
+        },
+        {
+          "at": [
+            6,
+            -6,
+            -22
+          ],
+          "facing": "west"
+        }
+      ]
+    }
+  ],
+  "recentred": true
+}

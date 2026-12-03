@@ -1,0 +1,26 @@
+{
+  "id": "cc_garden_court_beds",
+  "room": "garden_court",
+  "order": 0,
+  "nameLangKey": "aetherhaven_community.bundle.garden_court.beds.name",
+  "descriptionLangKey": "aetherhaven_community.bundle.garden_court.beds.description",
+  "perkLangKey": "aetherhaven_community.bundle.garden_court.beds.reward",
+  "iconItemId": "Soil_Dirt",
+  "minimumTownLevel": 3,
+  "requirements": [
+    {
+      "resourceTypeId": "Soils",
+      "iconItemId": "Soil_Dirt",
+      "labelLangKey": "aetherhaven_community.need.anySoil",
+      "count": 200
+    },
+    {
+      "resourceTypeId": "Flowers",
+      "iconItemId": "Plant_Flower_Common_White",
+      "labelLangKey": "aetherhaven_community.need.anyFlowers",
+      "count": 60
+    }
+  ],
+  "goldCoins": 0,
+  "giftGoldCoins": 20
+}
