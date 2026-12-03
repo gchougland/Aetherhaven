@@ -13,10 +13,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Hunt/Warding_Sigil.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Hunt/Warding_Sigil_v2.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Hunt/Hunt.png",
+        "Texture": "Blocks/Aetherhaven/Hunt/Warding_Sigil.png",
         "Weight": 1
       }
     ],
@@ -29,7 +29,7 @@
     },
     "BlockParticleSetId": "Stone",
     "BlockSoundSetId": "Stone",
-    "ParticleColor": "#526566"
+    "ParticleColor": "#57523d"
   },
   "PlayerAnimationsId": "Block",
   "MaxStack": 10

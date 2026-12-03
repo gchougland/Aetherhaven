@@ -13,10 +13,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Hunt/Recovery_Brazier.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Hunt/Recovery_Brazier_v2.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Hunt/Hunt.png",
+        "Texture": "Blocks/Aetherhaven/Hunt/Recovery_Brazier.png",
         "Weight": 1
       }
     ],
@@ -28,8 +28,23 @@
       }
     },
     "BlockParticleSetId": "Stone",
-    "BlockSoundSetId": "Stone",
-    "ParticleColor": "#526566"
+    "BlockSoundSetId": "Brazier_Metal_Lit",
+    "ParticleColor": "#4f4d45",
+    "Light": {
+      "Color": "#dca"
+    },
+    "Particles": [
+      {
+        "SystemId": "Campfire_New_Cartoon",
+        "TargetNodeName": "Flame",
+        "Scale": 0.8,
+        "PositionOffset": {
+          "Y": 0.1
+        }
+      }
+    ],
+    "Looping": true,
+    "AmbientSoundEventId": "SFX_Campfire_Default_Loop"
   },
   "PlayerAnimationsId": "Block",
   "MaxStack": 10

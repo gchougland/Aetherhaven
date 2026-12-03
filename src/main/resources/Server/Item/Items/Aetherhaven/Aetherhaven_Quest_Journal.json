@@ -20,10 +20,10 @@
     ]
   },
   "Categories": ["Items.Utility", "Aetherhaven.All"],
-  "Icon": "Icons/ItemsGenerated/Weapon_Spellbook_Grimoire_Purple.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Quest_Journal.png",
   "Quality": "Common",
-  "Model": "Items/Weapons/Spellbook/Grimoire.blockymodel",
-  "Texture": "Items/Weapons/Spellbook/Grimoire_Purple_Texture.png",
+  "Model": "Items/Aetherhaven/Town_Journal/Town_Journal.blockymodel",
+  "Texture": "Items/Aetherhaven/Town_Journal/Town_Journal_Texture_Painted.png",
   "PlayerAnimationsId": "Spellbook",
   "MaxStack": 1,
   "Set": "Aetherhaven",

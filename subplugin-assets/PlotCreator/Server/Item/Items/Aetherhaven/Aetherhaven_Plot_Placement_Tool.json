@@ -20,10 +20,10 @@
     ]
   },
   "Categories": ["Items.Weapons", "Aetherhaven.All"],
-  "Icon": "Icons/ItemsGenerated/Weapon_Staff_Crystal_Purple.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Plot_Placement_Tool.png",
   "Quality": "Common",
-  "Model": "Items/Weapons/Staff/Crystal_Purple.blockymodel",
-  "Texture": "Items/Weapons/Staff/Crystal_Purple_Texture.png",
+  "Model": "Items/Aetherhaven/Plot_Placement_Staff/Plot_Placement_Staff.blockymodel",
+  "Texture": "Items/Aetherhaven/Plot_Placement_Staff/Plot_Placement_Staff_Texture_Painted.png",
   "PlayerAnimationsId": "Staff",
   "MaxStack": 1,
   "Set": "Aetherhaven",

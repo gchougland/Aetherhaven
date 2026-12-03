@@ -3,7 +3,7 @@
     "Name": "aetherhaven_monster_hunter.item.Beacon.name",
     "Description": "aetherhaven_monster_hunter.item.Beacon.description"
   },
-  "Icon": "Icons/ItemsGenerated/Rock_Stone_Brick_Decorative.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Hunt_Beacon.png",
   "Categories": [
     "Furniture.Decoration",
     "Aetherhaven.All"
@@ -11,9 +11,16 @@
   "Set": "Aetherhaven",
   "BlockType": {
     "Material": "Solid",
-    "DrawType": "Cube",
+    "DrawType": "Model",
+    "CustomModel": "Blocks/Aetherhaven/Hunt/Hunt_Beacon.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Hunt/Hunt_Beacon.png",
+        "Weight": 1
+      }
+    ],
     "Opacity": "Solid",
-    "HitboxType": "Full",
+    "HitboxType": "Aetherhaven_Hunt_Beacon",
     "VariantRotation": "NESW",
     "Gathering": {
       "Breaking": {
@@ -22,13 +29,7 @@
     },
     "BlockParticleSetId": "Stone",
     "BlockSoundSetId": "Stone",
-    "ParticleColor": "#526566",
-    "Textures": [
-      {
-        "All": "BlockTextures/Rock_Stone_Brick_Decorative.png",
-        "Weight": 1
-      }
-    ]
+    "ParticleColor": "#5e5c48"
   },
   "PlayerAnimationsId": "Block",
   "MaxStack": 10,

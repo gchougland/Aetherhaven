@@ -13,10 +13,10 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Blocks/Aetherhaven/Hunt/Practice_Standard.blockymodel",
+    "CustomModel": "Blocks/Aetherhaven/Hunt/Practice_Standard_v2.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven/Hunt/Hunt.png",
+        "Texture": "Blocks/Aetherhaven/Hunt/Practice_Standard.png",
         "Weight": 1
       }
     ],
@@ -24,12 +24,12 @@
     "VariantRotation": "NESW",
     "Gathering": {
       "Breaking": {
-        "GatherType": "Rocks"
+        "GatherType": "Woods"
       }
     },
-    "BlockParticleSetId": "Stone",
-    "BlockSoundSetId": "Stone",
-    "ParticleColor": "#526566"
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Cloth",
+    "ParticleColor": "#6b2a24"
   },
   "PlayerAnimationsId": "Block",
   "MaxStack": 10
