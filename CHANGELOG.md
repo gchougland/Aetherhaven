@@ -15,7 +15,7 @@
 - **Building rentals** Craft a Rent Sign to let any completed building to another player, who can use its doors and workstations while your town keeps its storage private. The indoor Player Shop starts with seven displays that its Stock Chest can fill.
 - **Landmarks and outposts** Old outpost ruins in the wild show on your map as you find them, and Kael the monster hunter may send you to one. Clear out the guardians and raise a Town Standard to claim the ruin as an outpost, then have a crew rebuild it as a fort, later a Hold and a Stronghold, where townsfolk live and gather ore, logs or crops for your town. Each staffed farming outpost adds 20 town food points.
 - **Found houses** Lone cottages now stand in the forests and plains, each home to a townsfolk who will move to your town once you do them a small favour.
-- **Stables** Recruit Wren Hartwell the Stablemaster, build her Stables and buy a town horse to ride.
+- **Stables** Recruit Wren Hartwell the Stablemaster, build her Stables and buy a horse that only you can ride. Call it anywhere with the Horse Whistle, and pay Wren to train its speed, jumping and stamina on her riding courses.
 - **Charter Ring** Craft a ring that carries you home to your town charter.
 - **Sapling Shears** Snip leaves with these shears to collect saplings of any tree.
 - **Bridge Builder** Mark a block on each bank and raise a bridge between them, in three styles.

@@ -1,0 +1,48 @@
+$C = "../Common.ui";
+
+Group #HorseTrackHudRoot {
+  LayoutMode: Top;
+  Anchor: (Top: 52);
+
+  Group {
+    LayoutMode: Left;
+
+    Group {
+      FlexWeight: 1;
+    }
+
+    Group #HorseTrackPanel {
+      LayoutMode: Top;
+      Anchor: (Width: 300);
+      Padding: (Horizontal: 14, Vertical: 8);
+      Background: #1e1214(0.88);
+
+      Label #HorseTrackTitle {
+        Style: (...$C.@DefaultLabelStyle, FontSize: 15, TextColor: #e2b4a8, RenderBold: true, HorizontalAlignment: Center);
+        Anchor: (Bottom: 2);
+        Text: "";
+      }
+
+      Label #HorseTrackTimer {
+        Style: (...$C.@DefaultLabelStyle, FontSize: 28, TextColor: #f4e8c8, RenderBold: true, HorizontalAlignment: Center);
+        Text: "0.0";
+      }
+
+      Label #HorseTrackProgress {
+        Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #f4e8c8, HorizontalAlignment: Center);
+        Anchor: (Top: 2);
+        Text: "";
+      }
+
+      Label #HorseTrackStatus {
+        Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #c9b8a8, HorizontalAlignment: Center, Wrap: true);
+        Anchor: (Top: 4);
+        Text: "";
+      }
+    }
+
+    Group {
+      FlexWeight: 1;
+    }
+  }
+}

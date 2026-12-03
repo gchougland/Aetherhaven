@@ -30,10 +30,21 @@
           "text": "aetherhaven_stablemaster.buy",
           "next": null,
           "condition": {
-            "type": "not",
-            "condition": {
-              "type": "npc_binding_is_visitor"
-            }
+            "type": "and",
+            "conditions": [
+              {
+                "type": "not",
+                "condition": {
+                  "type": "npc_binding_is_visitor"
+                }
+              },
+              {
+                "type": "not",
+                "condition": {
+                  "type": "player_owns_horse"
+                }
+              }
+            ]
           },
           "whenFalse": "hide",
           "actions": [
@@ -41,6 +52,50 @@
               "type": "buy_horse"
             }
           ]
+        },
+        {
+          "text": "aetherhaven_stablemaster.whistle",
+          "next": null,
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "not",
+                "condition": {
+                  "type": "npc_binding_is_visitor"
+                }
+              },
+              {
+                "type": "player_owns_horse"
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "buy_horse"
+            }
+          ]
+        },
+        {
+          "text": "aetherhaven_stablemaster.train",
+          "icon": "UI/Custom/hammer.png",
+          "next": "training",
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "not",
+                "condition": {
+                  "type": "npc_binding_is_visitor"
+                }
+              },
+              {
+                "type": "player_owns_horse"
+              }
+            ]
+          },
+          "whenFalse": "hide"
         },
         {
           "text": "aetherhaven_stablemaster.how",
@@ -391,6 +446,280 @@
           "next": "main_hub"
         }
       ]
+    },
+    "training": {
+      "speaker": "aetherhaven_stablemaster.speaker",
+      "text": "aetherhaven_stablemaster.training.body",
+      "choices": [
+        {
+          "text": "aetherhaven_stablemaster.lesson.speed.1",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "speed",
+            "level": 1
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "speed"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.speed.2",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "speed",
+            "level": 2
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "speed"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.speed.3",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "speed",
+            "level": 3
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "speed"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.speed.4",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "speed",
+            "level": 4
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "speed"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.speed.5",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "speed",
+            "level": 5
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "speed"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.jump.1",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "jump",
+            "level": 1
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "jump"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.jump.2",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "jump",
+            "level": 2
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "jump"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.jump.3",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "jump",
+            "level": 3
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "jump"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.jump.4",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "jump",
+            "level": 4
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "jump"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.jump.5",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "jump",
+            "level": 5
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "jump"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.health.1",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "health",
+            "level": 1
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "health"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.health.2",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "health",
+            "level": 2
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "health"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.health.3",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "health",
+            "level": 3
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "health"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.health.4",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "health",
+            "level": 4
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "health"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.lesson.health.5",
+          "next": null,
+          "condition": {
+            "type": "horse_next_lesson",
+            "stat": "health",
+            "level": 5
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "train_horse",
+              "stat": "health"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_stablemaster.trainedAll",
+          "next": "main_hub",
+          "condition": {
+            "type": "horse_fully_trained"
+          },
+          "whenFalse": "hide"
+        },
+        {
+          "text": "aetherhaven_stablemaster.back",
+          "next": "main_hub"
+        }
+      ],
+      "speechClip": "Talk"
     }
   }
 }

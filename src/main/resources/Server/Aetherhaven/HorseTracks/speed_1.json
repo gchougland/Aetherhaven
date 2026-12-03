@@ -1,0 +1,165 @@
+{
+  "Stat": "speed",
+  "Level": 1,
+  "NameKey": "aetherhaven_stables.track.speed.1",
+  "Name": "Paddock Loop",
+  "Prefab": "Aetherhaven/HorseTracks/Speed_1.prefab.json",
+  "Start": [
+    0.0,
+    0,
+    11.0,
+    0.0
+  ],
+  "StartLine": [
+    0.0,
+    0,
+    4.0
+  ],
+  "Checkpoints": [
+    [
+      17.18,
+      0,
+      0.0
+    ],
+    [
+      36.82,
+      0,
+      0.09
+    ],
+    [
+      40.0,
+      0,
+      18.0
+    ],
+    [
+      22.82,
+      0,
+      22.0
+    ],
+    [
+      3.18,
+      0,
+      21.91
+    ],
+    [
+      0.0,
+      0,
+      4.0
+    ]
+  ],
+  "Laps": 1,
+  "Radius": 4.5,
+  "TimeLimitSeconds": 25,
+  "FallY": -1.6,
+  "LengthBlocks": 117.9,
+  "Trees": [
+    {
+      "At": [
+        -11,
+        12,
+        -2
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_002.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        -10,
+        13,
+        17
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_006.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        -9,
+        13,
+        27
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_007.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        13,
+        16,
+        8
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_001.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        15,
+        13,
+        -8
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_007.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        24,
+        13,
+        -12
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_005.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        26,
+        14,
+        30
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_010.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        27,
+        13,
+        12
+      ],
+      "Prefab": "Trees/Oak/Stage_2/Oak_Stage2_005.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        34,
+        12,
+        -10
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_003.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        36,
+        14,
+        30
+      ],
+      "Prefab": "Trees/Beech/Stage_2/Beech_Stage2_001.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        49,
+        13,
+        6
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_006.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        7,
+        0,
+        -8
+      ],
+      "Prefab": "Trees/Oak/Stage_1/Oak_Stage1_004.prefab.json",
+      "Turn": 1
+    }
+  ]
+}

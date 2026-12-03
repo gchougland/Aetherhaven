@@ -1,0 +1,20 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/Aetherhaven/Horse_Whistle.ogg"
+      ],
+      "RandomSettings": {
+        "MinPitch": -1,
+        "MaxPitch": 1
+      },
+      "Volume": 0
+    }
+  ],
+  "Volume": 2.0,
+  "MaxDistance": 64,
+  "StartAttenuationDistance": 20,
+  "MaxInstance": 4,
+  "PreventSoundInterruption": true,
+  "Parent": "SFX_Attn_Loud"
+}

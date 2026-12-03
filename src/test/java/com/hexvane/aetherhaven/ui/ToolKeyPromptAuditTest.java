@@ -88,6 +88,7 @@ class ToolKeyPromptAuditTest {
             t.put(critter, new Tool(ToolKeyPrompts.CRITTER));
         }
         t.put("Aetherhaven_Charter_Ring", new Tool(ToolKeyPrompts.CHARTER_RING));
+        t.put("Aetherhaven_Horse_Whistle", new Tool(ToolKeyPrompts.HORSE_WHISTLE));
         t.put("Aetherhaven_Strongbox_Wooden", new Tool(ToolKeyPrompts.STRONGBOX));
         t.put("Aetherhaven_Strongbox_Iron", new Tool(ToolKeyPrompts.STRONGBOX));
         t.put("Aetherhaven_Strongbox_Gilded", new Tool(ToolKeyPrompts.STRONGBOX));

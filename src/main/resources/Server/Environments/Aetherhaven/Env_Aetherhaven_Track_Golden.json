@@ -1,0 +1,251 @@
+{
+  "WaterTint": "#3f7f6f",
+  "SpawnDensity": 0.0,
+  "Tags": {
+    "Aetherhaven": [
+      "HorseTrack"
+    ]
+  },
+  "WeatherForecasts": {
+    "0": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "1": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "2": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "3": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "4": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "5": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "6": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "7": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "8": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "9": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "10": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "11": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "12": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "13": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "14": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "15": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "16": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "17": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "18": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "19": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "20": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "21": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "22": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ],
+    "23": [
+      {
+        "WeatherId": "Zone1_Sunny",
+        "Weight": 50
+      },
+      {
+        "WeatherId": "Zone1_Autumn_Forest_Windy",
+        "Weight": 20
+      }
+    ]
+  }
+}

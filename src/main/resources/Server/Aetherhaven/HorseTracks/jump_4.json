@@ -1,0 +1,323 @@
+{
+  "Stat": "jump",
+  "Level": 4,
+  "NameKey": "aetherhaven_stables.track.jump.4",
+  "Name": "Hedgerow Line",
+  "Prefab": "Aetherhaven/HorseTracks/Jump_4.prefab.json",
+  "Start": [
+    3.0,
+    0,
+    0.0,
+    270.0
+  ],
+  "StartLine": [
+    8.0,
+    0,
+    0.0
+  ],
+  "Checkpoints": [
+    [
+      21.0,
+      0,
+      0.0
+    ],
+    [
+      41.15,
+      0,
+      0.0
+    ],
+    [
+      57.0,
+      0,
+      11.68
+    ],
+    [
+      74.22,
+      0,
+      22.0
+    ],
+    [
+      100.22,
+      0,
+      22.0
+    ],
+    [
+      114.0,
+      0,
+      8.25
+    ],
+    [
+      167.0,
+      0,
+      0.0
+    ]
+  ],
+  "Laps": 1,
+  "Radius": 4.5,
+  "TimeLimitSeconds": 65,
+  "FallY": -1.6,
+  "LengthBlocks": 208.9,
+  "Trees": [
+    {
+      "At": [
+        -11,
+        12,
+        -2
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_002.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        -5,
+        11,
+        7
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_008.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        13,
+        16,
+        8
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_001.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        15,
+        13,
+        -8
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_007.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        24,
+        13,
+        -12
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_005.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        34,
+        12,
+        -10
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_003.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        47,
+        14,
+        18
+      ],
+      "Prefab": "Trees/Beech/Stage_2/Beech_Stage2_001.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        52,
+        15,
+        -12
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_006.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        58,
+        14,
+        30
+      ],
+      "Prefab": "Trees/Oak/Stage_2/Oak_Stage2_008.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        63,
+        12,
+        -3
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_006.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        67,
+        13,
+        30
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_006.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        83,
+        15,
+        31
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_009.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        84,
+        16,
+        13
+      ],
+      "Prefab": "Trees/Beech/Stage_2/Beech_Stage2_001.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        95,
+        14,
+        29
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_010.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        99,
+        16,
+        14
+      ],
+      "Prefab": "Trees/Beech/Stage_2/Beech_Stage2_005.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        106,
+        16,
+        6
+      ],
+      "Prefab": "Trees/Beech/Stage_2/Beech_Stage2_005.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        110,
+        14,
+        29
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_005.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        113,
+        13,
+        -8
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_003.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        119,
+        13,
+        19
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_001.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        125,
+        12,
+        8
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_007.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        126,
+        16,
+        -8
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_008.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        135,
+        14,
+        7
+      ],
+      "Prefab": "Trees/Oak/Stage_2/Oak_Stage2_007.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        141,
+        13,
+        -10
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_008.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        146,
+        14,
+        7
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_011.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        150,
+        12,
+        -8
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_001.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        163,
+        13,
+        -9
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_004.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        170,
+        16,
+        10
+      ],
+      "Prefab": "Trees/Oak/Stage_2/Oak_Stage2_009.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        180,
+        16,
+        -7
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_010.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        7,
+        0,
+        -8
+      ],
+      "Prefab": "Trees/Oak/Stage_1/Oak_Stage1_004.prefab.json",
+      "Turn": 1
+    }
+  ]
+}

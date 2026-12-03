@@ -17,22 +17,16 @@ class StablesPolicyTest {
     private static final Path RESOURCES = Path.of("src/main/resources");
 
     @Test
-    void aPlayerMayBuyTwoHorsesPerTownAndTheCountSurvivesASave() {
+    void theTownSaleCountSurvivesASave() {
         TownStables stables = new TownStables();
         UUID rider = UUID.randomUUID();
         UUID other = UUID.randomUUID();
-        assertEquals(StablesPolicy.Refusal.NONE, StablesPolicy.check(true, stables.horsesBought(rider), true, true));
         assertEquals(1, stables.recordHorse(rider));
-        assertEquals(StablesPolicy.Refusal.NONE, StablesPolicy.check(true, stables.horsesBought(rider), true, true));
-        assertEquals(2, stables.recordHorse(rider));
-        assertEquals(StablesPolicy.Refusal.LIMIT_REACHED, StablesPolicy.check(true, stables.horsesBought(rider), true, true));
-        assertEquals(StablesPolicy.Refusal.NONE, StablesPolicy.check(true, stables.horsesBought(other), true, true));
-
         Gson gson = new Gson();
         TownStables restored = gson.fromJson(gson.toJson(stables), TownStables.class);
-        assertEquals(2, restored.horsesBought(rider));
+        assertEquals(1, restored.horsesBought(rider));
         assertEquals(0, restored.horsesBought(other));
-        assertEquals(2, restored.totalHorses());
+        assertEquals(1, restored.totalHorses());
         // A town saved before the stables existed has no field at all.
         TownStables old = gson.fromJson("{}", TownStables.class);
         assertEquals(0, old.horsesBought(rider));
@@ -41,11 +35,11 @@ class StablesPolicyTest {
 
     @Test
     void refusalsComeInTheOrderAPlayerShouldHearThem() {
-        assertEquals(StablesPolicy.Refusal.NO_STABLES, StablesPolicy.check(false, 2, false, false));
-        assertEquals(StablesPolicy.Refusal.LIMIT_REACHED, StablesPolicy.check(true, 2, false, false));
-        assertEquals(StablesPolicy.Refusal.PADDOCK_NOT_LOADED, StablesPolicy.check(true, 0, false, false));
-        assertEquals(StablesPolicy.Refusal.NOT_ENOUGH_GOLD, StablesPolicy.check(true, 1, true, false));
-        assertEquals(0, StablesPolicy.PRICE_GOLD % 5, "prices are multiples of five");
+        assertEquals(StablesPolicy.Refusal.NO_STABLES, StablesPolicy.check(false, true, false, false));
+        assertEquals(StablesPolicy.Refusal.ALREADY_OWNED, StablesPolicy.check(true, true, false, false));
+        assertEquals(StablesPolicy.Refusal.PADDOCK_NOT_LOADED, StablesPolicy.check(true, false, false, false));
+        assertEquals(StablesPolicy.Refusal.NOT_ENOUGH_GOLD, StablesPolicy.check(true, false, true, false));
+        assertEquals(StablesPolicy.Refusal.NONE, StablesPolicy.check(true, false, true, true));
     }
 
     @Test
@@ -58,7 +52,11 @@ class StablesPolicyTest {
         assertTrue(sale.lines().anyMatch(line -> line.startsWith("buy.failed=")));
         assertTrue(sale.lines().anyMatch(line -> line.startsWith("buy.doneBeside=")));
         String villager = Files.readString(RESOURCES.resolve("Server/Languages/en-US/aetherhaven_stablemaster.lang"));
-        assertTrue(villager.contains("(" + StablesPolicy.PRICE_GOLD + " gold)"), "the dialogue choice must show the real price");
+        long price = JsonParser.parseString(Files.readString(RESOURCES.resolve("Server/Aetherhaven/Mounts/horse.json")))
+            .getAsJsonObject().get("PriceGold").getAsLong();
+        assertEquals(0, price % 5, "prices are multiples of five");
+        assertTrue(villager.contains("(" + price + " gold)"), "the dialogue choice must show the real price");
+        assertTrue(sale.contains("costs " + price + " gold"), "the refusal must show the real price");
     }
 
     @Test

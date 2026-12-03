@@ -1,0 +1,46 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_stables.items.Aetherhaven_Horse_Whistle.name",
+    "Description": "aetherhaven_stables.items.Aetherhaven_Horse_Whistle.description"
+  },
+  "Categories": [
+    "Items.Tools",
+    "Aetherhaven.All"
+  ],
+  "Quality": "Uncommon",
+  "ItemLevel": 10,
+  "MaxStack": 1,
+  "PlayerAnimationsId": {
+    "Parent": "Item",
+    "Animations": {
+      "TootHorn": {
+        "ThirdPerson": "Characters/Animations/TootHorn.blockyanim",
+        "FirstPerson": "Characters/Animations/TootHorn_FPS.blockyanim",
+        "Speed": 1.4,
+        "Looping": false
+      }
+    }
+  },
+  "Interactions": {
+    "Secondary": {
+      "RequireNewClick": true,
+      "Interactions": [
+        "Aetherhaven_Horse_Whistle_Secondary"
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.horseWhistle.secondary"
+    }
+  },
+  "Model": "Items/Aetherhaven/Horse_Whistle/Horse_Whistle.blockymodel",
+  "Texture": "Items/Aetherhaven/Horse_Whistle/Horse_Whistle.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Horse_Whistle.png",
+  "Tags": {
+    "Type": [
+      "Tool"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "Set": "Aetherhaven",
+  "ItemSoundSetId": "ISS_Weapons_Wood"
+}

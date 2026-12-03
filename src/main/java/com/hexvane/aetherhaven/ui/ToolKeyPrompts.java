@@ -48,7 +48,9 @@ public enum ToolKeyPrompts {
     CHARTER_RING("charterRing"),
     /** The three strongboxes: the one input opens the lock. */
     STRONGBOX("strongbox"),
-    BRIDGE_BUILDER("bridgeBuilder");
+    BRIDGE_BUILDER("bridgeBuilder"),
+    /** Horse Whistle: one input, call your horse. */
+    HORSE_WHISTLE("horseWhistle");
 
     /** Every critter item that sets its creature free on the secondary input (5.0 critters). */
     public static final java.util.List<String> CRITTER_ITEMS = java.util.List.of(
@@ -111,6 +113,7 @@ public enum ToolKeyPrompts {
         items.put("Aetherhaven_Strongbox_Iron", STRONGBOX);
         items.put("Aetherhaven_Strongbox_Gilded", STRONGBOX);
         items.put("Aetherhaven_Bridge_Builder", BRIDGE_BUILDER);
+        items.put("Aetherhaven_Horse_Whistle", HORSE_WHISTLE);
         return Collections.unmodifiableMap(items);
     }
 

@@ -1,0 +1,23 @@
+{
+  "Type": "Serial",
+  "Interactions": [
+    {
+      "Type": "ResetCooldown",
+      "Cooldown": {
+        "Cooldown": 3
+      }
+    },
+    {
+      "Type": "Simple",
+      "RunTime": 0.6,
+      "Effects": {
+        "ItemAnimationId": "TootHorn",
+        "ClearAnimationOnFinish": true,
+        "WorldSoundEventId": "SFX_Aetherhaven_Horse_Whistle"
+      }
+    },
+    {
+      "Type": "AetherhavenMountWhistle"
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "Stat": "jump",
+  "Level": 5,
+  "NameKey": "aetherhaven_stables.track.jump.5",
+  "Name": "Outrider's Leap",
+  "Prefab": "Aetherhaven/HorseTracks/Jump_5.prefab.json",
+  "Start": [
+    3.0,
+    0,
+    0.0,
+    270.0
+  ],
+  "StartLine": [
+    8.0,
+    0,
+    0.0
+  ],
+  "Checkpoints": [
+    [
+      21.0,
+      0,
+      0.0
+    ],
+    [
+      41.15,
+      0,
+      0.0
+    ],
+    [
+      65.56,
+      0,
+      3.02
+    ],
+    [
+      74.22,
+      0,
+      22.0
+    ],
+    [
+      100.22,
+      0,
+      22.0
+    ],
+    [
+      126.22,
+      0,
+      22.0
+    ],
+    [
+      133.34,
+      0,
+      0.4
+    ],
+    [
+      193.0,
+      0,
+      0.0
+    ]
+  ],
+  "Laps": 1,
+  "Radius": 4.5,
+  "TimeLimitSeconds": 70,
+  "FallY": -1.6,
+  "LengthBlocks": 234.9,
+  "Trees": [
+    {
+      "At": [
+        -11,
+        12,
+        -2
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_002.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        -5,
+        11,
+        7
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_008.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        13,
+        16,
+        8
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_001.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        15,
+        13,
+        -8
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_007.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        24,
+        13,
+        -12
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_005.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        34,
+        12,
+        -10
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_003.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        47,
+        13,
+        11
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_008.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        52,
+        15,
+        -12
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_006.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        56,
+        15,
+        23
+      ],
+      "Prefab": "Trees/Oak/Stage_2/Oak_Stage2_001.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        63,
+        12,
+        -11
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_003.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        63,
+        13,
+        28
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_007.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        72,
+        11,
+        8
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_008.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        83,
+        15,
+        31
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_009.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        84,
+        16,
+        13
+      ],
+      "Prefab": "Trees/Beech/Stage_2/Beech_Stage2_001.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        95,
+        14,
+        29
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_010.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        99,
+        16,
+        14
+      ],
+      "Prefab": "Trees/Beech/Stage_2/Beech_Stage2_005.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        110,
+        14,
+        29
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_005.prefab.json",
+      "Turn": 1
+    },
+    {
+      "At": [
+        113,
+        14,
+        13
+      ],
+      "Prefab": "Trees/Beech/Stage_2/Beech_Stage2_002.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        119,
+        15,
+        29
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_006.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        121,
+        11,
+        6
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_003.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        133,
+        11,
+        -8
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_001.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        133,
+        16,
+        29
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_008.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        137,
+        13,
+        18
+      ],
+      "Prefab": "Trees/Oak/Stage_2/Oak_Stage2_003.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        142,
+        15,
+        8
+      ],
+      "Prefab": "Trees/Oak/Stage_2/Oak_Stage2_001.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        147,
+        12,
+        -11
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_008.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        152,
+        14,
+        7
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_010.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        163,
+        13,
+        -9
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_004.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        170,
+        16,
+        10
+      ],
+      "Prefab": "Trees/Oak/Stage_2/Oak_Stage2_009.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        180,
+        13,
+        -13
+      ],
+      "Prefab": "Trees/Birch/Stage_2/Birch_Stage2_004.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        183,
+        13,
+        10
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_008.prefab.json",
+      "Turn": 0
+    },
+    {
+      "At": [
+        196,
+        11,
+        8
+      ],
+      "Prefab": "Trees/Ash/Stage_1/Ash_Stage1_004.prefab.json",
+      "Turn": 2
+    },
+    {
+      "At": [
+        204,
+        16,
+        -2
+      ],
+      "Prefab": "Trees/Oak/Stage_3/Oak_Stage3_007.prefab.json",
+      "Turn": 3
+    },
+    {
+      "At": [
+        7,
+        0,
+        -8
+      ],
+      "Prefab": "Trees/Oak/Stage_1/Oak_Stage1_004.prefab.json",
+      "Turn": 1
+    }
+  ]
+}

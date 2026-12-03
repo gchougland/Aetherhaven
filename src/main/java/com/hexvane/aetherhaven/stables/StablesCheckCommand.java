@@ -147,24 +147,18 @@ public final class StablesCheckCommand extends AbstractAsyncCommand {
         var building = plugin.getConstructionCatalog().get(StablesPolicy.CONSTRUCTION_ID);
         require(building != null, "building", StablesPolicy.CONSTRUCTION_ID + " is not in the construction catalog");
         require(NPCPlugin.get().getIndex("Aetherhaven_Stablemaster") >= 0, "villager", "role Aetherhaven_Stablemaster did not load");
-        require(NPCPlugin.get().getIndex(StablesPolicy.HORSE_ROLE) >= 0, "horse", "role " + StablesPolicy.HORSE_ROLE + " did not load");
-        require(StablesPolicy.PRICE_GOLD > 0 && StablesPolicy.PRICE_GOLD % 5 == 0, "price", "not a multiple of five");
-
-        TownStables scratch = new TownStables();
-        UUID rider = new UUID(0L, 77L);
-        for (int i = 0; i < StablesPolicy.MAX_HORSES_PER_PLAYER; i++) {
-            require(
-                StablesPolicy.check(true, scratch.horsesBought(rider), true, true) == StablesPolicy.Refusal.NONE,
-                "rules", "horse " + (i + 1) + " was refused");
-            scratch.recordHorse(rider);
-        }
+        var horse = com.hexvane.aetherhaven.stables.mount.MountTypeCatalog.get(StablesPolicy.MOUNT_TYPE);
+        require(horse != null, "mount", "mount type " + StablesPolicy.MOUNT_TYPE + " did not load");
+        require(NPCPlugin.get().getIndex(horse.role()) >= 0, "horse", "role " + horse.role() + " did not load");
+        require(com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(horse.whistleItem()) != null,
+            "whistle", "item " + horse.whistleItem() + " did not load");
+        require(horse.priceGold() > 0 && horse.priceGold() % 5 == 0, "price", "not a multiple of five");
+        require(StablesPolicy.check(true, false, true, true) == StablesPolicy.Refusal.NONE, "rules", "a first horse was refused");
+        require(StablesPolicy.check(true, true, true, true) == StablesPolicy.Refusal.ALREADY_OWNED, "rules", "a second horse was sold");
         require(
-            StablesPolicy.check(true, scratch.horsesBought(rider), true, true) == StablesPolicy.Refusal.LIMIT_REACHED,
-            "rules", "a third horse was allowed");
-        require(
-            StablesPolicy.check(true, 0, false, true) == StablesPolicy.Refusal.PADDOCK_NOT_LOADED,
+            StablesPolicy.check(true, false, false, true) == StablesPolicy.Refusal.PADDOCK_NOT_LOADED,
             "rules", "a sale went ahead with the paddock unloaded");
-        return "plot_stables, the Stablemaster and " + StablesPolicy.HORSE_ROLE + " loaded; a horse costs "
-            + StablesPolicy.PRICE_GOLD + " gold, " + StablesPolicy.MAX_HORSES_PER_PLAYER + " per player per town.";
+        return "plot_stables, the Stablemaster, " + horse.role() + " and " + horse.whistleItem() + " loaded; a horse costs "
+            + horse.priceGold() + " gold, one per rider.";
     }
 }
