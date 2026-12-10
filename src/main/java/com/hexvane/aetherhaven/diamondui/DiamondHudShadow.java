@@ -6,14 +6,12 @@ import com.hypixel.hytale.server.core.ui.Anchor;
 import com.hypixel.hytale.server.core.ui.PatchStyle;
 import com.hypixel.hytale.server.core.ui.Value;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
-import java.util.Arrays;
 import java.util.function.DoubleFunction;
 
-/** The info HUD's letter shadows. Look: option A (Brandon's pick 2026-12-09), a soft dark copy of each shape like his
- *  "Link... Navi..." reference; the pictures NameShadow_xxxx carry the look.
+/** The info HUD's letter shadows: a soft dark copy of each letter shape (the pictures NameShadow_xxxx).
  *  - InfoHud.applyClock / applyDate / titleCommands call show(...) instead of NameFont.show: season, day, clock, quest titles.
  *  - The Year line and the season diamond follow along (setText / setBool).
- *  - InfoHud.rewrite hands its result to quest(...): the quest line's words are copied to its five dark copies. */
+ *  - Quest lines are drawn by QuestLetters; quest(...) here only copies their words to the four dark label copies. */
 final class DiamondHudShadow {
     static final int SLOTS = 28;        // season / day / clock
     static final int QUEST_SLOTS = 36;  // a quest title (InfoHud.titleCommands uses 36)
@@ -38,7 +36,7 @@ final class DiamondHudShadow {
     /** same as NameFont.show for a quest title (36 slots), then the shadows */
     static void show(UICommandBuilder ui, String group, String prefix, String text, double size, double x, int height, int top, String tint,
                      double from, DoubleFunction<String> shade, int slots) {
-        WIDE.set(Boolean.TRUE);       // quest titles: a little more room between letters and words (debug13)
+        WIDE.set(Boolean.TRUE);       // quest titles: a little more room between letters and words
         try {
             NameFont.show(ui, group, prefix, text, size, x, height, top, tint, from, shade, slots);
             shadows(ui, group, prefix, text, size, x, height, top, Math.min(slots, QUEST_SLOTS));
@@ -106,11 +104,10 @@ final class DiamondHudShadow {
         return ui;
     }
 
-    /** InfoHud.rewrite's result: every Set on a quest line (#QuestObjectives) is repeated on its five dark copies:
-     *  the words as plain text (so the copies keep their own dark colour), the visibility and the alignment. */
-    /** InfoHud.rewrite(uuid, cmds, lang) returns only the commands it ADDS to the packet (null = none); the objective text
-     *  itself stays in the packet's own commands. So the shadows are made from both: the packet's commands (orig) and
-     *  the added ones (extra), and returned after the added ones. debug5 looked only at the added ones, so no shadow. */
+    /** Every Set on a quest line (#QuestObjectives) repeated on its four dark copies: the words as plain text (so the
+     *  copies keep their own dark colour), the visibility and the alignment. InfoHud.rewrite returns only the commands
+     *  it adds (extra, null = none); the objective text itself stays in the packet's own commands (orig), so both are read.
+     *  QuestLetters uses this only for a HUD with no player id. */
     static CustomUICommand[] quest(CustomUICommand[] extra, CustomUICommand[] orig, String lang) {
         try {
             CustomUICommand[] a = shadows(orig, lang), b = shadows(extra, lang);
@@ -124,14 +121,6 @@ final class DiamondHudShadow {
         } catch (RuntimeException e) {
             return extra;
         }
-    }
-
-    static CustomUICommand[] quest(CustomUICommand[] cmds, String lang) {
-        CustomUICommand[] more = shadows(cmds, lang);
-        if (cmds == null || more.length == 0) return cmds;
-        CustomUICommand[] out = Arrays.copyOf(cmds, cmds.length + more.length);
-        System.arraycopy(more, 0, out, cmds.length, more.length);
-        return out;
     }
 
     private static final CustomUICommand[] NONE = new CustomUICommand[0];

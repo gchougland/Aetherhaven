@@ -1,5 +1,5 @@
 $M = "MuseumLedgerTheme_Diamond.ui";
-// Diamond UI debug14: one-line key row like every tool HUD: gold key words in a 150 column, beige description.
+// Diamond UI: one-line key row like every tool HUD: gold key words in a 150 column, beige description.
 Group {
   LayoutMode: Left;
   Anchor: (Bottom: 3);

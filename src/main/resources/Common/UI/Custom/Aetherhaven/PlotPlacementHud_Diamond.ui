@@ -7,7 +7,7 @@ $K = "DiamondKit_Diamond.ui";
 @TpGold = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #d6b46a, Wrap: true);
 @TpDim = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
 @TpWarn = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #e8a0a0, Wrap: true);
-// Diamond UI debug14: the same tool panel as every tool HUD.
+// Diamond UI: the same tool panel as every tool HUD.
 Group #PlacementHudRoot {
   Anchor: (Left: 10, Top: 14, Width: 502);
   LayoutMode: Top;

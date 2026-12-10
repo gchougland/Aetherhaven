@@ -37,7 +37,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.joml.Vector3i;
 
-public final class ShopSpotConfigPage extends AetherhavenInteractiveCustomUIPage<ShopSpotConfigPage.PageData> {
+public final class ShopSpotConfigPage extends AetherhavenInteractiveCustomUIPage<ShopSpotConfigPage.PageData> implements ShowsTownGold {
     private static final String MSG = "aetherhaven_shop.aetherhaven.shop.config";
 
     private boolean templateAppended;

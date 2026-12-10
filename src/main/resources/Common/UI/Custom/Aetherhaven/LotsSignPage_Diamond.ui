@@ -1,7 +1,7 @@
 $C = "../Common.ui";
 $B = "MuseumLedgerTheme_Diamond.ui";
 $K = "DiamondKit_Diamond.ui";
-// Diamond UI: the lot sign in our look. Title plate, lot name with its price, then (debug8 redesign) two cards: the size
+// Diamond UI: the lot sign in our look. Title plate, lot name with its price, then two cards: the size
 // and the listing (private / sale / rent as one bar with a warm glow and a gold line on the chosen one, the rent stepper),
 // round chevron keys, one Btn_A primary bottom right, links for the rest (red for danger).
 @Round = (Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopRound.png")), Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopRoundHover.png")), Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopRoundHover.png")), Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopRound.png", Color: #ffffff(0.4))));

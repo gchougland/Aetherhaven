@@ -51,7 +51,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /** Purchase workplace output unlocks for the current production plot (opened from {@link ProductionStoragePage}). */
-public final class ProductionStorageUnlocksPage extends AetherhavenInteractiveCustomUIPage<ProductionStorageUnlocksPage.PageData> {
+public final class ProductionStorageUnlocksPage extends AetherhavenInteractiveCustomUIPage<ProductionStorageUnlocksPage.PageData> implements ShowsTownGold {
     private static final String ROWS = "#Content #GridScroll #UnlockRows";
     private static final String ERR_MSG = "#Content #ErrMsg";
     private static final String DETAIL_PANEL = "#Content #DetailPanel";

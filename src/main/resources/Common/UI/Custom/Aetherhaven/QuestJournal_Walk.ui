@@ -541,11 +541,15 @@ $C.@PageOverlay {
           LayoutMode: Middle;
           Anchor: (Height: 100, Bottom: 6);
           Group {
-            Anchor: (Width: 1080, Height: 100);   // debug13: 120 more on each side so the ribbon can fade out past the outer tabs
+            Anchor: (Width: 1080, Height: 100);   // 120 more on each side so the ribbon can fade out past the outer tabs
             LayoutMode: Full;
-            // debug11 (Brandon picked C): a see-through dark ribbon behind the tab row, thin gold lines above and below, short faded ends;
+            // a see-through dark ribbon behind the tab row, thin gold lines above and below, short faded ends;
             // a tight shadow under each diamond; the words get the Year line's shadow (copies at -1/+1, +1/+1, 0/0, 0/+2).
-            Group { Anchor: (Left: 0, Top: 0, Width: 1028, Height: 100); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabRibbon.png"); }   // centred on the tabs (154..874), solid under every tab, fades out past Town and Settings
+            // the ribbon spans 0..1028, centred on the tabs (154..874), solid under every tab, fading out past Town and Settings:
+            // two faded ends and a stretched middle strip
+            Group { Anchor: (Left: 0, Top: 0, Width: 98, Height: 100); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabRibbonL.png"); }
+            Group { Anchor: (Left: 98, Top: 0, Width: 832, Height: 100); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabRibbonM.png"); }
+            Group { Anchor: (Left: 930, Top: 0, Width: 98, Height: 100); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabRibbonR.png"); }
             Group { Anchor: (Left: 118, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }
             Group { Anchor: (Left: 238, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }
             Group { Anchor: (Left: 358, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }

@@ -134,6 +134,8 @@ public final class PlayerTownJournalState implements Component<EntityStore> {
             .add()
             .append(new KeyedCodec<>("HudShowGold", Codec.BOOLEAN), (c, v) -> c.hudShowGold = valueOr(v, true), c -> c.hudShowGold)
             .add()
+            .append(new KeyedCodec<>("HudGoldAuto", Codec.BOOLEAN), (c, v) -> c.hudGoldAuto = valueOr(v, false), c -> c.hudGoldAuto)
+            .add()
             .append(new KeyedCodec<>("HudShowQuests", Codec.BOOLEAN), (c, v) -> c.hudShowQuests = valueOr(v, true), c -> c.hudShowQuests)
             .add()
             .append(new KeyedCodec<>("HudStatusPlacement", Codec.STRING), (c, v) -> c.hudStatusPlacement = placement(v, "TOP_RIGHT"), c -> c.hudStatusPlacement)
@@ -268,6 +270,8 @@ public final class PlayerTownJournalState implements Component<EntityStore> {
     private float hudBackgroundOpacity;
     private boolean hudShowDate = true;
     private boolean hudShowGold = true;
+    /** With hudShowGold on: true = the coin row only comes up at shops and other gold screens ("Show total gold": Auto). */
+    private boolean hudGoldAuto;
     private boolean hudShowQuests = true;
     @Nonnull
     private String hudStatusPlacement = "TOP_RIGHT";
@@ -345,6 +349,7 @@ public final class PlayerTownJournalState implements Component<EntityStore> {
         c.hudBackgroundOpacity = hudBackgroundOpacity;
         c.hudShowDate = hudShowDate;
         c.hudShowGold = hudShowGold;
+        c.hudGoldAuto = hudGoldAuto;
         c.hudShowQuests = hudShowQuests;
         c.hudStatusPlacement = hudStatusPlacement;
         c.hudStatusX = hudStatusX;
@@ -486,6 +491,14 @@ public final class PlayerTownJournalState implements Component<EntityStore> {
         return hudShowGold;
     }
 
+    public boolean isHudGoldAuto() {
+        return hudGoldAuto;
+    }
+
+    public void setHudGoldAuto(boolean auto) {
+        hudGoldAuto = auto;
+    }
+
     public boolean isHudShowQuests() {
         return hudShowQuests;
     }
@@ -542,6 +555,7 @@ public final class PlayerTownJournalState implements Component<EntityStore> {
 
     public void resetHudPreferences() {
         setHudPreferences(true, true, true, true, "TOP_RIGHT", 0, 0, "TOP_RIGHT", 0, 164);
+        hudGoldAuto = false;
         hudBackgroundOpacity = 0f;
         dialogueSpeechEnabled = true;
         dialogueSpeechVolumePercent = 70;

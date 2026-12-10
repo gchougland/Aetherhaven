@@ -414,7 +414,7 @@ $C.@PageOverlay {
   LayoutMode: Full;
   Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
 
-    Anchor: (Width: 520, Height: 352);   // debug8+: fits the birthday / welcome content (was 440, empty at the bottom)
+    Anchor: (Width: 520, Height: 352);   // fits the birthday / welcome content (was 440, empty at the bottom)
 
     
 

@@ -41,7 +41,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.joml.Vector3i;
 
-public final class TownExpansionPage extends AetherhavenInteractiveCustomUIPage<TownExpansionPage.PageData> {
+public final class TownExpansionPage extends AetherhavenInteractiveCustomUIPage<TownExpansionPage.PageData> implements ShowsTownGold {
     private static final int GRID = 7;
     private static final int CHUNK_GROUP = TownTerritoryClaims.CLAIM_BLOCK_CHUNK_SIZE;
     private static final String GRID_ROWS = "#MapGridRows";

@@ -32,7 +32,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /** Thin world quest board UI (per player profile, no town required). */
-public final class WorldQuestBoardPage extends AetherhavenInteractiveCustomUIPage<WorldQuestBoardPage.PageData> {
+public final class WorldQuestBoardPage extends AetherhavenInteractiveCustomUIPage<WorldQuestBoardPage.PageData> implements ShowsTownGold {
     private static final String CARD_ROW = "#QuestBoardRoot #Content #CardRowScroll #CardRow";
 
     private boolean templateAppended;

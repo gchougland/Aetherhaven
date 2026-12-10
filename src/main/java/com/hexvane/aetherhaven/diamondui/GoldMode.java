@@ -1,6 +1,7 @@
 package com.hexvane.aetherhaven.diamondui;
 
 import com.hexvane.aetherhaven.ui.PlayerTownJournalState;
+import com.hexvane.aetherhaven.ui.ShowsTownGold;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.Packet;
@@ -18,26 +19,16 @@ import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.lang.reflect.Field;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Collections;
 import java.util.Map;
-import java.util.Properties;
-import java.util.Set;
-import java.util.UUID;
 import java.util.WeakHashMap;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * "Show total gold" in the journal settings: Auto / On / Off.
- *  On   = Aetherhaven's setting on (hudShowGold true): the coin row always shows. The default.
- *  Auto = Aetherhaven's setting on and the player is in hud-gold.properties ("auto"): the coin row only comes up
- *         at shops, shop spots, quest boards and plot signs, then fades (InfoHud.tickWorld -> coins).
- *  Off  = Aetherhaven's own setting off (hudShowGold false).
+ * "Show total gold" in the journal settings: Auto / On / Off, all kept in the player's {@link PlayerTownJournalState}.
+ *  On   = HudShowGold on, HudGoldAuto off: the coin row always shows. The default.
+ *  Auto = HudShowGold on, HudGoldAuto on: the coin row only comes up while the player looks at a quest board or plot
+ *         sign, holds the shop spot tool, or has a {@link ShowsTownGold} screen open, then fades (InfoHud.tickWorld -> coins).
+ *  Off  = HudShowGold off.
  * The HUD reads the saved setting every tick (InfoHud.update -> tick), so a new HUD state can't forget it.
  */
 final class GoldMode {
@@ -52,14 +43,6 @@ final class GoldMode {
 
     /** the mode each live HUD state was last drawn with */
     private static final Map<InfoHud.St, Integer> SEEN = Collections.synchronizedMap(new WeakHashMap<>());
-    /** players who picked Auto */
-    private static final Set<UUID> AUTO_PLAYERS = ConcurrentHashMap.newKeySet();
-    /** pages that bring the coin row up in Auto (by class simple name; any page with "Shop" or "QuestBoard" in it also does) */
-    private static final Set<String> AUTO_PAGES = Set.of("ShopSpotBuyPage", "TreasuryPage", "PropShopPage", "PlotConstructionPage",
-            "PlotCraftingPage", "ProductionStorageUnlocksPage", "JewelryCraftingPage", "JewelryAppraisalPage", "BlacksmithRepairPage",
-            "TownExpansionPage", "CharterAmendmentsPage");
-    private static volatile boolean loaded;
-    private static volatile Path file;
 
     private GoldMode() {}
 
@@ -93,14 +76,12 @@ final class GoldMode {
         try {
             if (pr == null || player == null) return true;
             PlayerTownJournalState s = state(pr);
-            if (s == null || mode(pr.getUuid(), s.isHudShowGold()) != AUTO) return true;
+            if (s == null || mode(s) != AUTO) return true;
             if (block != null && (block.contains("Quest_Board") || block.contains("Plot_Sign"))) return true;
             if (player.getHudManager().getCustomHud("AetherhavenShopSpot") != null) return true;
             CustomUIPage page = player.getPageManager().getCustomPage();
-            if (page == null) return false;
-            String name = page.getClass().getSimpleName();
-            return name.contains("Shop") || name.contains("QuestBoard") || AUTO_PAGES.contains(name);
-        } catch (Throwable t) {
+            return page instanceof ShowsTownGold;
+        } catch (RuntimeException e) {
             return true;
         }
     }
@@ -111,7 +92,7 @@ final class GoldMode {
             if (pr == null || player == null || st == null) return;
             PlayerTownJournalState s = state(pr);
             if (s == null) return;
-            int m = mode(pr.getUuid(), s.isHudShowGold());
+            int m = mode(s);
             Integer old = SEEN.put(st, m);
             if (old != null && old == m) return;
             UICommandBuilder ui = new UICommandBuilder();
@@ -121,7 +102,7 @@ final class GoldMode {
             if (st.qTop != null) ui.setObject("#QuestPanel.Anchor", InfoHud.anchor(st, false));
             if (st.placeOn) InfoHud.placeAnchor(ui, st);
             InfoHud.send(pr, player, ui);
-        } catch (Throwable ignored) {
+        } catch (RuntimeException ignored) {
         }
     }
 
@@ -129,33 +110,29 @@ final class GoldMode {
 
     /** JournalStyle.foot (whole journal built): the three words answer clicks */
     static void bind(UIEventBuilder ev) {
-        try {
-            for (int i = 0; i < IDS.length; i++)
-                ev.addEventBinding(CustomUIEventBindingType.Activating, ROW + IDS[i], new EventData().append("Action", ACTIONS[i]), false);
-        } catch (Throwable ignored) {
-        }
+        for (int i = 0; i < IDS.length; i++)
+            ev.addEventBinding(CustomUIEventBindingType.Activating, ROW + IDS[i], new EventData().append("Action", ACTIONS[i]), false);
     }
 
     /** JournalStyle.onOutbound, every journal packet: light the right word when the page sets the gold box */
     static void words(PlayerRef pr, CustomPage page, UICommandBuilder ui) {
         try {
             if (pr == null || page == null || page.commands == null) return;
-            Boolean val = null;
+            Boolean gold = null;     // the page's own gold box, when this packet sets it
             boolean whole = false;
             for (CustomUICommand c : page.commands) {
                 if (c == null) continue;
                 if (c.type == CustomUICommandType.Set && c.selector != null && c.selector.endsWith(CHECK) && c.data != null)
-                    val = c.data.contains("true");
+                    gold = c.data.contains("true");
                 else if (c.type == CustomUICommandType.Append && c.text != null && c.text.trim().equals("Aetherhaven/QuestJournal_Walk.ui"))
                     whole = true;
             }
-            if (val == null && whole) {
-                PlayerTownJournalState s = state(pr);
-                if (s != null) val = s.isHudShowGold();
-            }
-            if (val == null) return;
-            paint(ui, mode(pr.getUuid(), val));
-        } catch (Throwable ignored) {
+            if (gold == null && !whole) return;
+            PlayerTownJournalState s = state(pr);
+            if (s == null) return;
+            boolean on = gold != null ? gold : s.isHudShowGold();
+            paint(ui, !on ? OFF : s.isHudGoldAuto() ? AUTO : ON);
+        } catch (RuntimeException ignored) {
         }
     }
 
@@ -169,114 +146,48 @@ final class GoldMode {
 
     /** JournalStyle.onInbound, first: true = ours, handled */
     static boolean inbound(PlayerRef pr, Packet p) {
-        try {
-            if (pr == null || !(p instanceof CustomPageEvent e) || e.type != CustomPageEventType.Data || e.data == null) return false;
-            String d = e.data;
-            if (d.contains("PersonalSettingsReset")) {
-                // Aetherhaven's reset turns gold back on: that is On
-                auto(pr.getUuid(), false);
-                return false;
-            }
-            int m = d.contains("\"AFGoldAuto\"") ? AUTO : d.contains("\"AFGoldOn\"") ? ON : d.contains("\"AFGoldOff\"") ? OFF : 0;
-            if (m == 0) return false;
-            Ref<EntityStore> ref = pr.getReference();
-            if (ref == null || !ref.isValid()) return true;
-            Store<EntityStore> store = ref.getStore();
-            store.getExternalData().getWorld().execute(() -> apply(pr, ref, store, m));
-            return true;
-        } catch (Throwable t) {
-            return false;
-        }
+        if (pr == null || !(p instanceof CustomPageEvent e) || e.type != CustomPageEventType.Data || e.data == null) return false;
+        String d = e.data;
+        int m = d.contains("\"AFGoldAuto\"") ? AUTO : d.contains("\"AFGoldOn\"") ? ON : d.contains("\"AFGoldOff\"") ? OFF : 0;
+        if (m == 0) return false;
+        Ref<EntityStore> ref = pr.getReference();
+        if (ref == null || !ref.isValid()) return true;
+        Store<EntityStore> store = ref.getStore();
+        store.getExternalData().getWorld().execute(() -> apply(ref, store, m));
+        return true;
     }
 
-    private static void apply(PlayerRef pr, Ref<EntityStore> ref, Store<EntityStore> store, int m) {
-        try {
-            if (!ref.isValid()) return;
-            PlayerTownJournalState s = store.getComponent(ref, PlayerTownJournalState.getComponentType());
-            boolean gold = m != OFF;
-            if (s != null && s.isHudShowGold() != gold) {
-                s.setHudPreferences(s.isHudShowTime(), s.isHudShowDate(), gold, s.isHudShowQuests(),
-                        s.getHudStatusPlacement(), s.getHudStatusX(), s.getHudStatusY(),
-                        s.getHudQuestPlacement(), s.getHudQuestX(), s.getHudQuestY());
-                store.putComponent(ref, PlayerTownJournalState.getComponentType(), s);
-            }
-            auto(pr.getUuid(), m == AUTO);
-            Player player = store.getComponent(ref, Player.getComponentType());
-            if (player == null) return;
-            CustomUIPage page = player.getPageManager().getCustomPage();
-            if (page == null || !page.getClass().getName().endsWith(".QuestJournalPage")) return;
-            UICommandBuilder ui = new UICommandBuilder();
-            ui.set(CHECK, gold);
-            paint(ui, m);
-            player.getPageManager().updateLegacyCustomPage(new CustomPage(page.getClass().getName(), false, false,
-                    page.getLifetime(), ui.getCommands(), UIEventBuilder.EMPTY_EVENT_BINDING_ARRAY));
-        } catch (Throwable ignored) {
-        }
+    private static void apply(Ref<EntityStore> ref, Store<EntityStore> store, int m) {
+        if (!ref.isValid()) return;
+        PlayerTownJournalState s = store.getComponent(ref, PlayerTownJournalState.getComponentType());
+        if (s == null) return;
+        boolean gold = m != OFF;
+        s.setHudPreferences(s.isHudShowTime(), s.isHudShowDate(), gold, s.isHudShowQuests(),
+                s.getHudStatusPlacement(), s.getHudStatusX(), s.getHudStatusY(),
+                s.getHudQuestPlacement(), s.getHudQuestX(), s.getHudQuestY());
+        s.setHudGoldAuto(m == AUTO);
+        store.putComponent(ref, PlayerTownJournalState.getComponentType(), s);
+        Player player = store.getComponent(ref, Player.getComponentType());
+        if (player == null) return;
+        CustomUIPage page = player.getPageManager().getCustomPage();
+        if (page == null || !page.getClass().getName().endsWith(".QuestJournalPage")) return;
+        UICommandBuilder ui = new UICommandBuilder();
+        ui.set(CHECK, gold);
+        paint(ui, m);
+        player.getPageManager().updateLegacyCustomPage(new CustomPage(page.getClass().getName(), false, false,
+                page.getLifetime(), ui.getCommands(), UIEventBuilder.EMPTY_EVENT_BINDING_ARRAY));
     }
 
     // ---------------------------------------------------------------- the saved choice
 
-    static int mode(UUID id, boolean aetherhavenGold) {
-        if (!aetherhavenGold) return OFF;
-        load();
-        return id != null && AUTO_PLAYERS.contains(id) ? AUTO : ON;
-    }
-
-    private static void auto(UUID id, boolean auto) {
-        if (id == null) return;
-        load();
-        boolean changed = auto ? AUTO_PLAYERS.add(id) : AUTO_PLAYERS.remove(id);
-        if (changed) save();
+    static int mode(PlayerTownJournalState s) {
+        if (!s.isHudShowGold()) return OFF;
+        return s.isHudGoldAuto() ? AUTO : ON;
     }
 
     private static PlayerTownJournalState state(PlayerRef pr) {
-        try {
-            Ref<EntityStore> ref = pr.getReference();
-            if (ref == null || !ref.isValid()) return null;
-            return ref.getStore().getComponent(ref, PlayerTownJournalState.getComponentType());
-        } catch (Throwable t) {
-            return null;
-        }
-    }
-
-    private static synchronized void load() {
-        if (loaded) return;
-        try {
-            Field f = Class.forName("com.hexvane.aetherhaven.diamondui.Config", false, GoldMode.class.getClassLoader()).getDeclaredField("file");
-            f.setAccessible(true);
-            Path cfg = (Path) f.get(null);
-            if (cfg == null) return; // Diamond UI not started yet: try again later
-            loaded = true;
-            file = cfg.resolveSibling("hud-gold.properties");
-            if (!Files.isRegularFile(file)) return;
-            Properties p = new Properties();
-            try (InputStream in = Files.newInputStream(file)) {
-                p.load(in);
-            }
-            for (String k : p.stringPropertyNames()) {
-                if (!"auto".equalsIgnoreCase(p.getProperty(k, "").trim())) continue;
-                try {
-                    AUTO_PLAYERS.add(UUID.fromString(k.trim()));
-                } catch (IllegalArgumentException ignored) {
-                }
-            }
-        } catch (Throwable t) {
-            loaded = true;
-        }
-    }
-
-    private static synchronized void save() {
-        Path f = file;
-        if (f == null) return;
-        try {
-            Properties p = new Properties();
-            for (UUID id : AUTO_PLAYERS) p.setProperty(id.toString(), "auto");
-            Path tmp = f.resolveSibling(f.getFileName() + ".tmp");
-            try (OutputStream out = Files.newOutputStream(tmp)) {
-                p.store(out, "Diamond UI: players who set 'Show total gold' to Auto (On and Off live in Aetherhaven's own save)");
-            }
-            Files.move(tmp, f, StandardCopyOption.REPLACE_EXISTING);
-        } catch (Throwable ignored) {
-        }
+        Ref<EntityStore> ref = pr.getReference();
+        if (ref == null || !ref.isValid()) return null;
+        return ref.getStore().getComponent(ref, PlayerTownJournalState.getComponentType());
     }
 }

@@ -1,5 +1,5 @@
 $C = "../Common.ui";
-// Diamond UI debug14: the horse track timer in the tool panel style (centred card, gold eyebrow, cream timer).
+// Diamond UI: the horse track timer in the tool panel style (centred card, gold eyebrow, cream timer).
 @TpEye = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
 @TpTitle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 19, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
 @TpTitleWrap = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 17, RenderBold: true, TextColor: #f3e5c5, Wrap: true);

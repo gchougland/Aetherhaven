@@ -40,7 +40,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.joml.Vector3i;
 
-public final class ShopSpotBuyPage extends AetherhavenInteractiveCustomUIPage<ShopSpotBuyPage.PageData> {
+public final class ShopSpotBuyPage extends AetherhavenInteractiveCustomUIPage<ShopSpotBuyPage.PageData> implements ShowsTownGold {
     private static final String MSG = "aetherhaven_shop.aetherhaven.shop.buy";
     private static final String PRICE_COLOR_OK = "#dce4ec";
     private static final String PRICE_COLOR_UNAFFORDABLE = "#e8a0a0";

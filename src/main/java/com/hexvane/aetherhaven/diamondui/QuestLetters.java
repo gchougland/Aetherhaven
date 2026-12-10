@@ -17,7 +17,7 @@ import java.util.regex.Pattern;
 
 /**
  * The quest lines (objectives) under the quest titles, drawn from letter pictures so they get the same soft shadow as the
- * season, the clock and the quest titles (option A): each letter QG_xxxx sits over its shadow QS_xxxx.
+ * season, the clock and the quest titles: each letter QG_xxxx sits over its shadow QS_xxxx.
  * InfoHud.rewrite(uuid, cmds, lang) hands both the commands it adds and the packet's own commands here.
  * A line with a letter we have no picture for (Japanese, Korean, Chinese, Russian...) stays the game's own text with
  * the Year line's shadow copies (#QuestObjS0-3).
@@ -172,6 +172,15 @@ final class QuestLetters {
             String line = "";
             for (String word : para.trim().split(" +")) {
                 if (word.isEmpty()) continue;
+                // a word wider than the whole line is broken between letters
+                while (measure(word) > width && word.length() > 1) {
+                    if (!line.isEmpty()) { out.add(line); line = ""; }
+                    int cut = word.offsetByCodePoints(0, 1);
+                    while (cut < word.length() && measure(word.substring(0, word.offsetByCodePoints(cut, 1))) <= width)
+                        cut = word.offsetByCodePoints(cut, 1);
+                    out.add(word.substring(0, cut));
+                    word = word.substring(cut);
+                }
                 String next = line.isEmpty() ? word : line + " " + word;
                 if (!line.isEmpty() && measure(next) > width) { out.add(line); line = word; }
                 else line = next;
@@ -200,19 +209,14 @@ final class QuestLetters {
                 int cp = s.codePointAt(i); i += Character.charCount(cp);
                 int g = cp == ' ' ? -1 : QuestFont.index(cp);
                 if (g >= 0 && slot < SLOTS) {
-                    double px = x + QuestFont.LEFT[g];
-                    int left = (int) Math.floor(px);
-                    double frac = px - left;
-                    String pic = "QG_";
-                    if (frac >= 0.75) left++;
-                    else if (frac >= 0.25) pic = "QH_";            // the copy drawn half a UI px to the right
+                    int left = (int) Math.round(x + QuestFont.LEFT[g]);
                     String hex = String.format("%04x", cp);
                     String sh = group + " #Q" + q + "Os" + slot, gl = group + " #Q" + q + "Og" + slot;
                     ui.setObject(sh + ".Anchor", box(left - GROW, y - GROW, QuestFont.WIDTH[g] + 2 * GROW, QuestFont.BOX_H + 2 * GROW));
                     ui.setObject(sh + ".Background", new PatchStyle(Value.of("Aetherhaven/AetherWalk/QS_" + hex + ".png")));
                     ui.set(sh + ".Visible", true);
                     ui.setObject(gl + ".Anchor", box(left, y, QuestFont.WIDTH[g], QuestFont.BOX_H));
-                    ui.setObject(gl + ".Background", new PatchStyle(Value.of("Aetherhaven/AetherWalk/" + pic + hex + ".png")));
+                    ui.setObject(gl + ".Background", new PatchStyle(Value.of("Aetherhaven/AetherWalk/QG_" + hex + ".png")));
                     ui.set(gl + ".Visible", true);
                     slot++;
                 }

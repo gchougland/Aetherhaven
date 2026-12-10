@@ -18,7 +18,7 @@ import java.util.List;
 import javax.annotation.Nonnull;
 
 /** Paid full restores (see {@link BlacksmithRepairInteraction}); shows gold cost per item. */
-public final class BlacksmithRepairPage extends ChoiceBasePage {
+public final class BlacksmithRepairPage extends ChoiceBasePage implements ShowsTownGold {
     private static final String PAGE_LAYOUT = "Aetherhaven/BlacksmithRepairPage.ui";
 
     public BlacksmithRepairPage(@Nonnull PlayerRef playerRef, @Nonnull ItemContainer itemContainer) {

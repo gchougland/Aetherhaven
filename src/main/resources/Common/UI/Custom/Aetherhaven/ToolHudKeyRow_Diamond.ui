@@ -1,5 +1,5 @@
 // Diamond style of ToolHudKeyRow.ui. Same ids, so the same Java fills both.
-// Diamond UI debug14: one-line key row like every tool HUD: small key caps, gold action words, beige description.
+// Diamond UI: one-line key row like every tool HUD: small key caps, gold action words, beige description.
 
 Group #KeyRow {
   LayoutMode: Left;

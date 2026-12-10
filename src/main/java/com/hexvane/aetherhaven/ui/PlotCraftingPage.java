@@ -91,7 +91,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public final class PlotCraftingPage extends AetherhavenInteractiveCustomUIPage<PlotCraftingPage.PageData> {
+public final class PlotCraftingPage extends AetherhavenInteractiveCustomUIPage<PlotCraftingPage.PageData> implements ShowsTownGold {
     private static final String ROWS = "#BuildingListScroll #BuildingRows";
     private static final String GRID_ROWS = "#BuildingListScroll #BuildingGridRows";
     private static final String STYLE_ROWS = "#StyleFilterScroll #StyleFilterRows";
