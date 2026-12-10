@@ -371,12 +371,12 @@ public final class BlockPaletteGoblinMetalTest {
             Map.of(ROOFS, "roofs_goblin_iron_metal", BRICKS, "bricks_goblin_iron"), restoredPlot.getBlockPaletteSelections());
     }
 
-    /** Guards the id list itself: when the pre-release game is installed, its goblin set must be the one listed. */
+    /** Guards the id list itself: when the release game is installed, its goblin set must be the one listed. */
     @Test
     void theIdListMatchesTheInstalledPreReleaseGame() throws IOException {
         String appData = System.getenv("APPDATA");
         assumeTrue(appData != null && !appData.isBlank(), "No APPDATA: not a Windows install");
-        Path zip = Path.of(appData, "Hytale", "install", "pre-release", "package", "game", "latest", "Assets.zip");
+        Path zip = Path.of(appData, "Hytale", "install", "release", "package", "game", "latest", "Assets.zip");
         assumeTrue(Files.isRegularFile(zip), "Pre-release Assets.zip is not installed here");
         Set<String> inZip = new TreeSet<>();
         String prefix = "Server/Item/Items/Metal/Goblin_Iron/";

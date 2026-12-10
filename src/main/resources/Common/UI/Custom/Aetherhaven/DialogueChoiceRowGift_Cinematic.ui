@@ -10,13 +10,15 @@ $C = "../Common.ui";
   Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@RowLblOff))
 );
 
-// 0.27.6: the item sits in our diamond (like the item slots of the other choices), smaller, and the row is as high as the other options (32, was 52).
+// 0.27.6: the item sits in our diamond (like the item slots of the other choices), smaller.
+// 5.0: the item and its name are a second line under the choice text. Beside it they took 200 px of a narrow column,
+// so "Offer a gift" wrapped in a 32 px row and ran into the choice above.
 // The gift row: ONE button covers the whole row (text, item, item name), and the item is drawn over it without taking the pointer.
 // So the beige highlight lights the button and the item together, at the same moment, and pointing at the item or its name counts as pointing at the row.
 // (Aetherhaven's text and click are moved onto #RowBtn.)
 Group #Row {
   LayoutMode: Left;
-  Anchor: (Height: 32, Bottom: 2);
+  Anchor: (Height: 60, Bottom: 2);
 
   AssetImage #ChoiceIcon {
     Anchor: (Width: 22, Height: 22, Right: 6);
@@ -31,20 +33,14 @@ Group #Row {
     TextButton #RowBtn {
       Anchor: (Full: 0);
       Style: @RowStyle;
-      Padding: (Left: 12, Right: 200, Top: 4, Bottom: 4);
+      Padding: (Left: 12, Right: 10, Top: 4, Bottom: 32);
       Text: "";
     }
 
     Group #AWOver {
-      Anchor: (Full: 0);
+      Anchor: (Left: 12, Right: 10, Bottom: 0, Height: 32);
       LayoutMode: Left;
-      Padding: (Right: 10);
       HitTestVisible: false;
-
-      Group #AWSpacer {
-        FlexWeight: 1;
-        HitTestVisible: false;
-      }
 
       Group #AWSlot {
         LayoutMode: Full;

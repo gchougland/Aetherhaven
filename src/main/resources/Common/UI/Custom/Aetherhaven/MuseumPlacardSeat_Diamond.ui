@@ -1,15 +1,18 @@
 $M = "MuseumLedgerTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: a seat on the placard: a plain row with the piece in a diamond, a hairline under it.
 Group { Anchor: (Height: 74);
- Group #Seat { Anchor: (Bottom: 6); Background: $M.@Card; OutlineSize: 1; OutlineColor: #363636;
-  Group #SeatSlot { Anchor: (Left: 6, Top: 6, Width: 56, Height: 56); Background: $M.@Slot;
-   ItemIcon #SeatIcon { Anchor: (Left: 10, Top: 10, Width: 36, Height: 36); }
-   Group #SeatShade { Anchor: (Left: 6, Top: 6, Width: 44, Height: 44); Background: #090909(0.55); Visible: false; }
+ Group #Seat { Anchor: (Bottom: 0); Background: $M.@Page;
+  Group { Anchor: (Left: 4, Right: 4, Bottom: 0, Height: 1); Background: #f3e5c5(0.06); }
+  Group #SeatSlot { Anchor: (Left: 2, Top: 8, Width: 56, Height: 56); Background: $K.@Frame;
+   ItemIcon #SeatIcon { Anchor: (Left: 14, Top: 14, Width: 28, Height: 28); }
+   Group #SeatShade { Anchor: (Left: 14, Top: 14, Width: 28, Height: 28); Background: #090909(0.55); Visible: false; }
   }
-  Label #SeatName { Anchor: (Left: 74, Top: 7, Right: 124, Height: 20); Style: (...$M.@InkLabel, FontSize: 15, RenderBold: true); }
-  Label #SeatMissing { Anchor: (Left: 74, Top: 7, Right: 124, Height: 20); Text: "Not yet found"; Visible: false; Style: (...$M.@InkLabel, FontSize: 15, RenderBold: true, TextColor: #b7b6b1); }
-  Label #SeatNote { Anchor: (Left: 74, Top: 28, Right: 124, Height: 34); Style: (...$M.@InkLabel, FontSize: 12, Wrap: true, TextColor: #b7b6b1); }
-  Button #SeatTake { Anchor: (Right: 10, Top: 17, Width: 108, Height: 32); Style: $M.@CardStyle; OutlineSize: 1; OutlineColor: #685f4c; Visible: false;
-   Label #SeatTakeText { Text: "Take back"; Style: (...$M.@ButtonLabel, TextColor: #f3e5c5); HitTestVisible: false; }
+  Label #SeatName { Anchor: (Left: 74, Top: 7, Right: 124, Height: 20); Style: (...$K.@TmCardName, FontSize: 14); }
+  Label #SeatMissing { Anchor: (Left: 74, Top: 7, Right: 124, Height: 20); Text: "Not yet found"; Visible: false; Style: (...$M.@InkLabel, FontSize: 15, RenderBold: true, TextColor: #96896c); }
+  Label #SeatNote { Anchor: (Left: 74, Top: 28, Right: 124, Height: 34); Style: (...$M.@InkLabel, FontSize: 12, Wrap: true, TextColor: #96896c); }
+  Button #SeatTake { Anchor: (Right: 6, Top: 19, Width: 108, Height: 32); Style: (Default: (Background: #000000(0)), Hovered: (Background: #ffffff(0.035)), Pressed: (Background: #ffffff(0.06)), Disabled: (Background: #000000(0))); Visible: false;
+   Label #SeatTakeText { Text: "Take back"; Anchor: (Full: 0); Style: $K.@WLinkLbl; HitTestVisible: false; }
   }
  }
 }

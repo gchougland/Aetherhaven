@@ -22,7 +22,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 /**
- * Test support: the real vanilla prefab files read from the installed pre-release game, and a small block world to
+ * Test support: the real vanilla prefab files read from the installed release game, and a small block world to
  * paste them into the way the generator does (rotation about the anchor, {@code Empty} cells carving air, the dirt
  * path child pasted at its spawner cell).
  */
@@ -43,7 +43,7 @@ final class RuinTestWorld implements BlockView, SocketPlanner.Cells {
 
     static Path assets() {
         String appData = System.getenv("APPDATA");
-        return appData == null ? null : Path.of(appData, "Hytale/install/pre-release/package/game/latest/Assets.zip");
+        return appData == null ? null : Path.of(appData, "Hytale/install/release/package/game/latest/Assets.zip");
     }
 
     static boolean installed() {

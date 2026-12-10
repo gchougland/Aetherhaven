@@ -1,84 +1,122 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
 $L = "LockpickTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: upgrading an outpost in our look (title plate, now / next side by side, eyebrows over dashed lines).
 @Secondary = TextButtonStyle(
-  Default: (Background: $B.@Paper, LabelStyle: $B.@QuietLabel),
-  Hovered: (Background: $B.@PaperYellow, LabelStyle: $B.@QuietLabel),
-  Pressed: (Background: $B.@Chosen, LabelStyle: $B.@QuietLabel),
+  Default: (Background: $K.@BtnBg, LabelStyle: $K.@WBtnLbl),
+  Hovered: (Background: $K.@BtnBgHot, LabelStyle: $K.@WBtnLblHot),
+  Pressed: (Background: $K.@BtnBgPress, LabelStyle: $K.@WBtnLblHot),
+  Disabled: (Background: $K.@BtnBgOff, LabelStyle: $K.@WBtnLblOff),
   Sounds: $C.@ButtonSounds);
 $C.@PageOverlay { LayoutMode: Middle;
-  Group { LayoutMode: Top; Anchor: (Width: 990, Height: 620); Padding: (Full: 22); Background: #080808; OutlineSize: 1; OutlineColor: #75694f;
-    Group { LayoutMode: Left; Anchor: (Height: 66);
-      ItemIcon { ItemId: "Aetherhaven_Town_Standard"; Anchor: (Width: 54, Height: 54, Right: 12); }
-      Group { LayoutMode: Top; FlexWeight: 1;
-        Label #UpgradeTitle { Anchor: (Height: 38); Style: (...$B.@NoteTitle, FontSize: 30); }
-        Label #UpgradeOutpostName { Anchor: (Height: 24); Style: $B.@InkSoftLabel; }
-      }
-      Label #UpgradeOutpostState { Anchor: (Width: 290); Style: (...$B.@PlankLabel, Wrap: true, HorizontalAlignment: End); }
+  Group { LayoutMode: Full; Anchor: (Width: 990, Height: 650); Background: $K.@Panel;
+    // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+    Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+      Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
     }
-    Group { Anchor: (Height: 1, Bottom: 16); Background: #363636; }
+    Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+      Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+      Group { Anchor: (Width: 325, Height: 34); LayoutMode: Full;
+        Group { Anchor: (Left: 14, Top: 0, Width: 297, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+        Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group { Anchor: (Left: 299, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group { Anchor: (Left: 59, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004f.png"); }
+        Group { Anchor: (Left: 77, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0075.png"); }
+        Group { Anchor: (Left: 91, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+        Group { Anchor: (Left: 104, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0070.png"); }
+        Group { Anchor: (Left: 117, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+        Group { Anchor: (Left: 133, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+        Group { Anchor: (Left: 145, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+        Group { Anchor: (Left: 166, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0055.png"); }
+        Group { Anchor: (Left: 183, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0070.png"); }
+        Group { Anchor: (Left: 195, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0067.png"); }
+        Group { Anchor: (Left: 211, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+        Group { Anchor: (Left: 225, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+        Group { Anchor: (Left: 239, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0064.png"); }
+        Group { Anchor: (Left: 254, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+      }
+      Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+    }
+    Group { Anchor: (Left: 32, Right: 32, Top: 60, Bottom: 20); LayoutMode: Top;
+    Group { LayoutMode: Left; Anchor: (Height: 64);
+      Group { Anchor: (Width: 60, Height: 60, Right: 16); Background: $K.@Frame;
+        ItemIcon { ItemId: "Aetherhaven_Town_Standard"; Anchor: (Left: 15, Top: 15, Width: 30, Height: 30); }
+      }
+      Group { LayoutMode: Top; FlexWeight: 1; Padding: (Top: 6);
+        Label #UpgradeTitle { Anchor: (Height: 16); Style: (...$K.@TmEyebrow, TextColor: #b89b55, LetterSpacing: 3); }
+        Label #UpgradeOutpostName { Anchor: (Height: 32); Style: $K.@TmName22; }
+      }
+      Label #UpgradeOutpostState { Anchor: (Width: 290); Style: (...$K.@TmAmount, FontSize: 13, Wrap: true, HorizontalAlignment: End); }
+    }
+    $K.@RuleDia { Anchor: (Height: 14, Top: 4, Bottom: 12); }
     Group { LayoutMode: Left; FlexWeight: 1;
-      Group { LayoutMode: Top; FlexWeight: 1; Padding: (Full: 15); Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
+      Group { LayoutMode: Top; FlexWeight: 1; Padding: (Top: 2); Background: $B.@Cork;
         Group { LayoutMode: Left; Anchor: (Height: 195);
           Group { LayoutMode: Top; FlexWeight: 1;
             Label #NowLabel { Anchor: (Height: 20); Style: $B.@NoteHead; }
-            Label #NowName { Anchor: (Height: 32); Style: $B.@NoteTitle; }
+            Label #NowName { Anchor: (Height: 28); Style: (...$K.@TmCardName, FontSize: 16); }
             Group { Anchor: (Height: 130); LayoutMode: Center;
-              AssetImage #NowPicture { Anchor: (Width: 196, Height: 118); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+              AssetImage #NowPicture { Anchor: (Width: 190, Height: 114); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
             }
           }
           Group { LayoutMode: Top; FlexWeight: 1;
             Label #NextLabel { Anchor: (Height: 20); Style: $B.@NoteHead; }
-            Label #NextName { Anchor: (Height: 32); Style: $B.@NoteTitle; }
+            Label #NextName { Anchor: (Height: 28); Style: (...$K.@TmCardName, FontSize: 16, TextColor: #d6b46a); }
             Group { Anchor: (Height: 130); LayoutMode: Center;
               AssetImage #NextPicture { Anchor: (Width: 196, Height: 118); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
             }
           }
         }
-        Label #ChangesHeading { Anchor: (Height: 38); Style: $B.@NoteTitle; }
+        Label #ChangesHeading { Anchor: (Height: 18, Top: 4); Style: $K.@TmEyebrow; }
+        $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 6); }
         Group { LayoutMode: Left; Anchor: (Height: 31);
-          Label #RingName { FlexWeight: 1; Style: $B.@InkSoftLabel; }
+          Label #RingName { FlexWeight: 1; Style: $K.@TmDim; }
           Label #RingNow { Anchor: (Width: 142); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
-          Label { Text: "›"; Anchor: (Width: 28); Style: (...$B.@NoteHead, HorizontalAlignment: Center); }
-          Label #RingNext { Anchor: (Width: 164); Style: $B.@InkLabel; }
+          Label { Text: "›"; Anchor: (Width: 28); Style: (...$K.@TmEyebrow, TextColor: #d6b46a, FontSize: 14, HorizontalAlignment: Center); }
+          Label #RingNext { Anchor: (Width: 164); Style: (...$K.@TmCardName, TextColor: #d6b46a); }
         }
         Group { LayoutMode: Left; Anchor: (Height: 31);
-          Label #BedsName { FlexWeight: 1; Style: $B.@InkSoftLabel; }
+          Label #BedsName { FlexWeight: 1; Style: $K.@TmDim; }
           Label #BedsNow { Anchor: (Width: 142); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
-          Label { Text: "›"; Anchor: (Width: 28); Style: (...$B.@NoteHead, HorizontalAlignment: Center); }
-          Label #BedsNext { Anchor: (Width: 164); Style: $B.@InkLabel; }
+          Label { Text: "›"; Anchor: (Width: 28); Style: (...$K.@TmEyebrow, TextColor: #d6b46a, FontSize: 14, HorizontalAlignment: Center); }
+          Label #BedsNext { Anchor: (Width: 164); Style: (...$K.@TmCardName, TextColor: #d6b46a); }
         }
         Group { LayoutMode: Left; Anchor: (Height: 31);
-          Label #CrewName { FlexWeight: 1; Style: $B.@InkSoftLabel; }
+          Label #CrewName { FlexWeight: 1; Style: $K.@TmDim; }
           Label #CrewNow { Anchor: (Width: 142); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
-          Label { Text: "›"; Anchor: (Width: 28); Style: (...$B.@NoteHead, HorizontalAlignment: Center); }
-          Label #CrewNext { Anchor: (Width: 164); Style: $B.@InkLabel; }
+          Label { Text: "›"; Anchor: (Width: 28); Style: (...$K.@TmEyebrow, TextColor: #d6b46a, FontSize: 14, HorizontalAlignment: Center); }
+          Label #CrewNext { Anchor: (Width: 164); Style: (...$K.@TmCardName, TextColor: #d6b46a); }
         }
         Group { LayoutMode: Left; Anchor: (Height: 52);
-          Label #PlotsName { FlexWeight: 1; Style: $B.@InkSoftLabel; }
+          Label #PlotsName { FlexWeight: 1; Style: $K.@TmDim; }
           Label #PlotsNow { Anchor: (Width: 142); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
-          Label { Text: "›"; Anchor: (Width: 28); Style: (...$B.@NoteHead, HorizontalAlignment: Center); }
-          Label #PlotsNext { Anchor: (Width: 164); Style: $B.@InkLabel; }
+          Label { Text: "›"; Anchor: (Width: 28); Style: (...$K.@TmEyebrow, TextColor: #d6b46a, FontSize: 14, HorizontalAlignment: Center); }
+          Label #PlotsNext { Anchor: (Width: 164); Style: (...$K.@TmCardName, TextColor: #d6b46a); }
         }
       }
-      Group #CostPanel { LayoutMode: Top; Anchor: (Width: 338, Left: 14); Padding: (Full: 15); Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
-        Label #CostHeading { Anchor: (Height: 38); Style: $B.@NoteTitle; }
+      Group { Anchor: (Width: 1, Left: 28, Right: 28, Top: 6, Bottom: 6); Background: #f3e5c5(0.07); }
+      Group #CostPanel { LayoutMode: Top; Anchor: (Width: 338); Padding: (Top: 2); Background: $B.@Cork;
+        Label #CostHeading { Anchor: (Height: 18); Style: $K.@TmEyebrow; }
+        $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 8); }
         Group { LayoutMode: Left; Anchor: (Height: 34);
           Label #GoldName { FlexWeight: 1; Style: $B.@InkLabel; }
-          Label #GoldCount { Anchor: (Width: 180); Style: (...$B.@InkLabel, HorizontalAlignment: End); }
+          Label #GoldCount { Anchor: (Width: 180); Style: (...$K.@TmAmount, FontSize: 15, HorizontalAlignment: End); }
         }
-        Group { Anchor: (Height: 1, Bottom: 8); Background: #363636; }
-        Label #BillHeading { Anchor: (Height: 36); Style: $B.@InkBold; }
+        $K.@Hair { Anchor: (Height: 1, Top: 4, Bottom: 8); }
+        Label #BillHeading { Anchor: (Height: 22); Style: $K.@TmEyebrow; }
         Group #BillScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
           Group #BillRows { LayoutMode: Top; }
         }
       }
     }
-    Label #UpgradeStatus { Anchor: (Height: 44, Top: 6); Style: (...$B.@InkSoftLabel, VerticalAlignment: Center); }
+    $K.@Dash { Anchor: (Height: 3, Top: 8); }
+    Label #UpgradeStatus { Anchor: (Height: 36, Top: 2); Style: (...$K.@TmHint, FontSize: 13); }
     Group { LayoutMode: Left; Anchor: (Height: 40);
-      TextButton #StandardButton { Anchor: (Width: 190); Style: @Secondary; }
+      TextButton #StandardButton { Anchor: (Width: 190); Style: $K.@WLink; }
       Group { FlexWeight: 1; }
-      TextButton #StartButton { Anchor: (Width: 182); Style: $L.@ButtonStyle; }
+      TextButton #StartButton { Anchor: (Width: 270); Style: $K.@WGhost; }
+    }
     }
   }
 }

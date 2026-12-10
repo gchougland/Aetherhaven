@@ -52,7 +52,7 @@ class SocketPlannerTest {
     }
 
     private static ZipFile game() throws Exception {
-        Assumptions.assumeTrue(RuinTestWorld.installed(), "the pre-release game is not installed");
+        Assumptions.assumeTrue(RuinTestWorld.installed(), "the release game is not installed");
         return new ZipFile(RuinTestWorld.assets().toFile());
     }
 

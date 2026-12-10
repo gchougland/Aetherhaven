@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
- * The fingerprint matcher over the real vanilla prefab files of the installed pre-release game: every ruin at every
+ * The fingerprint matcher over the real vanilla prefab files of the installed release game: every ruin at every
  * rotation, damage, other quartzite structures, half loaded worlds and the refusal when there is no clear winner.
  */
 @Tag("curiosities")
@@ -64,7 +64,7 @@ class RuinMatcherTest {
     }
 
     private static ZipFile game() throws Exception {
-        Assumptions.assumeTrue(RuinTestWorld.installed(), "the pre-release game is not installed");
+        Assumptions.assumeTrue(RuinTestWorld.installed(), "the release game is not installed");
         return new ZipFile(RuinTestWorld.assets().toFile());
     }
 

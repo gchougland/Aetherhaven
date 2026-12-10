@@ -38,7 +38,7 @@ import java.util.regex.Pattern;
 final class FestivalScreens {
    private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
    static final String PREFIX = "Aetherhaven/";
-   static final String[][] HUDS = new String[][]{{"AetherhavenTreeClimbRace", "TreeClimbRaceHud"}, {"AetherhavenHallowsEveMaze", "HallowsEveMazeHud"}, {"AetherhavenSnowballFight", "SnowballFightHud"}, {"AetherhavenRaidHealthBar", "RaidHealthBarHud"}, {"AetherhavenFestivalActivityRoster", "FestivalActivityRosterPanel"}, {"AetherhavenWorkplaceTool", "WorkplaceToolHud"}, {"AetherhavenMineNodeEditor", "PlacedMineEditorHud"}, {"aetherhaven-community-download", "CommunityDownloadHud"}, {"AetherhavenRtsGuardRoster", "RtsGuardRosterPanel"}, {"AetherhavenRtsCommand", "RtsCommandStatusHud"}, {"AetherhavenRtsBoxSelect", "RtsBoxSelectOverlay"}, {"AetherhavenPlotCreator", "PlotCreatorStatusHud"}, {"AetherhavenPlotCreatorProgress", "PlotCreatorProgressHud"}, {"AetherhavenPlotCreatorChecklist", "PlotCreatorChecklistHud"}, {"AetherhavenPathTool", "PathToolStatusHud"}, {"AetherhavenPatrolWand", "PatrolWandStatusHud"}, {"AetherhavenPoiTool", "PoiToolLegendHud"}, {"AetherhavenShopSpot", "ShopSpotStatusHud"}};
+   static final String[][] HUDS = new String[][]{{"AetherhavenTreeClimbRace", "TreeClimbRaceHud"}, {"AetherhavenHallowsEveMaze", "HallowsEveMazeHud"}, {"AetherhavenSnowballFight", "SnowballFightHud"}, {"AetherhavenRaidHealthBar", "RaidHealthBarHud"}, {"AetherhavenFestivalActivityRoster", "FestivalActivityRosterPanel"}, {"AetherhavenWorkplaceTool", "WorkplaceToolHud"}, {"AetherhavenMineNodeEditor", "PlacedMineEditorHud"}, {"aetherhaven-community-download", "CommunityDownloadHud"}, {"AetherhavenRtsGuardRoster", "RtsGuardRosterPanel"}, {"AetherhavenRtsCommand", "RtsCommandStatusHud"}, {"AetherhavenRtsBoxSelect", "RtsBoxSelectOverlay"}, {"AetherhavenPlotCreator", "PlotCreatorStatusHud"}, {"AetherhavenPlotCreatorProgress", "PlotCreatorProgressHud"}, {"AetherhavenPlotCreatorChecklist", "PlotCreatorChecklistHud"}, {"AetherhavenPathTool", "PathToolStatusHud"}, {"AetherhavenPatrolWand", "PatrolWandStatusHud"}, {"AetherhavenPoiTool", "PoiToolLegendHud"}, {"AetherhavenShopSpot", "ShopSpotStatusHud"}, {"AetherhavenHorseTrack", "HorseTrackHud"}};
    static final String[] HUD_ROWS = new String[]{"ToolHudHotkeyRow", "ToolHudModifierHotkeyRow", "ToolHudInfoRow", "RtsGuardPortraitCell", "PathToolHudInfoRow", "PlotCreatorProgressNode", "PlotCreatorChecklistRow"};
    static final String ROSTER_ROW = "FestivalActivityRosterRow";
    static final String ROSTER_HUD = "AetherhavenFestivalActivityRoster";
@@ -98,7 +98,7 @@ final class FestivalScreens {
                }
 
                int var3 = var2.commands.length;
-               var2.commands = hud(var2.hudId, var2.commands);
+               var2.commands = hud(var2.hudId, ToolHuds.hideWhereKeys(var2.commands));
                String var4 = ManagementStyle.swapped(var2.commands);
                if (UiDebug.on(var0) && var4.startsWith("swapped")) {
                   UiDebug.note(var0, "hud " + var2.hudId + ": " + var4 + " (" + var3 + " -> " + var2.commands.length + " commands)");

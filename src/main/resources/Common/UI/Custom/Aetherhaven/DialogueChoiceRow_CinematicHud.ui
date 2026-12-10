@@ -1,7 +1,9 @@
+// The label has no margin of its own: the game measures a wrapping label at its slot width but draws it inside its
+// margins, so a line that only just fit was laid out one line high and its second line spilled out of the row.
 Group #Row {
   LayoutMode: Left;
   Anchor: (Bottom: 2);
-  Padding: (Left: 6, Right: 10, Top: 4, Bottom: 4);
+  Padding: (Left: 6, Right: 18, Top: 4, Bottom: 4);
   Background: #000000(0);
   HitTestVisible: false;
 
@@ -25,6 +27,5 @@ Group #Row {
   Label #Text {
     Style: LabelStyle(FontName: "Secondary", FontSize: 16, LetterSpacing: 0.4, TextColor: #f3e5c5, Wrap: true, VerticalAlignment: Center);
     FlexWeight: 1;
-    Anchor: (Right: 8);
   }
 }

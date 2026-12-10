@@ -140,7 +140,8 @@ final class NameFont {
          char var10 = var0.charAt(var9);
          double var11 = (Double)ADV.getOrDefault(Integer.valueOf(var10), size * (double)0.5F);
          if (var8 >= 0) {
-            var5 += (Double)KERN.getOrDefault((long)var8 << 16 | (long)var10, (double)0.0F) + 0.6;
+            // letter spacing: 0.6, wider inside quest titles (DiamondHudShadow.tracking)
+            var5 += (Double)KERN.getOrDefault((long)var8 << 16 | (long)var10, (double)0.0F) + DiamondHudShadow.tracking(var8, var10);
          }
 
          if (var10 != ' ') {

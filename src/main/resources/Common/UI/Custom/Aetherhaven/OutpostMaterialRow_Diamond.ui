@@ -1,24 +1,26 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: one material: black slot, name with our thin bar, count (red while short), small plate to hand it in.
 @Secondary = TextButtonStyle(
-  Default: (Background: $B.@Paper, LabelStyle: $B.@QuietLabel),
-  Hovered: (Background: $B.@PaperYellow, LabelStyle: $B.@QuietLabel),
-  Pressed: (Background: $B.@Chosen, LabelStyle: $B.@QuietLabel),
-  Disabled: (Background: $B.@PaperOff, LabelStyle: $B.@QuietLabelOff),
+  Default: (Background: $K.@BtnBg, LabelStyle: $K.@WBtnLbl),
+  Hovered: (Background: $K.@BtnBgHot, LabelStyle: $K.@WBtnLblHot),
+  Pressed: (Background: $K.@BtnBgPress, LabelStyle: $K.@WBtnLblHot),
+  Disabled: (Background: $K.@BtnBgOff, LabelStyle: $K.@WBtnLblOff),
   Sounds: $C.@ButtonSounds);
 
 Group #OutpostMaterialEntry {
   LayoutMode: Left;
-  Anchor: (Height: 52, Bottom: 6);
-  Padding: (Horizontal: 8, Vertical: 4);
+  Anchor: (Height: 54);
+  Padding: (Horizontal: 2, Vertical: 5);
   Background: $B.@Cork;
 
   // The same picture the plot construction page shows: the item's icon, or the picture of a kind ("any wood").
   Group #MaterialIconBox {
     LayoutMode: Full;
-    Anchor: (Width: 40, Height: 40, Right: 12, Top: 2);
-    Background: #121212;
-    Padding: 2;
+    Anchor: (Width: 42, Height: 42, Right: 12, Top: 1);
+    Background: $K.@Slot;
+    Padding: 6;
 
     AssetImage #MaterialImage {
       Anchor: (Full: 0);
@@ -32,24 +34,24 @@ Group #OutpostMaterialEntry {
 
     Label #MaterialName {
       Anchor: (Height: 22);
-      Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #f3e5c5);
+      Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #f3e5c5);
       Text: "";
     }
 
-    $C.@ProgressBar #MaterialBar {
-      Anchor: (Height: 8, Top: 4);
+    ProgressBar #MaterialBar { Background: PatchStyle(Color: #26221b); Bar: PatchStyle(Color: #d6b46a); 
+      Anchor: (Height: 6, Top: 5);
       Value: 0.0;
     }
   }
 
   Label #MaterialCount {
     Anchor: (Width: 110, Left: 12, Top: 10);
-    Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, HorizontalAlignment: End, TextColor: #c98a84);
+    Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, HorizontalAlignment: End, TextColor: #c98a84);
     Text: "";
   }
   TextButton #SubmitMaterial {
     Style: @Secondary;
-    Anchor: (Width: 96, Height: 32, Left: 8, Top: 5);
+    Anchor: (Width: 100, Height: 32, Left: 10, Top: 6);
     Visible: false;
     Text: "";
   }

@@ -1,15 +1,43 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
 $L = "LockpickTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: choosing an outpost crew in our look (title plate, plain rows, dashed footer, one Btn_A).
 $C.@PageOverlay { LayoutMode: Middle;
-  Group { Anchor: (Width: 862, Height: 510); LayoutMode: Top; Background: #080808; OutlineSize: 1; OutlineColor: #75694f; Padding: (Full: 24);
-    Label #CrewTitle { Anchor: (Height: 52); Style: (...$B.@NoteTitle, FontSize: 30); }
+  Group { Anchor: (Width: 862, Height: 560); LayoutMode: Full; Background: $K.@Panel;
+    // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+    Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+      Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+    }
+    Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+      Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+      Group { Anchor: (Width: 284, Height: 34); LayoutMode: Full;
+        Group { Anchor: (Left: 14, Top: 0, Width: 256, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+        Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group { Anchor: (Left: 258, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group { Anchor: (Left: 59, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004f.png"); }
+        Group { Anchor: (Left: 77, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0075.png"); }
+        Group { Anchor: (Left: 91, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+        Group { Anchor: (Left: 104, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0070.png"); }
+        Group { Anchor: (Left: 117, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+        Group { Anchor: (Left: 133, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+        Group { Anchor: (Left: 145, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+        Group { Anchor: (Left: 166, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0043.png"); }
+        Group { Anchor: (Left: 182, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+        Group { Anchor: (Left: 196, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+        Group { Anchor: (Left: 209, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0077.png"); }
+      }
+      Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+    }
+    Group { Anchor: (Left: 34, Right: 34, Top: 60, Bottom: 22); LayoutMode: Top;
+    Label #CrewTitle { Anchor: (Height: 22); Style: (...$K.@TmEyebrowGoldC, FontSize: 11); }
       Label #CrewIntro {
-        Anchor: (Height: 44, Bottom: 8);
-        Style: (...$C.@DefaultLabelStyle, FontSize: 14, Wrap: true, TextColor: #f3e5c5);
+        Anchor: (Height: 40, Bottom: 4);
+        Style: (...$K.@TmDimC, FontSize: 13);
         Text: "";
       }
 
+      $K.@Dash { Anchor: (Height: 3, Top: 2, Bottom: 4); }
       Group #CrewScroll {
         LayoutMode: TopScrolling;
         ScrollbarStyle: $C.@DefaultScrollbarStyle;
@@ -22,16 +50,16 @@ $C.@PageOverlay { LayoutMode: Middle;
 
       Label #CrewEmpty {
         Anchor: (Height: 30);
-        Style: (...$C.@DefaultLabelStyle, FontSize: 14, HorizontalAlignment: Center, TextColor: #b7b6b1);
+        Style: $K.@TmEmpty;
         Text: "";
         Visible: false;
       }
 
+      $K.@Dash { Anchor: (Height: 3, Top: 6); }
       Group #CrewSummary {
         LayoutMode: Left;
-        Anchor: (Height: 66, Top: 10);
-        Padding: (Full: 10);
-        OutlineSize: 1; OutlineColor: #363636;
+        Anchor: (Height: 58, Top: 6);
+        Padding: (Top: 10);
 
         Group {
           LayoutMode: Top;
@@ -39,23 +67,24 @@ $C.@PageOverlay { LayoutMode: Middle;
 
           Label #SummaryCrew {
             Anchor: (Height: 22);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #f3e5c5);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5);
             Text: "";
           }
 
           Label #SummaryTime {
             Anchor: (Height: 20);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #d6b46a);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #d6b46a);
             Text: "";
           }
         }
 
         TextButton #CrewDone {
-          Style: $L.@ButtonStyle;
-          Anchor: (Width: 150);
+          Style: $K.@WGhost;
+          Anchor: (Width: 230, Height: 38, Top: 4);
           Text: "";
         }
       }
+    }
   }
 }
 $C.@BackButton {}

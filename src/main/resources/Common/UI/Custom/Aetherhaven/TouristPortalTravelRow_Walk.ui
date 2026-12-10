@@ -381,7 +381,7 @@ Group #Row {
   LayoutMode: Left;
   Anchor: (Bottom: 6);
   Padding: (Horizontal: 10, Vertical: 8);
-  Background: (TexturePath: "AetherWalk/AF_Row.png", Border: 16);
+  Background: (TexturePath: "AetherWalk/AF_Row.png", Border: 4);
 
   TextButton #PortalTeleportIcon {
     Anchor: (Width: 40, Height: 40, Right: 10);

@@ -21,7 +21,7 @@ class TempleAttachmentsTest {
     private static Map<String,Template> templates() throws Exception {
         String app=System.getenv("APPDATA");
         assumeTrue(app!=null);
-        Path path=Path.of(app,"Hytale/install/pre-release/package/game/latest/Assets.zip");
+        Path path=Path.of(app,"Hytale/install/release/package/game/latest/Assets.zip");
         assumeTrue(Files.isRegularFile(path));
         Map<String,Template> result=new LinkedHashMap<>();
         try(var zip=new ZipFile(path.toFile())) {
@@ -181,7 +181,7 @@ class TempleAttachmentsTest {
     @Test void upperPillarCapitalsFlareTowardTheCeilingInEveryOverworldTemple() throws Exception {
         String app = System.getenv("APPDATA");
         assumeTrue(app != null);
-        Path assets = Path.of(app, "Hytale/install/pre-release/package/game/latest/Assets.zip");
+        Path assets = Path.of(app, "Hytale/install/release/package/game/latest/Assets.zip");
         assumeTrue(Files.isRegularFile(assets));
         Path server = Path.of("src/main/resources/Server");
         try (var zip = new ZipFile(assets.toFile())) {

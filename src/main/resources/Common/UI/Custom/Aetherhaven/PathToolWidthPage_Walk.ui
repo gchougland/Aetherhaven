@@ -9,12 +9,15 @@ $Sounds = "../Sounds.ui";
 @SwDdScroll = (Spacing: 4, Size: 6, Background: (TexturePath: "AetherWalk/SbTrack.png", Border: 3), Handle: (TexturePath: "AetherWalk/SbHandle.png", Border: 3), HoveredHandle: (TexturePath: "AetherWalk/SbHandleHover.png", Border: 3), DraggedHandle: (TexturePath: "AetherWalk/SbHandleDrag.png", Border: 3));
 @SwDd = (
   ...$C.@DefaultDropdownBoxStyle,
+  DefaultArrowTexturePath: "AetherWalk/DdCaret.png",
+  HoveredArrowTexturePath: "AetherWalk/DdCaretHot.png",
+  PressedArrowTexturePath: "AetherWalk/DdCaretHot.png",
   DefaultBackground: (Color: #1b1915),
   HoveredBackground: (Color: #29231a),
   PressedBackground: (Color: #29231a),
   DisabledBackground: (Color: #1b1915(0.5)),
-  ArrowWidth: 10,
-  ArrowHeight: 8,
+  ArrowWidth: 9,
+  ArrowHeight: 12,
   HorizontalPadding: 14,
   LabelStyle: (...@SwDdLbl),
   DisabledLabelStyle: (...@SwDdLbl, TextColor: #6d6658),

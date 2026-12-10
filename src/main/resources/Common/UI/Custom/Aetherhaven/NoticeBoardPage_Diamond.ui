@@ -1,57 +1,99 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: the town notice board in our look (title plate, eyebrows over dashed lines, no boxes, diamond-framed icons).
+@IconFrame = Group { Anchor: (Width: 34, Height: 34, Right: 10); Background: $K.@Frame; };
 $C.@PageOverlay { LayoutMode: Middle;
- Group { LayoutMode: Top; Anchor: (Width: 1000, Height: 616); Padding: (Full: 24); Background: #080808; OutlineSize: 1; OutlineColor: #75694f;
-  Group { LayoutMode: Left; Anchor: (Height: 56);
-   ItemIcon { ItemId: "Aetherhaven_Notice_Board"; Anchor: (Width: 48, Height: 48, Right: 12); }
-   Label #NoticeTitle { FlexWeight: 1; Style: (...$B.@NoteTitle, FontSize: 30, VerticalAlignment: Center); }
-   Label #TownName { Anchor: (Width: 320); Style: (...$B.@PlankLabel, HorizontalAlignment: End); }
+ Group { LayoutMode: Full; Anchor: (Width: 1000, Height: 616); Background: $K.@Panel;
+  // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+  Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
   }
-  Group { Anchor: (Height: 1, Bottom: 14); Background: #363636; }
-  Group { LayoutMode: Left; Anchor: (Height: 174, Bottom: 8);
-   Group { FlexWeight: 1; LayoutMode: Top; Padding: (Right: 12);
-    Label #TodayWeekday { Anchor: (Height: 22); Style: $B.@NoteHead; }
-    Group { LayoutMode: Left; Anchor: (Height: 52);
-     ItemIcon #TodayIcon { Anchor: (Width: 28, Height: 28, Right: 8); }
-     Label #TodayDate { FlexWeight: 1; Style: $B.@InkLabel; }
+  Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+    Group { Anchor: (Width: 280, Height: 34); LayoutMode: Full;
+      Group { Anchor: (Left: 14, Top: 0, Width: 252, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+      Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 254, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 59, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004e.png"); }
+      Group { Anchor: (Left: 76, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+      Group { Anchor: (Left: 92, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+      Group { Anchor: (Left: 105, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+      Group { Anchor: (Left: 115, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0063.png"); }
+      Group { Anchor: (Left: 129, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+      Group { Anchor: (Left: 149, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0042.png"); }
+      Group { Anchor: (Left: 164, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+      Group { Anchor: (Left: 180, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+      Group { Anchor: (Left: 193, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+      Group { Anchor: (Left: 207, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0064.png"); }
     }
-   }
-   Group { FlexWeight: 1; LayoutMode: Top; Padding: (Right: 12);
-    Label #FestivalHead { Anchor: (Height: 22); Style: $B.@NoteHead; }
-    Group { LayoutMode: Left; Anchor: (Height: 52);
-     ItemIcon #FestivalIcon { Anchor: (Width: 28, Height: 28, Right: 8); }
-     Label #FestivalText { FlexWeight: 1; Style: $B.@InkLabel; }
-    }
-   }
-   Group { FlexWeight: 1; LayoutMode: Top; Padding: (Right: 12);
-    Label #BirthdayHead { Anchor: (Height: 22); Style: $B.@NoteHead; }
-    Group #Birthdays { LayoutMode: Top; FlexWeight: 1; }
-   }
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
   }
-  Group { LayoutMode: Left; FlexWeight: 1;
-   Group { Anchor: (Width: 348, Right: 14); LayoutMode: Top; Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636; Padding: (Full: 14);
-    Label #TownHead { Anchor: (Height: 38, Bottom: 6); Style: $B.@NoteTitle; }
-    Group { LayoutMode: Left; Anchor: (Height: 44);
-     ItemIcon #LevelIcon { Anchor: (Width: 26, Height: 26, Right: 8); }
-     Label #LevelText { FlexWeight: 1; Style: $B.@InkLabel; }
+  Group { Anchor: (Left: 32, Right: 32, Top: 62, Bottom: 26); LayoutMode: Top;
+   // the game's title and town name: the title is drawn by the plate, the town name is the gold line under it
+   Group { LayoutMode: Left; Anchor: (Height: 22, Bottom: 10);
+    ItemIcon { ItemId: "Aetherhaven_Notice_Board"; Anchor: (Width: 0, Height: 0); Visible: false; }
+    Label #NoticeTitle { Anchor: (Width: 0); Visible: false; Style: $K.@TmTitle; }
+    Label #TownName { FlexWeight: 1; Style: (...$K.@TmEyebrowGoldC, FontSize: 11); }
+   }
+   Group { LayoutMode: Left; Anchor: (Height: 160, Bottom: 6);
+    Group { FlexWeight: 1; LayoutMode: Top; Padding: (Right: 26);
+     Label #TodayWeekday { Anchor: (Height: 18); Style: $K.@TmEyebrow; }
+     $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 12); }
+     Group { LayoutMode: Left; Anchor: (Height: 40);
+      Group { Anchor: (Width: 40, Height: 40, Right: 12); Background: $K.@Frame;
+       ItemIcon #TodayIcon { Anchor: (Left: 9, Top: 9, Width: 22, Height: 22); }
+      }
+      Label #TodayDate { FlexWeight: 1; Style: (...$K.@TmRowName, FontSize: 17, Wrap: true); }
+     }
     }
-    $C.@ProgressBar #LevelBar { Anchor: (Height: 5, Bottom: 9); Value: 0.0; }
-    Group { LayoutMode: Left; Anchor: (Height: 44);
-     ItemIcon #ResidentsIcon { Anchor: (Width: 26, Height: 26, Right: 8); }
-     Label #ResidentsText { FlexWeight: 1; Style: $B.@InkLabel; }
+    Group { FlexWeight: 1; LayoutMode: Top; Padding: (Right: 26);
+     Label #FestivalHead { Anchor: (Height: 18); Style: $K.@TmEyebrow; }
+     $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 12); }
+     Group { LayoutMode: Left; Anchor: (Height: 40);
+      Group { Anchor: (Width: 40, Height: 40, Right: 12); Background: $K.@Frame;
+       ItemIcon #FestivalIcon { Anchor: (Left: 9, Top: 9, Width: 22, Height: 22); }
+      }
+      Label #FestivalText { FlexWeight: 1; Style: (...$K.@TmBody, Wrap: true); }
+     }
     }
-    Group { LayoutMode: Left; Anchor: (Height: 44);
-     ItemIcon #FoodIcon { Anchor: (Width: 26, Height: 26, Right: 8); }
-     Label #FoodText { FlexWeight: 1; Style: $B.@InkLabel; }
-    }
-    Group { LayoutMode: Left; Anchor: (Height: 44);
-     ItemIcon #TreasuryIcon { Anchor: (Width: 26, Height: 26, Right: 8); }
-     Label #TreasuryText { FlexWeight: 1; Style: $B.@InkLabel; }
+    Group { FlexWeight: 1; LayoutMode: Top;
+     Label #BirthdayHead { Anchor: (Height: 18); Style: $K.@TmEyebrow; }
+     $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 8); }
+     Group #Birthdays { LayoutMode: Top; FlexWeight: 1; }
     }
    }
-   Group { FlexWeight: 1; LayoutMode: Top; Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636; Padding: (Full: 14);
-    Label #NewsHead { Anchor: (Height: 38, Bottom: 6); Style: $B.@NoteTitle; }
-    Group #News { FlexWeight: 1; LayoutMode: Top; }
+   $K.@RuleDia { Anchor: (Height: 14, Bottom: 14); }
+   Group { LayoutMode: Left; FlexWeight: 1;
+    Group { Anchor: (Width: 330, Right: 34); LayoutMode: Top;
+     Label #TownHead { Anchor: (Height: 18); Style: $K.@TmEyebrow; }
+     $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 10); }
+     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 4);
+      @IconFrame { ItemIcon #LevelIcon { Anchor: (Left: 8, Top: 8, Width: 18, Height: 18); } }
+      Label #LevelText { FlexWeight: 1; Style: (...$K.@TmBody, Wrap: true); }
+     }
+     ProgressBar #LevelBar { Anchor: (Height: 5, Left: 44, Bottom: 12); Value: 0.0;
+      Background: PatchStyle(Color: #26221b);
+      Bar: PatchStyle(Color: #d6b46a);
+      }
+     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 4);
+      @IconFrame { ItemIcon #ResidentsIcon { Anchor: (Left: 8, Top: 8, Width: 18, Height: 18); } }
+      Label #ResidentsText { FlexWeight: 1; Style: (...$K.@TmBody, Wrap: true); }
+     }
+     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 4);
+      @IconFrame { ItemIcon #FoodIcon { Anchor: (Left: 8, Top: 8, Width: 18, Height: 18); } }
+      Label #FoodText { FlexWeight: 1; Style: (...$K.@TmBody, Wrap: true); }
+     }
+     Group { LayoutMode: Left; Anchor: (Height: 40);
+      @IconFrame { ItemIcon #TreasuryIcon { Anchor: (Left: 8, Top: 8, Width: 18, Height: 18); } }
+      Label #TreasuryText { FlexWeight: 1; Style: (...$K.@TmAmount, FontSize: 15); }
+     }
+    }
+    Group { FlexWeight: 1; LayoutMode: Top;
+     Label #NewsHead { Anchor: (Height: 18); Style: $K.@TmEyebrow; }
+     $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 6); }
+     Group #News { FlexWeight: 1; LayoutMode: Top; }
+    }
    }
   }
  }

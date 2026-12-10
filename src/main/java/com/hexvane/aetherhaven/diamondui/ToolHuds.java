@@ -2,7 +2,9 @@ package com.hexvane.aetherhaven.diamondui;
 
 import com.hypixel.hytale.protocol.packets.interface_.CustomUICommand;
 import com.hypixel.hytale.protocol.packets.interface_.CustomUICommandType;
+import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -235,5 +237,31 @@ final class ToolHuds {
       }
 
       return null;
+   }
+
+   private static final String WHERE_KEYS = "toolKeys.whereKeys";
+   private static final Pattern WHERE_KEYS_ROW = Pattern.compile("^(#\\w+\\[\\d+\\]) #InfoLabel\\.Text(?:Spans)?$");
+
+   /**
+    * Diamond UI tool panels: the "where your keys are" footnote row is hidden. The keys already show bottom right in 5.0.
+    * The row itself stays, so the row numbers after it do not move.
+    */
+   static CustomUICommand[] hideWhereKeys(CustomUICommand[] var0) {
+      if (var0 == null) {
+         return null;
+      }
+      ArrayList<CustomUICommand> var1 = new ArrayList<>(var0.length + 1);
+      boolean var2 = false;
+      for (CustomUICommand var3 : var0) {
+         var1.add(var3);
+         if (var3 != null && var3.type == CustomUICommandType.Set && var3.selector != null && var3.data != null && var3.data.contains(WHERE_KEYS)) {
+            Matcher var4 = WHERE_KEYS_ROW.matcher(var3.selector);
+            if (var4.matches()) {
+               var1.addAll(Arrays.asList((new UICommandBuilder()).set(var4.group(1) + ".Visible", false).getCommands()));
+               var2 = true;
+            }
+         }
+      }
+      return var2 ? var1.toArray(new CustomUICommand[0]) : var0;
    }
 }
