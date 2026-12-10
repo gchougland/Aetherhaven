@@ -38,7 +38,7 @@ import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<QuestBoardPage.PageData> implements ShowsTownGold {
+public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<QuestBoardPage.PageData> {
     private static final String CARD_ROW = "#QuestBoardRoot #Content #CardRowScroll #CardRow";
     private static final int MAX_ITEMS = 6;
     private static final int MAX_REWARD_ITEMS = 6;

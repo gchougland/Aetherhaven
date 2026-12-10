@@ -62,6 +62,13 @@ $Sounds = "../Sounds.ui";
 @Field = PatchStyle(TexturePath: "AetherWalk/TM_Black.png", Border: 8);
 @None = PatchStyle(Color: #000000(0));
 
+// the Diamond tick box (gold diamond), as in the journal settings
+@Check = (
+  Unchecked: (DefaultBackground: (TexturePath: "AetherWalk/CB_OffPad.png"), HoveredBackground: (TexturePath: "AetherWalk/CB_OffHot.png"),
+    PressedBackground: (TexturePath: "AetherWalk/CB_OffHot.png"), DisabledBackground: (TexturePath: "AetherWalk/CB_OffPad.png", Color: #ffffff(0.4))),
+  Checked: (DefaultBackground: (TexturePath: "AetherWalk/CB_OnPad.png"), HoveredBackground: (TexturePath: "AetherWalk/CB_OnHot.png"),
+    PressedBackground: (TexturePath: "AetherWalk/CB_OnHot.png"), DisabledBackground: (TexturePath: "AetherWalk/CB_OnPad.png", Color: #ffffff(0.4)))
+);
 @Dash = Group { Anchor: (Height: 3); HitTestVisible: false; Background: (TexturePath: "AetherWalk/TM_Dash800.png"); };
 @Hair = Group { Anchor: (Height: 1); HitTestVisible: false; Background: #f3e5c5(0.06); };
 @RuleDia = Group { Anchor: (Height: 14); LayoutMode: Left; HitTestVisible: false;

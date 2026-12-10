@@ -312,8 +312,8 @@ final class InfoHud {
       }
 
       if (var4) {
-         GoldMode.set(var19, "#WResRow.Visible", var3.res != null, var3);
-         GoldMode.set(var19, "#GoldRightContent.Visible", var3.reveal >= 1, var3);
+         var19.set("#WResRow.Visible", var3.res != null);
+         var19.set("#GoldRightContent.Visible", var3.reveal >= 1);
          applyRes(var19, var3.res, var3.reveal);
          var21 = true;
       }
@@ -436,11 +436,11 @@ final class InfoHud {
    }
 
    static boolean rowVisible(St var0) {
-      return GoldMode.want(var0) && (var0.coins || var0.res != null || GoldMode.shown(var0));
+      return var0.wantGold && (var0.coins || var0.res != null || var0.rowShown);
    }
 
    static int statusHeight(St var0) {
-      return 58 + (!GoldMode.want(var0) || !var0.coins && var0.res == null && !GoldMode.shown(var0) ? 0 : 30) + (var0.placeOn ? 30 : 0);
+      return 58 + (!var0.wantGold || !var0.coins && var0.res == null && !var0.rowShown ? 0 : 30) + (var0.placeOn ? 30 : 0);
    }
 
    static String rawText(String var0) {
@@ -893,9 +893,8 @@ final class InfoHud {
                   }
                }
 
-               // The gold shows always (journal "Show total gold": On), only at shops, shop spots, quest boards and plot signs (Auto),
-               // or never (Off: the journal's gold toggle, wantGold, hides it). See GoldMode.
-               update(var6, var9, GoldMode.coins(var6, var9, var16), var19);
+               // The gold always shows, like Aetherhaven's own panel; the journal's gold toggle (wantGold) still hides it.
+               update(var6, var9, true, var19);
             }
          }
       }
@@ -904,7 +903,6 @@ final class InfoHud {
 
    static void update(PlayerRef var0, Player var1, boolean var2, int[] var3) {
       St var4 = state(var0.getUuid());
-      GoldMode.tick(var0, var1, var4);
       int[] var5 = var4.res;
       boolean var6 = !Arrays.equals(var5, var3);
       boolean var7 = var4.coins != var2;
@@ -919,8 +917,8 @@ final class InfoHud {
          if (var9 && !var8) {
             var4.rowShown = true;
             var4.reveal = 1;
-            GoldMode.set(var10, "#GoldRow.Visible", GoldMode.want(var4), var4);
-            GoldMode.set(var10, "#GoldRightContent.Visible", true, var4);
+            var10.set("#GoldRow.Visible", var4.wantGold);
+            var10.set("#GoldRightContent.Visible", true);
             var11 = true;
          } else if (!var9 && var8) {
             ++var4.revealGen;
@@ -931,8 +929,8 @@ final class InfoHud {
             } else {
                var4.rowShown = false;
                var4.reveal = 0;
-               GoldMode.set(var10, "#GoldRow.Visible", false, var4);
-               GoldMode.set(var10, "#GoldRightContent.Visible", false, var4);
+               var10.set("#GoldRow.Visible", false);
+               var10.set("#GoldRightContent.Visible", false);
             }
          } else if (var9 && var3 == null && var4.reveal > 1) {
             if (var5 != null) {
@@ -948,7 +946,7 @@ final class InfoHud {
          }
 
          if (!var12) {
-            GoldMode.set(var10, "#WResRow.Visible", var3 != null, var4);
+            var10.set("#WResRow.Visible", var3 != null);
             applyRes(var10, var3, var4.reveal);
          }
 
@@ -962,7 +960,7 @@ final class InfoHud {
          }
 
          send(var0, var1, var10);
-         if (var11 && GoldMode.want(var4)) {
+         if (var11 && var4.wantGold) {
             reveal(var0, var4, ++var4.revealGen);
          }
 
@@ -973,7 +971,7 @@ final class InfoHud {
       }
    }
 
-   static void send(PlayerRef var0, Player var1, UICommandBuilder var2) {
+   private static void send(PlayerRef var0, Player var1, UICommandBuilder var2) {
       if (Switches.diamond(var0)) {
          CustomUIHud var3 = var1.getHudManager().getCustomHud("Aetherhaven.CoreHud");
          if (var3 != null) {
@@ -1042,12 +1040,12 @@ final class InfoHud {
                         UICommandBuilder var5 = new UICommandBuilder();
                         applyRes(var5, var1.fadeRes, var1.reveal);
                         if (var1.reveal <= var1.fadeFloor && var1.fadeFloor > 0) {
-                           GoldMode.set(var5, "#WResRow.Visible", false, var1);
+                           var5.set("#WResRow.Visible", false);
                         } else if (var1.reveal <= 0) {
                            var1.rowShown = false;
-                           GoldMode.set(var5, "#WResRow.Visible", false, var1);
-                           GoldMode.set(var5, "#GoldRow.Visible", false, var1);
-                           GoldMode.set(var5, "#GoldRightContent.Visible", false, var1);
+                           var5.set("#WResRow.Visible", false);
+                           var5.set("#GoldRow.Visible", false);
+                           var5.set("#GoldRightContent.Visible", false);
                            var5.setObject("#StatusPanel.Anchor", anchor(var1, true));
                            if (var1.qTop != null) {
                               var5.setObject("#QuestPanel.Anchor", anchor(var1, false));

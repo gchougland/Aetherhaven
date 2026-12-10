@@ -43,7 +43,7 @@ import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public final class TreasuryPage extends AetherhavenInteractiveCustomUIPage<TreasuryPage.PageData> implements ShowsTownGold {
+public final class TreasuryPage extends AetherhavenInteractiveCustomUIPage<TreasuryPage.PageData> {
     private static final String TAX_ROWS = "#TaxResidentRows";
     private static final int MAX_TAX_ROWS = 36;
 

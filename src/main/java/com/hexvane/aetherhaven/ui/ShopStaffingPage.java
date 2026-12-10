@@ -15,7 +15,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.*;
 
 /** Records shelf assignment. The shop is chosen here; when it comes first is the Commerce priority in the journal. */
-public final class ShopStaffingPage extends AetherhavenInteractiveCustomUIPage<ShopStaffingPage.Data> implements ShowsTownGold {
+public final class ShopStaffingPage extends AetherhavenInteractiveCustomUIPage<ShopStaffingPage.Data> {
     private final UUID townId,plotId;
     private boolean appended;
     private String selected,hint="Clerks work during daylight and take breaks for their needs. Sales pause while they are away.";

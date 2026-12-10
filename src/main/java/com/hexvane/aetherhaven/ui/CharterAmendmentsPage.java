@@ -14,7 +14,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.*;
 
 /** Permanent charter choices, presented with the same nodes and details as building upgrades. */
-public final class CharterAmendmentsPage extends AetherhavenInteractiveCustomUIPage<CharterAmendmentsPage.PageData> implements ShowsTownGold {
+public final class CharterAmendmentsPage extends AetherhavenInteractiveCustomUIPage<CharterAmendmentsPage.PageData> {
     private record Choice(String id,String label,String icon,int tier,int x,int y) {}
     private static final List<Choice> CHOICES=List.of(
         new Choice("t1_per_capita","t1.perCapita","MultipleUsers",1,125,52),

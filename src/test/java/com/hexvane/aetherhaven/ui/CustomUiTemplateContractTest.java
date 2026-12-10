@@ -127,14 +127,10 @@ class CustomUiTemplateContractTest {
      * documents are not part of this mod.</li>
      * <li><b>JournalStyle</b> pin selectors go to QuestJournalRow_Walk.ui, which JournalStyle swaps in for
      * QuestJournalRow.ui before it adds them. The audit checks them against the original row document.</li>
-     * <li><b>GoldMode</b> ("Show total gold" Auto / On / Off) words live in QuestJournal_Walk.ui under
-     * #SettingsHudGoldRow #AFGoldWords. GoldMode only paints and binds them for a Diamond UI journal, which JournalStyle
-     * builds from QuestJournal_Walk.ui. The audit checks them against the original QuestJournal.ui.</li>
      * </ul>
      */
     private static final Pattern AUDIT_CANNOT_FOLLOW = Pattern.compile(
-        "^(UiTest |NoticesPage |QuestJournalPage via JournalStyle \\S+JournalStyle\\.java:\\d+\\s+NOTHING\\s+<\\?> #Pin(On|Off|Row)\\b"
-            + "|QuestJournalPage via JournalStyle \\S+GoldMode\\.java:\\d+\\s+NOTHING\\s+#SettingsHudGoldRow #AFGoldWords #AFGold(Auto|On|Off)\\b)");
+        "^(UiTest |NoticesPage |QuestJournalPage via JournalStyle \\S+JournalStyle\\.java:\\d+\\s+NOTHING\\s+<\\?> #Pin(On|Off|Row)\\b)");
 
     /**
      * Undecided Diamond UI commands. UiTest and NoticesPage are excluded for the reasons given above.

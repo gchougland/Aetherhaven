@@ -66,8 +66,7 @@ Group #OutpostCrewEntry {
   Group #CrewTick {
     Anchor: (Width: 40, Top: 14);
 
-    $C.@CheckBox #CrewCheck {
-    }
+    CheckBox #CrewCheck { Anchor: (Width: 32, Height: 32); Style: $K.@Check; }
   }
 }
 }

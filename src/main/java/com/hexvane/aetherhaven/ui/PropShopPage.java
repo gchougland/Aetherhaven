@@ -45,7 +45,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /** Cap'n Clive dialogue shop: list/grid of today's props with prefab preview and buy. */
-public final class PropShopPage extends AetherhavenInteractiveCustomUIPage<PropShopPage.PageData> implements ShowsTownGold {
+public final class PropShopPage extends AetherhavenInteractiveCustomUIPage<PropShopPage.PageData> {
     private static final String MSG = "aetherhaven_prop_shop.aetherhaven.propShop";
     private static final String ROWS = "#PropListScroll #PropRows";
     private static final String GRID = "#PropListScroll #PropGridRows";

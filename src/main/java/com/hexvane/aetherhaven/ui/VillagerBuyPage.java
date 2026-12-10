@@ -49,7 +49,7 @@ import org.joml.Vector3i;
  * Opened by the dialogue action {@code open_buy_page}. The base takes the items, pays the coins and writes the sale
  * into the town log; the addon only names prices.
  */
-public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<VillagerBuyPage.Data> implements ShowsTownGold {
+public final class VillagerBuyPage extends AetherhavenInteractiveCustomUIPage<VillagerBuyPage.Data> {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
     private static final String MSG = "aetherhaven_shop.aetherhaven.shop.sell.";
     /** The town log line for a sale to a villager. */

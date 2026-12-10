@@ -45,7 +45,7 @@ import com.hexvane.aetherhaven.jewelry.JewelryNativeTooltipManager;
 import com.hexvane.aetherhaven.jewelry.JewelryTooltipUiSupport;
 
 /** Appraise jewelry stacks in combined inventory; merchant charges gold, appraisal bench does not. */
-public final class JewelryAppraisalPage extends AetherhavenInteractiveCustomUIPage<JewelryAppraisalPage.PageData> implements ShowsTownGold {
+public final class JewelryAppraisalPage extends AetherhavenInteractiveCustomUIPage<JewelryAppraisalPage.PageData> {
     private static final String ROWS = "#Content #ListScroll #JewelryAppraisalRows";
     private static final int MAX_ROWS = 48;
 

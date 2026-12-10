@@ -41,9 +41,9 @@ Group #KeyRow {
   }
   Group #ActionWrap {
     LayoutMode: Top;
-    Anchor: (Width: 74, Top: 2);
+    Anchor: (Width: 104, Right: 6, Top: 2);   // wide enough for "SWITCH STYLE" on one line
     Label #ActionLabel {
-      Style: (FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, Wrap: true);
+      Style: (FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, Wrap: false);
       Text: "";
     }
   }

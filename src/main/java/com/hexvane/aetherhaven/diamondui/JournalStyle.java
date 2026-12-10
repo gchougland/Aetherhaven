@@ -132,7 +132,6 @@ final class JournalStyle {
 
                UICommandBuilder var12 = new UICommandBuilder();
                UIEventBuilder var13 = new UIEventBuilder();
-               GoldMode.words(var0, var2, var12);
                tabWords(var2.commands, var12);
                if (!var4 && !var5) {
                   if (var12.getCommands().length > 0) {
@@ -231,7 +230,6 @@ final class JournalStyle {
    }
 
    private static void foot(PlayerRef var0, UICommandBuilder var1, UIEventBuilder var2) {
-      GoldMode.bind(var2);
       var1.append("#QuestsPage #QuestsSplit #QuestListPane", "Aetherhaven/QuestJournalFoot_Walk.ui");
       String[][] var3 = NoticeLink.pinnedPlaces(var0.getUuid().toString());
       int var4 = Math.min(3, var3.length);
@@ -279,11 +277,6 @@ final class JournalStyle {
    }
 
    static boolean onInbound(PlayerRef var0, Packet var1) {
-      // Diamond UI: "Show total gold" Auto / On / Off words in the journal settings
-      if (GoldMode.inbound(var0, var1)) {
-         return true;
-      }
-
       try {
          if (var0 != null && var1 instanceof CustomPageEvent var2) {
             if (var2.type == CustomPageEventType.Data && var2.data != null) {

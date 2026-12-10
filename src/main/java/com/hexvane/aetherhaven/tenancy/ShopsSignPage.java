@@ -11,7 +11,6 @@ import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
 import com.hexvane.aetherhaven.ui.PlayerUiStyle;
-import com.hexvane.aetherhaven.ui.ShowsTownGold;
 import com.hexvane.aetherhaven.ui.UiSoundEffects;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.codec.Codec;
@@ -45,7 +44,7 @@ import org.joml.Vector3i;
  * player whose shop goods are held in custody takes them here. Every press is checked again against the saved town.
  * Prices of goods are the catalog's, as in every other shop, so nothing here sets them (owner's ruling, 2026-11-25).
  */
-public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<ShopsSignPage.Data> implements ShowsTownGold {
+public final class ShopsSignPage extends AetherhavenInteractiveCustomUIPage<ShopsSignPage.Data> {
     private static final double MAX_REACH_SQUARED = 144.0;
     static final String LANG = TenancyConstants.LANG + "page.";
     private static final int WIDTH = 900;

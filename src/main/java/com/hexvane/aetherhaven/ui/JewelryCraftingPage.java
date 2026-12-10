@@ -42,7 +42,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import org.joml.Vector3i;
 
-public final class JewelryCraftingPage extends AetherhavenInteractiveCustomUIPage<JewelryCraftingPage.PageData> implements ShowsTownGold {
+public final class JewelryCraftingPage extends AetherhavenInteractiveCustomUIPage<JewelryCraftingPage.PageData> {
     private static final int ESSENCE_MAX = 999;
 
     private boolean templateAppended;
