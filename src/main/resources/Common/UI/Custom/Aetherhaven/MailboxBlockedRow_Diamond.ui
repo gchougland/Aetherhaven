@@ -1,12 +1,13 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
-// One blocked player on the Write tab: their seal, their name, and Unblock.
-Group { Anchor: (Height: 46, Bottom: 4); Background: $B.@Paper; LayoutMode: Left; Padding: (Left: 6, Right: 6, Top: 4, Bottom: 4);
- Group { Anchor: (Width: 38, Height: 38, Right: 8); Background: $B.@Slot;
-  AssetImage #BlockedFace { Anchor: (Left: 3, Top: 3, Width: 32, Height: 32); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: one blocked player: face in a diamond, name, and an Unblock link.
+Group { Anchor: (Height: 44, Bottom: 2); LayoutMode: Left; Padding: (Left: 2, Right: 2, Top: 3, Bottom: 3);
+ Group { Anchor: (Width: 38, Height: 38, Right: 10); Background: $K.@Frame;
+  AssetImage #BlockedFace { Anchor: (Left: 9, Top: 9, Width: 20, Height: 20); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
  }
- Label #BlockedName { FlexWeight: 1; Style: (...$B.@InkBold, FontSize: 13, VerticalAlignment: Center); }
- Button #BlockedUnblock { Anchor: (Width: 100); Style: $B.@ButtonStyle;
-  Label #BlockedUnblockText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: (...$B.@ButtonLabel, FontSize: 11); }
+ Label #BlockedName { FlexWeight: 1; Style: (...$K.@TmCardName, FontSize: 13); }
+ Button #BlockedUnblock { Anchor: (Width: 100); Style: (Default: (Background: #000000(0)), Hovered: (Background: #ffffff(0.035)), Pressed: (Background: #ffffff(0.06)), Disabled: (Background: #000000(0)));
+  Label #BlockedUnblockText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: (...$K.@WLinkLbl, FontSize: 12); }
  }
 }

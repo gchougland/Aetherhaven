@@ -1,21 +1,27 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: a project card (an object you pick): black tile with a thin edge, icon in a diamond,
+// bold name, dim perk, gold status word, our thin bar; chosen = gold edge and glow.
 Group { Anchor: (Width: 231, Height: 146);
   Button #Card { Anchor: (Width: 224, Height: 140);
-    Style: $B.@QuietStyle; OutlineSize: 1; OutlineColor: #363636;
-    Group #Chosen { Anchor: (Full: 0); Background: $B.@Chosen; OutlineSize: 1; OutlineColor: #d6b46a; Visible: false; HitTestVisible: false; }
-    Group { Anchor: (Left: 8, Top: 10, Width: 52, Height: 52);  HitTestVisible: false;
-      ItemIcon #Icon { Anchor: (Left: 4, Top: 4, Width: 44, Height: 44); }
-      AssetImage #IconArt { Anchor: (Left: 4, Top: 4, Width: 44, Height: 44); Visible: false; }
+    Style: $K.@CardStyle;
+    Group #Chosen { Anchor: (Full: 0); Background: PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8); Visible: false; HitTestVisible: false;
+      Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 60); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.3)); }
     }
-    Label #Name { Anchor: (Left: 68, Top: 12, Right: 6, Height: 39); Style: (...$B.@InkBold, FontSize: 16, Wrap: true); HitTestVisible: false; }
-    Label #Perk { Anchor: (Left: 10, Top: 58, Right: 8, Height: 52); Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #b7b6b1); HitTestVisible: false; }
-    $C.@ProgressBar #Bar { Anchor: (Left: 10, Right: 10, Top: 132, Height: 4); Value: 0.0; HitTestVisible: false; }
+    Group { Anchor: (Left: 8, Top: 10, Width: 48, Height: 48); Background: $K.@Frame; HitTestVisible: false;
+      ItemIcon #Icon { Anchor: (Left: 12, Top: 12, Width: 24, Height: 24); }
+      AssetImage #IconArt { Anchor: (Left: 12, Top: 12, Width: 24, Height: 24); Visible: false; }
+    }
+    Label #Name { Anchor: (Left: 66, Top: 12, Right: 8, Height: 44); Style: (...$K.@TmCardName, FontSize: 14, Wrap: true); HitTestVisible: false; }
+    Label #Perk { Anchor: (Left: 12, Top: 62, Right: 10, Height: 46); Style: (...$K.@TmDim, Wrap: true, VerticalAlignment: Start); HitTestVisible: false; }
+    ProgressBar #Bar { Anchor: (Left: 12, Right: 12, Top: 130, Height: 4); Value: 0.0; HitTestVisible: false;
+      Background: PatchStyle(Color: #26221b); Bar: PatchStyle(Color: #d6b46a); }
     // A locked card is shaded over everything but the line that says when it opens.
-    Group #LockShade { Anchor: (Full: 0); Background: #080808(0.45); Visible: false; HitTestVisible: false; }
-    Label #State { Anchor: (Left: 10, Top: 111, Right: 70, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #d6b46a); HitTestVisible: false; }
-    Group #Stamp { Anchor: (Right: 6, Top: 109, Width: 58, Height: 22); Background: #39352b; Visible: false; HitTestVisible: false;
-      Label #StampText { Text: ""; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #f5efde); }
+    Group #LockShade { Anchor: (Full: 0); Background: #08090c(0.55); Visible: false; HitTestVisible: false; }
+    Label #State { Anchor: (Left: 12, Top: 110, Right: 70, Height: 16); Style: (...$K.@TmCardStatus, LetterSpacing: 1.2); HitTestVisible: false; }
+    Group #Stamp { Anchor: (Right: 8, Top: 107, Width: 60, Height: 20); Background: #000000(0); Visible: false; HitTestVisible: false;
+      Label #StampText { Text: ""; Anchor: (Full: 0); Style: (...$K.@TmCardStatus, TextColor: #8fd18f, HorizontalAlignment: End); }
     }
   }
 }

@@ -1,40 +1,59 @@
 $C = "../Common.ui";
 $M = "MuseumLedgerTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: title plate, kind eyebrow over the big name, rule with a diamond, plain seat rows, dashed footer.
 // S1 Placard of a mount or set, S2 Habitat Placard (m2-screens). A small framed card; nothing is placed from it.
 $C.@PageOverlay { LayoutMode: Middle;
- Group #PlacardFrame { Anchor: (Width: 690, Height: 650); Background: $M.@Frame; OutlineSize: 1; OutlineColor: #675f4d; Padding: (Full: 6);
-  Group #PlacardPage { Background: $M.@Page; Padding: (Full: 18, Top: 14); LayoutMode: Top;
-   Label #PlacardKind { Anchor: (Height: 22); Style: (...$M.@SmallHead, HorizontalAlignment: Center); }
-   Label #PlacardTitle { Anchor: (Height: 54); Style: (...$M.@HeadLabel, FontSize: 38); }
-   Group { Anchor: (Height: 16);
-    Group { Anchor: (Top: 8, Height: 1); Background: #363636; }
-    Group { Anchor: (Width: 56, Height: 16); Background: $M.@Seal; }
-   }
-   Label #PlacardLine { Anchor: (Height: 44); Style: (...$M.@InkLabel, Wrap: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #b7b6b1); }
+ Group #PlacardFrame { Anchor: (Width: 690, Height: 690); Background: $M.@Frame; LayoutMode: Full;
+  // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+  Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+  }
+  Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+    Group { Anchor: (Width: 215, Height: 34); LayoutMode: Full;
+      Group { Anchor: (Left: 14, Top: 0, Width: 187, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+      Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 189, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 59, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0050.png"); }
+      Group { Anchor: (Left: 73, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006c.png"); }
+      Group { Anchor: (Left: 85, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+      Group { Anchor: (Left: 99, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0063.png"); }
+      Group { Anchor: (Left: 114, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+      Group { Anchor: (Left: 128, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+      Group { Anchor: (Left: 142, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0064.png"); }
+    }
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+  }
+  Group #PlacardPage { Background: $M.@Page; Anchor: (Left: 30, Right: 30, Top: 60, Bottom: 22); LayoutMode: Top;
+   Label #PlacardKind { Anchor: (Height: 18); Style: (...$K.@TmEyebrowGoldC, FontSize: 11); }
+   Label #PlacardTitle { Anchor: (Height: 40); Style: (...$M.@HeadLabel, FontSize: 26); }
+   $K.@RuleDia { Anchor: (Height: 14, Top: 2, Bottom: 4); }
+   Label #PlacardLine { Anchor: (Height: 40, Bottom: 6); Style: (...$K.@TmDimC, FontSize: 13); }
    Group #PlacardScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
     Group #PlacardSeats { LayoutMode: Top; }
     Group #PlacardCards { LayoutMode: LeftCenterWrap; Visible: false; }
    }
-   $M.@Rule {}
+   $K.@Dash { Anchor: (Height: 3, Top: 6, Bottom: 8); }
    Group #PlacardFooter { Anchor: (Height: 60); LayoutMode: Left;
     Group { FlexWeight: 1; LayoutMode: Top;
-     Label #PlacardTally { Anchor: (Height: 22); Text: "Iron bay: 3 of 8"; Style: (...$M.@InkLabel, FontSize: 15, RenderBold: true); }
-     Group { Anchor: (Height: 5, Top: 5, Right: 8); Background: $M.@Track; OutlineSize: 1; OutlineColor: #393939; Padding: (Full: 0);
+     Label #PlacardTally { Anchor: (Height: 22); Text: "Iron bay: 3 of 8"; Style: (...$K.@TmCardName, FontSize: 15); }
+     Group { Anchor: (Height: 5, Top: 5, Right: 8); Background: $M.@Track; Padding: (Full: 0);
       ProgressBar #PlacardBar { Bar: $M.@Fill; Value: 0.0; }
      }
-     Label #PlacardNext { Anchor: (Height: 18, Top: 3); Text: "When the bay is whole"; Style: (...$M.@InkLabel, FontSize: 12, TextColor: #b7b6b1); }
+     Label #PlacardNext { Anchor: (Height: 18, Top: 3); Text: "When the bay is whole"; Style: (...$M.@InkLabel, FontSize: 12, TextColor: #96896c); }
     }
     Label #PlacardRewardHead { Anchor: (Width: 96, Right: 6); Text: "REWARD"; Style: (...$M.@SmallHead, HorizontalAlignment: End, VerticalAlignment: Center); }
-    Group #PlacardRewardSlot { Anchor: (Width: 56, Height: 56); Background: $M.@Slot;
-     ItemIcon #PlacardRewardIcon { Anchor: (Left: 10, Top: 10, Width: 36, Height: 36); }
-     Label #PlacardRewardCount { Anchor: (Right: 6, Bottom: 3, Width: 40, Height: 16); Style: (...$M.@InkLabel, FontSize: 12, RenderBold: true, HorizontalAlignment: End); }
+    Group #PlacardRewardSlot { Anchor: (Width: 56, Height: 56); Background: $K.@Frame;
+     ItemIcon #PlacardRewardIcon { Anchor: (Left: 14, Top: 14, Width: 28, Height: 28); }
+     Label #PlacardRewardCount { Anchor: (Right: 2, Bottom: 0, Width: 40, Height: 16); Style: (...$K.@TmCardName, FontSize: 12, TextColor: #d6b46a, HorizontalAlignment: End); }
     }
     Group #PlacardSeal { Anchor: (Width: 56, Height: 56, Left: 8); Background: $M.@Seal; Visible: false; }
    }
    Group { Anchor: (Height: 40, Top: 10); LayoutMode: Left;
-    Label #PlacardFootNote { FlexWeight: 1; Style: (...$M.@InkLabel, FontSize: 12, VerticalAlignment: Center, TextColor: #b7b6b1); }
+    Label #PlacardFootNote { FlexWeight: 1; Style: (...$M.@InkLabel, FontSize: 12, VerticalAlignment: Center, TextColor: #96896c); }
     Button #PlacardClose { Anchor: (Width: 132, Height: 36); Style: $M.@ButtonStyle;
-     Label #PlacardCloseText { Text: "Close"; Style: $M.@ButtonLabel; HitTestVisible: false; }
+     Label #PlacardCloseText { Text: "Close"; Anchor: (Full: 0); Style: $M.@ButtonLabel; HitTestVisible: false; }
     }
    }
   }

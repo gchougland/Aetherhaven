@@ -1,14 +1,17 @@
 $M = "MuseumLedgerTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: one room in the report: name, gold count, a small plate to go there, the pieces, a dashed line.
 Group { LayoutMode: Top; Padding: (Bottom: 8);
- Group #PrepRoomCard { LayoutMode: Top; Background: $M.@Card; OutlineSize: 1; OutlineColor: #363636; Padding: (Full: 14);
+ Group #PrepRoomCard { LayoutMode: Top; Background: $M.@Page; Padding: (Top: 4, Bottom: 8);
   Group { Anchor: (Height: 34); LayoutMode: Left;
-   Label #PrepRoomName { FlexWeight: 1; Style: (FontName: "Secondary", FontSize: 21, TextColor: #f3e5c5, VerticalAlignment: Center); }
-   Label #PrepRoomCount { Anchor: (Width: 90, Right: 8); Style: (...$M.@InkLabel, FontSize: 13, RenderBold: true, HorizontalAlignment: End, VerticalAlignment: Center); }
-   Button #PrepRoomGo { Anchor: (Width: 132, Height: 32); OutlineSize: 1; OutlineColor: #685f4c; Style: $M.@CardStyle;
-    Label #PrepRoomGoText { Text: "Take me there"; Style: (...$M.@ButtonLabel, TextColor: #f3e5c5); HitTestVisible: false; }
+   Label #PrepRoomName { FlexWeight: 1; Style: (...$K.@TmRowName, FontSize: 17); }
+   Label #PrepRoomCount { Anchor: (Width: 90, Right: 10); Style: (...$K.@TmAmount, FontSize: 14, HorizontalAlignment: End); }
+   Button #PrepRoomGo { Anchor: (Width: 200, Height: 32); Style: $M.@ButtonStyle;
+    Label #PrepRoomGoText { Text: "Take me there"; Anchor: (Full: 0); Style: (...$M.@ButtonLabel, FontSize: 12); HitTestVisible: false; }
    }
   }
   Group #PrepRoomPieces { LayoutMode: LeftWrap; Padding: (Top: 6); }
   Label #PrepRoomSets { Anchor: (Height: 20, Top: 2); Visible: false; Style: (...$M.@InkLabel, FontSize: 12, RenderBold: true, TextColor: #f3e5c5); }
  }
+ $K.@Dash { Anchor: (Height: 3); }
 }

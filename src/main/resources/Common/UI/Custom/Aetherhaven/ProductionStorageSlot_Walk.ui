@@ -378,13 +378,13 @@ $Sounds = "../Sounds.ui";
 @NarrowProductionProg = ProgressBar {
    Anchor: (Width: 88, Height: 5);
    Value: 0.0;
-   Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
-   Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
-   BarTexturePath: "AetherWalk/AF_Bar.png";
-   EffectTexturePath: "AetherWalk/Clear.png";
-   EffectWidth: 1;
-   EffectHeight: 1;
-   EffectOffset: 0;
+   Background: PatchStyle(Color: #26221b);
+   Bar: PatchStyle(Color: #d6b46a);
+   
+   
+   
+   
+   
  };
 
 Group #ProductionStorageSlot {

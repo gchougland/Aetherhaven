@@ -1,16 +1,20 @@
 $B = "MailboxTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: a specialty to pick: a card with the item in a diamond; chosen = gold edge, glow and a short gold line.
 Button #OutpostSpecialtyEntry {
-  FlexWeight: 1; Anchor: (Right: 4); Style: $B.@QuietStyle;
-  OutlineSize: 1; OutlineColor: #363636;
+  FlexWeight: 1; Anchor: (Right: 6); Style: $K.@CardStyle;
   Group #Chosen { Anchor: (Full: 0); Visible: false; HitTestVisible: false;
-    OutlineSize: 1; OutlineColor: #aa9059; Background: #201e18;
-    Group { Anchor: (Bottom: 0, Left: 0, Right: 0, Height: 3); Background: #d6b46a; }
+    Background: PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8);
+    Group { Anchor: (Left: 0, Right: 0, Top: -8, Height: 56); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.3)); }
+    Group { Anchor: (Bottom: 6, Left: 26, Right: 26, Height: 2); Background: #d6b46a; }
   }
   Group { Anchor: (Full: 4); LayoutMode: Top; HitTestVisible: false;
-    Group { LayoutMode: Center; Anchor: (Height: 48);
-      ItemIcon #SpecialtyItem { Anchor: (Width: 44, Height: 44); }
+    Group { LayoutMode: Center; Anchor: (Height: 52, Top: 4);
+      Group { Anchor: (Width: 50, Height: 50); Background: $K.@Frame;
+        ItemIcon #SpecialtyItem { Anchor: (Left: 12, Top: 12, Width: 26, Height: 26); }
+      }
     }
-    Label #SpecialtyName { Anchor: (Height: 26); Style: (...$B.@InkBold, HorizontalAlignment: Center); }
-    Label #SpecialtyNote { FlexWeight: 1; Style: (...$B.@InkSoftLabel, HorizontalAlignment: Center, Wrap: true); }
+    Label #SpecialtyName { Anchor: (Height: 24, Top: 4); Style: (...$K.@TmCardName, FontSize: 13, HorizontalAlignment: Center); }
+    Label #SpecialtyNote { FlexWeight: 1; Style: (...$K.@TmDimC, FontSize: 11, VerticalAlignment: Start); }
   }
 }

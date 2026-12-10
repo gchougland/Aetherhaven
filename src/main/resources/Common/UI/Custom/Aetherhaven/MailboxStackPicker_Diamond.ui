@@ -1,16 +1,18 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
-// One stack in the bag, on the Write tab: click it to enclose it in the letter.
-Group { Anchor: (Height: 56, Bottom: 5);
- Button #PickCell { Anchor: (Full: 0); Style: (Default: (Background: $B.@Paper), Hovered: (Background: $B.@PaperYellow), Pressed: (Background: $B.@PaperBlue), Disabled: (Background: $B.@PaperOff));
-  Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Left: 8, Right: 12, Top: 5, Bottom: 5); HitTestVisible: false;
-   Group { Anchor: (Width: 46, Height: 46, Right: 10); Background: $B.@Slot; HitTestVisible: false;
-    ItemIcon #PickIcon { Anchor: (Left: 5, Top: 5, Width: 36, Height: 36); HitTestVisible: false; }
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: one stack in the bag (Write tab). A plain row: item slot, bold name, dim count; taken = gold diamond.
+Group { Anchor: (Height: 54);
+ Button #PickCell { Anchor: (Full: 0); Style: (Default: (Background: #000000(0)), Hovered: (Background: #ffffff(0.035)), Pressed: (Background: #ffffff(0.06)), Disabled: (Background: #000000(0)));
+  Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Left: 4, Right: 10, Top: 5, Bottom: 5); HitTestVisible: false;
+   Group { Anchor: (Width: 44, Height: 44, Right: 12); Background: $K.@Slot; HitTestVisible: false;
+    ItemIcon #PickIcon { Anchor: (Left: 6, Top: 6, Width: 32, Height: 32); HitTestVisible: false; }
    }
-   Label #PickName { FlexWeight: 1; HitTestVisible: false; Style: (...$B.@InkBold, FontSize: 13, Wrap: true, WrapMaxLines: 2, VerticalAlignment: Center); }
-   Label #PickCount { Anchor: (Width: 56); HitTestVisible: false; Style: (...$B.@InkSoftLabel, FontSize: 13, HorizontalAlignment: End, VerticalAlignment: Center); }
+   Label #PickName { FlexWeight: 1; HitTestVisible: false; Style: (...$K.@TmCardName, FontSize: 13, Wrap: true, WrapMaxLines: 2); }
+   Label #PickCount { Anchor: (Width: 56); HitTestVisible: false; Style: (...$K.@TmDim, FontSize: 13, HorizontalAlignment: End); }
   }
 
-  Group #PickTaken { Anchor: (Left: 5, Top: 5, Width: 8, Height: 8); Background: "MailboxUnread_Diamond.png"; Visible: false; HitTestVisible: false; }
+  Group #PickTaken { Anchor: (Left: 0, Top: 2, Width: 10, Height: 10); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #d6b46a); Visible: false; HitTestVisible: false; }
  }
+ Group { Anchor: (Left: 4, Right: 4, Bottom: 0, Height: 1); Background: #f3e5c5(0.06); HitTestVisible: false; }
 }

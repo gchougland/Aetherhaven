@@ -1,37 +1,43 @@
 $C = "../Common.ui";
-@Ink = LabelStyle(FontSize: 15, TextColor: #f3e5c5, VerticalAlignment: Center);
-@Small = LabelStyle(FontSize: 13, TextColor: #b7b6b1, VerticalAlignment: Center);
-@Heading = LabelStyle(FontName: "Secondary", FontSize: 23, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+$K = "DiamondKit_Diamond.ui";
+@Ink = LabelStyle(FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@Small = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #96896c, VerticalAlignment: Center);
+@Heading = LabelStyle(FontName: "Secondary", FontSize: 20, RenderBold: true, RenderUppercase: true, LetterSpacing: 1, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+// Diamond UI: a row of the plan: two bays (cards) on either side of the hall line.
 Group { Anchor: (Height: 82); LayoutMode: Left;
  Group #BayWestSlot { FlexWeight: 1; Padding: (Top: 4, Bottom: 4);
-  Button #BayWest { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: (Default: (Background: #151515), Hovered: (Background: #202020), Pressed: (Background: #1b1b1b));
-   Group #BayWestChosen { Background: #1b1b1b; OutlineSize: 1; OutlineColor: #d6b46a; Visible: false; HitTestVisible: false; }
-   Group { Anchor: (Left: 6, Top: 7, Width: 52, Height: 52);  HitTestVisible: false;
-    ItemIcon #BayWestIcon { Anchor: (Left: 10, Top: 10, Width: 32, Height: 32); }
+  Button #BayWest { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: $K.@CardStyle;
+   Group #BayWestChosen { Background: PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8); Visible: false; HitTestVisible: false;
+    Group { Anchor: (Left: 0, Right: 0, Top: -6, Height: 40); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.25)); }
+   }
+   Group { Anchor: (Left: 6, Top: 11, Width: 50, Height: 50); Background: $K.@Frame; HitTestVisible: false;
+    ItemIcon #BayWestIcon { Anchor: (Left: 13, Top: 13, Width: 24, Height: 24); }
    }
    Label #BayWestName { Anchor: (Left: 66, Top: 6, Right: 8, Height: 20); Style: (...@Ink, FontSize: 14, RenderBold: true); HitTestVisible: false; }
-   Label #BayWestCount { Anchor: (Left: 66, Top: 27, Right: 8, Height: 16); Style: (...@Ink, FontSize: 12, TextColor: #b7b6b1); HitTestVisible: false; }
-   Group { Anchor: (Left: 66, Right: 10, Top: 47, Height: 4); Background: #343434; HitTestVisible: false;
-    ProgressBar #BayWestBar { Bar: (Color: #777674); Value: 0.0; }
+   Label #BayWestCount { Anchor: (Left: 66, Top: 27, Right: 8, Height: 16); Style: (...@Ink, FontSize: 12, TextColor: #96896c); HitTestVisible: false; }
+   Group { Anchor: (Left: 66, Right: 10, Top: 47, Height: 4); Background: #42392c; HitTestVisible: false;
+    ProgressBar #BayWestBar { Bar: (Color: #6d6658); Value: 0.0; }
     ProgressBar #BayWestChosenBar { Bar: (Color: #d6b46a); Value: 0.0; Visible: false; }
    }
   }
  }
  Group #BayHall { Anchor: (Width: 76);
-  Group { Anchor: (Width: 2, Left: 37); Background: #545454; }
-  Group { Anchor: (Height: 1, Top: 41); Background: #545454; }
-  Label #BayHallLabel { Anchor: (Width: 44, Left: 16, Top: 31, Height: 20); Background: #090909; Style: (...@Small, FontSize: 10, TextColor: #d6b46a, HorizontalAlignment: Center); }
+  Group { Anchor: (Width: 2, Left: 37); Background: #42392c; }
+  Group { Anchor: (Height: 1, Top: 41); Background: #42392c; }
+  Label #BayHallLabel { Anchor: (Width: 44, Left: 16, Top: 31, Height: 20); Background: #07080b; Style: (...@Small, FontSize: 10, RenderBold: true, TextColor: #b89b55, HorizontalAlignment: Center); }
  }
  Group #BayEastSlot { FlexWeight: 1; Padding: (Top: 4, Bottom: 4);
-  Button #BayEast { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: (Default: (Background: #151515), Hovered: (Background: #202020), Pressed: (Background: #1b1b1b));
-   Group #BayEastChosen { Background: #1b1b1b; OutlineSize: 1; OutlineColor: #d6b46a; Visible: false; HitTestVisible: false; }
-   Group { Anchor: (Left: 6, Top: 7, Width: 52, Height: 52);  HitTestVisible: false;
-    ItemIcon #BayEastIcon { Anchor: (Left: 10, Top: 10, Width: 32, Height: 32); }
+  Button #BayEast { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: $K.@CardStyle;
+   Group #BayEastChosen { Background: PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8); Visible: false; HitTestVisible: false;
+    Group { Anchor: (Left: 0, Right: 0, Top: -6, Height: 40); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.25)); }
+   }
+   Group { Anchor: (Left: 6, Top: 11, Width: 50, Height: 50); Background: $K.@Frame; HitTestVisible: false;
+    ItemIcon #BayEastIcon { Anchor: (Left: 13, Top: 13, Width: 24, Height: 24); }
    }
    Label #BayEastName { Anchor: (Left: 66, Top: 6, Right: 8, Height: 20); Style: (...@Ink, FontSize: 14, RenderBold: true); HitTestVisible: false; }
-   Label #BayEastCount { Anchor: (Left: 66, Top: 27, Right: 8, Height: 16); Style: (...@Ink, FontSize: 12, TextColor: #b7b6b1); HitTestVisible: false; }
-   Group { Anchor: (Left: 66, Right: 10, Top: 47, Height: 4); Background: #343434; HitTestVisible: false;
-    ProgressBar #BayEastBar { Bar: (Color: #777674); Value: 0.0; }
+   Label #BayEastCount { Anchor: (Left: 66, Top: 27, Right: 8, Height: 16); Style: (...@Ink, FontSize: 12, TextColor: #96896c); HitTestVisible: false; }
+   Group { Anchor: (Left: 66, Right: 10, Top: 47, Height: 4); Background: #42392c; HitTestVisible: false;
+    ProgressBar #BayEastBar { Bar: (Color: #6d6658); Value: 0.0; }
     ProgressBar #BayEastChosenBar { Bar: (Color: #d6b46a); Value: 0.0; Visible: false; }
    }
   }

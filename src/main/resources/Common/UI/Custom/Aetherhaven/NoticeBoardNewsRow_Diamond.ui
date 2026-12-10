@@ -1,8 +1,15 @@
 $B = "MailboxTheme_Diamond.ui";
-Group { LayoutMode: Left; Anchor: (Height: 52, Bottom: 4);
- ItemIcon #Pin { Anchor: (Width: 24, Height: 24, Right: 8, Top: 2); }
- Group { FlexWeight: 1; LayoutMode: Top;
-  Label #When { Anchor: (Height: 15, Bottom: 1); Style: (...$B.@NoteHead, FontSize: 10); }
-  Label #Line { Anchor: (Height: 36); Style: (...$B.@InkLabel, FontSize: 12, WrapMaxLines: 2); }
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: one news line: small diamond-framed icon, dim when-eyebrow over the line, faint hairline under it.
+Group { LayoutMode: Top; Anchor: (Height: 58);
+ Group { LayoutMode: Left; Anchor: (Height: 50, Top: 3);
+  Group { Anchor: (Width: 30, Height: 30, Right: 12, Top: 2); Background: $K.@FrameDim;
+   ItemIcon #Pin { Anchor: (Left: 7, Top: 7, Width: 16, Height: 16); }
+  }
+  Group { FlexWeight: 1; LayoutMode: Top;
+   Label #When { Anchor: (Height: 14, Bottom: 2); Style: $K.@TmEyebrowDim; }
+   Label #Line { Anchor: (Height: 34); Style: (...$K.@TmBody, FontSize: 13, Wrap: true, VerticalAlignment: Start, WrapMaxLines: 2); }
+  }
  }
+ $K.@Hair {}
 }

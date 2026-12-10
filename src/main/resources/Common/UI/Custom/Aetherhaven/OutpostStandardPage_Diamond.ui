@@ -1,24 +1,55 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
 $L = "LockpickTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: the outpost standard in our look (title plate, name and state, eyebrows over dashed lines, plain rows).
 @Secondary = TextButtonStyle(
-  Default: (Background: $B.@Paper, LabelStyle: $B.@QuietLabel),
-  Hovered: (Background: $B.@PaperYellow, LabelStyle: $B.@QuietLabel),
-  Pressed: (Background: $B.@Chosen, LabelStyle: $B.@QuietLabel),
-  Disabled: (Background: $B.@PaperOff, LabelStyle: $B.@QuietLabelOff),
+  Default: (Background: $K.@BtnBg, LabelStyle: $K.@WBtnLbl),
+  Hovered: (Background: $K.@BtnBgHot, LabelStyle: $K.@WBtnLblHot),
+  Pressed: (Background: $K.@BtnBgPress, LabelStyle: $K.@WBtnLblHot),
+  Disabled: (Background: $K.@BtnBgOff, LabelStyle: $K.@WBtnLblOff),
   Sounds: $C.@ButtonSounds);
-@OutpostRow = Button { LayoutMode: Left; Anchor: (Height: 48, Bottom: 4); Style: $B.@QuietStyle; Padding: (Horizontal: 7); };
+@LinkRed = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...$K.@WLinkLbl, TextColor: #c98a84)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...$K.@WLinkLbl, TextColor: #e8a0a0)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...$K.@WLinkLbl, TextColor: #e8a0a0)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: $K.@WLinkLblOff),
+  Sounds: $C.@ButtonSounds);
+@OutpostRow = Button { LayoutMode: Left; Anchor: (Height: 52); Style: (Default: (Background: #000000(0)), Hovered: (Background: #ffffff(0.035)), Pressed: (Background: #ffffff(0.06)), Disabled: (Background: #000000(0))); Padding: (Horizontal: 4); };
 $C.@PageOverlay { LayoutMode: Middle;
-  Group { LayoutMode: Top; Anchor: (Width: 984, Height: 610); Padding: (Full: 22); Background: #080808; OutlineSize: 1; OutlineColor: #75694f;
-    Group { LayoutMode: Left; Anchor: (Height: 65);
-      ItemIcon #StandardIcon { ItemId: "Aetherhaven_Town_Standard"; Anchor: (Width: 54, Height: 54, Right: 12); }
-      Group { LayoutMode: Top; FlexWeight: 1;
-        Label #OutpostTitle { Anchor: (Height: 38); Style: (...$B.@NoteTitle, FontSize: 30); }
-        Label #OutpostName { Anchor: (Height: 25); Style: $B.@InkSoftLabel; }
-      }
-      Label #OutpostState { Anchor: (Width: 340); Style: (...$B.@PlankLabel, Wrap: true, HorizontalAlignment: End); }
+  Group { LayoutMode: Full; Anchor: (Width: 984, Height: 640); Background: $K.@Panel;
+    // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+    Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+      Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
     }
-    Group { Anchor: (Height: 1, Bottom: 16); Background: #363636; }
+    Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+      Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+      Group { Anchor: (Width: 216, Height: 34); LayoutMode: Full;
+        Group { Anchor: (Left: 14, Top: 0, Width: 188, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+        Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group { Anchor: (Left: 190, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group { Anchor: (Left: 59, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004f.png"); }
+        Group { Anchor: (Left: 77, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0075.png"); }
+        Group { Anchor: (Left: 91, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+        Group { Anchor: (Left: 104, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0070.png"); }
+        Group { Anchor: (Left: 117, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+        Group { Anchor: (Left: 133, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+        Group { Anchor: (Left: 145, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+      }
+      Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+    }
+    Group { Anchor: (Left: 32, Right: 32, Top: 60, Bottom: 20); LayoutMode: Top;
+    Group { LayoutMode: Left; Anchor: (Height: 64);
+      Group { Anchor: (Width: 60, Height: 60, Right: 16); Background: $K.@Frame;
+        ItemIcon #StandardIcon { ItemId: "Aetherhaven_Town_Standard"; Anchor: (Left: 15, Top: 15, Width: 30, Height: 30); }
+      }
+      Group { LayoutMode: Top; FlexWeight: 1; Padding: (Top: 6);
+        Label #OutpostTitle { Anchor: (Height: 16); Style: (...$K.@TmEyebrow, TextColor: #b89b55, LetterSpacing: 3); }
+        Label #OutpostName { Anchor: (Height: 32); Style: $K.@TmName22; }
+      }
+      Label #OutpostState { Anchor: (Width: 340); Style: (...$K.@TmAmount, FontSize: 13, Wrap: true, HorizontalAlignment: End); }
+    }
+    $K.@RuleDia { Anchor: (Height: 14, Top: 4, Bottom: 12); }
       Group #OutpostBody {
         LayoutMode: Left;
         FlexWeight: 1;
@@ -26,30 +57,31 @@ $C.@PageOverlay { LayoutMode: Middle;
         Group #RepairPanel {
           LayoutMode: Top;
           FlexWeight: 1;
-          Anchor: (Right: 14);
-          Padding: (Full: 16);
-          Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
+          Anchor: (Right: 30);
+          Padding: (Top: 2);
+          Background: $B.@Cork;
 
           Label #RepairHeading {
-            Anchor: (Height: 35);
-            Style: $B.@NoteTitle;
+            Anchor: (Height: 18);
+            Style: $K.@TmEyebrow;
             Text: "";
           }
+          $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 10); }
 
           Label #RepairStatus {
             Anchor: (Height: 44);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 14, Wrap: true, TextColor: #f3e5c5);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, Wrap: true, TextColor: #f3e5c5);
             Text: "";
           }
 
-          $C.@ProgressBar #RepairProgress {
-            Anchor: (Height: 14, Top: 2, Bottom: 10);
+          ProgressBar #RepairProgress { Background: PatchStyle(Color: #26221b); Bar: PatchStyle(Color: #d6b46a); 
+            Anchor: (Height: 6, Top: 4, Bottom: 14);
             Value: 0.0;
           }
 
           Label #MaterialsHeading {
-            Anchor: (Height: 24);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #d6b46a);
+            Anchor: (Height: 18, Top: 4);
+            Style: $K.@TmEyebrow;
             Text: "";
           }
 
@@ -65,7 +97,7 @@ $C.@PageOverlay { LayoutMode: Middle;
 
           Label #CrewLine {
             Anchor: (Height: 24, Top: 8);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #f3e5c5);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #f3e5c5);
             Text: "";
           }
 
@@ -74,61 +106,63 @@ $C.@PageOverlay { LayoutMode: Middle;
             Anchor: (Height: 46, Top: 6);
 
             TextButton #DepositButton {
-              Style: $L.@ButtonStyle;
-              Anchor: (Width: 180, Right: 10);
+              Style: $K.@WGhost;
+              Anchor: (Width: 290, Height: 38, Right: 10);
               Text: "";
             }
 
             TextButton #CrewButton {
-              Style: @Secondary; Anchor: (Width: 174);
+              Style: @Secondary; Anchor: (Width: 230, Height: 38);
               Text: "";
             }
           }
         }
 
+        Group { Anchor: (Width: 1, Right: 30, Top: 6, Bottom: 6); Background: #f3e5c5(0.07); }
         Group #OutpostPanel {
           LayoutMode: Top;
           Anchor: (Width: 340);
-          Padding: (Full: 16);
-          Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
+          Padding: (Top: 2);
+          Background: $B.@Cork;
 
           Label #OutpostHeading {
-            Anchor: (Height: 35, Bottom: 4);
-            Style: $B.@NoteTitle;
+            Anchor: (Height: 18);
+            Style: $K.@TmEyebrow;
             Text: "";
           }
+          $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 10); }
 
-          Label #LockedNote { Anchor: (Height: 26); Style: $B.@InkSoftLabel; }
+          Label #LockedNote { Anchor: (Height: 26); Style: $K.@TmDim; }
 
           @OutpostRow #ResidentsRow {
-            AssetImage #ResidentsIcon { Anchor: (Width: 40, Height: 40, Right: 10, Top: 2); AssetPath: "UI/Custom/padlock.png"; }
+            Group { Anchor: (Width: 42, Height: 42, Right: 12, Top: 5); Background: $K.@FrameDim; AssetImage #ResidentsIcon { Anchor: (Left: 11, Top: 11, Width: 20, Height: 20); AssetPath: "UI/Custom/padlock.png"; } }
             Group { LayoutMode: Top; FlexWeight: 1;
-              Label #ResidentsName { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #f3e5c5); Text: ""; }
-              Label #ResidentsNote { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7b6b1); Text: ""; }
+              Label #ResidentsName { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5); Text: ""; }
+              Label #ResidentsNote { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c); Text: ""; }
             }
           }
 
           @OutpostRow #SpecialtyRow {
-            AssetImage #SpecialtyIcon { Anchor: (Width: 40, Height: 40, Right: 10, Top: 2); AssetPath: "UI/Custom/padlock.png"; }
+            Group { Anchor: (Width: 42, Height: 42, Right: 12, Top: 5); Background: $K.@FrameDim; AssetImage #SpecialtyIcon { Anchor: (Left: 11, Top: 11, Width: 20, Height: 20); AssetPath: "UI/Custom/padlock.png"; } }
             Group { LayoutMode: Top; FlexWeight: 1;
-              Label #SpecialtyName { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #f3e5c5); Text: ""; }
-              Label #SpecialtyNote { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7b6b1); Text: ""; }
+              Label #SpecialtyName { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5); Text: ""; }
+              Label #SpecialtyNote { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c); Text: ""; }
             }
           }
 
           @OutpostRow #StockpileRow {
-            AssetImage #StockpileIcon { Anchor: (Width: 40, Height: 40, Right: 10, Top: 2); AssetPath: "UI/Custom/padlock.png"; }
+            Group { Anchor: (Width: 42, Height: 42, Right: 12, Top: 5); Background: $K.@FrameDim; AssetImage #StockpileIcon { Anchor: (Left: 11, Top: 11, Width: 20, Height: 20); AssetPath: "UI/Custom/padlock.png"; } }
             Group { LayoutMode: Top; FlexWeight: 1;
-              Label #StockpileName { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #f3e5c5); Text: ""; }
-              Label #StockpileNote { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7b6b1); Text: ""; }
+              Label #StockpileName { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5); Text: ""; }
+              Label #StockpileNote { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c); Text: ""; }
             }
           }
 
           @OutpostRow #UpgradeRow {
-            AssetImage #UpgradeIcon { Anchor: (Width: 40, Height: 40, Right: 10, Top: 2); AssetPath: "UI/Custom/padlock.png"; }
+            Group { Anchor: (Width: 42, Height: 42, Right: 12, Top: 5); Background: $K.@FrameDim; AssetImage #UpgradeIcon { Anchor: (Left: 11, Top: 11, Width: 20, Height: 20); AssetPath: "UI/Custom/padlock.png"; } }
             Group { LayoutMode: Top; FlexWeight: 1;
-              Label #UpgradeName { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #f3e5c5); Text: ""; }
-              Label #UpgradeNote { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7b6b1); Text: ""; }
+              Label #UpgradeName { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5); Text: ""; }
+              Label #UpgradeNote { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c); Text: ""; }
             }
           }
 
@@ -136,17 +170,18 @@ $C.@PageOverlay { LayoutMode: Middle;
 
           Label #LowerNote {
             Anchor: (Height: 40);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #c9bbb1);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, Wrap: true, TextColor: #96896c);
             Text: "";
           }
 
           TextButton #LowerButton {
-            Style: @Secondary;
-            Anchor: (Height: 40);
+            Style: @LinkRed;
+            Anchor: (Height: 34);
             Text: "";
           }
         }
       }
+    }
   }
 }
 $C.@BackButton {}

@@ -1,18 +1,41 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
 $L = "LockpickTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: outpost residents in our look (title plate, eyebrows over dashed lines, no panel boxes).
 $C.@PageOverlay { LayoutMode: Middle;
-  Group { LayoutMode: Top; Anchor: (Width: 1040, Height: 672); Padding: (Full: 20); Background: #080808; OutlineSize: 1; OutlineColor: #75694f;
-    Label #ResidentsTitle { Anchor: (Height: 38); Style: (...$B.@NoteTitle, FontSize: 30); }
+  Group { LayoutMode: Full; Anchor: (Width: 1040, Height: 712); Background: $K.@Panel;
+    // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+    Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+      Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+    }
+    Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+      Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+      Group { Anchor: (Width: 216, Height: 34); LayoutMode: Full;
+        Group { Anchor: (Left: 14, Top: 0, Width: 188, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+        Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group { Anchor: (Left: 190, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group { Anchor: (Left: 59, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004f.png"); }
+        Group { Anchor: (Left: 77, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0075.png"); }
+        Group { Anchor: (Left: 91, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+        Group { Anchor: (Left: 104, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0070.png"); }
+        Group { Anchor: (Left: 117, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+        Group { Anchor: (Left: 133, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+        Group { Anchor: (Left: 145, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+      }
+      Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+    }
+    Group { Anchor: (Left: 32, Right: 32, Top: 60, Bottom: 20); LayoutMode: Top;
+    Label #ResidentsTitle { Anchor: (Height: 22, Bottom: 2); Style: (...$K.@TmEyebrowGoldC, FontSize: 11); }
       Group #ResidentsHeader {
         LayoutMode: Left;
         Anchor: (Height: 62, Bottom: 8);
 
         Group #HeaderIconBox {
           LayoutMode: Full;
-          Anchor: (Width: 56, Height: 56, Right: 14);
-          Background: #121212;
-          Padding: 4;
+          Anchor: (Width: 60, Height: 60, Right: 16);
+          Background: $K.@Frame;
+          Padding: 16;
 
           ItemIcon #HeaderIcon {
             Anchor: (Full: 0);
@@ -26,34 +49,35 @@ $C.@PageOverlay { LayoutMode: Middle;
 
           Label #OutpostName {
             Anchor: (Height: 30);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 21, RenderBold: true, TextColor: #f3e5c5);
+            Style: $K.@TmName22;
             Text: "";
           }
 
           Label #ResidentsNotice {
             Anchor: (Height: 24);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #d6b46a);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #d6b46a);
             Text: "";
           }
         }
 
         Group #BedsBox {
           LayoutMode: Left;
-          Anchor: (Width: 170, Top: 8);
+          Anchor: (Width: 170, Top: 10);
 
           AssetImage #BedsIcon {
-            Anchor: (Width: 40, Height: 40, Right: 10);
+            Anchor: (Width: 30, Height: 30, Right: 10, Top: 5);
             AssetPath: "UI/Custom/blocks.png";
           }
 
           Label #BedsLine {
             Anchor: (Height: 40);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, VerticalAlignment: Center, TextColor: #f3e5c5);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, RenderBold: true, VerticalAlignment: Center, TextColor: #f3e5c5);
             Text: "";
           }
         }
       }
 
+      $K.@RuleDia { Anchor: (Height: 14, Top: 2, Bottom: 12); }
       Group #ResidentsBody {
         LayoutMode: Left;
         FlexWeight: 1;
@@ -61,19 +85,20 @@ $C.@PageOverlay { LayoutMode: Middle;
         Group #PeoplePanel {
           LayoutMode: Top;
           FlexWeight: 1;
-          Anchor: (Right: 14);
-          Padding: (Full: 14);
-          Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
+          Anchor: (Right: 30);
+          Padding: (Top: 4);
+          Background: $B.@Cork;
 
           Label #PeopleHeading {
-            Anchor: (Height: 26);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #d6b46a);
+            Anchor: (Height: 18);
+            Style: $K.@TmEyebrow;
             Text: "";
           }
+          $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 8); }
 
           Label #PeopleIntro {
             Anchor: (Height: 40, Bottom: 6);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #b7b6b1);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, Wrap: true, TextColor: #96896c);
             Text: "";
           }
 
@@ -89,36 +114,39 @@ $C.@PageOverlay { LayoutMode: Middle;
 
           Label #PeopleEmpty {
             Anchor: (Height: 30);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 14, HorizontalAlignment: Center, TextColor: #b7b6b1);
+            Style: $K.@TmEmpty;
             Text: "";
             Visible: false;
           }
         }
 
+        Group { Anchor: (Width: 1, Right: 30, Top: 6, Bottom: 6); Background: #f3e5c5(0.07); }
         Group #WorkPanel {
           LayoutMode: Top;
           Anchor: (Width: 444);
-          Padding: (Full: 14);
-          Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
+          Padding: (Top: 4);
+          Background: $B.@Cork;
 
           Label #SpecialtyHeading {
-            Anchor: (Height: 26);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #d6b46a);
+            Anchor: (Height: 18);
+            Style: $K.@TmEyebrow;
             Text: "";
           }
+          $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 8); }
 
           Group #SpecialtyRows {
             LayoutMode: Left;
             Anchor: (Height: 148, Bottom: 5);
           }
 
-          Label #SpecialtyHint { Anchor: (Height: 22); Style: $B.@InkSoftLabel; }
+          Label #SpecialtyHint { Anchor: (Height: 22); Style: $K.@TmDim; }
 
           Label #StockHeading {
-            Anchor: (Height: 26, Top: 4);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #d6b46a);
+            Anchor: (Height: 18, Top: 4);
+            Style: $K.@TmEyebrow;
             Text: "";
           }
+          $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 8); }
 
           Group #StockScroll {
             LayoutMode: TopScrolling;
@@ -132,25 +160,24 @@ $C.@PageOverlay { LayoutMode: Middle;
 
           Label #StockEmpty {
             Anchor: (Height: 24);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #b7b6b1);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #96896c);
             Text: "";
             Visible: false;
           }
 
           Label #StacksLine {
             Anchor: (Height: 22, Top: 4);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #f3e5c5);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #f3e5c5);
             Text: "";
           }
 
-          $C.@ProgressBar #StacksBar {
-            Anchor: (Height: 10, Top: 2, Bottom: 6);
-            Value: 0.0;
+          ProgressBar #StacksBar { Background: PatchStyle(Color: #26221b); Bar: PatchStyle(Color: #d6b46a); 
+            Anchor: (Height: 6, Top: 4, Bottom: 8); Value: 0.0;
           }
 
           Label #CarryLine {
             Anchor: (Height: 36);
-            Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #b7b6b1);
+            Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, Wrap: true, TextColor: #96896c);
             Text: "";
           }
 
@@ -159,18 +186,19 @@ $C.@PageOverlay { LayoutMode: Middle;
             Anchor: (Height: 44, Top: 6);
 
             TextButton #TakeButton {
-              Style: $L.@ButtonStyle;
-              Anchor: (Width: 140, Right: 10);
+              Style: $K.@WGhost;
+              Anchor: (Width: 230, Height: 38, Right: 10);
               Text: "";
             }
 
             TextButton #DoneButton {
-              Style: $L.@ButtonStyle; Anchor: (Width: 98);
+              Style: $K.@WLink; Anchor: (Width: 98);
               Text: "";
             }
           }
         }
       }
+    }
   }
 }
 $C.@BackButton {}

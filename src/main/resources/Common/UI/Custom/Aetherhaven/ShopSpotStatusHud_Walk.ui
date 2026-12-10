@@ -366,90 +366,148 @@ $Sounds = "../Sounds.ui";
 );
 
 
+// Diamond UI: one tool panel for every tool HUD (ToolPanel fade, item in a diamond, mode names, one-line keys).
+@TpEye = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TpTitle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 19, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TpTitleWrap = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 17, RenderBold: true, TextColor: #f3e5c5, Wrap: true);
+@TpHint = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
+@TpWarn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e8a0a0, Wrap: true);
+@TpMode = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpModeOn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpKey = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a);
+@TpKeyNav = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fb4d6);
+@TpKeySet = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fc48c);
+@TpKeyUndo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #e8a0a0);
+@TpKeyQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #96896c);
+@TpDesc = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDescQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpRowInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11.5, TextColor: #beb08c, Wrap: true);
 Group #ShopSpotStatusRoot {
-  Anchor: (Left: 0, Top: 0, Width: 712, Height: 404);
-  LayoutMode: Full;
+  Anchor: (Left: 10, Top: 14, Width: 502);
+  LayoutMode: Top;
   HitTestVisible: false;
   Group {
-    Anchor: (Full: 0);
-    HitTestVisible: false;
-    Background: (TexturePath: "AetherWalk/HudFade.png");
-  }
-  Group {
-    Anchor: (Left: 32, Top: 34, Width: 410, Height: 330);
     LayoutMode: Top;
     HitTestVisible: false;
-    Label #ShopSpotHudTitle {
-      Anchor: (Height: 16);
-      Style: @HdEyebrow;
-      Text: "";
-    }
+    Padding: (Left: 22, Top: 20, Right: 108, Bottom: 40);
+    Background: PatchStyle(TexturePath: "AetherWalk/ToolPanel.png", HorizontalBorder: 110, VerticalBorder: 36);
     Group {
-      Anchor: (Bottom: 8);
-      LayoutMode: Top;
-      Group #HintRows {
+      Anchor: (Height: 42, Bottom: 8);
+      LayoutMode: Left;
+      HitTestVisible: false;
+      Group {
+        Anchor: (Width: 40, Height: 40, Top: 1, Right: 12);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+        ItemIcon {
+          Anchor: (Left: 9, Top: 9, Width: 22, Height: 22);
+          ItemId: "Aetherhaven_Shop_Spot";
+        }
+      }
+      Group {
+        FlexWeight: 1;
         LayoutMode: Top;
-        Visible: true;
+        HitTestVisible: false;
+        Label #ShopSpotHudTitle {
+          Anchor: (Top: 13, Height: 14);
+          Style: @TpEye;
+          Text: "";
+        }
       }
     }
     Group #ClosedPanel {
+      Anchor: (Bottom: 6);
       LayoutMode: Top;
       Visible: false;
-      Label #ClosedLine {
-        Style: @HdHint;
-        Text: " ";
-      }
-    }
-    Group #OpenPanel {
-      LayoutMode: Top;
-      Visible: true;
-      Label #ItemLine {
-        Anchor: (Bottom: 2);
-        Style: @HdNameWrap;
-        Text: " ";
-      }
       Group {
-        Anchor: (Top: 2, Bottom: 8, Height: 14);
+        Anchor: (Top: 0, Bottom: 6, Height: 12);
         LayoutMode: Left;
         HitTestVisible: false;
         Group {
-          Anchor: (Height: 14);
+          Anchor: (Height: 12);
           FlexWeight: 1;
           Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #e6dcc0);
         }
         Group {
-          Anchor: (Width: 14, Height: 14);
+          Anchor: (Width: 12, Height: 12);
           Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #f3e5c5);
         }
         Group {
-          Anchor: (Height: 14);
+          Anchor: (Height: 12);
+          FlexWeight: 1;
+          Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #e6dcc0);
+        }
+      }
+      Label #ClosedLine {
+        Style: @TpHint;
+        Text: " ";
+      }
+    }
+    Group #OpenPanel {
+      Anchor: (Bottom: 6);
+      LayoutMode: Top;
+      Visible: true;
+      Label #ItemLine {
+        Anchor: (Bottom: 2);
+        Style: @TpTitleWrap;
+        Text: " ";
+      }
+      Group {
+        Anchor: (Top: 2, Bottom: 6, Height: 12);
+        LayoutMode: Left;
+        HitTestVisible: false;
+        Group {
+          Anchor: (Height: 12);
+          FlexWeight: 1;
+          Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #e6dcc0);
+        }
+        Group {
+          Anchor: (Width: 12, Height: 12);
+          Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #f3e5c5);
+        }
+        Group {
+          Anchor: (Height: 12);
           FlexWeight: 1;
           Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #e6dcc0);
         }
       }
       Group #DetailRow {
-        Anchor: (Bottom: 6);
+        Anchor: (Bottom: 4);
         LayoutMode: Top;
         Visible: false;
         Label #DetailLine {
-          Style: @HdDetail;
+          Style: @TpHint;
           Text: " ";
         }
       }
+      Label #PriceLine {
+        Anchor: (Bottom: 2);
+        Style: @TpInfo;
+        Text: " ";
+      }
       Label #SellerLine {
-        Anchor: (Bottom: 4);
-        Style: @HdLineDim;
+        Anchor: (Bottom: 2);
+        Style: @TpDim;
         Visible: false;
         Text: " ";
       }
-      Label #PriceLine {
-        Anchor: (Bottom: 4);
-        Style: @HdLine;
+      Label #StockLine {
+        Style: @TpDim;
         Text: " ";
       }
-      Label #StockLine {
-        Style: @HdLineDim;
-        Text: " ";
+    }
+    Group {
+      LayoutMode: Top;
+      Group {
+        Anchor: (Top: 2, Bottom: 8, Height: 1);
+        HitTestVisible: false;
+        Background: #f3e5c5(0.13);
+      }
+      Group #HintRows {
+        LayoutMode: Top;
+        Visible: true;
       }
     }
   }

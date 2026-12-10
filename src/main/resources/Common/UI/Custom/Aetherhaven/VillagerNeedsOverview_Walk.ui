@@ -1064,25 +1064,25 @@ $C.@PageOverlay {
             Anchor: (Bottom: 0, Left: 0, Right: 0, Height: 6);
             Visible: false;
             Value: 1.0;
-            Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
-            Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
-            BarTexturePath: "AetherWalk/AF_Bar.png";
+            Background: PatchStyle(Color: #26221b);
+            Bar: PatchStyle(Color: #d6b46a);
+            
           }
           ProgressBar #EnergyBar {
             Anchor: (Bottom: 0, Left: 0, Right: 0, Height: 6);
             Visible: false;
             Value: 1.0;
-            Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
-            Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
-            BarTexturePath: "AetherWalk/AF_Bar.png";
+            Background: PatchStyle(Color: #26221b);
+            Bar: PatchStyle(Color: #d6b46a);
+            
           }
           ProgressBar #FunBar {
             Anchor: (Bottom: 0, Left: 0, Right: 0, Height: 6);
             Visible: false;
             Value: 1.0;
-            Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
-            Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
-            BarTexturePath: "AetherWalk/AF_Bar.png";
+            Background: PatchStyle(Color: #26221b);
+            Bar: PatchStyle(Color: #d6b46a);
+            
           }
         }
       }

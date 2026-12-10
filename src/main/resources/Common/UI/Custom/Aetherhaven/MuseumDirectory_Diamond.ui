@@ -1,44 +1,68 @@
 $C = "../Common.ui";
-@Ink = LabelStyle(FontSize: 15, TextColor: #f3e5c5, VerticalAlignment: Center);
-@Small = LabelStyle(FontSize: 13, TextColor: #b7b6b1, VerticalAlignment: Center);
-@Heading = LabelStyle(FontName: "Secondary", FontSize: 23, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+$K = "DiamondKit_Diamond.ui";
+@Ink = LabelStyle(FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@Small = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #96896c, VerticalAlignment: Center);
+@Heading = LabelStyle(FontName: "Secondary", FontSize: 20, RenderBold: true, RenderUppercase: true, LetterSpacing: 1, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+// Diamond UI: the museum plan in our look: title plate, plan without boxes, bays as cards, detail on the right.
 $C.@PageOverlay { LayoutMode: Middle;
- Group #DirFrame { Anchor: (Width: 1120, Height: 728); Background: #050505; OutlineSize: 1; OutlineColor: #665b46; Padding: (Full: 24); LayoutMode: Top;
-  Label #DirMuseumName { Anchor: (Height: 24); Style: (...@Small, TextColor: #d6b46a, RenderUppercase: true, LetterSpacing: 2, HorizontalAlignment: Center); }
-  Label #DirTitle { Anchor: (Height: 49); Style: (...@Heading, FontSize: 32); }
-  Label #DirSummary { Anchor: (Height: 27); Style: (...@Small, HorizontalAlignment: Center); }
-  Group { Anchor: (Height: 20, Bottom: 12);
-   Group { Anchor: (Height: 1, Top: 10); Background: #343434; }
-   Group { LayoutMode: Middle; Group { Anchor: (Width: 48, Height: 12); Background: "AetherWalk/RuleDia_a8.png"; } }
+ Group #DirFrame { Anchor: (Width: 1120, Height: 740); Background: $K.@Panel; LayoutMode: Full;
+  // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+  Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
   }
+  Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+    Group { Anchor: (Width: 271, Height: 34); LayoutMode: Full;
+      Group { Anchor: (Left: 14, Top: 0, Width: 243, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+      Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 245, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 59, Top: 8, Width: 18, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004d.png"); }
+      Group { Anchor: (Left: 78, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0075.png"); }
+      Group { Anchor: (Left: 92, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0073.png"); }
+      Group { Anchor: (Left: 104, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+      Group { Anchor: (Left: 117, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0075.png"); }
+      Group { Anchor: (Left: 132, Top: 8, Width: 16, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006d.png"); }
+      Group { Anchor: (Left: 157, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0050.png"); }
+      Group { Anchor: (Left: 171, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006c.png"); }
+      Group { Anchor: (Left: 183, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+      Group { Anchor: (Left: 197, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006e.png"); }
+    }
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+  }
+  Group { Anchor: (Left: 32, Right: 32, Top: 60, Bottom: 22); LayoutMode: Top;
+  Label #DirMuseumName { Anchor: (Height: 20); Style: (...$K.@TmEyebrowGoldC, FontSize: 11); }
+  Label #DirTitle { Anchor: (Height: 0); Visible: false; Style: @Heading; }
+  Label #DirSummary { Anchor: (Height: 22); Style: (...@Small, FontSize: 13, HorizontalAlignment: Center); }
+  $K.@RuleDia { Anchor: (Height: 14, Top: 4, Bottom: 10); }
   Group { FlexWeight: 1; LayoutMode: Left;
-   Group #DirPlan { FlexWeight: 1; LayoutMode: Top; Background: #090909; OutlineSize: 1; OutlineColor: #343434; Padding: (Full: 14);
+   Group #DirPlan { FlexWeight: 1; LayoutMode: Top; Padding: (Full: 2);
     Group #DirScroll { FlexWeight: 1; LayoutMode: BottomScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle; Group #DirBays { LayoutMode: Top; } }
-    Group { LayoutMode: Middle; Anchor: (Height: 14); Group { Anchor: (Width: 3, Height: 14); Background: #545454; } }
+    Group { LayoutMode: Middle; Anchor: (Height: 14); Group { Anchor: (Width: 2, Height: 14); Background: #42392c; } }
     Group { LayoutMode: Middle; Anchor: (Height: 74);
-     Group #DirRotunda { Anchor: (Width: 300, Height: 70); Background: #121212; OutlineSize: 1; OutlineColor: #514e47;
+     Group #DirRotunda { Anchor: (Width: 300, Height: 70); Background: PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8);
       Label #DirRotundaName { Anchor: (Top: 7, Height: 28); Style: @Heading; }
       Label #DirRotundaNote { Anchor: (Top: 38, Height: 22); Style: (...@Small, HorizontalAlignment: Center); }
      }
     }
    }
-   Group { Anchor: (Width: 18); }
-   Group #DirDetail { Anchor: (Width: 300); Background: #111111; OutlineSize: 1; OutlineColor: #343434; Padding: (Full: 18); LayoutMode: Top;
-    Label #DirDetailHead { Anchor: (Height: 24); Style: (...@Small, TextColor: #d6b46a, RenderUppercase: true, LetterSpacing: 2); }
-    Group { Anchor: (Height: 1, Top: 6); Background: #343434; }
-    Group { Anchor: (Height: 130); LayoutMode: Middle; ItemIcon #DirDetailIcon { Anchor: (Width: 94, Height: 94); } }
+   Group { Anchor: (Width: 1, Left: 24, Right: 24, Top: 6, Bottom: 6); Background: #f3e5c5(0.07); }
+   Group #DirDetail { Anchor: (Width: 300); Padding: (Full: 4); LayoutMode: Top;
+    Label #DirDetailHead { Anchor: (Height: 18); Style: $K.@TmEyebrow; }
+    $K.@Dash { Anchor: (Height: 3, Top: 4); }
+    Group { Anchor: (Height: 140); LayoutMode: Middle; Group { Anchor: (Width: 120, Height: 120); Background: $K.@Frame; LayoutMode: Middle; ItemIcon #DirDetailIcon { Anchor: (Width: 64, Height: 64); } } }
     Label #DirDetailName { Anchor: (Height: 62); Style: (...@Heading, Wrap: true); }
     Label #DirDetailWing { Anchor: (Height: 23); Style: (...@Small, HorizontalAlignment: Center); }
     Group { FlexWeight: 1; }
-    Label #DirDetailCount { Anchor: (Height: 25); Style: @Ink; }
-    Group { Anchor: (Height: 6, Top: 4); Background: #343434; ProgressBar #DirDetailBar { Bar: (Color: #d6b46a); Value: 0.0; } }
+    Label #DirDetailCount { Anchor: (Height: 25); Style: (...@Ink, TextColor: #d6b46a); }
+    Group { Anchor: (Height: 5, Top: 4); Background: #42392c; ProgressBar #DirDetailBar { Bar: (Color: #d6b46a); Value: 0.0; } }
     Label #DirDetailPack { Anchor: (Top: 8, Height: 36); Style: (...@Small, Wrap: true); }
     Group { FlexWeight: 1; }
     Label #DirDetailNote { Anchor: (Height: 38); Style: (...@Small, Wrap: true, HorizontalAlignment: Center); }
-    Button #DirGo { Anchor: (Height: 40); Style: (Default: (Background: #d6bb82), Hovered: (Background: #ecd5a0), Pressed: (Background: #c9a567));
-     Label #DirGoText { Style: (...@Heading, TextColor: #211e18, FontSize: 18); HitTestVisible: false; }
+    Button #DirGo { Anchor: (Height: 38); Style: (Default: (Background: $K.@BtnBg), Hovered: (Background: $K.@BtnBgHot), Pressed: (Background: $K.@BtnBgPress));
+     Label #DirGoText { Anchor: (Full: 0); Style: $K.@WBtnLbl; HitTestVisible: false; }
     }
    }
+  }
   }
  }
 }

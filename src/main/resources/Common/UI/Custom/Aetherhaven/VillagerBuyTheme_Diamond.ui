@@ -1,8 +1,10 @@
+// Diamond UI: the villager-buy row buttons are our small Btn_A plates.
 $B = "MailboxTheme_Diamond.ui";
 $C = "../Common.ui";
+@SellLbl = LabelStyle(FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
 @SellButton = TextButtonStyle(
- Default: (Background: $B.@Paper, LabelStyle: $B.@QuietLabel),
- Hovered: (Background: $B.@PaperYellow, LabelStyle: $B.@QuietLabel),
- Pressed: (Background: $B.@Chosen, LabelStyle: $B.@QuietLabel),
- Disabled: (Background: $B.@PaperOff, LabelStyle: $B.@QuietLabelOff),
+ Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: @SellLbl),
+ Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@SellLbl, TextColor: #fff4dc)),
+ Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@SellLbl, TextColor: #fff4dc)),
+ Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@SellLbl, TextColor: #5e5644)),
  Sounds: $C.@ButtonSounds);

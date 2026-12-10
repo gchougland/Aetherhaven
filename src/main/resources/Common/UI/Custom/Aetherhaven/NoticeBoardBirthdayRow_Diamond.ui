@@ -1,14 +1,16 @@
 $B = "MailboxTheme_Diamond.ui";
-Group { LayoutMode: Left; Anchor: (Height: 46, Bottom: 2);
- Group { Anchor: (Width: 36, Height: 36, Right: 8); Background: $B.@Slot;
-  AssetImage #BdayFace { Anchor: (Left: 3, Top: 3, Width: 30, Height: 30); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: a birthday: face in a diamond, name over the dim "when / loves" line, the loved gift in a small diamond.
+Group { LayoutMode: Left; Anchor: (Height: 44, Bottom: 2);
+ Group { Anchor: (Width: 38, Height: 38, Right: 10); Background: $K.@Frame;
+  AssetImage #BdayFace { Anchor: (Left: 8, Top: 8, Width: 22, Height: 22); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
  }
  Group { FlexWeight: 1; LayoutMode: Top;
-  Label #Who { Anchor: (Height: 17); Style: (...$B.@InkBold, FontSize: 12); }
-  Label #Love { Anchor: (Height: 29); Style: (...$B.@InkSoftLabel, FontSize: 11, WrapMaxLines: 2); }
+  Label #Who { Anchor: (Height: 17); Style: (...$K.@TmCardName, FontSize: 13); }
+  Label #Love { Anchor: (Height: 27); Style: (...$K.@TmDim, FontSize: 11, Wrap: true, VerticalAlignment: Start, WrapMaxLines: 2); }
  }
- Group { Anchor: (Width: 30, Height: 30, Left: 4); Background: $B.@Slot;
-  ItemIcon #Gift { Anchor: (Left: 3, Top: 3, Width: 24, Height: 24); }
-  Label #GiftUnknown { Text: "?"; Anchor: (Full: 0); Visible: false; Style: (...$B.@InkBold, FontSize: 16, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center); }
+ Group { Anchor: (Width: 30, Height: 30, Left: 6, Top: 4); Background: $K.@FrameDim;
+  ItemIcon #Gift { Anchor: (Left: 7, Top: 7, Width: 16, Height: 16); }
+  Label #GiftUnknown { Text: "?"; Anchor: (Full: 0); Visible: false; Style: (...$K.@TmCardName, FontSize: 14, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center); }
  }
 }

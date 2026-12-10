@@ -33,8 +33,12 @@ class UiAtlasBudgetTest {
      * Sum of width x height over every PNG under Common/UI/Custom (both densities count). Raised from 2.5 to 5 MPx on
      * 2026-12-02 for the Diamond UI art (about 2.7 MPx, already trimmed) once it moved into this pack. Halving its
      * {@code @2x} pieces was tested and visibly softened their edges at higher UI scales. 4.0 shipped with 6.12 MPx.
+     * Raised to 5.3 MPx on 2026-12-10 for the Diamond UI HUD pass (about 0.35 MPx): the quest objective letters
+     * (QG_ @2x, QS_ shadows at 1x, 208 letters each), the season/time letter shadows (NameShadow_, 74 letters, 1x),
+     * the journal tab ribbon (two ends and a stretched strip) and the tool panel fades. Soft shadows are 1x; the
+     * letters stay @2x because they are read at small sizes.
      */
-    private static final long BUDGET_PIXELS = 5_000_000L;
+    private static final long BUDGET_PIXELS = 5_300_000L;
     /** No single UI texture may be larger than this (a 592 x 592 square). */
     private static final long MAX_TEXTURE_PIXELS = 350_000L;
     /**

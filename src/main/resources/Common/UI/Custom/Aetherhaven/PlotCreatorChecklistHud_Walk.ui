@@ -366,51 +366,60 @@ $Sounds = "../Sounds.ui";
 );
 
 
+@TpEye = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TpTitle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 19, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TpTitleWrap = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 17, RenderBold: true, TextColor: #f3e5c5, Wrap: true);
+@TpHint = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
+@TpWarn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e8a0a0, Wrap: true);
+@TpMode = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpModeOn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpKey = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a);
+@TpKeyNav = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fb4d6);
+@TpKeySet = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fc48c);
+@TpKeyUndo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #e8a0a0);
+@TpKeyQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #96896c);
+@TpDesc = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDescQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpRowInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11.5, TextColor: #beb08c, Wrap: true);
 Group #PlotCreatorChecklistRoot {
   LayoutMode: Top;
   HitTestVisible: false;
   Group #ChecklistPanel {
-    Anchor: (Top: 120, Right: 20, Width: 280, Height: 300);
-    LayoutMode: Full;
+    Anchor: (Top: 110, Right: 0, Width: 420);
+    LayoutMode: Top;
     HitTestVisible: false;
-    Group {
-      Anchor: (Left: -70, Top: -50, Width: 420, Height: 390);
+    Padding: (Left: 108, Top: 18, Right: 26, Bottom: 36);
+    Background: PatchStyle(TexturePath: "AetherWalk/ToolPanelR.png", HorizontalBorder: 110, VerticalBorder: 36);
+    Label #ChecklistTitle {
+      Anchor: (Bottom: 2, Height: 16);
+      Style: @TpEye;
       HitTestVisible: false;
-      Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #000000(0.55));
+      Text: "";
     }
     Group {
-      Anchor: (Full: 0);
-      LayoutMode: Top;
+      Anchor: (Top: 2, Bottom: 8, Height: 12);
+      LayoutMode: Left;
       HitTestVisible: false;
-      Label #ChecklistTitle {
-        Anchor: (Bottom: 6, Height: 18);
-        Style: @HdEyebrow;
-        HitTestVisible: false;
-        Text: "";
+      Group {
+        Anchor: (Height: 12);
+        FlexWeight: 1;
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #e6dcc0);
       }
       Group {
-        Anchor: (Top: 2, Bottom: 6, Height: 14);
-        LayoutMode: Left;
-        HitTestVisible: false;
-        Group {
-          Anchor: (Height: 14);
-          FlexWeight: 1;
-          Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #e6dcc0);
-        }
-        Group {
-          Anchor: (Width: 14, Height: 14);
-          Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #f3e5c5);
-        }
-        Group {
-          Anchor: (Height: 14);
-          FlexWeight: 1;
-          Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #e6dcc0);
-        }
+        Anchor: (Width: 12, Height: 12);
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #f3e5c5);
       }
-      Group #ChecklistRows {
-        LayoutMode: Top;
-        HitTestVisible: false;
+      Group {
+        Anchor: (Height: 12);
+        FlexWeight: 1;
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #e6dcc0);
       }
+    }
+    Group #ChecklistRows {
+      LayoutMode: Top;
+      HitTestVisible: false;
     }
   }
 }

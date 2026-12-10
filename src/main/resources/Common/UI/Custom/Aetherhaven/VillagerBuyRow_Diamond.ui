@@ -1,24 +1,28 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
 $S = "VillagerBuyTheme_Diamond.ui";
-// One stack the villager buys: its picture, name and what it carries, the price, and the two sell buttons.
-Group { LayoutMode: Left; Anchor: (Height: 72, Bottom: 8); Padding: (Horizontal: 8, Vertical: 6); Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
-  Button #Tile { Anchor: (Width: 52, Height: 52, Right: 12); TextTooltipStyle: $C.@DefaultTextTooltipStyle;
-    Style: (Default: (Background: $B.@Cork), Hovered: (Background: $B.@PaperYellow), Pressed: (Background: $B.@PaperYellow), Disabled: (Background: $B.@Cork));
-    ItemIcon #Icon { Anchor: (Left: 6, Top: 6, Width: 40, Height: 40); }
-    AssetImage #Art { Anchor: (Left: 6, Top: 6, Width: 40, Height: 40); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; HitTestVisible: false; Visible: false; }
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: one stack the villager buys. A plain row: item slot, name over dim detail, gold price, two small plates.
+Group { LayoutMode: Top; Anchor: (Height: 68);
+Group { LayoutMode: Left; Anchor: (Height: 66); Padding: (Horizontal: 4, Vertical: 8);
+  Button #Tile { Anchor: (Width: 50, Height: 50, Right: 14); TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+    Style: (Default: (Background: $K.@Slot), Hovered: (Background: $K.@SlotHot), Pressed: (Background: $K.@SlotHot), Disabled: (Background: $K.@Slot));
+    ItemIcon #Icon { Anchor: (Left: 7, Top: 7, Width: 36, Height: 36); }
+    AssetImage #Art { Anchor: (Left: 7, Top: 7, Width: 36, Height: 36); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; HitTestVisible: false; Visible: false; }
   }
   Group { LayoutMode: Top; FlexWeight: 1;
-    Label #RowName { Anchor: (Height: 36); Style: (...$B.@InkBold, FontSize: 15, Wrap: true, VerticalAlignment: Center); }
-    Label #RowDetail { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7b6b1); }
+    Label #RowName { Anchor: (Height: 28); Style: (...$K.@TmCardName, FontSize: 15, Wrap: true); }
+    Label #RowDetail { Anchor: (Height: 20); Style: $K.@TmDim; }
   }
-  Group { LayoutMode: Top; Anchor: (Width: 170, Right: 10);
-    Group { LayoutMode: Left; Anchor: (Height: 26);
-      ItemIcon #CoinIcon { Anchor: (Width: 22, Height: 22, Top: 2, Right: 6); }
-      Label #RowEach { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #d6b46a); }
+  Group { LayoutMode: Top; Anchor: (Width: 160, Right: 12);
+    Group { LayoutMode: Left; Anchor: (Height: 28);
+      ItemIcon #CoinIcon { Anchor: (Width: 18, Height: 18, Top: 5, Right: 6); }
+      Label #RowEach { FlexWeight: 1; Style: (...$K.@TmAmount, FontSize: 15); }
     }
-    Label #RowTotal { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7b6b1); }
+    Label #RowTotal { Anchor: (Height: 20); Style: $K.@TmDim; }
   }
-  TextButton #SellOne { Style: $S.@SellButton; Padding: (Horizontal: 8); Text: ""; Anchor: (Width: 96, Height: 40, Top: 6, Right: 6); }
-  TextButton #SellStack { Style: $S.@SellButton; Padding: (Horizontal: 8); Text: ""; Anchor: (Width: 132, Height: 40, Top: 6); }
+  TextButton #SellOne { Style: $S.@SellButton; Padding: (Horizontal: 8); Text: ""; Anchor: (Width: 100, Height: 34, Top: 8, Right: 6); }
+  TextButton #SellStack { Style: $S.@SellButton; Padding: (Horizontal: 8); Text: ""; Anchor: (Width: 150, Height: 34, Top: 8); }
+}
+$K.@Hair {}
 }

@@ -92,6 +92,7 @@ final class InfoHud {
 
    static void drop(UUID var0) {
       STATES.remove(var0);
+      QuestLetters.forget(var0);
    }
 
    static synchronized void start() {
@@ -317,7 +318,8 @@ final class InfoHud {
          var21 = true;
       }
 
-      return var21 ? var19.getCommands() : null;
+      // Diamond UI: the quest objectives are drawn from letter pictures with the HUD's soft shadow (QuestLetters)
+      return QuestLetters.quest(var21 ? var19.getCommands() : null, var1, var0, var2);
    }
 
    static int[] dots(String var0) {
@@ -415,9 +417,9 @@ final class InfoHud {
       String var4 = "#QuestRow" + var3 + " #Q" + var3 + "TG";
       String var5 = var1.qTitle[var2];
       if (var5 != null && !var5.isEmpty() && NameFont.fits(var5, 36)) {
-         double var6 = NameFont.layout(var5, (double)16.0F, (double)330.0F).width();
+         double var6 = DiamondHudShadow.titleWidth(var5, (double)16.0F, (double)330.0F);
          int var8 = var1.season;
-         NameFont.show(var0, var4, "Q" + var3 + "T", var5, (double)16.0F, (double)330.0F, 26, 0, (String)null, (double)0.0F, (var3x) -> titleTint(var8, var3x / var6), 36);
+         DiamondHudShadow.show(var0, var4, "Q" + var3 + "T", var5, (double)16.0F, (double)330.0F, 26, 0, (String)null, (double)0.0F, (var3x) -> titleTint(var8, var3x / var6), 36);
          Anchor var9 = new Anchor();
          var9.setRight(Value.of(0));
          var9.setTop(Value.of(9));
@@ -659,7 +661,7 @@ final class InfoHud {
       }
 
       if (NameFont.fits(var1) && CLOCK.matcher(var1).matches()) {
-         NameFont.show(var0, "#WClockGlyphs", "WC", var1.trim(), (double)20.0F, (double)0.0F, 26, 0, (String)null);
+         DiamondHudShadow.show(var0, "#WClockGlyphs", "WC", var1.trim(), (double)20.0F, (double)0.0F, 26, 0, (String)null);
          double var7 = Math.ceil(NameFont.measure(var1.trim(), (double)20.0F));
          var0.setObject("#WClockGlyphs.Anchor", box((int)((double)350.0F - var7), 15, (int)var7, 26));
          var0.set("#WClockGlyphs.Visible", true);
@@ -675,37 +677,37 @@ final class InfoHud {
    static void applyDate(UICommandBuilder var0, String var1) {
       Matcher var2 = DATE.matcher(var1 == null ? "" : var1);
       int var3 = var2.matches() ? seasonIndex(var2.group(1)) : -1;
-      var0.set("#WDia.Visible", var3 >= 0);
+      DiamondHudShadow.setBool(var0, "#WDia.Visible", var3 >= 0);
       if (var3 >= 0) {
          var0.setObject("#WDia.Background", (new PatchStyle(Value.of("Aetherhaven/AetherWalk/WDia.png"))).setColor(Value.of(diaTint(var3))));
       }
 
       for(int var4 = 0; var4 < 4; ++var4) {
          String var10001 = SEASONS[var4];
-         var0.set("#WIco" + var10001 + ".Visible", var4 == var3);
+         DiamondHudShadow.setBool(var0, "#WIco" + var10001 + ".Visible", var4 == var3);
          var10001 = SEASONS[var4];
-         var0.set("#WRule" + var10001 + ".Visible", var4 == var3);
+         DiamondHudShadow.setBool(var0, "#WRule" + var10001 + ".Visible", var4 == var3);
       }
 
       if (var3 >= 0 && NameFont.fits(var2.group(1)) && NameFont.fits(var2.group(2))) {
          String var10 = var2.group(1);
          String var5 = var2.group(2);
-         NameFont.show(var0, "#WSeasonGlyphs", "WS", var10, (double)21.0F, (double)0.0F, 26, 0, tint(var3), (double)65.0F, (var1x) -> gradTint(var3, var1x));
+         DiamondHudShadow.show(var0, "#WSeasonGlyphs", "WS", var10, (double)21.0F, (double)0.0F, 26, 0, tint(var3), (double)65.0F, (var1x) -> gradTint(var3, var1x));
          double var6 = Math.ceil(NameFont.measure(var10, (double)21.0F));
          var0.setObject("#WSeasonGlyphs.Anchor", box(65, 15, (int)var6, 26));
-         NameFont.show(var0, "#WDayGlyphs", "WD", var5, (double)21.0F, (double)0.0F, 26, 0, (String)null, (double)65.0F + var6 + (double)9.0F, (var1x) -> gradTint(var3, var1x));
+         DiamondHudShadow.show(var0, "#WDayGlyphs", "WD", var5, (double)21.0F, (double)0.0F, 26, 0, (String)null, (double)65.0F + var6 + (double)9.0F, (var1x) -> gradTint(var3, var1x));
          double var8 = Math.ceil(NameFont.measure(var5, (double)21.0F));
          var0.setObject("#WDayGlyphs.Anchor", box((int)((double)65.0F + var6 + (double)9.0F), 15, (int)var8, 26));
-         var0.set("#WSeasonGlyphs.Visible", true);
-         var0.set("#WDayGlyphs.Visible", true);
-         var0.set("#WDateFallback.Visible", false);
-         var0.set("#WYear.Text", "Year " + var2.group(3));
+         DiamondHudShadow.setBool(var0, "#WSeasonGlyphs.Visible", true);
+         DiamondHudShadow.setBool(var0, "#WDayGlyphs.Visible", true);
+         DiamondHudShadow.setBool(var0, "#WDateFallback.Visible", false);
+         DiamondHudShadow.setText(var0, "#WYear.Text", "Year " + var2.group(3));
       } else {
-         var0.set("#WSeasonGlyphs.Visible", false);
-         var0.set("#WDayGlyphs.Visible", false);
-         var0.set("#WDateFallback.Text", var1 == null ? "" : var1.trim());
-         var0.set("#WDateFallback.Visible", true);
-         var0.set("#WYear.Text", "");
+         DiamondHudShadow.setBool(var0, "#WSeasonGlyphs.Visible", false);
+         DiamondHudShadow.setBool(var0, "#WDayGlyphs.Visible", false);
+         DiamondHudShadow.setText(var0, "#WDateFallback.Text", var1 == null ? "" : var1.trim());
+         DiamondHudShadow.setBool(var0, "#WDateFallback.Visible", true);
+         DiamondHudShadow.setText(var0, "#WYear.Text", "");
       }
 
    }

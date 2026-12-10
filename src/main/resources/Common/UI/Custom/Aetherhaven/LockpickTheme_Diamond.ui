@@ -1,9 +1,10 @@
 // The strongbox lock screen's own look (p3-lock): an iron-bound oak frame, walnut boards, a padlock drawn in the
 // metal of its tier, blackened iron slots, maroon for strain and slate for "sits higher". No gold fields, no teal.
+// Diamond UI once-over: frame, boards, slots and buttons use the AetherWalk pieces; the lock art is unchanged.
 $C = "../Common.ui";
 
-@Frame = PatchStyle(Color: #080808);
-@Board = PatchStyle(Color: #121212);
+@Frame = PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+@Board = PatchStyle(Color: #000000(0));
 @Recess = PatchStyle(Color: #111416);
 @BodyBronze = PatchStyle(TexturePath: "LockpickBronzeBody_Diamond.png", Border: 32);
 @BodyIron = PatchStyle(TexturePath: "LockpickBodyIron_Diamond.png", Border: 32);
@@ -11,30 +12,33 @@ $C = "../Common.ui";
 @Plug = PatchStyle(TexturePath: "LockpickKeyway_Diamond.png", HorizontalBorder: 12, VerticalBorder: 8);
 @Shaft = PatchStyle(TexturePath: "LockpickShaft_Diamond.png", HorizontalBorder: 12);
 @ShaftBroken = PatchStyle(TexturePath: "LockpickBroken_Diamond.png", HorizontalBorder: 12);
-@Slot = PatchStyle(Color: #141414);
-@SlotBonus = PatchStyle(Color: #39352b);
-@Note = PatchStyle(Color: #181818);
-@Button = PatchStyle(Color: #d6bb82);
-@ButtonHover = PatchStyle(Color: #ecd5a0);
+@Slot = PatchStyle(TexturePath: "AetherWalk/TM_Black.png", Border: 8);
+@SlotBonus = PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8);
+@Note = PatchStyle(Color: #000000(0));
+@Button = PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0);
+@ButtonHover = PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0);
+@ButtonPress = PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0);
+@ButtonOff = PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0);
 
-@Cream = #f2e8d2;
-@Brass = #c9a86a;
+@Cream = #f3e5c5;
+@Brass = #d6b46a;
 @Ink = #3a2418;
 @Oxblood = #7a2430;
 
-@NameLabel = LabelStyle(FontName: "Secondary", FontSize: 30, TextColor: #f2e8d2, VerticalAlignment: Center);
-@SmallHead = LabelStyle(FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1, TextColor: #c9a86a);
-@Body = LabelStyle(FontSize: 13, Wrap: true, TextColor: #d8ccb4);
-@BigValue = LabelStyle(FontSize: 18, RenderBold: true, TextColor: #f2e8d2, VerticalAlignment: Center);
-@Engraved = LabelStyle(FontSize: 12, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, TextColor: #e8dcc0);
-@EngravedSoft = LabelStyle(FontSize: 11, HorizontalAlignment: Center, TextColor: #b4a68c);
-@InkLabel = LabelStyle(FontSize: 14, Wrap: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
-@ButtonLabel = LabelStyle(FontSize: 15, RenderBold: true, RenderUppercase: true, TextColor: #211e18, HorizontalAlignment: Center, VerticalAlignment: Center);
+@NameLabel = LabelStyle(FontName: "Secondary", FontSize: 22, RenderBold: true, RenderUppercase: true, LetterSpacing: 1, TextColor: #f3e5c5, VerticalAlignment: Center);
+@SmallHead = LabelStyle(FontName: "Secondary", FontSize: 10, RenderBold: true, RenderUppercase: true, LetterSpacing: 2.5, TextColor: #beb08c);
+@Body = LabelStyle(FontName: "Secondary", FontSize: 13, Wrap: true, TextColor: #e6dcc0);
+@BigValue = LabelStyle(FontName: "Secondary", FontSize: 18, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@Engraved = LabelStyle(FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, TextColor: #e6dcc0);
+@EngravedSoft = LabelStyle(FontName: "Secondary", FontSize: 11, HorizontalAlignment: Center, TextColor: #beb08c);
+@InkLabel = LabelStyle(FontName: "Secondary", FontSize: 14, Wrap: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@ButtonLabel = LabelStyle(FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@ButtonLabelOff = LabelStyle(FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center);
 @ButtonStyle = TextButtonStyle(
   Default: (Background: @Button, LabelStyle: @ButtonLabel),
   Hovered: (Background: @ButtonHover, LabelStyle: @ButtonLabel),
-  Pressed: (Background: @ButtonHover, LabelStyle: @ButtonLabel),
-  Disabled: (Background: @Button, LabelStyle: @ButtonLabel),
+  Pressed: (Background: @ButtonPress, LabelStyle: @ButtonLabel),
+  Disabled: (Background: @ButtonOff, LabelStyle: @ButtonLabelOff),
   Sounds: $C.@ButtonSounds,
 );
 @CellStyle = ButtonStyle(
