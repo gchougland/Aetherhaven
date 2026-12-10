@@ -1,0 +1,90 @@
+{
+  "Parent": "Aetherhaven_Human",
+  "Model": "Characters/Player.blockymodel",
+  "Texture": "Characters/Player_Textures/Player_Greyscale.png",
+  "GradientSet": "Skin",
+  "GradientId": "02",
+  "DefaultAttachments": [
+    {
+      "Model": "Cosmetics/Underwears/Underwear.blockymodel",
+      "Texture": "Cosmetics/Underwears/Underwear_Textures/Underwear_Bandeau_Texture.png",
+      "GradientSet": "Colored_Cotton",
+      "GradientId": "White"
+    },
+    {
+      "Model": "Characters/Body_Attachments/Faces/Player_Face_Detached.blockymodel",
+      "Texture": "Characters/Body_Attachments/Faces/Faces_Detached_Textures/MakeUp_Face7.png",
+      "GradientSet": "Skin",
+      "GradientId": "02"
+    },
+    {
+      "Model": "Characters/Aetherhaven/Resident_Ears.blockymodel",
+      "Texture": "Characters/Body_Attachments/Ears/Ears1_Textures/Ears1_Greyscale_Texture.png",
+      "GradientSet": "Skin",
+      "GradientId": "02"
+    },
+    {
+      "Model": "Characters/Body_Attachments/Mouths/Mouth1.blockymodel",
+      "Texture": "Characters/Body_Attachments/Mouths/Mouth1_Textures/Mouth_Cute.png",
+      "GradientSet": "Skin",
+      "GradientId": "02"
+    },
+    {
+      "Model": "Characters/Body_Attachments/Eyes/Eyes.blockymodel",
+      "Texture": "Characters/Body_Attachments/Eyes/Eyes_Textures/Almond_Greyscale.png",
+      "GradientSet": "Eyes_Gradient",
+      "GradientId": "Brown"
+    },
+    {
+      "Model": "Characters/Body_Attachments/Eyebrows/Eyebrows_Medium.blockymodel",
+      "Texture": "Characters/Body_Attachments/Eyebrows/RoundThin_Greyscale.png",
+      "GradientSet": "Hair",
+      "GradientId": "Bubblegum"
+    },
+    {
+      "Model": "Characters/Haircuts/GenericShort.blockymodel",
+      "Texture": "Characters/Haircuts/GenericShort_Greyscale.png",
+      "GradientSet": "Hair",
+      "GradientId": "Bubblegum"
+    },
+    {
+      "Model": "Cosmetics/Undertops/LongSleeveShirt.blockymodel",
+      "Texture": "Cosmetics/Undertops/LongSleeveShirt_Textures/Flowy_Shirt_Greyscale.png",
+      "GradientSet": "Pastel_Cotton",
+      "GradientId": "White"
+    },
+    {
+      "Model": "Cosmetics/Overpants/Icecream_Skirt.blockymodel",
+      "Texture": "Cosmetics/Overpants/Icecream_Skirt_Textures/Icecream_Skirt_Strawberry.png"
+    },
+    {
+      "Model": "Cosmetics/Overtops/Overtops_Long_Sleeve.blockymodel",
+      "Texture": "Cosmetics/Overtops/Overtops_Long_Sleeve_Textures/Wool_Jersey_Greyscale.png",
+      "GradientSet": "Colored_Cotton",
+      "GradientId": "Pink"
+    },
+    {
+      "Model": "Cosmetics/Shoes/Icecream_Shoes.blockymodel",
+      "Texture": "Cosmetics/Shoes/Icecream_Shoes_Texture.png"
+    },
+    {
+      "Model": "Cosmetics/Head/Cone.blockymodel",
+      "Texture": "Cosmetics/Head/Cone_Textures/Waffle_Cone_Texture.png",
+      "GradientSet": "Colored_Cotton",
+      "GradientId": "Pink"
+    }
+  ],
+  "Icon": "Icons/ModelsGenerated/Dottie_Sprinkleton.png",
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [
+      0,
+      19,
+      0
+    ],
+    "Translation": [
+      0,
+      -110
+    ]
+  }
+}

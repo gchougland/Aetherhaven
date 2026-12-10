@@ -19,6 +19,18 @@
           "next": null
         },
         {
+          "id": "furniture",
+          "text": "aetherhaven_gingerbread.dialogue.santa.main_hub.c_furniture",
+          "icon": "UI/Custom/market.png",
+          "actions": [
+            {
+              "type": "open_barter_shop",
+              "shop": "Aetherhaven_Gingerbread_Santa_Furniture"
+            }
+          ],
+          "next": null
+        },
+        {
           "id": "about",
           "text": "aetherhaven_gingerbread.dialogue.santa.main_hub.c_about",
           "next": "about"

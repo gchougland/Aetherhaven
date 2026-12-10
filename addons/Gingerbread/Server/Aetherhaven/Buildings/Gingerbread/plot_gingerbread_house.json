@@ -1,6 +1,6 @@
 {
   "styleId": "gingerbread",
-  "plotTokenItemId": "Aetherhaven_Plot_Token_House",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
   "rotationYaw": "None",
   "frontFacing": "North",
   "id": "plot_gingerbread_house",
@@ -47,9 +47,9 @@
   "autonomyNavRoofExclusionYBelowMaxY": 5,
   "pois": [
     {
-      "localX": -3,
+      "localX": -2,
       "localY": 1,
-      "localZ": 1,
+      "localZ": 3,
       "blockTypeId": "Aetherhaven_Gingerbread_Bed",
       "interactionKind": "SLEEP",
       "tags": [

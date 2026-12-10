@@ -1,6 +1,6 @@
 {
   "styleId": "gingerbread",
-  "plotTokenItemId": "Aetherhaven_Plot_Token_Farm",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
   "rotationYaw": "None",
   "frontFacing": "North",
   "id": "plot_gingerbread_farm",
@@ -26,7 +26,7 @@
     "min": [
       -6,
       0,
-      -7
+      -6
     ],
     "max": [
       6,

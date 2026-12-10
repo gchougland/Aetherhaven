@@ -5,7 +5,7 @@
   "touristDestination": true,
   "prefabPath": "Aetherhaven_Gingerbread/Community_Center/Community_Center_Ruined.prefab.json",
   "selfBuildGameDays": 1.5,
-  "plotTokenItemId": "Aetherhaven_Plot_Token_Community_Center",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
   "plotAnchorOffset": [
     0,
     1,

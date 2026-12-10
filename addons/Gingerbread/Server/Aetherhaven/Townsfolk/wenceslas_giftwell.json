@@ -1,0 +1,40 @@
+{
+  "id": "wenceslas_giftwell",
+  "displayName": "Wenceslas Giftwell",
+  "gender": "male",
+  "race": "human",
+  "modelAssetId": "Wenceslas_Giftwell",
+  "personalityIds": [
+    "stoic",
+    "bookworm",
+    "cheerful"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist",
+    "guard"
+  ],
+  "befriendable": false,
+  "equipmentProfileId": "guard_mage",
+  "speechVoiceId": "GravelyMaleLower",
+  "moveInRequirements": [
+    {
+      "itemId": "Ingredient_Crystal_Cyan",
+      "count": 1
+    },
+    {
+      "itemId": "Food_Pie_Pumpkin",
+      "count": 1
+    }
+  ],
+  "startingSkills": {
+    "alchemy": 5,
+    "jewelry": 4,
+    "commerce": 4
+  },
+  "startingAttributes": {
+    "intelligence": 9,
+    "vitality": 6,
+    "strength": 5
+  }
+}

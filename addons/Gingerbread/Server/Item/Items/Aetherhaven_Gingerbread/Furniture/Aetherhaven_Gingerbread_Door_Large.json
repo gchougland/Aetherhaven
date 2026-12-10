@@ -1,0 +1,87 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Gingerbread_Door_Large.name"
+  },
+  "Parent": "Furniture_Human_Ruins_Door_Large",
+  "Set": "Aetherhaven_Gingerbread",
+  "Recipe": {
+    "TimeSeconds": 2,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Dough",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Food_Candy_Cane",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Furniture_Bench",
+        "Type": "Crafting",
+        "Categories": [
+          "Furniture_Seasonal"
+        ]
+      }
+    ],
+    "OutputQuantity": 1
+  },
+  "BlockType": {
+    "CustomModel": "Blocks/Aetherhaven_Gingerbread/Furniture/Gingerbread_Door_Large.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven_Gingerbread/Furniture/Gingerbread_Door_Large_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "ItemId": "Aetherhaven_Gingerbread_Door_Large"
+      }
+    },
+    "HitboxType": "Aetherhaven_Gingerbread_Door_Large",
+    "State": {
+      "Definitions": {
+        "CloseDoorIn": {
+          "InteractionSoundEventId": "SFX_Door_Wooden_Close",
+          "CustomModelAnimation": "Blocks/Aetherhaven_Gingerbread/Furniture/Animations/Gingerbread_Door_Large_Close_In.blockyanim"
+        },
+        "CloseDoorOut": {
+          "InteractionSoundEventId": "SFX_Door_Wooden_Close",
+          "CustomModelAnimation": "Blocks/Aetherhaven_Gingerbread/Furniture/Animations/Gingerbread_Door_Large_Close_Out.blockyanim"
+        },
+        "DoorBlocked": {},
+        "OpenDoorIn": {
+          "SoundOcclusionOpacity": 0,
+          "HitboxType": "Aetherhaven_Gingerbread_Door_Large_Open_In",
+          "InteractionHitboxType": "Aetherhaven_Gingerbread_Door_Large_Open_In_Interaction",
+          "InteractionSoundEventId": "SFX_Door_Wooden_Open",
+          "CustomModelAnimation": "Blocks/Aetherhaven_Gingerbread/Furniture/Animations/Gingerbread_Door_Large_Open_In.blockyanim",
+          "InteractionHint": "server.interactionHints.closeDoor"
+        },
+        "OpenDoorOut": {
+          "SoundOcclusionOpacity": 0,
+          "HitboxType": "Aetherhaven_Gingerbread_Door_Large_Open_Out",
+          "InteractionHitboxType": "Aetherhaven_Gingerbread_Door_Large_Open_Out_Interaction",
+          "InteractionSoundEventId": "SFX_Door_Wooden_Open",
+          "CustomModelAnimation": "Blocks/Aetherhaven_Gingerbread/Furniture/Animations/Gingerbread_Door_Large_Open_Out.blockyanim",
+          "InteractionHint": "server.interactionHints.closeDoor"
+        }
+      }
+    },
+    "BlockSoundSetId": "Wood",
+    "ParticleColor": "#8a5a2b",
+    "RequiresAlphaBlending": true
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven_Gingerbread"
+    ]
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Gingerbread_Door_Large.png"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "juniper_frostbud",
+  "displayName": "Juniper Frostbud",
+  "gender": "female",
+  "race": "kweebec",
+  "modelAssetId": "Juniper_Frostbud",
+  "personalityIds": [
+    "kweebec_forestfolk",
+    "curious",
+    "silly"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "BrightFemaleHigher",
+  "moveInRequirements": [
+    {
+      "itemId": "Food_Candy_Cane",
+      "count": 2
+    },
+    {
+      "itemId": "Food_Popcorn",
+      "count": 1
+    }
+  ],
+  "startingSkills": {
+    "crafting": 3,
+    "jewelry": 3,
+    "farming": 2
+  },
+  "startingAttributes": {
+    "intelligence": 7,
+    "speed": 7,
+    "dexterity": 6
+  }
+}

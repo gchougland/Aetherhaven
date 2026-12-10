@@ -1,11 +1,11 @@
 {
   "styleId": "gingerbread",
-  "plotTokenItemId": "Aetherhaven_Plot_Token_Crafter",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
   "rotationYaw": "None",
   "frontFacing": "North",
   "id": "plot_gingerbread_crafter",
-  "displayName": "Gingerbread Artisan Workshop",
-  "description": "A gingerbread workshop with a teaching hall and a candy loft, where Tobin shows townsfolk practical crafting.",
+  "displayName": "Gingerbread Toy Workshop",
+  "description": "Santa's toy workshop in gingerbread: a hearthside teaching hall, a wing of benches and a loft of finished toys, where Tobin shows townsfolk practical crafting.",
   "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Artisan_Workshop.prefab.json",
   "plotAnchorOffset": [
     0,

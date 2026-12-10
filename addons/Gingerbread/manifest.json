@@ -12,6 +12,11 @@
   "Dependencies": {
     "Hexvane:Aetherhaven": "*"
   },
+  "OptionalDependencies": {
+    "hexvane:Machinaria": "*",
+    "Hexvane:CozyTalesFishing": "*",
+    "Hexvane:CozyTalesBugCatching": "*"
+  },
   "DisabledByDefault": false,
   "IncludesAssetPack": true
 }

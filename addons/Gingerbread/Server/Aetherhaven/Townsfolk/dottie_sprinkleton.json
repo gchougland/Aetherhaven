@@ -1,0 +1,38 @@
+{
+  "id": "dottie_sprinkleton",
+  "displayName": "Dottie Sprinkleton",
+  "gender": "female",
+  "race": "human",
+  "modelAssetId": "Dottie_Sprinkleton",
+  "personalityIds": [
+    "foodie",
+    "cheerful",
+    "dramatic"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "BrightFemale",
+  "moveInRequirements": [
+    {
+      "itemId": "Food_Popcorn",
+      "count": 2
+    },
+    {
+      "itemId": "Food_Cheese",
+      "count": 2
+    }
+  ],
+  "startingSkills": {
+    "cooking": 7,
+    "commerce": 4,
+    "farming": 2
+  },
+  "startingAttributes": {
+    "intelligence": 7,
+    "dexterity": 7,
+    "speed": 6
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "countsAsConstructionId": "plot_fishermans_shop",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 50,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 400
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 200
+    }
+  ],
+  "tags": [
+    "shop",
+    "work",
+    "fish"
+  ],
+  "touristDestination": true,
+  "id": "plot_gingerbread_fishermans_shop",
+  "displayName": "Gingerbread Fisherman's Shop",
+  "description": "A gingerbread harbour shop with a frosting fish on its gable and a striped awning over the fish counter.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Fishermans_Shop.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -4,
+    1,
+    3
+  ],
+  "boundsLocal": {
+    "min": [
+      -6,
+      0,
+      -8
+    ],
+    "max": [
+      6,
+      13,
+      5
+    ]
+  },
+  "pois": [
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": 0,
+      "tags": [
+        "WORK",
+        "SHOP"
+      ],
+      "capacity": 1,
+      "interactionKind": "WORK_SURFACE",
+      "blockTypeId": "Aetherhaven_Gingerbread_Block",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": -8,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": -4,
+      "localY": 0,
+      "localZ": -5,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 0
+    }
+  ]
+}

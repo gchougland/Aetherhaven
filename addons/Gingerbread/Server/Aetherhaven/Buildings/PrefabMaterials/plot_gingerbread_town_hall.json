@@ -1,0 +1,134 @@
+{
+  "constructionId": "plot_gingerbread_town_hall",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Town_Hall.prefab.json",
+  "materials": [
+    {
+      "itemId": "Wood_Softwood_Roof",
+      "count": 168
+    },
+    {
+      "itemId": "Wood_Softwood_Planks",
+      "count": 143
+    },
+    {
+      "itemId": "Wood_Beech_Trunk",
+      "count": 126
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 123
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 122
+    },
+    {
+      "itemId": "Wood_Softwood_Stairs",
+      "count": 102
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 72
+    },
+    {
+      "itemId": "Wood_Softwood_Planks_Half",
+      "count": 46
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 41
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Shallow",
+      "count": 38
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 34
+    },
+    {
+      "itemId": "Furniture_Village_Window",
+      "count": 33
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Flat",
+      "count": 26
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 17
+    },
+    {
+      "itemId": "Ingredient_Leather_Light",
+      "count": 13
+    },
+    {
+      "itemId": "Deco_Rope",
+      "count": 11
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 9
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Stairs",
+      "count": 8
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Smooth",
+      "count": 5
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 4
+    },
+    {
+      "itemId": "Soil_Clay",
+      "count": 4
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 3
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Half",
+      "count": 2
+    },
+    {
+      "itemId": "Aetherhaven_Command_Post",
+      "count": 1
+    },
+    {
+      "itemId": "Aetherhaven_Plot_Crafting_Bench",
+      "count": 1
+    },
+    {
+      "itemId": "Aetherhaven_Smokestack",
+      "count": 1
+    },
+    {
+      "itemId": "Aetherhaven_Town_Planning_Desk",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Tavern_Candle",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Chair",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Chest_Small",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 1
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Roof_Flat",
+      "count": 1
+    }
+  ]
+}

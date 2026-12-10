@@ -1,0 +1,521 @@
+{
+  "DisplayNameKey": "aetherhaven_gingerbread.santa.furniture_shop.title",
+  "RefreshInterval": {
+    "Days": 1
+  },
+  "RestockHour": 6,
+  "TradeSlots": [
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Candy_Cane",
+          "Quantity": 4
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Candy_Lamp",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Candy_Rod",
+          "Quantity": 4
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 1
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Cookie_Table",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Bed",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 8
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Bench",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 4
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Bookcase",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Chair",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Chest_Large",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 6
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Chest_Small",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Counter",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Door",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Door_Large",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Ladder",
+          "Quantity": 4
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Planter",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Platform",
+          "Quantity": 4
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Shelf",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Sign",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Table",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 5
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Trapdoor",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Wardrobe",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 8
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Window",
+          "Quantity": 2
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Glowdrop",
+          "Quantity": 4
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gumdrop",
+          "Quantity": 4
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gumdrop_Pendant",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gumdrop_Stool",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Icing_Drips",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Peppermint_Plaque",
+          "Quantity": 2
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 10
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Toy_Soldier",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Teddy_Bear",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Rocking_Horse",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 6
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Toy_Train",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 3
+          }
+        ],
+        "Stock": 6
+      }
+    }
+  ]
+}

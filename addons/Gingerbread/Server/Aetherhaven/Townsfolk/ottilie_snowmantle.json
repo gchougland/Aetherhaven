@@ -1,0 +1,40 @@
+{
+  "id": "ottilie_snowmantle",
+  "displayName": "Ottilie Snowmantle",
+  "gender": "female",
+  "race": "human",
+  "modelAssetId": "Ottilie_Snowmantle",
+  "personalityIds": [
+    "sporty",
+    "adventurer",
+    "cheerful"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist",
+    "guard"
+  ],
+  "befriendable": false,
+  "equipmentProfileId": "guard_archer",
+  "speechVoiceId": "MellowFemale",
+  "moveInRequirements": [
+    {
+      "itemId": "Ingredient_Fabric_Scrap_Wool",
+      "count": 4
+    },
+    {
+      "itemId": "Food_Kebab_Meat",
+      "count": 2
+    }
+  ],
+  "startingSkills": {
+    "ranching": 5,
+    "leatherworking": 4,
+    "logistics": 3
+  },
+  "startingAttributes": {
+    "vitality": 8,
+    "speed": 7,
+    "dexterity": 6
+  }
+}

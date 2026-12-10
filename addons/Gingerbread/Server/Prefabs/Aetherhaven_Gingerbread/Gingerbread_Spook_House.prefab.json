@@ -5700,7 +5700,7 @@
       "x": 1,
       "y": 5,
       "z": 4,
-      "name": "Aetherhaven_Sugar_Glass"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": 2,
@@ -6557,6 +6557,97 @@
     {
       "x": -9,
       "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": -8,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": -7,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": -6,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": -5,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": -4,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": -3,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": -2,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": -1,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": -5,
+      "name": "WinterHoliday_Lights",
+      "rotation": 2
+    },
+    {
+      "x": -9,
+      "y": 7,
       "z": -4,
       "name": "Aetherhaven_Candy_Stripe_Block"
     },
@@ -7377,10 +7468,88 @@
       "name": "Aetherhaven_Candy_Stripe_Block"
     },
     {
+      "x": -9,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": -8,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": -7,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": -6,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": -5,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": -4,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": -3,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": -2,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": -1,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": 0,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": 1,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": 2,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "z": 5,
+      "name": "WinterHoliday_Lights"
+    },
+    {
       "x": -10,
       "y": 8,
       "z": -5,
-      "name": "Aetherhaven_Gingerbread_Roof",
+      "name": "Aetherhaven_Icing_Drips",
       "rotation": 2
     },
     {
@@ -7478,7 +7647,7 @@
       "x": 4,
       "y": 8,
       "z": -5,
-      "name": "Aetherhaven_Gingerbread_Roof",
+      "name": "Aetherhaven_Icing_Drips",
       "rotation": 2
     },
     {
@@ -7906,7 +8075,8 @@
       "x": -7,
       "y": 8,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gumdrop_Pendant",
+      "support": 15
     },
     {
       "x": -6,
@@ -7930,7 +8100,8 @@
       "x": -3,
       "y": 8,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gumdrop_Pendant",
+      "support": 15
     },
     {
       "x": -2,
@@ -7954,7 +8125,8 @@
       "x": 1,
       "y": 8,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gumdrop_Pendant",
+      "support": 15
     },
     {
       "x": 2,
@@ -8398,7 +8570,7 @@
       "x": -10,
       "y": 8,
       "z": 5,
-      "name": "Aetherhaven_Gingerbread_Roof"
+      "name": "Aetherhaven_Icing_Drips"
     },
     {
       "x": -9,
@@ -8482,7 +8654,7 @@
       "x": 4,
       "y": 8,
       "z": 5,
-      "name": "Aetherhaven_Gingerbread_Roof"
+      "name": "Aetherhaven_Icing_Drips"
     },
     {
       "x": -10,
@@ -8593,7 +8765,8 @@
       "x": -10,
       "y": 9,
       "z": -3,
-      "name": "Aetherhaven_Frosting_Block_Half"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -9,
@@ -8605,67 +8778,78 @@
       "x": -8,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -7,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -6,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -5,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -4,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -3,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -2,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 0,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 9,
       "z": -3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
@@ -8677,13 +8861,8 @@
       "x": 4,
       "y": 9,
       "z": -3,
-      "name": "Aetherhaven_Frosting_Block_Half"
-    },
-    {
-      "x": -10,
-      "y": 9,
-      "z": -2,
-      "name": "Aetherhaven_Frosting_Block_Half"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -9,
@@ -8788,12 +8967,6 @@
       "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
-      "x": -10,
-      "y": 9,
-      "z": -1,
-      "name": "Aetherhaven_Frosting_Block_Half"
-    },
-    {
       "x": -9,
       "y": 9,
       "z": -1,
@@ -8896,12 +9069,6 @@
       "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
-      "x": -10,
-      "y": 9,
-      "z": 0,
-      "name": "Aetherhaven_Frosting_Block_Half"
-    },
-    {
       "x": -9,
       "y": 9,
       "z": 0,
@@ -8917,7 +9084,8 @@
       "x": -7,
       "y": 9,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": -6,
@@ -8941,7 +9109,8 @@
       "x": -3,
       "y": 9,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": -2,
@@ -8965,7 +9134,8 @@
       "x": 1,
       "y": 9,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": 2,
@@ -8989,7 +9159,8 @@
       "x": 5,
       "y": 9,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gumdrop_Pendant",
+      "support": 15
     },
     {
       "x": 6,
@@ -9002,12 +9173,6 @@
       "y": 9,
       "z": 0,
       "name": "Aetherhaven_Chocolate_Tiles"
-    },
-    {
-      "x": -10,
-      "y": 9,
-      "z": 1,
-      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -9,
@@ -9110,12 +9275,6 @@
       "y": 9,
       "z": 1,
       "name": "Aetherhaven_Chocolate_Tiles"
-    },
-    {
-      "x": -10,
-      "y": 9,
-      "z": 2,
-      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -9,
@@ -9223,7 +9382,8 @@
       "x": -10,
       "y": 9,
       "z": 3,
-      "name": "Aetherhaven_Frosting_Block_Half"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -9,
@@ -9235,67 +9395,78 @@
       "x": -8,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -7,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -6,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -5,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -4,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -3,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -2,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -1,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 0,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 9,
       "z": 3,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
@@ -9307,7 +9478,8 @@
       "x": 4,
       "y": 9,
       "z": 3,
-      "name": "Aetherhaven_Frosting_Block_Half"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -10,
@@ -9526,6 +9698,20 @@
       "rotation": 2
     },
     {
+      "x": 8,
+      "y": 10,
+      "z": -3,
+      "name": "*Aetherhaven_Gingerbread_Block_Stairs_State_Definitions_Inverted_Corner_Right",
+      "rotation": 9
+    },
+    {
+      "x": -10,
+      "y": 10,
+      "z": -2,
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
+    },
+    {
       "x": -9,
       "y": 10,
       "z": -2,
@@ -9535,67 +9721,78 @@
       "x": -8,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -7,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -6,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -5,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -4,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -3,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -2,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 0,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 10,
       "z": -2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
@@ -9759,7 +9956,8 @@
       "x": -7,
       "y": 10,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": -6,
@@ -9783,7 +9981,8 @@
       "x": -3,
       "y": 10,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": -2,
@@ -9807,7 +10006,8 @@
       "x": 1,
       "y": 10,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": 2,
@@ -9831,7 +10031,8 @@
       "x": 5,
       "y": 10,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": 6,
@@ -9962,6 +10163,13 @@
       "rotation": 1
     },
     {
+      "x": -10,
+      "y": 10,
+      "z": 2,
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
+    },
+    {
       "x": -9,
       "y": 10,
       "z": 2,
@@ -9971,67 +10179,78 @@
       "x": -8,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -7,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -6,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -5,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -4,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -3,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -2,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -1,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 0,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 10,
       "z": 2,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
@@ -10177,6 +10396,13 @@
       "y": 10,
       "z": 3,
       "name": "Aetherhaven_Icing_Drips"
+    },
+    {
+      "x": 8,
+      "y": 10,
+      "z": 3,
+      "name": "*Aetherhaven_Gingerbread_Block_Stairs_State_Definitions_Inverted_Corner_Right",
+      "rotation": 8
     },
     {
       "x": -8,
@@ -10415,6 +10641,13 @@
       "rotation": 1
     },
     {
+      "x": -10,
+      "y": 11,
+      "z": -1,
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
+    },
+    {
       "x": -9,
       "y": 11,
       "z": -1,
@@ -10424,67 +10657,78 @@
       "x": -8,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -7,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -6,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -5,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -4,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -3,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -2,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": -1,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 0,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 1,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 2,
       "y": 11,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 3,
@@ -10539,7 +10783,8 @@
       "x": -7,
       "y": 11,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": -6,
@@ -10563,7 +10808,8 @@
       "x": -3,
       "y": 11,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": -2,
@@ -10587,7 +10833,8 @@
       "x": 1,
       "y": 11,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": 2,
@@ -10611,7 +10858,8 @@
       "x": 5,
       "y": 11,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": 6,
@@ -10633,6 +10881,13 @@
       "rotation": 1
     },
     {
+      "x": -10,
+      "y": 11,
+      "z": 1,
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
+    },
+    {
       "x": -9,
       "y": 11,
       "z": 1,
@@ -10642,67 +10897,78 @@
       "x": -8,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -7,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -6,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -5,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -4,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -3,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -2,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": -1,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 0,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 1,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 2,
       "y": 11,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 3,
@@ -11228,19 +11494,22 @@
       "x": 4,
       "y": 12,
       "z": -1,
-      "name": "Empty"
+      "name": "*Aetherhaven_Gingerbread_Block_Stairs_State_Definitions_Inverted_Corner_Right",
+      "rotation": 10
     },
     {
       "x": 5,
       "y": 12,
       "z": -1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 10
     },
     {
       "x": 6,
       "y": 12,
       "z": -1,
-      "name": "Empty"
+      "name": "*Aetherhaven_Gingerbread_Block_Stairs_State_Definitions_Inverted_Corner_Right",
+      "rotation": 9
     },
     {
       "x": 7,
@@ -11248,6 +11517,12 @@
       "z": -1,
       "name": "Aetherhaven_Frosted_Roof",
       "rotation": 1
+    },
+    {
+      "x": -10,
+      "y": 12,
+      "z": 0,
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": -9,
@@ -11259,67 +11534,67 @@
       "x": -8,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": -7,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": -6,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": -5,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": -4,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": -3,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": -2,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": -1,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": 0,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": 1,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": 2,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": 3,
@@ -11332,19 +11607,22 @@
       "x": 4,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 11
     },
     {
       "x": 5,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Candy_Rod",
+      "support": 15
     },
     {
       "x": 6,
       "y": 12,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 9
     },
     {
       "x": 7,
@@ -11442,19 +11720,22 @@
       "x": 4,
       "y": 12,
       "z": 1,
-      "name": "Empty"
+      "name": "*Aetherhaven_Gingerbread_Block_Stairs_State_Definitions_Inverted_Corner_Right",
+      "rotation": 11
     },
     {
       "x": 5,
       "y": 12,
       "z": 1,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block_Stairs",
+      "rotation": 8
     },
     {
       "x": 6,
       "y": 12,
       "z": 1,
-      "name": "Empty"
+      "name": "*Aetherhaven_Gingerbread_Block_Stairs_State_Definitions_Inverted_Corner_Right",
+      "rotation": 8
     },
     {
       "x": 7,
@@ -11940,7 +12221,7 @@
       "x": 5,
       "y": 13,
       "z": 0,
-      "name": "Empty"
+      "name": "Aetherhaven_Gingerbread_Block"
     },
     {
       "x": 6,

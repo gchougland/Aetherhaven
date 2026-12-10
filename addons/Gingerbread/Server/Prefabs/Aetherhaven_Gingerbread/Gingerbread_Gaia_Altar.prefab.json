@@ -429,19 +429,19 @@
       "x": -1,
       "y": 0,
       "z": -1,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 0,
       "y": 0,
       "z": -1,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 1,
       "y": 0,
       "z": -1,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 2,
@@ -507,7 +507,7 @@
       "x": -1,
       "y": 0,
       "z": 0,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 0,
@@ -519,7 +519,7 @@
       "x": 1,
       "y": 0,
       "z": 0,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 2,
@@ -585,19 +585,19 @@
       "x": -1,
       "y": 0,
       "z": 1,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 0,
       "y": 0,
       "z": 1,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 1,
       "y": 0,
       "z": 1,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 2,
@@ -4221,7 +4221,7 @@
       "x": -5,
       "y": 4,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Candy_Cane_Beam"
     },
     {
       "x": -4,
@@ -4281,7 +4281,7 @@
       "x": 5,
       "y": 4,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Candy_Cane_Beam"
     },
     {
       "x": 6,
@@ -5003,7 +5003,7 @@
       "x": -5,
       "y": 4,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Candy_Cane_Beam"
     },
     {
       "x": -4,
@@ -5063,7 +5063,7 @@
       "x": 5,
       "y": 4,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Candy_Cane_Beam"
     },
     {
       "x": 6,
@@ -5231,19 +5231,19 @@
       "x": -6,
       "y": 5,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 5,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Rock_Crystal_Green_Block"
     },
     {
       "x": -4,
       "y": 5,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": -3,
@@ -5291,19 +5291,19 @@
       "x": 4,
       "y": 5,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": 5,
       "y": 5,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Rock_Crystal_Green_Block"
     },
     {
       "x": 6,
       "y": 5,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": -6,
@@ -6011,19 +6011,19 @@
       "x": -6,
       "y": 5,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": -5,
       "y": 5,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Rock_Crystal_Green_Block"
     },
     {
       "x": -4,
       "y": 5,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": -3,
@@ -6071,19 +6071,19 @@
       "x": 4,
       "y": 5,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": 5,
       "y": 5,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Rock_Crystal_Green_Block"
     },
     {
       "x": 6,
       "y": 5,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": -6,
@@ -6251,7 +6251,7 @@
       "x": -5,
       "y": 6,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -6311,7 +6311,7 @@
       "x": 5,
       "y": 6,
       "z": -5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": 6,
@@ -7031,7 +7031,7 @@
       "x": -5,
       "y": 6,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": -4,
@@ -7091,7 +7091,7 @@
       "x": 5,
       "y": 6,
       "z": 5,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Empty"
     },
     {
       "x": 6,

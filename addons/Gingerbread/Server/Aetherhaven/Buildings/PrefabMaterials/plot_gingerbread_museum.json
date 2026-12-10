@@ -1,0 +1,122 @@
+{
+  "constructionId": "plot_gingerbread_museum",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Museum.prefab.json",
+  "materials": [
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 394
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Smooth",
+      "count": 181
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 178
+    },
+    {
+      "itemId": "Rock_Chalk_Brick",
+      "count": 172
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 161
+    },
+    {
+      "itemId": "Rock_Peach_Brick_Half",
+      "count": 158
+    },
+    {
+      "itemId": "Rock_Peach_Brick",
+      "count": 157
+    },
+    {
+      "itemId": "Wood_Darkwood_Planks",
+      "count": 124
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Stairs",
+      "count": 110
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Mossy",
+      "count": 109
+    },
+    {
+      "itemId": "Rock_Chalk_Brick_Smooth",
+      "count": 92
+    },
+    {
+      "itemId": "Rock_Marble_Brick",
+      "count": 87
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 80
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 70
+    },
+    {
+      "itemId": "Furniture_Village_Window",
+      "count": 60
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Ornate",
+      "count": 38
+    },
+    {
+      "itemId": "Rock_Peach_Cobble",
+      "count": 33
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Pillar_Base",
+      "count": 28
+    },
+    {
+      "itemId": "Rock_Marble_Brick_Pillar_Middle",
+      "count": 26
+    },
+    {
+      "itemId": "Cloth_Block_Wool_White",
+      "count": 20
+    },
+    {
+      "itemId": "Rock_Peach_Cobble_Half",
+      "count": 20
+    },
+    {
+      "itemId": "Cloth_Block_Wool_Red",
+      "count": 6
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 4
+    },
+    {
+      "itemId": "Wood_Blackwood_Beam",
+      "count": 4
+    },
+    {
+      "itemId": "Furniture_Temple_Light_Statue",
+      "count": 2
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 2
+    },
+    {
+      "itemId": "Aetherhaven_Museum_Door",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Crude_Candle",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Temple_Light_Bench",
+      "count": 1
+    }
+  ]
+}

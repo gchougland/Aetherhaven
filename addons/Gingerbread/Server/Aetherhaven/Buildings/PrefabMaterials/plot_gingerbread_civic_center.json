@@ -1,0 +1,162 @@
+{
+  "constructionId": "plot_gingerbread_civic_center",
+  "prefabPath": "Aetherhaven_Gingerbread/Community_Center/Community_Center_Ruined.prefab.json",
+  "materials": [
+    {
+      "itemId": "Wood_Softwood_Roof",
+      "count": 1511
+    },
+    {
+      "itemId": "Wood_Beech_Trunk",
+      "count": 1419
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 1323
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 1068
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 1056
+    },
+    {
+      "itemId": "Wood_Softwood_Stairs",
+      "count": 955
+    },
+    {
+      "itemId": "Wood_Softwood_Planks",
+      "count": 946
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 617
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 606
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Mossy",
+      "count": 292
+    },
+    {
+      "itemId": "Furniture_Village_Window",
+      "count": 263
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 260
+    },
+    {
+      "itemId": "Wood_Drywood_Planks",
+      "count": 202
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Stairs",
+      "count": 122
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Flat",
+      "count": 115
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Pillar_Middle",
+      "count": 67
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 50
+    },
+    {
+      "resourceTypeId": "Rubble",
+      "count": 50
+    },
+    {
+      "itemId": "Ingredient_Crystal_White",
+      "count": 48
+    },
+    {
+      "itemId": "Wood_Sticks",
+      "count": 38
+    },
+    {
+      "itemId": "Furniture_Crude_Torch",
+      "count": 25
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Pillar_Base",
+      "count": 23
+    },
+    {
+      "itemId": "Furniture_Village_Shelf_Full",
+      "count": 15
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 12
+    },
+    {
+      "itemId": "Wood_Softwood_Fence",
+      "count": 11
+    },
+    {
+      "itemId": "Wood_Softwood_Planks_Half",
+      "count": 11
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Smooth",
+      "count": 8
+    },
+    {
+      "itemId": "Cloth_Block_Wool_White",
+      "count": 6
+    },
+    {
+      "itemId": "Deco_Bucket",
+      "count": 6
+    },
+    {
+      "itemId": "Furniture_Village_Table",
+      "count": 5
+    },
+    {
+      "itemId": "Furniture_Village_Stool",
+      "count": 4
+    },
+    {
+      "itemId": "Aetherhaven_Smokestack",
+      "count": 2
+    },
+    {
+      "itemId": "Deco_Campfire_Off",
+      "count": 2
+    },
+    {
+      "itemId": "Ingredient_Leather_Light",
+      "count": 2
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Half",
+      "count": 2
+    },
+    {
+      "itemId": "Deco_Trash_Eaten_Fish",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Shelf",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Tavern_Bench",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Chair",
+      "count": 1
+    }
+  ]
+}

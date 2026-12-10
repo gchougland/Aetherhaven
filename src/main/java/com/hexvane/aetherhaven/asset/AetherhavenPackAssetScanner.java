@@ -75,6 +75,23 @@ public final class AetherhavenPackAssetScanner {
     }
 
     /**
+     * @param relativeFile e.g. {@code Common/Icons/ItemsGenerated/Aetherhaven_Token_plot_inn.png}
+     * @return true if any registered pack (the mod's own or an add-on) ships this file
+     */
+    public static boolean anyPackHasFile(@Nonnull String relativeFile) {
+        AssetModule module = AssetModule.get();
+        if (module == null) {
+            return false;
+        }
+        for (AssetPack pack : module.getAssetPacks()) {
+            if (Files.isRegularFile(pack.getRoot().resolve(relativeFile))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * @return true if at least one pack exposed a non-empty directory for this relative path
      */
     public static boolean anyPackHasDirectory(@Nonnull String relativeDirectory) {

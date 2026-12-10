@@ -1,0 +1,38 @@
+{
+  "id": "ginny_crumbwell",
+  "displayName": "Ginny Crumbwell",
+  "gender": "female",
+  "race": "human",
+  "modelAssetId": "Ginny_Crumbwell",
+  "personalityIds": [
+    "foodie",
+    "homebody",
+    "gossipy"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "WarmFemale",
+  "moveInRequirements": [
+    {
+      "itemId": "Ingredient_Flour",
+      "count": 4
+    },
+    {
+      "itemId": "Ingredient_Spices",
+      "count": 2
+    }
+  ],
+  "startingSkills": {
+    "cooking": 8,
+    "commerce": 3,
+    "farming": 2
+  },
+  "startingAttributes": {
+    "intelligence": 7,
+    "vitality": 7,
+    "dexterity": 6
+  }
+}

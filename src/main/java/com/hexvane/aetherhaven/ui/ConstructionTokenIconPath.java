@@ -163,6 +163,8 @@ public final class ConstructionTokenIconPath {
             AetherhavenPlugin.get() != null
                 ? AetherhavenPlugin.get().getClassLoader()
                 : ConstructionTokenIconPath.class.getClassLoader();
-        return cl.getResource(resourcePath) != null;
+        // Add-on packs (a town look's buildings) ship their token icons in their own pack, not in this jar.
+        return cl.getResource(resourcePath) != null
+            || com.hexvane.aetherhaven.asset.AetherhavenPackAssetScanner.anyPackHasFile(resourcePath);
     }
 }

@@ -73,8 +73,8 @@
             "textureLayout": {
               "left": {
                 "offset": {
-                  "x": 23,
-                  "y": 35
+                  "x": 71,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -84,8 +84,8 @@
               },
               "top": {
                 "offset": {
-                  "x": 23,
-                  "y": 35
+                  "x": 71,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -95,8 +95,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 39,
-                  "y": 51
+                  "x": 87,
+                  "y": 18
                 },
                 "mirror": {
                   "x": false,
@@ -106,8 +106,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 58,
-                  "y": 51
+                  "x": 106,
+                  "y": 18
                 },
                 "mirror": {
                   "x": false,
@@ -117,8 +117,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 23,
-                  "y": 51
+                  "x": 71,
+                  "y": 18
                 },
                 "mirror": {
                   "x": false,
@@ -128,8 +128,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 42,
-                  "y": 51
+                  "x": 90,
+                  "y": 18
                 },
                 "mirror": {
                   "x": false,
@@ -149,7 +149,7 @@
           "name": "Stem",
           "position": {
             "x": 0,
-            "y": 12.5,
+            "y": 15.5,
             "z": 0
           },
           "orientation": {
@@ -174,15 +174,15 @@
               "isPiece": false,
               "size": {
                 "x": 4,
-                "y": 21,
+                "y": 27,
                 "z": 4
               }
             },
             "textureLayout": {
               "left": {
                 "offset": {
-                  "x": 2,
-                  "y": 35
+                  "x": 50,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -192,8 +192,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 6,
-                  "y": 35
+                  "x": 54,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -203,8 +203,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 10,
-                  "y": 35
+                  "x": 58,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -214,8 +214,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 14,
-                  "y": 35
+                  "x": 62,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -235,7 +235,7 @@
           "name": "TopA",
           "position": {
             "x": 0,
-            "y": 24,
+            "y": 30,
             "z": 0
           },
           "orientation": {
@@ -267,8 +267,8 @@
             "textureLayout": {
               "left": {
                 "offset": {
-                  "x": 54,
-                  "y": 2
+                  "x": 6,
+                  "y": 35
                 },
                 "mirror": {
                   "x": false,
@@ -278,8 +278,8 @@
               },
               "top": {
                 "offset": {
-                  "x": 54,
-                  "y": 2
+                  "x": 6,
+                  "y": 35
                 },
                 "mirror": {
                   "x": false,
@@ -289,8 +289,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 82,
-                  "y": 22
+                  "x": 34,
+                  "y": 55
                 },
                 "mirror": {
                   "x": false,
@@ -300,8 +300,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 114,
-                  "y": 22
+                  "x": 66,
+                  "y": 55
                 },
                 "mirror": {
                   "x": false,
@@ -311,8 +311,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 54,
-                  "y": 22
+                  "x": 6,
+                  "y": 55
                 },
                 "mirror": {
                   "x": false,
@@ -322,8 +322,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 86,
-                  "y": 22
+                  "x": 38,
+                  "y": 55
                 },
                 "mirror": {
                   "x": false,
@@ -343,7 +343,7 @@
           "name": "TopB",
           "position": {
             "x": 0,
-            "y": 24,
+            "y": 30,
             "z": 0
           },
           "orientation": {

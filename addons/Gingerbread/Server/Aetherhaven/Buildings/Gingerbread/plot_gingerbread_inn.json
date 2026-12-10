@@ -1,6 +1,6 @@
 {
   "styleId": "gingerbread",
-  "plotTokenItemId": "Aetherhaven_Plot_Token_Inn",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
   "rotationYaw": "None",
   "frontFacing": "North",
   "id": "plot_gingerbread_inn",
@@ -118,7 +118,7 @@
     {
       "localX": 0,
       "localY": 1,
-      "localZ": 3,
+      "localZ": 2,
       "tags": [
         "EAT"
       ],
@@ -129,7 +129,7 @@
     {
       "localX": 0,
       "localY": 1,
-      "localZ": 2,
+      "localZ": 1,
       "tags": [
         "EAT"
       ],
@@ -140,7 +140,7 @@
     {
       "localX": 0,
       "localY": 1,
-      "localZ": 4,
+      "localZ": 3,
       "tags": [
         "EAT"
       ],

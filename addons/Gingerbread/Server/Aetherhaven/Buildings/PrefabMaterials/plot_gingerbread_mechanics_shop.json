@@ -1,0 +1,110 @@
+{
+  "constructionId": "plot_gingerbread_mechanics_shop",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Mechanics_Shop.prefab.json",
+  "materials": [
+    {
+      "itemId": "Rock_Dark_Rusty_Metal",
+      "count": 6584
+    },
+    {
+      "itemId": "Rock_Rusty_Metal",
+      "count": 1085
+    },
+    {
+      "itemId": "Rock_Bronze_Metal",
+      "count": 804
+    },
+    {
+      "itemId": "Rock_Crystal_Yellow_Block",
+      "count": 90
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 44
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 26
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 21
+    },
+    {
+      "itemId": "Metal_Iron",
+      "count": 8
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 7
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Shelf",
+      "count": 6
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Lamp",
+      "count": 5
+    },
+    {
+      "itemId": "Metal_Bronze",
+      "count": 5
+    },
+    {
+      "itemId": "Metal_Copper",
+      "count": 5
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Chair",
+      "count": 4
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Chest_Small",
+      "count": 4
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Window",
+      "count": 4
+    },
+    {
+      "itemId": "Furniture_Village_Brazier",
+      "count": 4
+    },
+    {
+      "itemId": "Metal_Zinc",
+      "count": 4
+    },
+    {
+      "resourceTypeId": "Rubble",
+      "count": 4
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 2
+    },
+    {
+      "itemId": "Furniture_Tavern_Bench",
+      "count": 2
+    },
+    {
+      "itemId": "Bench_Mechanics",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Bed",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Table",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Lumberjack_Wardrobe",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 1
+    }
+  ]
+}

@@ -41,6 +41,7 @@
         "ItemId": "Aetherhaven_Gingerbread_Door"
       }
     },
+    "RequiresAlphaBlending": true,
     "ConnectedBlockRuleSet": {
       "Type": "CustomTemplate",
       "TemplateShapeAssetId": "DoorConnectedBlockTemplate",
@@ -56,5 +57,6 @@
     "Family": [
       "Aetherhaven_Gingerbread"
     ]
-  }
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Gingerbread_Door.png"
 }

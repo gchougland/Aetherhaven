@@ -59,16 +59,5 @@
     ]
   },
   "ItemSoundSetId": "ISS_Blocks_Wood",
-  "IconProperties": {
-    "Scale": 0.58823,
-    "Rotation": [
-      22.5,
-      45,
-      22.5
-    ],
-    "Translation": [
-      0,
-      -13.5
-    ]
-  }
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Gingerbread_Block.png"
 }

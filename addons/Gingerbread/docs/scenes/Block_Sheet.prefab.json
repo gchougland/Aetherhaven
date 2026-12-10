@@ -33,28 +33,22 @@
       "x": 8,
       "y": 0,
       "z": 0,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Candy_Stripe_Block"
     },
     {
       "x": 10,
       "y": 0,
       "z": 0,
-      "name": "Aetherhaven_Candy_Stripe_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 12,
       "y": 0,
       "z": 0,
-      "name": "Aetherhaven_Chocolate_Tiles"
-    },
-    {
-      "x": 14,
-      "y": 0,
-      "z": 0,
       "name": "Aetherhaven_Wafer_Planks"
     },
     {
-      "x": 16,
+      "x": 14,
       "y": 0,
       "z": 0,
       "name": "Aetherhaven_Sugar_Glass"
@@ -441,28 +435,22 @@
       "x": 8,
       "y": 1,
       "z": 0,
-      "name": "Aetherhaven_Peppermint_Block"
+      "name": "Aetherhaven_Candy_Stripe_Block"
     },
     {
       "x": 10,
       "y": 1,
       "z": 0,
-      "name": "Aetherhaven_Candy_Stripe_Block"
+      "name": "Aetherhaven_Chocolate_Tiles"
     },
     {
       "x": 12,
       "y": 1,
       "z": 0,
-      "name": "Aetherhaven_Chocolate_Tiles"
-    },
-    {
-      "x": 14,
-      "y": 1,
-      "z": 0,
       "name": "Aetherhaven_Wafer_Planks"
     },
     {
-      "x": 16,
+      "x": 14,
       "y": 1,
       "z": 0,
       "name": "Aetherhaven_Sugar_Glass"

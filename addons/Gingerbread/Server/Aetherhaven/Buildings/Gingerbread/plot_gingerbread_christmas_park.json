@@ -1,0 +1,78 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_christmas_park",
+  "displayName": "Gingerbread Christmas Park",
+  "description": "A frosted plaza round a big Christmas tree hung with baubles and lights, presents piled under its boughs, snowmen on the lawns and benches to admire it from.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Christmas_Park.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    5,
+    1,
+    5
+  ],
+  "boundsLocal": {
+    "min": [
+      -9,
+      0,
+      -9
+    ],
+    "max": [
+      9,
+      20,
+      9
+    ]
+  },
+  "scheduleSharedUtilityPick": true,
+  "countsAsConstructionId": "plot_park",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 38,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 80
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 40
+    }
+  ],
+  "touristDestination": true,
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 5,
+  "pois": [
+    {
+      "localX": -5,
+      "localY": 1,
+      "localZ": 2,
+      "tags": [
+        "FUN",
+        "SIT",
+        "workActivity:read"
+      ],
+      "capacity": 2,
+      "blockTypeId": "Aetherhaven_Gingerbread_Bench",
+      "interactionKind": "SIT"
+    },
+    {
+      "localX": 5,
+      "localY": 1,
+      "localZ": -2,
+      "tags": [
+        "FUN",
+        "SIT",
+        "workActivity:read"
+      ],
+      "capacity": 2,
+      "blockTypeId": "Aetherhaven_Gingerbread_Bench",
+      "interactionKind": "SIT"
+    }
+  ]
+}

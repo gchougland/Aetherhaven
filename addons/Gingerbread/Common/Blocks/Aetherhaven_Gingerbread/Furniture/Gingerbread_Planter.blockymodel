@@ -74,7 +74,7 @@
               "left": {
                 "offset": {
                   "x": 36,
-                  "y": 42
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -85,7 +85,7 @@
               "top": {
                 "offset": {
                   "x": 36,
-                  "y": 42
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,
@@ -96,7 +96,7 @@
               "right": {
                 "offset": {
                   "x": 66,
-                  "y": 72
+                  "y": 32
                 },
                 "mirror": {
                   "x": false,
@@ -107,7 +107,7 @@
               "bottom": {
                 "offset": {
                   "x": 100,
-                  "y": 72
+                  "y": 32
                 },
                 "mirror": {
                   "x": false,
@@ -118,7 +118,7 @@
               "front": {
                 "offset": {
                   "x": 36,
-                  "y": 72
+                  "y": 32
                 },
                 "mirror": {
                   "x": false,
@@ -129,7 +129,7 @@
               "back": {
                 "offset": {
                   "x": 70,
-                  "y": 72
+                  "y": 32
                 },
                 "mirror": {
                   "x": false,
@@ -232,11 +232,11 @@
         },
         {
           "id": "4",
-          "name": "Rim",
+          "name": "RimN",
           "position": {
             "x": 0,
             "y": 29,
-            "z": 0
+            "z": -14
           },
           "orientation": {
             "x": 0,
@@ -261,25 +261,25 @@
               "size": {
                 "x": 32,
                 "y": 6,
-                "z": 32
+                "z": 4
               }
             },
             "textureLayout": {
               "left": {
                 "offset": {
-                  "x": 38,
-                  "y": 2
+                  "x": 32,
+                  "y": 64
                 },
                 "mirror": {
                   "x": false,
                   "y": false
                 },
-                "angle": 90
+                "angle": 0
               },
-              "top": {
+              "front": {
                 "offset": {
-                  "x": 38,
-                  "y": 2
+                  "x": 36,
+                  "y": 64
                 },
                 "mirror": {
                   "x": false,
@@ -289,30 +289,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 70,
-                  "y": 34
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 270
-              },
-              "bottom": {
-                "offset": {
-                  "x": 108,
-                  "y": 34
-                },
-                "mirror": {
-                  "x": false,
-                  "y": false
-                },
-                "angle": 180
-              },
-              "front": {
-                "offset": {
-                  "x": 38,
-                  "y": 34
+                  "x": 68,
+                  "y": 64
                 },
                 "mirror": {
                   "x": false,
@@ -322,8 +300,363 @@
               },
               "back": {
                 "offset": {
-                  "x": 76,
-                  "y": 34
+                  "x": 72,
+                  "y": 64
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 36,
+                  "y": 60
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 68,
+                  "y": 60
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          }
+        },
+        {
+          "id": "5",
+          "name": "RimS",
+          "position": {
+            "x": 0,
+            "y": 29,
+            "z": 14
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 32,
+                "y": 6,
+                "z": 4
+              }
+            },
+            "textureLayout": {
+              "left": {
+                "offset": {
+                  "x": 32,
+                  "y": 64
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "front": {
+                "offset": {
+                  "x": 36,
+                  "y": 64
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 68,
+                  "y": 64
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "back": {
+                "offset": {
+                  "x": 72,
+                  "y": 64
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 36,
+                  "y": 60
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "bottom": {
+                "offset": {
+                  "x": 68,
+                  "y": 60
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          }
+        },
+        {
+          "id": "6",
+          "name": "RimW",
+          "position": {
+            "x": -14,
+            "y": 29,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 4,
+                "y": 6,
+                "z": 24
+              }
+            },
+            "textureLayout": {
+              "left": {
+                "offset": {
+                  "x": 32,
+                  "y": 38
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 32,
+                  "y": 44
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 32,
+                  "y": 54
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 270
+              },
+              "bottom": {
+                "offset": {
+                  "x": 32,
+                  "y": 58
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 270
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          }
+        },
+        {
+          "id": "7",
+          "name": "RimE",
+          "position": {
+            "x": 14,
+            "y": 29,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 4,
+                "y": 6,
+                "z": 24
+              }
+            },
+            "textureLayout": {
+              "left": {
+                "offset": {
+                  "x": 32,
+                  "y": 38
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "right": {
+                "offset": {
+                  "x": 32,
+                  "y": 44
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 0
+              },
+              "top": {
+                "offset": {
+                  "x": 32,
+                  "y": 54
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 270
+              },
+              "bottom": {
+                "offset": {
+                  "x": 32,
+                  "y": 58
+                },
+                "mirror": {
+                  "x": false,
+                  "y": false
+                },
+                "angle": 270
+              }
+            },
+            "unwrapMode": "custom",
+            "visible": true,
+            "doubleSided": false,
+            "shadingMode": "standard"
+          }
+        },
+        {
+          "id": "8",
+          "name": "Soil",
+          "position": {
+            "x": 0,
+            "y": 28,
+            "z": 0
+          },
+          "orientation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          },
+          "shape": {
+            "type": "box",
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "stretch": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "settings": {
+              "isPiece": false,
+              "size": {
+                "x": 24,
+                "y": 4,
+                "z": 24
+              }
+            },
+            "textureLayout": {
+              "top": {
+                "offset": {
+                  "x": 102,
+                  "y": 2
                 },
                 "mirror": {
                   "x": false,

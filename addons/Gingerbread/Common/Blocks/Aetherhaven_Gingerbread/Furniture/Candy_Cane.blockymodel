@@ -41,7 +41,7 @@
           "name": "Shaft",
           "position": {
             "x": -6,
-            "y": 26,
+            "y": 24,
             "z": 0
           },
           "orientation": {
@@ -66,7 +66,7 @@
               "isPiece": false,
               "size": {
                 "x": 4,
-                "y": 52,
+                "y": 48,
                 "z": 4
               }
             },
@@ -118,7 +118,7 @@
               "bottom": {
                 "offset": {
                   "x": 2,
-                  "y": 54
+                  "y": 50
                 },
                 "mirror": {
                   "x": false,
@@ -138,7 +138,7 @@
           "name": "Crook",
           "position": {
             "x": 0,
-            "y": 53,
+            "y": 50,
             "z": 0
           },
           "orientation": {
@@ -162,16 +162,16 @@
             "settings": {
               "isPiece": false,
               "size": {
-                "x": 18,
-                "y": 6,
-                "z": 6
+                "x": 16,
+                "y": 4,
+                "z": 4
               }
             },
             "textureLayout": {
               "left": {
                 "offset": {
-                  "x": 2,
-                  "y": 66
+                  "x": 20,
+                  "y": 24
                 },
                 "mirror": {
                   "x": false,
@@ -181,8 +181,8 @@
               },
               "front": {
                 "offset": {
-                  "x": 8,
-                  "y": 66
+                  "x": 24,
+                  "y": 24
                 },
                 "mirror": {
                   "x": false,
@@ -192,8 +192,8 @@
               },
               "right": {
                 "offset": {
-                  "x": 26,
-                  "y": 66
+                  "x": 40,
+                  "y": 24
                 },
                 "mirror": {
                   "x": false,
@@ -203,8 +203,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 32,
-                  "y": 66
+                  "x": 44,
+                  "y": 24
                 },
                 "mirror": {
                   "x": false,
@@ -214,8 +214,8 @@
               },
               "top": {
                 "offset": {
-                  "x": 8,
-                  "y": 60
+                  "x": 24,
+                  "y": 20
                 },
                 "mirror": {
                   "x": false,
@@ -225,8 +225,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 26,
-                  "y": 60
+                  "x": 40,
+                  "y": 20
                 },
                 "mirror": {
                   "x": false,
@@ -245,8 +245,8 @@
           "id": "4",
           "name": "Hook",
           "position": {
-            "x": 5,
-            "y": 46.5,
+            "x": 6,
+            "y": 44,
             "z": 0
           },
           "orientation": {
@@ -271,7 +271,7 @@
               "isPiece": false,
               "size": {
                 "x": 4,
-                "y": 9,
+                "y": 8,
                 "z": 4
               }
             },
@@ -311,8 +311,8 @@
               },
               "back": {
                 "offset": {
-                  "x": 32,
-                  "y": 2
+                  "x": 20,
+                  "y": 10
                 },
                 "mirror": {
                   "x": false,
@@ -322,8 +322,8 @@
               },
               "bottom": {
                 "offset": {
-                  "x": 20,
-                  "y": 11
+                  "x": 24,
+                  "y": 10
                 },
                 "mirror": {
                   "x": false,

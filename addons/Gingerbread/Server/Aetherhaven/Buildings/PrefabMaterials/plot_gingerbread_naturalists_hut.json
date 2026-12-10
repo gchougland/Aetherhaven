@@ -1,0 +1,134 @@
+{
+  "constructionId": "plot_gingerbread_naturalists_hut",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Naturalists_Hut.prefab.json",
+  "materials": [
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 106
+    },
+    {
+      "itemId": "Wood_Beech_Trunk",
+      "count": 82
+    },
+    {
+      "itemId": "Rock_Slate_Brick_Roof",
+      "count": 67
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 66
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 65
+    },
+    {
+      "itemId": "Wood_Softwood_Planks",
+      "count": 45
+    },
+    {
+      "itemId": "Furniture_Village_Window",
+      "count": 35
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 33
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 31
+    },
+    {
+      "itemId": "Rock_Slate_Brick_Roof_Flat",
+      "count": 30
+    },
+    {
+      "itemId": "Rock_Slate_Cobble_Roof",
+      "count": 28
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 20
+    },
+    {
+      "itemId": "Wood_Softwood_Beam",
+      "count": 10
+    },
+    {
+      "itemId": "Soil_Clay",
+      "count": 8
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 7
+    },
+    {
+      "itemId": "Wood_Oak_Trunk",
+      "count": 6
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 5
+    },
+    {
+      "itemId": "Furniture_Crude_Torch",
+      "count": 3
+    },
+    {
+      "itemId": "Furniture_Tavern_Candle",
+      "count": 2
+    },
+    {
+      "itemId": "Ingredient_Leather_Light",
+      "count": 2
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Smooth",
+      "count": 2
+    },
+    {
+      "itemId": "CozyBugs_Bug_Bench",
+      "count": 1
+    },
+    {
+      "itemId": "CozyBugs_Light_Sheet",
+      "count": 1
+    },
+    {
+      "itemId": "CozyBugs_Moth_Lamp",
+      "count": 1
+    },
+    {
+      "itemId": "CozyBugs_Terrarium_Small",
+      "count": 1
+    },
+    {
+      "itemId": "CozyBugs_Terrarium_Wide",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Chair",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Chest_Small",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Painting_2x1",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Shelf_Full",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Stool",
+      "count": 1
+    }
+  ]
+}
