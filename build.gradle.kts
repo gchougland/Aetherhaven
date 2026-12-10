@@ -6,7 +6,7 @@ plugins {
 import java.util.zip.ZipFile
 
 group = "com.hexvane"
-version = "5.0.0"
+version = "5.0.1"
 val javaVersion = 25
 
 repositories {
@@ -184,11 +184,11 @@ hytale {
 
     // uncomment if you want to develop your mod against the pre-release version of the game.
     //
-    updateChannel = "pre-release"
+    // updateChannel = "pre-release"
 
-    // The 0.8 pre-release ships no HytaleServer.aot(.config), and the hytale-mod plugin's runServer setup needs one in
-    // serverDir or the whole configuration fails. Keep the real server jar and give runServer a stub folder with an
-    // empty AOT config until the pre-release ships one. (Same workaround as WorldGenV1Overhaul.)
+    // The 0.8 release (like its pre-releases) ships no HytaleServer.aot(.config), and the hytale-mod plugin's runServer
+    // setup needs one in serverDir or the whole configuration fails. Keep the real server jar and give runServer a stub
+    // folder with an empty AOT config until the game ships one. (Same workaround as WorldGenV1Overhaul.)
     val realServerDir = serverDir.get().asFile
     if (listOf("HytaleServer.aot.config", "HytaleServer.aot").none { realServerDir.resolve(it).exists() }) {
         serverJar = realServerDir.resolve("HytaleServer.jar")

@@ -1,9 +1,9 @@
 {
   "about": "Which properties each Custom UI element type has. Written by UiTypeTable.generate; do not edit by hand. Run the tests once with AETHERHAVEN_WRITE_UI_TABLE set after a game update.",
   "game": {
-    "version": "0.8.0-pre.8",
-    "patchline": "pre-release",
-    "revision": "8ead1250165dd2d1efc0ee144725b6222f352551"
+    "version": "0.8.0",
+    "patchline": "release",
+    "revision": "741cd1da131f13254cac428dc4c55b3ba4b7d78d"
   },
   "sources": {
     "docs": "The official Custom UI type documentation (Hypixel Studios), as read through its mirror at hytalemodding.dev/en/docs/official-documentation/custom-ui/type-documentation on 2026-10-10 for game 0.6.8 and recorded, table by table, in the hytale-modding skill (references/research/custom-ui-format.md, sections 2.1 to 2.4). A property marked documented false is one that file measured in the release game's documents but the documentation leaves out. Converted by a script, not retyped. This is the only part of the property table that is not read from the installed game.",

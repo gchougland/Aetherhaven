@@ -1,6 +1,12 @@
 # Changelog
 
-## [5.0.0] - Unreleased
+## [5.0.1] - 12/10/2026
+
+### Fixed
+
+- **Mod icon** The mod list now shows the new Exploration and Discovery icon.
+
+## [5.0.0] - 12/10/2026
 
 ### Added
 
@@ -32,7 +38,6 @@
 - **Player Shop** Stock a tall display shelf with four stacks of anything, the same item or mixed, including ores, ingots and blocks, hang three weapons on a rack, or dress a mannequin in a full armor set. Moving preserves your layout, while reconstruction restores the starter displays and returns your custom fixtures and unsold goods.
 - **Villager shops** The General Store, Flower Shop, Crystal Keeper's Shop, Bomb Shop and Restaurant now sell from shelves, bins, stands and tables that stock themselves each morning, and their open-air stalls are now shops you walk into. Shops built before this keep their old shop plates until rebuilt.
 - **Shop sales** Villagers and tourists now buy building blocks a full stack at a time, paying the stack's price. Furniture and other goods still sell one at a time.
-
 - **Festival chatter** The villagers who joined in 4.0 now have their own lines at every festival. Those with a trade give their own Wintertide gifts too.
 - **Geodes** Opening a geode now shows the stone split open with your find inside.
 - **Building staff mana** Building staffs now add to the mana every player has, so each staff still holds the same total and refills just as fast.

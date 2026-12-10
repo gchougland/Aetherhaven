@@ -40,7 +40,7 @@ public final class GameItems {
     public static Path installedAssets() {
         String appData = System.getenv("APPDATA");
         if (appData == null) return null;
-        Path assets = Path.of(appData, "Hytale/install/pre-release/package/game/latest/Assets.zip");
+        Path assets = Path.of(appData, "Hytale/install/release/package/game/latest/Assets.zip");
         return Files.isRegularFile(assets) ? assets : null;
     }
 

@@ -372,7 +372,7 @@ Group #TouristManifestEntry {
   LayoutMode: Left;
   Anchor: (Bottom: 4);
   Padding: (Horizontal: 10, Vertical: 8);
-  Background: (TexturePath: "AetherWalk/AF_Row.png", Border: 16);
+  Background: (TexturePath: "AetherWalk/AF_Row.png", Border: 4);
 
   Group { Anchor: (Width: 44, Height: 44, Right: 8); LayoutMode: Full;
   Group { Anchor: (Full: 0); Background: (TexturePath: "AetherWalk/ShopDiamond.png"); HitTestVisible: false; }

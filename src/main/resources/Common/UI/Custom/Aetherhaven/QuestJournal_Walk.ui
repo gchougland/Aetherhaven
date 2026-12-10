@@ -2593,7 +2593,6 @@ $C.@PageOverlay {
           }
 
           $C.@MultilineTextField #JournalSettingsVillagerReportField {
-            Background: @AfField;
             Anchor: (Bottom: 12, Height: 200, Left: 0, Right: 0);
             Style: (FontName: "Secondary", FontSize: 14, TextColor: #f3e5c5);
             PlaceholderStyle: (FontName: "Secondary", FontSize: 14, TextColor: #786e58);

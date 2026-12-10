@@ -1,15 +1,16 @@
 $M = "MuseumLedgerTheme_Diamond.ui";
 $K = "DiamondKit_Diamond.ui";
 // Diamond UI: the dig strip like our HUDs: soft dark fade (no box), find in a diamond, eyebrows, diamond pips.
+// The fade is the centred tool panel (dark middle, soft on every side), so the text reads over bright ground.
 @Head = LabelStyle(FontName: "Secondary", FontSize: 10, LetterSpacing: 2, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
-Group #DigStrip { Anchor: (Top: 80, Width: 660, Height: 108); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #000000(0.6)); Padding: (Full: 5);
- Group { LayoutMode: Left; Padding: (Full: 9);
+Group #DigStrip { Anchor: (Top: 80, Width: 680, Height: 124); Background: PatchStyle(TexturePath: "AetherWalk/ToolPanelC.png", HorizontalBorder: 40, VerticalBorder: 22); Padding: (Left: 36, Right: 36, Top: 14, Bottom: 14);
+ Group { LayoutMode: Left;
   Group { Anchor: (Width: 60, Height: 60, Top: 8); Background: $K.@Frame;
    ItemIcon #DigIcon { Anchor: (Left: 15, Top: 15, Width: 30, Height: 30); Visible: false; }
   }
   Group { FlexWeight: 1; LayoutMode: Top; Padding: (Left: 14);
    Group { LayoutMode: Left; Anchor: (Height: 24);
-    Label #DigHeadPatience { Anchor: (Width: 80); Style: @Head; }
+    Label #DigHeadPatience { Anchor: (Width: 104); Style: @Head; }
     Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 3); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #42392c); Group #DigPip0 { Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #d6b46a); } }
     Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 3); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #42392c); Group #DigPip1 { Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #d6b46a); } }
     Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 3); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #42392c); Group #DigPip2 { Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #d6b46a); } }
@@ -29,7 +30,7 @@ Group #DigStrip { Anchor: (Top: 80, Width: 660, Height: 108); Background: PatchS
     Group { Anchor: (Width: 11, Height: 11, Top: 6, Right: 6); Background: "DigProbeEmpty_Diamond.png"; Group #DigProbe2 { Background: "DigProbeFull_Diamond.png"; } }
    }
    Group { LayoutMode: Left; Anchor: (Height: 25);
-    Label #DigHeadCondition { Anchor: (Width: 80); Style: (...@Head, TextColor: #beb08c); }
+    Label #DigHeadCondition { Anchor: (Width: 104); Style: (...@Head, TextColor: #beb08c); }
     Label #DigCondition { FlexWeight: 1; Style: (FontName: "Secondary", FontSize: 16, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center); }
    }
    Group { Anchor: (Height: 1, Top: 3, Bottom: 4); Background: #f3e5c5(0.08); }

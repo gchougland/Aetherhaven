@@ -172,7 +172,7 @@ class AlchemyEffectsTest {
     @Test void ingredientsIconsAndRepelledCreaturesExistInTheInstalledGame() throws Exception {
         String appData=System.getenv("APPDATA");
         Assumptions.assumeTrue(appData!=null);
-        var assets=Path.of(appData,"Hytale/install/pre-release/package/game/latest/Assets.zip");
+        var assets=Path.of(appData,"Hytale/install/release/package/game/latest/Assets.zip");
         Assumptions.assumeTrue(Files.isRegularFile(assets));
         try(var zip=new ZipFile(assets.toFile())) {
             var items=new HashMap<String,ZipEntry>();var roles=new HashSet<String>();
