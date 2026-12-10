@@ -6,7 +6,7 @@ plugins {
 import java.util.zip.ZipFile
 
 group = "com.hexvane"
-version = "5.0.1"
+version = "5.0.2"
 val javaVersion = 25
 
 repositories {
