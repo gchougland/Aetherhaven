@@ -1,0 +1,10 @@
+aetherhaven.blockPalette.unlock.noTown=Unisciti a una città prima di usare una tavolozza di blocchi.
+aetherhaven.blockPalette.unlock.already=La tua città ha già {name}.
+aetherhaven.blockPalette.unlock.refunded=La tua città ha già {name}. Hai ricevuto {gold} monete d'oro.
+aetherhaven.blockPalette.unlock.success={name} sbloccata per la tua città!
+aetherhaven.blockPalette.command.unknown=Tavolozza di blocchi sconosciuta: {id}
+aetherhaven.blockPalette.command.playerNotFound=Giocatore non trovato: {name}
+aetherhaven.blockPalette.command.gave=Dati {amount}x Tavolozza di blocchi: {name} a {player}
+aetherhaven.blockPalette.command.noTown=Unisciti a una città prima di sbloccare le tavolozze di blocchi.
+aetherhaven.blockPalette.command.unlockall.success=Sbloccate {count} tavolozze di blocchi per la tua città.
+aetherhaven.blockPalette.command.unlockall.noneLeft=La tua città ha già tutte le tavolozze di blocchi.

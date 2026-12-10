@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.0.2] - Unreleased
+
+### Added
+
+- **Italian** Aetherhaven can now be played in Italian, thanks to a community translation.
+
 ## [5.0.1] - 12/10/2026
 
 ### Fixed

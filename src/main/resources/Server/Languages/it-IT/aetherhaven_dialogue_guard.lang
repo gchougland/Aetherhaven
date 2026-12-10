@@ -1,0 +1,26 @@
+aetherhaven.dialogue.aetherhaven_guard.main_hub.c_house=Riguardo a un posto dove vivere...
+aetherhaven.dialogue.aetherhaven_guard.main_hub.c_house_finish=La tua casa è finita.
+aetherhaven.dialogue.aetherhaven_guard.main_hub.c_house_remind=Riguardo alla tua casa...
+aetherhaven.dialogue.aetherhaven_guard.main_hub.c_house_waiting=Riguardo all'alloggio...
+aetherhaven.dialogue.aetherhaven_guard.main_hub.dismiss=Puoi tornare alla vita civile
+aetherhaven.dialogue.aetherhaven_guard.main_hub.leave=Arrivederci
+
+aetherhaven.dialogue.aetherhaven_guard.guard_house_offer.body=Mi sono unito alla tua città ma dormo ancora all'aperto. Potresti costruirmi una casa e mettere il mio nome sul cartello?
+aetherhaven.dialogue.aetherhaven_guard.guard_house_offer.accept=Ti costruirò una casa
+aetherhaven.dialogue.aetherhaven_guard.guard_house_offer.decline=Forse più tardi
+
+aetherhaven.dialogue.aetherhaven_guard.guard_house_accepted.body=Grazie. Delimita un lotto casa, finisci la costruzione, poi scegli me sul cartello della casa. Torna quando ci vivrò.
+aetherhaven.dialogue.aetherhaven_guard.guard_house_accepted.ok=Lo farò
+
+aetherhaven.dialogue.aetherhaven_guard.guard_house_remind.body=Mi serve ancora un tetto. Finisci la casa e scegli me sul cartello della casa.
+aetherhaven.dialogue.aetherhaven_guard.guard_house_remind.ok=Giusto
+
+aetherhaven.dialogue.aetherhaven_guard.guard_house_waiting.body=Un'altra guardia sta aspettando una casa prima di me. Finisci quella casa, poi vieni a parlarmi.
+aetherhaven.dialogue.aetherhaven_guard.guard_house_waiting.ok=Capito
+
+aetherhaven.dialogue.aetherhaven_guard.guard_house_finish.body=Bene. Ho una porta e un letto. Pagherò la mia parte come tutti.
+aetherhaven.dialogue.aetherhaven_guard.guard_house_finish.ok=Grazie
+
+aetherhaven.dialogue.aetherhaven_guard.dismiss_confirm.body=Resterò in città e terrò la mia casa. Il mio posto nel registro delle guardie sarà libero, e potrò tornare all'altro mio lavoro.
+aetherhaven.dialogue.aetherhaven_guard.dismiss_confirm.yes=Sì, torna alla vita civile
+aetherhaven.dialogue.aetherhaven_guard.dismiss_confirm.no=Resta in servizio

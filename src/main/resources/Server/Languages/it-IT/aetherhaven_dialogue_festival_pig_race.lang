@@ -1,0 +1,58 @@
+# What the townsfolk say while the Pig Racing Festival is running.
+# Full translation keys are aetherhaven_dialogue_festival_pig_race.aetherhaven.dialogue.festival.pig_race.<lineKey>
+
+aetherhaven.dialogue.festival.pig_race.greeting.elder.0=Ho visto maiali correre per più primavere di quante ne sappia contare. Ancora scelgo un favorito ogni anno.
+aetherhaven.dialogue.festival.pig_race.greeting.elder.1=Scommetti poco, tifa molto e non prendertela troppo per l'arrivo. I maiali torneranno alla prossima corsa.
+
+aetherhaven.dialogue.festival.pig_race.greeting.priestess.0=Gaia ha creato molte creature. Oggi festeggiamo quelle che corrono per divertimento.
+aetherhaven.dialogue.festival.pig_race.greeting.priestess.1=Una corsa leale è una specie di benedizione. Che vinca il maiale più veloce, e che tutti ridano comunque.
+
+aetherhaven.dialogue.festival.pig_race.greeting.farmer.0=Mi interessano i maiali, non le scommesse. La pista sembra abbastanza soffice per zampe felici.
+aetherhaven.dialogue.festival.pig_race.greeting.farmer.1=Se vince di nuovo quello selvatico non mi stupirò. Quel pelo arruffato nasconde parecchio sprint.
+
+aetherhaven.dialogue.festival.pig_race.greeting.innkeeper.0=Ho chiuso il bancone per il pomeriggio. I posti migliori in città sono accanto a questa staccionata.
+aetherhaven.dialogue.festival.pig_race.greeting.innkeeper.1=Che tu vinca o no, passa più tardi. Ti farò trovare qualcosa di caldo.
+
+aetherhaven.dialogue.festival.pig_race.greeting.chef.0=Non chiedermi quale maiale sembra più saporito. Oggi non si tratta di quello.
+aetherhaven.dialogue.festival.pig_race.greeting.chef.1=Ho preparato spuntini per la folla. Una corsa è migliore con qualcosa da masticare.
+
+aetherhaven.dialogue.festival.pig_race.greeting.merchant.0=Entrano monete d'oro, escono biglietti del festival se indovini. Rispetto gli scambi puliti.
+aetherhaven.dialogue.festival.pig_race.greeting.merchant.1=Il mercante delle corse ha merce in cambio di biglietti del festival primaverile. Ho già controllato i prezzi.
+
+aetherhaven.dialogue.festival.pig_race.greeting.blacksmith.0=Niente martellate mentre corrono i maiali. Anche l'acciaio può aspettare un traguardo.
+aetherhaven.dialogue.festival.pig_race.greeting.blacksmith.1=Ho fatto una piccola puntata sul cinghiale. Zampe forti. Cuore forte.
+
+aetherhaven.dialogue.festival.pig_race.greeting.florist.0=Guarda come vanno! Ho portato fiori per chi vince. Ai maiali piace il profumo.
+aetherhaven.dialogue.festival.pig_race.greeting.florist.1=Tifa forte. Le voci sommesse non hanno mai aiutato un maiale a trovare il traguardo.
+aetherhaven.dialogue.festival.pig_race.greeting.furniture_merchant.0=Non scommetterei una nave su un maiale, ma tiferò abbastanza forte.
+aetherhaven.dialogue.festival.pig_race.greeting.furniture_merchant.1=Scegli un corridore e mantieni i nervi saldi quando si alza la polvere.
+
+aetherhaven.dialogue.festival.pig_race.greeting.rancher.0=Sono bravi animali. Trattali con gentilezza e ti daranno spettacolo.
+aetherhaven.dialogue.festival.pig_race.greeting.rancher.1=Conosco quello rosa. Corridore costante. Non sempre primo, mai ultimo a lungo.
+
+aetherhaven.dialogue.festival.pig_race.greeting.miner.0=Laggiù al buio di corse se ne vedono poche. È un bel cambiamento.
+aetherhaven.dialogue.festival.pig_race.greeting.miner.1=Ho puntato qualche moneta sul maiale non morto. La fortuna spettrale è pur sempre fortuna.
+
+aetherhaven.dialogue.festival.pig_race.greeting.logger.0=Ho visto il maiale selvatico stiracchiarsi prima del via. Quel pelo fa sul serio.
+aetherhaven.dialogue.festival.pig_race.greeting.logger.1=Il suono più bello della giornata è la folla quando qualcuno taglia il traguardo per primo.
+
+aetherhaven.dialogue.festival.pig_race.greeting.builder.0=Staccionate solide. Pista onesta. Chi l'ha costruita sapeva che la gente ci si sarebbe appoggiata.
+aetherhaven.dialogue.festival.pig_race.greeting.builder.1=Non scommetto molto. Sono qui per il baccano e l'arrivo.
+
+aetherhaven.dialogue.festival.pig_race.greeting.crystal_keeper.0=Anche i cristalli possono aspettare mentre quattro maiali inseguono la gloria su una pista di terra.
+aetherhaven.dialogue.festival.pig_race.greeting.crystal_keeper.1=La velocità è un tipo di luce tutto suo. Guarda come sfreccia tra i pali.
+
+aetherhaven.dialogue.festival.pig_race.greeting.pyrotechnic.0=Grubble vuole il botto al traguardo. Hanno detto niente botto. Molto triste. Divertente lo stesso.
+aetherhaven.dialogue.festival.pig_race.greeting.pyrotechnic.1=I maiali vanno veloci! Grubble tifa più forte di quanto la staccionata possa reggere.
+
+aetherhaven.dialogue.festival.pig_race.greeting.bard.0=Una corsa scrive da sé la sua canzone. Quattro zampe, un traguardo e una città che tira a indovinare.
+aetherhaven.dialogue.festival.pig_race.greeting.bard.1=Scegli un maiale e canticchierò per lui. Anche i perdenti avranno una strofa gentile.
+
+aetherhaven.dialogue.festival.pig_race.greeting.guild_master.0=Niente pattuglie finché non finisce l'ultima corsa. Anche le guardie meritano un traguardo.
+aetherhaven.dialogue.festival.pig_race.greeting.guild_master.1=Che le scommesse restino amichevoli. Gli unici a spintonarsi devono essere i maiali.
+
+aetherhaven.dialogue.festival.pig_race.greeting.guard.0=Turno tranquillo oggi. Tutti guardano la pista invece di creare guai.
+aetherhaven.dialogue.festival.pig_race.greeting.guard.1=Attento alla staccionata quando passano i maiali. La folla eccitata si dimentica dei gomiti.
+
+aetherhaven.dialogue.festival.pig_race.greeting.default.0=Oggi ci sono le corse dei maiali. Parla col mercante delle corse, scegli un maiale e tifalo fino al traguardo.
+aetherhaven.dialogue.festival.pig_race.greeting.default.1=Tutta la città è in piazza per le corse. Vieni a puntare un po' d'oro su un favorito.

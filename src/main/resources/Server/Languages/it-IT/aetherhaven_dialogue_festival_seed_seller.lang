@@ -1,0 +1,10 @@
+# New Life Festival seed seller dialogue
+
+aetherhaven.dialogue.festival_seed_seller.speaker=Venditore di semi
+aetherhaven.dialogue.festival_seed_seller.main_hub.body=Buona Nuova Vita! Monto il carretto solo il giorno del festival e vendo per monete d'oro, quindi guarda bene finché sono qui.
+aetherhaven.dialogue.festival_seed_seller.main_hub.c_shop=Mostrami i semi.
+aetherhaven.dialogue.festival_seed_seller.main_hub.c_about=Di che cosa parla questo festival?
+aetherhaven.dialogue.festival_seed_seller.main_hub.c_goodbye=Forse più tardi.
+
+aetherhaven.dialogue.festival_seed_seller.about.body=Nutri con essenza vitale la Lattuga Cuordiprimavera al centro. Quando non ne può più contenere scoppia, e piovono semi per tutti. Prendi quel che puoi.
+aetherhaven.dialogue.festival_seed_seller.about.c_back=Buono a sapersi.

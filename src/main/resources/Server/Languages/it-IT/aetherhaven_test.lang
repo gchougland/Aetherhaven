@@ -1,0 +1,5 @@
+commands.root = Strumenti di prova del gioco per gli editor del mondo.
+commands.escort = Ispeziona o controlla la guardia caricata più vicina nella tua città.
+commands.escort.action = status, visit, follow, stop, wait, resume, defensive oppure offensive
+commands.residents = Controlla la popolazione e apri il profilo dell'abitante più vicino.
+commands.residents.action = Usa status oppure profile.

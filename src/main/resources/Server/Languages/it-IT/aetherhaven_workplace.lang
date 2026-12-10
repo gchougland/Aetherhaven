@@ -1,0 +1,53 @@
+dialogue = Voglio potenziare il tuo edificio e i luoghi di lavoro.
+test = Ispeziona le schermate dei luoghi di lavoro degli Apprendisti nella città di prova locale.
+test.action = upgrades, create oppure status
+
+# Workplace page: choosing what a workplace is
+aetherhaven.workplace.typesReady = PRONTO ALL'USO
+aetherhaven.workplace.typesLocked = BLOCCATO
+aetherhaven.workplace.filterAll = Tutti
+aetherhaven.workplace.filterAllHint = Ogni tipo di luogo di lavoro
+aetherhaven.workplace.filterHint = Luoghi di lavoro di {skill}
+aetherhaven.workplace.shown = {shown} di {total} tipi
+aetherhaven.workplace.noMatch = Nessun tipo di luogo di lavoro corrisponde. Cancella la ricerca o scegli Tutti.
+aetherhaven.workplace.chosen = SCELTO
+aetherhaven.workplace.choosePrompt = SCEGLI UN TIPO
+aetherhaven.workplace.chooseHelp = Scegli una scheda per vedere cosa fa il luogo di lavoro e attorno a quale banco è costruito.
+aetherhaven.workplace.defaultHint = Un solo Apprendista alla volta può lavorare qui. Ogni abitante sblocca i propri tipi di luogo di lavoro.
+aetherhaven.workplace.stateFree = {used} di {slots} postazioni in uso
+aetherhaven.workplace.stateFull = Nessuna postazione libera. Aggiungine una presso {villager}.
+aetherhaven.workplace.stateLocked = Bloccato. Costa {gold} monete d'oro presso {villager}.
+aetherhaven.workplace.stateNoVillager = Bloccato. {villager} deve prima trasferirsi.
+aetherhaven.workplace.lockedHint = {type} è bloccato. Parla con {villager} e sbloccalo per {gold} monete d'oro.
+aetherhaven.workplace.noVillagerHint = {type} è bloccato. {villager} deve trasferirsi in città prima che possa essere sbloccato.
+
+# One plain line for each workplace type card: what it makes and the bench it needs
+aetherhaven.workplace.line.smelting = Fonde il minerale in barre. Richiede una Fornace.
+aetherhaven.workplace.line.blacksmithing = Forgia armi e attrezzi. Richiede un'Incudine del Fabbro.
+aetherhaven.workplace.line.armorCrafting = Crea armature e kit per le guardie. Richiede un Banco da Lavoro dell'Armaiolo.
+aetherhaven.workplace.line.ranching = Accudisce gli animali per il sostegno alimentare. Richiede una Mangiatoia.
+aetherhaven.workplace.line.farming = Coltiva le colture per il sostegno alimentare. Richiede un Banco da Lavoro del Contadino.
+aetherhaven.workplace.line.mycology = Coltiva funghi. Richiede Tronchi per Funghi.
+aetherhaven.workplace.line.berries = Raccoglie bacche dai cespugli. Richiede un Banco da Lavoro del Contadino.
+aetherhaven.workplace.line.mining = Scava gallerie per minerale e pietra. Richiede un Banco da Lavoro.
+aetherhaven.workplace.line.building = Costruisce i progetti della tua città. Richiede un Banco da Lavoro del Costruttore.
+aetherhaven.workplace.line.blockWorkshop = Taglia blocchi da costruzione su ordinazione. Richiede un Banco da Lavoro del Costruttore.
+aetherhaven.workplace.line.alchemy = Prepara pozioni. Richiede un Banco da Lavoro dell'Alchimista.
+aetherhaven.workplace.line.crafting = Crea provviste e attrezzi. Richiede un Banco da Lavoro.
+aetherhaven.workplace.line.leatherworking = Concia le pelli in articoli di cuoio. Richiede uno Stenditoio per la Concia.
+aetherhaven.workplace.line.cooking = Cucina cibo su ordinazione. Richiede una Cucina dello Chef.
+aetherhaven.workplace.line.jewelry = Crea anelli e collane. Richiede un Banco da Gioielliere.
+aetherhaven.workplace.line.salvaging = Smonta l'equipaggiamento vecchio in materiali. Richiede un Banco da Lavoro del Recuperatore.
+
+# The villager who unlocks each kind of workplace
+aetherhaven.workplace.villager.blacksmith = Fabbro
+aetherhaven.workplace.villager.farmer = Contadino
+aetherhaven.workplace.villager.rancher = Allevatore
+aetherhaven.workplace.villager.miner = Minatore
+aetherhaven.workplace.villager.builder = Costruttore
+aetherhaven.workplace.villager.alchemist = Alchimista
+aetherhaven.workplace.villager.druid = Druido
+aetherhaven.workplace.villager.crafter = Artigiano
+aetherhaven.workplace.villager.leatherworker = Pellettiere
+aetherhaven.workplace.villager.chef = Chef
+aetherhaven.workplace.villager.merchant = Mercante

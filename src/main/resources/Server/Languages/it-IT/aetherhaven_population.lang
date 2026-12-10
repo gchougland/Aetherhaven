@@ -1,0 +1,8 @@
+summary = Livello città {level}   |   Abitanti: {residents} / {capacity}   |   Cibo: {food}
+next = Prossimo livello a {next} abitanti. Ogni abitante ha bisogno di 2 punti cibo.
+maximum = Livello massimo della città raggiunto. Ogni abitante ha bisogno di 2 punti cibo.
+currentShortage = Carenza di cibo: servono altri {points} punti cibo per gli abitanti attuali. I nuovi inviti non sono disponibili.
+atCapacity = La tua città ha raggiunto la sua capacità di cibo. Aumenta la produzione di cibo per accogliere altri abitanti.
+shortFood = Alla tua città servono altri {points} punti cibo per accogliere un altro abitante.
+foodFirst = Recluta prima il Contadino e l'Allevatore per raggiungere il Livello città 2.
+notAvailable = Questo abitante richiede il Livello città {level} e i requisiti dei suoi edifici.

@@ -1,0 +1,35 @@
+# Carnival wheel attendant dialogue
+
+aetherhaven.dialogue.festival_carnival_wheel.speaker=Addetto alla ruota
+aetherhaven.dialogue.festival_carnival_wheel.main_hub.body=Fai girare la ruota del carnevale! Dieci monete d'oro, e se esce il rosso vinci due biglietti del festival estivo. A volte c'è uno spicchio blu con una sorpresa.
+aetherhaven.dialogue.festival_carnival_wheel.main_hub.c_start=Gira per 10 monete d'oro.
+aetherhaven.dialogue.festival_carnival_wheel.main_hub.c_collect_win=Ho vinto?
+aetherhaven.dialogue.festival_carnival_wheel.main_hub.c_collect_loss=Che cosa è uscito?
+aetherhaven.dialogue.festival_carnival_wheel.main_hub.c_busy=Sta girando qualcun altro.
+aetherhaven.dialogue.festival_carnival_wheel.main_hub.c_spinning=Sta ancora girando?
+aetherhaven.dialogue.festival_carnival_wheel.main_hub.c_about=Come funziona la ruota?
+aetherhaven.dialogue.festival_carnival_wheel.main_hub.c_goodbye=Forse più tardi.
+
+aetherhaven.dialogue.festival_carnival_wheel.about.body=Paga dieci monete d'oro e faccio girare la ruota sul muro. Il rosso ti fa vincere due biglietti del festival estivo. Il bianco vuol dire ritenta. Se vedi uno spicchio blu, quello ha una sorpresa speciale. Può girare una sola persona alla volta.
+aetherhaven.dialogue.festival_carnival_wheel.about.c_back=Capito.
+
+aetherhaven.dialogue.festival_carnival_wheel.spinning.body=Guarda come gira! Parlami di nuovo quando si ferma.
+aetherhaven.dialogue.festival_carnival_wheel.spinning.c_ok=Sto guardando!
+
+aetherhaven.dialogue.festival_carnival_wheel.won.body=Rosso! Ecco due biglietti del festival estivo. Vuoi girare ancora più tardi?
+aetherhaven.dialogue.festival_carnival_wheel.won.c_ok=Giornata fortunata!
+
+aetherhaven.dialogue.festival_carnival_wheel.won_clown.body=Blu! Pare che tu abbia vinto un clown. È lì accanto alla ruota. Vai a salutarlo.
+aetherhaven.dialogue.festival_carnival_wheel.won_clown.c_ok=Andrò a parlargli.
+
+aetherhaven.dialogue.festival_carnival_wheel.won_clown_waiting.body=Ancora blu! Il tuo clown in premio ti aspetta ancora accanto alla ruota. Vai a parlargli.
+aetherhaven.dialogue.festival_carnival_wheel.won_clown_waiting.c_ok=Arrivo.
+
+aetherhaven.dialogue.festival_carnival_wheel.won_clown_already.body=È uscito il blu, ma quella sorpresa si è già unita alla tua città. La prossima volta gira per i biglietti.
+aetherhaven.dialogue.festival_carnival_wheel.won_clown_already.c_ok=Mi pare giusto.
+
+aetherhaven.dialogue.festival_carnival_wheel.lost.body=Stavolta bianco. Andrà meglio al prossimo giro!
+aetherhaven.dialogue.festival_carnival_wheel.lost.c_ok=Ritenterò.
+
+aetherhaven.dialogue.festival_carnival_wheel.busy.body=Al momento sta girando qualcun altro. Torna quando la ruota è libera.
+aetherhaven.dialogue.festival_carnival_wheel.busy.c_ok=Aspetterò.

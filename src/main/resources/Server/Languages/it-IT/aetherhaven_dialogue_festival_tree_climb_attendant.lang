@@ -1,0 +1,32 @@
+aetherhaven.dialogue.festival_tree_climb_attendant.speaker=Addetto alla gara
+aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.body=Pronto ad arrampicarti? Partecipare costa dieci monete d'oro. Aspetta gli amici, poi inizia quando tutti sono pronti.
+aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.c_join=Partecipa alla gara (10 oro)
+aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.c_leave=Lascia la gara
+aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.c_start=Inizia la gara
+aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.c_leaderboard=Guarda la classifica
+aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.c_about=Come funziona l'arrampicata?
+aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.c_goodbye=Arrivederci
+
+aetherhaven.dialogue.festival_tree_climb_attendant.about.body=Partecipare costa dieci monete d'oro. Quando tutti quelli che vogliono arrampicarsi si sono iscritti, fai partire la gara. Vieni spostato alla partenza e il cronometro si avvia. Per finire, sali sul cristallo rosa in cima. Le arrampicate di tredici secondi o meno fruttano più biglietti del festival estivo. Oltre i diciassette secondi non se ne ottiene nessuno. Se lasci prima della partenza, riavrai il tuo oro. Si corre una sola gara alla volta.
+aetherhaven.dialogue.festival_tree_climb_attendant.about.c_back=Indietro
+
+aetherhaven.dialogue.festival_tree_climb_attendant.joined.body=Ci sei! Dimmi quando vuoi iniziare, o aspetta che si uniscano gli amici. Se lasci prima della partenza ti restituisco l'oro.
+aetherhaven.dialogue.festival_tree_climb_attendant.joined.c_back=Indietro
+
+aetherhaven.dialogue.festival_tree_climb_attendant.join_failed.body=Non posso aggiungerti adesso. La gara potrebbe essere al completo o già in corso.
+aetherhaven.dialogue.festival_tree_climb_attendant.join_failed.c_back=Indietro
+
+aetherhaven.dialogue.festival_tree_climb_attendant.join_need_gold.body=Partecipare costa dieci monete d'oro. Torna quando potrai pagare.
+aetherhaven.dialogue.festival_tree_climb_attendant.join_need_gold.c_back=Indietro
+
+aetherhaven.dialogue.festival_tree_climb_attendant.left.body=Hai lasciato la gara. Ti ho restituito l'oro. Torna quando sei pronto.
+aetherhaven.dialogue.festival_tree_climb_attendant.left.c_back=Indietro
+
+aetherhaven.dialogue.festival_tree_climb_attendant.race_started.body=Via! Arrampicati fino al cristallo rosa in cima. Il cronometro corre.
+aetherhaven.dialogue.festival_tree_climb_attendant.race_started.c_go=Arrivo!
+
+aetherhaven.dialogue.festival_tree_climb_attendant.start_failed.body=Non posso ancora far partire la gara. Prima iscriviti e aspetta che non ce ne siano altre in corso.
+aetherhaven.dialogue.festival_tree_climb_attendant.start_failed.c_back=Indietro
+
+aetherhaven.dialogue.festival_tree_climb_attendant.race_busy.body=C'è già una gara in corso. Aspetta che tutti finiscano, poi potrai unirti alla prossima.
+aetherhaven.dialogue.festival_tree_climb_attendant.race_busy.c_back=Indietro

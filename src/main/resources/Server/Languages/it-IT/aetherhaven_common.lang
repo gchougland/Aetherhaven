@@ -1,0 +1,38 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: common + charter item info
+
+# === Common (server.aetherhaven.common.*) ===
+# Common player-facing (no plugin prefix; Java uses server.aetherhaven.common.*)
+aetherhaven.common.pluginNotLoaded=Aetherhaven non caricato.
+aetherhaven.common.noTownInWorld=Non hai una città in questo mondo.
+aetherhaven.common.noQuestPermission=Non hai il permesso per le missioni in questa città.
+aetherhaven.common.townNotFound=Città non trovata.
+aetherhaven.common.invalidTownLink=Collegamento alla città non valido.
+aetherhaven.common.treasuryNotLinked=La tesoreria non è collegata.
+aetherhaven.common.ownerOnlyTreasury=Solo il proprietario della città può usare la tesoreria.
+aetherhaven.common.noTreasuryPanelPermission=Non hai il permesso di usare la tesoreria della città.
+aetherhaven.common.townNotInThisWorld=La città non è in questo mondo.
+aetherhaven.common.noMoveBuildingsPermission=Non hai il permesso di spostare gli edifici di questa città.
+aetherhaven.common.buildingCannotMove=Questo edificio non può essere spostato (lotto mancante o incompleto).
+aetherhaven.common.lookAtBlockPlot=Guarda un blocco per impostare la posizione del cartello del lotto e avviare un'anteprima.
+aetherhaven.common.carryPlotToken=Porta con te un gettone lotto per un tipo di edificio elencato nello strumento (es. gettone lotto della locanda) per iniziare il posizionamento.
+aetherhaven.common.statueNotLinked=La statua non è collegata a una città.
+aetherhaven.common.ownerOnlyStatue=Solo il proprietario della città può usare questa statua.
+aetherhaven.common.noReviveVillagersPermission=Non hai il permesso di rianimare gli abitanti a questa statua.
+aetherhaven.common.noPlayerId=Nessun ID giocatore.
+aetherhaven.common.playersOnly=Solo giocatori.
+aetherhaven.common.invalidVillager=Abitante non valido.
+
+# === Town & charter (founding, display name, charter item info) ===
+# Town / charter
+aetherhaven.charter.alreadyInTown=Possiedi già una città in questo mondo.
+aetherhaven.charter.notInPersistentWorld=Non puoi fondare una città qui. Torna prima al tuo mondo principale.
+aetherhaven.charter.townFounded=Città fondata: {name}. L'Anziano del villaggio è arrivato. Usa lo statuto per rinominare la città.
+aetherhaven.charter.tooCloseToTown=Troppo vicino a {name}. Il confine della tua città si sovrapporrebbe al loro. Allontanati e riprova.
+aetherhaven.chartertown.info.notLinked=Lo statuto non è ancora collegato a una città.
+aetherhaven.chartertown.info.invalidTownId=ID città non valido sullo statuto.
+aetherhaven.chartertown.info.townDataMissing=Dati della città non trovati (vedi il log del server).
+aetherhaven.chartertown.townInfoBlock=Nome città: {name}\nID città: {id}\nLivello: {tier}\nChunk rivendicati: {chunks}\nStatuto in {cx}, {cy}, {cz}
+aetherhaven.chartertown.nameEmpty=Il nome della città non può essere vuoto.
+aetherhaven.chartertown.nameDuplicate=Quel nome è già usato da un'altra città in questo mondo.
+aetherhaven.chartertown.nameSaved=Nome della città salvato: {name}

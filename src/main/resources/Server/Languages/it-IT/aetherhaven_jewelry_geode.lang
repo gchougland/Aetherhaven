@@ -1,0 +1,214 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: jewelry items, Gaia statue UI, charter page, treasury panel, geode/mirror/appraisal, affinities
+
+# === Items: jewelry (rings, necklaces, mirror, appraisal & crafting benches) ===
+items.Aetherhaven_Ring_Silver_Zephyr.name=Anello d'argento (Zefiro)
+items.Aetherhaven_Ring_Silver_Topaz.name=Anello d'argento (Topazio)
+items.Aetherhaven_Ring_Silver_Emerald.name=Anello d'argento (Smeraldo)
+items.Aetherhaven_Ring_Silver_Diamond.name=Anello d'argento (Diamante)
+items.Aetherhaven_Ring_Silver_Sapphire.name=Anello d'argento (Zaffiro)
+items.Aetherhaven_Ring_Silver_Ruby.name=Anello d'argento (Rubino)
+items.Aetherhaven_Ring_Silver_Voidstone.name=Anello d'argento (Pietra del Vuoto)
+items.Aetherhaven_Ring_Gold_Zephyr.name=Anello d'oro (Zefiro)
+items.Aetherhaven_Ring_Gold_Topaz.name=Anello d'oro (Topazio)
+items.Aetherhaven_Ring_Gold_Emerald.name=Anello d'oro (Smeraldo)
+items.Aetherhaven_Ring_Gold_Diamond.name=Anello d'oro (Diamante)
+items.Aetherhaven_Ring_Gold_Sapphire.name=Anello d'oro (Zaffiro)
+items.Aetherhaven_Ring_Gold_Ruby.name=Anello d'oro (Rubino)
+items.Aetherhaven_Ring_Gold_Voidstone.name=Anello d'oro (Pietra del Vuoto)
+items.Aetherhaven_Ring_Glow.name=Anello Luminoso
+items.Aetherhaven_Ring_Glow.description=Un morbido anello di luce. Indossalo in uno slot anello dal tuo specchio a mano e brillerà intorno a te.
+items.Aetherhaven_Ring_Large_Glow.name=Grande Anello Luminoso
+items.Aetherhaven_Ring_Large_Glow.description=Un luminoso anello di luce. Indossalo in uno slot anello dal tuo specchio a mano e proietterà un ampio bagliore intorno a te.
+aetherhaven.jewelry.artifact.wornLight=Emana luce quando indossato.
+items.Aetherhaven_Necklace_Silver_Zephyr.name=Collana d'argento (Zefiro)
+items.Aetherhaven_Necklace_Silver_Topaz.name=Collana d'argento (Topazio)
+items.Aetherhaven_Necklace_Silver_Emerald.name=Collana d'argento (Smeraldo)
+items.Aetherhaven_Necklace_Silver_Diamond.name=Collana d'argento (Diamante)
+items.Aetherhaven_Necklace_Silver_Sapphire.name=Collana d'argento (Zaffiro)
+items.Aetherhaven_Necklace_Silver_Ruby.name=Collana d'argento (Rubino)
+items.Aetherhaven_Necklace_Silver_Voidstone.name=Collana d'argento (Pietra del Vuoto)
+items.Aetherhaven_Necklace_Gold_Zephyr.name=Collana d'oro (Zefiro)
+items.Aetherhaven_Necklace_Gold_Topaz.name=Collana d'oro (Topazio)
+items.Aetherhaven_Necklace_Gold_Emerald.name=Collana d'oro (Smeraldo)
+items.Aetherhaven_Necklace_Gold_Diamond.name=Collana d'oro (Diamante)
+items.Aetherhaven_Necklace_Gold_Sapphire.name=Collana d'oro (Zaffiro)
+items.Aetherhaven_Necklace_Gold_Ruby.name=Collana d'oro (Rubino)
+items.Aetherhaven_Necklace_Gold_Voidstone.name=Collana d'oro (Pietra del Vuoto)
+items.Aetherhaven_Jewelry.genericDescription=Gioiello con affinità nascoste. Equipaggialo dallo specchio a mano; valutalo per scoprirne le vere qualità.
+items.Aetherhaven_Appraisal_Bench.name=Banco di Valutazione
+items.Aetherhaven_Appraisal_Bench.description=Identifica i gioielli che già possiedi. Uso gratuito una volta posizionato.
+items.Aetherhaven_Jewelry_Crafting_Bench.name=Banco da Gioielliere
+items.Aetherhaven_Jewelry_Crafting_Bench.description=Un piano di lavoro per gioiellieri Apprendisti. Posizionalo in un luogo di lavoro di gioielleria sbloccato tramite il Mercante.
+
+# === UI: Statue of Gaia (revival / resident list) ===
+
+
+# === UI: town charter (held item: name, dissolve, relocate) ===
+
+# === UI: town treasury (player-facing panel: deposit, tithe tab, copy) ===
+aetherhaven.ui.treasury.title=Tesoro della città
+aetherhaven.ui.treasury.deposit=Deposita tutte le monete d'oro
+aetherhaven.ui.treasury.withdraw=Preleva monete d'oro
+aetherhaven.ui.treasury.hint=Ogni mattina, gli abitanti che sono nelle vicinanze e di buon umore aggiungono un po' d'oro. Gli ospiti della locanda non vengono conteggiati.
+aetherhaven.ui.treasury.tabCoinsTooltip=Oro: saldo, deposito, prelievo
+aetherhaven.ui.treasury.tabTitheTooltip=Vedi chi paga e cosa aspettarti la mattina successiva
+aetherhaven.ui.treasury.tax.intro={live} abitanti sono caricati con bisogni in tempo reale; questa anteprima della decima ha {count} righe (gli abitanti fuori dai chunk usano gli ultimi bisogni salvati dal tuo registro, quando disponibili).
+aetherhaven.ui.treasury.tax.policyShort.linear=La regola della tua città: fino a {max} oro a persona quando cibo, riposo e svago sono alti; meno quando non lo sono.
+aetherhaven.ui.treasury.tax.policyShort.perCapita=La regola della tua città: ogni abitante paga tra {min} e {max} oro ogni mattina, in base ai bisogni medi (almeno {min} anche quando i bisogni sono vuoti).
+aetherhaven.ui.treasury.tax.policyShort.happiness=La regola della tua città: nessun oro quando il comfort medio è pari o inferiore al {minComfortPct}%; sopra di esso, la tassa sale lungo una curva fino a {peak} oro per abitante con bisogni al massimo (il semplice limite lineare senza questa politica è {base} oro).
+aetherhaven.ui.treasury.tax.hallMissing=Costruisci prima il municipio: solo allora si potrà raccogliere l'oro del mattino.
+aetherhaven.ui.treasury.tax.sheetSubLabel=Dagli abitanti qui sotto
+aetherhaven.ui.treasury.tax.sheetFounderLabel=Bonus statua del fondatore ({mult})
+aetherhaven.ui.treasury.tax.sheetFeastLabel=Bonus banchetto del Registro del Siniscalco ({mult})
+aetherhaven.ui.treasury.tax.sheetTotalLabel=Circa quanto riceverai la mattina successiva
+aetherhaven.ui.treasury.tax.residentsHeader=Abitanti in questo elenco
+aetherhaven.ui.treasury.tax.residentLine={name} ({job})
+aetherhaven.ui.treasury.tax.townsfolkFlatGold=Paga {amount} oro
+aetherhaven.ui.treasury.tax.footerMore=Qui ci stanno solo {shown} abitanti su {total}. Carica altre zone della città e riaprilo per vedere il resto.
+
+# === UI: open geodes (blacksmith) + result / error lines ===
+aetherhaven.ui.geodeopen.title=Apri geodi
+aetherhaven.ui.geodeopen.empty=Nessun geode nella barra rapida, nell'armatura o nel deposito.
+
+aetherhaven.geode.open.insufficientGold=Servono 5 monete d'oro per geode.
+aetherhaven.geode.open.reward=Geode: {amount} × {itemName}
+aetherhaven.geode.open.failed=Impossibile estrarre il bottino; le tue monete e il geode ti sono stati restituiti.
+aetherhaven.geode.open.noRoom=Spazio nell'inventario insufficiente; le tue monete e il geode ti sono stati restituiti.
+
+# === UI: hand mirror (jewelry loadout) ===
+aetherhaven.ui.handmirror.title=Gioielli
+aetherhaven.ui.handmirror.equipment=Indossati
+aetherhaven.ui.handmirror.ring1=Anello I
+aetherhaven.ui.handmirror.ring2=Anello II
+aetherhaven.ui.handmirror.necklace=Collana
+aetherhaven.ui.handmirror.inventory=Borsa
+aetherhaven.ui.handmirror.hotbar=Barra rapida
+aetherhaven.ui.handmirror.storage=Deposito
+aetherhaven.ui.handmirror.hint=I gioielli nella tua barra rapida e nel deposito principale sono elencati qui sotto. Usa i pulsanti delle righe per mandare un pezzo a uno slot anello o collana; gli oggetti indossati lasciano la tua borsa. Tocca l'icona di espulsione sotto uno slot per restituire un pezzo indossato. Se la tua borsa è piena, non puoi togliere i gioielli.
+aetherhaven.ui.handmirror.listRow={itemName} × {qty}
+aetherhaven.ui.handmirror.rowRing1=Anello I
+aetherhaven.ui.handmirror.rowRing2=Anello II
+aetherhaven.ui.handmirror.rowNeck=Indossa
+aetherhaven.ui.handmirror.inventoryFull=Non c'è abbastanza spazio nel tuo inventario per restituire quell'oggetto.
+aetherhaven.ui.handmirror.cannotEquipThere=Quel pezzo non va nello slot scelto.
+aetherhaven.ui.handmirror.equipFailed=Impossibile spostare gli oggetti. Non è cambiato nulla.
+aetherhaven.ui.handmirror.traitHidden=?
+aetherhaven.ui.handmirror.tooltipNotJewelry=Da questo specchio si possono equipaggiare solo gioielli.
+aetherhaven.ui.handmirror.tooltipUnattuned=Le affinità dei gioielli vengono stabilite la prima volta che sintonizzi questo pezzo (selezionalo qui o valutalo altrove).
+aetherhaven.ui.handmirror.tooltipHeader=Rarità: {rarity}
+aetherhaven.ui.handmirror.tooltipUnappraised=La valutazione rivela solo i nomi nei registri. L'incantesimo è già nel metallo.
+aetherhaven.ui.handmirror.traitsColumnHeading=Affinità indossate
+aetherhaven.ui.handmirror.traitsRarityLine=Rarità: {rarity}
+aetherhaven.ui.handmirror.traitsEmptySlot=(vuoto)
+aetherhaven.ui.handmirror.traitsUnattuned=Non ancora sintonizzato. Indossalo o valutalo per stabilire le affinità.
+aetherhaven.ui.handmirror.traitFrom=· {gem} (faccia {facet})
+aetherhaven.ui.handmirror.wornCount=Indossati {worn} / {slots}
+aetherhaven.ui.handmirror.slotEmpty=Vuoto
+aetherhaven.ui.handmirror.fitRingNone=Nessun anello nella tua borsa.
+aetherhaven.ui.handmirror.fitRingOne=1 anello nella tua borsa va qui.
+aetherhaven.ui.handmirror.fitRingMany={count} anelli nella tua borsa vanno qui.
+aetherhaven.ui.handmirror.fitNecklaceNone=Nessuna collana nella tua borsa.
+aetherhaven.ui.handmirror.fitNecklaceOne=1 collana nella tua borsa va qui.
+aetherhaven.ui.handmirror.fitNecklaceMany={count} collane nella tua borsa vanno qui.
+aetherhaven.ui.handmirror.bagRings=Anelli nella tua borsa
+aetherhaven.ui.handmirror.bagNecklaces=Collane nella tua borsa
+aetherhaven.ui.handmirror.bagCount=Pezzi: {count}
+aetherhaven.ui.handmirror.chooseRing=Scegli un anello da indossare come {slot}.
+aetherhaven.ui.handmirror.chooseNecklace=Scegli una collana da indossare.
+aetherhaven.ui.handmirror.swapRing=Scegli un anello da indossare come {slot} al posto di {worn}.
+aetherhaven.ui.handmirror.swapNecklace=Scegli una collana da indossare al posto di {worn}.
+aetherhaven.ui.handmirror.bagEmptyRings=Nessun anello nella tua borsa. Gli anelli che porti nella barra rapida o nella borsa compaiono qui.
+aetherhaven.ui.handmirror.bagEmptyNecklaces=Nessuna collana nella tua borsa. Le collane che porti nella barra rapida o nella borsa compaiono qui.
+aetherhaven.ui.handmirror.hiddenOne=1 affinità è nascosta finché questo pezzo non viene valutato. Funziona comunque.
+aetherhaven.ui.handmirror.hiddenMany={count} affinità sono nascoste finché questo pezzo non viene valutato. Funzionano comunque.
+aetherhaven.ui.handmirror.quantity=x{count}
+aetherhaven.ui.handmirror.takeOff=Togli
+aetherhaven.ui.handmirror.done=Fatto
+aetherhaven.ui.handmirror.noteStart=I gioielli indossati lasciano la tua borsa. Togliere un pezzo richiede uno slot libero nella tua borsa.
+aetherhaven.ui.handmirror.noteWorn=Hai indossato {name}.
+aetherhaven.ui.handmirror.noteSwapped=Hai indossato {name}. {old} è tornato nella tua borsa.
+aetherhaven.ui.handmirror.noteTookOff={name} è tornato nella tua borsa.
+aetherhaven.ui.handmirror.tipSlotWorn={slot}: {name}. Scegli questo slot per sostituirlo o toglierlo.
+aetherhaven.ui.handmirror.tipSlotEmpty={slot} è vuoto. Scegli questo slot, poi scegli un pezzo dalla tua borsa.
+aetherhaven.ui.handmirror.tipWear=Indossa {name} come {slot}.
+aetherhaven.ui.handmirror.tipSwap=Indossa {name} come {slot}. {worn} torna nella tua borsa.
+aetherhaven.jewelry.gem.ZEPHYR=Zefiro
+aetherhaven.jewelry.gem.TOPAZ=Topazio
+aetherhaven.jewelry.gem.EMERALD=Smeraldo
+aetherhaven.jewelry.gem.DIAMOND=Diamante
+aetherhaven.jewelry.gem.SAPPHIRE=Zaffiro
+aetherhaven.jewelry.gem.RUBY=Rubino
+aetherhaven.jewelry.gem.VOIDSTONE=Pietra del Vuoto
+
+# === UI: jewelry appraisal & workbench (forging) ===
+aetherhaven.ui.jewelryAppraisal.title=Valuta gioielli
+aetherhaven.ui.jewelryAppraisal.hintPaid=Costa {cost} monete d'oro per pezzo. Seleziona una riga, poi valuta per rivelare rarità e tratti.
+aetherhaven.ui.jewelryAppraisal.hintFree=Nessun costo in oro. Seleziona una riga, poi valuta per rivelare rarità e tratti.
+aetherhaven.ui.jewelryAppraisal.empty=Nessun gioiello indossato o nella barra rapida, nell'armatura o nel deposito.
+aetherhaven.ui.jewelryAppraisal.pick=Seleziona un pezzo qui sotto.
+aetherhaven.ui.jewelryAppraisal.select=Seleziona
+aetherhaven.ui.jewelryAppraisal.row={itemName} ({status})
+aetherhaven.ui.jewelryAppraisal.rowEquipped={itemName} ({status}, equipaggiato)
+aetherhaven.ui.jewelryAppraisal.statusAppraised=valutato
+aetherhaven.ui.jewelryAppraisal.statusUnidentified=non identificato
+aetherhaven.ui.jewelryAppraisal.selectedHeader=Selezionato: {itemName}
+aetherhaven.ui.jewelryAppraisal.unidentified=Questo pezzo non è ancora stato valutato. La valutazione rivela solo ciò che è già intessuto nel metallo; non cambia l'incantesimo.
+aetherhaven.ui.jewelryAppraisal.rarityLine=Rarità: {rarity}
+aetherhaven.ui.jewelryAppraisal.appraise=Valuta
+aetherhaven.ui.jewelryAppraisal.insufficientGold=Servono più monete d'oro per questa valutazione.
+aetherhaven.ui.jewelryAppraisal.payFailed=Il pagamento non è andato a buon fine; nulla è stato valutato.
+aetherhaven.ui.jewelryAppraisal.done=Valutato. Ora il registro può leggerlo.
+aetherhaven.ui.jewelryCrafting.title=Banco da gioielliere
+aetherhaven.ui.jewelryCrafting.hint=Lavora da sinistra a destra: scegli una forma e un metallo, scegli una gemma, poi regola quanta essenza vitale spendere. I materiali possono provenire dalle tue borse o da bauli vicini. Ritira il pezzo finito dall'output quando hai spazio nella borsa. Le collane usano più lingotti degli anelli.
+aetherhaven.ui.jewelryCrafting.colShape=Forma
+aetherhaven.ui.jewelryCrafting.colMetal=Metallo
+aetherhaven.ui.jewelryCrafting.colGem=Gemma
+aetherhaven.ui.jewelryCrafting.colEssence=Essenza da spendere
+aetherhaven.ui.jewelryCrafting.shapeRing=Anello: meno lingotti
+aetherhaven.ui.jewelryCrafting.shapeNeck=Collana: più lingotti
+aetherhaven.ui.jewelryCrafting.ingotCost=Costo della ricetta: {n}× {metal}
+aetherhaven.ui.jewelryCrafting.metalGold=lingotto d'oro
+aetherhaven.ui.jewelryCrafting.metalSilver=lingotto d'argento
+aetherhaven.ui.jewelryCrafting.yourBags=Materiali disponibili
+aetherhaven.ui.jewelryCrafting.invLine=Lingotti d'oro: {gold}  ·  Argento: {silver}  ·  Essenza vitale: {ess}  ·  Concentrata: {conc}
+aetherhaven.ui.jewelryCrafting.invGem=Questa gemma disponibile: {n}
+aetherhaven.ui.jewelryCrafting.gold=Oro
+aetherhaven.ui.jewelryCrafting.silver=Argento
+aetherhaven.ui.jewelryCrafting.goldActive=Oro (attivo)
+aetherhaven.ui.jewelryCrafting.silverActive=Argento (attivo)
+aetherhaven.ui.jewelryCrafting.rarityNone=Non ci sono ancora abbastanza “punti” di essenza. Aggiungi essenza normale e/o concentrata con + finché l'anteprima non mostra un livello.
+aetherhaven.ui.jewelryCrafting.rarityLine=L'essenza produce: {rarity}
+aetherhaven.ui.jewelryCrafting.traitsLine=Possibili tiri di statistiche per questa gemma: {stats}
+aetherhaven.ui.jewelryCrafting.craft=Forgia
+aetherhaven.ui.jewelryCrafting.take=Ritira gioiello
+aetherhaven.ui.jewelryCrafting.takeHint=Riponi il pezzo forgiato nelle tue borse (serve uno slot libero o spazio nella pila).
+aetherhaven.ui.jewelryCrafting.cannotResolve=Imposta quantità di essenza valide per raggiungere un livello, poi riprova.
+aetherhaven.ui.jewelryCrafting.missingMats=Ti mancano il lingotto, la gemma o l'essenza nelle vicinanze.
+aetherhaven.ui.jewelryCrafting.done=Il pezzo si raffredda nella tua mano, pronto da indossare.
+aetherhaven.ui.jewelryCrafting.craftedToSlot=Forgiatura completata. Spostalo nelle tue borse quando sei pronto.
+aetherhaven.ui.jewelryCrafting.taken=Gioiello riposto nelle tue borse.
+aetherhaven.ui.jewelryCrafting.noSpace=Fai spazio prima nelle tue borse, poi usa Ritira gioiello.
+aetherhaven.ui.jewelryCrafting.takeFirst=Usa Ritira gioiello sul pezzo finito, poi potrai forgiare di nuovo.
+aetherhaven.ui.jewelryCrafting.noGemsDropdown=Nessuna gemma tagliata nelle vicinanze (trova prima delle gemme grezze nel mondo)
+
+# === Jewelry: affinities, stats, rarity tiers (shared tooltips) ===
+aetherhaven.jewelry.traitLine={stat} {amount}
+aetherhaven.jewelry.equipHint = Premi [{key}] per indossare i gioielli
+aetherhaven.jewelry.stat.Health=Salute massima
+aetherhaven.jewelry.stat.Mana=Mana massimo
+aetherhaven.jewelry.stat.Stamina=Resistenza massima
+aetherhaven.jewelry.stat.Oxygen=Ossigeno massimo
+aetherhaven.jewelry.stat.Ammo=Munizioni massime
+aetherhaven.jewelry.stat.SignatureEnergy=Massimo Firma
+aetherhaven.jewelry.rarity.COMMON=Comune
+aetherhaven.jewelry.rarity.UNCOMMON=Non comune
+aetherhaven.jewelry.rarity.RARE=Raro
+aetherhaven.jewelry.rarity.MYTHIC=Mitico
+aetherhaven.jewelry.rarity.LEGENDARY=Leggendario
+aetherhaven.jewelry.command.gave=Consegnati {amount}x {piece} ({rarity}) a {player}.
+aetherhaven.jewelry.command.badPiece=Il pezzo deve essere un anello o una collana.
+aetherhaven.jewelry.command.badMetal=Il metallo deve essere oro o argento.
+aetherhaven.jewelry.command.badGem=Gemma sconosciuta: {gem}
+aetherhaven.jewelry.command.badRarity=Rarità sconosciuta: {rarity}
+aetherhaven.jewelry.command.playerNotFound=Giocatore non trovato: {name}

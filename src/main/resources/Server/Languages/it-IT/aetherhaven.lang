@@ -1,0 +1,9 @@
+# Client UI lang for CustomUI documents (file name has no underscore so %aetherhaven.*; references parse).
+pathTool.hudTitle=Strumento sentieri
+pathTool.keyLegend.primary=Azione primaria
+pathTool.keyLegend.secondary=Azione secondaria
+pathTool.keyLegend.use=Usa / interagisci
+pathTool.keyLegend.ability1=Cambia modalità
+pathTool.keyLegend.ability2=Cambia larghezza sentiero
+pathTool.keyLegend.ability3=Cambia stile sentiero
+pathTool.keyLegend.pick=Attiva/disattiva passaggio abitanti

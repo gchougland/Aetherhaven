@@ -1,0 +1,9 @@
+aetherhaven.dialogue.aetherhaven_guild_adventurer.main_hub.hire=Ti piacerebbe vivere nella nostra città?
+aetherhaven.dialogue.aetherhaven_guild_adventurer.main_hub.leave=Arrivederci
+aetherhaven.dialogue.aetherhaven_guild_adventurer.hire_confirm.body=Mi piacerebbe vivere qui. Portami {items} e mi unirò alla tua città. Poi potrai scegliere il mio lavoro nel diario o il servizio di guardia dal mio profilo.
+aetherhaven.dialogue.aetherhaven_guild_adventurer.hire_confirm.yes=Dai {items} e dagli il benvenuto in città
+aetherhaven.dialogue.aetherhaven_guild_adventurer.hire_confirm.no=Non ora
+aetherhaven.dialogue.aetherhaven_guild_adventurer.hire_done.body=Il tuo nuovo residente è pronto a sistemarsi. Procura una casa e scegli come aiuterà la città.
+aetherhaven.dialogue.aetherhaven_guild_adventurer.hire_done.leave=Arrivederci
+aetherhaven.dialogue.aetherhaven_guild_adventurer.hire_roster=Guardie assunte: {current}/{max}.
+aetherhaven.dialogue.aetherhaven_guild_adventurer.hire_limitReached=Aumenta il grado della città per assumerne altre.

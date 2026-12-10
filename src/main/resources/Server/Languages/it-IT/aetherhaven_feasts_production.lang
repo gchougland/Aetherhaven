@@ -1,0 +1,77 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: feasts UI, production storage unlocks, feast names
+
+# === UI: town feasts (banquet table) + aetherhaven.feast.* names for the UI list ===
+aetherhaven.ui.feast.title=Banchetti della città
+aetherhaven.ui.feast.noTown=Devi appartenere a una città.
+aetherhaven.ui.feast.noPermission=Non puoi organizzare banchetti per questa città.
+aetherhaven.ui.feast.outsideTerritory=Il tavolo deve trovarsi dentro il territorio della tua città.
+aetherhaven.ui.feast.activeTitle=Banchetto cittadino in corso
+aetherhaven.ui.feast.noneActive=Nessun banchetto a tempo è attivo. Scegli un banchetto a sinistra per leggerne costi ed effetti.
+aetherhaven.ui.feast.daysLeft=Giorni rimanenti (albe): {days}
+aetherhaven.ui.feast.selectHint=Seleziona un banchetto
+aetherhaven.ui.feast.ingredientsLabel=Ingredienti
+aetherhaven.ui.feast.confirm=Organizza il banchetto
+aetherhaven.ui.feast.locked=Non hai ancora imparato questo banchetto. Passa del tempo con gli abitanti finché qualcuno non te lo insegna.
+aetherhaven.ui.feast.tooltipLocked=Bloccato finché un vicino non ti insegna questo banchetto. Aiuta la città e continua a parlare con chi cucina per la sala.
+aetherhaven.ui.feast.cooldownBerrycircle=La Concordia Cerchiobacche è in attesa ({days} giorni-alba rimasti).
+aetherhaven.ui.feast.began=Il banchetto ha inizio. Gli abitanti si radunano al tavolo.
+aetherhaven.ui.feast.err.pluginNotLoaded=Aetherhaven non è caricato su questo server.
+aetherhaven.ui.feast.err.unknownFeast=Quel banchetto non è disponibile.
+aetherhaven.ui.feast.err.invalidPlayer=Impossibile verificare il tuo personaggio.
+aetherhaven.ui.feast.err.feastNotUnlocked=Non hai ancora imparato questo banchetto. Costruisci fiducia in città e ascolta quando qualcuno si offre di insegnartelo.
+aetherhaven.ui.feast.err.timedFeastActive=Un altro banchetto a tempo è già in corso per questa città.
+aetherhaven.ui.feast.err.waitForTimedFeastEnd=Aspetta che finisca l'attuale banchetto a tempo prima di servire la Concordia Cerchiobacche.
+aetherhaven.ui.feast.err.berrycircleCooldown=La Concordia Cerchiobacche è ancora in attesa.
+aetherhaven.ui.feast.err.notEnoughIngredients=Non hai abbastanza degli ingredienti richiesti.
+
+aetherhaven.ui.production.title=Scorte dei luoghi di lavoro
+aetherhaven.interaction.productionStorage=Premi [{key}] per aprire le scorte dei luoghi di lavoro
+aetherhaven.ui.production.prev=Prec.
+aetherhaven.ui.production.next=Succ.
+aetherhaven.ui.production.prevTooltip=Produzione precedente in questo slot
+aetherhaven.ui.production.nextTooltip=Produzione successiva in questo slot
+aetherhaven.ui.production.take1=Prendi 1
+aetherhaven.ui.production.take10=Prendi 10
+aetherhaven.ui.production.take100=Prendi 100
+aetherhaven.ui.production.genInterval={time} per produrne uno
+aetherhaven.ui.production.err.plugin=Aetherhaven non è caricato su questo server.
+aetherhaven.ui.production.err.permission=Non puoi aprire questo deposito per questa città.
+aetherhaven.ui.production.err.plot=Questo blocco non si trova in un lotto di lavoro completato (fattoria, fienile, segheria o capanna dei minatori) della tua città.
+aetherhaven.ui.production.err.catalog=Nessun catalogo di produzione è configurato per questo edificio.
+aetherhaven.ui.production.err.inventoryFull=Il tuo inventario è troppo pieno per prenderne così tanto.
+aetherhaven.ui.production.err.inventoryPartial=Il tuo inventario si è riempito prima che tutto potesse essere spostato. Il resto è rimasto nel deposito di questo luogo di lavoro.
+aetherhaven.ui.production.err.needEmptyBucket=Ti serve un secchio di legno vuoto per ogni latte che prendi (ne servono {need}, nel tuo inventario ne hai {have}).
+aetherhaven.ui.production.unlockButton=Sblocchi
+aetherhaven.ui.production.unlockTooltip=Visualizza e acquista le produzioni bloccate dei luoghi di lavoro per questo edificio.
+aetherhaven.ui.production.pickTooltip=Scegli cosa produce questa linea
+aetherhaven.ui.production.collectAllButton=Ritira tutto
+aetherhaven.ui.production.collectAllTooltip=Prendi tutto ciò che è conservato in ogni linea
+
+aetherhaven.ui.materialPicker.title=Scegli la produzione
+aetherhaven.ui.materialPicker.intro=Scegli una delle tue produzioni sbloccate per questa linea.
+aetherhaven.ui.materialPicker.back=Indietro
+aetherhaven.ui.materialPicker.backTooltip=Torna alle scorte dei luoghi di lavoro
+
+aetherhaven.ui.productionUnlocks.title=Sblocchi dei luoghi di lavoro
+aetherhaven.ui.productionUnlocks.intro=Seleziona una produzione qui sotto per vederne nome e requisiti nel pannello. Passa sopra un'icona per vedere quantità possedute e richieste. Quando raggiungi i totali di oggetti e oro, clicca su una produzione bloccata per sbloccarla.
+aetherhaven.ui.productionUnlocks.navProduction=Produzione
+aetherhaven.ui.productionUnlocks.navProductionTooltip=Torna al deposito del luogo di lavoro
+aetherhaven.ui.productionUnlocks.detailHint=Clicca su un'icona qui sopra per vederne nome e requisiti di sblocco.
+aetherhaven.ui.productionUnlocks.err.inventory=Impossibile leggere il tuo inventario.
+aetherhaven.ui.productionUnlocks.err.empty=Nessun elenco di sblocchi è configurato per questo luogo di lavoro.
+aetherhaven.ui.productionUnlocks.tooltip.unlockedSub=Già sbloccato per questo luogo di lavoro.
+aetherhaven.ui.productionUnlocks.tooltip.itemHeldNeed=Oggetto: {held} / {need}
+aetherhaven.ui.productionUnlocks.tooltip.goldHeldNeed=Monete d'oro: {held} / {need}
+aetherhaven.ui.productionUnlocks.notify.needResource=Ti servono almeno {need} di quell'oggetto nel tuo inventario (borse combinate).
+aetherhaven.ui.productionUnlocks.notify.needGold=Ti serve abbastanza oro tra la tesoreria cittadina e il tuo inventario ({need} in totale).
+aetherhaven.ui.productionUnlocks.notify.takeResourceFailed=Impossibile rimuovere gli oggetti richiesti dal tuo inventario.
+aetherhaven.ui.productionUnlocks.notify.payGoldFailed=Impossibile pagare il costo in oro; i tuoi oggetti sono stati restituiti.
+aetherhaven.ui.productionUnlocks.notify.unlocked={item} sbloccato per questo luogo di lavoro.
+
+aetherhaven.feast.stewards.name=La Cena del Registro del Maggiordomo
+aetherhaven.feast.stewards.description=Prepara pane, formaggio e una vera torta di zucca così la decima del mattino sarà più generosa per una settimana.
+aetherhaven.feast.hearthglass.name=Veglia del Vetro del Focolare
+aetherhaven.feast.hearthglass.description=Pesce alla griglia, tagli cotti e verdure disposti come pasto di una lenta veglia. I bisogni degli abitanti si attenuano più dolcemente per una settimana.
+aetherhaven.feast.berrycircle.name=Concordia Cerchiobacche
+aetherhaven.feast.berrycircle.description=Un cerchio di piatti leggeri: insalata di bacche, spiedini di frutta e popcorn per i brindisi. I vicini ti ricorderanno con un po' più di benevolenza. Aspetta una settimana di albe prima di poterla servire di nuovo.

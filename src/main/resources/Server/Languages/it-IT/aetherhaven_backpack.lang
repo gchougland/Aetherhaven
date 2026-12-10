@@ -1,0 +1,14 @@
+name = Zaino
+description = Trasporta scorte extra. Chiedi al Conciatore dei miglioramenti.
+dialogue = Vorrei creare o migliorare uno zaino.
+guard.collect = Raccogli le tue prede dopo i combattimenti di pattuglia e porta il bottino in deposito.
+guard.stop = Smetti di raccogliere il bottino durante la pattuglia.
+
+simple.name = Zaino semplice
+iron.name = Zaino di ferro
+cobalt.name = Zaino di cobalto
+thorium.name = Zaino di torio
+adamantite.name = Zaino di adamantite
+aetherhaven.backpack.storeMatching = Deposita oggetti uguali
+aetherhaven.backpack.storedMatching = Depositati {count} oggetti uguali in questo zaino.
+aetherhaven.backpack.matchingNone = Nulla di ciò che trasporti corrisponde al contenuto di questo zaino, oppure non c'è spazio. La barra rapida non viene toccata.

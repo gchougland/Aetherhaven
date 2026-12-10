@@ -1,0 +1,71 @@
+aetherhaven.dialogue.aetherhaven_bard.main_hub.speaker=Elias Thornwood
+aetherhaven.dialogue.aetherhaven_bard.main_hub.fallback=Le corde sono calde. Cosa ti serve?
+aetherhaven.dialogue.aetherhaven_bard.main_hub.greeting.0=Buongiorno. Oggi la sala della gilda ha una bella acustica.
+aetherhaven.dialogue.aetherhaven_bard.main_hub.greeting.1=Ciao, amico. Stavo giusto accordando il liuto.
+aetherhaven.dialogue.aetherhaven_bard.main_hub.greeting.2=Benvenuto. La musica fa sentire viva una città.
+
+aetherhaven.dialogue.aetherhaven_bard.main_hub.c_play=Chiedigli di suonare una canzone
+aetherhaven.dialogue.aetherhaven_bard.main_hub.c_shuffle=Chiedigli di suonare in ordine casuale
+aetherhaven.dialogue.aetherhaven_bard.main_hub.c_loop=Chiedigli di ripetere una canzone
+aetherhaven.dialogue.aetherhaven_bard.main_hub.c_loop_current=Continua con questa canzone
+aetherhaven.dialogue.aetherhaven_bard.main_hub.c_stop=Chiedigli di smettere di suonare
+aetherhaven.dialogue.aetherhaven_bard.main_hub.c_house=Chiedi di una casa per Elias
+aetherhaven.dialogue.aetherhaven_bard.main_hub.c_house_finish=Conferma che Elias ha una casa
+aetherhaven.dialogue.aetherhaven_bard.main_hub.c_house_remind=Chiedi di nuovo della casa
+aetherhaven.dialogue.aetherhaven_bard.main_hub.c_goodbye=Saluta
+
+aetherhaven.dialogue.aetherhaven_bard.music_pick.speaker=Elias Thornwood
+aetherhaven.dialogue.aetherhaven_bard.music_pick.body=Quale melodia vorresti?
+aetherhaven.dialogue.aetherhaven_bard.music_pick.c_back=Torna indietro
+aetherhaven.dialogue.aetherhaven_bard.music_loop_pick.body=Quale melodia devo continuare a suonare?
+
+aetherhaven.dialogue.aetherhaven_bard.shuffle_started.speaker=Elias Thornwood
+aetherhaven.dialogue.aetherhaven_bard.shuffle_started.body=Mescolerò le melodie finché non mi chiederai di smettere.
+aetherhaven.dialogue.aetherhaven_bard.shuffle_started.c_ok=Mi sembra ottimo
+
+aetherhaven.dialogue.aetherhaven_bard.loop_started.speaker=Elias Thornwood
+aetherhaven.dialogue.aetherhaven_bard.loop_started.body=Continuerò con questa finché non mi chiederai di smettere.
+aetherhaven.dialogue.aetherhaven_bard.loop_started.c_ok=Mi sembra ottimo
+
+aetherhaven.dialogue.aetherhaven_bard.music_stopped.speaker=Elias Thornwood
+aetherhaven.dialogue.aetherhaven_bard.music_stopped.body=Di nuovo silenzio. Fammi sapere se vuoi un'altra canzone.
+aetherhaven.dialogue.aetherhaven_bard.music_stopped.c_ok=Torna alla conversazione
+
+aetherhaven.dialogue.aetherhaven_bard.elias_house_offer.speaker=Elias Thornwood
+aetherhaven.dialogue.aetherhaven_bard.elias_house_offer.body=Suono qui quasi tutti i giorni, ma quando cala il sole vorrei una piccola casa tutta mia.
+aetherhaven.dialogue.aetherhaven_bard.elias_house_offer.c_yes=Aiutalo a trovare casa
+aetherhaven.dialogue.aetherhaven_bard.elias_house_offer.c_later=Non ora
+
+aetherhaven.dialogue.aetherhaven_bard.elias_house_accepted.speaker=Elias Thornwood
+aetherhaven.dialogue.aetherhaven_bard.elias_house_accepted.body=Grazie. Un tetto che sia mio significherebbe moltissimo.
+aetherhaven.dialogue.aetherhaven_bard.elias_house_accepted.c_ok=Arrivederci
+
+aetherhaven.dialogue.aetherhaven_bard.elias_house_remind.speaker=Elias Thornwood
+aetherhaven.dialogue.aetherhaven_bard.elias_house_remind.body=Costruisci il lotto della casa e assegnamela dal blocco di gestione quando sarà pronta.
+aetherhaven.dialogue.aetherhaven_bard.elias_house_remind.c_ok=Continuerò a lavorarci
+
+aetherhaven.dialogue.aetherhaven_bard.elias_house_finish.speaker=Elias Thornwood
+aetherhaven.dialogue.aetherhaven_bard.elias_house_finish.body=Un angolino della città tutto mio. Terrò viva la sala della gilda per te.
+aetherhaven.dialogue.aetherhaven_bard.elias_house_finish.c_ok=Meraviglioso
+
+aetherhaven.dialogue.aetherhaven_bard.birthday.greeting=Un compleanno in musica. Speravo che passassi.
+aetherhaven.dialogue.aetherhaven_bard.gift.love.birthday=È il mio compleanno e questo regalo è meraviglioso. Mi hai reso felice per tutto il giorno.
+aetherhaven.dialogue.aetherhaven_bard.gift.like.birthday=Un regalo di compleanno così. Hai buon gusto.
+aetherhaven.dialogue.aetherhaven_bard.gift.neutral.birthday=Grazie. Anche un regalo semplice per il mio compleanno significa molto.
+aetherhaven.dialogue.aetherhaven_bard.gift.dislike.birthday=È il mio compleanno e mi hai portato questo. Beh. Apprezzo comunque il pensiero.
+
+aetherhaven.dialogue.aetherhaven_bard.move_in.invite = Vorresti restare in città?
+
+aetherhaven.dialogue.aetherhaven_bard.move_in.welcome = Benvenuto sul tuo nuovo palco, Elias.
+
+aetherhaven.dialogue.aetherhaven_bard.move_in.offer = Una sala della gilda piena di storie e un posto accanto al fuoco? Potrei mettere radici qui. Mi vorresti come bardo residente?
+
+aetherhaven.dialogue.aetherhaven_bard.move_in.accept = Il palco è tuo.
+
+aetherhaven.dialogue.aetherhaven_bard.move_in.later = Lasciami pensare.
+
+aetherhaven.dialogue.aetherhaven_bard.move_in.accepted = Allora i miei giorni da girovago possono aspettare. Io porto la musica, se tu porti il pubblico.
+
+aetherhaven.dialogue.aetherhaven_bard.move_in.finish = Una nuova casa merita una nuova canzone. Credo di sapere da dove cominciare.
+
+aetherhaven.dialogue.aetherhaven_bard.move_in.bye = Non vedo l'ora di ascoltarla.

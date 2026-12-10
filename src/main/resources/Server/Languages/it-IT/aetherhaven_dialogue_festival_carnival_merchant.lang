@@ -1,0 +1,10 @@
+# Carnival festival merchant dialogue
+
+aetherhaven.dialogue.festival_carnival_merchant.speaker=Mercante del carnevale
+aetherhaven.dialogue.festival_carnival_merchant.main_hub.body=Benvenuto al carnevale! Accetto biglietti del festival estivo in cambio di premi. Fai anche un giro tra i giochi.
+aetherhaven.dialogue.festival_carnival_merchant.main_hub.c_shop=Mostrami la tua merce.
+aetherhaven.dialogue.festival_carnival_merchant.main_hub.c_about=Che cosa vendi?
+aetherhaven.dialogue.festival_carnival_merchant.main_hub.c_goodbye=Forse più tardi.
+
+aetherhaven.dialogue.festival_carnival_merchant.about.body=In cambio di biglietti del festival estivo offro popcorn, un morbido peluche kweebec e modelli per il guardaroba come il naso da clown, la parrucca afro rossa e il cappello da giullare. Vinci biglietti ai giochi, poi vieni a spenderli qui.
+aetherhaven.dialogue.festival_carnival_merchant.about.c_back=Sembra divertente.

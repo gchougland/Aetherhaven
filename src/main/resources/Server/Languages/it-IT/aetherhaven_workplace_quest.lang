@@ -1,0 +1,59 @@
+# The first workplace: a quest a town is given by itself once a villager who can supervise workplaces
+# lives there and their building is finished. Elder Lyren closes it.
+#
+# The four workplace steps name things in the player's own town, so each has several wordings. The game
+# picks the one that fits the town today and fills in the names. The part after the last dot says when:
+#   done            the short line shown once the step is finished
+#   ready / waiting a villager can unlock a type now / nobody can yet
+#   place...        the bench is known, with or without a place its recipe is made
+#   noSite          the town has no workplace (none yet, or it was removed)
+# Never name a key here. Use the names the game shows for actions and buttons.
+
+aetherhaven.workplaceQuest.title = Un Posto Dove Lavorare
+aetherhaven.workplaceQuest.description = Lyren vuole che i tuoi abitanti svolgano lavori qualificati. Allestisci un luogo di lavoro dall'inizio alla fine: sblocca un tipo di lavoro, delimita il suo terreno, scegli cos'è e dagli il suo banco. Va bene qualsiasi tipo di lavoro.
+
+# Said in chat when the town is given the quest. Lyren speaking, in a sentence or two.
+aetherhaven.workplaceQuest.started = Anziano Lyren: uno dei nostri abitanti ora ha un vero posto di lavoro. I tuoi abitanti dovrebbero averne uno uguale. Ho messo i passaggi nel tuo diario. Vieni da me se vuoi che te li spieghi.
+
+# Journal lines. {villager} a villager's name, {role} their trade, {building} their building,
+# {gold} the price, {types} workplace types by name.
+aetherhaven.workplaceQuest.objective.unlock.ready = Sblocca un tipo di luogo di lavoro. Parla con {villager}, {role}, presso {building} e chiedi di potenziare l'edificio e i luoghi di lavoro. Nella scheda Luoghi di lavoro, sblocca uno di questi per {gold} monete d'oro: {types}.
+aetherhaven.workplaceQuest.objective.unlock.readyMore = Sblocca un tipo di luogo di lavoro. Parla con {villager}, {role}, presso {building} e chiedi di potenziare l'edificio e i luoghi di lavoro. Nella scheda Luoghi di lavoro, sblocca uno di questi per {gold} monete d'oro: {types}. Altri abitanti in città possono sbloccare altri tipi.
+aetherhaven.workplaceQuest.objective.unlock.readyUnnamed = Sblocca un tipo di luogo di lavoro. Parla con {role} presso {building} e chiedi di potenziare l'edificio e i luoghi di lavoro. Nella scheda Luoghi di lavoro, sblocca uno di questi per {gold} monete d'oro: {types}.
+aetherhaven.workplaceQuest.objective.unlock.readyUnnamedMore = Sblocca un tipo di luogo di lavoro. Parla con {role} presso {building} e chiedi di potenziare l'edificio e i luoghi di lavoro. Nella scheda Luoghi di lavoro, sblocca uno di questi per {gold} monete d'oro: {types}. Altri abitanti in città possono sbloccare altri tipi.
+aetherhaven.workplaceQuest.objective.unlock.waiting = Sblocca un tipo di luogo di lavoro. Nessun abitante in città può ancora sbloccarne uno. Finisci l'edificio di un abitante e fallo trasferire, poi chiedigli di potenziare l'edificio e i luoghi di lavoro.
+aetherhaven.workplaceQuest.objective.unlock.done = Sblocca un tipo di luogo di lavoro.
+
+aetherhaven.workplaceQuest.objective.mark.mark = Delimita un luogo di lavoro. Tieni in mano un Bastone Edile (creato alla Scrivania di Pianificazione della Città), apri il suo menu delle modalità e scegli Crea luogo di lavoro, poi segna due angoli opposti sul terreno all'interno della tua città.
+aetherhaven.workplaceQuest.objective.mark.done = Delimita un luogo di lavoro con un Bastone Edile.
+
+aetherhaven.workplaceQuest.objective.choose.ready = Scegli il tipo del luogo di lavoro. Delimitare un'area apre la pagina del luogo di lavoro. Scegli una scheda di un tipo che hai sbloccato ({types}), dai un nome al luogo di lavoro e premi Salva.
+aetherhaven.workplaceQuest.objective.choose.locked = Scegli il tipo del luogo di lavoro. Delimitare un'area apre la pagina del luogo di lavoro. Sblocca prima un tipo, poi scegli la sua scheda, dai un nome al luogo di lavoro e premi Salva.
+aetherhaven.workplaceQuest.objective.choose.done = Scegli il tipo del luogo di lavoro e salvalo.
+
+# {bench} the item to place, {site} the workplace's own name, {type} its type,
+# {craftedAt} the bench the item is made at, {tier} the tier that bench must be.
+aetherhaven.workplaceQuest.objective.bench.place = Posiziona {bench} all'interno del tuo luogo di lavoro {site}. Il suo tipo, {type}, ne ha bisogno. Si crea presso {craftedAt}.
+aetherhaven.workplaceQuest.objective.bench.placeTier = Posiziona {bench} all'interno del tuo luogo di lavoro {site}. Il suo tipo, {type}, ne ha bisogno. Si crea presso {craftedAt}, che deve essere di livello {tier} o superiore.
+aetherhaven.workplaceQuest.objective.bench.placePocket = Posiziona {bench} all'interno del tuo luogo di lavoro {site}. Il suo tipo, {type}, ne ha bisogno. Si crea con la Creazione Tascabile nel tuo inventario.
+aetherhaven.workplaceQuest.objective.bench.placeNoRecipe = Posiziona {bench} all'interno del tuo luogo di lavoro {site}. Il suo tipo, {type}, ne ha bisogno.
+aetherhaven.workplaceQuest.objective.bench.placeUnknown = Posiziona il banco di cui {type} ha bisogno all'interno del tuo luogo di lavoro {site}. La pagina del luogo di lavoro nomina il banco quando selezioni il luogo di lavoro.
+aetherhaven.workplaceQuest.objective.bench.noSite = Posiziona il banco di cui ha bisogno il suo tipo all'interno del tuo luogo di lavoro. Al momento la tua città non ha nessun luogo di lavoro, quindi delimitane uno e scegli prima il suo tipo. Questo passaggio indicherà poi il banco.
+aetherhaven.workplaceQuest.objective.bench.done = Posiziona il banco del luogo di lavoro al suo interno.
+
+aetherhaven.workplaceQuest.objective.talk = Di' all'Anziano Lyren che il tuo luogo di lavoro è pronto. Ti spiegherà come mettere al lavoro gli abitanti.
+
+# The same steps for the quest tracker on screen, which has room for one short sentence.
+aetherhaven.workplaceQuest.hud.unlock.ready = Parla con {villager} presso {building} e sblocca un tipo di luogo di lavoro.
+aetherhaven.workplaceQuest.hud.unlock.readyUnnamed = Parla con {role} presso {building} e sblocca un tipo di luogo di lavoro.
+aetherhaven.workplaceQuest.hud.unlock.waiting = Finisci l'edificio di un abitante così si potrà sbloccare un tipo di luogo di lavoro.
+aetherhaven.workplaceQuest.hud.unlock.done = Sblocca un tipo di luogo di lavoro.
+aetherhaven.workplaceQuest.hud.mark.mark = Apri il menu delle modalità del Bastone Edile, scegli Crea luogo di lavoro e segna due angoli.
+aetherhaven.workplaceQuest.hud.mark.done = Delimita un luogo di lavoro.
+aetherhaven.workplaceQuest.hud.choose.choose = Scegli una scheda di tipo nella pagina del luogo di lavoro e premi Salva.
+aetherhaven.workplaceQuest.hud.choose.done = Scegli il tipo del luogo di lavoro.
+aetherhaven.workplaceQuest.hud.bench.place = Posiziona {bench} all'interno del tuo luogo di lavoro {site}.
+aetherhaven.workplaceQuest.hud.bench.placeUnknown = Posiziona il banco di cui ha bisogno {type} all'interno del tuo luogo di lavoro {site}.
+aetherhaven.workplaceQuest.hud.bench.noSite = Delimita un luogo di lavoro e scegli il suo tipo, poi posiziona il suo banco al suo interno.
+aetherhaven.workplaceQuest.hud.bench.done = Posiziona il banco del luogo di lavoro.
+aetherhaven.workplaceQuest.hud.talk = Di' all'Anziano Lyren che il tuo luogo di lavoro è pronto.

@@ -1,0 +1,33 @@
+# Town building style picker (after founding / /aetherhaven town style)
+
+aetherhaven.townStyle.title=Aspetto della Città
+aetherhaven.townStyle.hint=Scegli un aspetto per le missioni di costruzione. Gli aspetti del mercato richiedono prima un download. Gli edifici mancanti usano comunque l'aspetto base.
+aetherhaven.townStyle.button.close=Chiudi
+aetherhaven.townStyle.button.choose=Scegli
+aetherhaven.townStyle.button.download=Scarica
+aetherhaven.townStyle.byAuthor=di {name}
+aetherhaven.townStyle.needDownload=Scarica prima questo aspetto.
+aetherhaven.townStyle.townMissing=Impossibile trovare quella città.
+aetherhaven.townStyle.chosen=Aspetto della città impostato su {name}.
+aetherhaven.townStyle.downloadNothing=Niente di nuovo da scaricare per questo aspetto.
+aetherhaven.townStyle.downloadProgress=Download dell'aspetto {done} di {total}...
+aetherhaven.townStyle.downloadDone=Scaricati {count} edifici per questo aspetto.
+aetherhaven.townStyle.downloadPartial=Scaricati {ok}, ma {failed} non sono riusciti.
+
+aetherhaven.townStyle.style.core.name=Base
+aetherhaven.townStyle.style.core.desc=Il classico aspetto cittadino di Aetherhaven.
+
+aetherhaven.townStyle.style.stormwind.name=Stormwind
+aetherhaven.townStyle.style.stormwind.desc=Basato su Stormwind di World of Warcraft.
+
+aetherhaven.townStyle.style.jimmysVillage.name=Villaggio di Jimmy
+aetherhaven.townStyle.style.jimmysVillage.desc=Uno stile per un villaggio all'antica con torri e tetti di paglia.
+
+aetherhaven.townStyle.style.fairyTale.name=Fiaba
+aetherhaven.townStyle.style.fairyTale.desc=Una città da libro di fiabe stravagante, di ppm.
+
+aetherhaven.townStyle.style.coastalRuins.name=Rovine Costiere
+aetherhaven.townStyle.style.coastalRuins.desc=Un tempo un grande complesso di templi, i resti di una cultura dimenticata da tempo aiutano i bizzarri abitanti a ripararsi dalle violente tempeste del mare.
+
+aetherhaven.townStyle.style.slateFjord.name=Fiordo di Ardesia
+aetherhaven.townStyle.style.slateFjord.desc=Costruzioni fresche in pietra in stile fiordo, di Quinny.

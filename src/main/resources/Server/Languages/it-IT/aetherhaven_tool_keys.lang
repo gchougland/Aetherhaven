@@ -1,0 +1,68 @@
+# Names of tool actions.
+# The game shows each name beside the player's own key for it at the bottom right of the screen
+# (HudInputBindingEntry in the tool's item JSON), and tool overlays use the same names as row labels.
+# Never write a key name here. A player may have bound any key to any of these actions.
+
+aetherhaven.toolKeys.whereKeys = I tuoi tasti per queste azioni sono mostrati in basso a destra sullo schermo.
+aetherhaven.toolKeys.crouchModifier = Accovacciati +
+
+aetherhaven.toolKeys.generic.primary = Azione primaria
+aetherhaven.toolKeys.generic.secondary = Azione secondaria
+aetherhaven.toolKeys.generic.use = Usa
+aetherhaven.toolKeys.generic.ability1 = Abilità 1
+aetherhaven.toolKeys.generic.ability4 = Abilità 4
+aetherhaven.toolKeys.generic.pick = Preleva blocco
+aetherhaven.toolKeys.generic.move = Muovi
+aetherhaven.toolKeys.generic.jump = Salta
+aetherhaven.toolKeys.generic.flyDown = Scendi in volo
+aetherhaven.toolKeys.generic.sprint = Corri
+aetherhaven.toolKeys.generic.crouch = Accovacciati
+aetherhaven.toolKeys.generic.cancel = Annulla
+
+aetherhaven.toolKeys.pathTool.primary = Seleziona
+aetherhaven.toolKeys.pathTool.secondary = Aggiungi o rimuovi
+aetherhaven.toolKeys.pathTool.use = Azione della modalità
+aetherhaven.toolKeys.pathTool.ability1 = Modalità successiva
+aetherhaven.toolKeys.pathTool.ability4 = Larghezza o salva
+aetherhaven.toolKeys.pathTool.pick = Menu delle modalità
+
+aetherhaven.toolKeys.plotCreator.primary = Segna
+aetherhaven.toolKeys.plotCreator.secondary = Regola o rimuovi
+aetherhaven.toolKeys.plotCreator.use = Apri o conferma
+aetherhaven.toolKeys.plotCreator.ability1 = Indietro
+aetherhaven.toolKeys.plotCreator.ability4 = Continua
+aetherhaven.toolKeys.plotCreator.pick = Menu dei passaggi
+
+aetherhaven.toolKeys.patrolWand.primary = Seleziona percorso
+aetherhaven.toolKeys.patrolWand.secondary = Aggiungi o rimuovi punto
+aetherhaven.toolKeys.patrolWand.use = Azione della modalità
+aetherhaven.toolKeys.patrolWand.ability1 = Modalità successiva
+aetherhaven.toolKeys.patrolWand.ability4 = Reimposta
+
+aetherhaven.toolKeys.buildingStaff.primary = Seleziona o trova lavoro
+aetherhaven.toolKeys.buildingStaff.secondary = Costruisci o annulla
+aetherhaven.toolKeys.buildingStaff.use = Menu del bastone
+aetherhaven.toolKeys.buildingStaff.ability1 = Modalità successiva
+aetherhaven.toolKeys.buildingStaff.pick = Menu delle modalità
+
+aetherhaven.toolKeys.poiTool.primary = Seleziona
+aetherhaven.toolKeys.poiTool.secondary = Posiziona o rimuovi
+aetherhaven.toolKeys.poiTool.ability1 = Modalità successiva
+
+aetherhaven.toolKeys.rtsFlag.primary = Seleziona o conta le guardie
+aetherhaven.toolKeys.rtsFlag.secondary = Invia le guardie
+aetherhaven.toolKeys.rtsFlag.ability1 = Modalità ordine
+aetherhaven.toolKeys.rtsFlag.ability4 = Ferma le guardie
+
+aetherhaven.toolKeys.rtsSword.primary = Seleziona le guardie
+aetherhaven.toolKeys.rtsSword.secondary = Focalizza bersaglio
+
+aetherhaven.toolKeys.rtsStance.primary = Seleziona le guardie
+aetherhaven.toolKeys.rtsStance.ability1 = Postura successiva
+
+aetherhaven.toolKeys.rtsFree.primary = Seleziona le guardie
+aetherhaven.toolKeys.rtsFree.secondary = Congeda le guardie
+
+aetherhaven.toolKeys.rtsSelect.primary = Seleziona gruppo
+
+aetherhaven.toolKeys.rtsExit.primary = Esci dalla modalità comando

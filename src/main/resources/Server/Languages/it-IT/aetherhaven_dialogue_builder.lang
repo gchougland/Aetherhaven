@@ -1,0 +1,75 @@
+# Builder dialogue (Rowan Ridgecraft)
+
+aetherhaven.dialogue.aetherhaven_builder.root.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.root.hc0=Chiedi di una casa
+aetherhaven.dialogue.aetherhaven_builder.root.hc1=Completa la missione della casa
+aetherhaven.dialogue.aetherhaven_builder.root.hc2=Controlla la missione della casa
+aetherhaven.dialogue.aetherhaven_builder.root.c0=Parla del capanno del costruttore
+aetherhaven.dialogue.aetherhaven_builder.root.c1=Completa la missione del capanno
+aetherhaven.dialogue.aetherhaven_builder.root.c2=Controlla la costruzione del capanno
+aetherhaven.dialogue.aetherhaven_builder.root.c3=Chiedi di costruire il capanno
+aetherhaven.dialogue.aetherhaven_builder.root.c4=Arrivederci
+
+aetherhaven.dialogue.aetherhaven_builder.rowan_quest_hut.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rowan_quest_hut.body=Vado fiero di ogni muro che si alza in questa città. Dammi un vero capanno da costruttore con un banco e i progetti, e farò salire più in fretta i tuoi lotti quando sono in servizio.
+aetherhaven.dialogue.aetherhaven_builder.rowan_quest_hut.c0=Accetta la missione
+aetherhaven.dialogue.aetherhaven_builder.rowan_quest_hut.c1=Non ora
+
+aetherhaven.dialogue.aetherhaven_builder.rowan_accepted.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rowan_accepted.body=Prendi questo gettone lotto. Delimita il capanno, paga il cartello e lascia procedere la costruzione. Quando il tetto sarà montato, cercami al banco.
+aetherhaven.dialogue.aetherhaven_builder.rowan_accepted.c0=Capito
+
+aetherhaven.dialogue.aetherhaven_builder.rowan_building.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rowan_building.body=Riesco già a immaginare il capanno finito. Hai delimitato il lotto e avviato la costruzione?
+aetherhaven.dialogue.aetherhaven_builder.rowan_building.c0=Abbandona la missione
+aetherhaven.dialogue.aetherhaven_builder.rowan_building.c1=Ci sto ancora lavorando
+
+aetherhaven.dialogue.aetherhaven_builder.rowan_abandoned.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rowan_abandoned.body=Va bene. Aspetterò alla locanda finché non sarai pronto a riprovare.
+aetherhaven.dialogue.aetherhaven_builder.rowan_abandoned.c0=Arrivederci
+
+aetherhaven.dialogue.aetherhaven_builder.rowan_done.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rowan_done.body=Questo sì che è un capanno su cui vale la pena mettere la firma. Quando si costruiranno altri lotti, sarò là fuori col mio martello a dare una mano.
+aetherhaven.dialogue.aetherhaven_builder.rowan_done.c0=Felice di averti qui
+
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_offer.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_offer.body=Il capanno è per il lavoro. Quando avrai tempo di delimitarne una, vorrei una casetta tutta mia.
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_offer.c0=Accetta la missione
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_offer.c1=Non ora
+
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_accepted.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_accepted.body=Prendi il gettone della casa e costruisci un lotto. Assegnamela dal blocco di gestione quando sarà pronta.
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_accepted.c0=Capito
+
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_remind.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_remind.body=Mi serve ancora una casa assegnata a me nel blocco di gestione.
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_remind.c0=Me ne occuperò
+
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_finish.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_finish.body=Pareti calde e un tetto solido. Posso riposare tranquillo e tenere comunque d'occhio i cantieri della città.
+aetherhaven.dialogue.aetherhaven_builder.rowan_house_finish.c0=Benvenuto a casa
+
+aetherhaven.dialogue.aetherhaven_builder.gift.love=Perfetto. Buon legname e pietra pulita mi dicono che sai cosa tiene in piedi un edificio.
+aetherhaven.dialogue.aetherhaven_builder.gift.like=Roba utile. Trovo sempre dove usarla in cantiere.
+aetherhaven.dialogue.aetherhaven_builder.gift.neutral=Non è proprio il mio genere, ma grazie lo stesso.
+aetherhaven.dialogue.aetherhaven_builder.gift.dislike=Preferirei non tenerlo nel capanno.
+
+aetherhaven.dialogue.aetherhaven_builder.main_hub.fallback=Se ti servono il capanno, una casa o aiuto con un lotto, basta dirlo.
+aetherhaven.dialogue.aetherhaven_builder.main_hub.greeting.0=Belle linee su quell'ultimo tetto. L'ho notato.
+aetherhaven.dialogue.aetherhaven_builder.main_hub.greeting.1=Stavo abbozzando una planimetria in testa. Vecchia abitudine.
+aetherhaven.dialogue.aetherhaven_builder.main_hub.greeting.2=Ogni città merita edifici che stiano dritti. La tua ci sta arrivando.
+aetherhaven.dialogue.aetherhaven_builder.main_hub.greeting.3=Scusa per la segatura. Non esco mai di casa senza un po' addosso.
+
+aetherhaven.dialogue.aetherhaven_builder.main_hub.hint.love.0=Portami legname, pietra o un vero banco da costruttore e mi farai felice.
+aetherhaven.dialogue.aetherhaven_builder.main_hub.hint.love.1=Un buon martello è sempre ben accetto tra le mie mani.
+aetherhaven.dialogue.aetherhaven_builder.main_hub.hint.dislike.0=Per favore, non portarmi spazzatura o robaccia del vuoto.
+aetherhaven.dialogue.aetherhaven_builder.main_hub.hint.dislike.1=Piante morte e mucchi d'ossa non vanno sul mio banco da lavoro.
+
+aetherhaven.dialogue.aetherhaven_builder.rep_reward_50.speaker=Rowan Ridgecraft
+aetherhaven.dialogue.aetherhaven_builder.rep_reward_100.speaker=Rowan Ridgecraft
+
+aetherhaven.dialogue.aetherhaven_builder.birthday.greeting=Oggi è il mio compleanno. Mi bastano fondamenta solide e buona compagnia.
+aetherhaven.dialogue.aetherhaven_builder.gift.love.birthday=È il mio compleanno e questo regalo è meraviglioso. Mi hai reso felice per tutto il giorno.
+aetherhaven.dialogue.aetherhaven_builder.gift.like.birthday=Un regalo di compleanno così. Hai buon gusto.
+aetherhaven.dialogue.aetherhaven_builder.gift.neutral.birthday=Grazie. Anche un regalo semplice per il mio compleanno significa molto.
+aetherhaven.dialogue.aetherhaven_builder.gift.dislike.birthday=È il mio compleanno e mi hai portato questo. Beh. Apprezzo comunque il pensiero.

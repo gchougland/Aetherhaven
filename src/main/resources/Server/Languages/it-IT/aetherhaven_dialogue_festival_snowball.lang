@@ -1,0 +1,61 @@
+# Snowball Throwing Festival villager greetings
+# Full translation keys are aetherhaven_dialogue_festival_snowball.aetherhaven.dialogue.festival.snowball.<lineKey>
+
+aetherhaven.dialogue.festival.snowball.greeting.elder.0=Una battaglia a palle di neve è un bel modo di iniziare l'inverno. Iscriviti dal mercante se vuoi una squadra.
+aetherhaven.dialogue.festival.snowball.greeting.elder.1=Un tempo lanciavo palle di neve dalla piazza. Ora il mio braccio è più saggio. Guardo.
+
+aetherhaven.dialogue.festival.snowball.greeting.innkeeper.0=Ho tenuto in caldo la cioccolata per chi resta fuori. Stasera la battaglia fa più rumore della locanda.
+aetherhaven.dialogue.festival.snowball.greeting.innkeeper.1=Se finisci coperto di neve, vieni ad asciugarti. I letti sono ancora rifatti.
+
+aetherhaven.dialogue.festival.snowball.greeting.priestess.0=Una palla di neve è un colpo gentile. Nessuno deve farsi male. Il senso è questo.
+aetherhaven.dialogue.festival.snowball.greeting.priestess.1=Terrò una luce accesa finché non sparirà l'ultimo fiocco di neve.
+
+aetherhaven.dialogue.festival.snowball.greeting.farmer.0=Ho preparato palle di neve in più vicino ai mucchi. Anche l'inverno fa crescere il divertimento, se glielo permetti.
+aetherhaven.dialogue.festival.snowball.greeting.farmer.1=Prendi le palle di neve dai mucchi, poi iscriviti dal mercante. Facile come seminare.
+
+aetherhaven.dialogue.festival.snowball.greeting.merchant.0=Oggi la moneta sono i biglietti del festival invernale. Vinci una battaglia e spendili qui.
+aetherhaven.dialogue.festival.snowball.greeting.merchant.1=Il trork col cappello ha merce delle feste. Potrei comprare una ghirlanda anch'io.
+
+aetherhaven.dialogue.festival.snowball.greeting.blacksmith.0=Ho appeso il martello per le palle di neve. L'acciaio può aspettare mentre la gente lancia.
+aetherhaven.dialogue.festival.snowball.greeting.blacksmith.1=Una palla di neve pressata ha il suo peso. Non è metallo. Conta lo stesso.
+
+aetherhaven.dialogue.festival.snowball.greeting.florist.0=La neve è già abbastanza bianca. Ho portato comunque un po' di colore.
+aetherhaven.dialogue.festival.snowball.greeting.florist.1=Guarda dal bordo. La piazza merita una bella vista della battaglia.
+aetherhaven.dialogue.festival.snowball.greeting.furniture_merchant.0=Ho preso colpi peggiori dagli spruzzi dell'oceano che da queste palle di neve.
+aetherhaven.dialogue.festival.snowball.greeting.furniture_merchant.1=Tieni giù la testa e lancia dritto.
+
+aetherhaven.dialogue.festival.snowball.greeting.rancher.0=Gli animali sono a nanna. Stanotte le palle di neve toccano alle persone.
+aetherhaven.dialogue.festival.snowball.greeting.rancher.1=Guardo dalla piazza. Se dopo ti serve una pelle calda, sai dove lavoro.
+
+aetherhaven.dialogue.festival.snowball.greeting.miner.0=Laggiù al buio lanciamo sassolini come portafortuna. Quassù è neve. Stessa idea.
+aetherhaven.dialogue.festival.snowball.greeting.miner.1=Tre colpi e ti siedi. Mi piacciono le regole che si possono contare.
+
+aetherhaven.dialogue.festival.snowball.greeting.logger.0=Mi piace il silenzio dei boschi d'inverno. La piazza è più rumorosa, e oggi va bene così.
+aetherhaven.dialogue.festival.snowball.greeting.logger.1=Una palla di neve è un regalo pratico. Anche mancare il bersaglio per gentilezza. Valgono entrambi.
+
+aetherhaven.dialogue.festival.snowball.greeting.builder.0=Piazza solida. Neve onesta. Chi ha allestito tutto sapeva che si sarebbe radunata una folla.
+aetherhaven.dialogue.festival.snowball.greeting.builder.1=Non inseguo ogni lancio. Sono qui per i mucchi e la compagnia.
+
+aetherhaven.dialogue.festival.snowball.greeting.chef.0=Ho preparato torte per dopo. Una battaglia di neve senza cibo è solo stare al freddo.
+aetherhaven.dialogue.festival.snowball.greeting.chef.1=Se resti fuori, vieni a mangiare. Perdere un fiocco di neve non è la fine della giornata.
+
+aetherhaven.dialogue.festival.snowball.greeting.bard.0=Suonerò qualcosa di vivace mentre lanciano. La neve suona meglio con una melodia.
+aetherhaven.dialogue.festival.snowball.greeting.bard.1=Unisciti a una squadra se vuoi che la canzone parli di te. Accetto richieste dopo.
+
+aetherhaven.dialogue.festival.snowball.greeting.guild_master.0=Squadre, regole, un cronometro. Questa è una gara come si deve. Approvo.
+aetherhaven.dialogue.festival.snowball.greeting.guild_master.1=Parla col mercante, scegli uno schieramento e lancia dritto. Lavoro semplice.
+
+aetherhaven.dialogue.festival.snowball.greeting.pyrotechnic.0=Niente fuochi d'artificio oggi. Le palle di neve fanno meno rumore. Posso sopportarlo.
+aetherhaven.dialogue.festival.snowball.greeting.pyrotechnic.1=Un mucchio di neve non è una miccia, ma quando colpisce fa comunque un bello scoppio.
+
+aetherhaven.dialogue.festival.snowball.greeting.guard.0=Nessuno deve farsi male. Sono qui nel caso un lancio si faccia troppo ambizioso.
+aetherhaven.dialogue.festival.snowball.greeting.guard.1=Stai sulla tua postazione, lancia contro l'altra squadra, siediti quando finisci i fiocchi di neve.
+
+aetherhaven.dialogue.festival.snowball.greeting.crystal_keeper.0=Neve e cristallo catturano entrambi la luce. Oggi questa piazza mi piace.
+aetherhaven.dialogue.festival.snowball.greeting.crystal_keeper.1=Che si vinca o si resti fuori, i biglietti brillano comunque. I vincitori li ricevono a fine battaglia.
+
+aetherhaven.dialogue.festival.snowball.greeting.clown.0=Una palla di neve in faccia è comicità. Dovrei saperlo.
+aetherhaven.dialogue.festival.snowball.greeting.clown.1=Non partecipo. Giudico i lanci. In silenzio. Da quaggiù.
+
+aetherhaven.dialogue.festival.snowball.greeting.default.0=Prendi le palle di neve, iscriviti dal mercante e lancia contro l'altra squadra. La giornata è tutta qui.
+aetherhaven.dialogue.festival.snowball.greeting.default.1=La squadra vincente riceve biglietti del festival invernale. Anche il pareggio premia entrambe le parti.

@@ -1,0 +1,70 @@
+# Clown dialogue (Bozo Bleak)
+
+aetherhaven.dialogue.aetherhaven_clown_rescue.root.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown_rescue.root.body=Complimenti, mi hai vinto. Mi sa che adesso vivo qui.
+aetherhaven.dialogue.aetherhaven_clown_rescue.root.c0=Benvenuto in città.
+
+aetherhaven.dialogue.aetherhaven_clown.root.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.main_hub.fallback=Se ti serve una battuta, ne ho parecchie. Nessuna è allegra. La battuta è quella.
+aetherhaven.dialogue.aetherhaven_clown.main_hub.greeting.0=Oh, bene. Un'altra faccia che vuole sorridere. Cercherò di non rovinarla.
+aetherhaven.dialogue.aetherhaven_clown.main_hub.greeting.1=Ridi se vuoi. Mi pagano comunque. Beh, non mi pagano. Dimentica che l'ho detto.
+aetherhaven.dialogue.aetherhaven_clown.main_hub.greeting.2=Il naso resta su. Il sorriso no. Mi pare equo.
+
+aetherhaven.dialogue.aetherhaven_clown.root.c_house=Bozo, volevi parlare di una casa.
+aetherhaven.dialogue.aetherhaven_clown.root.c_house_done=C'è il tuo nome sullo scaffale della casa. È giusto che tu lo sappia da me.
+aetherhaven.dialogue.aetherhaven_clown.root.c_house_remind=La casa è ancora in costruzione.
+aetherhaven.dialogue.aetherhaven_clown.root.c_tent_done=Bozo, volevo fare il punto ora che la tenda è su.
+aetherhaven.dialogue.aetherhaven_clown.root.c_tent_complete=La tenda da clown è finita. Bozo, sono qui per chiudere la faccenda.
+aetherhaven.dialogue.aetherhaven_clown.root.c_tent_building=La tenda sta ancora prendendo forma. A che punto siamo?
+aetherhaven.dialogue.aetherhaven_clown.root.c_tent_offer=Bozo, voglio aiutarti a montare una tenda in città.
+aetherhaven.dialogue.aetherhaven_clown.root.c_goodbye=Per ora è tutto.
+
+aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.body=Faccio ridere la gente per mestiere. È sfiancante. Dammi una tenda, un po' d'ombra e un posto dove appendere il naso quando nessuno guarda. Prendi questo gettone, delimita il lotto e costruisci la tenda. Quando sarà in piedi, vieni a dirmelo, così posso fingere entusiasmo.
+aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.c0=Ti procureremo una tenda.
+aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.c1=Non adesso.
+
+aetherhaven.dialogue.aetherhaven_clown.pip_tent_accepted.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.pip_tent_accepted.body=E va bene. Mettila dove la gente possa trovarmi quando si annoia. Aspetterò alla locanda e mi eserciterò a sembrare elettrizzato.
+aetherhaven.dialogue.aetherhaven_clown.pip_tent_accepted.c0=Ci vediamo quando la tenda sarà su.
+
+aetherhaven.dialogue.aetherhaven_clown.pip_building.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.pip_building.body=Ancora niente tenda? Ovvio. Continuerò ad aspettare. Aspettare è il mio secondo numero migliore.
+aetherhaven.dialogue.aetherhaven_clown.pip_building.c0=Per ora devo abbandonare la missione.
+aetherhaven.dialogue.aetherhaven_clown.pip_building.c1=Ci sto ancora lavorando.
+
+aetherhaven.dialogue.aetherhaven_clown.pip_abandoned.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.pip_abandoned.body=Niente tenda oggi. Che sorpresa. Torna a parlarmi se cambi idea. Cercherò di non trattenere il fiato.
+aetherhaven.dialogue.aetherhaven_clown.pip_abandoned.c0=Mi pare giusto.
+
+aetherhaven.dialogue.aetherhaven_clown.pip_done.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.pip_done.body=La tenda è su. Fantastico. Adesso ho un posto dove lavorare e un posto dove lamentarmi del lavoro. Grazie. Davvero.
+aetherhaven.dialogue.aetherhaven_clown.pip_done.c0=Felice di aiutare.
+
+aetherhaven.dialogue.aetherhaven_clown.pip_house_offer.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.pip_house_offer.body=La tenda è per il lavoro. Mi serve ancora un letto tranquillo dove togliermi il naso e smettere di sorridere ai muri. Mi delimiti una casa come agli altri?
+aetherhaven.dialogue.aetherhaven_clown.pip_house_offer.c0=Delimiterò una casa per te.
+aetherhaven.dialogue.aetherhaven_clown.pip_house_offer.c1=Un'altra volta.
+
+aetherhaven.dialogue.aetherhaven_clown.pip_house_accepted.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.pip_house_accepted.body=Quando la casa sarà in piedi, metti il mio nome sul blocco all'interno. Poi vieni a dirmelo a parole. Le buone notizie mi piace sentirle due volte. O una. Una va bene.
+aetherhaven.dialogue.aetherhaven_clown.pip_house_accepted.c0=Lo saprai da me.
+
+aetherhaven.dialogue.aetherhaven_clown.pip_house_remind.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.pip_house_remind.body=Fai con calma. Quando la casa è pronta, scrivi il mio nome all'interno e torna. Non ho fretta. Sto solo qui con l'aria paziente.
+aetherhaven.dialogue.aetherhaven_clown.pip_house_remind.c0=Capito.
+
+aetherhaven.dialogue.aetherhaven_clown.pip_house_finish.speaker=Bozo Bleak
+aetherhaven.dialogue.aetherhaven_clown.pip_house_finish.body=Una vera porta. Un vero letto. Posso andare a casa senza che tutta la città mi guardi fare il muso. Può andare.
+aetherhaven.dialogue.aetherhaven_clown.pip_house_finish.c0=Felice che tu abbia un posto come si deve.
+
+aetherhaven.dialogue.aetherhaven_clown.gift.love=Uh. Questo ha aiutato davvero. Non abituarti a sentirmelo dire.
+aetherhaven.dialogue.aetherhaven_clown.gift.like=Niente male. Lo tengo. Cerca di non fare quella faccia fiera.
+aetherhaven.dialogue.aetherhaven_clown.gift.neutral=E va bene. Lo prendo. Le aspettative erano rasoterra.
+aetherhaven.dialogue.aetherhaven_clown.gift.dislike=No. Quello torna da dove è venuto.
+
+aetherhaven.dialogue.aetherhaven_clown.birthday.greeting=È il mio compleanno. Fingi sorpresa. Io l'ho già fatto.
+aetherhaven.dialogue.aetherhaven_clown.gift.love.birthday=Un regalo di compleanno, e pure bello. Quasi quasi sorrido sul serio.
+aetherhaven.dialogue.aetherhaven_clown.gift.like.birthday=Un regalo di compleanno decente. Continua così e ti dovrò una battuta migliore.
+aetherhaven.dialogue.aetherhaven_clown.gift.neutral.birthday=Grazie. Anche un regalo semplice per il mio compleanno conta.
+aetherhaven.dialogue.aetherhaven_clown.gift.dislike.birthday=È il mio compleanno e mi hai portato questo. Coraggioso. Il pensiero l'ho notato comunque.

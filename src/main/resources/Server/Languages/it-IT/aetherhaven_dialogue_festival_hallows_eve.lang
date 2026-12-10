@@ -1,0 +1,58 @@
+# Hallow's Eve Festival villager greetings
+# Full translation keys are aetherhaven_dialogue_festival_hallows_eve.aetherhaven.dialogue.festival.hallows_eve.<lineKey>
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.elder.0=Il tardo autunno porta sempre un brivido in piazza. Stasera il labirinto è animato.
+aetherhaven.dialogue.festival.hallows_eve.greeting.elder.1=Da giovane correvo in quel labirinto. Le sfere brillano ancora allo stesso modo.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.priestess.0=Di solito rimando a riposare i morti inquieti. Stasera uno di loro vende biglietti. Lo tengo d'occhio.
+aetherhaven.dialogue.festival.hallows_eve.greeting.priestess.1=Questo labirinto è fatto solo di siepi e luci. Godetevelo. Le vere inquietudini lasciatele a chi sorveglia le strade.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.farmer.0=Quelle sfere luminose sembrano luci del raccolto. Ne voglio raccogliere una manciata anch'io.
+aetherhaven.dialogue.festival.hallows_eve.greeting.farmer.1=Se vinco dei biglietti magari compro una zucca per il giardino. Carina o paurosa, non ho ancora deciso.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.innkeeper.0=Ho chiuso un po' prima così tutti potevano venire ad Hallow's Eve. La notte più bella dell'autunno.
+aetherhaven.dialogue.festival.hallows_eve.greeting.innkeeper.1=Che tu vinca o perda, passa più tardi. Terrò pronto qualcosa di caldo.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.chef.0=I dolcetti vanno bene, ma mi sono comunque portato uno spuntino dalla cucina.
+aetherhaven.dialogue.festival.hallows_eve.greeting.chef.1=Correre in un labirinto mette appetito. Sono venuto preparato.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.merchant.0=Stanotte la moneta sono i biglietti del festival autunnale. Mi piacciono gli scambi puliti.
+aetherhaven.dialogue.festival.hallows_eve.greeting.merchant.1=Il mercante del labirinto ha decorazioni in cambio di biglietti. Potrei prendere una lanterna.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.blacksmith.0=Niente martellate finché il labirinto è aperto. Anche l'acciaio può aspettare una serata di svago.
+aetherhaven.dialogue.festival.hallows_eve.greeting.blacksmith.1=Me la cavo meglio col martello che coi labirinti. Ci provo lo stesso.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.florist.0=Zucche arancioni e luci blu. L'autunno non è mai stato così luminoso.
+aetherhaven.dialogue.festival.hallows_eve.greeting.florist.1=Esulta quando qualcuno fa scoppiare la lanterna di zucca. Le voci sommesse non hanno mai aiutato un festival.
+aetherhaven.dialogue.festival.hallows_eve.greeting.furniture_merchant.0=Notte da brividi o no, una buona lanterna si vende sempre.
+aetherhaven.dialogue.festival.hallows_eve.greeting.furniture_merchant.1=Occhio al labirinto. Gli angoli bui nascondono più che oggetti di scena.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.rancher.0=Stanotte gli animali riposano. Per una volta il labirinto tocca alle persone.
+aetherhaven.dialogue.festival.hallows_eve.greeting.rancher.1=Guardo dagli spalti. Quelle siepi sono troppo strette per me.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.miner.0=Laggiù al buio di bagliori ne vediamo tanti. Eppure le sfere di questo labirinto sembrano speciali.
+aetherhaven.dialogue.festival.hallows_eve.greeting.miner.1=Per una sera, un labirinto a tempo batte i picconi.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.logger.0=Mi piace il silenzio tra le siepi. Poi qualcuno grida perché ha trovato una sfera.
+aetherhaven.dialogue.festival.hallows_eve.greeting.logger.1=Il suono più bello della notte è la lanterna di zucca che scoppia.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.builder.0=Siepi solide. Labirinto onesto. Chi l'ha allestito sapeva che una folla ci si sarebbe avventurata.
+aetherhaven.dialogue.festival.hallows_eve.greeting.builder.1=Non inseguo ogni sfera. Sono qui per le luci e i dolcetti.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.crystal_keeper.0=Anche i cristalli possono aspettare mentre la città gioca per una notte.
+aetherhaven.dialogue.festival.hallows_eve.greeting.crystal_keeper.1=Le sfere blu nel labirinto sembrano quasi piccole gemme che catturano il chiaro di luna.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.pyrotechnic.0=Anche un labirinto senza scintille mi fa sorridere. Quello scoppio di zucca ci va vicino.
+aetherhaven.dialogue.festival.hallows_eve.greeting.pyrotechnic.1=Quando la lanterna di zucca esplode voglio un posto in prima fila.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.bard.0=Ho portato una melodia per Hallow's Eve. Chiedimela più tardi e la suonerò.
+aetherhaven.dialogue.festival.hallows_eve.greeting.bard.1=Musica e labirinti stanno bene insieme. Ascolta l'applauso quando qualcuno finisce.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.guild_master.0=Anche gli avventurieri hanno bisogno di una notte di spaventi amichevoli.
+aetherhaven.dialogue.festival.hallows_eve.greeting.guild_master.1=Proverò il labirinto. La velocità conta ovunque.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.guard.0=Sono qui perché tutto resti amichevole. E anche per guardare il labirinto.
+aetherhaven.dialogue.festival.hallows_eve.greeting.guard.1=Stanotte niente guai. Solo sfere, dolcetti e buon umore.
+
+aetherhaven.dialogue.festival.hallows_eve.greeting.default.0=È iniziato Hallow's Eve! Parla col mercante per provare il labirinto.
+aetherhaven.dialogue.festival.hallows_eve.greeting.default.1=Il premio della notte sono i biglietti del festival autunnale. Buon divertimento!

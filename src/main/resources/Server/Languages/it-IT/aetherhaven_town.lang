@@ -1,0 +1,149 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: town command, member permissions, roles
+
+# === Town command: resolution & membership (/aetherhaven town) ===
+# Town command resolution
+aetherhaven.town.resolve.notOwnerInWorld=Non possiedi una città in questo mondo.
+aetherhaven.town.resolve.noTownNamed=Nessuna città chiamata "{name}" in questo mondo.
+aetherhaven.town.resolve.ownerOrOpOnly=Solo il proprietario della città può farlo (oppure un operatore con il permesso).
+aetherhaven.town.resolve.notInTown=Non ti trovi in una città in questo mondo.
+aetherhaven.town.resolve.nameOnlyForOwner=Solo il proprietario della città (o un operatore) può usare qui il nome di una città.
+aetherhaven.town.resolve.specifyTownName=Specifica il nome di una città, oppure usalo dalla città che possiedi.
+aetherhaven.town.resolve.specifyTown=Specifica il nome di una città.
+aetherhaven.town.resolve.adminOtherTown=Solo gli operatori possono indicare per nome la città di un altro giocatore.
+aetherhaven.town.resolve.bothTownAndPlayer=Specifica solo uno tra --town e --player, non entrambi.
+aetherhaven.town.resolve.playerNotFound=Nessun giocatore online di nome "{name}" (usa un UUID per i giocatori offline).
+aetherhaven.town.resolve.playerNoTown=Il giocatore "{name}" non ha una città in questo mondo.
+aetherhaven.town.resolve.debugAdminOnly=Indicare un'altra città richiede la modalità creativa o il permesso di amministratore della città.
+aetherhaven.town.invite.err.emptyName=Inserisci il nome di un giocatore.
+aetherhaven.town.invite.err.targetOffline=Il giocatore "{name}" non è online in questo mondo.
+aetherhaven.town.invite.err.cannotInviteSelf=Non puoi invitare te stesso.
+aetherhaven.town.invite.err.alreadyInTown=Quel giocatore è già in questa città.
+aetherhaven.town.leave.specifyTownName=Appartieni a più di una città come ospite. Usa /aetherhaven town leave con il nome della città.
+aetherhaven.town.invite.toTarget={inviter} ti ha invitato a unirti alla città "{townDisplay}". Scrivi /aetherhaven town accept {townDisplay} oppure /aetherhaven town decline {townDisplay} (usa il nome completo della città, spazi inclusi).
+aetherhaven.town.invite.sent=Invito inviato a {name}.
+aetherhaven.town.kick.err.mustBeOnline=Il giocatore deve essere online per essere espulso per nome.
+aetherhaven.town.kick.err.cannotRemoveOwner=Non puoi rimuovere il proprietario della città.
+aetherhaven.town.kick.err.notMember=Quel giocatore non è un membro di questa città.
+aetherhaven.town.kick.removed={name} è stato rimosso dalla città.
+aetherhaven.town.kick.removedYou=Sei stato rimosso dalla città "{town}".
+aetherhaven.town.kick.removedGeneric=Membro rimosso dalla città.
+aetherhaven.town.role.err.ownerAlwaysFull=Il proprietario ha sempre tutti i permessi.
+aetherhaven.town.role.set=Il ruolo di {name} è stato impostato su {role}.
+aetherhaven.town.accept.err.noSuchTown=Nessuna città con quel nome.
+aetherhaven.town.accept.err.noInvite=Non hai nessun invito in sospeso per quella città.
+aetherhaven.town.accept.err.noInvites=Non hai nessun invito in sospeso a una città.
+aetherhaven.town.accept.err.alreadyInTown=Sei già in questa città.
+aetherhaven.town.accept.joined=Ti sei unito a "{town}".
+aetherhaven.town.decline.noPending=Nessun invito in sospeso per quella città.
+aetherhaven.town.decline.noInvites=Non hai nessun invito in sospeso a una città.
+aetherhaven.town.decline.done=Invito rifiutato.
+aetherhaven.town.permissions.updated=Permessi dei membri salvati.
+
+aetherhaven.ui.memberPermissions.title=Permessi dei membri
+aetherhaven.ui.memberPermissions.backTooltip=Torna all'elenco dei giocatori
+aetherhaven.ui.memberPermissions.placePlots=Posizionare lotti
+aetherhaven.ui.memberPermissions.manageConstructions=Costruire e gestire le costruzioni (assemblaggio, produzione, banchetti, emendamenti dello statuto, spostamento degli edifici)
+aetherhaven.ui.memberPermissions.removePlots=Rimuovere edifici dal diario della città
+aetherhaven.ui.memberPermissions.spendTreasuryGold=Spendere l'oro del tesoro della città per i costi di costruzione
+aetherhaven.ui.memberPermissions.openTreasuryPanel=Aprire il tesoro (deposita / preleva)
+aetherhaven.ui.memberPermissions.acceptQuests=Accettare / avviare le missioni della città
+aetherhaven.ui.memberPermissions.completeQuests=Completare le missioni della città e riscuotere le ricompense di reputazione
+aetherhaven.ui.memberPermissions.abandonQuests=Abbandonare le missioni attive della città
+aetherhaven.ui.memberPermissions.reviveVillagers=Resuscitare gli abitanti alla statua di Gaia
+aetherhaven.ui.memberPermissions.useShopSpots=Mettere in vendita e vendere nei punti negozio dei giocatori
+aetherhaven.ui.memberPermissions.breakBlocks=Rompere blocchi entro i confini della città
+aetherhaven.ui.memberPermissions.placeBlocks=Posizionare blocchi entro i confini della città
+aetherhaven.ui.memberPermissions.harvestBlocks=Raccogliere colture e risorse entro i confini della città
+aetherhaven.ui.memberPermissions.openContainers=Aprire casse e contenitori entro i confini della città
+aetherhaven.ui.memberPermissions.useDoors=Usare porte e cancelli entro i confini della città
+aetherhaven.ui.memberPermissions.err.notOwner=Solo il proprietario della città può modificare i permessi.
+aetherhaven.ui.memberPermissions.err.notInTown=Quel giocatore non è in questa città.
+
+# === Town territory expansion (town hall records shelf) ===
+aetherhaven.ui.expansion.title=Confini della città
+aetherhaven.ui.expansion.summary=Ogni quadrato corrisponde a quattro chunk della mappa. Scegli un terreno libero accanto alla tua città per rivendicarlo, oppure scegli un terreno tuo per venderlo. L'oro per le rivendicazioni proviene dal tuo inventario e dal tesoro, se puoi spendere l'oro del tesoro. La vendita mette oro nel tesoro.
+aetherhaven.ui.expansion.back=Indietro
+aetherhaven.ui.expansion.claimButton=Rivendica terreno
+aetherhaven.ui.expansion.sellButton=Vendi terreno
+aetherhaven.ui.expansion.claimCost=Costo del prossimo terreno: {cost} monete d'oro
+aetherhaven.ui.expansion.sellRefund=Vendi per: {refund} monete d'oro
+aetherhaven.ui.expansion.err.claimLimit=La tua città non può rivendicare altro terreno.
+aetherhaven.ui.expansion.claimSuccess=Quel terreno ora fa parte della tua città.
+aetherhaven.ui.expansion.sellSuccess=Quel terreno non fa più parte della tua città.
+aetherhaven.ui.expansion.err.noPermission=Non puoi rivendicare terreno per questa città.
+aetherhaven.ui.expansion.err.notClaimable=Puoi rivendicare solo terreno accanto alla tua città che nessun altro possiede.
+aetherhaven.ui.expansion.err.notEnoughGold=Non hai abbastanza oro per questa rivendicazione.
+aetherhaven.ui.expansion.err.sellNoPermission=Non puoi vendere terreno per questa città.
+aetherhaven.ui.expansion.err.sellNotOwned=Puoi vendere solo terreno che la tua città possiede già.
+aetherhaven.ui.expansion.err.sellHasBuildings=Non puoi vendere terreno su cui ci sono edifici.
+aetherhaven.ui.expansion.err.sellCharter=Non puoi vendere il terreno sotto lo statuto della tua città.
+aetherhaven.ui.expansion.err.sellWouldSplit=Non puoi vendere terreno che dividerebbe la tua città in due.
+aetherhaven.ui.plotconstruction.expandTooltip=Espandi i confini della città
+aetherhaven.ui.plotconstruction.expandTerritory=Espandi i confini
+
+aetherhaven.town.rolecmd.playerMustBeOnline=Il giocatore deve essere online.
+
+# === /aetherhaven replace-charter ===
+aetherhaven.town.charterReplace.notOwner=Solo il proprietario della città può riparare lo statuto (a meno che tu non abbia il permesso di amministratore della città).
+aetherhaven.town.charterReplace.wrongWorld=Quella città non è in questo mondo.
+aetherhaven.town.charterReplace.chunkNotLoaded=Il chunk dello statuto non è caricato — avvicinati alle coordinate dello statuto della tua città e riprova.
+aetherhaven.town.charterReplace.clearFirst=La posizione salvata dello statuto contiene ancora un blocco solido — rompilo finché quella cella non è vuota, poi esegui di nuovo questo comando.
+aetherhaven.town.charterReplace.placeFailed=Impossibile posizionare il blocco dello statuto (punto occupato?).
+aetherhaven.town.charterReplace.linkFailed=Il blocco dello statuto non è riuscito a collegarsi (vedi il log del server).
+aetherhaven.town.charterReplace.alreadyOk=Questo blocco dello statuto è già collegato alla tua città.
+aetherhaven.town.charterReplace.done=Blocco dello statuto ripristinato per "{town}".
+aetherhaven.town.rolecmd.roleInvalid=Il ruolo deve essere BUILD, QUEST oppure BOTH.
+aetherhaven.town.leave.notInTown=Non sei in una città.
+aetherhaven.town.leave.ownerCannotLeave=Non puoi andartene come proprietario. Usa /aetherhaven town relinquish per rinunciare alla città.
+aetherhaven.town.relinquish.notInTown=Non sei in una città.
+aetherhaven.town.relinquish.specifyTownName=Appartieni a più di una città. Usa /aetherhaven town relinquish con il nome della città.
+aetherhaven.town.relinquish.handedOver=Hai ceduto {town} a {name}.
+aetherhaven.town.relinquish.youAreInCharge=Ora sei tu a capo di {town}.
+aetherhaven.town.relinquish.townKeepsGoing=Hai lasciato {town}. La città va avanti e chiunque può rivendicarla allo statuto.
+aetherhaven.town.claim.alreadyOwned=Questa città ha già un proprietario.
+aetherhaven.town.claim.alreadyHaveTown=Hai già una città in questo mondo.
+aetherhaven.town.claim.claimed=Ora {town} è tua.
+aetherhaven.town.leave.notMember=Non sei un membro di questa città.
+aetherhaven.town.leave.left=Hai lasciato "{town}".
+
+# Town member role labels (dropdowns)
+aetherhaven.town.memberRole.BUILD=BUILD
+aetherhaven.town.memberRole.QUEST=QUEST
+aetherhaven.town.memberRole.BOTH=BOTH
+
+# === Villager profession labels (core UI) ===
+aetherhaven.profession.kind.elder=Anziano
+aetherhaven.profession.kind.innkeeper=Locandiere
+aetherhaven.profession.kind.merchant=Mercante
+aetherhaven.profession.kind.farmer=Contadino
+aetherhaven.profession.kind.blacksmith=Fabbro
+aetherhaven.profession.kind.priestess=Sacerdotessa
+aetherhaven.profession.kind.miner=Minatore
+aetherhaven.profession.kind.logger=Boscaiolo
+aetherhaven.profession.kind.rancher=Allevatore
+aetherhaven.profession.kind.guild_master=Capogilda
+aetherhaven.profession.kind.crystal_keeper=Custode dei Cristalli
+aetherhaven.profession.kind.pyrotechnic=Pirotecnico
+aetherhaven.profession.kind.clown=Clown
+aetherhaven.profession.kind.florist=Fioraia
+aetherhaven.profession.kind.furniture_merchant=Mercante di Mobili
+aetherhaven.profession.kind.chef=Chef
+aetherhaven.profession.kind.builder=Costruttore
+aetherhaven.profession.kind.bard=Bardo
+aetherhaven.profession.kind.townsfolk=Abitanti
+aetherhaven.profession.kind.unknown=Abitante
+
+aetherhaven.profession.kind.warehouse_manager=Responsabile del Magazzino
+
+aetherhaven.profession.kind.druid=Druido
+
+aetherhaven.profession.kind.alchemist=Alchimista
+
+aetherhaven.profession.kind.doctor=Dottore
+
+aetherhaven.profession.kind.monster_hunter=Cacciatore di mostri
+
+aetherhaven.profession.kind.crafter=Artigiano
+
+aetherhaven.profession.kind.leatherworker=Pellettiere

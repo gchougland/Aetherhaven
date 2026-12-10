@@ -1,0 +1,14 @@
+# Split from server.lang - dialogue bundle (aetherhaven_dialogue_gift)
+# Full translation keys are aetherhaven_dialogue_gift.<lineKey> (see Hytale I18nModule).
+aetherhaven.dialogue.gift.disabled.daily=Regalo già fatto oggi
+aetherhaven.dialogue.gift.disabled.weekly=Due regali fatti questa settimana
+aetherhaven.dialogue.gift.offer=Offri un regalo
+aetherhaven.dialogue.gift.confirmBody=Dare in regalo l'oggetto attivo nella barra rapida (uno)?
+aetherhaven.dialogue.gift.confirmYes=Sì, daglielo
+aetherhaven.dialogue.gift.confirmNo=Lascia stare
+aetherhaven.dialogue.gift.back=Va bene
+aetherhaven.dialogue.gift.fail.visitor=Solo i residenti della città possono ricevere regali conservati.
+aetherhaven.dialogue.gift.fail.emptyHand=Tieni un oggetto nella barra rapida per offrirlo.
+aetherhaven.dialogue.gift.fail.dailyLimit=Hai già fatto un regalo a questa persona oggi.
+aetherhaven.dialogue.gift.fail.weeklyLimit=Hai usato i regali settimanali per questa persona.
+aetherhaven.dialogue.gift.fail.generic=Non puoi fare quel regalo in questo momento.

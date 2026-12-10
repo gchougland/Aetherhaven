@@ -1,0 +1,57 @@
+# What the townsfolk say while the Tree Climbing Festival is running.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.elder.0=Quell'albero ha visto crescere questa città. Oggi ci arrampichiamo per divertimento.
+aetherhaven.dialogue.festival.tree_climbing.greeting.elder.1=Un'arrampicata veloce va bene. Anche una prudente. Basta raggiungere il cristallo rosa.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.priestess.0=Il cristallo rosa in cima sembra una benedizione in attesa di mani ferme.
+aetherhaven.dialogue.festival.tree_climbing.greeting.priestess.1=Arrampicati con gioia. Gaia ama una città che gioca insieme.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.farmer.0=Ho lasciato i campi per questo. Guardare la gente inerpicarsi su quel tronco è meglio che strappare erbacce.
+aetherhaven.dialogue.festival.tree_climbing.greeting.farmer.1=Se scivoli, ridi e riprova. Gli alberelli possono aspettare.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.innkeeper.0=Terrò pronte le bevande per quando scendono gli arrampicatori. Sembrano sempre assetati.
+aetherhaven.dialogue.festival.tree_climbing.greeting.innkeeper.1=Partecipa alla gara se puoi. L'addetto sul cristallo verde ti sistemerà.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.chef.0=Non mangiare gli alberelli rari. Comprali dal mercante e piantali più tardi.
+aetherhaven.dialogue.festival.tree_climbing.greeting.chef.1=Ho preparato frutta per gli arrampicatori. Energia per i rami di mezzo.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.merchant.0=Oggi con i biglietti del festival estivo si comprano alberelli rari. Vale ogni arrampicata.
+aetherhaven.dialogue.festival.tree_climbing.greeting.merchant.1=Ho già controllato il prezzo dell'alberello di corteccia tempestosa. Tieni da parte qualche biglietto per quello.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.blacksmith.0=Niente lavoro alla forgia finché qualcuno non tocca quel cristallo rosa. Voglio vedere l'arrivo.
+aetherhaven.dialogue.festival.tree_climbing.greeting.blacksmith.1=Le braccia forti aiutano nell'arrampicata. Le gambe forti aiutano di più.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.florist.0=Guarda le foglie lampeggiare quando qualcuno ci passa accanto. Bellissimo.
+aetherhaven.dialogue.festival.tree_climbing.greeting.florist.1=Incitali. Le voci sommesse non hanno mai aiutato nessuno ad arrivare in cima.
+aetherhaven.dialogue.festival.tree_climbing.greeting.furniture_merchant.0=Arrampicarsi sugli alberi è meglio che scalare un albero maestro in tempesta.
+aetherhaven.dialogue.festival.tree_climbing.greeting.furniture_merchant.1=Mani ferme e mente lucida. Come su un pennone.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.rancher.0=Gli animali si arrampicano per il cibo. La gente su questo si arrampica per la gloria. Oggi hanno senso entrambe le cose.
+aetherhaven.dialogue.festival.tree_climbing.greeting.rancher.1=Scommetto che il primo ci mette meno di venti secondi. Forse.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.miner.0=Scalo roccia tutti i giorni. Il legno è un bel cambiamento.
+aetherhaven.dialogue.festival.tree_climbing.greeting.miner.1=Attento a dove metti i piedi vicino alla cima. Il cristallo rosa è scivoloso.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.logger.0=Conosco quel tronco. Rispettalo e ti reggerà.
+aetherhaven.dialogue.festival.tree_climbing.greeting.logger.1=Il suono più bello della giornata è l'applauso quando qualcuno sale sul cristallo rosa.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.builder.0=Piattaforme solide. Appigli onesti. Chi ha preparato quest'albero sapeva che gli arrampicatori ci avrebbero fatto forza.
+aetherhaven.dialogue.festival.tree_climbing.greeting.builder.1=Non gareggio. Sono qui per la vista da terra.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.crystal_keeper.0=Verde sotto, rosa sopra. I cristalli segnano il percorso di oggi.
+aetherhaven.dialogue.festival.tree_climbing.greeting.crystal_keeper.1=Una buona arrampicata non lascia crepe. Tocca con delicatezza il cristallo d'arrivo.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.pyrotechnic.0=Niente fuochi d'artificio durante la gara. Scintille e arrampicate non vanno d'accordo.
+aetherhaven.dialogue.festival.tree_climbing.greeting.pyrotechnic.1=A gara finita magari accendo qualcosa di tranquillo. Chiedimelo più tardi.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.bard.0=Ho scritto una canzone sull'arrampicata. Chiedimela quando qualcuno arriva e la suonerò.
+aetherhaven.dialogue.festival.tree_climbing.greeting.bard.1=Il ritmo aiuta a salire. Passo, presa, respiro, ancora passo.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.guild_master.0=Quattro arrampicatori alla volta. Regole giuste. Mi piace questo festival.
+aetherhaven.dialogue.festival.tree_climbing.greeting.guild_master.1=Controlla la classifica con l'addetto. Oggi l'orgoglio è permesso.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.guard.0=Sono qui per tenere calma la piazza. Arrampicati con grinta, atterra morbido.
+aetherhaven.dialogue.festival.tree_climbing.greeting.guard.1=Se cadi, rialzati e riprova. Nel giorno del festival nessuno resta indietro.
+
+aetherhaven.dialogue.festival.tree_climbing.greeting.default.0=Fai a gara fino al cristallo rosa in cima. L'addetto ti darà il via.
+aetherhaven.dialogue.festival.tree_climbing.greeting.default.1=I biglietti del festival estivo aspettano gli arrampicatori veloci. Buon divertimento.

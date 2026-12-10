@@ -1,0 +1,26 @@
+# Hallow's Eve merchant dialogue
+
+aetherhaven.dialogue.festival_hallows_eve_merchant.speaker=Mercante di Hallow's Eve
+aetherhaven.dialogue.festival_hallows_eve_merchant.main_hub.body=Stanotte il labirinto è illuminato. Con dieci monete d'oro inizia una corsa. Raccogli le sfere luminose prima che scada il tempo, poi fai scoppiare la lanterna di zucca per i biglietti del festival autunnale. Accetto quei biglietti anche per dolcetti e decorazioni.
+aetherhaven.dialogue.festival_hallows_eve_merchant.main_hub.c_start=Inizia il labirinto per 10 monete d'oro.
+aetherhaven.dialogue.festival_hallows_eve_merchant.main_hub.c_busy=Il labirinto è libero?
+aetherhaven.dialogue.festival_hallows_eve_merchant.main_hub.c_playing=Come va la mia corsa nel labirinto?
+aetherhaven.dialogue.festival_hallows_eve_merchant.main_hub.c_shop=Mostrami la tua merce.
+aetherhaven.dialogue.festival_hallows_eve_merchant.main_hub.c_scoreboard=Guarda la classifica
+aetherhaven.dialogue.festival_hallows_eve_merchant.main_hub.c_about=Come funziona il labirinto?
+aetherhaven.dialogue.festival_hallows_eve_merchant.main_hub.c_goodbye=Forse più tardi.
+
+aetherhaven.dialogue.festival_hallows_eve_merchant.about.body=Paga dieci monete d'oro e ti mando alla partenza del labirinto. Afferra più sfere luminose che puoi prima che scada il tempo. La lanterna di zucca al centro cresce man mano che le raccogli. Allo scadere del tempo, falla scoppiare per ottenere biglietti e dolcetti spettrali. Nel labirinto corre una sola persona alla volta. Tengo una classifica delle corse migliori.
+aetherhaven.dialogue.festival_hallows_eve_merchant.about.c_back=Capito.
+
+aetherhaven.dialogue.festival_hallows_eve_merchant.maze_started.body=Dentro! Raccogli le sfere, poi fai scoppiare la lanterna di zucca quando scade il tempo.
+aetherhaven.dialogue.festival_hallows_eve_merchant.maze_started.c_back=Sono pronto!
+
+aetherhaven.dialogue.festival_hallows_eve_merchant.maze_busy.body=C'è già qualcuno nel labirinto. Aspetta che faccia scoppiare la lanterna di zucca, poi potrò farti entrare.
+aetherhaven.dialogue.festival_hallows_eve_merchant.maze_busy.c_back=Aspetterò.
+
+aetherhaven.dialogue.festival_hallows_eve_merchant.maze_playing.body=Stai già correndo. Prendi le sfere, poi fai scoppiare la lanterna di zucca quando scade il tempo.
+aetherhaven.dialogue.festival_hallows_eve_merchant.maze_playing.c_back=Torno a correre.
+
+aetherhaven.dialogue.festival_hallows_eve_merchant.maze_need_gold.body=Entrare nel labirinto costa dieci monete d'oro. Torna quando potrai pagare.
+aetherhaven.dialogue.festival_hallows_eve_merchant.maze_need_gold.c_back=Tornerò.

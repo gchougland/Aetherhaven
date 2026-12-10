@@ -1,0 +1,181 @@
+# Wintertide Festival villager greetings, gift replies, and player gift talk
+# Full translation keys are aetherhaven_dialogue_festival_wintertide.aetherhaven.dialogue.festival.wintertide.<lineKey>
+
+aetherhaven.dialogue.festival.wintertide.choice.give=Fai questo regalo di Wintertide
+
+aetherhaven.dialogue.festival.wintertide.greeting.elder.0=Wintertide è il dono silenzioso dell'anno. Regala qualcosa che viene dal cuore, non da una lista.
+aetherhaven.dialogue.festival.wintertide.greeting.elder.1=Ricordo ancora il mio primo Wintertide in questa piazza. Quel giorno la neve sembrava più gentile.
+
+aetherhaven.dialogue.festival.wintertide.greeting.innkeeper.0=Ho tenuto la locanda calda perché tutti potessero venire a scambiarsi doni. La notte più bella dell'inverno.
+aetherhaven.dialogue.festival.wintertide.greeting.innkeeper.1=Se ricevi una torta, dividine una fetta. Wintertide è meglio con la tavola piena.
+
+aetherhaven.dialogue.festival.wintertide.greeting.priestess.0=Un dono fatto in segreto conta lo stesso. La gentilezza non ha bisogno di folla.
+aetherhaven.dialogue.festival.wintertide.greeting.priestess.1=Terrò una luce accesa in piazza finché non sarà fatto l'ultimo regalo.
+
+aetherhaven.dialogue.festival.wintertide.greeting.farmer.0=Ho portato dei semi nel caso il mio regalo avesse bisogno di qualcosa in più. L'inverno fa crescere le cose, se glielo permetti.
+aetherhaven.dialogue.festival.wintertide.greeting.farmer.1=Parla col mercante se non sai a chi regalare. Poi vai a cercare qualcosa di gentile.
+
+aetherhaven.dialogue.festival.wintertide.greeting.merchant.0=Oggi la moneta sono i biglietti del festival invernale. Mi piacciono gli scambi puliti anche in una notte di doni.
+aetherhaven.dialogue.festival.wintertide.greeting.merchant.1=Il kweebec col cappello ha merce delle feste. Potrei comprare una ghirlanda anch'io.
+
+aetherhaven.dialogue.festival.wintertide.greeting.blacksmith.0=Ho appeso il martello per Wintertide. L'acciaio può aspettare mentre la gente si scambia doni.
+aetherhaven.dialogue.festival.wintertide.greeting.blacksmith.1=Un buon regalo ha peso. Non sempre di metallo. A volte solo di pensiero.
+
+aetherhaven.dialogue.festival.wintertide.greeting.florist.0=I fiori d'inverno sembrano un segreto. Ne ho portati comunque qualcuno.
+aetherhaven.dialogue.festival.wintertide.greeting.florist.1=Incarta un regalo con qualcosa di grazioso. La piazza merita un po' di colore.
+aetherhaven.dialogue.festival.wintertide.greeting.furniture_merchant.0=Le notti fredde fanno contare di più i doni caldi.
+aetherhaven.dialogue.festival.wintertide.greeting.furniture_merchant.1=Se mi porti qualcosa dal mare, me ne ricorderò.
+
+aetherhaven.dialogue.festival.wintertide.greeting.rancher.0=Gli animali sono a nanna. Stanotte i regali toccano alle persone.
+aetherhaven.dialogue.festival.wintertide.greeting.rancher.1=Guardo dalla piazza. Se ti serve una pelle calda, sai dove lavoro.
+
+aetherhaven.dialogue.festival.wintertide.greeting.miner.0=Laggiù al buio condividiamo ciò che troviamo. Wintertide è la stessa idea, ma con la neve.
+aetherhaven.dialogue.festival.wintertide.greeting.miner.1=Il minerale è un ottimo regalo se sai a chi piace. Chiedi prima al mercante.
+
+aetherhaven.dialogue.festival.wintertide.greeting.logger.0=Mi piace il silenzio dei boschi d'inverno. La piazza è più rumorosa, e oggi va bene così.
+aetherhaven.dialogue.festival.wintertide.greeting.logger.1=Un'accetta è un regalo pratico. Anche una parola gentile. Valgono entrambe.
+
+aetherhaven.dialogue.festival.wintertide.greeting.builder.0=Piazza solida. Neve onesta. Chi ha allestito tutto sapeva che si sarebbe radunata una folla.
+aetherhaven.dialogue.festival.wintertide.greeting.builder.1=Non inseguo ogni regalo. Sono qui per le luci e la compagnia.
+
+aetherhaven.dialogue.festival.wintertide.greeting.chef.0=Ho preparato delle torte. Wintertide senza cibo è solo stare al freddo.
+aetherhaven.dialogue.festival.wintertide.greeting.chef.1=Se non sai cosa regalare, il cibo raramente è la risposta sbagliata.
+
+aetherhaven.dialogue.festival.wintertide.greeting.crystal_keeper.0=Anche i cristalli possono aspettare mentre la città si scambia doni per una notte.
+aetherhaven.dialogue.festival.wintertide.greeting.crystal_keeper.1=La luce d'inverno sulla neve somiglia un po' al cristallo. Ho portato un alberello, per ogni evenienza.
+
+aetherhaven.dialogue.festival.wintertide.greeting.pyrotechnic.0=Una notte di regali senza scintille mi fa comunque sorridere. I fuochi d'artificio possono aspettare finché qualcuno li chiede.
+aetherhaven.dialogue.festival.wintertide.greeting.pyrotechnic.1=Se ricevi dei biglietti, spero che compri un botto o due. All'inverno piace un cielo luminoso.
+
+aetherhaven.dialogue.festival.wintertide.greeting.bard.0=Ho portato una melodia per Wintertide. Chiedimela più tardi e la suonerò.
+aetherhaven.dialogue.festival.wintertide.greeting.bard.1=Musica e regali stanno bene insieme. Ascolta l'applauso quando qualcuno ne apre uno.
+
+aetherhaven.dialogue.festival.wintertide.greeting.guild_master.0=Anche gli avventurieri hanno bisogno di una notte di doni. Lasciate le spade nel fodero per una sera.
+aetherhaven.dialogue.festival.wintertide.greeting.guild_master.1=Un buon regalo è come una buona festa. Scegli la persona giusta e ti presenti.
+
+aetherhaven.dialogue.festival.wintertide.greeting.clown.0=Wintertide, e io continuo a non fare il carino. Magari ti do comunque una caramella.
+aetherhaven.dialogue.festival.wintertide.greeting.clown.1=Se il tuo regalo è orribile, ridi. È comunque un regalo.
+
+aetherhaven.dialogue.festival.wintertide.greeting.guard.0=Sono qui perché tutto resti amichevole. E anche per guardare la gente scambiarsi regali.
+aetherhaven.dialogue.festival.wintertide.greeting.guard.1=Stanotte niente guai. Solo neve, regali e buon umore.
+
+aetherhaven.dialogue.festival.wintertide.greeting.default.0=È iniziato Wintertide! Parla col mercante per sapere a chi fare un regalo.
+aetherhaven.dialogue.festival.wintertide.greeting.default.1=Il premio della notte sono i biglietti del festival invernale. Buon divertimento!
+
+aetherhaven.dialogue.festival.wintertide.gift.c_close=Prego.
+aetherhaven.dialogue.festival.wintertide.gift.love.body=Questo è il miglior regalo di Wintertide che potessi sperare. Grazie.
+aetherhaven.dialogue.festival.wintertide.gift.like.body=È un bellissimo regalo di Wintertide. Lo terrò vicino.
+aetherhaven.dialogue.festival.wintertide.gift.neutral.body=Un regalo di Wintertide è pur sempre un regalo. Grazie per aver pensato a me.
+aetherhaven.dialogue.festival.wintertide.gift.dislike.body=Accetto questo regalo di Wintertide. La prossima volta, magari qualcos'altro.
+
+aetherhaven.dialogue.festival.wintertide.gift.elder.love=Un regalo così appartiene alla storia della città. Hai scelto bene.
+aetherhaven.dialogue.festival.wintertide.gift.elder.like=Premuroso. Wintertide è più gentile quando la gente ricorda ciò che mi sta a cuore.
+aetherhaven.dialogue.festival.wintertide.gift.elder.neutral=Lo accetto. Conta più il dono della cosa in sé.
+aetherhaven.dialogue.festival.wintertide.gift.elder.dislike=Mmm. Lo terrò, ma non è proprio il mio genere di regalo di Wintertide.
+
+aetherhaven.dialogue.festival.wintertide.gift.innkeeper.love=Oh, è perfetto. Lo metterò dove tutti possano goderne con me.
+aetherhaven.dialogue.festival.wintertide.gift.innkeeper.like=Che regalo caloroso. La locanda sarà ancora più accogliente.
+aetherhaven.dialogue.festival.wintertide.gift.innkeeper.neutral=Un regalo è un regalo. Passa più tardi e ti verserò qualcosa di caldo.
+aetherhaven.dialogue.festival.wintertide.gift.innkeeper.dislike=Gli troverò uno scaffale. Il prossimo Wintertide, pensa alla cucina.
+
+aetherhaven.dialogue.festival.wintertide.gift.priestess.love=È una benedizione. Lo terrò con le cose a cui tengo.
+aetherhaven.dialogue.festival.wintertide.gift.priestess.like=Gentile e premuroso. Questo è lo spirito di Wintertide.
+aetherhaven.dialogue.festival.wintertide.gift.priestess.neutral=Grazie. Gli troverò un posto.
+aetherhaven.dialogue.festival.wintertide.gift.priestess.dislike=Lo accetto nello spirito in cui è stato donato. Ma non è proprio adatto.
+
+aetherhaven.dialogue.festival.wintertide.gift.farmer.love=Guarda qua! Potrò metterlo al lavoro appena la neve si scioglie.
+aetherhaven.dialogue.festival.wintertide.gift.farmer.like=Un bel regalo di Wintertide. Ti ringrazieranno anche i campi.
+aetherhaven.dialogue.festival.wintertide.gift.farmer.neutral=Lo prendo. Ogni regalo aiuta una fattoria in qualche modo.
+aetherhaven.dialogue.festival.wintertide.gift.farmer.dislike=Nel terreno serve a poco, ma non rifiuto un regalo.
+
+aetherhaven.dialogue.festival.wintertide.gift.merchant.love=Questo è uno scambio che farei in qualsiasi giorno. Meraviglioso.
+aetherhaven.dialogue.festival.wintertide.gift.merchant.like=Buon gusto. Riconosco il valore quando lo vedo.
+aetherhaven.dialogue.festival.wintertide.gift.merchant.neutral=Un regalo onesto. Lo terrò con la mia altra merce.
+aetherhaven.dialogue.festival.wintertide.gift.merchant.dislike=A Wintertide non contratto. Però questa non è la mia merce abituale.
+
+aetherhaven.dialogue.festival.wintertide.gift.blacksmith.love=Ha peso e significato. Mi ricorderò di questo Wintertide.
+aetherhaven.dialogue.festival.wintertide.gift.blacksmith.like=Regalo solido. Sai cosa mi piace stringere.
+aetherhaven.dialogue.festival.wintertide.gift.blacksmith.neutral=Lo prendo. La forgia può aspettare mentre ti ringrazio.
+aetherhaven.dialogue.festival.wintertide.gift.blacksmith.dislike=All'incudine non so che farne. Grazie lo stesso.
+
+aetherhaven.dialogue.festival.wintertide.gift.florist.love=È bellissimo. L'inverno non è mai stato così luminoso.
+aetherhaven.dialogue.festival.wintertide.gift.florist.like=Un bel regalo di Wintertide. Lo terrò dove posso vederlo.
+aetherhaven.dialogue.festival.wintertide.gift.florist.neutral=Grazie. Troverò un vaso o uno scaffale.
+aetherhaven.dialogue.festival.wintertide.gift.florist.dislike=È un regalo, quindi lo tengo. La prossima volta, pensa ai fiori.
+
+aetherhaven.dialogue.festival.wintertide.gift.rancher.love=Un regalo che posso usare davvero. Gli animali approverebbero.
+aetherhaven.dialogue.festival.wintertide.gift.rancher.like=Un buon regalo di Wintertide. Pratico e gentile.
+aetherhaven.dialogue.festival.wintertide.gift.rancher.neutral=Lo prendo. L'inverno è lungo e le scorte in più aiutano.
+aetherhaven.dialogue.festival.wintertide.gift.rancher.dislike=Per il ranch serve a poco, ma non sarò scortese con un regalo.
+
+aetherhaven.dialogue.festival.wintertide.gift.miner.love=È un tesoro. Sai cosa cerco scavando.
+aetherhaven.dialogue.festival.wintertide.gift.miner.like=Un bel dono dalla terra, o quasi. Grazie.
+aetherhaven.dialogue.festival.wintertide.gift.miner.neutral=Lo metto in tasca. Ogni piccola cosa aiuta là sotto.
+aetherhaven.dialogue.festival.wintertide.gift.miner.dislike=Non è il minerale che speravo, ma un regalo è un regalo.
+
+aetherhaven.dialogue.festival.wintertide.gift.logger.love=È perfetto. Posso metterlo al lavoro nei boschi.
+aetherhaven.dialogue.festival.wintertide.gift.logger.like=Un regalo di Wintertide premuroso. Conosci il mio lavoro.
+aetherhaven.dialogue.festival.wintertide.gift.logger.neutral=Lo prendo. Neve o sole, un regalo conta comunque.
+aetherhaven.dialogue.festival.wintertide.gift.logger.dislike=Per tagliare serve a poco, ma apprezzo il pensiero.
+
+aetherhaven.dialogue.festival.wintertide.gift.builder.love=Roba buona. So già dove va a finire.
+aetherhaven.dialogue.festival.wintertide.gift.builder.like=Un solido regalo di Wintertide. Costruisci con i materiali giusti.
+aetherhaven.dialogue.festival.wintertide.gift.builder.neutral=Lo tengo. Ogni asse e mattone trova la sua casa.
+aetherhaven.dialogue.festival.wintertide.gift.builder.dislike=Non è quello che sceglierei per un cantiere, ma grazie comunque.
+
+aetherhaven.dialogue.festival.wintertide.gift.chef.love=Questo merita un banchetto. Mi hai reso il Wintertide.
+aetherhaven.dialogue.festival.wintertide.gift.chef.like=Un pensiero gustoso. Lo metterò al lavoro in cucina.
+aetherhaven.dialogue.festival.wintertide.gift.chef.neutral=Gli troverò un uso. La cucina ce l'ha sempre.
+aetherhaven.dialogue.festival.wintertide.gift.chef.dislike=Non sono i miei ingredienti abituali. Ti ringrazio lo stesso.
+
+aetherhaven.dialogue.festival.wintertide.gift.crystal_keeper.love=Questo canta come il cristallo nella luce invernale. Grazie.
+aetherhaven.dialogue.festival.wintertide.gift.crystal_keeper.like=Un regalo con un bagliore. Lo terrò tra i cristalli.
+aetherhaven.dialogue.festival.wintertide.gift.crystal_keeper.neutral=Lo accetto. Anche i doni silenziosi hanno il loro posto.
+aetherhaven.dialogue.festival.wintertide.gift.crystal_keeper.dislike=Non brilla proprio per me. Il pensiero conta comunque.
+
+aetherhaven.dialogue.festival.wintertide.gift.pyrotechnic.love=È una scintilla che ricorderò. Il miglior regalo di Wintertide della notte.
+aetherhaven.dialogue.festival.wintertide.gift.pyrotechnic.like=Un regalo luminoso. Mi piacciono le cose che fanno rumore, o quasi.
+aetherhaven.dialogue.festival.wintertide.gift.pyrotechnic.neutral=Lo prendo. Non ogni regalo deve fare boom.
+aetherhaven.dialogue.festival.wintertide.gift.pyrotechnic.dislike=Un po' troppo silenzioso per i miei gusti. Grazie comunque.
+
+aetherhaven.dialogue.festival.wintertide.gift.bard.love=Questa è una canzone che posso suonare per tutto l'inverno. Grazie.
+aetherhaven.dialogue.festival.wintertide.gift.bard.like=Un regalo con una melodia dentro. Lo terrò vicino.
+aetherhaven.dialogue.festival.wintertide.gift.bard.neutral=Lo accetto. Ogni regalo ha una strofa.
+aetherhaven.dialogue.festival.wintertide.gift.bard.dislike=Non è la mia solita melodia. Ti scriverò comunque un verso gentile.
+
+aetherhaven.dialogue.festival.wintertide.gift.guild_master.love=Un regalo degno di una festa. Hai scelto da capo.
+aetherhaven.dialogue.festival.wintertide.gift.guild_master.like=Un bel regalo di Wintertide. Lo metterò con il mio equipaggiamento migliore.
+aetherhaven.dialogue.festival.wintertide.gift.guild_master.neutral=Lo prendo. Anche gli avventurieri dicono grazie.
+aetherhaven.dialogue.festival.wintertide.gift.guild_master.dislike=Non è il mio solito equipaggiamento. Il pensiero conta comunque.
+
+aetherhaven.dialogue.festival.wintertide.gift.clown.love=E va bene. Questo mi ha preso davvero. Non dire a nessuno che ho sorriso.
+aetherhaven.dialogue.festival.wintertide.gift.clown.like=Niente male. Per Wintertide, lo concedo.
+aetherhaven.dialogue.festival.wintertide.gift.clown.neutral=Un regalo. Va bene. Lo terrò nella tenda.
+aetherhaven.dialogue.festival.wintertide.gift.clown.dislike=È uno scherzo, e nemmeno dei migliori. Lo prendo comunque.
+
+aetherhaven.dialogue.festival.wintertide.incoming.c_thanks=Grazie.
+aetherhaven.dialogue.festival.wintertide.incoming.body=Wintertide è fatto per donare. Questo è per te.
+aetherhaven.dialogue.festival.wintertide.incoming.elder=Ho tenuto questo per te. Wintertide è più gentile quando la città si prende cura dei suoi.
+aetherhaven.dialogue.festival.wintertide.incoming.innkeeper=L'ho preparato alla locanda. Mangia bene e tieniti al caldo.
+aetherhaven.dialogue.festival.wintertide.incoming.priestess=Una piccola benedizione per Wintertide. Tienila vicina.
+aetherhaven.dialogue.festival.wintertide.incoming.farmer=Dalle mie scorte a te. Piantali quando la neve si scioglie, oppure dividili.
+aetherhaven.dialogue.festival.wintertide.incoming.merchant=Non regalo la merce alla leggera. Questa collana è già stimata. Indossala bene.
+aetherhaven.dialogue.festival.wintertide.incoming.blacksmith=Forgiato per Wintertide, e ora è tuo. Usalo bene.
+aetherhaven.dialogue.festival.wintertide.incoming.florist=Orchidee per Wintertide. Un po' di colore per una piazza bianca.
+aetherhaven.dialogue.festival.wintertide.incoming.rancher=Dal ranch. Tieniti al caldo e non gelare qui fuori.
+aetherhaven.dialogue.festival.wintertide.incoming.miner=Estratto per Wintertide. Non spenderlo tutto in un posto.
+aetherhaven.dialogue.festival.wintertide.incoming.logger=Semi che continuano a crescere anche quando la neve è sparita. Piantali appena puoi.
+aetherhaven.dialogue.festival.wintertide.incoming.builder=Metallo che non trovi in natura. Costruisci qualcosa che duri.
+aetherhaven.dialogue.festival.wintertide.incoming.chef=Appena uscito dalla cucina. Non lasciare che si raffreddi.
+aetherhaven.dialogue.festival.wintertide.incoming.crystal_keeper=Un po' di luce da conservare. Il cristallo cresce lentamente, come una buona amicizia.
+aetherhaven.dialogue.festival.wintertide.incoming.pyrotechnic=Bombe da miniera. Lanciale contro pietra e minerale. Tu resti al sicuro.
+aetherhaven.dialogue.festival.wintertide.incoming.bard=Cristalli da me a te. Prendili al volo nella luce.
+aetherhaven.dialogue.festival.wintertide.incoming.guild_master=Per la città e per te. Una squadra condivide il suo equipaggiamento migliore.
+aetherhaven.dialogue.festival.wintertide.incoming.clown=Niente discorsi. Prendi il peluche e le caramelle e vai a essere felice.
+
+aetherhaven.dialogue.festival.wintertide.player.speaker=Un membro della città
+aetherhaven.dialogue.festival.wintertide.player.body={name} ti ha fatto un regalo di Wintertide. Che ne pensi?
+aetherhaven.dialogue.festival.wintertide.player.c_love=Lo adoro!
+aetherhaven.dialogue.festival.wintertide.player.c_like=Mi piace.
+aetherhaven.dialogue.festival.wintertide.player.c_neutral=Va bene.
+aetherhaven.dialogue.festival.wintertide.player.c_dislike=Non fa per me.

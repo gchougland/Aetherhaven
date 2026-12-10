@@ -1,0 +1,41 @@
+aetherhaven.villagerCosmetic.flowerCrown.pink=Corona di Fiori Rosa
+aetherhaven.villagerCosmetic.flowerCrown.white=Corona di Fiori Bianca
+aetherhaven.villagerCosmetic.flowerCrown.yellow=Corona di Fiori Gialla
+aetherhaven.villagerCosmetic.pigEars=Orecchie da Maiale
+aetherhaven.villagerCosmetic.pigEars.fuzzy=Orecchie da Maiale Pelose
+aetherhaven.villagerCosmetic.pigSnout=Muso da Maiale
+aetherhaven.villagerCosmetic.poopHat=Cappello di Cacca
+aetherhaven.villagerCosmetic.goblinLobberBackpack=Zaino da Goblin
+aetherhaven.villagerCosmetic.balloonHat.red=Cappello a Palloncino Rosso
+aetherhaven.villagerCosmetic.balloonHat.yellow=Cappello a Palloncino Giallo
+aetherhaven.villagerCosmetic.balloonHat.blue=Cappello a Palloncino Blu
+aetherhaven.villagerCosmetic.clownNose=Naso da Clown
+aetherhaven.villagerCosmetic.redAfro=Afro Rosso
+aetherhaven.villagerCosmetic.jesterHat=Cappello da Giullare
+aetherhaven.villagerCosmetic.bushHat=Cappello a Cespuglio
+aetherhaven.villagerCosmetic.beehiveHat=Cappello ad Alveare
+aetherhaven.villagerCosmetic.jackOLanternHat=Cappello di Zucca di Halloween
+aetherhaven.villagerCosmetic.santaHat=Cappello da Babbo Natale
+aetherhaven.villagerCosmetic.jungleSaplingHat=Cappello di Alberello della Giungla
+aetherhaven.villagerCosmetic.rafflesiaHat=Cappello di Rafflesia
+
+aetherhaven.villagerCosmetic.unlock.success=Hai sbloccato {name} per il guardaroba della tua città.
+aetherhaven.villagerCosmetic.unlock.already=La tua città ha già {name}.
+aetherhaven.villagerCosmetic.unlock.noTown=Ti serve una città per sbloccarlo.
+
+aetherhaven.ui.villagerWardrobe.title=Guardaroba degli Abitanti
+aetherhaven.ui.villagerWardrobe.pickResident=Tocca un abitante per vestirlo.
+aetherhaven.ui.villagerWardrobe.close=Chiudi
+aetherhaven.ui.villagerWardrobe.customizeTitle=Abito
+aetherhaven.ui.villagerWardrobe.customizeHint=Usa le frecce per cambiare ogni aspetto. Il modello a destra mostra la modifica.
+aetherhaven.ui.villagerWardrobe.save=Salva
+aetherhaven.ui.villagerWardrobe.applyToAll=Dai a tutti questo aspetto
+aetherhaven.ui.villagerWardrobe.back=Indietro
+aetherhaven.ui.villagerWardrobe.saved=Abito salvato per questa città.
+aetherhaven.ui.villagerWardrobe.applyToAllSuccess=Tutti in città indossano questo abito.
+aetherhaven.ui.villagerWardrobe.defaultLook=Aspetto predefinito
+aetherhaven.ui.villagerWardrobe.slot.headaccessory=Testa
+aetherhaven.ui.villagerWardrobe.slot.faceaccessory=Viso
+aetherhaven.ui.villagerWardrobe.slot.backaccessory=Schiena
+
+aetherhaven.ui.villagerWardrobe.noUnlocks=Sblocca aspetti con i motivi cosmetici, poi cambiali qui.

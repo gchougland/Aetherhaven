@@ -1,0 +1,25 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: /aetherhaven reload, starter kit, export skin
+
+# === Commands: /aetherhaven (reload, starter kit, export skin) ===
+commands.aetherhaven.root.desc=Comandi di Aetherhaven (/ah)
+commands.aetherhaven.difficulty.desc=Apri la difficoltà dei costi di costruzione della tua città
+commands.aetherhaven.journal.desc=Apri il Diario della città
+commands.aetherhaven.reload.desc=Creativa: ricarica da disco configurazione e dati della mod
+commands.aetherhaven.reload.success=Configurazione e cataloghi risorse di Aetherhaven ricaricati.
+commands.aetherhaven.reload.failure=Ricaricamento fallito: {detail}
+commands.aetherhaven.reload.noPlugin=Il plugin Aetherhaven non è caricato.
+commands.aetherhaven.starterkit.desc=Creativa: ottieni il kit iniziale (bastone di posizionamento, statuto, tavolo di progettazione, bastone edile)
+commands.aetherhaven.starterkit.success=Kit iniziale aggiunto al tuo inventario.
+commands.aetherhaven.starterkit.partial=Kit iniziale consegnato in parte; {failed} oggetto/i non ci stavano (libera spazio nell'inventario).
+
+commands.aetherhaven.exportskin.desc=Creativa: esporta l'aspetto del tuo avatar come file modello
+commands.aetherhaven.exportskin.other.desc=Creativa: esporta l'aspetto dell'avatar di un altro giocatore
+commands.aetherhaven.exportskin.arg.path=Percorso del file di output opzionale (predefinito: dati del plugin/avatar_exports/)
+commands.aetherhaven.exportskin.noSkin=Nessun aspetto del personaggio disponibile per questo giocatore.
+commands.aetherhaven.exportskin.invalidSkin=Convalida dell'aspetto fallita: {detail}
+commands.aetherhaven.exportskin.resolveError=Impossibile convertire l'aspetto in allegati del modello: {detail}
+commands.aetherhaven.exportskin.ioError=Impossibile scrivere {path}: {detail}
+commands.aetherhaven.exportskin.success=JSON del modello scritto in {path}
+
+commands.aetherhaven.createTownsfolk.desc = Crea un personaggio abitante e invialo in privato agli amministratori del sito.

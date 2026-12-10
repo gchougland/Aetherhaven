@@ -1,0 +1,58 @@
+# Carnival Festival villager greetings
+# Full translation keys are aetherhaven_dialogue_festival_carnival.aetherhaven.dialogue.festival.carnival.<lineKey>
+
+aetherhaven.dialogue.festival.carnival.greeting.elder.0=Un carnevale a fine estate. La piazza profuma di spuntini e risate.
+aetherhaven.dialogue.festival.carnival.greeting.elder.1=Ho messo da parte qualche biglietto del festival estivo dagli anni scorsi. Oggi mi sembra il giorno giusto per spenderli.
+
+aetherhaven.dialogue.festival.carnival.greeting.priestess.0=Anche la gioia è una benedizione. Gira la ruota a cuor leggero.
+aetherhaven.dialogue.festival.carnival.greeting.priestess.1=A Gaia piace una città che sa festeggiare insieme.
+
+aetherhaven.dialogue.festival.carnival.greeting.farmer.0=Mi attirano più i palloncini che la ruota. Guardarli fluttuare mi basta.
+aetherhaven.dialogue.festival.carnival.greeting.farmer.1=Se vinco dei biglietti magari compro quel morbido peluche. I bambini lo adorerebbero.
+
+aetherhaven.dialogue.festival.carnival.greeting.innkeeper.0=Ho chiuso presto così tutti potevano venire al carnevale. La decisione migliore della settimana.
+aetherhaven.dialogue.festival.carnival.greeting.innkeeper.1=Che tu vinca o perda, passa più tardi. Terrò qualcosa di fresco per le calde giornate estive.
+
+aetherhaven.dialogue.festival.carnival.greeting.chef.0=Gli spuntini del carnevale vanno bene, ma mi sono comunque portato qualcosina dalla cucina.
+aetherhaven.dialogue.festival.carnival.greeting.chef.1=Scoppiare palloncini mette appetito. Sono venuto preparato.
+
+aetherhaven.dialogue.festival.carnival.greeting.merchant.0=Oggi la moneta sono i biglietti del festival estivo. Mi piacciono gli scambi puliti.
+aetherhaven.dialogue.festival.carnival.greeting.merchant.1=Il mercante del carnevale ha un peluche in cambio di biglietti. Un cosino carino.
+
+aetherhaven.dialogue.festival.carnival.greeting.blacksmith.0=Niente martellate mentre la ruota gira. Anche l'acciaio può aspettare un gioco onesto.
+aetherhaven.dialogue.festival.carnival.greeting.blacksmith.1=Me la cavo meglio col martello che con le freccette. Ci provo lo stesso.
+
+aetherhaven.dialogue.festival.carnival.greeting.florist.0=Quanti colori! I palloncini sembrano fiori che hanno imparato a volare.
+aetherhaven.dialogue.festival.carnival.greeting.florist.1=Esulta forte quando qualcuno vince. Le voci sommesse non hanno mai aiutato un carnevale.
+aetherhaven.dialogue.festival.carnival.greeting.furniture_merchant.0=Stendardi vivaci e folla rumorosa. Mi ricorda un molo affollato.
+aetherhaven.dialogue.festival.carnival.greeting.furniture_merchant.1=Se vinci un premio, mettilo dove la gente possa vederlo.
+
+aetherhaven.dialogue.festival.carnival.greeting.rancher.0=Oggi gli animali riposano. Per una volta i giochi toccano alle persone.
+aetherhaven.dialogue.festival.carnival.greeting.rancher.1=Ho puntato qualche moneta sulla ruota. Il rosso sembra fortunato.
+
+aetherhaven.dialogue.festival.carnival.greeting.miner.0=Laggiù al buio di carnevali se ne vedono pochi. È un bel cambiamento.
+aetherhaven.dialogue.festival.carnival.greeting.miner.1=Per un pomeriggio, freccette e palloncini battono i picconi.
+
+aetherhaven.dialogue.festival.carnival.greeting.logger.0=Mi piace il ticchettio della ruota mentre rallenta.
+aetherhaven.dialogue.festival.carnival.greeting.logger.1=Il suono più bello della giornata è un palloncino che scoppia seguito da un grido felice.
+
+aetherhaven.dialogue.festival.carnival.greeting.builder.0=Banchi solidi. Giochi onesti. Chi ha allestito tutto sapeva che la folla ci si sarebbe appoggiata.
+aetherhaven.dialogue.festival.carnival.greeting.builder.1=Non inseguo ogni premio. Sono qui per il baccano e i colori.
+
+aetherhaven.dialogue.festival.carnival.greeting.crystal_keeper.0=Anche i cristalli possono aspettare mentre la città gioca per un giorno.
+aetherhaven.dialogue.festival.carnival.greeting.crystal_keeper.1=La luce estiva sulla ruota sembra quasi una gemma che prende fuoco.
+
+aetherhaven.dialogue.festival.carnival.greeting.pyrotechnic.0=Un carnevale senza scintille mi fa comunque sorridere. L'anno prossimo magari i fuochi d'artificio.
+aetherhaven.dialogue.festival.carnival.greeting.pyrotechnic.1=Pop, fa il palloncino! Mi ricorda un minuscolo fuoco d'artificio.
+
+aetherhaven.dialogue.festival.carnival.greeting.bard.0=Ho portato una melodia per il carnevale. Chiedimela più tardi e la suonerò.
+aetherhaven.dialogue.festival.carnival.greeting.bard.1=Musica e giochi stanno bene insieme. Ascolta il fischio quando inizia un turno.
+
+aetherhaven.dialogue.festival.carnival.greeting.guild_master.0=Anche gli avventurieri hanno bisogno di un giorno di gare tranquille.
+aetherhaven.dialogue.festival.carnival.greeting.guild_master.1=Proverò i palloncini. La mira conta ovunque.
+
+aetherhaven.dialogue.festival.carnival.greeting.guard.0=Sono qui perché tutto resti amichevole. E anche per guardare la ruota.
+aetherhaven.dialogue.festival.carnival.greeting.guard.1=Oggi niente guai. Solo giochi e buon umore.
+
+aetherhaven.dialogue.festival.carnival.greeting.default.0=È iniziato il carnevale! Prova i palloncini o la ruota.
+aetherhaven.dialogue.festival.carnival.greeting.default.1=Il premio del giorno sono i biglietti del festival estivo. Buon divertimento!

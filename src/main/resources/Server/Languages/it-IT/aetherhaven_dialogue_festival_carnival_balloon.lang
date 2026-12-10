@@ -1,0 +1,31 @@
+# Carnival balloon attendant dialogue
+
+aetherhaven.dialogue.festival_carnival_balloon.speaker=Addetto ai palloncini
+aetherhaven.dialogue.festival_carnival_balloon.main_hub.body=Pronto a scoppiare qualche palloncino? Con dieci monete d'oro hai dieci freccette. Scoppiane più che puoi, poi torna per i biglietti del festival estivo.
+aetherhaven.dialogue.festival_carnival_balloon.main_hub.c_start=Inizia per 10 monete d'oro.
+aetherhaven.dialogue.festival_carnival_balloon.main_hub.c_collect=Sono qui per il mio premio.
+aetherhaven.dialogue.festival_carnival_balloon.main_hub.c_busy=Sta giocando qualcun altro.
+aetherhaven.dialogue.festival_carnival_balloon.main_hub.c_playing=Come sto andando?
+aetherhaven.dialogue.festival_carnival_balloon.main_hub.c_about=Come funziona?
+aetherhaven.dialogue.festival_carnival_balloon.main_hub.c_goodbye=Forse più tardi.
+
+aetherhaven.dialogue.festival_carnival_balloon.about.body=Paga dieci monete d'oro e ti do dieci freccette. I palloncini salgono dal banco. Scoppiali solo con quelle freccette. Parlami di nuovo a turno finito per avere i biglietti. Più scoppi, più biglietti. Scoppia tutti i palloncini e ci aggiungo un modello di cappello a palloncino per il guardaroba cittadino. Vinci tre turni perfetti per ottenere tutti e tre i colori.
+aetherhaven.dialogue.festival_carnival_balloon.about.c_back=Capito.
+
+aetherhaven.dialogue.festival_carnival_balloon.game_started.body=Ecco le tue freccette! Guarda in alto e mira bene. Torna quando i palloncini sono finiti.
+aetherhaven.dialogue.festival_carnival_balloon.game_started.c_ok=Sono pronto!
+
+aetherhaven.dialogue.festival_carnival_balloon.collect_result.body=Bel lavoro! Ecco i tuoi biglietti del festival estivo per i palloncini scoppiati.
+aetherhaven.dialogue.festival_carnival_balloon.collect_result.c_ok=Grazie!
+
+aetherhaven.dialogue.festival_carnival_balloon.collect_perfect.body=Tutti i palloncini! Prendi i biglietti del festival estivo e questo modello di cappello a palloncino per il guardaroba cittadino. Usalo per sbloccare l'aspetto, poi vesti un abitante al guardaroba.
+aetherhaven.dialogue.festival_carnival_balloon.collect_perfect.c_ok=Grazie!
+
+aetherhaven.dialogue.festival_carnival_balloon.collect_perfect_already.body=Di nuovo tutti i palloncini! Ecco i tuoi biglietti del festival estivo. La tua città ha già sbloccato tutti i colori del cappello a palloncino.
+aetherhaven.dialogue.festival_carnival_balloon.collect_perfect_already.c_ok=Grazie!
+
+aetherhaven.dialogue.festival_carnival_balloon.busy.body=Al momento c'è qualcun altro al banco. Torna quando avrà finito.
+aetherhaven.dialogue.festival_carnival_balloon.busy.c_ok=Aspetterò.
+
+aetherhaven.dialogue.festival_carnival_balloon.playing.body=Continua a scoppiare! Parlami di nuovo quando il turno finisce.
+aetherhaven.dialogue.festival_carnival_balloon.playing.c_ok=Torno a giocare!

@@ -1,0 +1,68 @@
+# Market Festival villager greetings
+# Full translation keys are aetherhaven_dialogue_festival_market.aetherhaven.dialogue.festival.market.<lineKey>
+
+aetherhaven.dialogue.festival.market.greeting.default.0=La piazza profuma di torte e fumo di legna. Tutti hanno portato qualcosa da mostrare.
+aetherhaven.dialogue.festival.market.greeting.default.1=Mi piacciono le giornate in cui tutta la città mette in mostra il meglio.
+
+aetherhaven.dialogue.festival.market.greeting.elder.0=Portate i vostri beni migliori alla bancarella della città. Visiterò le bancarelle quando sarete pronti.
+aetherhaven.dialogue.festival.market.greeting.elder.1=Quattro bancarelle, un premio. Riempite insieme la bancarella della città e giudicherò con attenzione.
+
+aetherhaven.dialogue.festival.market.greeting.priestess.0=Una bancarella condivisa è una specie di offerta. Esponete ciò di cui andate fieri.
+aetherhaven.dialogue.festival.market.greeting.priestess.1=Benedirò il giudizio con uno sguardo silenzioso, poi mi godrò le bancarelle.
+
+aetherhaven.dialogue.festival.market.greeting.farmer.0=Ho portato raccolto in più, nel caso la bancarella sembri scarna. L'autunno è generoso con chi ha seminato bene.
+aetherhaven.dialogue.festival.market.greeting.farmer.1=Semi e zucche stanno bene su una tavola del raccolto. Spero che qualcuno abbia portato anche dei fiori.
+
+aetherhaven.dialogue.festival.market.greeting.innkeeper.0=Ho chiuso presto la locanda per riempire la bancarella. Corin avrebbe adorato questa giornata.
+aetherhaven.dialogue.festival.market.greeting.innkeeper.1=Se arriviamo primi, voglio quel peluche su uno scaffale e una baccacuore in cucina.
+
+aetherhaven.dialogue.festival.market.greeting.chef.0=Ho portato delle torte. Una bancarella senza cibo cucinato è una bancarella a metà.
+aetherhaven.dialogue.festival.market.greeting.chef.1=Non affollate il tavolo con lo stesso piatto. Variate.
+
+aetherhaven.dialogue.festival.market.greeting.merchant.0=Qualità e varietà. Così si battono le altre città.
+aetherhaven.dialogue.festival.market.greeting.merchant.1=Non metterei cianfrusaglie sulla bancarella. I giudici se ne accorgono.
+
+aetherhaven.dialogue.festival.market.greeting.blacksmith.0=Una buona lama sul tavolo dice molto di una città.
+aetherhaven.dialogue.festival.market.greeting.blacksmith.1=Posso prestare un attrezzo di scorta se alla bancarella serve del metallo.
+
+aetherhaven.dialogue.festival.market.greeting.florist.0=I fiori fanno sembrare viva una bancarella. Stamattina ho tagliato un mazzo fresco.
+aetherhaven.dialogue.festival.market.greeting.florist.1=Anche un fiore semplice aiuta. Il legno spoglio mette tristezza.
+aetherhaven.dialogue.festival.market.greeting.furniture_merchant.0=In un giorno di mercato si trova sempre qualcosa che vale la pena portare a casa.
+aetherhaven.dialogue.festival.market.greeting.furniture_merchant.1=Tieni d'occhio le bancarelle. I buoni affari non aspettano nessuno.
+
+aetherhaven.dialogue.festival.market.greeting.rancher.0=Lana e uova viaggiano bene. Ho lasciato un cesto vicino alla bancarella.
+aetherhaven.dialogue.festival.market.greeting.rancher.1=Gli animali riposano. Oggi la piazza è delle persone.
+
+aetherhaven.dialogue.festival.market.greeting.miner.0=Una gemma attira l'occhio anche dall'altra parte della piazza.
+aetherhaven.dialogue.festival.market.greeting.miner.1=Il minerale è onesto. Mostra il lavoro fatto durante l'anno.
+
+aetherhaven.dialogue.festival.market.greeting.logger.0=Legna e alberelli sono semplici, ma riempiono bene un tavolo.
+aetherhaven.dialogue.festival.market.greeting.logger.1=Oggi il suono di un mercato animato mi piace più di una foresta silenziosa.
+
+aetherhaven.dialogue.festival.market.greeting.builder.0=Tavoli solidi. Merce onesta. Chi ha allestito tutto sapeva che la folla ci si sarebbe accalcata.
+aetherhaven.dialogue.festival.market.greeting.builder.1=Sono qui per vedere cosa riesce a mettere insieme la città.
+
+aetherhaven.dialogue.festival.market.greeting.crystal_keeper.0=Un cristallo sulla bancarella cattura la luce delle lanterne. Bello e un po' appariscente.
+aetherhaven.dialogue.festival.market.greeting.crystal_keeper.1=Ho messo da parte una piccola pietra, nel caso al tavolo serva un po' di luccichio.
+
+aetherhaven.dialogue.festival.market.greeting.pyrotechnic.0=Niente fuochi d'artificio sul tavolo della gara. Teneteli per le bancarelle a biglietti.
+aetherhaven.dialogue.festival.market.greeting.pyrotechnic.1=Mi piace un mercato che resta allegro anche dopo il giudizio.
+
+aetherhaven.dialogue.festival.market.greeting.bard.0=Suonerò qualcosa di leggero mentre Lyren visita le bancarelle.
+aetherhaven.dialogue.festival.market.greeting.bard.1=Un mercato ha bisogno di una melodia. Anche un giudizio silenzioso merita un po' di musica.
+
+aetherhaven.dialogue.festival.market.greeting.guild_master.0=Il gioco di squadra riempie una bancarella più in fretta di un eroe solo con lo zaino.
+aetherhaven.dialogue.festival.market.greeting.guild_master.1=Sono venuto a vedere se per una volta la città sa lavorare insieme.
+
+aetherhaven.dialogue.festival.market.greeting.guard.0=Sorveglio la bancarella, non faccio acquisti. Più che altro sorveglio.
+aetherhaven.dialogue.festival.market.greeting.guard.1=Giù le mani dalle bancarelle delle altre città. La nostra è quella che riempiamo insieme.
+
+aetherhaven.dialogue.festival.market.choice.fill=Esponi la merce
+aetherhaven.dialogue.festival.market.choice.start=Inizia il giudizio
+aetherhaven.dialogue.festival.market.choice.walking=Lyren sta ancora guardando le bancarelle
+aetherhaven.dialogue.festival.market.choice.results=Vedi chi ha vinto
+aetherhaven.dialogue.festival.market.choice.scoreboard=Guarda la classifica cittadina
+aetherhaven.dialogue.festival.market.choice.shop=Vedi la mia bancarella
+aetherhaven.dialogue.festival.market.choice.how=Come funziona la gara
+aetherhaven.dialogue.festival.market.how.body=Riempite la bancarella della città con un massimo di nove beni. Visito quattro bancarelle e valuto ciò che la vostra città ha esposto. Mescolare tipi diversi dà più punti. Cerco gemme, pesce, frutta, verdura, cibo cucinato, armi, armature, attrezzi, fiori e minerali. Anche il resto conta un po'. Quando ho finito, parlami di nuovo per ritirare il premio e riprendere la merce.
+

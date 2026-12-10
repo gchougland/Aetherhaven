@@ -1,0 +1,45 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: blacksmith repair, dialogue command, banners, building staff items
+
+# === Blacksmith repair: UI results (Java open_blacksmith_repair, not JSON dialogue) ===
+aetherhaven.blacksmith.repair.page.title=Ripara l'equipaggiamento
+aetherhaven.blacksmith.repair.page.hint=Il prezzo dipende dall'usura. Fino a {maxCost} monete d'oro per oggetto. Clicca su una riga per ripararlo, oppure usa Ripara tutto in alto.
+aetherhaven.blacksmith.repair.page.item=Oggetto
+aetherhaven.blacksmith.repair.page.cost=Costo
+aetherhaven.blacksmith.repair.page.durability=Durabilità
+aetherhaven.blacksmith.repair.rowCost={cost} oro
+aetherhaven.blacksmith.repair.fixAll=Ripara tutto
+aetherhaven.blacksmith.repair.fixAll.count={count} oggetti
+aetherhaven.blacksmith.repair.fixAll.success=Riparati {count} oggetti per {cost} oro. Come nuovi.
+aetherhaven.blacksmith.repair.insufficientGold=La tua borsa è troppo leggera per questa riparazione.
+aetherhaven.blacksmith.repair.success={itemName} è di nuovo intero. Come nuovo.
+commands.aetherhaven.dialogue.desc=Debug: apri un albero di dialogo tramite id
+commands.aetherhaven.dialogue.treeId.desc=Id dell'albero di dialogo (esempio aetherhaven_merchant)
+commands.aetherhaven.dialogue.entry.desc=Nodo iniziale facoltativo (predefinito root)
+aetherhaven.interaction.dialogue=Premi [{key}] per parlare
+aetherhaven.banner.quest.completed.primary=Missione Completata
+aetherhaven.banner.quest.completed.secondary={name}
+aetherhaven.banner.assembly.complete.primary=Costruzione Completata
+aetherhaven.banner.assembly.complete.secondary={name}
+aetherhaven.assembly.complete.chat={name} è pronto.
+aetherhaven.assembly.buildStarted.title=Costruzione iniziata
+aetherhaven.assembly.buildStarted.body={name} sta sorgendo. Il cartello del lotto sparisce durante la costruzione.
+aetherhaven.assembly.tracer.none_in_range=Nessuna anteprima di assemblaggio nel raggio (avvicinati o controlla il permesso di costruzione della città).
+aetherhaven.assembly.staff.no_mana=Mana insufficiente per posizionare i blocchi da costruzione. Tieni in mano il bastone per un recupero del mana più rapido, poi riprova.
+aetherhaven.banner.quest.started.primary=Missione Iniziata
+aetherhaven.banner.quest.started.secondary={name}
+aetherhaven.banner.reputation.unlock.primary=Sbloccato
+aetherhaven.banner.reputation.unlock.recipe={item}
+aetherhaven.banner.reputation.unlock.item={item} x{count}
+
+items.Aetherhaven_Building_Staff.name=Bastone edile di rame
+items.Aetherhaven_Building_Staff.description=Costruisci più in fretta presso i cartelli dei lotti. Tieni premuta l'azione secondaria sui segnalini verdi per posizionare fino a un'area di <color is="#4ade80">3×3×3</color> alla volta. L'azione primaria invia un dardo al segnalino più vicino. Concede <color is="#60a5fa">+150 mana massimo</color>. Ogni blocco costa <color is="#60a5fa">1 mana</color>.
+items.Aetherhaven_Building_Staff_Iron.name=Bastone edile di ferro
+items.Aetherhaven_Building_Staff_Iron.description=Come il bastone edile di rame. L'azione secondaria riempie fino a <color is="#4ade80">5×5×5</color> nodi di costruzione evidenziati alla volta. Quando è impugnato, concede <color is="#60a5fa">+250 mana massimo</color> e un recupero del mana più rapido; ogni blocco posizionato costa <color is="#60a5fa">1 mana</color>.
+items.Aetherhaven_Building_Staff_Thorium.name=Bastone edile di torio
+items.Aetherhaven_Building_Staff_Thorium.description=Come il bastone edile di rame. L'azione secondaria riempie fino a <color is="#4ade80">7×7×7</color> nodi di costruzione evidenziati alla volta. Quando è impugnato, concede <color is="#60a5fa">+400 mana massimo</color> e un recupero del mana più rapido; ogni blocco posizionato costa <color is="#60a5fa">1 mana</color>.
+items.Aetherhaven_Building_Staff_Cobalt.name=Bastone edile di cobalto
+items.Aetherhaven_Building_Staff_Cobalt.description=Come il bastone edile di rame. L'azione secondaria riempie fino a <color is="#4ade80">9×9×9</color> nodi di costruzione evidenziati alla volta. Quando è impugnato, concede <color is="#60a5fa">+600 mana massimo</color> e un recupero del mana più rapido; ogni blocco posizionato costa <color is="#60a5fa">1 mana</color>.
+items.Aetherhaven_Building_Staff_Adamantite.name=Bastone edile di adamantite
+items.Aetherhaven_Building_Staff_Adamantite.description=Come il bastone edile di rame. L'azione secondaria riempie fino a <color is="#4ade80">11×11×11</color> nodi di costruzione evidenziati alla volta. Quando è impugnato, concede <color is="#60a5fa">+900 mana massimo</color> e un recupero del mana più rapido; ogni blocco posizionato costa <color is="#60a5fa">1 mana</color>.
+aetherhaven.interaction.cutLoose=Premi [{key}] per tagliare le corde

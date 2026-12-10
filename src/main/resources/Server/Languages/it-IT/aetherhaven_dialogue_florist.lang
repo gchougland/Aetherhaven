@@ -1,0 +1,73 @@
+# Florist dialogue (Ivy Bloomwell)
+
+aetherhaven.dialogue.aetherhaven_florist.root.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.main_hub.fallback=Se ti serve la costruzione del negozio, la casa o una parola su ciò che sta sbocciando, dillo.
+aetherhaven.dialogue.aetherhaven_florist.main_hub.greeting.0=Buongiorno. Oggi le foglie sembrano contente.
+aetherhaven.dialogue.aetherhaven_florist.main_hub.greeting.1=Ho portato semi in più in tasca. Vecchia abitudine.
+aetherhaven.dialogue.aetherhaven_florist.main_hub.greeting.2=La tua città ha una bella luce per far crescere le cose.
+aetherhaven.dialogue.aetherhaven_florist.main_hub.greeting.3=Scusa se sento di terra. Stavo rinvasando prima di venire.
+
+aetherhaven.dialogue.aetherhaven_florist.main_hub.hint.love.0=Fiori freschi o orchidee mi renderebbero felice per tutto il giorno.
+aetherhaven.dialogue.aetherhaven_florist.main_hub.hint.love.1=Portami qualcosa di verde e in fiore se vuoi vedermi sorridere.
+aetherhaven.dialogue.aetherhaven_florist.main_hub.hint.dislike.0=Per favore, non portarmi spazzatura o piante morte.
+aetherhaven.dialogue.aetherhaven_florist.main_hub.hint.dislike.1=Roba del vuoto e ossa non hanno posto in un giardino.
+
+aetherhaven.dialogue.aetherhaven_florist.root.c_house=Volevi parlare di una casa.
+aetherhaven.dialogue.aetherhaven_florist.root.c_house_done=C'è il tuo nome sullo scaffale della casa. Volevo che lo sapessi da me.
+aetherhaven.dialogue.aetherhaven_florist.root.c_house_remind=La casa è ancora in costruzione.
+aetherhaven.dialogue.aetherhaven_florist.root.c_shop_done=Volevo fare il punto ora che il negozio di fiori è in piedi.
+aetherhaven.dialogue.aetherhaven_florist.root.c_shop_complete=Il negozio di fiori è finito. Sono qui per chiudere la faccenda con te.
+aetherhaven.dialogue.aetherhaven_florist.root.c_shop_building=Il negozio sta ancora prendendo forma. Volevo chiedere a che punto siamo.
+aetherhaven.dialogue.aetherhaven_florist.root.c_shop_offer=Voglio aiutarti ad aprire un negozio di fiori in città.
+aetherhaven.dialogue.aetherhaven_florist.root.c_goodbye=Per ora è tutto. Ci vediamo più tardi.
+
+aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.body=Le mie piantine meritano di meglio di casse e ruote di carretto. Mi serve un vero negozio di fiori con spazio per crescere, esporre e respirare. Prendi questo gettone, delimita il lotto con il tuo bastone e paga i materiali indicati sul cartello. Quando sarà in piedi, raggiungimi al bancone per chiudere l'ordine.
+aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.c0=Faremo costruire il tuo negozio.
+aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.c1=Non adesso. Mi serve un po' più di tempo.
+
+aetherhaven.dialogue.aetherhaven_florist.ivy_shop_accepted.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.ivy_shop_accepted.body=Bene. Aspetterò alla locanda con i miei vasi finché la porta non sarà vera. Delimita il negozio dove la luce del sole raggiunga le talee, poi raggiungimi al bancone quando gli scaffali saranno su.
+aetherhaven.dialogue.aetherhaven_florist.ivy_shop_accepted.c0=Ci vediamo quando gli scaffali saranno su.
+
+aetherhaven.dialogue.aetherhaven_florist.ivy_building.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.ivy_building.body=Le piantine si agitano nei loro vassoi. Hai delimitato il lotto e iniziato la costruzione, o devo smettere di contare su un negozio che forse non ci sarà?
+aetherhaven.dialogue.aetherhaven_florist.ivy_building.c0=Per ora devo abbandonare la missione.
+aetherhaven.dialogue.aetherhaven_florist.ivy_building.c1=Ci sto ancora lavorando e andrò avanti.
+
+aetherhaven.dialogue.aetherhaven_florist.ivy_abandoned.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.ivy_abandoned.body=Non importa. Le piante possono aspettare ancora un po' nei loro vasi. Se cambi idea, cercami e riproviamo.
+aetherhaven.dialogue.aetherhaven_florist.ivy_abandoned.c0=Mi pare giusto. Ci vediamo in giro.
+
+aetherhaven.dialogue.aetherhaven_florist.ivy_done.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.ivy_done.body=Oh, guardalo. Luce calda, scaffali onesti e posto per ogni talea che ho portato in viaggio. Le mie piante hanno finalmente una vera casa nella tua città. Grazie per averle aiutate a crescere qui.
+aetherhaven.dialogue.aetherhaven_florist.ivy_done.c0=Felice di aiutare. Cercami se alla città serve più verde.
+
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.body=Il negozio è per il lavoro. Mi piacerebbe comunque una casetta con una finestra soleggiata per i miei amici in vaso e uno scaffale per il tè a fine giornata. Lo stesso lotto casa di tutti, se vuoi.
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.c0=Delimiterò una casa per te.
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.c1=Un'altra volta.
+
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_accepted.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_accepted.body=Quando i muri saranno su, metti il mio nome sul blocco all'interno come richiede lo statuto, poi vieni a dirmelo di persona. Voglio sentirtelo dire prima di cominciare a spostare i vasi.
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_accepted.c0=Lo saprai da me.
+
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_remind.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_remind.body=Fai con calma con la struttura. Quando sarà in piedi, registrami sullo scaffale all'interno, poi torna. Non ti metto fretta. Voglio solo che sia scritto.
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_remind.c0=Capito.
+
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_finish.speaker=Ivy Bloomwell
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_finish.body=Oh, è bellissima. Luce calda, muri tranquilli e giusto lo spazio per qualche vaso in più sul davanzale. Finalmente posso chiamare mio un angolo della tua città.
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_finish.c0=Sono felice che tu abbia una vera porta.
+
+aetherhaven.dialogue.aetherhaven_florist.gift.confirm=Vuoi darmi qualcosa?
+aetherhaven.dialogue.aetherhaven_florist.gift.love=Oh! È perfetto. Sai davvero cosa ama chi ha il pollice verde.
+aetherhaven.dialogue.aetherhaven_florist.gift.like=Che dolce. Grazie per aver pensato a me.
+aetherhaven.dialogue.aetherhaven_florist.gift.neutral=Mmm. Non è proprio il mio genere, ma grazie comunque.
+aetherhaven.dialogue.aetherhaven_florist.gift.dislike=Preferirei non tenerlo. Le piante meritano compagnia migliore.
+
+aetherhaven.dialogue.aetherhaven_florist.birthday.greeting=Sei venuto nel giorno del mio compleanno. Potrei coglierti il fiore più bello.
+aetherhaven.dialogue.aetherhaven_florist.gift.love.birthday=È il mio compleanno e questo regalo è meraviglioso. Mi hai reso felice per tutto il giorno.
+aetherhaven.dialogue.aetherhaven_florist.gift.like.birthday=Un regalo di compleanno così. Hai buon gusto.
+aetherhaven.dialogue.aetherhaven_florist.gift.neutral.birthday=Grazie. Anche un regalo semplice per il mio compleanno significa molto.
+aetherhaven.dialogue.aetherhaven_florist.gift.dislike.birthday=È il mio compleanno e mi hai portato questo. Beh. Apprezzo comunque il pensiero.

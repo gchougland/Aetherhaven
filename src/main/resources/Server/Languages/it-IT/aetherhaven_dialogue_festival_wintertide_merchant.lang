@@ -1,0 +1,24 @@
+# Wintertide merchant dialogue
+
+aetherhaven.dialogue.festival_wintertide_merchant.speaker=Mercante di Wintertide
+aetherhaven.dialogue.festival_wintertide_merchant.main_hub.body=Neve sulla piazza, doni tra le mani. Posso dirti a chi fare un regalo, e accetto biglietti del festival invernale per la merce delle feste.
+aetherhaven.dialogue.festival_wintertide_merchant.main_hub.c_who=A chi devo fare un regalo?
+aetherhaven.dialogue.festival_wintertide_merchant.main_hub.c_done=Ho già fatto il mio regalo.
+aetherhaven.dialogue.festival_wintertide_merchant.main_hub.c_shop=Mostrami la tua merce.
+aetherhaven.dialogue.festival_wintertide_merchant.main_hub.c_about=Come funziona lo scambio di regali?
+aetherhaven.dialogue.festival_wintertide_merchant.main_hub.c_goodbye=Forse più tardi.
+
+aetherhaven.dialogue.festival_wintertide_merchant.assigned.body=Dovresti fare un regalo a {name}. Tienilo segreto per tutti gli altri.
+aetherhaven.dialogue.festival_wintertide_merchant.assigned.c_back=Capito.
+
+aetherhaven.dialogue.festival_wintertide_merchant.about.body=Chiedimi a chi devi fare un regalo. Trova qualcosa che potrebbe piacergli, poi consegnalo di persona. Se vive in città, parlagli tenendo in mano il regalo e scegli il regalo di Wintertide. Se è un membro della città presente, interagisci con lui tenendo in mano il regalo. Dirà cosa ne pensa e tu ricevi biglietti del festival invernale. Dopo che hai fatto il tuo regalo, un abitante ne porterà uno anche a te.
+aetherhaven.dialogue.festival_wintertide_merchant.about.c_back=Capito.
+
+aetherhaven.dialogue.festival_wintertide_merchant.already_given.body=Hai già fatto il tuo regalo di Wintertide. Goditi la piazza e, se vuoi, spendi i biglietti da me.
+aetherhaven.dialogue.festival_wintertide_merchant.already_given.c_back=Grazie.
+
+aetherhaven.dialogue.festival_wintertide_merchant.not_member.body=Questa giornata dei regali è per chi vive in questa città. Puoi comunque guardare il mio negozio.
+aetherhaven.dialogue.festival_wintertide_merchant.not_member.c_back=Darò un'occhiata.
+
+aetherhaven.dialogue.festival_wintertide_merchant.no_assignment.body=Per ora non ho nessuno a cui farti fare un regalo. Torna a parlarmi tra un attimo.
+aetherhaven.dialogue.festival_wintertide_merchant.no_assignment.c_back=Ritenterò.

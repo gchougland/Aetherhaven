@@ -1,0 +1,50 @@
+# Pig Racing Festival race merchant dialogue
+
+aetherhaven.dialogue.festival_pig_race_merchant.speaker=Mercante delle corse
+aetherhaven.dialogue.festival_pig_race_merchant.main_hub.body=Benvenuto alle corse dei maiali! Punta monete d'oro su un maiale, aspetta pure che si uniscano alcuni amici, poi dimmi quando partire. I vincitori tornano per i biglietti del festival primaverile.
+aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_bet=Voglio fare una scommessa.
+aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_start=Fai partire la corsa!
+aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_collect=Sono qui per la mia vincita.
+aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_loss=Com'è andato il mio maiale?
+aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_shop=Mostrami la tua merce.
+aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_about=Come funzionano le corse?
+aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_goodbye=Forse più tardi.
+
+aetherhaven.dialogue.festival_pig_race_merchant.about.body=Scegli quante monete d'oro puntare, poi scegli un maiale. Quando tutti quelli che vogliono partecipare hanno scommesso, chiedimi di partire. Ogni maiale corre al proprio passo. Se il tuo arriva primo, parlami di nuovo per i biglietti del festival primaverile. Le puntate più alte pagano di più.
+aetherhaven.dialogue.festival_pig_race_merchant.about.c_back=Capito.
+
+aetherhaven.dialogue.festival_pig_race_merchant.bet_amount.body=Quante monete d'oro punti?
+aetherhaven.dialogue.festival_pig_race_merchant.bet_amount.c_10=10 monete d'oro
+aetherhaven.dialogue.festival_pig_race_merchant.bet_amount.c_25=25 monete d'oro
+aetherhaven.dialogue.festival_pig_race_merchant.bet_amount.c_50=50 monete d'oro
+aetherhaven.dialogue.festival_pig_race_merchant.bet_amount.c_100=100 monete d'oro
+aetherhaven.dialogue.festival_pig_race_merchant.bet_amount.c_back=Lascia stare.
+
+aetherhaven.dialogue.festival_pig_race_merchant.bet_pig.body=Per quale maiale fai il tifo?
+aetherhaven.dialogue.festival_pig_race_merchant.bet_pig.c_pig=Il maiale rosa
+aetherhaven.dialogue.festival_pig_race_merchant.bet_pig.c_boar=Il cinghiale
+aetherhaven.dialogue.festival_pig_race_merchant.bet_pig.c_undead=Il maiale non morto
+aetherhaven.dialogue.festival_pig_race_merchant.bet_pig.c_wild=Il maiale peloso
+aetherhaven.dialogue.festival_pig_race_merchant.bet_pig.c_back=Scegli un altro importo.
+
+aetherhaven.dialogue.festival_pig_race_merchant.bet_placed.body=La tua scommessa è registrata! Dimmi quando vuoi far partire la corsa. Fino ad allora gli altri possono ancora scommettere.
+aetherhaven.dialogue.festival_pig_race_merchant.bet_placed.c_back=Va bene.
+
+aetherhaven.dialogue.festival_pig_race_merchant.bet_failed.body=Non ho potuto accettare la scommessa. Controlla le tue monete d'oro e assicurati che non ci sia già una corsa in atto.
+aetherhaven.dialogue.festival_pig_race_merchant.bet_failed.c_back=Ritenterò.
+
+aetherhaven.dialogue.festival_pig_race_merchant.race_started.body=Vai alla pista! Partiranno tra un attimo. Torna quando è finita.
+aetherhaven.dialogue.festival_pig_race_merchant.race_started.c_back=Sto guardando!
+
+aetherhaven.dialogue.festival_pig_race_merchant.race_busy.body=C'è già una corsa in atto. Aspetta che i maiali arrivino prima di farne partire un'altra.
+aetherhaven.dialogue.festival_pig_race_merchant.race_busy.c_back=Aspetterò.
+
+aetherhaven.dialogue.festival_pig_race_merchant.collect_win.body=Il tuo maiale ha vinto! Ecco i tuoi biglietti del festival primaverile.
+aetherhaven.dialogue.festival_pig_race_merchant.collect_win.c_back=Grazie!
+
+aetherhaven.dialogue.festival_pig_race_merchant.collect_none.body=Al momento non c'è nulla per te. Scommetti sulla prossima corsa e spera di vincere.
+aetherhaven.dialogue.festival_pig_race_merchant.collect_none.c_back=Mi pare giusto.
+
+aetherhaven.dialogue.festival_pig_race_merchant.race_lost.body=Mi dispiace, amico, il tuo maiale non è arrivato primo. Pronto a tentare un'altra corsa?
+aetherhaven.dialogue.festival_pig_race_merchant.race_lost.c_bet=Voglio scommettere di nuovo.
+aetherhaven.dialogue.festival_pig_race_merchant.race_lost.c_back=Forse più tardi.

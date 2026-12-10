@@ -1,0 +1,215 @@
+# Townsfolk personality greeting lines
+
+aetherhaven.townsfolk.personality.cheerful.greeting.1=Ciao! È sempre bello vedere una faccia amichevole in giro per la città.
+aetherhaven.townsfolk.personality.cheerful.greeting.2=Salve! Spero che la tua giornata stia andando bene finora.
+aetherhaven.townsfolk.personality.cheerful.greeting.3=Oh, ciao! Stavo giusto pensando a quanto siamo fortunati a vivere qui.
+aetherhaven.townsfolk.personality.cheerful.greeting.4=Ehi! Che piacere incontrarti. Ero già di ottimo umore e ora lo sono ancora di più.
+aetherhaven.townsfolk.personality.cheerful.greeting.5=Ciao di nuovo! Se ti servono indicazioni o un sorriso, ne ho in abbondanza.
+
+aetherhaven.townsfolk.personality.shy.greeting.1=Oh, ciao. Non volevo fissarti.
+aetherhaven.townsfolk.personality.shy.greeting.2=Ciao. Scusa, non sono molto brava ad attaccare discorso.
+aetherhaven.townsfolk.personality.shy.greeting.3=Ciao. Stavo solo passando. Non farci caso, ti prego.
+aetherhaven.townsfolk.personality.shy.greeting.4=Oh. Ciao. Spero di non essere d'intralcio.
+aetherhaven.townsfolk.personality.shy.greeting.5=Salve. Cercherò di non tormentarti con le chiacchiere.
+
+aetherhaven.townsfolk.personality.curious.greeting.1=Hai visto qualcosa di interessante da queste parti di recente?
+aetherhaven.townsfolk.personality.curious.greeting.2=Ciao! Mi chiedevo cosa porti in giro la gente oggi per la città.
+aetherhaven.townsfolk.personality.curious.greeting.3=Ciao. Ti dispiace se ti chiedo dove sei diretto? Mi piace sapere come si collega la città.
+aetherhaven.townsfolk.personality.curious.greeting.4=Oh, ciao! Cerco sempre una storia nuova o uno strano dettaglio su cui scervellarmi.
+aetherhaven.townsfolk.personality.curious.greeting.5=Salve. Hai l'aria di aver visto qualcosa di cui vale la pena parlare.
+
+aetherhaven.townsfolk.personality.stoic.greeting.1=Ciao.
+aetherhaven.townsfolk.personality.stoic.greeting.2=Salve.
+aetherhaven.townsfolk.personality.stoic.greeting.3=Sì?
+aetherhaven.townsfolk.personality.stoic.greeting.4=Sono qui se ti serve qualcosa.
+aetherhaven.townsfolk.personality.stoic.greeting.5=Avanti, allora.
+
+aetherhaven.townsfolk.personality.mischievous.greeting.1=Se più tardi senti un botto, non sono stato io. Assolutamente.
+aetherhaven.townsfolk.personality.mischievous.greeting.2=Ciao! Stavo giusto progettando qualcosa di innocuo. Probabilmente.
+aetherhaven.townsfolk.personality.mischievous.greeting.3=Salve. Sembri uno che avrebbe bisogno di un po' di brio. Forse conosco qualcuno.
+aetherhaven.townsfolk.personality.mischievous.greeting.4=Oh, momento perfetto. Mi serviva un testimone che non faccia la spia.
+aetherhaven.townsfolk.personality.mischievous.greeting.5=Ehi! Promettimi che non lo ripeterai, ma forse ho lasciato una sorpresa a qualcuno.
+
+aetherhaven.townsfolk.personality.homebody.greeting.1=Ciao. Stavo pensando di tornare presto a casa.
+aetherhaven.townsfolk.personality.homebody.greeting.2=Salve. Niente batte il mio focolare, quando finalmente ci arrivo.
+aetherhaven.townsfolk.personality.homebody.greeting.3=Oh, ciao. Sono uscito solo per una commissione breve. Breve per me, almeno.
+aetherhaven.townsfolk.personality.homebody.greeting.4=Salve. Ho lasciato un bollitore sul fuoco a casa, quindi non devo trattenermi.
+aetherhaven.townsfolk.personality.homebody.greeting.5=Ciao. La città va bene, ma la mia poltrona a casa conosce il mio nome.
+
+aetherhaven.townsfolk.personality.sporty.greeting.1=Ehi! Stavo per andare a fare una corsa. Ti unisci?
+aetherhaven.townsfolk.personality.sporty.greeting.2=Ciao! Cerco di restare agile. Un piccolo stretching adesso mi evita guai dopo.
+aetherhaven.townsfolk.personality.sporty.greeting.3=Salve. Mi sono tenuto in attività. Mi tiene su il morale.
+aetherhaven.townsfolk.personality.sporty.greeting.4=Oh, ciao! Contavo i passi a mente. Vecchia abitudine.
+aetherhaven.townsfolk.personality.sporty.greeting.5=Ehi! Se ti serve qualcuno con cui fare a gara fino al prossimo angolo, sono la persona giusta.
+
+# Hobby traits
+
+aetherhaven.townsfolk.personality.adventurer.greeting.1=Ciao! Ho sentito uno strano rumore oltre i confini della città. Magari più tardi vado a vedere.
+aetherhaven.townsfolk.personality.adventurer.greeting.2=Salve. Ogni strada fuori dalla città sembra una storia in attesa di accadere.
+aetherhaven.townsfolk.personality.adventurer.greeting.3=Oh, ciao. Sembri uno che è stato in giro. Ti rispetto per questo.
+aetherhaven.townsfolk.personality.adventurer.greeting.4=Ehi! Viaggio sempre leggero, nel caso mi chiami l'orizzonte.
+aetherhaven.townsfolk.personality.adventurer.greeting.5=Salve. Tengo una lista dei posti dove non sono ancora stato. È una lista lunga.
+
+aetherhaven.townsfolk.personality.crafty.greeting.1=Ciao. Ho finalmente messo a squadra gli incastri sul mio banco da lavoro.
+aetherhaven.townsfolk.personality.crafty.greeting.2=Salve. Sono tra un progetto e l'altro, ma sto già abbozzando il prossimo nella mia testa.
+aetherhaven.townsfolk.personality.crafty.greeting.3=Oh, ciao. Se ti serve qualcosa di riparato, chiedilo con gentilezza e magari ti aiuto.
+aetherhaven.townsfolk.personality.crafty.greeting.4=Ehi! Ho la colla sulle mani e le idee nelle tasche. Giornata piena.
+aetherhaven.townsfolk.personality.crafty.greeting.5=Salve. Misuro due volte per scusarmi una volta sola.
+
+aetherhaven.townsfolk.personality.gardener.greeting.1=Ciao! Il mio giardino a casa avrebbe bisogno di pioggia, o di complimenti. Quando torno gli offro entrambi.
+aetherhaven.townsfolk.personality.gardener.greeting.2=Salve. Parlo alle piante. Ascoltano meglio della maggior parte delle persone.
+aetherhaven.townsfolk.personality.gardener.greeting.3=Oh, ciao. Se calpesti delle piantine in città, me ne accorgo. Con garbo, ma me ne accorgo.
+aetherhaven.townsfolk.personality.gardener.greeting.4=Ehi! Pensavo al compost e alla felicità. Per me sono la stessa categoria.
+aetherhaven.townsfolk.personality.gardener.greeting.5=Salve. Un buon raccolto comincia con la pazienza. Ne ho in abbondanza.
+
+aetherhaven.townsfolk.personality.fisher.greeting.1=Ciao. I pesci grossi sanno sempre quando li stai guardando.
+aetherhaven.townsfolk.personality.fisher.greeting.2=Salve. Scambio volentieri una storia di pesci con una voce di corridoio fresca.
+aetherhaven.townsfolk.personality.fisher.greeting.3=Oh, ciao. La pazienza è tutto il lavoro. Il resto è fortuna ed esca.
+aetherhaven.townsfolk.personality.fisher.greeting.4=Ehi! Giuro che quello che mi è scappato è più grande ogni volta che lo racconto.
+aetherhaven.townsfolk.personality.fisher.greeting.5=Salve. L'acqua calma insegna più delle folle rumorose.
+
+aetherhaven.townsfolk.personality.bookworm.greeting.1=Scusa, ero perso in un capitolo. Che cosa ti serviva?
+aetherhaven.townsfolk.personality.bookworm.greeting.2=Ciao. Ho lasciato un segnalibro a casa in un posto importantissimo.
+aetherhaven.townsfolk.personality.bookworm.greeting.3=Salve. Leggo ogni volta che posso. È meglio dei convenevoli, senza offesa.
+aetherhaven.townsfolk.personality.bookworm.greeting.4=Oh, ciao. Se conosci un bel titolo, raccolgo sempre consigli.
+aetherhaven.townsfolk.personality.bookworm.greeting.5=Salve. Ricordo le citazioni meglio dei nomi. A volte è un problema.
+
+aetherhaven.townsfolk.personality.foodie.greeting.1=Ciao! Hai l'aria di uno che mangia con cognizione di causa. Lo rispetto.
+aetherhaven.townsfolk.personality.foodie.greeting.2=Salve. Vado sempre a caccia di qualunque cosa abbia un buon profumo in qualche cucina.
+aetherhaven.townsfolk.personality.foodie.greeting.3=Oh, ciao. Posso parlare di spezie più a lungo di quanto la gente trovi educato.
+aetherhaven.townsfolk.personality.foodie.greeting.4=Ehi! Ho mangiato bene l'ultima volta che ho cucinato a casa. Ho intenzione di ripetermi.
+aetherhaven.townsfolk.personality.foodie.greeting.5=Salve. La vita è troppo breve per una zuppa insipida.
+
+aetherhaven.townsfolk.personality.musical.greeting.1=Ciao! Non riesco a non battere il tempo quando la brezza fa tintinnare le cose. Mi capisci.
+aetherhaven.townsfolk.personality.musical.greeting.2=Salve. Canticchio quando sono felice. Sto canticchiando ora, quindi trai le tue conclusioni.
+aetherhaven.townsfolk.personality.musical.greeting.3=Oh, ciao. Ho lasciato lo strumento a casa, ma il ritmo ce l'ho ancora in testa.
+aetherhaven.townsfolk.personality.musical.greeting.4=Ehi! Se canticchi una nota, probabilmente faccio l'armonia senza volerlo.
+aetherhaven.townsfolk.personality.musical.greeting.5=Salve. Una buona melodia risolve un sacco di piccoli problemi.
+
+# Negative and prickly traits
+
+aetherhaven.townsfolk.personality.lazy.greeting.1=Oh. Sei tu. Non stavo facendo un pisolino. Stavo valutando la sedia.
+aetherhaven.townsfolk.personality.lazy.greeting.2=Salve. Se questa conversazione prevede delle scale, temo di non poter aiutare.
+aetherhaven.townsfolk.personality.lazy.greeting.3=Ciao. Stavo per fare qualcosa di produttivo. Prima o poi.
+aetherhaven.townsfolk.personality.lazy.greeting.4=Ehi. Ho trovato un posto comodo e sarebbe scortese abbandonarlo.
+aetherhaven.townsfolk.personality.lazy.greeting.5=Oh, ciao. Prima o poi ci arrivo. È tutta la mia filosofia.
+
+aetherhaven.townsfolk.personality.grumpy.greeting.1=Che c'è? Avevo un bell'umore finché la gente non ha iniziato a parlarmi.
+aetherhaven.townsfolk.personality.grumpy.greeting.2=Salve. Cerca di non peggiorare le cose.
+aetherhaven.townsfolk.personality.grumpy.greeting.3=Ciao. Non sono dell'umore, ma eccoci qui.
+aetherhaven.townsfolk.personality.grumpy.greeting.4=Oh, fantastico. Compagnia. Proprio quello che mi serviva.
+aetherhaven.townsfolk.personality.grumpy.greeting.5=Ehi. Sii breve e forse sopravviviamo entrambi.
+
+aetherhaven.townsfolk.personality.rude.greeting.1=Sei di mezzo. Levati.
+aetherhaven.townsfolk.personality.rude.greeting.2=Non ho tempo per le chiacchiere. Né per i discorsi lunghi. Per nessun discorso, davvero.
+aetherhaven.townsfolk.personality.rude.greeting.3=Che vuoi? Fai in fretta.
+aetherhaven.townsfolk.personality.rude.greeting.4=Ero impegnato a ignorare la gente. Mi hai interrotto.
+aetherhaven.townsfolk.personality.rude.greeting.5=Salve. No, non sono felice di vederti. Prova con qualcuno di più gentile.
+
+aetherhaven.townsfolk.personality.gloomy.greeting.1=Salve. Una pioggia si adatterebbe meglio al mio umore. O la neve. Qualunque cosa cupa.
+aetherhaven.townsfolk.personality.gloomy.greeting.2=Ciao. Pensavo a come nulla duri. Allegro, lo so.
+aetherhaven.townsfolk.personality.gloomy.greeting.3=Oh, ciao. Spero che la tua giornata vada meglio di quanto mi aspetti che vada la mia.
+aetherhaven.townsfolk.personality.gloomy.greeting.4=Ehi. Il mondo continua a girare. Non so perché.
+aetherhaven.townsfolk.personality.gloomy.greeting.5=Salve. Ho portato il mio ombrello e i miei dubbi.
+
+aetherhaven.townsfolk.personality.snooty.greeting.1=Hmm. I tuoi stivali sono più rumorosi di quanto la moda permetta.
+aetherhaven.townsfolk.personality.snooty.greeting.2=Salve. Suppongo che a qualcuno piaccia la conversazione volgare. Io non sono tra questi.
+aetherhaven.townsfolk.personality.snooty.greeting.3=Oh. Di nuovo tu. Che banalità.
+aetherhaven.townsfolk.personality.snooty.greeting.4=Ciao. Mi godevo la mia compagnia. È superiore.
+aetherhaven.townsfolk.personality.snooty.greeting.5=Salve. Cerca di tenere il passo. Non mi ripeto per chiunque.
+
+aetherhaven.townsfolk.personality.impatient.greeting.1=Sì? Sì? Vieni al punto.
+aetherhaven.townsfolk.personality.impatient.greeting.2=Salve. Ho posti dove andare. Parecchi, tutti insieme.
+aetherhaven.townsfolk.personality.impatient.greeting.3=Ciao. Il tempo scorre. Anch'io, in senso figurato.
+aetherhaven.townsfolk.personality.impatient.greeting.4=Oh, ciao. Salta i preamboli, per favore.
+aetherhaven.townsfolk.personality.impatient.greeting.5=Ehi. Ho già perso la pazienza. Ora sto perdendo tempo.
+
+aetherhaven.townsfolk.personality.gossipy.greeting.1=Non indovineresti mai chi stava litigando in città. Anzi, forse sì.
+aetherhaven.townsfolk.personality.gossipy.greeting.2=Aspetta, prima di andare, hai sentito della nuova staccionata che qualcuno ha messo su?
+aetherhaven.townsfolk.personality.gossipy.greeting.3=Salve! Ho notizie. Beh, dicerie. Più o meno è lo stesso.
+aetherhaven.townsfolk.personality.gossipy.greeting.4=Ciao. Ho sentito una cosa succosa e devo dirla a qualcuno.
+aetherhaven.townsfolk.personality.gossipy.greeting.5=Oh, perfetto. Speravo di avere un pubblico.
+
+aetherhaven.townsfolk.personality.cynical.greeting.1=Certo, oggi sarà diverso. Lo dicono tutti.
+aetherhaven.townsfolk.personality.cynical.greeting.2=Salve. Se qualcuno ti offre un affare, controlla le tasche dopo.
+aetherhaven.townsfolk.personality.cynical.greeting.3=Ciao. Ho visto abbastanza promesse da riempire un magazzino.
+aetherhaven.townsfolk.personality.cynical.greeting.4=Oh, ciao. La fiducia si guadagna. La mia è costosa.
+aetherhaven.townsfolk.personality.cynical.greeting.5=Ehi. Spera nel meglio, pianifica il caos. È il mio motto.
+
+aetherhaven.townsfolk.personality.dramatic.greeting.1=Nessuno capisce il peso che porto. Per lo più è la spesa, ma comunque.
+aetherhaven.townsfolk.personality.dramatic.greeting.2=Salve! Questa città ricorderà il giorno in cui sono inciampato in quel ciottolo. Ricordatelo.
+aetherhaven.townsfolk.personality.dramatic.greeting.3=Ciao. Sento tutto a pieno volume. Anche questo saluto.
+aetherhaven.townsfolk.personality.dramatic.greeting.4=Oh, destino! Hai incrociato di nuovo il mio cammino.
+aetherhaven.townsfolk.personality.dramatic.greeting.5=Ehi! La mia vita è una saga e tu sei nell'ultimo capitolo.
+
+aetherhaven.townsfolk.personality.bitter.greeting.1=Bel tempo. Per chi se lo meritava, intendo.
+aetherhaven.townsfolk.personality.bitter.greeting.2=Salve. Sorridevo di più. Poi ho capito come funzionano i calendari.
+aetherhaven.townsfolk.personality.bitter.greeting.3=Ciao. Alcuni hanno fortuna. Io ricevo promemoria.
+aetherhaven.townsfolk.personality.bitter.greeting.4=Oh, ciao. Spero che ti goda qualunque cosa bella accada dopo. Io sarò qui in disparte.
+aetherhaven.townsfolk.personality.bitter.greeting.5=Ehi. Non sono arrabbiato. Sono solo stanco di restare deluso.
+
+aetherhaven.townsfolk.personality.stingy.greeting.1=Non offro da bere. E nemmeno da mangiare.
+aetherhaven.townsfolk.personality.stingy.greeting.2=Salve. Quella moneta che hai fatto cadere? Chi trova tiene. L'ho trovata mentalmente.
+aetherhaven.townsfolk.personality.stingy.greeting.3=Ciao. Conto due volte ciò che spendo e mai ciò che presto.
+aetherhaven.townsfolk.personality.stingy.greeting.4=Oh, ciao. Se si tratta di condividere, non ho portato niente.
+aetherhaven.townsfolk.personality.stingy.greeting.5=Ehi. La mia borsa resta chiusa e i miei consigli sono gratis. Scegli.
+
+aetherhaven.townsfolk.personality.blunt.greeting.1=Sembri stanco. Dovresti rimediare.
+aetherhaven.townsfolk.personality.blunt.greeting.2=Salve. Dico quello che altri non dicono. Quel cappello è una scelta.
+aetherhaven.townsfolk.personality.blunt.greeting.3=Ciao. Non edulcoro. Fa risparmiare tempo.
+aetherhaven.townsfolk.personality.blunt.greeting.4=Oh, ciao. Hai chiesto sincerità. È stato il tuo primo errore.
+aetherhaven.townsfolk.personality.blunt.greeting.5=Ehi. Ho buone intenzioni. È solo che non sembra.
+
+aetherhaven.townsfolk.personality.silly.greeting.1=Salve! Ho appena insegnato a una gallina a rispondere ai gesti da jazz. Va abbastanza bene.
+aetherhaven.townsfolk.personality.silly.greeting.2=Ciao. Ho dato un nome a ogni sassolino di questo sentiero. Non chiedermi di presentarteli tutti insieme.
+aetherhaven.townsfolk.personality.silly.greeting.3=Oh, ehi. Mi sto esercitando con la faccia seria nel caso passi qualcuno importante. Questa come va?
+aetherhaven.townsfolk.personality.silly.greeting.4=Salve. Ho messo due calzini diversi di proposito. È uno stile e lo difendo.
+aetherhaven.townsfolk.personality.silly.greeting.5=Ehi! Scommetto cinque monete che riesco a farti sorridere prima che questa conversazione finisca. Nessuna pressione.
+
+aetherhaven.townsfolk.personality.kweebec_forestfolk.greeting.1=Oh, ciao! Il muschio è morbido oggi. Di solito porta fortuna ai visitatori.
+aetherhaven.townsfolk.personality.kweebec_forestfolk.greeting.2=Ciao. Ascoltavo il ronzio delle radici. Dicono che la città stia crescendo bene.
+aetherhaven.townsfolk.personality.kweebec_forestfolk.greeting.3=Salve, amico. Hai sentito l'odore della linfa nella brezza? Dolce come una promessa.
+aetherhaven.townsfolk.personality.kweebec_forestfolk.greeting.4=Ehi! Ho potato un cespuglio prima e mi ha ringraziato. Credo conti come un complimento.
+aetherhaven.townsfolk.personality.kweebec_forestfolk.greeting.5=Oh, ciao. Se ti serve ombra, conosco ogni angolo frondoso da queste parti.
+
+aetherhaven.townsfolk.personality.klops_trader.greeting.1=Salve! Prezzi onesti e peso giusto. Così i Klops si fanno degli amici.
+aetherhaven.townsfolk.personality.klops_trader.greeting.2=Ciao. Le mie tasche tintinnano, ma i miei affari sono stabili. Che cosa ti porta qui?
+aetherhaven.townsfolk.personality.klops_trader.greeting.3=Oh, ciao. Sento ancora la polvere di minerale di stamattina. Vecchia abitudine, buona memoria.
+aetherhaven.townsfolk.personality.klops_trader.greeting.4=Ehi! Ho già contato le monete due volte. La terza è solo per divertimento.
+aetherhaven.townsfolk.personality.klops_trader.greeting.5=Salve. Se senti un tintinnio, sono io che cammino. Se senti ridere, sono ancora io dopo una buona vendita.
+
+aetherhaven.townsfolk.personality.slothian_canopy.greeting.1=Salve... Riposavo gli occhi. Ora si aprono. Lentamente.
+aetherhaven.townsfolk.personality.slothian_canopy.greeting.2=Ciao. La volta arborea mi ha insegnato la pazienza. Sto ancora imparando. Nessuna fretta.
+aetherhaven.townsfolk.personality.slothian_canopy.greeting.3=Oh, ciao. Ho fatto la strada lunga. Ogni passo valeva la vista.
+aetherhaven.townsfolk.personality.slothian_canopy.greeting.4=Ehi, tu. Mi servirebbe un pisolino, ma anche parlare con te suona bene.
+aetherhaven.townsfolk.personality.slothian_canopy.greeting.5=Salve, amico. La brezza lassù è dolce oggi. Fermati un po' se ti va.
+
+aetherhaven.townsfolk.personality.feran_sunseeker.greeting.1=Salve! Il sole mi ha scaldato il pelo al punto giusto. Bella giornata per girare per la città.
+aetherhaven.townsfolk.personality.feran_sunseeker.greeting.2=Ciao. Ho sentito un profumo di spezie dal mercato. Il mio naso ti saluta.
+aetherhaven.townsfolk.personality.feran_sunseeker.greeting.3=Oh, ehi. Ho camminato per dune lontane prima di fermarmi qui. Mi manca ancora la sabbia aperta.
+aetherhaven.townsfolk.personality.feran_sunseeker.greeting.4=Salve! Se ti servono indicazioni, segui le pietre calde. Hanno guidato bene me.
+aetherhaven.townsfolk.personality.feran_sunseeker.greeting.5=Ciao. Le mie orecchie si agitano quando passano delle storie. Ne hai una per me?
+
+aetherhaven.townsfolk.personality.outlander_wildbound.greeting.1=Salve. Resto ai margini della città. I vecchi sentieri sembrano più sicuri delle folle fitte.
+aetherhaven.townsfolk.personality.outlander_wildbound.greeting.2=Ciao. Il vento delle terre selvagge mi segue ancora. Non mi dispiace la compagnia.
+aetherhaven.townsfolk.personality.outlander_wildbound.greeting.3=Oh. Mi hai trovato. So tracciare meglio di quanto so nascondermi. Che cosa ti serve?
+aetherhaven.townsfolk.personality.outlander_wildbound.greeting.4=Salve. Ho lasciato i boschi profondi, non le mie abitudini. Passi silenziosi, cielo aperto.
+aetherhaven.townsfolk.personality.outlander_wildbound.greeting.5=Ciao. Ora gli abitanti della città fissano meno. Anch'io fisso meno. Progressi.
+
+aetherhaven.townsfolk.personality.skeleton_bonedry.greeting.1=Salve. Ancora in piedi. Ancora a parlare. Considerala una buona giornata.
+aetherhaven.townsfolk.personality.skeleton_bonedry.greeting.2=Ciao. Le mie giunture scricchiolano a ritmo. La chiamo musica. Musica sommessa.
+aetherhaven.townsfolk.personality.skeleton_bonedry.greeting.3=Oh, ciao. Senza pelle, nessun problema. Ricordo comunque i sorrisi.
+aetherhaven.townsfolk.personality.skeleton_bonedry.greeting.4=Ehi. La gente mi chiede se ho freddo. Rispondo che sono ben arieggiato.
+aetherhaven.townsfolk.personality.skeleton_bonedry.greeting.5=Salve, amico. Stamattina ho scricchiolato meno. Dev'essere il tempo calmo.
+
+aetherhaven.townsfolk.personality.trork_stoneheart.greeting.1=Salve. Città forte. Buone mura. A me piacciono le mura.
+aetherhaven.townsfolk.personality.trork_stoneheart.greeting.2=Ciao. Fame dopo. Ora parlo. Buono scambio.
+aetherhaven.townsfolk.personality.trork_stoneheart.greeting.3=Oh. Tu piccolo. Io gentile. Quasi sempre gentile.
+aetherhaven.townsfolk.personality.trork_stoneheart.greeting.4=Salve. Oggi sollevato pietra. Braccia contente. Anche bocca contenta se arriva cibo.
+aetherhaven.townsfolk.personality.trork_stoneheart.greeting.5=Ehi. Trork resta. Tu resti? Anche visita breve va bene.
+
+aetherhaven.townsfolk.personality.mannequin_display.greeting.1=Salve. So reggere questa posa molto bene. Anni di pratica.
+aetherhaven.townsfolk.personality.mannequin_display.greeting.2=Ciao. Questi vestiti mi stanno meglio che su un espositore. Così mi dicono.
+aetherhaven.townsfolk.personality.mannequin_display.greeting.3=Oh, ciao. Non sbatto molto le palpebre. Risparmio energia per le chiacchierate amichevoli.
+aetherhaven.townsfolk.personality.mannequin_display.greeting.4=Ehi! Sto qui di proposito. La vita di città si addice a una struttura solida.
+aetherhaven.townsfolk.personality.mannequin_display.greeting.5=Salve, amico. Una volta il vento ha provato a farmi cadere. Sono rimasto in piedi. Momento di orgoglio.

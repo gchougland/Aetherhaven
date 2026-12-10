@@ -1,0 +1,9 @@
+# Split from server.lang - dialogue bundle (aetherhaven_dialogue_follow)
+# Full translation keys are aetherhaven_dialogue_follow.<lineKey> (see Hytale I18nModule).
+aetherhaven.dialogue.follow.start=Seguimi
+aetherhaven.dialogue.follow.stop=Smetti di seguirmi
+aetherhaven.dialogue.follow.limitReached=Al grado della tua città puoi avere solo {limit} seguaci.
+aetherhaven.dialogue.escort.wait=Aspetta qui
+aetherhaven.dialogue.escort.resume=Seguimi di nuovo
+aetherhaven.dialogue.escort.defensive=Difensivo: proteggimi quando vengo attaccato
+aetherhaven.dialogue.escort.offensive=Offensivo: affronta i nemici vicini

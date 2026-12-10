@@ -1,0 +1,32 @@
+aetherhaven.dialogue.aetherhaven_tourist.greeting_fallback=Salve.
+
+aetherhaven.dialogue.aetherhaven_tourist.main_hub.c_house=Ti piacerebbe vivere qui?
+aetherhaven.dialogue.aetherhaven_tourist.main_hub.c_house_give=Dai {items}
+aetherhaven.dialogue.aetherhaven_tourist.main_hub.c_house_give_missing=(servono oggetti nel tuo inventario)
+aetherhaven.dialogue.aetherhaven_tourist.main_hub.c_house_finish=La tua casa è pronta.
+aetherhaven.dialogue.aetherhaven_tourist.main_hub.c_house_remind_gift=Riguardo a ciò che ti ho chiesto...
+aetherhaven.dialogue.aetherhaven_tourist.main_hub.c_house_remind=Riguardo alla tua casa...
+aetherhaven.dialogue.aetherhaven_tourist.main_hub.c_house_waiting=Riguardo al trasferimento...
+aetherhaven.dialogue.aetherhaven_tourist.main_hub.leave=Arrivederci
+
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_offer.body=Mi piace la tua città. Resterei se prima mi portassi {items}. Poi potremo parlare di una casa.
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_offer.accept=Porterò {items}
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_offer.decline=Forse più tardi
+
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_accepted.body=Grazie. Portami {items} quando li avrai. Dopo ti darò un gettone lotto per la casa. Delimita il lotto, finisci la costruzione, metti il mio nome sul cartello della casa, poi torna quando ci vivrò.
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_accepted.ok=Lo farò
+
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_gift_received.body=Perfetto. Ecco il tuo gettone lotto per la casa. Delimita il lotto, finisci la costruzione, poi metti il mio nome sul cartello della casa.
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_gift_received.ok=Lo farò
+
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_remind_gift.body=Sto ancora aspettando {items}. Portali quando puoi.
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_remind_gift.ok=Giusto
+
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_remind.body=Hai già trovato una casa per me? Finisci la costruzione e scegli me sul cartello della casa.
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_remind.ok=Giusto
+
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_waiting.body=Un altro visitatore sta aspettando una casa prima di me. Finisci quella casa, poi vieni a parlarmi.
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_waiting.ok=Capito
+
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_finish.body=Questa sembra casa. Grazie. Pagherò la mia parte ogni mattina.
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_finish.ok=Benvenuto

@@ -1,0 +1,7 @@
+# Calendar UI strings
+aetherhaven.ui.calendar.title=Calendario
+aetherhaven.ui.calendar.noTime=Il calendario non riesce a leggere la data in questo momento.
+aetherhaven.ui.calendar.birthdayTooltip=Compleanno di {villager}
+aetherhaven.ui.calendar.playerBirthdayTooltip=Compleanno di {player}
+aetherhaven.ui.calendar.festivalTooltip={festival}
+aetherhaven.ui.calendar.close=Chiudi

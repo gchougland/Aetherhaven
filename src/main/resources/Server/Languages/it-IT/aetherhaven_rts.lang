@@ -1,0 +1,82 @@
+items.Aetherhaven_Command_Post.name=Postazione di Comando delle Guardie
+items.Aetherhaven_Command_Post.description=Siediti su questo sgabello per comandare dall'alto le guardie della città.
+
+items.Aetherhaven_Rts_Flag.name=Bandiera del Comando
+items.Aetherhaven_Rts_Flag.description=Manda le guardie in un punto a terra.
+
+items.Aetherhaven_Rts_Sword.name=Spada del Comando
+items.Aetherhaven_Rts_Sword.description=Concentra le tue guardie su una creatura.
+
+items.Aetherhaven_Rts_Select_All.name=Seleziona Tutte le Guardie
+items.Aetherhaven_Rts_Select_All.description=Seleziona ogni guardia assoldata in città.
+
+items.Aetherhaven_Rts_Select_Knight.name=Seleziona i Cavalieri
+items.Aetherhaven_Rts_Select_Knight.description=Seleziona tutte le guardie cavaliere e ladro.
+
+items.Aetherhaven_Rts_Select_Archer.name=Seleziona gli Arcieri
+items.Aetherhaven_Rts_Select_Archer.description=Seleziona tutte le guardie arciere.
+
+items.Aetherhaven_Rts_Select_Mage.name=Seleziona i Maghi
+items.Aetherhaven_Rts_Select_Mage.description=Seleziona tutte le guardie mago.
+
+items.Aetherhaven_Rts_Stance_Banner.name=Stendardo di Posizione
+items.Aetherhaven_Rts_Stance_Banner.description=Imposta come combattono le guardie selezionate.
+
+items.Aetherhaven_Rts_Free.name=Bastone di Rilascio
+items.Aetherhaven_Rts_Free.description=Riporta le guardie selezionate in servizio normale.
+
+items.Aetherhaven_Rts_Exit.name=Lascia il Comando
+items.Aetherhaven_Rts_Exit.description=Esci dalla modalità comando delle guardie e torna al gioco normale.
+
+aetherhaven.rts.hudTitle=Comando delle Guardie
+aetherhaven.rts.rosterTitle=Guardie della Città
+aetherhaven.rts.orderAttackMove=Ordine: Muovi e attacca
+aetherhaven.rts.orderMove=Ordine: Muovi
+aetherhaven.rts.orderFocusAttack=Ordine: Fuoco concentrato
+aetherhaven.rts.stanceDefensive=Posizione: Difensiva
+aetherhaven.rts.stanceAggressive=Posizione: Aggressiva
+aetherhaven.rts.stanceStandGround=Posizione: Tieni la posizione
+aetherhaven.rts.stanceHoldFire=Posizione: Cessate il fuoco
+aetherhaven.rts.hudSelected={n} guardie selezionate
+aetherhaven.rts.hudControls.pan=Muoviti per spostare la vista del campo di battaglia
+aetherhaven.rts.hudControls.zoom=Vola in alto e in basso per fare zoom
+aetherhaven.rts.hudControls.switchTools=Cambia slot della barra rapida per cambiare strumento
+aetherhaven.rts.hudControls.selectClick=Usa Seleziona guardie su una guardia per selezionarla
+aetherhaven.rts.hudControls.addToSelection=Scatta mentre selezioni per aggiungere o rimuovere una guardia
+aetherhaven.rts.hudControls.boxSelect=Tieni premuto Seleziona guardie e trascina un riquadro per selezionarne molte
+aetherhaven.rts.hudControls.exitTool=Usa lo strumento Lascia il comando (slot 8 della barra rapida) per uscire
+aetherhaven.rts.helpFlag.send=Mira a terra per mandare lì le guardie
+aetherhaven.rts.helpFlag.orderMode=Passa da muovi e attacca a muovi
+aetherhaven.rts.helpFlag.stop=Ferma le guardie selezionate
+aetherhaven.rts.helpFlag.fieldStop=Ferma le tue guardie dove si trovano
+aetherhaven.rts.helpFlag.fieldRelease=Rimanda le guardie ai loro doveri
+aetherhaven.rts.helpFlag.fieldReady=Conta le guardie che possono sentirti
+aetherhaven.rts.hudFieldListening=Guardie in ascolto: {n}
+aetherhaven.rts.hudFieldUnderOrders=Guardie in ascolto: {n}. Sotto ordini: {m}
+aetherhaven.rts.hudFieldNoGuards=Ancora nessuna guardia. Assegna a un abitante il servizio di guardia.
+aetherhaven.rts.hudFieldNoTown=Fonda una città o unisciti a una per comandare le guardie.
+aetherhaven.rts.fieldSent=Guardie inviate: {n}
+aetherhaven.rts.fieldStopped=Guardie che tengono la posizione: {n}
+aetherhaven.rts.fieldReleased=Guardie tornate in servizio: {n}
+aetherhaven.rts.fieldReady=Guardie in ascolto: {n}. Mira a terra e mandale.
+aetherhaven.rts.helpSword.focus=Mira a una creatura per concentrare le guardie su di essa. Non attaccheranno abitanti, turisti o guardie.
+aetherhaven.rts.helpSelectAll=Seleziona tutte le guardie della città e deseleziona le altre.
+aetherhaven.rts.helpStance.cycle=Cambia la posizione di combattimento e la applica alle guardie selezionate
+aetherhaven.rts.helpFree.release=Libera le guardie selezionate dai tuoi ordini
+aetherhaven.rts.helpSelectType=Seleziona tutte le guardie di questo tipo in città e deseleziona le altre.
+aetherhaven.rts.helpExit=Esce dalla modalità comando delle guardie.
+aetherhaven.rts.errorUseExitTool=Usa lo strumento Lascia il comando nella tua barra rapida per uscire dalla modalità comando.
+aetherhaven.rts.errorNoGuards=Ti servono guardie assoldate per usarlo.
+aetherhaven.rts.errorNoSelection=Seleziona prima le guardie.
+aetherhaven.rts.errorNotEnemy=Le tue guardie non attaccheranno quello.
+aetherhaven.rts.errorNotInTown=La postazione di comando deve trovarsi nelle terre della tua città per essere usata.
+aetherhaven.rts.errorCommandPostInUse=Qualcun altro sta già usando la postazione di comando in questa città.
+aetherhaven.rts.errorNoTown=Fonda una città o unisciti a una per comandare le guardie.
+aetherhaven.rts.errorNoGuardsToCommand=Nessuna guardia da comandare. Assegna prima a un abitante il servizio di guardia.
+aetherhaven.rts.errorNoGround=Guarda il terreno per mandarci le guardie.
+aetherhaven.rts.errorNoneUnderOrders=Nessuna guardia segue i tuoi ordini.
+aetherhaven.rts.errorNeedsCommandPost=Questo strumento funziona solo alla Postazione di Comando delle Guardie.
+aetherhaven.rts.recoverInventorySuccess=Barra rapida ripristinata dall'ultima sessione di comando delle guardie.
+aetherhaven.rts.recoverInventorySuccessExited=Barra rapida ripristinata e modalità comando delle guardie terminata.
+aetherhaven.rts.recoverInventoryNone=Nessuna barra rapida salvata dalla modalità comando delle guardie è stata trovata.
+aetherhaven.rts.recoverInventoryAuto=La tua barra rapida è stata ripristinata dopo una sessione di comando delle guardie interrotta.

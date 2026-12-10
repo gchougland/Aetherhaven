@@ -1,0 +1,79 @@
+# Pyrotechnic dialogue (Grubble Sparkmatch)
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic_rescue.root.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic_rescue.root.body=Ha! Hai scoppiato il sacco appiccicoso! Grubble era bloccato là dentro da sempre. La tua città ha una locanda? Bene. Forse Grubble viene a trovarla quando vuole cibo caldo e panca asciutta.
+aetherhaven.dialogue.aetherhaven_pyrotechnic_rescue.root.c0=Abbi cura di te.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.root.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.main_hub.fallback=Se Grubble serve parlare di negozio, casa o boom, dillo prima che la polvere abbia idee.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.main_hub.greeting.0=Boom grande oggi? Boom piccolo? Grubble ha entrambi.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.main_hub.greeting.1=Non starnutire vicino allo scaffale della polvere. Grubble ha imparato la lezione.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.main_hub.greeting.2=La tua città sa di fumo di legna. A Grubble piace.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.main_hub.greeting.3=Serve qualcosa che fa pop? Sei venuto dal goblin giusto.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.main_hub.hint.love.0=Porta a Grubble polvere da boom o una bella bomba rotonda.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.main_hub.hint.love.1=Le bombe di bacca scoppio fanno Grubble molto felice.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.main_hub.hint.dislike.0=Grubble non vuole spazzatura o ossa come regali.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.main_hub.hint.dislike.1=Roba del vuoto fa venire i brividi a Grubble. Tienila lontana.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.root.c_house=Grubble, volevi parlare di una casa.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.root.c_house_done=C'è il tuo nome sullo scaffale della casa. Grubble deve saperlo da me.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.root.c_house_remind=La casa è ancora in costruzione.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.root.c_shop_done=Grubble, volevo fare il punto ora che il negozio di bombe è in piedi.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.root.c_shop_complete=Il negozio di bombe è finito. Grubble, sono qui per chiudere la faccenda.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.root.c_shop_building=Il negozio sta ancora prendendo forma. A che punto siamo?
+aetherhaven.dialogue.aetherhaven_pyrotechnic.root.c_shop_offer=Grubble, voglio aiutarti ad aprire un vero negozio in città.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.root.c_goodbye=Per ora è tutto. Grubble, ci vediamo più tardi.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.rep_reward_50.speaker=Grubble Sparkmatch
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_quest_shop.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_quest_shop.body=Grubble non può vendere cose boom dalle tasche per sempre. Gente si innervosisce. Serve vero negozio con muri spessi, buona insegna, scaffale che non balla quando bomba piccola starnutisce. Prendi questo gettone, delimita il lotto con il tuo bastone e paga i materiali elencati sul cartello. Quando è in piedi, raggiungi Grubble al bancone.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_quest_shop.c0=Faremo un negozio per Grubble.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_quest_shop.c1=Non adesso. Grubble aspetta.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_shop_accepted.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_shop_accepted.body=Bene. Delimita negozio dove gente trova senza perdersi o saltare in aria per sbaglio. Grubble aspetta alla locanda. Polvere resta in borsa finché muri non sono spessi.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_shop_accepted.c0=Ci vediamo quando l'insegna sarà su.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_building.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_building.body=Negozio non ancora costruito? Grubble aspetta. Polvere si agita se Grubble aspetta troppo. Stai ancora delimitando lotto e impilando muri, o Grubble deve smettere di sperare?
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_building.c0=Grubble, per ora devo abbandonare la missione.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_building.c1=Ci sto ancora lavorando. Grubble, andrò avanti.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_abandoned.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_abandoned.body=Niente negozio oggi? Va bene. Grubble tiene bombe in borsa e sogna scaffali. Parla ancora se cambi idea.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_abandoned.c0=Mi pare giusto. Grubble, ci vediamo in giro.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_done.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_done.body=Negozio è su! Scaffali pronti! Muri spessi! Grubble può vendere cose boom come vero goblin d'affari invece di sussurrare dal cappotto. Grazie, amico.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_done.c0=Felice di aiutare. Grubble, cercami se città vuole più pop.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_offer.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_offer.body=Anche goblin boom serve letto. Letto tranquillo. Lontano da scaffale polvere e angolo ragni. Negozio è per lavoro. Grubble vuole stessa casetta degli altri. Tu delimiti una?
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_offer.c0=Grubble, delimiterò una casa per te.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_offer.c1=Un'altra volta.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_accepted.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_accepted.body=Quando muri sono veri, metti nome Grubble su blocco dentro come dice statuto. Poi vieni a dire a Grubble con parole di bocca. Grubble vuole sentire, non indovinare.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_accepted.c0=Grubble lo saprà da me.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_remind.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_remind.body=Fai con calma con struttura. Quando casa sta in piedi, scrivi Grubble su scaffale dentro, poi torna. Grubble non ha fretta. Vuole solo nome su muro.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_remind.c0=Capito.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_finish.speaker=Grubble Sparkmatch
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_finish.body=Bei muri. Buon tetto. Grubble può dormire senza sogni di ragni o incubi di polvere. Va bene così.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.grubble_house_finish.c0=Felice che Grubble abbia una vera porta.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.gift.confirm=Dai qualcosa a Grubble?
+aetherhaven.dialogue.aetherhaven_pyrotechnic.gift.love=Sì! Questa è roba boom! Grubble ti vuole bene per questo.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.gift.like=Buon regalo. Grubble annuisce, approva.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.gift.neutral=Mmm. Non abbastanza boom. Ma grazie lo stesso.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.gift.dislike=Grubble non vuole quello. Riprendilo nella testa.
+
+aetherhaven.dialogue.aetherhaven_pyrotechnic.birthday.greeting=Oggi compleanno. Tenevo i migliori fuochi scintillanti per questo.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.gift.love.birthday=È il mio compleanno e questo regalo è meraviglioso. Mi hai reso felice per tutto il giorno.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.gift.like.birthday=Un regalo di compleanno così. Hai buon gusto.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.gift.neutral.birthday=Grazie. Anche un regalo semplice per il mio compleanno significa molto.
+aetherhaven.dialogue.aetherhaven_pyrotechnic.gift.dislike.birthday=È il mio compleanno e mi hai portato questo. Beh. Apprezzo comunque il pensiero.

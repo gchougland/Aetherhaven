@@ -1,0 +1,589 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: items, path tool, plot tokens through quest journal item
+
+
+
+
+
+items.Aetherhaven_Lute.name=Liuto
+items.Aetherhaven_Lute.description=Un liuto di legno con corde calde. Elias Thornwood ne tiene sempre uno vicino quando suona nella sede della gilda.
+
+items.Aetherhaven_Wood_Scaffold.name=Impalcatura di Legno
+items.Aetherhaven_Wood_Scaffold.description=Si scala come una scala a pioli. L'azione secondaria la posiziona come un normale blocco. Tieni premuto Usa mirando a un'impalcatura per estendere la torre di lato o diramarla in orizzontale dalla faccia superiore. Rompere il pezzo più in basso non sostenuto fa crollare la pila.
+items.Aetherhaven_Wood_Scaffold.legendUse=Usa: estendi la torre / dirama dall'alto mirando all'impalcatura. Azione secondaria: posizionamento normale del blocco.
+
+# === Items: town, plot tokens, currency, geodes, barter, shelves, sprinklers (items.*) ===
+items.Aetherhaven_Plot_Sign.name=Cartello del Lotto
+items.Aetherhaven_Plot_Sign.description=Segna dove si può posizionare un edificio. Crea i gettoni del lotto al banco di creazione dei lotti.
+
+items.Aetherhaven_Calendar.name=Calendario
+items.Aetherhaven_Calendar.description=Appendilo a una parete per vedere il calendario delle stagioni e i compleanni degli abitanti. Si crea al tavolo di pianificazione cittadina con del legno.
+
+items.Aetherhaven_Prop_Item.name=Decorazione
+items.Aetherhaven_Prop_Item.description=Posiziona questa decorazione con l'azione secondaria. Usa una bacchetta dell'imballaggio per raccoglierla di nuovo.
+items.Aetherhaven_Prop_Item.instance.name=Decorazione: {prop}
+items.Aetherhaven_Prop_Item.instance.description=Posiziona {prop} con l'azione secondaria. Usa una bacchetta dell'imballaggio per raccoglierla di nuovo.
+
+items.Aetherhaven_Block_Palette.name=Palette di Blocchi
+items.Aetherhaven_Block_Palette.description=Usala per sbloccare un aspetto degli edifici per la tua città. Apri la scheda del pennello su uno scaffale dei registri cittadini per applicarla.
+items.Aetherhaven_Block_Palette.instance.name=Palette di Blocchi: {palette}
+items.Aetherhaven_Block_Palette.instance.description=Usala per sbloccare {palette} per la tua città. Apri la scheda del pennello su uno scaffale dei registri cittadini per applicarla.
+
+items.Aetherhaven_Block_Palette_Modern_Cloth_Roofs_Red.name=Palette di Blocchi: Tetto Moderno in Tessuto Rosso
+items.Aetherhaven_Block_Palette_Modern_Cloth_Roofs_Red.description=Usala per sbloccare i tetti moderni in tessuto rosso per la tua città.
+items.Aetherhaven_Block_Palette_Trunks_Jungle.name=Palette di Blocchi: Tronchi della Giungla
+items.Aetherhaven_Block_Palette_Trunks_Jungle.description=Usala per sbloccare l'aspetto dei tronchi della giungla per la tua città.
+items.Aetherhaven_Block_Palette_Windows_Jungle.name=Palette di Blocchi: Finestre della Giungla
+items.Aetherhaven_Block_Palette_Windows_Jungle.description=Usala per sbloccare l'aspetto delle finestre della giungla per la tua città.
+items.Aetherhaven_Block_Palette_Walls_White.name=Palette di Blocchi: Pareti Bianche
+items.Aetherhaven_Block_Palette_Walls_White.description=Usala per sbloccare l'aspetto delle pareti bianche per la tua città.
+items.Aetherhaven_Block_Palette_Cloth_White.name=Palette di Blocchi: Tessuto Bianco
+items.Aetherhaven_Block_Palette_Cloth_White.description=Usala per sbloccare l'aspetto del tessuto bianco per la tua città.
+items.Aetherhaven_Block_Palette_Cloth_Roofs_White.name=Palette di Blocchi: Tetto in Tessuto Bianco
+items.Aetherhaven_Block_Palette_Cloth_Roofs_White.description=Usala per sbloccare l'aspetto del tetto in tessuto bianco per la tua città.
+items.Aetherhaven_Block_Palette_Trunks_Ice.name=Palette di Blocchi: Tronchi di Ghiaccio
+items.Aetherhaven_Block_Palette_Trunks_Ice.description=Usala per sbloccare l'aspetto dei tronchi di ghiaccio per la tua città.
+
+items.Aetherhaven_Prop_Cabbage_Trough.name=Decorazione: Trogolo di Cavoli
+items.Aetherhaven_Prop_Cabbage_Trough.description=Un trogolo pieno di cavoli. Posizionalo con l'azione secondaria.
+items.Aetherhaven_Prop_Palm_Streetlight.name=Decorazione: Lampione a Palma
+items.Aetherhaven_Prop_Palm_Streetlight.description=Un lampione a forma di palma frondosa. Posizionalo con l'azione secondaria.
+items.Aetherhaven_Prop_Plant_Arch.name=Decorazione: Arco Vegetale
+items.Aetherhaven_Prop_Plant_Arch.description=Un arco coperto di rampicanti. Posizionalo con l'azione secondaria.
+items.Aetherhaven_Prop_Pig_Pile.name=Decorazione: Mucchio di Maiali
+items.Aetherhaven_Prop_Pig_Pile.description=Un buffo mucchio di maiali. Posizionalo con l'azione secondaria.
+items.Aetherhaven_Prop_Balloons.name=Decorazione: Palloncini
+items.Aetherhaven_Prop_Balloons.description=Un mazzo di palloncini del festival. Posizionali con l'azione secondaria.
+items.Aetherhaven_Prop_Festival_Flag.name=Decorazione: Bandiera del Festival
+items.Aetherhaven_Prop_Festival_Flag.description=Una luminosa bandiera del festival. Posizionala con l'azione secondaria.
+items.Aetherhaven_Prop_Skeleton_Coffin.name=Decorazione: Bara con Scheletro
+items.Aetherhaven_Prop_Skeleton_Coffin.description=Una spettrale decorazione a forma di bara. Posizionala con l'azione secondaria.
+items.Aetherhaven_Prop_Spooky_Terrarium.name=Decorazione: Terrario Spettrale
+items.Aetherhaven_Prop_Spooky_Terrarium.description=Una piccola teca di vetro con piante spettrali. Posizionala con l'azione secondaria.
+items.Aetherhaven_Prop_Zombie_Grave.name=Decorazione: Tomba di Zombie
+items.Aetherhaven_Prop_Zombie_Grave.description=Una lapide storta. Posizionala con l'azione secondaria.
+items.Aetherhaven_Spooky_Candy.name=Caramella Spettrale
+items.Aetherhaven_Spooky_Candy.description=Un dolcetto dal labirinto e dal negozio del mercante. Mangialo per sentirti meglio.
+
+items.Aetherhaven_Snowball.name=Palla di Neve
+items.Aetherhaven_Snowball.description=Una palla di neve compatta. Lanciala per divertimento. Non farà male a nessuno.
+items.Aetherhaven_Snowball_Pile.name=Mucchio di Palle di Neve
+items.Aetherhaven_Snowball_Pile.description=Un mucchio di neve compatta che puoi posizionare. Usalo al festival delle palle di neve per prendere palle di neve.
+items.Aetherhaven_Packaging_Wand.name=Bacchetta dell'Imballaggio
+items.Aetherhaven_Packaging_Wand.description=Punta una decorazione e usala per reimballarla in un oggetto.
+
+items.Aetherhaven_Carnival_Wheel.name=Ruota del Carnevale
+items.Aetherhaven_Carnival_Wheel.description=Una ruota colorata che si appende a una parete durante il carnevale.
+items.Aetherhaven_Carnival_Goblin_Whacker.name=Mazza Schiaccia-Goblin
+items.Aetherhaven_Carnival_Goblin_Whacker.description=Una clava da carnevale per colpire i goblin. Ne colpisce uno alla volta.
+
+items.Aetherhaven_Festival_Ticket_Spring.name=Biglietto del Festival Primaverile
+items.Aetherhaven_Festival_Ticket_Spring.description=Un biglietto per il festival primaverile.
+items.Aetherhaven_Festival_Ticket_Summer.name=Biglietto del Festival Estivo
+items.Aetherhaven_Festival_Ticket_Summer.description=Un biglietto per il festival estivo.
+
+items.Aetherhaven_Festival_Firework.name=Fuoco d'Artificio
+items.Aetherhaven_Festival_Firework.description=Usalo sul terreno per lanciarlo in aria e guardarlo esplodere.
+items.Aetherhaven_Festival_Ticket_Autumn.name=Biglietto del Festival Autunnale
+items.Aetherhaven_Festival_Ticket_Autumn.description=Un biglietto per il festival autunnale.
+items.Aetherhaven_Corin_Plushie.name=Peluche di Corin
+items.Aetherhaven_Corin_Plushie.description=Una morbida riproduzione di Corin, vinta al Festival del Mercato.
+items.Aetherhaven_Festival_Ticket_Winter.name=Biglietto del Festival Invernale
+items.Aetherhaven_Festival_Ticket_Winter.description=Un biglietto per il festival invernale.
+
+items.Aetherhaven_Charter.name=Statuto della Città
+items.Aetherhaven_Charter.description=Posizionalo per fondare una città. Ogni giocatore può avere una città per mondo. Usalo per aprire le informazioni sulla città.
+
+items.Aetherhaven_Town_Planning_Desk.name=Tavolo di Pianificazione Cittadina
+items.Aetherhaven_Town_Planning_Desk.description=Banco di pianificazione della città. Statuti, bastoni edili, banco di creazione dei lotti e ricette correlate. Si crea a un banco da lavoro.
+items.Aetherhaven_Plot_Crafting_Bench.name=Banco di Creazione dei Lotti
+items.Aetherhaven_Plot_Crafting_Bench.description=Crea i gettoni del lotto per edifici e decorazioni. Usalo per scegliere un edificio, vederne l'anteprima e pagare oro per ottenere un gettone. Si crea al tuo tavolo di pianificazione cittadina.
+items.Aetherhaven_Charter_Amendments_Table.name=Tavolo degli Emendamenti allo Statuto
+items.Aetherhaven_Charter_Amendments_Table.description=Registra come viene conteggiata la decima della città e quale commercio favorisce lo statuto. Usalo per aprire gli emendamenti quando la tua popolazione lo permette. Si crea al tuo tavolo di pianificazione cittadina; <color is="#ffa726">devi conoscere lo schema</color>.
+items.Aetherhaven_Banquet_Table.name=Tavolo da Banchetto
+items.Aetherhaven_Banquet_Table.description=Un lungo tavolo per i banchetti della città. Posizionalo nel tuo territorio e usalo per servire un banchetto civico. Si crea al tavolo di pianificazione cittadina quando qualcuno in città condivide il modello.
+items.Aetherhaven_Founder_Monument.name=Monumento del Fondatore
+items.Aetherhaven_Founder_Monument.description=Un piedistallo di pietra che regge un'effigie del fondatore. Posizionalo nel territorio della città per onorarlo; la quota mattutina del tesoro cresce leggermente finché resta in piedi. Uno solo per città. Usa la statua per vestirla con la tua armatura e scegliere la sua posa.
+items.Aetherhaven_Inn_Bell.name=Campana della Locanda
+items.Aetherhaven_Inn_Bell.description=Suonala per richiamare i visitatori della locanda nell'area degli ospiti.
+
+items.Aetherhaven_Smokestack.name=Comignolo
+items.Aetherhaven_Smokestack.description=Posizionalo su camini e tetti per un costante filo di fumo. Invisibile una volta posizionato.
+
+benchCategories.aetherhaven.town_planning_tools=Strumenti e bastoni
+benchCategories.aetherhaven.town_planning_misc=Varie
+benchCategories.aetherhaven.plot_tokens=Gettoni dei lotti
+creativeCategory.aetherhaven=Aetherhaven
+
+items.Aetherhaven_Plot_Placement_Tool.name=Bastone di Posizionamento dei Lotti
+items.Aetherhaven_Plot_Placement_Tool.description=Porta con te il gettone del lotto per l'edificio che vuoi. Mira al terreno per vederne l'anteprima, sposta e ruota finché non si adatta, poi conferma per posizionare il cartello del lotto.
+
+
+items.Aetherhaven_Wall_Wand.name=Bacchetta delle Mura
+items.Aetherhaven_Wall_Wand.description=Pianifica mura di pietra attorno alla tua città. L'uso secondario apre una vista dall'alto per concatenare pezzi di muro, porta e torre. L'uso primario su un pezzo esistente ti permette di estendere il muro o rimuoverlo. Ogni pezzo usa un cartello del lotto e si costruisce come gli altri lotti della città.
+items.Aetherhaven_Token_Wall.name=Segnalino Pezzo di Muro
+items.Aetherhaven_Token_Wall.description=Compare sui cartelli dei lotti dei muri durante il posizionamento. Non si usa dall'inventario.
+items.Aetherhaven_Token_Wall_Gate.name=Segnalino Pezzo di Porta
+items.Aetherhaven_Token_Wall_Gate.description=Compare sui cartelli dei lotti delle porte durante il posizionamento. Non si usa dall'inventario.
+items.Aetherhaven_Token_Wall_Tower.name=Segnalino Pezzo di Torre
+items.Aetherhaven_Token_Wall_Tower.description=Compare sui cartelli dei lotti delle torri durante il posizionamento. Non si usa dall'inventario.
+
+items.Aetherhaven_Poi_Tool.name=Strumento di Debug POI
+items.Aetherhaven_Poi_Tool.description=Modifica i punti POI della città, posiziona nuovi segnalini POI nei prefab e imposta i segnalini di comparsa degli avventurieri (permesso: <color is="#5AB5B5">aetherhaven.poi.tool</color>). Usa Modalità successiva per scorrere le modalità.
+items.Aetherhaven_Poi_Tool.legendTitle=Strumento POI
+items.Aetherhaven_Poi_Tool.legendPrimary=Primario: seleziona il POI più vicino al blocco
+items.Aetherhaven_Poi_Tool.legendSecondary=Secondario: sposta il POI selezionato sul blocco
+items.Aetherhaven_Npc_Debug_Stick.name=Bastone Aggiustatutto
+items.Aetherhaven_Npc_Debug_Stick.description=Colpisci un NPC con questo bastone per sistemarlo. Scrive un rapporto diagnostico nella cartella dei dati del plugin. Solo in modalità creativa.
+
+aetherhaven.poiTool.legendTitle=Strumento POI
+aetherhaven.poiTool.legendModeCycle=Modalità successiva: passa tra punti POI e punti degli avventurieri
+aetherhaven.poiTool.legendPoiHeader=Modalità punti POI
+aetherhaven.poiTool.legendPrimary=Primario: seleziona il POI più vicino al blocco
+aetherhaven.poiTool.legendSecondaryPoi=Secondario: sposta il POI selezionato sul blocco
+aetherhaven.poiTool.legendSpawnHeader=Modalità punti degli avventurieri
+aetherhaven.poiTool.legendSecondarySpawn=Secondario: posiziona un punto sopra il blocco, oppure rimuovi un punto su cui clicchi
+aetherhaven.poiTool.modeCycledToEdit=Passato alla modalità di modifica POI.
+aetherhaven.poiTool.modeCycledToPlacement=Passato alla modalità di posizionamento POI.
+aetherhaven.poiTool.modeCycledToRemove=Passato alla modalità di rimozione POI.
+aetherhaven.poiTool.modeCycledToAdventurerSpots=Passato alla modalità punti degli avventurieri.
+aetherhaven.poiTool.hudTitle=Strumento POI
+aetherhaven.poiTool.hudNameEdit=Modifica POI
+aetherhaven.poiTool.hudNamePlacement=Posizionamento POI
+aetherhaven.poiTool.hudNameRemove=Rimozione POI
+aetherhaven.poiTool.hudNameAdventurerSpots=Punti degli avventurieri
+aetherhaven.poiTool.hudHelpEdit=Seleziona sceglie un POI. Posiziona o rimuovi sposta il POI selezionato sul blocco.
+aetherhaven.poiTool.hudHelpPlacement=Posiziona o rimuovi apre la configurazione del POI su un blocco all'interno di un lotto completato.
+aetherhaven.poiTool.hudHelpRemove=Posiziona o rimuovi elimina il segnalino POI o il POI di registro più vicino al blocco.
+aetherhaven.poiTool.hudHelpAdventurerSpots=Posiziona o rimuovi posiziona un punto sopra il blocco rivolto verso di te, oppure rimuove un punto vicino.
+aetherhaven.poiTool.hudHint.desc=Scorre modifica, posizionamento, rimozione e punti degli avventurieri
+
+aetherhaven.pathTool.legendPageTitle=Strumento sentieri
+aetherhaven.pathTool.legendBlurb=Costruisci un sentiero, guardane l'anteprima, poi posizionalo. Mentre tieni in mano lo strumento compare un pannello di stato.
+aetherhaven.pathTool.legendHotkeyAdd=Secondario sul terreno aggiunge un nodo. Secondario mirando a un nodo lo rimuove.
+aetherhaven.pathTool.legendHotkeyAim=Primario seleziona un nodo. In modalità sposta, primario sul terreno sposta il nodo selezionato.
+aetherhaven.pathTool.legendHotkeyUse=Modalità successiva scorre Posiziona, Sposta, Ruota, Rimuovi, Cambia stile, Filtro di sostituzione, Progettista di stili. Menu modalità apre un menu di salto tra le modalità. L'azione modalità cambia in base alla modalità: sposta la direzione, posiziona il sentiero, rimuovi il sentiero, scegli un nuovo stile per un sentiero o apri la gestione degli stili. Larghezza o salva imposta la larghezza o salva le modifiche del baule. Accovacciati e usa Modalità successiva per scegliere lo stile del sentiero. Il cammino degli abitanti si attiva dal menu di salto tra le modalità.
+aetherhaven.pathTool.legendHotkeyCrouchUse=Usa Modalità successiva per cambiare modalità invece di accovacciarti.
+aetherhaven.pathTool.legendVisuals=Anteprima: nodi e linea bianchi, sentiero marrone, bordi verdi. Le modalità Rimuovi e Cambia stile mostrano nodi e linee arancioni sui sentieri salvati. Il Progettista di stili apre una griglia del baule per creare stili di sentiero.
+aetherhaven.pathTool.statusHeader=Mentre tieni in mano lo strumento
+aetherhaven.pathTool.statusLine1=Avvisi e chat quando aggiungi punti, cambi modalità o cementi in modalità conferma.
+aetherhaven.pathTool.statusLine2=Selezione: mira a un nodo. Se manchi il bersaglio, la selezione attuale resta. Modalità successiva cambia modalità. Menu modalità apre il menu di salto tra le modalità. Larghezza o salva apre le impostazioni di larghezza in Posiziona, Sposta o Ruota. Accovacciati e usa Modalità successiva per aprire l'elenco degli stili in quelle modalità.
+
+aetherhaven.pathTool.hudTabPlace=Posiziona
+aetherhaven.pathTool.hudTabMove=Sposta
+aetherhaven.pathTool.hudTabRotate=Ruota
+aetherhaven.pathTool.hudTabRemove=Rimuovi
+aetherhaven.pathTool.hudTabRestyle=Cambia stile
+aetherhaven.pathTool.hudTabReplaceFilter=Filtro di sostituzione
+aetherhaven.pathTool.hudTabStyleDesigner=Progettista di stili
+
+aetherhaven.pathTool.widthPageTitle=Larghezza del sentiero
+aetherhaven.pathTool.widthPagePreview=Le righe di esempio mostrano come potrebbero apparire i blocchi con il tuo stile attuale.
+aetherhaven.pathTool.widthPageSliderLabel=Larghezza in blocchi
+aetherhaven.pathTool.widthPageValue={w}
+aetherhaven.pathTool.widthPageApply=Applica
+aetherhaven.pathTool.widthPageCancel=Annulla
+
+aetherhaven.pathTool.stylePickTitle=Stile del sentiero
+aetherhaven.pathTool.stylePickHint=Selezionato: {name}
+aetherhaven.pathTool.stylePickChoose=Usa questo stile
+aetherhaven.pathTool.stylePickCancel=Annulla
+
+aetherhaven.pathTool.hudTitle=Strumento sentieri
+aetherhaven.pathTool.keyLegend.primary=Azione primaria
+aetherhaven.pathTool.keyLegend.secondary=Azione secondaria
+aetherhaven.pathTool.keyLegend.use=Usa / interagisci
+aetherhaven.pathTool.keyLegend.ability1=Cambia modalità
+aetherhaven.pathTool.keyLegend.ability2=Cambia larghezza del sentiero
+aetherhaven.pathTool.keyLegend.ability3=Cambia stile del sentiero da accovacciato
+aetherhaven.pathTool.keyLegend.pick=Salta alla modalità
+aetherhaven.pathTool.hud.modeJump=Apri il menu di salto tra le modalità
+aetherhaven.pathTool.modeJump.title=Salta alla modalità
+aetherhaven.pathTool.modeJump.hint=Scegli una modalità, oppure cambia se gli abitanti percorreranno i sentieri che posizioni.
+aetherhaven.pathTool.modeJump.close=Chiudi
+aetherhaven.pathTool.modeJump.townsfolkOn=Gli abitanti percorreranno i nuovi sentieri
+aetherhaven.pathTool.modeJump.townsfolkOff=Gli abitanti non percorreranno i nuovi sentieri
+aetherhaven.pathTool.hudNameTranslate=Sposta
+aetherhaven.pathTool.hudNameRotate=Ruota
+aetherhaven.pathTool.hudNameCommit=Posiziona
+aetherhaven.pathTool.hudNameRemove=Rimuovi
+aetherhaven.pathTool.hudNameRestyle=Cambia stile
+aetherhaven.pathTool.hudNameStyleDesigner=Progettista di stili
+aetherhaven.pathTool.hudDescTranslate=Aggiungi e sposta nodi per dare forma al tuo sentiero.
+aetherhaven.pathTool.hudDescRotate=Ruota il nodo selezionato per curvare il sentiero.
+aetherhaven.pathTool.hudDescCommit=Posiziona il sentiero sul terreno quando sei pronto.
+aetherhaven.pathTool.hudDescRemove=Visualizza i sentieri posizionati e rimuovi quelli che non vuoi più.
+aetherhaven.pathTool.hudDescRestyle=Seleziona un sentiero posizionato e cambia i suoi blocchi con uno stile diverso.
+aetherhaven.pathTool.hudDescStyleDesigner=Crea e modifica stili di sentiero con la griglia del baule.
+aetherhaven.pathTool.hudStyle=Stile: {style}
+aetherhaven.pathTool.hudWidth=Larghezza: {w} blocchi
+aetherhaven.pathTool.hudNodes=Nodi: {n}
+aetherhaven.pathTool.hudTownsfolkOn=Gli abitanti percorreranno questo sentiero
+aetherhaven.pathTool.hudTownsfolkOff=Gli abitanti non percorreranno questo sentiero
+aetherhaven.pathTool.hudPlaceReminder=Passa alla modalità Posiziona per posizionare il sentiero.
+
+aetherhaven.pathTool.hud.move.primary=Mira a un nodo per selezionarlo. Mira al terreno per spostare il nodo selezionato.
+aetherhaven.pathTool.hud.move.secondary=Mira al terreno per aggiungere un nodo, o a un nodo per rimuoverlo
+aetherhaven.pathTool.hud.move.q=Passa alla modalità successiva
+aetherhaven.pathTool.hud.move.e=Apri le impostazioni di larghezza del sentiero
+aetherhaven.pathTool.hud.move.r=Scegli lo stile del sentiero
+
+aetherhaven.pathTool.hud.rotate.primary=Mira a un nodo per selezionarlo
+aetherhaven.pathTool.hud.rotate.secondary=Mira al terreno per aggiungere un nodo, o a un nodo per rimuoverlo
+aetherhaven.pathTool.hud.rotate.f=Sposta la direzione del nodo selezionato
+aetherhaven.pathTool.hud.rotate.q=Passa alla modalità successiva
+aetherhaven.pathTool.hud.rotate.e=Apri le impostazioni di larghezza del sentiero
+aetherhaven.pathTool.hud.rotate.r=Scegli lo stile del sentiero
+
+aetherhaven.pathTool.hud.place.primary=Mira a un nodo per selezionarlo
+aetherhaven.pathTool.hud.place.secondary=Mira al terreno per aggiungere un nodo, o a un nodo per rimuoverlo
+aetherhaven.pathTool.hud.place.f=Posiziona il sentiero
+aetherhaven.pathTool.hud.place.q=Passa alla modalità successiva
+aetherhaven.pathTool.hud.place.e=Apri le impostazioni di larghezza del sentiero
+aetherhaven.pathTool.hud.place.r=Scegli lo stile del sentiero
+
+aetherhaven.pathTool.hud.remove.primary=Mira a un sentiero per selezionarlo
+aetherhaven.pathTool.hud.remove.f=Rimuovi il sentiero selezionato
+aetherhaven.pathTool.hud.remove.q=Passa alla modalità successiva
+
+aetherhaven.pathTool.hud.restyle.primary=Mira a un sentiero per selezionarlo
+aetherhaven.pathTool.hud.restyle.f=Apri l'elenco degli stili per cambiare quello del sentiero selezionato
+aetherhaven.pathTool.hud.restyle.q=Passa alla modalità successiva
+
+aetherhaven.pathTool.hud.styleDesigner.f=Apri la gestione degli stili
+aetherhaven.pathTool.hud.styleDesigner.e=Cambia la larghezza del sentiero
+aetherhaven.pathTool.hud.styleDesigner.fContinue=Apri il baule per continuare a modificare
+aetherhaven.pathTool.hud.styleDesigner.eSave=Salva lo stile del sentiero
+aetherhaven.pathTool.hud.styleDesigner.q=Passa alla modalità successiva
+aetherhaven.pathTool.hud.styleDesigner.infoColumns=Le colonne di sinistra si riempiono dal bordo sinistro verso l'interno, quelle di destra dal bordo destro verso l'interno. I bordi del sentiero usano sempre i blocchi laterali più esterni; le celle intermedie si mappano verso l'interno da ciascun lato.
+aetherhaven.pathTool.hud.styleDesigner.infoRows=Impila i blocchi in una colonna per scegliere tra di essi
+aetherhaven.pathTool.hud.styleDesigner.infoWeight=Più blocchi uguali in una colonna li fanno comparire più spesso
+
+aetherhaven.pathTool.hudNameReplaceFilter=Filtro di sostituzione
+aetherhaven.pathTool.hudDescReplaceFilter=Scegli con la griglia del baule i tipi di blocco che il sentiero può sostituire.
+aetherhaven.pathTool.hud.replaceFilter.f=Apri il baule del filtro di sostituzione
+aetherhaven.pathTool.hud.replaceFilter.e=Salva il filtro di sostituzione
+aetherhaven.pathTool.hud.replaceFilter.primary=Mira a un blocco per aggiungerlo al tuo filtro
+aetherhaven.pathTool.hud.replaceFilter.secondary=Mira a un blocco per rimuoverlo dal tuo filtro
+aetherhaven.pathTool.hud.replaceFilter.fContinue=Apri il baule per continuare a modificare
+aetherhaven.pathTool.hud.replaceFilter.eSave=Salva il filtro di sostituzione
+aetherhaven.pathTool.hud.replaceFilter.q=Passa alla modalità successiva
+aetherhaven.pathTool.hud.replaceFilter.info=Metti oggetti-blocco nel baule. Un baule vuoto usa le regole di sostituzione predefinite del server.
+aetherhaven.pathTool.replaceFilterBlockAdded=Blocco aggiunto al tuo filtro di sostituzione.
+aetherhaven.pathTool.replaceFilterBlockAlready=Quel blocco è già nel tuo filtro di sostituzione.
+aetherhaven.pathTool.replaceFilterBlockFull=Il tuo filtro di sostituzione è pieno.
+aetherhaven.pathTool.replaceFilterBlockRemoved=Blocco rimosso dal tuo filtro di sostituzione.
+aetherhaven.pathTool.replaceFilterBlockNotInFilter=Quel blocco non è nel tuo filtro di sostituzione.
+aetherhaven.pathTool.replaceFilterBlockNoTarget=Punta un blocco a portata di mano.
+
+aetherhaven.pathTool.addedNode=Nodo {n} aggiunto.
+aetherhaven.pathTool.modeCycledToTranslate=Modalità: Sposta
+aetherhaven.pathTool.modeCycledToRotate=Modalità: Ruota
+aetherhaven.pathTool.modeCycledToCommit=Modalità: Posiziona
+aetherhaven.pathTool.modeCycledToRemove=Modalità: Rimuovi
+aetherhaven.pathTool.modeCycledToRestyle=Modalità: Cambia stile
+aetherhaven.pathTool.modeCycledToStyleDesigner=Modalità: Progettista di stili
+aetherhaven.pathTool.modeCycledToReplaceFilter=Modalità: Filtro di sostituzione
+aetherhaven.pathTool.widthCycled=Larghezza del sentiero: {w}
+aetherhaven.pathTool.styleCycled=Stile del sentiero: {style}
+aetherhaven.pathTool.toastStyleCycled=Stile del sentiero cambiato
+aetherhaven.pathTool.useInTranslateMode=Usa Modalità successiva finché non raggiungi la modalità Posiziona, poi usa l'azione modalità per posizionare il sentiero.
+aetherhaven.pathTool.rotateNoSelection=Seleziona prima un nodo, oppure usa Modalità successiva per cambiare modalità.
+aetherhaven.pathTool.wrongMode=Quell'input non funziona in questa modalità. Usa Modalità successiva per cambiare modalità.
+aetherhaven.pathTool.modeToggled=Modalità: {m}
+aetherhaven.pathTool.selectedNode=Nodo selezionato.
+aetherhaven.pathTool.movedNode=Nodo spostato.
+aetherhaven.pathTool.noNodeHit=Nessun nodo di controllo a portata. In modalità sposta con un nodo selezionato, prova il primario sul terreno per spostarlo.
+aetherhaven.pathTool.noNodeOnAim=Nessun nodo nel mirino. Selezione invariata.
+aetherhaven.pathTool.noGroundOnAim=Nessun terreno a portata. Punta un blocco per spostare il nodo.
+aetherhaven.pathTool.toastAdd=Punto di controllo aggiunto
+aetherhaven.pathTool.toastModeTranslate=Modalità Sposta
+aetherhaven.pathTool.toastModeRotate=Modalità Ruota
+aetherhaven.pathTool.toastModeCommit=Modalità Posiziona
+aetherhaven.pathTool.toastModeRemove=Modalità Rimuovi
+aetherhaven.pathTool.toastModeRestyle=Modalità Cambia stile
+aetherhaven.pathTool.toastModeStyleDesigner=Modalità Progettista di stili
+aetherhaven.pathTool.toastModeReplaceFilter=Modalità Filtro di sostituzione
+aetherhaven.pathTool.toastMoved=Posizione del nodo aggiornata
+aetherhaven.pathTool.toastRemoved=Punto di controllo rimosso
+aetherhaven.pathTool.toastRotated=Direzione spostata
+aetherhaven.pathTool.toastCemented=Sentiero posizionato
+aetherhaven.pathTool.toastCommittedNavOnly=Sentiero di navigazione salvato (nessun blocco modificato)
+aetherhaven.pathTool.toastReplaceFilterSaved=Filtro di sostituzione salvato
+aetherhaven.pathTool.toastReplaceFilterBlockAdded=Blocco aggiunto al filtro di sostituzione
+aetherhaven.pathTool.toastReplaceFilterBlockRemoved=Blocco rimosso dal filtro di sostituzione
+aetherhaven.pathTool.toastRemovedPath=Sentiero rimosso
+aetherhaven.pathTool.toastRestyledPath=Stile del sentiero cambiato
+aetherhaven.pathTool.toastRestyleFailed=Impossibile cambiare lo stile del sentiero
+aetherhaven.pathTool.rotated=Ruotato di {deg} gradi.
+aetherhaven.pathTool.removedNode=Nodo rimosso. Rimangono {n} nodi.
+aetherhaven.pathTool.needTwoNodes=Servono almeno due nodi. Aggiungine un altro con Aggiungi o rimuovi, oppure usa Modalità successiva per cambiare modalità.
+aetherhaven.pathTool.emptyPlan=Nessun terreno trovato lungo il sentiero.
+aetherhaven.pathTool.cementFail=Niente da posizionare lungo il sentiero.
+aetherhaven.pathTool.cemented=Sentiero posizionato.
+aetherhaven.pathTool.committedNavOnly=Sentiero di navigazione salvato (nessun blocco di terreno sostituito).
+aetherhaven.pathTool.replaceFilterSaved=Filtro di sostituzione aggiornato ({count} tipi di blocco).
+aetherhaven.pathTool.replaceFilterUsingDefaults=Filtro di sostituzione azzerato — vengono usate le impostazioni predefinite del server.
+aetherhaven.pathTool.removeSelected=Sentiero selezionato.
+aetherhaven.pathTool.removeNoHit=Nessun sentiero nel mirino.
+aetherhaven.pathTool.removeNeedSelection=Seleziona prima un sentiero con il primario.
+aetherhaven.pathTool.removeUnknown=Quel sentiero non c'è più.
+aetherhaven.pathTool.removedPath=Sentiero rimosso. {cells} blocchi ripristinati.
+aetherhaven.pathTool.restyleNeedSelection=Seleziona prima un sentiero con il primario.
+aetherhaven.pathTool.restyleUnknown=Quel sentiero non c'è più.
+aetherhaven.pathTool.restyledPath=Stile del sentiero cambiato in {style}. {cells} blocchi aggiornati.
+aetherhaven.pathTool.revertNoPerm=Non hai il permesso aetherhaven.path.revert
+aetherhaven.pathTool.badUuid=Id non valido: {raw}
+aetherhaven.pathTool.unknownId=Nessun sentiero salvato con quell'id.
+aetherhaven.pathTool.reverted=Ripristinati {cells} blocchi per {id}
+aetherhaven.pathTool.navvizOn=Debug navigazione sentieri: attivo
+aetherhaven.pathTool.navvizOff=Debug navigazione sentieri: disattivo
+aetherhaven.pathTool.navvizNoPerm=Il debug della navigazione dei sentieri richiede aetherhaven.path.tool
+
+aetherhaven.pathTool.styleListTitle=Stili di sentiero
+aetherhaven.pathTool.styleListSelected=Selezionato: {name}
+aetherhaven.pathTool.styleListEmpty=Ancora nessuno stile di sentiero. Premi Nuovo per crearne uno.
+aetherhaven.pathTool.styleListRowSelected=Selezionato
+aetherhaven.pathTool.styleListPickOne=Scegli prima uno stile dall'elenco.
+aetherhaven.pathTool.styleListCreate=Nuovo
+aetherhaven.pathTool.styleListEdit=Modifica
+aetherhaven.pathTool.styleListCancel=Annulla
+aetherhaven.pathTool.styleNameTitle=Nuovo stile di sentiero
+aetherhaven.pathTool.styleNameHint=Dai un nome al tuo stile, poi continua al baule per scegliere i blocchi.
+aetherhaven.pathTool.styleNameContinue=Continua
+aetherhaven.pathTool.styleEditNameLabel=Nome dello stile
+aetherhaven.pathTool.styleEditNamePlaceholder=Il mio stile di sentiero
+aetherhaven.pathTool.toastStyleSaved=Stile di sentiero salvato
+aetherhaven.pathTool.styleEditNeedBlocks=Aggiungi almeno un blocco nel baule prima di salvare.
+aetherhaven.pathTool.styleEditNoSession=Sessione dell'editor di stili scaduta. Apri di nuovo la gestione degli stili.
+aetherhaven.pathTool.styleSaved=Stile di sentiero salvato: {name}
+
+commands.aetherhaven.path.root.desc=Aiutanti dello strumento sentieri
+commands.aetherhaven.path.revert.desc=Annulla un sentiero posizionato usando l'id mostrato in chat quando l'hai posizionato
+commands.aetherhaven.path.revert.id=Id del sentiero mostrato in chat quando hai posizionato il sentiero
+commands.aetherhaven.path.navviz.desc=Debug: attiva o disattiva le linee di debug della navigazione dei sentieri
+
+items.Aetherhaven_Path_Tool.name=Pala del Progettista di Sentieri
+items.Aetherhaven_Path_Tool.description=Progetta sentieri per la tua città. Modalità successiva scorre le modalità e Menu modalità apre un menu di salto tra le modalità. Aggiungi o rimuovi aggiunge o rimuove nodi. L'azione modalità posiziona, rimuove, cambia stile o apre la gestione degli stili, a seconda della modalità. Larghezza o salva apre le impostazioni di larghezza in Posiziona, Sposta o Ruota. Accovacciati e usa Modalità successiva per aprire l'elenco degli stili in quelle modalità. Mentre tieni in mano lo strumento, i tasti per queste azioni sono mostrati in basso a destra dello schermo.
+
+items.Aetherhaven_Patrol_Wand.name=Bacchetta del Pattugliamento
+items.Aetherhaven_Patrol_Wand.description=Imposta i percorsi di pattuglia delle guardie per la tua città. Si crea al tavolo di pianificazione cittadina. Consulta la legenda a schermo mentre la tieni in mano.
+
+aetherhaven.patrolWand.legendPageTitle=Bacchetta del pattugliamento
+aetherhaven.patrolWand.legendBlurb=Posiziona punti di pattuglia, salva un percorso, poi assegna una guardia. Le scintille blu mostrano i percorsi solo mentre tieni in mano questa bacchetta.
+aetherhaven.patrolWand.legendHotkeyAdd=Modalità costruzione: usa Aggiungi o rimuovi punto sul terreno per aggiungere un punto, o su un punto per rimuoverlo.
+aetherhaven.patrolWand.legendHotkeySelect=Usa Seleziona percorso su un punto di un percorso salvato per selezionare e modificare quel percorso.
+aetherhaven.patrolWand.legendHotkeyUse=Modalità costruzione: l'azione modalità apre una finestra per il nome e salva il percorso (servono almeno due punti). Modalità assegnazione: l'azione modalità apre un elenco di guardie per il percorso selezionato.
+aetherhaven.patrolWand.legendHotkeyAbility=Modalità successiva scorre le modalità costruzione, assegnazione e rimozione. Reimposta avvia un nuovo percorso in modalità costruzione, oppure rimuove la guardia dal percorso selezionato in modalità assegnazione. Accovacciati e usa Modalità successiva per attivare il circuito chiuso in modalità costruzione.
+aetherhaven.patrolWand.legendVisuals=I percorsi selezionati brillano di verde. Gli altri restano blu. Le guardie con più di un percorso percorrono a turno ogni circuito.
+aetherhaven.patrolWand.nameRouteTitle=Dai un nome al percorso di pattuglia
+aetherhaven.patrolWand.nameRouteHint=Questo percorso ha {n} punti. Scegli un nome, poi salva.
+aetherhaven.patrolWand.nameRouteLabel=Nome del percorso
+aetherhaven.patrolWand.nameRoutePlaceholder=Pattuglia del cancello
+aetherhaven.patrolWand.nameRouteSave=Salva percorso
+aetherhaven.patrolWand.nameRouteCancel=Annulla
+
+aetherhaven.patrolWand.hudTitle=Bacchetta del pattugliamento
+aetherhaven.patrolWand.hudDescBuild=Posiziona punti lungo il tragitto che vuoi che le guardie percorrano, poi salva il percorso.
+aetherhaven.patrolWand.hudDescAssign=Scegli un percorso salvato e assegnagli una guardia.
+aetherhaven.patrolWand.hudDescRemove=Seleziona un percorso salvato ed eliminalo.
+aetherhaven.patrolWand.hudNameBuild=Costruisci percorso
+aetherhaven.patrolWand.hudNameAssign=Assegna guardia
+aetherhaven.patrolWand.hudNameRemove=Rimuovi percorso
+aetherhaven.patrolWand.hudHelpBuild=Aggiungi o rimuovi punto sul terreno aggiunge un punto, e su un punto lo rimuove. L'azione modalità dà un nome e salva. Accovacciati e usa Modalità successiva per attivare il circuito chiuso. Reimposta riparte da zero.
+aetherhaven.patrolWand.hudHelpAssign=Seleziona percorso su un punto del percorso lo seleziona. L'azione modalità apre l'elenco delle guardie. Reimposta libera la guardia.
+aetherhaven.patrolWand.hudRoute=Percorso: {name}
+aetherhaven.patrolWand.hudNodes=Punti: {n}
+aetherhaven.patrolWand.hudLoopClosed=Tragitto: circuito chiuso
+aetherhaven.patrolWand.hudLoopOpen=Tragitto: avanti e indietro
+aetherhaven.patrolWand.hudGuard=Guardia: {guard}
+aetherhaven.patrolWand.hudGuardNone=Nessuna guardia
+aetherhaven.patrolWand.hudGuardAssigned=Assegnata
+aetherhaven.patrolWand.hudRouteNew=Nuovo percorso
+aetherhaven.patrolWand.hudRouteUnnamed=Percorso
+aetherhaven.patrolWand.hudHint=Costruzione: aggiungi punti, attiva il circuito, poi dai un nome e salva | Assegnazione: apri l'elenco delle guardie | Modalità successiva: modalità | Reimposta: nuovo percorso o libera guardia
+
+aetherhaven.patrolWand.hud.build.secondary=Mira al terreno per aggiungere un punto, o a un punto per rimuoverlo
+aetherhaven.patrolWand.hud.build.primary=Mira a un punto di un percorso salvato per selezionarlo
+aetherhaven.patrolWand.hud.build.f=Dai un nome e salva questo percorso
+aetherhaven.patrolWand.hud.build.r=Attiva o disattiva il circuito chiuso
+aetherhaven.patrolWand.hud.build.e=Avvia un nuovo percorso
+aetherhaven.patrolWand.hud.build.q=Passa alla modalità assegnazione
+aetherhaven.patrolWand.hud.assign.primary=Mira a un punto del percorso per selezionarlo
+aetherhaven.patrolWand.hud.assign.f=Scegli una guardia per questo percorso
+aetherhaven.patrolWand.hud.assign.e=Rimuovi la guardia da questo percorso
+aetherhaven.patrolWand.hud.assign.q=Passa alla modalità rimozione
+aetherhaven.patrolWand.hud.remove.primary=Mira a un punto del percorso per selezionarlo
+aetherhaven.patrolWand.hud.remove.f=Elimina il percorso selezionato
+aetherhaven.patrolWand.hud.remove.q=Passa alla modalità costruzione
+
+aetherhaven.patrolWand.addedNode=Punto aggiunto. {n} su questo percorso.
+aetherhaven.patrolWand.removedNode=Punto rimosso. {n} rimasti su questo percorso.
+aetherhaven.patrolWand.needBuildMode=Passa alla modalità costruzione con Modalità successiva per aggiungere o rimuovere punti.
+aetherhaven.patrolWand.notInTown=Mettiti dentro la tua città per usare la bacchetta del pattugliamento.
+aetherhaven.patrolWand.notMember=Devi essere un membro della città per modificare i percorsi di pattuglia.
+aetherhaven.patrolWand.noRouteHit=Nessun punto del percorso nel tuo mirino.
+aetherhaven.patrolWand.selectedRoute={name} selezionato. Usa l'azione modalità per salvare in modalità costruzione, o per assegnare una guardia in modalità assegnazione.
+aetherhaven.patrolWand.needTwoNodes=Servono almeno due punti prima di salvare.
+aetherhaven.patrolWand.needTwoNodesForLoop=Servono almeno due punti prima di attivare il circuito.
+aetherhaven.patrolWand.loopClosed=Percorso chiuso — le guardie girano dall'ultimo punto al primo.
+aetherhaven.patrolWand.loopOpen=Percorso aperto — le guardie camminano avanti e indietro lungo il tragitto.
+aetherhaven.patrolWand.savedRoute=Salvato {name} con {n} punti. Scegli una guardia da assegnare.
+aetherhaven.patrolWand.selectRouteFirst=Seleziona prima un percorso. Usa Seleziona percorso su uno dei suoi punti.
+aetherhaven.patrolWand.routeMissing=Quel percorso non esiste più.
+aetherhaven.patrolWand.invalidGuard=Quella non è una guardia di questa città.
+aetherhaven.patrolWand.assignedGuard={name} è stato assegnato a {route}.
+aetherhaven.patrolWand.clearedGuard=Guardia rimossa da {route}.
+aetherhaven.patrolWand.modeBuild=Modalità costruzione. Posiziona i punti di pattuglia.
+aetherhaven.patrolWand.modeAssign=Modalità assegnazione. Scegli un percorso, poi usa l'azione modalità per scegliere una guardia.
+aetherhaven.patrolWand.modeRemove=Modalità rimozione. Seleziona un percorso, poi usa l'azione modalità per eliminarlo.
+aetherhaven.patrolWand.newRoute=Avviato un nuovo percorso.
+aetherhaven.patrolWand.assignPageTitle=Assegna guardia
+aetherhaven.patrolWand.assignPageHint=Scegli una guardia per {route}.
+aetherhaven.patrolWand.assignPageNoGuards=Nessuna guardia in città. Prima assumi delle guardie alla sede della gilda.
+aetherhaven.patrolWand.assignPageOnlyUnassigned=Mostra solo le guardie senza percorso
+aetherhaven.patrolWand.assignPageNoUnassignedGuards=Ogni guardia ha già un percorso di pattuglia.
+aetherhaven.patrolWand.assignPageAssignButton=Assegna
+aetherhaven.patrolWand.guardTypeKnight=Cavaliere
+aetherhaven.patrolWand.guardTypeArcher=Arciere
+aetherhaven.patrolWand.guardTypeMage=Mago
+aetherhaven.patrolWand.guardTypeRogue=Ladro
+aetherhaven.patrolWand.toastAdded=Punto aggiunto
+aetherhaven.patrolWand.toastRemoved=Punto rimosso
+aetherhaven.patrolWand.toastSelected=Percorso selezionato
+aetherhaven.patrolWand.toastSaved=Percorso salvato
+aetherhaven.patrolWand.toastAssigned=Guardia assegnata
+aetherhaven.patrolWand.toastCleared=Guardia rimossa
+aetherhaven.patrolWand.toastNewRoute=Nuovo percorso
+aetherhaven.patrolWand.toastModeRemove=Modalità rimozione
+aetherhaven.patrolWand.removeSelected={name} selezionato. Usa l'azione modalità per eliminare questo percorso.
+aetherhaven.patrolWand.removeNeedSelection=Seleziona prima un percorso. Usa Seleziona percorso su uno dei suoi punti.
+aetherhaven.patrolWand.removeUnknown=Quel percorso non c'è più.
+aetherhaven.patrolWand.removedRoute={name} eliminato.
+aetherhaven.patrolWand.toastRemovedRoute=Percorso eliminato
+aetherhaven.patrolWand.wrongMode=Quell'azione non è disponibile in questa modalità.
+
+items.Aetherhaven_Plot_Token_Inn.name=Gettone del Lotto della Locanda
+items.Aetherhaven_Plot_Token_Inn.description=Necessario nell'inventario per usare il bastone di posizionamento dei lotti per l'impronta della locanda.
+
+items.Aetherhaven_Plot_Token_Market_Stall.name=Gettone del Lotto: Bancarella
+items.Aetherhaven_Plot_Token_Market_Stall.description=Necessario per posizionare l'impronta della bancarella con il bastone di posizionamento dei lotti.
+items.Aetherhaven_Plot_Token_Restaurant.name=Gettone del Lotto: Ristorante
+items.Aetherhaven_Plot_Token_Restaurant.description=Necessario per posizionare l'impronta del ristorante con il bastone di posizionamento dei lotti.
+items.Aetherhaven_Plot_Token_Player_Shop.name=Gettone del Lotto: Negozio del Giocatore
+items.Aetherhaven_Plot_Token_Player_Shop.description=Necessario per posizionare l'impronta del negozio del giocatore con il bastone di posizionamento dei lotti.
+
+items.Aetherhaven_Plot_Token_Farm.name=Gettone del Lotto: Fattoria
+items.Aetherhaven_Plot_Token_Farm.description=Necessario per posizionare l'impronta del lotto della fattoria con il bastone di posizionamento dei lotti.
+
+items.Aetherhaven_Plot_Token.name=Gettone del Lotto
+items.Aetherhaven_Plot_Token.description=Posiziona un edificio personalizzato della città con il bastone di posizionamento dei lotti. Ogni gettone è legato a un tipo di edificio.
+items.Aetherhaven_Plot_Token.instance.name=Gettone del Lotto: {building}
+items.Aetherhaven_Plot_Token.instance.description=Necessario per posizionare l'impronta di {building} con il bastone di posizionamento dei lotti.
+items.Aetherhaven_Plot_Token.move.name=Gettone di Spostamento: {building}
+items.Aetherhaven_Plot_Token.move.description=Usalo con il bastone di posizionamento dei lotti per spostare questo edificio in un nuovo punto.
+
+items.Aetherhaven_Plot_Token_Unlock_Page.name=Progetto del Lotto
+items.Aetherhaven_Plot_Token_Unlock_Page.description=Usalo per ottenere un punto di sblocco. Spendi i punti di sblocco al tuo banco di creazione dei lotti per sbloccare nuovi edifici.
+items.Aetherhaven_Plot_Token_Unlock_Page.instance.name=Progetto del Lotto
+items.Aetherhaven_Plot_Token_Unlock_Page.instance.description=Usalo per ottenere un punto di sblocco. Spendi i punti di sblocco al tuo banco di creazione dei lotti per sbloccare nuovi edifici.
+
+items.Aetherhaven_Plot_Creator_Staff.name=Bastone del Creatore di Lotti
+items.Aetherhaven_Plot_Creator_Staff.description=Trasforma una costruzione in un edificio personalizzato della città. Consulta la Guida del diario della città. Apri o conferma avvia o esegue il passaggio corrente. Indietro e Continua vanno al passaggio precedente e successivo, e Continua conferma il riquadro di costruzione. Accovacciati e usa Indietro per annullare. Mentre tieni in mano il bastone, i tasti per queste azioni sono mostrati in basso a destra dello schermo.
+items.Aetherhaven_Building_Editor_Staff.name=Bastone dell'Editor degli Edifici
+items.Aetherhaven_Building_Editor_Staff.description=Solo creativa. Scegli un edificio esistente, caricalo vicino e modifica i suoi blocchi e i punti importanti. Sovrascrive i file dell'edificio quando finisci.
+
+items.Aetherhaven_Plot_Token_Blacksmith_Shop.name=Gettone del Lotto: Negozio del Fabbro
+items.Aetherhaven_Plot_Token_Blacksmith_Shop.description=Necessario per posizionare l'impronta del negozio del fabbro con il bastone di posizionamento dei lotti.
+items.Aetherhaven_Plot_Token_Furniture_Shop.name=Gettone del Lotto: Negozio di Mobili
+items.Aetherhaven_Plot_Token_Furniture_Shop.description=Necessario per posizionare l'impronta del negozio di mobili con il bastone di posizionamento dei lotti.
+
+items.Aetherhaven_Plot_Token_Park.name=Gettone del Lotto: Parco
+items.Aetherhaven_Plot_Token_Park.description=Necessario per posizionare l'impronta del parco con il bastone di posizionamento dei lotti.
+items.Aetherhaven_Plot_Token_Tourist_Portal.name=Gettone del Lotto: Portale Turistico
+items.Aetherhaven_Plot_Token_Tourist_Portal.description=Necessario per posizionare l'impronta del portale turistico con il bastone di posizionamento dei lotti.
+
+items.Aetherhaven_Plot_Token_House.name=Gettone del Lotto: Casa
+items.Aetherhaven_Plot_Token_House.description=Necessario per posizionare l'impronta della casa condivisa con il bastone di posizionamento dei lotti.
+
+items.Aetherhaven_Plot_Token_Town_Hall.name=Gettone del Lotto: Municipio
+items.Aetherhaven_Plot_Token_Town_Hall.description=Necessario per posizionare l'impronta del municipio con il bastone di posizionamento dei lotti.
+
+items.Aetherhaven_Plot_Token_Guild_Hall.name=Gettone del Lotto: Sede della Gilda
+items.Aetherhaven_Plot_Token_Guild_Hall.description=Segna dove può essere costruito il prefab della sede della gilda. Si crea al tavolo di pianificazione cittadina.
+
+items.Aetherhaven_Gold_Coin.name=Moneta d'Oro
+items.Aetherhaven_Gold_Coin.description=Valuta della città conservata nel tesoro.
+
+items.Aetherhaven_Geode.name=Geode
+items.Aetherhaven_Geode.description=Una pietra cava che può contenere cristalli, gemme o minerali. Paga un fabbro per aprirla.
+
+
+items.Aetherhaven_Crystallized_Person.name=Persona Cristallizzata
+
+items.Aetherhaven_Treasury.name=Tesoro della Città
+items.Aetherhaven_Treasury.description=Contiene le monete d'oro della città. Usalo per depositare o prelevare (proprietario della città).
+items.Aetherhaven_Shop_Safe.name=Cassaforte del Negozio
+items.Aetherhaven_Shop_Safe.description=Contiene l'oro delle vendite del tuo negozio da giocatore. Usala per ritirare i tuoi guadagni.
+
+items.Aetherhaven_Quest_Journal.name=Diario della Città
+items.Aetherhaven_Quest_Journal.description=Uso secondario: apri il tuo diario della città. Qui puoi controllare le missioni.
+
+items.Aetherhaven_Villager_Wardrobe.name=Guardaroba degli Abitanti
+items.Aetherhaven_Villager_Wardrobe.description=Veste gli abitanti della tua città. Si crea al tavolo di pianificazione cittadina con del legno.
+
+items.Aetherhaven_Villager_Cosmetic_FlowerCrown_Pink.name=Modello Corona di Fiori Rosa
+items.Aetherhaven_Villager_Cosmetic_FlowerCrown_Pink.description=Usalo per sbloccare la corona di fiori rosa per gli abitanti nel guardaroba della tua città.
+
+items.Aetherhaven_Villager_Cosmetic_FlowerCrown_White.name=Modello Corona di Fiori Bianca
+items.Aetherhaven_Villager_Cosmetic_FlowerCrown_White.description=Usalo per sbloccare la corona di fiori bianca per gli abitanti nel guardaroba della tua città.
+
+items.Aetherhaven_Villager_Cosmetic_FlowerCrown_Yellow.name=Modello Corona di Fiori Gialla
+items.Aetherhaven_Villager_Cosmetic_FlowerCrown_Yellow.description=Usalo per sbloccare la corona di fiori gialla per gli abitanti nel guardaroba della tua città.
+
+items.Aetherhaven_Villager_Cosmetic_Pig_Ears.name=Modello Orecchie da Maiale
+items.Aetherhaven_Villager_Cosmetic_Pig_Ears.description=Usalo per sbloccare le orecchie da maiale per gli abitanti nel guardaroba della tua città.
+
+items.Aetherhaven_Villager_Cosmetic_Pig_Ears_Fuzzy.name=Modello Orecchie da Maiale Pelose
+items.Aetherhaven_Villager_Cosmetic_Pig_Ears_Fuzzy.description=Usalo per sbloccare le orecchie da maiale pelose per gli abitanti nel guardaroba della tua città.
+
+items.Aetherhaven_Villager_Cosmetic_Pig_Snout.name=Modello Grugno da Maiale
+items.Aetherhaven_Villager_Cosmetic_Pig_Snout.description=Usalo per sbloccare un grugno da maiale per gli abitanti nel guardaroba della tua città.
+
+items.Aetherhaven_Villager_Cosmetic_Poop_Hat.name=Modello Cappello a Cacca
+items.Aetherhaven_Villager_Cosmetic_Poop_Hat.description=Usalo per sbloccare un cappello a forma di cacca per gli abitanti nel guardaroba della tua città.
+
+items.Aetherhaven_Villager_Cosmetic_Goblin_Lobber_Backpack.name=Modello Zaino da Goblin
+items.Aetherhaven_Villager_Cosmetic_Goblin_Lobber_Backpack.description=Usalo per sbloccare uno zaino da goblin per gli abitanti nel guardaroba della tua città. Ottienilo colpendo ogni goblin in Colpisci il Goblin.
+
+items.Aetherhaven_Villager_Cosmetic_Balloon_Hat_Red.name=Modello Cappello a Palloncino Rosso
+items.Aetherhaven_Villager_Cosmetic_Balloon_Hat_Red.description=Usalo per sbloccare un cappello a palloncino rosso per gli abitanti nel guardaroba della tua città. Ottieni i modelli dei cappelli a palloncino facendo scoppiare ogni palloncino in un round del carnevale.
+
+items.Aetherhaven_Villager_Cosmetic_Balloon_Hat_Yellow.name=Modello Cappello a Palloncino Giallo
+items.Aetherhaven_Villager_Cosmetic_Balloon_Hat_Yellow.description=Usalo per sbloccare un cappello a palloncino giallo per gli abitanti nel guardaroba della tua città. Ottieni i modelli dei cappelli a palloncino facendo scoppiare ogni palloncino in un round del carnevale.
+
+items.Aetherhaven_Villager_Cosmetic_Balloon_Hat_Blue.name=Modello Cappello a Palloncino Blu
+items.Aetherhaven_Villager_Cosmetic_Balloon_Hat_Blue.description=Usalo per sbloccare un cappello a palloncino blu per gli abitanti nel guardaroba della tua città. Ottieni i modelli dei cappelli a palloncino facendo scoppiare ogni palloncino in un round del carnevale.
+
+items.Aetherhaven_Villager_Cosmetic_Clown_Nose.name=Modello Naso da Clown
+items.Aetherhaven_Villager_Cosmetic_Clown_Nose.description=Usalo per sbloccare un naso da clown per gli abitanti nel guardaroba della tua città. Compralo dal mercante del carnevale con i biglietti del festival estivo.
+
+items.Aetherhaven_Villager_Cosmetic_Red_Afro.name=Modello Afro Rossa
+items.Aetherhaven_Villager_Cosmetic_Red_Afro.description=Usalo per sbloccare una parrucca afro rossa per gli abitanti nel guardaroba della tua città. Compralo dal mercante del carnevale con i biglietti del festival estivo.
+
+items.Aetherhaven_Villager_Cosmetic_Jester_Hat.name=Modello Cappello da Giullare
+items.Aetherhaven_Villager_Cosmetic_Jester_Hat.description=Usalo per sbloccare un cappello da giullare per gli abitanti nel guardaroba della tua città. Compralo dal mercante del carnevale con i biglietti del festival estivo.
+items.Aetherhaven_Villager_Cosmetic_Bush_Hat.name=Modello Cappello a Cespuglio
+items.Aetherhaven_Villager_Cosmetic_Bush_Hat.description=Usalo per sbloccare un cappello a cespuglio verde per gli abitanti nel guardaroba della tua città. Compralo dal mercante dell'arrampicata sugli alberi con i biglietti del festival estivo.
+items.Aetherhaven_Villager_Cosmetic_Beehive_Hat.name=Modello Cappello ad Alveare
+items.Aetherhaven_Villager_Cosmetic_Beehive_Hat.description=Usalo per sbloccare un cappello ad alveare per gli abitanti nel guardaroba della tua città. Compralo dal mercante dell'arrampicata sugli alberi con i biglietti del festival estivo.
+items.Aetherhaven_Villager_Cosmetic_Jungle_Sapling_Hat.name=Modello Cappello ad Alberello della Giungla
+items.Aetherhaven_Villager_Cosmetic_Jungle_Sapling_Hat.description=Usalo per sbloccare un cappello ad alberello della giungla per gli abitanti nel guardaroba della tua città. Compralo dal mercante dell'arrampicata sugli alberi con i biglietti del festival estivo.
+items.Aetherhaven_Villager_Cosmetic_Rafflesia_Hat.name=Modello Cappello a Rafflesia
+items.Aetherhaven_Villager_Cosmetic_Rafflesia_Hat.description=Usalo per sbloccare un cappello a fiore di rafflesia per gli abitanti nel guardaroba della tua città. Compralo dal mercante dell'arrampicata sugli alberi con i biglietti del festival estivo.
+items.Aetherhaven_Villager_Cosmetic_Jack_O_Lantern_Hat.name=Modello Cappello a Zucca Intagliata
+items.Aetherhaven_Villager_Cosmetic_Jack_O_Lantern_Hat.description=Usalo per sbloccare un cappello a zucca intagliata per gli abitanti nel guardaroba della tua città. Compralo dal mercante di Hallow's Eve con i biglietti del festival autunnale.
+items.Aetherhaven_Villager_Cosmetic_Santa_Hat.name=Modello Cappello da Babbo Natale
+items.Aetherhaven_Villager_Cosmetic_Santa_Hat.description=Usalo per sbloccare un cappello da Babbo Natale per gli abitanti nel guardaroba della tua città. Compralo da un mercante del festival invernale con i biglietti del festival invernale.
+items.Aetherhaven_Prop_Weapon_Rack.name=Rastrelliera per Armi Decorativa
+items.Aetherhaven_Prop_Weapon_Rack.description=Posiziona una rastrelliera per armi decorativa. Non contiene equipaggiamento né fornisce armi utilizzabili.

@@ -1,0 +1,44 @@
+# Props: placement UI, packaging, commands, break protection
+
+aetherhaven.prop.protected=Questa decorazione non può essere rotta. Usa una Bacchetta dell'imballaggio per raccoglierla, oppure attiva la rottura con /ah prop break.
+
+aetherhaven.prop.placement.error.notHoldingProp=Tieni in mano una decorazione per posizionarla.
+aetherhaven.prop.placement.error.unknownProp=Quella decorazione è sconosciuta.
+aetherhaven.prop.placement.error.prefabMissing=I dati di costruzione di quella decorazione mancano.
+aetherhaven.prop.placement.error.blocked=Qualcosa è d'intralcio.
+aetherhaven.prop.placement.error.festivalSquare=Le decorazioni non possono essere posizionate nella piazza dei festival.
+
+aetherhaven.prop.packaging.nothingFound=Nessuna decorazione da imballare trovata.
+
+aetherhaven.prop.command.unknown=Decorazione sconosciuta: {id}
+aetherhaven.prop.command.playerNotFound=Impossibile trovare il giocatore {name}.
+aetherhaven.prop.command.gave=Consegnati {amount} {name} a {player}.
+aetherhaven.prop.command.gaveWand=Consegnata una bacchetta dell'imballaggio a {player}.
+aetherhaven.prop.command.break.enabled=Per ora puoi rompere le decorazioni.
+aetherhaven.prop.command.break.disabled=Le decorazioni sono di nuovo protette dalla rottura.
+aetherhaven.prop.command.break.noPermission=Non hai il permesso di attivare la rottura delle decorazioni.
+aetherhaven.prop.command.generateicon.ok=Icona della decorazione salvata per {id} ({path}).
+aetherhaven.prop.command.generateicon.disabled=Attiva prima il mercato della comunità e imposta il suo indirizzo web.
+aetherhaven.prop.command.generateicon.prefabMissing=Impossibile trovare il prefab per la decorazione {id}.
+aetherhaven.prop.command.generateicon.renderFailed=Impossibile generare un'icona per la decorazione {id}.
+aetherhaven.prop.command.generateicon.ioError=Impossibile salvare l'icona per la decorazione {id}.
+
+aetherhaven.ui.propplacement.title=Posiziona decorazione
+aetherhaven.ui.propplacement.place=Posiziona
+aetherhaven.ui.propplacement.cancel=Annulla
+aetherhaven.ui.propplacement.summary=Posizionamento di {prop}
+aetherhaven.ui.propplacement.details=Posizione {x}, {y}, {z}  Rotazione {step}
+aetherhaven.ui.propplacement.error.notHoldingProp=Tieni in mano una decorazione per posizionarla.
+aetherhaven.ui.propplacement.error.blocked=Qualcosa è d'intralcio.
+aetherhaven.ui.propplacement.error.unknownProp=Quella decorazione è sconosciuta.
+aetherhaven.ui.propplacement.error.prefabMissing=I dati di costruzione di quella decorazione mancano.
+aetherhaven.ui.propplacement.error.festivalSquare=Le decorazioni non possono essere posizionate nella piazza dei festival.
+
+aetherhaven.ui.propprefabbrowser.title=Crea decorazione
+aetherhaven.ui.propprefabbrowser.previewTitle=Anteprima
+aetherhaven.ui.propprefabbrowser.create=Crea decorazione
+aetherhaven.ui.propprefabbrowser.error.prefabMissing=Impossibile caricare quel prefab.
+aetherhaven.ui.propprefabbrowser.error.empty=Quel prefab non ha blocchi o entità da posizionare.
+aetherhaven.ui.propprefabbrowser.error.noSolids=Quel prefab non ha blocchi o entità da posizionare.
+aetherhaven.ui.propprefabbrowser.error.saveFailed=Impossibile salvare quella decorazione.
+aetherhaven.ui.propprefabbrowser.created=Creata la decorazione {prop} e ti è stato consegnato l'oggetto.

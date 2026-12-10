@@ -1,0 +1,34 @@
+aetherhaven.dialogue.festival_snowball_merchant.speaker=Mercante delle palle di neve
+aetherhaven.dialogue.festival_snowball_merchant.main_hub.body=Vuoi una battaglia a palle di neve? Unisciti gratis a una squadra, poi inizia quando sei pronto. Le palle di neve che hai già vengono ritirate all'inizio, così tutti partono alla pari. Prendine altre dai mucchi. Gli abitanti occupano i posti liberi. La squadra vincente riceve biglietti del festival invernale a fine battaglia.
+aetherhaven.dialogue.festival_snowball_merchant.main_hub.c_join=Unisciti alla battaglia
+aetherhaven.dialogue.festival_snowball_merchant.main_hub.c_leave=Lascia la battaglia
+aetherhaven.dialogue.festival_snowball_merchant.main_hub.c_start=Inizia la battaglia
+aetherhaven.dialogue.festival_snowball_merchant.main_hub.c_collect=Ritira i miei biglietti
+aetherhaven.dialogue.festival_snowball_merchant.main_hub.c_shop=Vedi la merce delle feste
+aetherhaven.dialogue.festival_snowball_merchant.main_hub.c_scoreboard=Guarda la classifica
+aetherhaven.dialogue.festival_snowball_merchant.main_hub.c_about=Come funziona la battaglia?
+aetherhaven.dialogue.festival_snowball_merchant.main_hub.c_goodbye=Arrivederci
+
+aetherhaven.dialogue.festival_snowball_merchant.about.body=Iscriviti gratis, poi inizia quando tutti sono pronti. Le palle di neve che hai già vengono ritirate all'inizio, così tutti partono alla pari. Vieni spostato sulla postazione della squadra. Ognuno ha tre fiocchi di neve. Un colpo dell'altra squadra ne toglie uno. Quando non te ne restano, ti siedi. La battaglia dura quattro minuti, o finisce quando una squadra è tutta fuori. Vince la squadra con più fiocchi rimasti. In caso di pareggio entrambe ricevono biglietti. I vincitori ricevono cinque biglietti del festival invernale a fine battaglia.
+aetherhaven.dialogue.festival_snowball_merchant.about.c_back=Indietro
+
+aetherhaven.dialogue.festival_snowball_merchant.joined.body=Ci sei! Dimmi quando vuoi iniziare, o aspetta che si uniscano gli amici.
+aetherhaven.dialogue.festival_snowball_merchant.joined.c_back=Indietro
+
+aetherhaven.dialogue.festival_snowball_merchant.join_failed.body=Non posso aggiungerti adesso. La battaglia potrebbe essere al completo o già in corso.
+aetherhaven.dialogue.festival_snowball_merchant.join_failed.c_back=Indietro
+
+aetherhaven.dialogue.festival_snowball_merchant.left.body=Hai lasciato la battaglia. Torna quando sei pronto.
+aetherhaven.dialogue.festival_snowball_merchant.left.c_back=Indietro
+
+aetherhaven.dialogue.festival_snowball_merchant.start_failed.body=Non posso ancora iniziare. Prima iscriviti, e servono almeno due partecipanti, abitanti compresi.
+aetherhaven.dialogue.festival_snowball_merchant.start_failed.c_back=Indietro
+
+aetherhaven.dialogue.festival_snowball_merchant.fight_busy.body=C'è già una battaglia in corso. Aspetta che finisca, poi potrai unirti alla prossima.
+aetherhaven.dialogue.festival_snowball_merchant.fight_busy.c_back=Indietro
+
+aetherhaven.dialogue.festival_snowball_merchant.collect_win.body=Bei lanci! Ecco {count} biglietti del festival invernale. Spendili nella merce delle feste.
+aetherhaven.dialogue.festival_snowball_merchant.collect_win.c_back=Grazie
+
+aetherhaven.dialogue.festival_snowball_merchant.collect_none.body=Non ho biglietti in attesa per te.
+aetherhaven.dialogue.festival_snowball_merchant.collect_none.c_back=Indietro

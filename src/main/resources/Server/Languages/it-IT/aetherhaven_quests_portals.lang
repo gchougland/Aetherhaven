@@ -1,0 +1,45 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: quest lifecycle + portals / instances
+
+# === Quest lifecycle, quest debug, villager list, misc command output ===
+# Quest / dialogue system messages
+aetherhaven.quest.started=Missione iniziata: {name}
+aetherhaven.quest.completed=Missione completata: {name}
+aetherhaven.quest.abandoned=Missione abbandonata: {name}
+aetherhaven.quest.entityKillProgress={current}/{need} {label}
+aetherhaven.questdebug.granted=Missione attiva assegnata: {name}
+aetherhaven.questdebug.completed=Missione completata: {name}
+aetherhaven.questdebug.cleared=Missione attiva rimossa: {name}
+aetherhaven.questdebug.statusHeader=-- stato delle missioni --
+aetherhaven.questdebug.statusActive=attive:
+aetherhaven.questdebug.statusCompleted=completate:
+aetherhaven.questdebug.statusEmpty=(nessuna)
+aetherhaven.questdebug.statusLine=  {name} ({id})
+aetherhaven.villager.noEntityIds=Nessun ID di entità abitante è ancora registrato per questa città.
+aetherhaven.villager.listHeader=Abitanti della città: UUID entità, origine, ruolo se caricato (usa UUID o ID ruolo con /aetherhaven reputation … e villager locate):
+aetherhaven.villager.listRow=  {uuid} | {note} | ruolo: {role}
+aetherhaven.villager.locateNotLoaded=Quell'abitante non è caricato (prova ad avvicinarti o a caricare i chunk).
+aetherhaven.villager.locateNoTransform=Nessuna trasformazione per quell'entità.
+aetherhaven.villager.locatePosition=Abitante {uuid} ({role}): {x}, {y}, {z}
+aetherhaven.villager.locateOpRequired=Il teletrasporto richiede un operatore (gruppo OP).
+aetherhaven.villager.teleported=Teletrasportato.
+aetherhaven.reputation.setFailed={detail}
+aetherhaven.debug.loot.noContainer=Nessun contenitore di oggetti in quel blocco (chunk non caricato, mancata corrispondenza tra filler e base, o non è un blocco contenitore).
+aetherhaven.debug.loot.bonusApplied=Tiro del bottino bonus di Aetherhaven applicato a questo contenitore (forzato).
+aetherhaven.townsCommand.line=  {id}  name="{name}"  world={world}  owner={owner}  chunks={cx},{cz} r{radius}
+aetherhaven.list.none=(nessuno)
+aetherhaven.questdebug.statusActiveLine=Attive: {list}
+aetherhaven.questdebug.statusActiveEmpty=Attive: (nessuna)
+aetherhaven.questdebug.statusCompletedLine=Completate: {list}
+aetherhaven.questdebug.statusCompletedEmpty=Completate: (nessuna)
+
+# === World portals & instance discovery (loading) ===
+# Portals
+items.Aetherhaven_Portal_Exit.name=Uscita di Aetherhaven
+items.Aetherhaven_Portal_Exit.description=Usalo per tornare nel mondo esterno.
+items.Aetherhaven_Portal_Enter.name=Portale di Aetherhaven
+items.Aetherhaven_Portal_Enter.description=Usalo per entrare in Aetherhaven.
+
+# Instance discovery (title / subtitle)
+instances.aetherhaven.title=Aetherhaven
+instances.aetherhaven.subtitle=Il villaggio nel cielo

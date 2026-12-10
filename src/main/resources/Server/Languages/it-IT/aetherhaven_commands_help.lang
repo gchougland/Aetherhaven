@@ -1,0 +1,365 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: /aetherhaven subcommand help (tab completion)
+
+# === Commands: /aetherhaven subcommands (help text; /aetherhaven <tab>) ===
+commands.aetherhaven.hud.desc=Mostra o nascondi l'HUD di Aetherhaven
+aetherhaven.hud.enabled=HUD di Aetherhaven mostrato.
+aetherhaven.hud.disabled=HUD di Aetherhaven nascosto.
+commands.aetherhaven.towns.desc=Debug: elenca tutte le città di questo mondo
+
+commands.aetherhaven.replace_charter.desc=Rimetti il blocco dello statuto nel punto salvato della tua città
+commands.aetherhaven.replace_charter.townName.desc=Nome città opzionale (nome completo con spazi)
+
+commands.aetherhaven.town.desc=Membri della città: invita, accetta, ruoli, lascia, rinuncia, stile, difficoltà
+commands.aetherhaven.town.invite.desc=Invita nella tua città un giocatore online
+commands.aetherhaven.town.invite.player.desc=Nome utente del giocatore (deve essere online)
+commands.aetherhaven.town.accept.desc=Accetta un invito cittadino in sospeso
+commands.aetherhaven.town.decline.desc=Rifiuta un invito cittadino in sospeso
+commands.aetherhaven.town.kick.desc=Rimuovi un membro dalla tua città
+commands.aetherhaven.town.kick.player.desc=Nome utente del membro (deve essere online)
+commands.aetherhaven.town.role.desc=Imposta il ruolo di un membro: BUILD, QUEST o BOTH
+commands.aetherhaven.town.role.player.desc=Nome utente del membro (deve essere online)
+commands.aetherhaven.town.role.role.desc=BUILD, QUEST o BOTH
+commands.aetherhaven.town.leave.desc=Lascia una città di cui fai parte (non come fondatore)
+commands.aetherhaven.town.relinquish.desc=Rinuncia alla tua città. I membri escono. I proprietari la cedono, oppure continua da sola.
+commands.aetherhaven.town.style.desc=Apri la scelta dello stile cittadino per le missioni di costruzione
+commands.aetherhaven.town.difficulty.desc=Apri il menu della difficoltà dei costi di costruzione della tua città
+commands.aetherhaven.town.townName.desc=Nome città opzionale (nome completo con spazi). Ometti se hai un solo invito.
+
+commands.aetherhaven.poi.desc=Debug: strumenti per i punti di interesse
+commands.aetherhaven.poi.list.desc=Elenca i punti di interesse di una città
+commands.aetherhaven.poi.town.desc=Nome visualizzato o UUID della città (oppure ometti per la tua; usa --player per la città di un altro giocatore)
+commands.aetherhaven.poi.dump.desc=Elenca tutti i punti di interesse di questo mondo
+
+commands.aetherhaven.plots.desc=Debug: strumenti per le istanze dei lotti (creativa: finishassembly, repair, reconstruct, remove)
+commands.aetherhaven.plots.list.desc=Debug: elenca i lotti edificabili della tua città
+commands.aetherhaven.plots.finishassembly.desc=Creativa: completa tutte le costruzioni in corso nella tua città
+commands.aetherhaven.plots.repair.desc=Ricollega lo statuto, i cartelli dei lotti in progettazione e i blocchi speciali dei lotti completati
+commands.aetherhaven.plots.repair.townName.desc=Nome città opzionale (nome completo con spazi)
+commands.aetherhaven.plots.reconstruct.desc=Creativa: svuota e ricostruisci un lotto tramite id costruzione
+commands.aetherhaven.plots.reconstruct.constructionId.desc=Id costruzione (es. plot_inn, plot_gaia_altar)
+commands.aetherhaven.plots.reconstruct.index.desc=Indice (da 1) quando più lotti hanno lo stesso id costruzione
+commands.aetherhaven.plots.reconstruct.withIndex.desc=Creativa: svuota e ricostruisci un lotto tramite id costruzione e indice
+commands.aetherhaven.plots.diagnose.desc=Debug: mostra lo stato dei collegamenti dei lotti senza modificare nulla
+commands.aetherhaven.plots.diagnose.townName.desc=Nome città opzionale (predefinita: la tua)
+commands.aetherhaven.plots.remove.desc=Creativa: rimuovi un lotto dalla tua città
+commands.aetherhaven.plots.remove.plotId.desc=Id del lotto dall'elenco dei lotti
+
+commands.aetherhaven.needs.desc=Debug: indicatori dei bisogni degli abitanti
+commands.aetherhaven.needs.inspect.desc=Debug: elenca gli abitanti vicini con i loro indicatori dei bisogni
+commands.aetherhaven.needs.set.desc=Debug: imposta hunger, energy o fun di un abitante
+commands.aetherhaven.needs.target.desc=Id ruolo PNG (es. Aetherhaven_Elder), Elder, handle o UUID dell'entità
+commands.aetherhaven.needs.entity.desc=Obsoleto; usa target
+commands.aetherhaven.needs.which.desc=hunger, energy o fun
+commands.aetherhaven.needs.value.desc=Da 0 a 100 (100 è pieno)
+
+commands.aetherhaven.tax.desc=Debug: tassa mattutina della tesoreria
+commands.aetherhaven.tax.breakdown.desc=Debug: mostra le voci fiscali della tua città
+commands.aetherhaven.tax.now.desc=Debug: riscuoti subito la tassa mattutina
+
+commands.aetherhaven.quest.desc=Debug: strumenti per le missioni cittadine
+commands.aetherhaven.questdebug.desc=Debug: strumenti per le missioni cittadine
+commands.aetherhaven.questdebug.grant.desc=Debug: segna una missione come attiva nella tua città
+commands.aetherhaven.questdebug.complete.desc=Debug: segna una missione come completata nella tua città
+commands.aetherhaven.questdebug.clear.desc=Debug: rimuovi una missione dall'elenco attivo della tua città
+commands.aetherhaven.questdebug.id.desc=Id missione (predefinito q_build_inn)
+commands.aetherhaven.questdebug.status.desc=Debug: mostra le missioni attive e completate della tua città
+
+commands.aetherhaven.questboard.desc=Debug: strumenti per la bacheca missioni della sala della gilda
+commands.aetherhaven.questboard.reroll.desc=Debug: aggiorna le offerte della bacheca missioni della tua città
+
+commands.aetherhaven.townrank.desc=Debug: imposta il grado della città nella bacheca missioni
+commands.aetherhaven.townrank.set.desc=Debug: imposta il grado della città per livello
+commands.aetherhaven.townrank.rank.desc=Livello di grado cittadino (E, D, C, B, A, S, SS o SSS)
+
+commands.aetherhaven.inn.desc=Debug: strumenti per i visitatori della locanda
+commands.aetherhaven.inn.reroll.desc=Debug: sostituisci i visitatori sbloccati della locanda nella tua città
+
+commands.aetherhaven.reputation.desc=Debug: reputazione degli abitanti
+commands.aetherhaven.reputation.set.desc=Debug: imposta la reputazione con un abitante
+commands.aetherhaven.reputation.villagerUuid.desc=Id entità dell'abitante
+commands.aetherhaven.reputation.villagerTarget.desc=Id entità o id ruolo dell'abitante nella tua città
+commands.aetherhaven.reputation.value.desc=Reputazione da 0 a 100
+commands.aetherhaven.reputation.reward.desc=Debug: elenca o assegna le ricompense di reputazione
+commands.aetherhaven.reputation.reward.list.desc=Debug: elenca le ricompense dei traguardi di reputazione
+commands.aetherhaven.reputation.reward.roleFilter.desc=Id ruolo opzionale per filtrare l'elenco
+commands.aetherhaven.reputation.reward.grant.desc=Debug: assegna subito una ricompensa di reputazione
+commands.aetherhaven.reputation.rewardId.desc=Id ricompensa (es. rep_merchant_50)
+
+commands.aetherhaven.villager.desc=Debug: strumenti per gli abitanti della città
+commands.aetherhaven.villager.list.desc=Debug: elenca gli id degli abitanti della tua città
+commands.aetherhaven.villager.locate.desc=Debug: mostra dove si trova un abitante (teletrasporto opzionale)
+commands.aetherhaven.villager.uuid.desc=Id entità dell'abitante
+commands.aetherhaven.villager.target.desc=Id entità o id ruolo dell'abitante nella tua città
+commands.aetherhaven.villager.teleport.desc=true per teletrasportarti dall'abitante (solo operatori)
+commands.aetherhaven.villager.tp_flag.desc=Teletrasportati dall'abitante (solo operatori)
+commands.aetherhaven.villager.reset.desc=Debug: fai ricomparire vicino a te tutti gli abitanti, inclusi i visitatori invitati
+commands.aetherhaven.villager.respawn.desc=Debug: fai ricomparire vicino a te un cittadino principale della storia
+commands.aetherhaven.villager.fixinn.desc=Debug: ripara il gruppo di visitatori della locanda della tua città
+commands.aetherhaven.villager.fixresidents.desc=Debug: trasferisci in città gli abitanti con lavoro quando la missione del loro edificio è completata
+commands.aetherhaven.villager.purge.desc=Emergenza: rimuovi TUTTI i PNG caricati di un ruolo in questo mondo (senza filtro sui collegamenti)
+commands.aetherhaven.villager.purge.role.desc=Id ruolo PNG (esempio Aetherhaven_Florist)
+commands.aetherhaven.villager.stone_test.desc=Debug: genera anteprime temporanee a statua di tutti i modelli degli abitanti
+aetherhaven.villager.resetDone=Gli abitanti sono stati ripristinati e sono ricomparsi vicino a te, inclusi i visitatori invitati.
+aetherhaven.villager.resetFailed=Impossibile ripristinare gli abitanti: {reason}
+aetherhaven.villager.respawnDone={role} è ricomparso vicino a te.
+aetherhaven.villager.respawnFailed=Impossibile far ricomparire l'abitante: {reason}
+aetherhaven.villager.respawnNotCitizen=Quell'abitante non è un cittadino principale della storia. {reason}
+aetherhaven.villager.fixresidentsDone=Abitanti sistemati: {promoted} trasferiti, {alreadyOk} già corretti, {skippedNoNpc} non sistemabili.
+aetherhaven.villager.fixresidentsNone=Nessun abitante con lavoro da sistemare. {alreadyOk} già corretti, {skippedNoNpc} non sistemabili.
+aetherhaven.villager.purgeDone=Rimossi {count} PNG caricati con ruolo {role}. I dati salvati della città non sono cambiati: usa /ah villager respawn o reset per riportare l'abitante registrato. I chunk non caricati potrebbero contenere ancora copie; ripeti dopo aver visitato quelle zone.
+aetherhaven.villager.purgeFailed=Impossibile rimuovere gli abitanti: {reason}
+commands.aetherhaven.gift.desc=Debug: strumenti per limiti e cronologia dei regali
+commands.aetherhaven.gift.resetLimits.desc=Debug: azzera i limiti dei regali per tutti in questo mondo
+commands.aetherhaven.gift.fillHistory.desc=Debug: riempi l'anteprima della cronologia regali per un ruolo di abitante
+commands.aetherhaven.gift.roleId.desc=Id ruolo dell'abitante (esempio Aetherhaven_Merchant)
+
+commands.aetherhaven.debug_autonomy.desc=Debug: sovrimpressione dell'autonomia degli abitanti
+commands.aetherhaven.debug_autonomy.toggle.desc=Debug: attiva/disattiva il debug dell'autonomia su un abitante
+commands.aetherhaven.debug_autonomy.show.desc=Debug: mostra lo stato del debug dell'autonomia
+commands.aetherhaven.debug_autonomy.clear.desc=Debug: cancella il debug dell'autonomia su un abitante
+
+commands.aetherhaven.debug_lootchest.desc=Debug: estrazioni bonus delle casse
+commands.aetherhaven.debug_lootchest.fill.desc=Debug: forza il bottino bonus nella cassa che stai guardando
+
+commands.aetherhaven.floatinggift.desc=Strumenti per i palloncini regalo fluttuanti
+commands.aetherhaven.floatinggift.spawn.desc=Debug: genera un regalo fluttuante nella tua posizione
+commands.aetherhaven.floatinggift.next.desc=Mostra quando potrà apparire il tuo prossimo regalo fluttuante
+
+commands.aetherhaven.time.desc=Creativa: imposta l'orologio di gioco delle attività (usato dalle routine degli abitanti)
+commands.aetherhaven.time.set.desc=Creativa: imposta l'orologio su un'ora (da 0 a 23)
+commands.aetherhaven.time.hour.desc=Ora da 0 a 23 (esempio 14 per le 14:00)
+commands.aetherhaven.time.hourInvalid=L'ora deve essere compresa tra 0 e 23.
+commands.aetherhaven.time.set.success=Orologio impostato su {gameTime}
+commands.aetherhaven.time.dawn.desc=Creativa: imposta l'orologio alle 6:00 del mattino
+commands.aetherhaven.time.dawn.success=Orologio impostato: {gameTime}
+commands.aetherhaven.time.noResource=In questo mondo non è caricata alcuna risorsa del tempo.
+
+commands.aetherhaven.date.desc=Creativa: imposta la data del calendario di Aetherhaven
+commands.aetherhaven.date.set.desc=Creativa: salta a un giorno di una stagione, a mezzanotte
+commands.aetherhaven.date.set.season.desc=Spring, Summer, Autumn o Winter
+commands.aetherhaven.date.set.day.desc=Giorno della stagione da 1 a 28
+commands.aetherhaven.date.set.year.desc=Numero dell'anno (opzionale, predefinito l'anno attuale)
+commands.aetherhaven.date.set.success=Data impostata su {date}
+commands.aetherhaven.date.set.invalidSeason=La stagione deve essere Spring, Summer, Autumn o Winter.
+commands.aetherhaven.date.set.invalidYear=L'anno deve essere almeno 1.
+commands.aetherhaven.argtype.calendarSeason.name=stagione
+commands.aetherhaven.argtype.calendarSeason.usage=Spring | Summer | Autumn | Winter
+commands.aetherhaven.argtype.calendarDay.name=giorno
+commands.aetherhaven.argtype.calendarDay.usage=da 1 a 28
+commands.aetherhaven.argtype.calendarDay.invalid=Il giorno deve essere compreso tra 1 e 28.
+commands.aetherhaven.argtype.calendarYear.name=anno
+commands.aetherhaven.argtype.calendarYear.usage=Numero dell'anno
+commands.aetherhaven.argtype.calendarYear.invalid=L'anno deve essere almeno 1.
+
+commands.aetherhaven.festival.desc=Creativa: strumenti per i festival
+commands.aetherhaven.festival.list.desc=Creativa: elenca i festival
+commands.aetherhaven.festival.start.desc=Creativa: avvia un festival nella tua città
+commands.aetherhaven.festival.start.id.desc=Id del festival
+commands.aetherhaven.festival.end.desc=Creativa: termina il festival nella tua città
+commands.aetherhaven.festival.build.desc=Creativa: attiva o disattiva per te la costruzione nella piazza del festival
+commands.aetherhaven.festival.resetclown.desc=Creativa: azzera lo sblocco del clown così la ruota può assegnare di nuovo Bozo
+commands.aetherhaven.festival.wheelforce.desc=Creativa: forza il prossimo giro della ruota del carnevale su un ottante (0-7, o negativo per annullare)
+commands.aetherhaven.festival.wheelforce.octant.desc=Indice dell'ottante 0-7, o negativo per annullare
+commands.aetherhaven.festival.wintertideassign.desc=Creativa: imposta a chi fai un regalo di Wintertide
+commands.aetherhaven.festival.wintertideassign.target.desc=Giocatore online o abitante della città
+
+commands.aetherhaven.prop.desc=Creativa: dai oggetti di scena, creali dai prefab e attiva/disattiva la loro rottura
+commands.aetherhaven.prop.give.desc=Dai un oggetto di scena
+commands.aetherhaven.prop.give.propId.desc=Id dell'oggetto di scena
+commands.aetherhaven.prop.give.player.desc=Giocatore a cui darlo
+commands.aetherhaven.prop.give.amount.desc=Quantità da dare
+commands.aetherhaven.prop.wand.desc=Dai una bacchetta d'imballaggio
+commands.aetherhaven.prop.wand.player.desc=Giocatore a cui darla
+commands.aetherhaven.prop.create.desc=Apri un menu per trasformare un prefab in un oggetto di scena
+commands.aetherhaven.prop.break.desc=Attiva o disattiva per te la rottura degli oggetti di scena
+commands.aetherhaven.prop.generateicon.desc=Genera l'icona di un oggetto di scena dal visualizzatore del sito del mercato
+commands.aetherhaven.prop.generateicon.propId.desc=Id dell'oggetto di scena
+commands.aetherhaven.palette.desc=Creativa: dai e sblocca tavolozze di blocchi
+commands.aetherhaven.palette.give.desc=Dai un oggetto tavolozza di blocchi
+commands.aetherhaven.palette.give.paletteId.desc=Id della tavolozza
+commands.aetherhaven.palette.give.player.desc=Giocatore a cui darla
+commands.aetherhaven.palette.give.amount.desc=Quantità da dare
+commands.aetherhaven.palette.unlockall.desc=Sblocca tutte le tavolozze di blocchi per la tua città
+commands.aetherhaven.jewelry.desc=Creativa: dai gioielli
+commands.aetherhaven.jewelry.give.desc=Dai un gioiello stimato della rarità scelta
+commands.aetherhaven.jewelry.give.piece.desc=ring o necklace
+commands.aetherhaven.jewelry.give.metal.desc=gold o silver
+commands.aetherhaven.jewelry.give.gem.desc=Tipo di gemma
+commands.aetherhaven.jewelry.give.rarity.desc=common, uncommon, rare, mythic o legendary
+commands.aetherhaven.jewelry.give.player.desc=Giocatore a cui darlo
+commands.aetherhaven.jewelry.give.amount.desc=Quantità da dare
+commands.aetherhaven.argtype.jewelryPiece.name=tipo di gioiello
+commands.aetherhaven.argtype.jewelryPiece.usage=ring | necklace
+commands.aetherhaven.argtype.jewelryMetal.name=metallo del gioiello
+commands.aetherhaven.argtype.jewelryMetal.usage=gold | silver
+commands.aetherhaven.argtype.jewelryGem.name=gemma del gioiello
+commands.aetherhaven.argtype.jewelryGem.usage=zephyr | topaz | emerald | diamond | sapphire | ruby | voidstone
+commands.aetherhaven.argtype.jewelryRarity.name=rarità del gioiello
+commands.aetherhaven.argtype.jewelryRarity.usage=common | uncommon | rare | mythic | legendary
+
+commands.aetherhaven.walldebug.desc=Creativa: righe di debug in chat per il posizionamento con la bacchetta delle mura
+commands.aetherhaven.walldebug.on.desc=Attiva il debug della bacchetta delle mura
+commands.aetherhaven.walldebug.off.desc=Disattiva il debug della bacchetta delle mura
+commands.aetherhaven.walldebug.dump.desc=Stampa lo stato attuale della sessione della bacchetta delle mura
+
+commands.aetherhaven.townsfolk.desc=Debug: genera e gestisci i PNG del gruppo abitanti per ogni città
+commands.aetherhaven.townsfolk.spawn.desc=Genera un PNG abitante nella tua città (scelta casuale dal gruppo, o indica l'id del personaggio)
+commands.aetherhaven.townsfolk.id.desc=Id del personaggio abitante (es. female_elf_01)
+commands.aetherhaven.townsfolk.release.desc=Restituisci un personaggio al gruppo della tua città
+commands.aetherhaven.townsfolk.list.desc=Elenca gli abitanti disponibili e quelli in uso nella tua città
+commands.aetherhaven.townsfolk.characterId.desc=Id del personaggio abitante da Server/Aetherhaven/Townsfolk/
+commands.aetherhaven.townsfolk.assignmentKind.desc=idle, tourist o guard
+commands.aetherhaven.townsfolk.despawn.desc=Rimuovi anche dal mondo l'entità generata
+commands.aetherhaven.townsfolk.spawn.ok=Abitante {id} generato ({assignment})
+commands.aetherhaven.townsfolk.spawn.failed=Impossibile generare l'abitante (id sconosciuto, già in uso in questa città, nessuna corrispondenza o generazione fallita)
+commands.aetherhaven.townsfolk.release.ok={id} restituito al gruppo della tua città
+commands.aetherhaven.townsfolk.release.notCheckedOut=Quel personaggio non è in uso in questa città
+commands.aetherhaven.townsfolk.list.available=Disponibili per {assignment}: {ids}
+commands.aetherhaven.townsfolk.list.availableIdle=Disponibili per idle: {ids}
+commands.aetherhaven.townsfolk.list.inUse=In uso: {ids}
+commands.aetherhaven.townsfolk.clear.desc=Rimuovi tutti gli abitanti di questo mondo e azzera ogni gruppo cittadino
+commands.aetherhaven.townsfolk.clear.ok=Rimossi {count} abitanti e svuotati tutti i gruppi cittadini di questo mondo
+commands.aetherhaven.guild.desc=Debug: gruppo avventurieri della sala della gilda e guardie assunte
+commands.aetherhaven.guild.respawn.desc=Rimuovi gli avventurieri della sala, estrai i posti di oggi e rigenerali subito
+commands.aetherhaven.guild.respawn.ok=Rigenerazione gilda: recuperate {reclaimed} assegnazioni obsolete, rimossi {despawned}, estratti {slots} posti, generati {spawned} (disponibili nel gruppo: {available})
+commands.aetherhaven.guild.clearguards.desc=Rimuovi tutte le guardie assunte nella tua città e libera le loro voci nel gruppo
+commands.aetherhaven.guild.clearguards.ok=Rimosse {count} entità guardia assunte e cancellati i registri delle guardie
+commands.aetherhaven.guild.status.desc=Mostra la diagnostica del gruppo avventurieri della gilda per la tua città
+commands.aetherhaven.guild.status.ok=Sala della gilda attiva={active} epochDay={epochDay} lastMorning={lastMorning} postiOccupati={filledSlots} idPNGtracciati={tracked} guardieAssunte={hiredGuards} gruppo(totale={poolTotal} guardie={poolGuards} avventurieri={poolAdventurers} altri={poolOther})
+
+commands.aetherhaven.tourist.desc=Debug: destinazioni del portale dei turisti
+commands.aetherhaven.tourist.targets.desc=Debug: elenca i lotti di destinazione dei turisti e i punti di interesse opzionali della tua città
+commands.aetherhaven.tourist.spawn.desc=Debug: genera un turista da un portale come nel ciclo giornaliero
+commands.aetherhaven.tourist.spawn.portal.desc=UUID del portale (opzionale; predefinito il portale caricato più vicino a te)
+aetherhaven.tourist.spawn.ok=Turista {id} generato al portale {portal} (entità {entity}).
+aetherhaven.tourist.spawn.noPortal=Nessun portale dei visitatori caricato per quella città. Avvicinati a un portale o indica un id portale valido.
+aetherhaven.tourist.spawn.badPortalId=Quell'id portale non è valido. Usa un UUID dal blocco del portale.
+aetherhaven.tourist.spawn.portalChunkUnloaded=Il chunk del portale non è caricato (portale {portal}).
+aetherhaven.tourist.spawn.noCharacter=Al momento nessun abitante è libero di fare visita come turista.
+aetherhaven.tourist.spawn.characterNotAvailable={id} non è libero per una visita turistica (controlla il gruppo o i requisiti delle mod opzionali).
+aetherhaven.tourist.spawn.characterActive={id} è già in visita in questa città.
+aetherhaven.tourist.spawn.failed=Impossibile generare il turista {id} al portale.
+commands.aetherhaven.tourist.purge.desc=Emergenza: rimuovi i turisti attivi in questo mondo (mantiene quelli invitati, alloggiati e cittadini; non rimuove mai le guardie)
+aetherhaven.tourist.purgeDone=Rimossi {removed} turisti attivi. Mantenuti {skippedProtected} protetti (invitati/alloggiati/cittadini). Lasciate intatte {skippedGuards} guardie assunte.
+commands.aetherhaven.guild.notActive=La tua città non ha una sala della gilda attiva
+
+commands.aetherhaven.plotcreator.desc=Crea edifici cittadini personalizzati
+commands.aetherhaven.plotcreator.start.desc=Apri la guida del creatore di lotti
+commands.aetherhaven.plotcreator.cancel.desc=Annulla la sessione del creatore di lotti
+commands.aetherhaven.plotcreator.edit.desc=Modifica un edificio personalizzato salvato su questo server
+commands.aetherhaven.plotcreator.edit.constructionId=Id edificio (plot_my_building)
+commands.aetherhaven.plotcreator.generateicon.desc=Genera da un prefab esistente un'icona PNG per il gettone lotto
+commands.aetherhaven.plotcreator.generateicon.idOrPrefab=Id edificio (plot_my_house) o chiave prefab (Guild_Hall.prefab.json)
+commands.aetherhaven.plotcreator.generateicon.outputId=Id di output per il file icona (predefinito: id edificio o nome prefab)
+commands.aetherhaven.plotcreator.buildings.desc=Gestisci gli edifici personalizzati salvati su questo server
+commands.aetherhaven.plotcreator.setbounds.desc=Imposta i limiti di costruzione dall'area dello strumento di selezione
+
+commands.aetherhaven.community.desc=Strumenti per il mercato della comunità
+commands.aetherhaven.community.submit.desc=Invia in revisione alla comunità un edificio o oggetto di scena salvato in locale
+commands.aetherhaven.community.submit.constructionId=Id edificio o oggetto di scena (es. plot_my_house o fish_barrel)
+
+commands.aetherhaven.support.desc=Invia i dati salvati della mod ad Aetherhaven per assistenza nel debug
+commands.aetherhaven.support.upload.desc=Carica salvataggi delle città, log di controllo degli abitanti e log recenti del server. Aggiungi parole dopo upload per includere una nota.
+
+commands.aetherhaven.plottoken.desc=Dai, sblocca ed elenca i gettoni lotto degli edifici
+commands.aetherhaven.plottoken.give.desc=Dai un gettone lotto per un id edificio
+commands.aetherhaven.plottoken.give.constructionId=Id edificio (esempio: plot_park)
+commands.aetherhaven.plottoken.give.amount=Dimensione della pila (predefinita 1)
+commands.aetherhaven.plottoken.unlock.desc=Sblocca uno stile di lotto al banco da lavoro
+commands.aetherhaven.plottoken.unlock.constructionId=Id edificio (esempio: plot_park)
+commands.aetherhaven.plottoken.unlockall.desc=Sblocca tutti gli stili di lotto al banco da lavoro
+commands.aetherhaven.plottoken.list.desc=Elenca tutti gli id degli edifici
+
+commands.aetherhaven.debug.townFlag.desc=Città di destinazione per nome o UUID (creativa / admin città)
+commands.aetherhaven.debug.playerFlag.desc=Città di un giocatore online o UUID (creativa / admin città)
+
+commands.aetherhaven.startertown.desc=Costruisci all'istante una città iniziale adattata al terreno per i test
+commands.aetherhaven.startertown.preset=Preimpostazione edifici: minimal o full (predefinita minimal)
+commands.aetherhaven.startertown.layout=Disposizione: line o generated (predefinita generated)
+commands.aetherhaven.startertown.seed=Seed intero con segno opzionale per una disposizione riproducibile
+commands.aetherhaven.startertown.temporary=Le città iniziali non possono essere create in mondi istanza temporanei
+commands.aetherhaven.startertown.badPreset=La preimpostazione deve essere minimal o full
+commands.aetherhaven.startertown.badLayout=La disposizione deve essere line o generated
+commands.aetherhaven.startertown.badSeed=Il seed deve essere un intero con segno
+commands.aetherhaven.startertown.chunkMissing=Il chunk di terreno nella tua posizione non è disponibile
+commands.aetherhaven.startertown.preflightFailed=Controllo preliminare della città iniziale fallito: {reason}
+commands.aetherhaven.startertown.foundFailed=Impossibile posizionare e collegare uno statuto nella tua posizione
+commands.aetherhaven.startertown.started=Costruzione di {count} strutture con disposizione {layout} (seed {seed})
+commands.aetherhaven.startertown.done=Città iniziale completata: {buildings} edifici, {paths} sentieri, {quests} missioni di costruzione, {villagers} abitanti ({skipped} senza un nuovo abitante). Seed: {seed}
+commands.aetherhaven.startertown.failed=Costruzione della città iniziale interrotta: {reason}
+
+commands.aetherhaven.worldnpc.desc=Genera e sposta PNG del mondo indipendenti dalle città
+commands.aetherhaven.worldnpc.id.desc=Id di posizionamento stabile
+commands.aetherhaven.worldnpc.role.desc=Id logico del ruolo PNG (per esempio Aetherhaven_Blacksmith)
+commands.aetherhaven.worldnpc.place.desc=Posiziona o aggiorna un PNG del mondo ai tuoi piedi
+commands.aetherhaven.worldnpc.ensure.desc=Rigenera un posizionamento se l'entità manca
+commands.aetherhaven.worldnpc.remove.desc=Rimuovi ed elimina un posizionamento
+commands.aetherhaven.worldnpc.list.desc=Elenca i posizionamenti dei PNG di questo mondo
+commands.aetherhaven.worldnpc.tp.desc=Teletrasportati a un posizionamento
+commands.aetherhaven.worldnpc.setpose.desc=Sposta la posa di un posizionamento nella tua posizione
+aetherhaven.worldnpc.noPermission=Ti serve il permesso per usare i comandi dei PNG del mondo.
+aetherhaven.worldnpc.placed=PNG del mondo {id} posizionato come {role}.
+aetherhaven.worldnpc.ensured=Verificato che il PNG del mondo {id} sia presente ({uuid}).
+aetherhaven.worldnpc.removed=PNG del mondo {id} rimosso.
+aetherhaven.worldnpc.listHeader=PNG del mondo ({count}):
+aetherhaven.worldnpc.listLine={id} ruolo={role} modalità={mode} a {xyz}
+aetherhaven.worldnpc.missing=Quel PNG del mondo non è stato trovato.
+aetherhaven.worldnpc.teleported=Teletrasportato a {id}.
+aetherhaven.worldnpc.poseSet=Posa di {id} aggiornata.
+
+# Command argument type hints (tab completion)
+commands.aetherhaven.argtype.constructionId.name=id costruzione
+commands.aetherhaven.argtype.constructionId.usage=Restituisce un id di costruzione dal catalogo
+commands.aetherhaven.argtype.propId.name=id oggetto di scena
+commands.aetherhaven.argtype.propId.usage=Restituisce un id dal catalogo degli oggetti di scena
+commands.aetherhaven.argtype.paletteId.name=id tavolozza
+commands.aetherhaven.argtype.paletteId.usage=Restituisce un id dal catalogo delle tavolozze
+commands.aetherhaven.argtype.communitySubmitId.name=id edificio o oggetto di scena
+commands.aetherhaven.argtype.communitySubmitId.usage=Restituisce un id di edificio personalizzato salvato, di costruzione o di oggetto di scena
+commands.aetherhaven.argtype.customBuildingId.name=id edificio
+commands.aetherhaven.argtype.customBuildingId.usage=Restituisce un id di edificio personalizzato salvato o di costruzione dal catalogo
+commands.aetherhaven.argtype.questId.name=id missione
+commands.aetherhaven.argtype.questId.usage=Restituisce un id dal catalogo delle missioni cittadine
+commands.aetherhaven.argtype.questBoardRank.name=grado città
+commands.aetherhaven.argtype.questBoardRank.usage=Restituisce un grado della bacheca missioni da E a SSS
+commands.aetherhaven.argtype.townMemberRole.name=ruolo membro
+commands.aetherhaven.argtype.townMemberRole.usage=Restituisce BUILD, QUEST o BOTH
+commands.aetherhaven.argtype.needsWhich.name=tipo di bisogno
+commands.aetherhaven.argtype.needsWhich.usage=Restituisce hunger, energy o fun
+commands.aetherhaven.argtype.townsfolkAssignmentKind.name=tipo di incarico
+commands.aetherhaven.argtype.townsfolkAssignmentKind.usage=Restituisce idle, tourist, guard o guild_adventurer
+commands.aetherhaven.argtype.starterTownPreset.name=preimpostazione iniziale
+commands.aetherhaven.argtype.starterTownPreset.usage=Restituisce minimal o full
+commands.aetherhaven.argtype.starterTownLayout.name=disposizione iniziale
+commands.aetherhaven.argtype.starterTownLayout.usage=Restituisce line o generated
+commands.aetherhaven.argtype.villagerNpcRole.name=id ruolo PNG
+commands.aetherhaven.argtype.villagerNpcRole.usage=Restituisce un id ruolo di abitante dal catalogo
+commands.aetherhaven.argtype.rewardId.name=id ricompensa
+commands.aetherhaven.argtype.rewardId.usage=Restituisce un id di ricompensa dei traguardi di reputazione
+commands.aetherhaven.argtype.dialogueTreeId.name=id albero di dialogo
+commands.aetherhaven.argtype.dialogueTreeId.usage=Restituisce un id dal catalogo degli alberi di dialogo
+commands.aetherhaven.argtype.dialogueEntryNode.name=id nodo di dialogo
+commands.aetherhaven.argtype.dialogueEntryNode.usage=Restituisce un id nodo dal catalogo dei dialoghi
+commands.aetherhaven.argtype.townsfolkCharacterId.name=id personaggio
+commands.aetherhaven.argtype.townsfolkCharacterId.usage=Restituisce un id dal catalogo dei personaggi abitanti
+commands.aetherhaven.argtype.worldNpcPlacementId.name=id PNG del mondo
+commands.aetherhaven.argtype.worldNpcPlacementId.usage=Restituisce un id di posizionamento di PNG in questo mondo
+commands.aetherhaven.argtype.townName.name=nome città
+commands.aetherhaven.argtype.townName.usage=Restituisce un nome o UUID di città di questo mondo
+commands.aetherhaven.argtype.plotId.name=id lotto
+commands.aetherhaven.argtype.plotId.usage=Restituisce un UUID di lotto della tua città
+commands.aetherhaven.argtype.villagerTarget.name=abitante bersaglio
+commands.aetherhaven.argtype.villagerTarget.usage=Restituisce un id ruolo o UUID di entità di un abitante della tua città
+commands.aetherhaven.argtype.pathCommitId.name=id modifica sentiero
+commands.aetherhaven.argtype.pathCommitId.usage=Restituisce l'UUID di un sentiero salvato in questo mondo
+commands.aetherhaven.argtype.touristPortalId.name=id portale
+commands.aetherhaven.argtype.touristPortalId.usage=Restituisce l'UUID di un portale turistico della tua città
+commands.aetherhaven.argtype.plotIndex.name=indice lotto
+commands.aetherhaven.argtype.plotIndex.usage=Restituisce un indice (da 1) quando più lotti hanno lo stesso id costruzione
+commands.aetherhaven.argtype.gameHour.name=ora
+commands.aetherhaven.argtype.gameHour.usage=Restituisce un'ora da 0 a 23 sull'orologio delle attività
+commands.aetherhaven.argtype.onlinePlayerName.name=nome giocatore
+commands.aetherhaven.argtype.onlinePlayerName.usage=Restituisce il nome utente di un giocatore online
+commands.aetherhaven.argtype.wintertideAssignTarget.name=destinatario del regalo
+commands.aetherhaven.argtype.wintertideAssignTarget.usage=Restituisce un nome utente online o un abitante della città

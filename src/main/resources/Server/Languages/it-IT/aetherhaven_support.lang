@@ -1,0 +1,13 @@
+# Support bundle upload (/aetherhaven support upload)
+
+commands.aetherhaven.support.desc=Invia i dati di salvataggio del mod ad Aetherhaven per ricevere aiuto nel debug
+commands.aetherhaven.support.upload.desc=Carica i salvataggi della città, i log di verifica degli abitanti e i log recenti del server
+commands.aetherhaven.support.upload.note.desc=Breve nota facoltativa sul problema
+
+aetherhaven.support.upload.started=Preparazione dei file di debug. Potrebbe volerci un momento.
+aetherhaven.support.upload.success=File di debug inviati. Id di riferimento: {id}
+aetherhaven.support.upload.disabled=I caricamenti per l'assistenza sono disattivati su questo server.
+aetherhaven.support.upload.tooLarge=I file di debug sono troppo grandi per essere caricati. Chiedi aiuto al proprietario del server.
+aetherhaven.support.upload.rateLimited=Attendi prima di caricare di nuovo.
+aetherhaven.support.upload.empty=Ancora niente da caricare. Gioca un po' prima, così il mod avrà dati di salvataggio.
+aetherhaven.support.upload.failed=Caricamento non riuscito: {reason}

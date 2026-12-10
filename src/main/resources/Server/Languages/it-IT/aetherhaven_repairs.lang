@@ -1,0 +1,15 @@
+aetherhaven.repairs.open = Qualcosa ha bisogno di essere sistemato.
+aetherhaven.repairs.intro = Cosa bisogna sistemare nella nostra città? Ti spiegherò ogni opzione prima di fare qualsiasi modifica.
+aetherhaven.repairs.back = Indietro.
+aetherhaven.repairs.yes = Sì, procedi.
+aetherhaven.repairs.no = No, torna indietro.
+aetherhaven.repairs.villagers.label = Ripristina i nostri abitanti.
+aetherhaven.repairs.villagers.confirm = Sei sicuro? Questo riporta gli abitanti della città in cerchio attorno a te. Usalo quando gli abitanti sono scomparsi, bloccati o si comportano in modo strano. I loro ruoli in città e i progressi restano, ma le loro attività in corso si interromperanno.
+aetherhaven.repairs.plots.label = Ripara i nostri lotti.
+aetherhaven.repairs.plots.confirm = Sei sicuro? Questo ricollega alla città i nostri edifici completati, i cartelli, gli scaffali e i blocchi speciali. Usalo quando un edificio o un negozio non viene riconosciuto. Non ricostruisce l'intero edificio. Le aree vicine devono essere caricate.
+aetherhaven.repairs.inn.label = Ripara i visitatori della locanda.
+aetherhaven.repairs.inn.confirm = Sei sicuro? Questo sistema l'elenco dei visitatori della locanda, aiuta i lavoratori a trasferirsi nei luoghi di lavoro completati e riempie i posti disponibili per i visitatori. Usalo quando mancano visitatori o quando restano alla locanda dopo che il loro luogo di lavoro è stato costruito.
+aetherhaven.repairs.support.label = Invia un pacchetto di supporto.
+aetherhaven.repairs.support.confirm = Sei sicuro? Questo carica i dati di salvataggio di Aetherhaven e i log recenti del server al supporto di Aetherhaven, così che il team possa indagare su un problema. Il pacchetto può includere nomi di giocatori, informazioni sulla città e dati di altre città in questo salvataggio. Non ripara nulla da solo.
+aetherhaven.repairs.plots.result = Riparazione dei lotti terminata. Ricollegati: {repaired}. Aree non caricate: {skipped}. Falliti: {failed}.
+aetherhaven.repairs.inn.result = Riparazione della locanda terminata. Lavoratori trasferiti nei loro luoghi di lavoro: {promoted}. Registri dei visitatori riparati: {fixed}.

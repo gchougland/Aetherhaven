@@ -1,0 +1,11 @@
+# Intro quest first join popup (en-US source).
+aetherhaven.introQuest.prompt.title=Benvenuto ad Aetherhaven
+aetherhaven.introQuest.prompt.body=Vorresti una breve missione guidata che ti aiuti a fondare la tua prima città?
+aetherhaven.introQuest.prompt.accept=Sì, mostrami come
+aetherhaven.introQuest.prompt.decline=Non ora
+aetherhaven.introQuest.birthday.heading=Quando è il tuo compleanno?
+aetherhaven.introQuest.birthday.season=Stagione
+aetherhaven.introQuest.birthday.day=Giorno
+aetherhaven.introQuest.birthday.title=Il tuo compleanno
+aetherhaven.introQuest.birthday.body=Scegli una stagione e un giorno per il tuo compleanno. Gli amici stretti in città se ne ricorderanno.
+aetherhaven.introQuest.birthday.confirm=Salva

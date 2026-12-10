@@ -1,0 +1,53 @@
+# Split from server.lang — keys unchanged (same lookups as before; Java uses server.<key>).
+# Bundle: plot placement UI, charter relocation UI
+
+# === UI: plot placement (ghost) & move building ===
+aetherhaven.ui.plotplacement.title=Posizionamento del lotto
+aetherhaven.ui.plotplacement.summary=Posizionamento: {building}
+aetherhaven.ui.plotplacement.positionSection=Posizione e rotazione
+aetherhaven.ui.plotplacement.tipsSection=Suggerimenti
+aetherhaven.ui.plotplacement.heightSection=Altezza e rotazione
+aetherhaven.ui.plotplacement.detailsBlock=Cartello del lotto {sx}, {sy}, {sz} · Origine del prefab {ox}, {oy}, {oz}\nPassaggio {step} di 4 (90° ciascuno)
+aetherhaven.ui.plotplacement.tipsClosePanel=Chiudere questo pannello mantiene l'anteprima
+aetherhaven.ui.plotplacement.tipsCancelPreview=Annulla cancella l'anteprima
+aetherhaven.ui.plotplacement.tipsReopenPanel=Usa l'azione secondaria dell'oggetto nell'aria per riaprire questo pannello
+aetherhaven.ui.plotplacement.tipsBlockNoMove=Usarlo su un blocco non sposta un'anteprima attiva
+aetherhaven.ui.plotplacement.plotType=Edificio
+aetherhaven.ui.plotplacement.moveLabel=Regola la posizione
+aetherhaven.ui.plotplacement.rotate=90°
+aetherhaven.ui.plotplacement.rotateTooltip=Ruota di 90° (cambia orientamento)
+aetherhaven.ui.plotplacement.place=Posiziona il cartello del lotto
+aetherhaven.ui.plotplacement.placeMove=Sposta l'edificio
+aetherhaven.ui.plotplacement.moveWarningText=Spostare distrugge e ricostruisce il vecchio sito. Rimuovi prima dall'impronta dell'edificio gli oggetti di valore, gli animali domestici e gli oggetti sparsi. Gli NPC della città legati a questa città sono protetti.
+aetherhaven.ui.plotplacement.moveConfirm=Conferma
+aetherhaven.ui.plotplacement.moveBack=Indietro
+aetherhaven.ui.plotplacement.cancel=Annulla anteprima
+aetherhaven.ui.plotplacement.cameraSection=Telecamera
+aetherhaven.ui.plotplacement.cameraHint=La vista dall'alto si inquadra una volta quando la attivi (sopra l'anteprima), poi resta ferma mentre sposti il lotto.
+aetherhaven.ui.plotplacement.birdsEye=Vista dall'alto
+aetherhaven.ui.plotplacement.birdsEyeTooltip=Vista dall'alto: la mira iniziale è il centro dell'anteprima. Deseleziona per tornare alla prima persona. Usa Panoramica per far scorrere la vista.
+aetherhaven.ui.plotplacement.viewDistance=Distanza
+aetherhaven.ui.plotplacement.zoomOutTooltip=Telecamera più lontana (panoramica più ampia del lotto)
+aetherhaven.ui.plotplacement.zoomInTooltip=Telecamera più vicina (panoramica più piccola, più dettagli)
+aetherhaven.ui.plotplacement.panLabel=Sposta la telecamera
+aetherhaven.ui.plotplacement.panXmTooltip=Sposta la vista di un passo verso -X
+aetherhaven.ui.plotplacement.panXpTooltip=Sposta la vista di un passo verso +X
+aetherhaven.ui.plotplacement.panZmTooltip=Sposta la vista di un passo verso -Z
+aetherhaven.ui.plotplacement.panZpTooltip=Sposta la vista di un passo verso +Z
+aetherhaven.ui.plotplacement.moveXmTooltip=Vista dall'alto: ovest (-X). Prima persona: passo laterale a sinistra (relativo alla vista).
+aetherhaven.ui.plotplacement.moveXpTooltip=Vista dall'alto: est (+X). Prima persona: passo laterale a destra (relativo alla vista).
+aetherhaven.ui.plotplacement.moveZmTooltip=Vista dall'alto: nord (-Z). Prima persona: avanti (relativo alla vista).
+aetherhaven.ui.plotplacement.moveZpTooltip=Vista dall'alto: sud (+Z). Prima persona: indietro (relativo alla vista).
+aetherhaven.ui.plotplacement.moveYmTooltip=Sposta di un blocco in basso
+aetherhaven.ui.plotplacement.moveYpTooltip=Sposta di un blocco in alto
+aetherhaven.ui.plotplacement.snapToLocation=Aggancia a me
+aetherhaven.ui.plotplacement.snapToLocationTooltip=Sposta l'anteprima dove ti trovi
+aetherhaven.ui.plotplacement.moveDropdownSuffix= (spostamento)
+
+# === UI: move town charter (relocate territory center) ===
+aetherhaven.ui.charterrelocation.title=Sposta lo Statuto
+aetherhaven.ui.charterrelocation.summary=Riposizionamento dello Statuto della città
+aetherhaven.ui.charterrelocation.details=Blocco di destinazione {sx}, {sy}, {sz} · Passaggio {step} di 4 (90°)
+aetherhaven.ui.charterrelocation.tips=I tuoi chunk rivendicati si spostano con lo Statuto. Ogni edificio deve restare all'interno di quel territorio dopo la conferma. Sposta il fantasma nel nuovo punto, poi posiziona.
+aetherhaven.ui.charterrelocation.info=I tuoi chunk rivendicati si spostano con lo Statuto. Tutti gli edifici devono restare all'interno di quel territorio dopo lo spostamento. Sposta il blocco fantasma nella nuova posizione dello Statuto, poi conferma.
+aetherhaven.ui.charterrelocation.place=Posiziona lo Statuto

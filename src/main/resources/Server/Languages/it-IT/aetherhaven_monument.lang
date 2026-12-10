@@ -1,0 +1,50 @@
+# Founder statue: the screen that dresses the statue in armor and sets its pose.
+# Runtime keys are this file name plus the key, for example aetherhaven_monument.aetherhaven.monument.title
+
+aetherhaven.monument.statueHint=Premi [{key}] per vestire la statua
+
+aetherhaven.monument.title=STATUA DEL FONDATORE
+aetherhaven.monument.intro=Vesti la statua di {name} e scegli come sta in piedi.
+aetherhaven.monument.introNoName=Vesti la statua e scegli come sta in piedi.
+aetherhaven.monument.armorHeading=ARMATURA
+aetherhaven.monument.poseHeading=POSA
+
+aetherhaven.monument.slot.head=TESTA
+aetherhaven.monument.slot.chest=TORACE
+aetherhaven.monument.slot.hands=MANI
+aetherhaven.monument.slot.legs=GAMBE
+aetherhaven.monument.empty=Nulla indossato
+aetherhaven.monument.unknownPiece=Pezzo sconosciuto
+aetherhaven.monument.takeOff=Togli
+aetherhaven.monument.fromPack=DAL TUO ZAINO
+aetherhaven.monument.noneCarried=NULLA NEL TUO ZAINO È ADATTO
+aetherhaven.monument.moreCarried={shown} DI {count} DAL TUO ZAINO
+aetherhaven.monument.wearTooltip=Seleziona per mettere questo sulla statua. Torna a te quando lo togli.
+aetherhaven.monument.chosen=SCELTO
+
+aetherhaven.monument.pose.standing.name=In piedi
+aetherhaven.monument.pose.standing.description=Braccia lungo i fianchi, come la statua stava all'inizio.
+aetherhaven.monument.pose.proud.name=In piedi con orgoglio
+aetherhaven.monument.pose.proud.description=Un pugno stretto sul cuore.
+aetherhaven.monument.pose.rally.name=Pugno alzato
+aetherhaven.monument.pose.rally.description=Un braccio alto, per chiamare la città a raccolta.
+aetherhaven.monument.pose.wave.name=Saluto
+aetherhaven.monument.pose.wave.description=Un saluto amichevole a chiunque passi.
+aetherhaven.monument.pose.cheer.name=Esultanza
+aetherhaven.monument.pose.cheer.description=Entrambi i pugni in alto per festeggiare.
+aetherhaven.monument.pose.sit.name=Seduta
+aetherhaven.monument.pose.sit.description=A riposo in cima al piedistallo.
+
+aetherhaven.monument.hint.default=L'armatura sulla statua è quella vera. Puoi toglierla da qui in qualsiasi momento. Se la statua si rompe, l'armatura cade accanto a essa.
+aetherhaven.monument.hint.worn={item} è ora sulla statua.
+aetherhaven.monument.hint.swapped={item} è ora sulla statua. {old} è tornato nel tuo zaino.
+aetherhaven.monument.hint.swappedSetDown={item} è ora sulla statua. Il tuo zaino è pieno, quindi {old} è stato lasciato accanto alla statua.
+aetherhaven.monument.hint.takenOff={item} è tornato nel tuo zaino.
+aetherhaven.monument.hint.setDown=Il tuo zaino è pieno. {item} è stato lasciato accanto alla statua.
+aetherhaven.monument.hint.packChanged=Quel pezzo non è più dove era nel tuo zaino. Non è cambiato nulla.
+aetherhaven.monument.hint.wrongPiece=Quel pezzo non si adatta a questo slot.
+aetherhaven.monument.hint.pose=La statua ora tiene questa posa: {pose}.
+
+aetherhaven.monument.noPermission=Ti serve il permesso di gestire gli edifici di questa città per modificarne la statua.
+aetherhaven.monument.townGone=La città di questa statua non esiste più. Non può più essere modificata.
+aetherhaven.monument.townGoneArmor=La città di questa statua non esiste più. La sua armatura è stata lasciata accanto a essa.

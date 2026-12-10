@@ -1,0 +1,74 @@
+# Furniture Merchant dialogue (Cap'n Clive)
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.main_hub.fallback=Se ti serve un negozio costruito, un ormeggio tranquillo o un'occhiata agli oggetti di oggi, basta dirlo.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.main_hub.greeting.0=Buon vento. Gli scaffali sono pieni di ciò che ha portato la marea.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.main_hub.greeting.1=Ho tenuto i pezzi migliori per chi sa come sistemarli.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.main_hub.greeting.2=La tua città ha spazio per un po' più di colore nelle strade.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.main_hub.greeting.3=Attento alle casse. Alcune sanno ancora di stiva.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.main_hub.hint.love.0=Conchiglie, stelle marine o un po' di tesoro scalderebbero il cuore di questo vecchio marinaio.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.main_hub.hint.love.1=Portami qualcosa dal mare o uno scrigno che valga la pena aprire.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.main_hub.hint.dislike.0=Tieni spazzatura e ossa lontano dal mio bancone.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.main_hub.hint.dislike.1=Non so che farmene di fango del vuoto o coperchi di bara.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_browse=Mostrami gli oggetti di oggi.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_house=Volevi parlare di una casa.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_house_done=C'è il tuo nome sullo scaffale della casa. Volevo che lo sapessi da me.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_house_remind=La casa è ancora in costruzione.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_shop_done=Volevo fare il punto ora che il negozio di mobili è in piedi.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_shop_complete=Il negozio di mobili è finito. Sono qui per chiudere la faccenda con te.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_shop_building=Il negozio sta ancora prendendo forma. Volevo chiedere a che punto siamo.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_shop_offer=Voglio aprire un negozio di mobili nella tua città.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_goodbye=Per ora è tutto. Buon vento.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.body=Ho trasportato oggetti da un porto all'altro abbastanza a lungo. Mi serve un vero negozio di mobili con spazio per mostrare ciò che vale la pena sistemare. Prendi questo gettone, delimita il lotto con il tuo bastone e paga i materiali indicati sul cartello. Quando i muri saranno su, raggiungimi al bancone e chiuderemo la faccenda.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.c0=Faremo costruire il tuo negozio.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.c1=Non adesso. Mi serve un po' più di tempo.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_shop_accepted.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_shop_accepted.body=Bene. Aspetterò alla locanda con le mie casse finché la porta non sarà vera. Delimita il negozio dove la gente possa trovarlo, poi raggiungimi al bancone quando gli scaffali saranno su.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_shop_accepted.c0=Ci vediamo quando gli scaffali saranno su.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_building.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_building.body=Le casse si agitano nella stiva. Hai delimitato il lotto e iniziato la costruzione, o devo smettere di contare su un negozio che forse non ci sarà?
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_building.c0=Per ora devo abbandonare la missione.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_building.c1=Ci sto ancora lavorando e andrò avanti.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_abandoned.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_abandoned.body=Non importa. Il mare mi ha insegnato la pazienza. Se cambi idea, cercami e riproviamo.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_abandoned.c0=Mi pare giusto. Ci vediamo in giro.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_done.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_done.body=Guarda un po'. Pavimento solido, scaffali onesti e posto per ogni cassa che ho trascinato a riva. I miei oggetti hanno finalmente un vero ormeggio nella tua città. Grazie per avermi aiutato a gettare l'ancora.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_done.c0=Felice di aiutare. Cercami se alla città serve più arredo.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_offer.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_offer.body=Il negozio è per il commercio. Mi piacerebbe comunque una casa tranquilla con un letto asciutto e una finestra che non dondoli. Lo stesso lotto casa di tutti, se vuoi.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_offer.c0=Delimiterò una casa per te.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_offer.c1=Un'altra volta.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_accepted.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_accepted.body=Quando i muri saranno su, metti il mio nome sul blocco all'interno come richiede lo statuto, poi vieni a dirmelo di persona. Voglio sentirtelo dire prima di spostare il mio baule da marinaio.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_accepted.c0=Lo saprai da me.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_remind.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_remind.body=Fai con calma con la struttura. Quando sarà in piedi, registrami sullo scaffale all'interno, poi torna. Non ti metto fretta. Voglio solo che sia scritto.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_remind.c0=Capito.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_finish.speaker=Cap'n Clive
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_finish.body=Ah. Muri asciutti, un letto tranquillo e niente onde sotto le assi del pavimento. Finalmente posso chiamare casa un angolo della tua città.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_finish.c0=Sono felice che tu abbia una vera porta.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.gift.confirm=Vuoi darmi qualcosa?
+aetherhaven.dialogue.aetherhaven_furniture_merchant.gift.love=Questa sì che è una scoperta. Sai cosa tiene a portata di mano un marinaio.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.gift.like=Gentile da parte tua. Gli farò posto.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.gift.neutral=Mmm. Non è proprio il mio genere, ma grazie comunque.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.gift.dislike=Preferirei lasciare questo in mare.
+
+aetherhaven.dialogue.aetherhaven_furniture_merchant.birthday.greeting=Sei venuto nel giorno del mio compleanno. Le vecchie carte dicono che porta bel tempo.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.gift.love.birthday=È il mio compleanno e questo regalo è un bottino raro. Hai fatto la mia giornata.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.gift.like.birthday=Un regalo di compleanno così. Hai buon occhio.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.gift.neutral.birthday=Grazie. Anche un regalo semplice per il mio compleanno significa molto.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.gift.dislike.birthday=È il mio compleanno e mi hai portato questo. Beh. Apprezzo comunque il pensiero.

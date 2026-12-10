@@ -1,0 +1,5 @@
+# Split from server.lang - dialogue bundle (aetherhaven_dialogue_visitor_generic)
+# Full translation keys are aetherhaven_dialogue_visitor_generic.<lineKey> (see Hytale I18nModule).
+aetherhaven.dialogue.aetherhaven_visitor_generic.root.body=Buongiorno, viaggiatore. Se non sei di questo insediamento, parla con la gente del posto. Ho le mani piene con il nostro lavoro.
+aetherhaven.dialogue.aetherhaven_visitor_generic.root.c0=Addio.
+aetherhaven.dialogue.aetherhaven_visitor_generic.root.speaker=Abitante

@@ -1,0 +1,208 @@
+# Festivals: festival names, town announcements, and the festival admin command (en-US source).
+
+aetherhaven.festival.new_life.name=Festival della Nuova Vita
+aetherhaven.festival.new_life.description=La primavera ha inizio. La città si raduna attorno alla Lattuga Cuordiprimavera e la nutre di essenza vitale finché non è pronta a scoppiare di semi e di biglietti del festival primaverile.
+
+aetherhaven.festival.pig_race.name=Festival delle Corse dei Maiali
+aetherhaven.festival.pig_race.description=La tarda primavera porta le corse dei maiali. Punta monete d'oro su un maiale, fai il tifo per lui lungo la pista e spendi i biglietti del festival primaverile dal mercante delle corse.
+
+aetherhaven.festival.carnival.name=Festival del Carnevale
+aetherhaven.festival.carnival.description=La tarda estate porta il carnevale. Fai scoppiare i palloncini, gira la ruota e spendi i biglietti del festival estivo dal mercante del carnevale.
+
+aetherhaven.festival.hallows_eve.name=Hallow's Eve
+aetherhaven.festival.hallows_eve.description=Il tardo autunno porta una spettrale notte nel labirinto. Raccogli le sfere luminose prima che il tempo scada, fai scoppiare la zucca intagliata e spendi i biglietti del festival autunnale dal mercante.
+
+aetherhaven.festival.market.name=Festival del Mercato
+aetherhaven.festival.market.description=Il medio autunno porta la gara del mercato. Gli abitanti riempiono una bancarella comune, l'Anziano Lyren la giudica contro tre bancarelle rivali e il primo posto vale un Peluche di Corin e una baccacuore.
+
+aetherhaven.festival.wintertide.name=Wintertide
+aetherhaven.festival.wintertide.description=Il tardo inverno porta lo scambio di doni nella piazza dei festival. I membri della città fanno un regalo a un vicino, ne ricevono uno in cambio e spendono i biglietti del festival invernale dal mercante.
+
+aetherhaven.festival.tree_climbing.name=Festival dell'Arrampicata sugli Alberi
+aetherhaven.festival.tree_climbing.description=La piena estate porta la grande arrampicata sull'albero. Corri verso il cristallo rosa in cima, guadagna biglietti del festival estivo con una scalata veloce e spendili in alberelli rari.
+
+aetherhaven.festival.snowball.name=Festival della Battaglia a Palle di Neve
+aetherhaven.festival.snowball.description=L'inizio dell'inverno porta una battaglia a palle di neve nella piazza dei festival. Unisciti a una squadra dal mercante, prendi le palle di neve dai mucchi e la squadra vincitrice riceve i biglietti del festival invernale a fine battaglia.
+
+aetherhaven.festival.interactionHints.burstLettuce=Premi [{key}] per far scoppiare la lattuga
+aetherhaven.festival.interactionHints.burstJackLantern=Premi [{key}] per far scoppiare la zucca intagliata
+aetherhaven.festival.interactionHints.openMarketStall=Premi [{key}] per esporre la merce
+aetherhaven.festival.interactionHints.wintertideGift=Premi [{key}] per fare un regalo di Wintertide
+aetherhaven.festival.interactionHints.takeSnowballs=Premi [{key}] per prendere le palle di neve
+
+aetherhaven.festival.started={festival} è iniziato nella piazza dei festival.
+aetherhaven.festival.banner.started.title={festival}
+aetherhaven.festival.banner.started.subtitle=Il festival ha inizio
+aetherhaven.festival.ended={festival} è finito. La piazza è tornata alla normalità.
+aetherhaven.festival.needSquare=La tua città ha bisogno di una piazza dei festival completata prima di poter organizzare i festival.
+aetherhaven.festival.square.protected=La città tiene la piazza dei festival così com'è. Puoi usare e raccogliere le cose qui, ma non puoi costruire né scavare.
+
+aetherhaven.festival.command.list.header=Festival
+aetherhaven.festival.command.list.row={id}: {name} il giorno {day} di {season}
+aetherhaven.festival.command.list.empty=Nessun festival è stato configurato.
+aetherhaven.festival.command.unknown=Non esiste nessun festival chiamato {id}.
+aetherhaven.festival.command.started={name} avviato.
+aetherhaven.festival.command.ended=Il festival è terminato.
+aetherhaven.festival.command.noneRunning=Nessun festival è in corso.
+aetherhaven.festival.command.noTown=Mettiti in una città per usarlo.
+aetherhaven.festival.command.noSquare=Questa città non ha una piazza dei festival completata.
+aetherhaven.festival.command.build.enabled=Ora puoi costruire e scavare nella piazza dei festival.
+aetherhaven.festival.command.build.disabled=La piazza dei festival è di nuovo protetta per te.
+aetherhaven.festival.command.build.noPermission=Non hai il permesso di costruire nella piazza dei festival.
+aetherhaven.festival.command.resetclown.done=Sblocco del clown reimpostato. Rimossi {removed} PNG clown. La ruota è di nuovo speciale.
+aetherhaven.festival.command.wheelforce.set=Il prossimo giro della ruota si fermerà sull'ottante {octant}. L'ottante del clown blu è {clown}.
+aetherhaven.festival.command.wheelforce.cleared=Ottante forzato della ruota annullato.
+aetherhaven.festival.command.wintertideassign.done=Ora darai il tuo regalo di Wintertide a {name}.
+aetherhaven.festival.command.wintertideassign.notWintertide=Wintertide non è in corso in questa città.
+aetherhaven.festival.command.wintertideassign.unknown=Impossibile trovare quel giocatore o abitante. Deve essere online, oppure essere un abitante che vive in questa città.
+
+aetherhaven.festival.npc.lettuce.name=Lattuga Cuordiprimavera
+aetherhaven.festival.npc.jackLantern.name=Zucca intagliata
+aetherhaven.festival.npc.mazeOrb.name=Sfera del labirinto
+aetherhaven.festival.npc.hallowsEveMerchant.name=Mercante di Hallow's Eve
+aetherhaven.festival.npc.wintertideMerchant.name=Mercante di Wintertide
+aetherhaven.festival.npc.snowballMerchant.name=Mercante delle palle di neve
+aetherhaven.festival.shop.wintertide.title=Merci di Wintertide
+aetherhaven.festival.shop.snowball.title=Merci delle feste
+aetherhaven.festival.reward.got={count} {item}
+aetherhaven.festival.reward.window.title=Premi del festival
+aetherhaven.festival.reward.window.headline.won=Hai vinto!
+aetherhaven.festival.reward.window.headline.lost=Andrà meglio la prossima volta
+aetherhaven.festival.reward.window.headline.gifted=Ti è stato regalato
+aetherhaven.festival.reward.window.headline.neutral=Premi del festival
+aetherhaven.festival.reward.window.subtext.items=Sono finiti direttamente nella tua borsa.
+aetherhaven.festival.reward.window.subtext.empty=Nessun premio stavolta.
+aetherhaven.festival.reward.window.amount=x{count}
+aetherhaven.festival.reward.window.close=Chiudi
+aetherhaven.festival.npc.hallowsEveBat.name=Pipistrello
+aetherhaven.festival.shop.hallowsEve.title=Merci di Hallow's Eve
+aetherhaven.festival.hallows_eve.hud.timerLabel=Tempo rimasto
+aetherhaven.festival.hallows_eve.chat.timeUp=Il tempo è scaduto. Hai raccolto {collected} sfere su {total}. Fai scoppiare la zucca intagliata al centro.
+aetherhaven.festival.hallows_eve.chat.timeUp.none=Il tempo è scaduto. Non hai raccolto nessuna sfera.
+aetherhaven.festival.hallows_eve.chat.collectedAll=Hai trovato tutte le sfere con {time} di anticipo. Fai scoppiare la zucca intagliata al centro.
+aetherhaven.festival.hallows_eve.leaderboard.title=Classifica di Hallow's Eve
+aetherhaven.festival.hallows_eve.leaderboard.hint=Vince chi ha più sfere. Chi trova tutte le sfere è classificato in base al tempo rimasto.
+aetherhaven.festival.hallows_eve.leaderboard.close=Chiudi
+aetherhaven.festival.hallows_eve.leaderboard.empty=Nessuna corsa nel labirinto registrata.
+aetherhaven.festival.hallows_eve.leaderboard.your_best=Il tuo record: {score}
+aetherhaven.festival.hallows_eve.leaderboard.your_best_none=Non hai ancora raccolto nessuna sfera.
+
+aetherhaven.festival.market.stall.locked=Il giudizio è iniziato. La bancarella è chiusa per ora.
+aetherhaven.festival.market.stall.notMember=Solo i membri della città possono esporre la merce in questa bancarella.
+aetherhaven.festival.heldItemReturned=Un oggetto che un festival teneva per te è tornato nel tuo inventario.
+aetherhaven.festival.market.banner.winner.title={winner} vince il mercato!
+aetherhaven.festival.market.banner.winner.subtitle=Parla con l'Anziano Lyren per i tuoi premi
+aetherhaven.festival.market.banner.place.1=La tua città si è piazzata al primo posto
+aetherhaven.festival.market.banner.place.2=La tua città si è piazzata al secondo posto
+aetherhaven.festival.market.banner.place.3=La tua città si è piazzata al terzo posto
+aetherhaven.festival.market.banner.place.4=La tua città si è piazzata al quarto posto
+aetherhaven.festival.market.rival.brambleford=Brambleford
+aetherhaven.festival.market.rival.millshade=Millshade
+aetherhaven.festival.market.rival.goldhollow=Goldhollow
+aetherhaven.festival.market.leaderboard.title=Classifica del Festival del Mercato
+aetherhaven.festival.market.leaderboard.hint=Città ordinate per punteggio della bancarella.
+aetherhaven.festival.market.leaderboard.close=Chiudi
+aetherhaven.festival.market.leaderboard.empty=Nessun punteggio cittadino registrato.
+aetherhaven.festival.market.leaderboard.your_best=Il record della tua città: {score}
+aetherhaven.festival.market.leaderboard.your_best_none=La tua città non è ancora stata giudicata.
+aetherhaven.festival.shop.market.farmer=Bancarella del contadino
+aetherhaven.festival.shop.market.florist=Bancarella della fioraia
+aetherhaven.festival.shop.market.blacksmith=Bancarella del fabbro
+aetherhaven.festival.shop.market.chef=Bancarella dello chef
+aetherhaven.festival.shop.market.miner=Bancarella del minatore
+aetherhaven.festival.shop.market.logger=Bancarella del boscaiolo
+aetherhaven.festival.shop.market.rancher=Bancarella dell'allevatore
+aetherhaven.festival.shop.market.innkeeper=Bancarella dell'oste
+aetherhaven.festival.shop.market.merchant=Bancarella del mercante
+aetherhaven.festival.shop.market.priestess=Bancarella della sacerdotessa
+aetherhaven.festival.shop.market.builder=Bancarella del costruttore
+aetherhaven.festival.shop.market.bard=Bancarella del bardo
+aetherhaven.festival.shop.market.crystal_keeper=Bancarella del custode dei cristalli
+aetherhaven.festival.shop.market.pyrotechnic=Bancarella del pirotecnico
+aetherhaven.festival.npc.seedSeller.name=Venditore di semi
+aetherhaven.festival.shop.seeds.title=Semi del festival
+
+aetherhaven.festival.npc.pigRaceMerchant.name=Mercante delle corse
+aetherhaven.festival.shop.pigRace.title=Merci delle corse
+
+aetherhaven.festival.npc.carnivalMerchant.name=Mercante del carnevale
+aetherhaven.festival.npc.carnivalBalloon.name=Addetto ai palloncini
+aetherhaven.festival.npc.carnivalWheel.name=Addetto alla ruota
+aetherhaven.festival.npc.carnivalWhack.name=Addetto al colpisci-la-talpa
+aetherhaven.festival.shop.carnival.title=Merci del carnevale
+aetherhaven.festival.carnival.banner.wheel.red.title=Rosso!
+aetherhaven.festival.carnival.banner.wheel.red.subtitle=Due biglietti del festival estivo
+aetherhaven.festival.carnival.banner.wheel.white.title=Bianco!
+aetherhaven.festival.carnival.banner.wheel.white.subtitle=Parla con l'addetto per riprovare
+aetherhaven.festival.carnival.banner.wheel.blue.title=Blu!
+aetherhaven.festival.carnival.banner.wheel.blue.subtitle=Un clown ti aspetta vicino alla ruota
+aetherhaven.festival.carnival.chat.balloons.popped=Hai fatto scoppiare {count} palloncini!
+aetherhaven.festival.carnival.chat.whack.hits=Hai colpito {hits} goblin su {total}!
+
+aetherhaven.festival.pig_race.npc.pink.name=Maiale Rosa
+aetherhaven.festival.pig_race.npc.boar.name=Cinghiale
+aetherhaven.festival.pig_race.npc.undead.name=Maiale non morto
+aetherhaven.festival.pig_race.npc.wild.name=Maiale Peloso
+aetherhaven.festival.pig_race.pig.pink=il maiale rosa
+aetherhaven.festival.pig_race.pig.boar=il cinghiale
+aetherhaven.festival.pig_race.pig.undead=il maiale non morto
+aetherhaven.festival.pig_race.pig.fuzzy=il maiale peloso
+aetherhaven.festival.pig_race.banner.winner.title=Vince {pig}!
+aetherhaven.festival.pig_race.banner.winner.subtitle=Parla con il mercante delle corse per i tuoi biglietti
+
+aetherhaven.festival.npc.treeClimbMerchant.name=Mercante di alberelli
+aetherhaven.festival.npc.treeClimbAttendant.name=Addetto alla gara
+aetherhaven.festival.shop.tree_climbing.title=Alberelli rari
+aetherhaven.festival.tree_climbing.hud.timerLabel=Tempo di scalata
+aetherhaven.festival.tree_climbing.leaderboard.title=Tempi di scalata sugli alberi
+aetherhaven.festival.tree_climbing.leaderboard.hint=I migliori tempi di scalata di questo mondo.
+aetherhaven.festival.tree_climbing.leaderboard.close=Chiudi
+aetherhaven.festival.tree_climbing.leaderboard.empty=Nessuna scalata registrata.
+aetherhaven.festival.tree_climbing.leaderboard.your_best=Il tuo miglior tempo: {time}
+aetherhaven.festival.tree_climbing.leaderboard.your_best_none=Non hai ancora completato una scalata.
+
+aetherhaven.festival.snowball.hud.title=Battaglia a palle di neve
+aetherhaven.festival.snowball.leaderboard.title=Classifica della battaglia a palle di neve
+aetherhaven.festival.snowball.leaderboard.hint=Più colpi in una singola battaglia.
+aetherhaven.festival.snowball.leaderboard.close=Chiudi
+aetherhaven.festival.snowball.leaderboard.empty=Nessuna battaglia registrata.
+aetherhaven.festival.snowball.leaderboard.your_best=Il tuo record: {hits}
+aetherhaven.festival.snowball.leaderboard.your_best_none=Non hai ancora messo a segno un colpo.
+aetherhaven.festival.snowball.team.red=Squadra Rossa
+aetherhaven.festival.snowball.team.blue=Squadra Blu
+aetherhaven.festival.snowball.banner.winner.title={team} vince!
+aetherhaven.festival.snowball.banner.winner.subtitle=I biglietti del festival invernale sono tuoi
+aetherhaven.festival.snowball.banner.tie.title=È un pareggio!
+aetherhaven.festival.snowball.banner.tie.subtitle=Entrambe le squadre ricevono i biglietti del festival invernale
+aetherhaven.festival.snowball.notify.hit=Colpito!
+aetherhaven.festival.snowball.notify.hit.left=Ne restano {lives}
+aetherhaven.festival.snowball.notify.hit.out=È fuori
+aetherhaven.festival.snowball.notify.hurt=Ahi!
+aetherhaven.festival.snowball.notify.hurt.left=Ne restano {lives}
+aetherhaven.festival.snowball.notify.hurt.out=Sei fuori
+
+aetherhaven.festival.join.waiting=({count} in attesa)
+aetherhaven.festival.join.blocked.raceRunning=(una corsa è in corso, aspetta la prossima)
+aetherhaven.festival.join.blocked.fightRunning=(una battaglia è in corso, aspetta la prossima)
+aetherhaven.festival.join.blocked.alreadyJoined=(sei già dentro)
+aetherhaven.festival.join.blocked.lobbyFull=(la formazione è al completo)
+aetherhaven.festival.join.blocked.needGold=(ti serve più oro)
+aetherhaven.festival.join.blocked.joinFirst=(iscriviti prima)
+aetherhaven.festival.join.blocked.needMoreFighters=(servono almeno due combattenti)
+
+aetherhaven.festival.roster.empty=Nessuno si è ancora iscritto
+aetherhaven.festival.roster.empty.pig_race=Nessuna scommessa piazzata
+aetherhaven.festival.roster.villager=Abitante
+aetherhaven.festival.roster.offline=Assente
+aetherhaven.festival.roster.title.snowball=Battaglia a palle di neve
+aetherhaven.festival.roster.title.tree_climbing=Gara di arrampicata sugli alberi
+aetherhaven.festival.roster.title.pig_race=Scommesse sulla corsa dei maiali
+aetherhaven.festival.roster.status.waiting=In attesa
+aetherhaven.festival.roster.status.racing=In corsa
+aetherhaven.festival.roster.status.finished={time}
+aetherhaven.festival.roster.status.dnf=Non arrivato
+aetherhaven.festival.roster.status.out=Eliminato
+aetherhaven.festival.roster.status.snowflakes=Ne restano {lives}
+aetherhaven.festival.roster.status.bet={pig} - {amount}g
+aetherhaven.festival.roster.status.bet_won={pig} ha vinto
+aetherhaven.festival.roster.status.bet_lost={pig} ha perso

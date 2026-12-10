@@ -1,0 +1,77 @@
+# Crystal Keeper dialogue (Vaelith Prismshade)
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper_rescue.root.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper_rescue.root.body=Il cristallo finalmente si scheggia. Grazie. Stavo dentro quella pietra da prima che la tua città avesse un nome. Una locanda, dici? Forse ci andrò quando i sentieri saranno liberi.
+aetherhaven.dialogue.aetherhaven_crystal_keeper_rescue.root.c0=Abbi cura di te.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.root.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.main_hub.fallback=Se ti serve costruire il santuario, una casa o una parola su ciò che ricordano le pietre, dillo.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.main_hub.greeting.0=Ogni cristallo mormora un ricordo più antico della pietra del tuo statuto.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.main_hub.greeting.1=Catalogo prismi da quando le prime caverne impararono a brillare.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.main_hub.greeting.2=La tua città ha una risonanza quieta. La trovo... piacevole.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.main_hub.greeting.3=Non picchiettare quello grande blu. Sta sognando.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.main_hub.hint.love.0=Portami una gemma che ricordi ancora i luoghi profondi.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.main_hub.hint.love.1=Le schegge di cristallo colorato rallegrerebbero il mio vecchio cuore.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.main_hub.hint.dislike.0=Non scambierò cortesie davanti a ossa o rifiuti.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.main_hub.hint.dislike.1=La corruzione del vuoto e il sudiciume offendono il reticolo della luce.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.root.c_house=Volevi parlare di una casa.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.root.c_house_done=C'è il tuo nome sullo scaffale della casa. Ho pensato che dovessi saperlo da me.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.root.c_house_remind=La casa è ancora in costruzione.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.root.c_shop_done=Volevo fare il punto ora che la bottega dei cristalli è in piedi.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.root.c_shop_complete=La bottega dei cristalli è finita. Sono qui per chiudere la missione con te.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.root.c_shop_building=Il santuario sta ancora prendendo forma. Volevo chiedere a che punto siamo.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.root.c_shop_offer=Voglio aiutarti ad aprire una bottega di cristalli in città.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.root.c_goodbye=Per ora è tutto. Ci vediamo.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_quest_shop.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_quest_shop.body=La mia collezione non può restare per sempre nelle bisacce, schiacciata una pietra contro l'altra come sconosciuti in una stanza buia. Mi serve un santuario dove altri possano ammirare ciò che la terra ha fatto crescere. Prendi questo gettone, delimita il lotto con il tuo bastone e paga i materiali indicati sul cartello. Quando sarà in piedi, raggiungimi al bancone per chiudere l'ordine.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_quest_shop.c0=Faremo costruire il tuo santuario.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_quest_shop.c1=Non adesso. Mi serve un po' più di tempo.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_shop_accepted.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_shop_accepted.body=Bene. Delimita la bottega dove la gente possa raggiungerla senza urtare ciò che dorme dentro il vetro. Aspetterò alla locanda finché i muri non vibreranno a dovere.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_shop_accepted.c0=Ci vediamo quando il santuario brillerà.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_building.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_building.body=Le pietre aspettano. E anch'io. Hai delimitato il lotto e iniziato la costruzione, o devo riporre per un po' le speranze nella bisaccia?
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_building.c0=Per ora devo abbandonare la missione.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_building.c1=Ci sto ancora lavorando e andrò avanti.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_abandoned.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_abandoned.body=Forse il reticolo non era pronto. I prismi avranno pazienza ancora un po'. Se cambi idea, parlami di nuovo.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_abandoned.c0=Mi pare giusto. Ci vediamo in giro.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_done.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_done.body=Ora la bottega brilla come si deve. La luce cade dove deve, e finalmente i miei cristalli si possono vedere senza frugare in una tasca. Grazie per aver dato loro una casa nella tua città.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_done.c0=Felice di aiutare. Cercami se alla città serve più luce.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_offer.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_offer.body=Anche chi custodisce la luce ha bisogno di un angolo tranquillo quando i prismi sono riposti. Il santuario è per il lavoro. Vorrei la stessa casetta degli altri, con uno scaffale per il mio nome quando i muri saranno veri.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_offer.c0=Delimiterò una casa per te.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_offer.c1=Un'altra volta.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_accepted.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_accepted.body=Quando sarà in piedi, registrami sul blocco all'interno come richiede lo statuto, poi vieni a dirmelo di persona. Preferisco sentire la tua voce che tirare a indovinare da lontano.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_accepted.c0=Lo saprai da me.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_remind.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_remind.body=Fai con calma con la struttura. Quando sarà di legno e pietra veri, metti il mio nome sullo scaffale all'interno, poi torna. Non ho fretta. Desidero solo che sia scritto.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_remind.c0=Capito.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_finish.speaker=Vaelith Prismshade
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_finish.body=I muri vibrano dolcemente. Andrà benissimo. Da qui posso vegliare sulla luce della città senza portarmi ogni prisma sulle spalle.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.vaelith_house_finish.c0=Sono felice che tu abbia una vera porta.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.gift.confirm=Vuoi darmi qualcosa?
+aetherhaven.dialogue.aetherhaven_crystal_keeper.gift.love=Questa pietra canta. Tu capisci ciò che conta.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.gift.like=Un regalo premuroso. Il reticolo approva.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.gift.neutral=Mmm. Non è proprio il mio genere, ma grazie.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.gift.dislike=Quello non porta alcuna luce che mi interessi conservare.
+
+aetherhaven.dialogue.aetherhaven_crystal_keeper.birthday.greeting=Nel giorno del mio compleanno i cristalli mormorano più piano. Grazie per la visita.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.gift.love.birthday=È il mio compleanno e questo regalo è meraviglioso. Mi hai reso felice per tutto il giorno.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.gift.like.birthday=Un regalo di compleanno così. Hai buon gusto.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.gift.neutral.birthday=Grazie. Anche un regalo semplice per il mio compleanno significa molto.
+aetherhaven.dialogue.aetherhaven_crystal_keeper.gift.dislike.birthday=È il mio compleanno e mi hai portato questo. Beh. Apprezzo comunque il pensiero.

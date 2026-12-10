@@ -1,0 +1,14 @@
+items.ledger.name = Scrivania del Registro del Magazzino
+items.ledger.description = Sfoglia le scorte della tua città, riponi i tuoi averi e ritira i prodotti finiti. Ogni registro nella stessa città condivide lo stesso magazzino.
+items.ledger.hint = Premi [{key}] per aprire il magazzino della città
+dialogue.storage = Fammi controllare le scorte della città.
+dialogue.couriers = Rivediamo le priorità di lavoro della città.
+
+items.supplyLink.name=Collegamento di Rifornimento del Magazzino
+items.supplyLink.description=Posizionalo vicino a un banco da lavoro nella tua città per creare oggetti usando i beni del magazzino generale, i prodotti artigianali e le produzioni degli edifici. Usa lo stesso raggio delle casse vicine. La tua città ha bisogno di un Responsabile del Magazzino e tu devi avere accesso al magazzino. Raccogli prima il latte del fienile nei secchi.
+items.supplyLink.hint=Premi [{key}] per aprire il magazzino
+aetherhaven.warehouse.storeMatching = Riponi gli oggetti corrispondenti
+aetherhaven.warehouse.storedMatching = Riposti {count} oggetti corrispondenti.
+aetherhaven.warehouse.matchingNoRoom = Non c'è più spazio per quegli oggetti.
+aetherhaven.warehouse.matchingNone = Niente di ciò che porti corrisponde a quanto è riposto qui. La tua barra rapida non viene toccata.
+aetherhaven.warehouse.stacksPerSlot = Ogni slot contiene {count} pile di un oggetto.

@@ -1,0 +1,84 @@
+# Mycologist and Berry Patch workplaces (grower sites under the Druid)
+aetherhaven.growers.logName = Tronco di funghi
+aetherhaven.growers.logDescription = Mettilo dentro un luogo di lavoro Micologo. Gli abitanti lo seminano, lo curano mentre i funghi crescono e li raccolgono nel deposito del luogo di lavoro.
+aetherhaven.growers.logHint = Premi [{key}] per aprire il Micologo
+aetherhaven.growers.logOutside = Delimita un luogo di lavoro Micologo intorno a questo tronco con il Bastone edile. Lo sblocca il Druido.
+aetherhaven.growers.logNoAccess = Ti serve il permesso di gestire gli edifici di questa città.
+
+aetherhaven.growers.mycology.title = MICOLOGO
+aetherhaven.growers.berries.title = CESPUGLIO DI BACCHE
+aetherhaven.growers.mycology.chooseTitle = SCEGLI UN FUNGO DA COLTIVARE
+aetherhaven.growers.mycology.bedsTitle = TRONCHI DI FUNGHI
+aetherhaven.growers.berries.bedsTitle = CESPUGLI DI BACCHE
+aetherhaven.growers.mycology.bedCount = {used} di {max} tronchi in uso
+aetherhaven.growers.berries.bedCount = {used} di {max} cespugli curati
+aetherhaven.growers.mycology.extraBeds = {used} di {max} tronchi in uso. Altri {extra} all'interno vengono lasciati stare.
+aetherhaven.growers.berries.extraBeds = {used} di {max} cespugli curati. Altri {extra} all'interno vengono lasciati stare.
+aetherhaven.growers.mycology.noBeds = Metti Tronchi di funghi dentro il luogo di lavoro. Creali al Tavolo di progettazione della città.
+aetherhaven.growers.berries.noBeds = Pianta cespugli di bacche dentro il luogo di lavoro. Li vende il Fioraio.
+aetherhaven.growers.mycology.about = Ogni tronco viene seminato, curato {tends} volte mentre cresce e poi raccolto. Cambiare fungo svuota ogni tronco.
+aetherhaven.growers.berries.about = I cespugli di bacche comuni, umide e invernali contano tutti. Un cespuglio matura da solo. Gli abitanti lo annaffiano dopo il riposo, poi lo raccolgono quando compaiono le bacche, e ne produce di nuove.
+aetherhaven.growers.mycology.growing = Coltiva {crop}
+aetherhaven.growers.berries.growing = Coltiva {crop}
+aetherhaven.growers.noCrop = Ancora nulla di scelto
+aetherhaven.growers.yield = {count} per raccolta. {use}
+
+aetherhaven.growers.issue.plan = Questo luogo di lavoro non ha un piano di coltivazione.
+aetherhaven.growers.issue.visit = Visita tutto il luogo di lavoro per vederne i letti.
+aetherhaven.growers.issue.bench = Metti un Banco da lavoro del contadino dentro il luogo di lavoro.
+aetherhaven.growers.status.choose = Scegli un fungo qui sotto per iniziare a coltivare.
+aetherhaven.growers.status.full = Il deposito è pieno. Il lavoro è in pausa finché non ne ritiri un po'.
+aetherhaven.growers.status.noWorker = Nessun abitante assunto ha questo lavoro attivato nel diario della città.
+aetherhaven.growers.status.lowSkill = Nessuno che lavora qui ha ancora Agricoltura {skill}.
+aetherhaven.growers.status.workers = Abitanti che possono lavorare qui: {count}
+
+aetherhaven.growers.care.none = Nessun lavoro registrato.
+aetherhaven.growers.care.seed = Ultimo lavoro: è stato seminato un tronco.
+aetherhaven.growers.care.tend = Ultimo lavoro: è stato curato un letto.
+aetherhaven.growers.care.pick = Ultimo lavoro: è stato raccolto un prodotto.
+aetherhaven.growers.picks = Raccolti finora: {count}
+
+aetherhaven.growers.bed.bare = Nudo
+aetherhaven.growers.bed.seed = Pronto per la semina
+aetherhaven.growers.bed.growing = In crescita
+aetherhaven.growers.bed.tend = Da curare
+aetherhaven.growers.bed.ripening = In maturazione
+aetherhaven.growers.bed.pick = Pronto da raccogliere
+aetherhaven.growers.bed.paused = In pausa
+aetherhaven.growers.bed.tooltip = Letto {number}. {status}. Crescita {percent}%.
+
+aetherhaven.growers.need = Agricoltura {skill}
+aetherhaven.growers.cardTooltip = {name}. Richiede Agricoltura {skill}. {yield}
+aetherhaven.growers.cardLocked = {name}. Nessun abitante qui ha ancora Agricoltura {skill}.
+aetherhaven.growers.cardGrowing = {name}. In crescita ora. {yield}
+
+aetherhaven.growers.use.cooking = Per piatti di funghi.
+aetherhaven.growers.use.regen = Per miscele di Rigenerazione.
+aetherhaven.growers.use.regenStrong = Per miscele di Rigenerazione potenti.
+aetherhaven.growers.use.regenStrongest = Per le miscele di Rigenerazione più potenti.
+aetherhaven.growers.use.healthBoost = Per miscele di Aumento Salute.
+aetherhaven.growers.use.healthBoostStrong = Per miscele di Aumento Salute potenti.
+aetherhaven.growers.use.manaBoost = Per miscele di Aumento Mana.
+aetherhaven.growers.use.manaBoostStrong = Per miscele di Aumento Mana potenti.
+aetherhaven.growers.use.poisonWard = Per miscele di Protezione dal Veleno.
+aetherhaven.growers.use.blastWard = Per miscele di Protezione dalle Esplosioni.
+aetherhaven.growers.use.berries = Per insalate e spuntini di bacche.
+
+aetherhaven.growers.storeTitle = DEPOSITO DEL LUOGO DI LAVORO
+aetherhaven.growers.storeCount = {stored} di {capacity} in deposito
+aetherhaven.growers.storeEmpty = Ancora nulla raccolto. I raccolti aspettano qui te, i corrieri che riforniscono una cucina e il calderone dell'Alchimista.
+aetherhaven.growers.stockTooltip = {name}. {count} in deposito. Clicca per ritirare.
+aetherhaven.growers.stockReserved = {name}. {count} in deposito, {reserved} messi da parte per un luogo di lavoro. Clicca per ritirare il resto.
+aetherhaven.growers.collect = Ritira tutto
+aetherhaven.growers.settings = Impostazioni del luogo di lavoro
+aetherhaven.growers.refresh = Aggiorna
+
+aetherhaven.growers.note.intro = Attiva questo lavoro per un abitante nel diario della città. I letti crescono solo quando qualcuno della città è qui.
+aetherhaven.growers.note.chose = Ora si coltiva {crop}.
+aetherhaven.growers.note.confirm = Passare a {crop} svuota ogni letto. Scegli di nuovo per confermare.
+aetherhaven.growers.note.skill = Nessuno qui ha ancora l'abilità Agricoltura per questo.
+aetherhaven.growers.note.changed = Questo luogo di lavoro è cambiato. Scegli di nuovo.
+aetherhaven.growers.note.collected = Ritirati {count} oggetti.
+aetherhaven.growers.note.nothing = Nulla da ritirare. Ciò che resta è messo da parte per un luogo di lavoro.
+aetherhaven.growers.note.packFull = Il tuo zaino è pieno.
+aetherhaven.growers.note.noAccess = Ti serve il permesso di gestire gli edifici.

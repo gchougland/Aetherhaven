@@ -1,0 +1,58 @@
+# What the townsfolk say while the New Life Festival is running.
+# Full translation keys are aetherhaven_dialogue_festival_new_life.aetherhaven.dialogue.festival.new_life.<lineKey>
+
+aetherhaven.dialogue.festival.new_life.greeting.elder.0=La primavera apre l'anno, così la città apre la piazza. Più di una volta ho visto la Lattuga Cuordiprimavera crescere più alta del tetto.
+aetherhaven.dialogue.festival.new_life.greeting.elder.1=Nutrite la Lattuga Cuordiprimavera, dividetevi i semi, piantateli bene. Ecco tutto il festival in tre passi.
+
+aetherhaven.dialogue.festival.new_life.greeting.priestess.0=Oggi Gaia risveglia i campi. Restituirle essenza vitale attraverso la Lattuga Cuordiprimavera è il ringraziamento più antico che abbiamo.
+aetherhaven.dialogue.festival.new_life.greeting.priestess.1=Stai vicino quando la Lattuga Cuordiprimavera scoppia. Un po' di pioggia verde è una benedizione, non un pasticcio.
+
+aetherhaven.dialogue.festival.new_life.greeting.farmer.0=Chi ha fatto crescere la Lattuga Cuordiprimavera non l'ha fatto con la sola acqua. Nutritela e guardate.
+aetherhaven.dialogue.festival.new_life.greeting.farmer.1=Afferrate i semi e metteteli a terra questa settimana. Il terreno primaverile perdona.
+
+aetherhaven.dialogue.festival.new_life.greeting.innkeeper.0=Ho chiuso presto la cucina per questo. Certi giorni la piazza è la tavola migliore.
+aetherhaven.dialogue.festival.new_life.greeting.innkeeper.1=Ogni anno dico che non esulterò per la Lattuga Cuordiprimavera. Ogni anno lo faccio.
+
+aetherhaven.dialogue.festival.new_life.greeting.chef.0=Portami tutto quello che prendi, purché non sia un seme della Lattuga Cuordiprimavera. Di verdura ne ho per una vita.
+aetherhaven.dialogue.festival.new_life.greeting.chef.1=Un festival. Un giorno libero. Non chiedermi di cucinare e non ti chiederò di spostarti.
+
+aetherhaven.dialogue.festival.new_life.greeting.merchant.0=Semi gratis che cadono dal cielo. Pessimo per gli affari, magnifico per tutti gli altri.
+aetherhaven.dialogue.festival.new_life.greeting.merchant.1=Il venditore di semi viene solo il giorno del festival, quindi vai a dare un'occhiata prima che chiuda bottega.
+
+aetherhaven.dialogue.festival.new_life.greeting.blacksmith.0=Oggi niente martello. Anche la forgia può riposare quando l'anno ricomincia.
+aetherhaven.dialogue.festival.new_life.greeting.blacksmith.1=Far crescere qualcosa richiede più pazienza che modellare l'acciaio. È una cosa che rispetto.
+
+aetherhaven.dialogue.festival.new_life.greeting.florist.0=Guarda la Lattuga Cuordiprimavera. Tutto quel verde da una manciata di luce. Potrei piangere.
+aetherhaven.dialogue.festival.new_life.greeting.florist.1=Mi tieni da parte qualche seme? So esattamente dove dovrebbero andare.
+aetherhaven.dialogue.festival.new_life.greeting.furniture_merchant.0=La crescita primaverile sta bene accanto a un oggetto di scena ben piazzato.
+aetherhaven.dialogue.festival.new_life.greeting.furniture_merchant.1=Stagione nuova, scaffali nuovi. L'idea è questa.
+
+aetherhaven.dialogue.festival.new_life.greeting.rancher.0=Gli animali sono sistemati, quindi ho il pomeriggio libero. La mandria sente le esultanze fin da qui.
+aetherhaven.dialogue.festival.new_life.greeting.rancher.1=Verdura fresca dopo oggi significa pascoli felici per tutta la primavera.
+
+aetherhaven.dialogue.festival.new_life.greeting.miner.0=Strano passare una giornata a guardare in su invece che in giù. Bello, però.
+aetherhaven.dialogue.festival.new_life.greeting.miner.1=Ho portato un sacco per i semi. Un minatore non torna mai a mani vuote.
+
+aetherhaven.dialogue.festival.new_life.greeting.logger.0=La segatura può aspettare. Niente di ciò che abbatto cresce veloce come la Lattuga Cuordiprimavera.
+aetherhaven.dialogue.festival.new_life.greeting.logger.1=Ascolta lo schiocco quando scoppia. Il suono più bello dell'anno.
+
+aetherhaven.dialogue.festival.new_life.greeting.builder.0=Chi ha pavimentato questa piazza ha fatto un lavoro onesto. Bella giornata per starci sopra.
+aetherhaven.dialogue.festival.new_life.greeting.builder.1=Continuo a misurare a occhio la Lattuga Cuordiprimavera. Forza dell'abitudine.
+
+aetherhaven.dialogue.festival.new_life.greeting.crystal_keeper.0=L'essenza che lanciate è la stessa luce che dorme nei miei cristalli. Oggi si risveglia rumorosamente.
+aetherhaven.dialogue.festival.new_life.greeting.crystal_keeper.1=Ho visto aprirsi molte primavere. Questa mi fa ancora fermare a guardare.
+
+aetherhaven.dialogue.festival.new_life.greeting.pyrotechnic.0=Grande botto verde! Grubble non l'ha nemmeno costruito. Molto seccante. Molto divertente.
+aetherhaven.dialogue.festival.new_life.greeting.pyrotechnic.1=Grubble sta vicino per lo scoppio. Grubble sta sempre vicino.
+
+aetherhaven.dialogue.festival.new_life.greeting.bard.0=Una folla, un conto alla rovescia e un'esplosione finale. La canzone si scrive da sola.
+aetherhaven.dialogue.festival.new_life.greeting.bard.1=Continuate a nutrire la Lattuga Cuordiprimavera. Io continuo a suonare finché non scoppia.
+
+aetherhaven.dialogue.festival.new_life.greeting.guild_master.0=Niente pattuglie oggi, a meno che qualcosa vada storto. Anche le guardie possono guardare la Lattuga Cuordiprimavera.
+aetherhaven.dialogue.festival.new_life.greeting.guild_master.1=State un po' indietro quando si riempie. È l'unico ordine che do oggi.
+
+aetherhaven.dialogue.festival.new_life.greeting.guard.0=Turno tranquillo oggi. Sono tutti troppo occupati a nutrire la Lattuga Cuordiprimavera per creare guai.
+aetherhaven.dialogue.festival.new_life.greeting.guard.1=Attento a dove metti i piedi tra la folla quando cadono i semi.
+
+aetherhaven.dialogue.festival.new_life.greeting.default.0=Oggi è la Nuova Vita. Lancia un po' di essenza vitale alla Lattuga Cuordiprimavera e resta per i semi.
+aetherhaven.dialogue.festival.new_life.greeting.default.1=Tutta la città è in piazza. Vieni a vedere quanto diventa grande la Lattuga Cuordiprimavera.
