@@ -81,9 +81,58 @@ public final class BlockPaletteRemapper {
             return blockTypeId;
         }
         if (def.getRemapGroupId() != null) {
-            return blockTypeId;
+            BlockPaletteRemapGroup group = catalog.getRemapGroup(def.getRemapGroupId());
+            BlockPaletteRemapGroup.Variant target = group != null ? group.findVariantByPaletteId(def.getId()) : null;
+            String into = target != null ? remapIntoGroup(parsed, target, BlockPaletteRemapper::assetExists) : null;
+            return into != null ? into : blockTypeId;
         }
         return remapWithFamily(blockTypeId, def.getCategory(), def.getFamilyKey(), BlockPaletteRemapper::assetExists);
+    }
+
+    /**
+     * A block of a built-in family (vanilla bricks, cobble, planks or a solid roof) swapped into a remap group's
+     * variant: the variant's prefix plus the same shape, e.g. {@code Rock_Stone_Brick_Stairs} into
+     * {@code MyMod_Candy_Bricks_Stairs}. Null when the category has no shape rule or the variant lacks that shape.
+     */
+    @Nullable
+    static String remapIntoGroup(
+        @Nonnull ParsedBlock parsed,
+        @Nonnull BlockPaletteRemapGroup.Variant target,
+        @Nonnull Predicate<String> exists
+    ) {
+        String tail = builtInShapeTail(parsed);
+        if (tail == null || target.blockPrefix().isEmpty()) {
+            return null;
+        }
+        String wanted = target.blockPrefix() + tail;
+        String found = firstExistingForm(wanted, exists);
+        if (found != null) {
+            return found;
+        }
+        // A missing connected-shape state falls back to the plain shape; a missing shape keeps the original block.
+        String withoutState = stripStateDefinitionSegments(wanted);
+        if (!withoutState.equals(wanted)) {
+            return firstExistingForm(withoutState, exists);
+        }
+        return null;
+    }
+
+    /** The shape part of a built-in block id, as it follows the family name: "", "_Half", "_Stairs", "_Steep"... */
+    @Nullable
+    static String builtInShapeTail(@Nonnull ParsedBlock parsed) {
+        String suffix = parsed.suffix();
+        String tail = suffix.isEmpty() ? "" : "_" + suffix;
+        return switch (parsed.category()) {
+            case BlockPaletteConstants.CATEGORY_BRICKS, BlockPaletteConstants.CATEGORY_COBBLE -> tail;
+            case BlockPaletteConstants.CATEGORY_ROOFS -> parsed.roofKind() == RoofKind.WOOD
+                || parsed.roofKind() == RoofKind.COBBLE
+                || parsed.roofKind() == RoofKind.BRICK
+                || parsed.roofKind() == RoofKind.METAL ? tail : null;
+            case BlockPaletteConstants.CATEGORY_PLANKS -> suffix.equals("Planks")
+                ? ""
+                : suffix.startsWith("Planks_") ? "_" + suffix.substring("Planks_".length()) : tail;
+            default -> null;
+        };
     }
 
     /**

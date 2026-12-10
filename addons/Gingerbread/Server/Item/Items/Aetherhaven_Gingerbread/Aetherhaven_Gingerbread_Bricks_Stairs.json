@@ -1,6 +1,6 @@
 {
   "TranslationProperties": {
-    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Gingerbread_Stairs.name"
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Gingerbread_Bricks_Stairs.name"
   },
   "Parent": "Wood_Softwood_Stairs",
   "Set": "Aetherhaven_Gingerbread",
@@ -26,14 +26,14 @@
   "BlockType": {
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven_Gingerbread/Shapes/Gingerbread_Stairs.png",
+        "Texture": "Blocks/Aetherhaven_Gingerbread/Shapes/Gingerbread_Bricks_Stairs.png",
         "Weight": 1
       }
     ],
     "Gathering": {
       "Breaking": {
         "GatherType": "Woods",
-        "ItemId": "Aetherhaven_Gingerbread_Stairs"
+        "ItemId": "Aetherhaven_Gingerbread_Bricks_Stairs"
       }
     },
     "ParticleColor": "#a8622f",

@@ -213,8 +213,12 @@ class CommunityCenterTest {
     private static final Path PREFABS = Path.of("src/main/resources/Server/Prefabs");
 
     private static Map<String, String> cells(String prefab) throws Exception {
+        return cells(PREFABS.resolve(prefab));
+    }
+
+    private static Map<String, String> cells(Path file) throws Exception {
         Map<String, String> out = new java.util.HashMap<>();
-        try (Reader r = Files.newBufferedReader(PREFABS.resolve(prefab), StandardCharsets.UTF_8)) {
+        try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
             com.google.gson.JsonObject o = new Gson().fromJson(r, com.google.gson.JsonObject.class);
             for (com.google.gson.JsonElement e : o.getAsJsonArray("blocks")) {
                 com.google.gson.JsonObject b = e.getAsJsonObject();
@@ -261,6 +265,60 @@ class CommunityCenterTest {
                     assertFalse(isAir(cells.get(x + "," + (s.at[1] - 1) + "," + z)), room.id + " approach lacks a floor");
                     for (int y = s.at[1]; y <= s.at[1] + 1; y++) {
                         assertTrue(isAir(cells.get(x + "," + y + "," + z)), room.id + " blocked approach to " + at);
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    void roomOverlaysAreLookedUpBesideTheBuildingsOwnPrefab() {
+        assertEquals("Community_Center/Kitchen_Repaired.prefab.json",
+            RoomRepairService.overlayFor("Community_Center/Community_Center_Ruined.prefab.json", "Community_Center/Kitchen_Repaired.prefab.json"));
+        assertEquals("Aetherhaven_Gingerbread/Community_Center/Kitchen_Repaired.prefab.json",
+            RoomRepairService.overlayFor("Aetherhaven_Gingerbread/Community_Center/Community_Center_Ruined.prefab.json",
+                "Community_Center/Kitchen_Repaired.prefab.json"));
+        assertEquals("Community_Center/Kitchen_Repaired.prefab.json",
+            RoomRepairService.overlayFor("Loose.prefab.json", "Community_Center/Kitchen_Repaired.prefab.json"));
+        assertEquals("Community_Center/Kitchen_Repaired.prefab.json",
+            RoomRepairService.overlayFor(null, "Community_Center/Kitchen_Repaired.prefab.json"));
+    }
+
+    /**
+     * The Gingerbread pack's Community Center stands on the core frame: its building counts as the core one, and its
+     * shell and every repaired room keep each station in free air on a floor with a clear approach, as core's do.
+     */
+    @Test
+    void theGingerbreadCommunityCenterFitsTheCoreLayout() throws Exception {
+        Path pack = Path.of("addons/Gingerbread/Server");
+        com.google.gson.JsonObject building;
+        try (Reader r = Files.newBufferedReader(
+            pack.resolve("Aetherhaven/Buildings/Gingerbread/plot_gingerbread_civic_center.json"), StandardCharsets.UTF_8)) {
+            building = new Gson().fromJson(r, com.google.gson.JsonObject.class);
+        }
+        assertEquals(RoomRepairService.CONSTRUCTION, building.get("countsAsConstructionId").getAsString());
+        String shell = building.get("prefabPath").getAsString();
+        CommunityCenterLayout layout;
+        try (Reader r = Files.newBufferedReader(CC.resolve("layout.json"), StandardCharsets.UTF_8)) {
+            layout = CommunityCenterLayout.parse(r);
+        }
+        Path prefabs = pack.resolve("Prefabs");
+        Map<String, String> ruined = cells(prefabs.resolve(shell));
+        for (CommunityRoom room : shipped().rooms()) {
+            CommunityCenterLayout.Room spot = layout.room(room.id);
+            Path overlay = prefabs.resolve(RoomRepairService.overlayFor(shell, spot.repaired));
+            assertTrue(Files.exists(overlay), "no gingerbread overlay for " + room.id);
+            Map<String, String> repaired = cells(overlay);
+            for (CommunityCenterLayout.Station s : spot.stations()) {
+                int[][] fronts = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+                int[] f = fronts[s.quarterTurns()];
+                for (var c : List.of(ruined, repaired)) {
+                    assertTrue(isAir(c.get(s.at[0] + "," + s.at[1] + "," + s.at[2])), room.id + " station blocked");
+                    assertFalse(isAir(c.get(s.at[0] + "," + (s.at[1] - 1) + "," + s.at[2])), room.id + " station has no floor");
+                    int x = s.at[0] + f[0], z = s.at[2] + f[1];
+                    assertFalse(isAir(c.get(x + "," + (s.at[1] - 1) + "," + z)), room.id + " approach lacks a floor");
+                    for (int y = s.at[1]; y <= s.at[1] + 1; y++) {
+                        assertTrue(isAir(c.get(x + "," + y + "," + z)), room.id + " approach blocked");
                     }
                 }
             }

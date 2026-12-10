@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Wafer_Planks_Stairs.name"
+  },
+  "Parent": "Wood_Softwood_Stairs",
+  "Set": "Aetherhaven_Gingerbread",
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Flour",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Builders",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "Stairs"
+        ]
+      }
+    ],
+    "OutputQuantity": 4
+  },
+  "BlockType": {
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven_Gingerbread/Shapes/Wafer_Planks_Stairs.png",
+        "Weight": 1
+      }
+    ],
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "ItemId": "Aetherhaven_Wafer_Planks_Stairs"
+      }
+    },
+    "ParticleColor": "#a8622f",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "TextureComputedColor": "#a8622f"
+  },
+  "Tags": {
+    "Type": [
+      "Decoration"
+    ],
+    "Family": [
+      "Aetherhaven_Gingerbread"
+    ]
+  }
+}

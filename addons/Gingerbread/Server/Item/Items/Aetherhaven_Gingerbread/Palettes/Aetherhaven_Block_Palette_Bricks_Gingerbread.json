@@ -1,0 +1,11 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Block_Palette_Bricks_Gingerbread.name",
+    "Description": "aetherhaven_gingerbread.items.Aetherhaven_Block_Palette_Bricks_Gingerbread.description"
+  },
+  "Parent": "Aetherhaven_Block_Palette_Shop_Item",
+  "Categories": [],
+  "Quality": "Uncommon",
+  "MaxStack": 16,
+  "Set": "Aetherhaven_Gingerbread"
+}

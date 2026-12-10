@@ -7509,7 +7509,7 @@
       "x": -4,
       "y": 7,
       "z": -2,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -3,
@@ -7557,7 +7557,7 @@
       "x": 4,
       "y": 7,
       "z": -2,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": 5,
@@ -7823,7 +7823,7 @@
       "x": -4,
       "y": 7,
       "z": 2,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -3,
@@ -7871,7 +7871,7 @@
       "x": 4,
       "y": 7,
       "z": 2,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": 5,
@@ -7992,7 +7992,7 @@
       "x": -2,
       "y": 7,
       "z": 4,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -1,
@@ -8017,7 +8017,7 @@
       "x": 2,
       "y": 7,
       "z": 4,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": 3,

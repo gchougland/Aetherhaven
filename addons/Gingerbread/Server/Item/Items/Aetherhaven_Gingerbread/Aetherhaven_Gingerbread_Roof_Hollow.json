@@ -1,8 +1,8 @@
 {
   "TranslationProperties": {
-    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Chocolate_Stairs.name"
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Gingerbread_Roof_Hollow.name"
   },
-  "Parent": "Wood_Softwood_Stairs",
+  "Parent": "Wood_Hardwood_Roof_Hollow",
   "Set": "Aetherhaven_Gingerbread",
   "Recipe": {
     "TimeSeconds": 1,
@@ -17,7 +17,7 @@
         "Id": "Builders",
         "Type": "StructuralCrafting",
         "Categories": [
-          "Stairs"
+          "Roof"
         ]
       }
     ],
@@ -26,20 +26,20 @@
   "BlockType": {
     "CustomModelTexture": [
       {
-        "Texture": "Blocks/Aetherhaven_Gingerbread/Shapes/Chocolate_Stairs.png",
+        "Texture": "Blocks/Aetherhaven_Gingerbread/Shapes/Gingerbread_Roof.png",
         "Weight": 1
       }
     ],
     "Gathering": {
       "Breaking": {
         "GatherType": "Woods",
-        "ItemId": "Aetherhaven_Chocolate_Stairs"
+        "ItemId": "Aetherhaven_Gingerbread_Roof_Hollow"
       }
     },
-    "ParticleColor": "#5a3324",
+    "ParticleColor": "#a8622f",
     "BlockSoundSetId": "Wood",
     "PhysicalMaterialId": "Wood",
-    "TextureComputedColor": "#5a3324"
+    "TextureComputedColor": "#a8622f"
   },
   "Tags": {
     "Type": [

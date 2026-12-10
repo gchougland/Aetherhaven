@@ -387,3 +387,5 @@ commands.aetherhaven.landmark.rotation.desc=Turn of the ruin in degrees: 0, 90, 
 commands.aetherhaven.homestead.desc=Admin: see the found houses of this world
 commands.aetherhaven.homestead.list.desc=List every found house, who lives there and how far their favour is
 commands.aetherhaven.homestead.talk.desc=Talk to the nearest homesteader, as pressing use on them does
+commands.aetherhaven.festival.visitor.desc=Creative: bring a visiting merchant to your town now
+commands.aetherhaven.festival.visitor.id.desc=Visiting merchant id, or leave to send today's away

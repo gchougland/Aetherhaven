@@ -1,6 +1,6 @@
 {
   "TranslationProperties": {
-    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Chocolate_Half.name"
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Frosting_Block_Half.name"
   },
   "Parent": "Wood_Softwood_Planks_Half",
   "Set": "Aetherhaven_Gingerbread",
@@ -8,7 +8,7 @@
     "TimeSeconds": 1,
     "Input": [
       {
-        "ItemId": "Ingredient_Dough",
+        "ItemId": "Ingredient_Flour",
         "Quantity": 1
       }
     ],
@@ -26,20 +26,20 @@
   "BlockType": {
     "CustomModelTexture": [
       {
-        "Texture": "BlockTextures/Aetherhaven_Gingerbread/Chocolate_Tiles.png",
+        "Texture": "BlockTextures/Aetherhaven_Gingerbread/Frosting_Block.png",
         "Weight": 1
       }
     ],
     "Gathering": {
       "Breaking": {
-        "GatherType": "Woods",
-        "ItemId": "Aetherhaven_Chocolate_Half"
+        "GatherType": "Soils",
+        "ItemId": "Aetherhaven_Frosting_Block_Half"
       }
     },
-    "ParticleColor": "#5a3324",
-    "BlockSoundSetId": "Wood",
-    "PhysicalMaterialId": "Wood",
-    "TextureComputedColor": "#5a3324",
+    "ParticleColor": "#ece6df",
+    "BlockSoundSetId": "Soft",
+    "PhysicalMaterialId": "Wool",
+    "TextureComputedColor": "#ece6df",
     "State": {
       "Definitions": {
         "Block": {
@@ -48,18 +48,18 @@
           "HitboxType": "Full",
           "Textures": [
             {
-              "All": "BlockTextures/Aetherhaven_Gingerbread/Chocolate_Tiles.png",
+              "All": "BlockTextures/Aetherhaven_Gingerbread/Frosting_Block.png",
               "Weight": 1
             }
           ],
           "Gathering": {
             "Breaking": {
-              "GatherType": "Woods",
+              "GatherType": "Soils",
               "DropList": {
                 "Container": {
                   "Type": "Single",
                   "Item": {
-                    "ItemId": "Aetherhaven_Chocolate_Half",
+                    "ItemId": "Aetherhaven_Frosting_Block_Half",
                     "QuantityMax": 2,
                     "QuantityMin": 2
                   }

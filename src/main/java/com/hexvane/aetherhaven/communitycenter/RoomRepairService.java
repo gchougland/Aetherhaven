@@ -74,6 +74,21 @@ public final class RoomRepairService {
             Math.max(a.x, b.x), Math.max(a.y, b.y), Math.max(a.z, b.z));
     }
 
+    /**
+     * Where a room's overlay is for this building: the overlay's file name in the building's own prefab folder. A
+     * Community Center in another town style keeps its repaired rooms beside its shell, on the core frame; the core
+     * building's folder is the layout's own, so it is unchanged. Callers fall back to the core overlay when the style
+     * has none.
+     */
+    @Nonnull
+    static String overlayFor(@Nullable String buildingPrefab, @Nonnull String coreOverlay) {
+        if (buildingPrefab == null) return coreOverlay;
+        int cut = buildingPrefab.replace('\\', '/').lastIndexOf('/');
+        if (cut < 0) return coreOverlay;
+        String name = coreOverlay.substring(coreOverlay.replace('\\', '/').lastIndexOf('/') + 1);
+        return buildingPrefab.substring(0, cut + 1) + name;
+    }
+
     /** The block a station shows: a coffer for a bundle of gold only, a crate otherwise. */
     @Nonnull
     public static String stationBlock(@Nullable ProjectDefinition bundle) {
@@ -109,7 +124,11 @@ public final class RoomRepairService {
         boolean started = false;
         try {
             ConstructionDefinition def = plugin.getConstructionCatalog().get(plot.getConstructionId());
-            IPrefabBuffer buffer = PrefabResolveUtil.resolvePrefabBuffer(spot.repaired);
+            String overlay = def != null ? overlayFor(def.getPrefabPath(), spot.repaired) : spot.repaired;
+            IPrefabBuffer buffer = PrefabResolveUtil.resolvePrefabBuffer(overlay);
+            if (buffer == null && !overlay.equals(spot.repaired)) {
+                buffer = PrefabResolveUtil.resolvePrefabBuffer(spot.repaired);
+            }
             if (def == null || buffer == null) {
                 LOG.atWarning().log("Community Center room %s cannot be restored: missing %s", room.id, def == null ? "construction" : spot.repaired);
                 return;

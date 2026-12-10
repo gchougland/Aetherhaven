@@ -1,0 +1,11 @@
+{
+  "id": "santa",
+  "npcRoleId": "Aetherhaven_Gingerbread_Santa",
+  "seasons": [
+    "WINTER"
+  ],
+  "chancePercent": 35,
+  "startHour": 9,
+  "endHour": 19,
+  "arrivalLangKey": "aetherhaven_gingerbread.santa.arrived"
+}

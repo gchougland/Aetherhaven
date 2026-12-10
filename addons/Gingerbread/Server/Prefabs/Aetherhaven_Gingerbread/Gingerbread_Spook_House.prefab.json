@@ -1174,25 +1174,25 @@
       "x": -9,
       "y": 1,
       "z": -5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -8,
       "y": 1,
       "z": -5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -7,
       "y": 1,
       "z": -5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -6,
       "y": 1,
       "z": -5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -5,
@@ -1230,25 +1230,25 @@
       "x": 0,
       "y": 1,
       "z": -5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 1,
       "y": 1,
       "z": -5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 2,
       "y": 1,
       "z": -5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 3,
       "y": 1,
       "z": -5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 4,
@@ -1261,7 +1261,7 @@
       "x": -10,
       "y": 1,
       "z": -4,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -9,
@@ -1346,13 +1346,13 @@
       "x": 4,
       "y": 1,
       "z": -4,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -10,
       "y": 1,
       "z": -3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -9,
@@ -1442,25 +1442,25 @@
       "x": 4,
       "y": 1,
       "z": -3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 5,
       "y": 1,
       "z": -3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 6,
       "y": 1,
       "z": -3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 7,
       "y": 1,
       "z": -3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 8,
@@ -1473,7 +1473,7 @@
       "x": -10,
       "y": 1,
       "z": -2,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -9,
@@ -1594,13 +1594,13 @@
       "x": 8,
       "y": 1,
       "z": -2,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -10,
       "y": 1,
       "z": -1,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -9,
@@ -1711,13 +1711,13 @@
       "x": 8,
       "y": 1,
       "z": -1,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -10,
       "y": 1,
       "z": 0,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -9,
@@ -1832,13 +1832,13 @@
       "x": 8,
       "y": 1,
       "z": 0,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -10,
       "y": 1,
       "z": 1,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -9,
@@ -1949,13 +1949,13 @@
       "x": 8,
       "y": 1,
       "z": 1,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -10,
       "y": 1,
       "z": 2,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -9,
@@ -2063,13 +2063,13 @@
       "x": 8,
       "y": 1,
       "z": 2,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -10,
       "y": 1,
       "z": 3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -9,
@@ -2087,7 +2087,7 @@
       "x": -7,
       "y": 1,
       "z": 3,
-      "name": "Aetherhaven_Chocolate_Stairs",
+      "name": "Aetherhaven_Chocolate_Tiles_Stairs",
       "rotation": 3
     },
     {
@@ -2164,25 +2164,25 @@
       "x": 4,
       "y": 1,
       "z": 3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 5,
       "y": 1,
       "z": 3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 6,
       "y": 1,
       "z": 3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 7,
       "y": 1,
       "z": 3,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 8,
@@ -2195,7 +2195,7 @@
       "x": -10,
       "y": 1,
       "z": 4,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -9,
@@ -2279,7 +2279,7 @@
       "x": 4,
       "y": 1,
       "z": 4,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -10,
@@ -2292,79 +2292,79 @@
       "x": -9,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -8,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -7,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -6,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -5,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -4,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -3,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -2,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": -1,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 0,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 1,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 2,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 3,
       "y": 1,
       "z": 5,
-      "name": "Aetherhaven_Chocolate_Half"
+      "name": "Aetherhaven_Chocolate_Tiles_Half"
     },
     {
       "x": 4,
@@ -3081,7 +3081,7 @@
       "x": -6,
       "y": 2,
       "z": 3,
-      "name": "Aetherhaven_Chocolate_Stairs",
+      "name": "Aetherhaven_Chocolate_Tiles_Stairs",
       "rotation": 3
     },
     {
@@ -3910,7 +3910,7 @@
       "x": -5,
       "y": 3,
       "z": 3,
-      "name": "Aetherhaven_Chocolate_Stairs",
+      "name": "Aetherhaven_Chocolate_Tiles_Stairs",
       "rotation": 3
     },
     {
@@ -4739,7 +4739,7 @@
       "x": -4,
       "y": 4,
       "z": 3,
-      "name": "Aetherhaven_Chocolate_Stairs",
+      "name": "Aetherhaven_Chocolate_Tiles_Stairs",
       "rotation": 3
     },
     {
@@ -8593,7 +8593,7 @@
       "x": -10,
       "y": 9,
       "z": -3,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -9,
@@ -8677,13 +8677,13 @@
       "x": 4,
       "y": 9,
       "z": -3,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -10,
       "y": 9,
       "z": -2,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -9,
@@ -8791,7 +8791,7 @@
       "x": -10,
       "y": 9,
       "z": -1,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -9,
@@ -8899,7 +8899,7 @@
       "x": -10,
       "y": 9,
       "z": 0,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -9,
@@ -9007,7 +9007,7 @@
       "x": -10,
       "y": 9,
       "z": 1,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -9,
@@ -9115,7 +9115,7 @@
       "x": -10,
       "y": 9,
       "z": 2,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -9,
@@ -9223,7 +9223,7 @@
       "x": -10,
       "y": 9,
       "z": 3,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -9,
@@ -9307,7 +9307,7 @@
       "x": 4,
       "y": 9,
       "z": 3,
-      "name": "Aetherhaven_Frosting_Half"
+      "name": "Aetherhaven_Frosting_Block_Half"
     },
     {
       "x": -10,

@@ -1,0 +1,105 @@
+{
+  "DisplayNameKey": "aetherhaven_gingerbread.santa.shop.title",
+  "RefreshInterval": {
+    "Days": 1
+  },
+  "RestockHour": 6,
+  "TradeSlots": [
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Bricks_Gingerbread",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 48
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Bricks_Chocolate",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 48
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Cobble_Frosting",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 48
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Planks_Wafer",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 52
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Roofs_Gingerbread",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 50
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Roofs_Frosted",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 50
+          }
+        ],
+        "Stock": 3
+      }
+    }
+  ]
+}

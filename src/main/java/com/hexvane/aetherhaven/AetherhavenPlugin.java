@@ -643,6 +643,7 @@ public final class AetherhavenPlugin extends JavaPlugin {
         GuideTopicRepository.clearCache();
         com.hexvane.aetherhaven.plugin.CuriosityFeatures.reloadCatalogs(cl);
         com.hexvane.aetherhaven.town.TownBuildingStyleShowcase.reload();
+        com.hexvane.aetherhaven.visitor.VisitingMerchantCatalog.reload();
         loaded.accept("Production and guides loaded");
         LOGGER.atInfo().log(
             "Aetherhaven asset catalogs reloaded (constructions=%s, dialogue=%s, quests=%s, villagerDefs=%s, villagerSchedules=loaded)",

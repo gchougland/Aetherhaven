@@ -20,6 +20,9 @@ import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.town.VillagerTownResetService;
 import com.hexvane.aetherhaven.villager.TownVillagerBinding;
 import com.hexvane.aetherhaven.villager.audit.VillagerAuditContext;
+import com.hexvane.aetherhaven.visitor.VisitingMerchantCatalog;
+import com.hexvane.aetherhaven.visitor.VisitingMerchantDefinition;
+import com.hexvane.aetherhaven.visitor.VisitingMerchantService;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.server.core.Message;
@@ -55,6 +58,7 @@ public final class AetherhavenFestivalCommand extends AbstractCommandCollection 
         this.addSubCommand(new ResetClownCommand());
         this.addSubCommand(new WheelForceCommand());
         this.addSubCommand(new WintertideAssignCommand());
+        this.addSubCommand(new VisitorCommand());
     }
 
     private static final class ListCommand extends AbstractPlayerCommand {
@@ -432,8 +436,55 @@ public final class AetherhavenFestivalCommand extends AbstractCommandCollection 
         return count;
     }
 
+    /** Brings a visiting merchant to your town now, or sends today's away with {@code leave}. */
+    private static final class VisitorCommand extends AbstractPlayerCommand {
+        @Nonnull
+        private final RequiredArg<String> idArg =
+            this.withRequiredArg("id", "aetherhaven_commands_help.commands.aetherhaven.festival.visitor.id.desc", ArgTypes.STRING);
+
+        VisitorCommand() {
+            super("visitor", "aetherhaven_commands_help.commands.aetherhaven.festival.visitor.desc");
+        }
+
+        @Override
+        protected void execute(
+            @Nonnull CommandContext context,
+            @Nonnull Store<EntityStore> store,
+            @Nonnull Ref<EntityStore> ref,
+            @Nonnull PlayerRef playerRef,
+            @Nonnull World world
+        ) {
+            AetherhavenPlugin plugin = AetherhavenPlugin.get();
+            if (plugin == null) {
+                return;
+            }
+            String id = context.get(idArg).trim();
+            VisitingMerchantDefinition def = VisitingMerchantCatalog.get(id.toLowerCase(java.util.Locale.ROOT));
+            if (def == null && !id.equalsIgnoreCase("leave")) {
+                playerRef.sendMessage(Message.translation(LANG + "visitor.unknown").param("id", id));
+                return;
+            }
+            Store<EntityStore> es = world.getEntityStore().getStore();
+            world.execute(() -> {
+                TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+                TownRecord town = resolveTown(world, es, ref, tm, playerRef);
+                if (town == null) {
+                    return;
+                }
+                VisitingMerchantService.sendAwayNow(world, tm, town);
+                if (def == null) {
+                    playerRef.sendMessage(Message.translation(LANG + "visitor.left"));
+                    return;
+                }
+                boolean came = VisitingMerchantService.arrive(world, es, tm, town, def, gameTime(es));
+                playerRef.sendMessage(Message.translation(LANG + (came ? "visitor.arrived" : "visitor.noRoom")).param("id", def.id()));
+            });
+        }
+    }
+
     @Nullable
     private static TownRecord resolveTown(
+
         @Nonnull World world,
         @Nonnull Store<EntityStore> store,
         @Nonnull Ref<EntityStore> ref,

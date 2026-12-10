@@ -1,6 +1,6 @@
 {
   "TranslationProperties": {
-    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Gingerbread_Half.name"
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Wafer_Planks_Half.name"
   },
   "Parent": "Wood_Softwood_Planks_Half",
   "Set": "Aetherhaven_Gingerbread",
@@ -8,7 +8,7 @@
     "TimeSeconds": 1,
     "Input": [
       {
-        "ItemId": "Ingredient_Dough",
+        "ItemId": "Ingredient_Flour",
         "Quantity": 1
       }
     ],
@@ -26,14 +26,14 @@
   "BlockType": {
     "CustomModelTexture": [
       {
-        "Texture": "BlockTextures/Aetherhaven_Gingerbread/Gingerbread_Bricks.png",
+        "Texture": "BlockTextures/Aetherhaven_Gingerbread/Wafer_Planks.png",
         "Weight": 1
       }
     ],
     "Gathering": {
       "Breaking": {
         "GatherType": "Woods",
-        "ItemId": "Aetherhaven_Gingerbread_Half"
+        "ItemId": "Aetherhaven_Wafer_Planks_Half"
       }
     },
     "ParticleColor": "#a8622f",
@@ -48,7 +48,7 @@
           "HitboxType": "Full",
           "Textures": [
             {
-              "All": "BlockTextures/Aetherhaven_Gingerbread/Gingerbread_Bricks.png",
+              "All": "BlockTextures/Aetherhaven_Gingerbread/Wafer_Planks.png",
               "Weight": 1
             }
           ],
@@ -59,7 +59,7 @@
                 "Container": {
                   "Type": "Single",
                   "Item": {
-                    "ItemId": "Aetherhaven_Gingerbread_Half",
+                    "ItemId": "Aetherhaven_Wafer_Planks_Half",
                     "QuantityMax": 2,
                     "QuantityMin": 2
                   }

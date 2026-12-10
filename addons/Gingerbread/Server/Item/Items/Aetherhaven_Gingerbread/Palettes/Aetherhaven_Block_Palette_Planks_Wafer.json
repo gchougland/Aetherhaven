@@ -1,0 +1,11 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Block_Palette_Planks_Wafer.name",
+    "Description": "aetherhaven_gingerbread.items.Aetherhaven_Block_Palette_Planks_Wafer.description"
+  },
+  "Parent": "Aetherhaven_Block_Palette_Shop_Item",
+  "Categories": [],
+  "Quality": "Uncommon",
+  "MaxStack": 16,
+  "Set": "Aetherhaven_Gingerbread"
+}

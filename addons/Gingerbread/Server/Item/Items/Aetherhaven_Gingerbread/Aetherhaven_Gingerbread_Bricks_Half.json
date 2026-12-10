@@ -1,6 +1,6 @@
 {
   "TranslationProperties": {
-    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Frosting_Half.name"
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Gingerbread_Bricks_Half.name"
   },
   "Parent": "Wood_Softwood_Planks_Half",
   "Set": "Aetherhaven_Gingerbread",
@@ -8,7 +8,7 @@
     "TimeSeconds": 1,
     "Input": [
       {
-        "ItemId": "Ingredient_Flour",
+        "ItemId": "Ingredient_Dough",
         "Quantity": 1
       }
     ],
@@ -26,20 +26,20 @@
   "BlockType": {
     "CustomModelTexture": [
       {
-        "Texture": "BlockTextures/Aetherhaven_Gingerbread/Frosting_Block.png",
+        "Texture": "BlockTextures/Aetherhaven_Gingerbread/Gingerbread_Bricks.png",
         "Weight": 1
       }
     ],
     "Gathering": {
       "Breaking": {
-        "GatherType": "Soils",
-        "ItemId": "Aetherhaven_Frosting_Half"
+        "GatherType": "Woods",
+        "ItemId": "Aetherhaven_Gingerbread_Bricks_Half"
       }
     },
-    "ParticleColor": "#ece6df",
-    "BlockSoundSetId": "Soft",
-    "PhysicalMaterialId": "Wool",
-    "TextureComputedColor": "#ece6df",
+    "ParticleColor": "#a8622f",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "TextureComputedColor": "#a8622f",
     "State": {
       "Definitions": {
         "Block": {
@@ -48,18 +48,18 @@
           "HitboxType": "Full",
           "Textures": [
             {
-              "All": "BlockTextures/Aetherhaven_Gingerbread/Frosting_Block.png",
+              "All": "BlockTextures/Aetherhaven_Gingerbread/Gingerbread_Bricks.png",
               "Weight": 1
             }
           ],
           "Gathering": {
             "Breaking": {
-              "GatherType": "Soils",
+              "GatherType": "Woods",
               "DropList": {
                 "Container": {
                   "Type": "Single",
                   "Item": {
-                    "ItemId": "Aetherhaven_Frosting_Half",
+                    "ItemId": "Aetherhaven_Gingerbread_Bricks_Half",
                     "QuantityMax": 2,
                     "QuantityMin": 2
                   }
