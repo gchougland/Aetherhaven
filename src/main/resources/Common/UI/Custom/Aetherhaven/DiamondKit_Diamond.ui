@@ -1,0 +1,75 @@
+// Diamond UI kit for the 5.0.0 screens: the same styles our Diamond UI menus use (copied from CalendarPage_Walk / ClinicPage_Walk).
+$C = "../Common.ui";
+$Sounds = "../Sounds.ui";
+
+@TmTitle = (FontName: "Secondary", FontSize: 13, LetterSpacing: 3, TextColor: #b89b55, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TmEyebrow = (FontName: "Secondary", FontSize: 10, LetterSpacing: 2.5, TextColor: #beb08c, RenderBold: true, RenderUppercase: true, VerticalAlignment: Center);
+@TmEyebrowDim = (...@TmEyebrow, TextColor: #96896c);
+@TmEyebrowC = (...@TmEyebrow, HorizontalAlignment: Center);
+@TmEyebrowR = (...@TmEyebrow, HorizontalAlignment: End);
+@TmEyebrowGold = (...@TmEyebrow, TextColor: #b89b55, LetterSpacing: 3);
+@TmEyebrowGoldC = (...@TmEyebrowGold, HorizontalAlignment: Center);
+@TmBody = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #e6dcc0, VerticalAlignment: Center);
+@TmBodyWrap = (...@TmBody, Wrap: true, VerticalAlignment: Start);
+@TmBodyC = (...@TmBody, HorizontalAlignment: Center, Wrap: true);
+@TmDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, VerticalAlignment: Center);
+@TmDimC = (...@TmDim, HorizontalAlignment: Center, Wrap: true);
+@TmDimWrap = (...@TmDim, Wrap: true, VerticalAlignment: Start);
+@TmHint = (...@TmDim, TextColor: #beb08c, Wrap: true);
+@TmRowName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TmCardName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TmName22 = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 22, LetterSpacing: 1, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TmName22C = (...@TmName22, HorizontalAlignment: Center);
+@TmGold = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 20, RenderBold: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TmAmount = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, RenderBold: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TmCardStatus = (...@TmEyebrow, FontSize: 9, TextColor: #d6b46a);
+@TmRed = (...@TmDim, TextColor: #e8a0a0, Wrap: true);
+@TmEmpty = (...@TmEyebrow, TextColor: #6d6658, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true);
+
+@WBtnLbl = (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@WBtnLblHot = (...@WBtnLbl, TextColor: #fff4dc);
+@WBtnLblOff = (...@WBtnLbl, TextColor: #5e5644);
+@BtnBg = PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0);
+@BtnBgHot = PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0);
+@BtnBgPress = PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0);
+@BtnBgOff = PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0);
+@WGhost = TextButtonStyle(
+  Default: (Background: @BtnBg, LabelStyle: @WBtnLbl),
+  Hovered: (Background: @BtnBgHot, LabelStyle: @WBtnLblHot),
+  Pressed: (Background: @BtnBgPress, LabelStyle: @WBtnLblHot),
+  Disabled: (Background: @BtnBgOff, LabelStyle: @WBtnLblOff),
+  Sounds: $Sounds.@ButtonsLight);
+@WLinkLbl = (FontName: "Secondary", FontSize: 13, RenderBold: true, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@WLinkLblOn = (...@WLinkLbl, TextColor: #f3e5c5);
+@WLinkLblOff = (...@WLinkLbl, TextColor: #6d6658);
+@WLink = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: @WLinkLbl),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: @WLinkLblOn),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: @WLinkLblOn),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: @WLinkLblOff),
+  Sounds: $Sounds.@ButtonsLight);
+// a plain Button that is a whole list row: no box, one step brighter on hover
+@RowStyle = (Default: (Background: #000000(0)), Hovered: (Background: #ffffff(0.035)), Pressed: (Background: #ffffff(0.06)), Disabled: (Background: #000000(0)));
+// a card you pick between (objects): near-black tile with a thin edge, gold edge on hover
+@CardStyle = (Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Black.png", Border: 8)), Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8)), Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8)), Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Black.png", Border: 8, Color: #ffffff(0.5))));
+
+@Panel = PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+@Slot = PatchStyle(TexturePath: "AetherWalk/TM_Black.png", Border: 8);
+@SlotHot = PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8);
+@Frame = PatchStyle(TexturePath: "AetherWalk/ShopDiamond.png", Border: 0, Color: #d6b46a);
+@FrameDim = PatchStyle(TexturePath: "AetherWalk/ShopDiamond.png", Border: 0, Color: #9a8d6c);
+@Glow = PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.35));
+@Field = PatchStyle(TexturePath: "AetherWalk/TM_Black.png", Border: 8);
+@None = PatchStyle(Color: #000000(0));
+
+@Dash = Group { Anchor: (Height: 3); HitTestVisible: false; Background: (TexturePath: "AetherWalk/TM_Dash800.png"); };
+@Hair = Group { Anchor: (Height: 1); HitTestVisible: false; Background: #f3e5c5(0.06); };
+@RuleDia = Group { Anchor: (Height: 14); LayoutMode: Left; HitTestVisible: false;
+  Group { Anchor: (Height: 14); FlexWeight: 1; Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+  Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+  Group { Anchor: (Height: 14); FlexWeight: 1; Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+};
+@Bar = ProgressBar { Anchor: (Height: 5); Value: 0.0;
+  Background: PatchStyle(Color: #26221b);
+  Bar: PatchStyle(Color: #d6b46a);
+  };

@@ -1,46 +1,73 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: the mailbox in our look. Letters list left (no boxes), the open letter right, one Btn_A primary.
+@TabStyle = (Default: (Background: #000000(0)), Hovered: (Background: #ffffff(0.035)), Pressed: (Background: #ffffff(0.06)), Disabled: (Background: #000000(0)));
+@TabLbl = (...$K.@TmEyebrow, FontSize: 11, TextColor: #f3e5c5, LetterSpacing: 2.5);
 $C.@PageOverlay { LayoutMode: Middle;
- Group #MailWindow { Anchor: (Width: 1080, Height: 740); LayoutMode: Top; Background: #080808; OutlineSize: 1; OutlineColor: #75694f; Padding: (Full: 19);
-  Group { LayoutMode: Left; Anchor: (Height: 55, Bottom: 8);
-   ItemIcon { Anchor: (Width: 48, Height: 48, Right: 12); ItemId: "Deco_Scroll"; }
-   Label #MailTitle { FlexWeight: 1; Style: (...$B.@NoteTitle, FontSize: 29, VerticalAlignment: Center); }
-   Label #TownName { Anchor: (Width: 300); Style: (...$B.@InkSoftLabel, HorizontalAlignment: End, VerticalAlignment: Center); }
+ Group #MailWindow { Anchor: (Width: 1080, Height: 740); LayoutMode: Full; Background: $K.@Panel;
+  // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+  Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
   }
-  Group { Anchor: (Height: 1, Bottom: 5); Background: #363636; }
-    Group #Tabs { LayoutMode: Left; Anchor: (Height: 40, Bottom: 10); Visible: false;
-     Button #TabLetters { Anchor: (Width: 120, Right: 8); Style: $B.@QuietStyle;
-      Group #TabLettersOn { Anchor: (Full: 0); Background: $B.@Chosen; HitTestVisible: false; }
+  Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+    Group { Anchor: (Width: 214, Height: 34); LayoutMode: Full;
+      Group { Anchor: (Left: 14, Top: 0, Width: 186, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+      Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 188, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 59, Top: 8, Width: 18, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004d.png"); }
+      Group { Anchor: (Left: 78, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0061.png"); }
+      Group { Anchor: (Left: 92, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+      Group { Anchor: (Left: 101, Top: 8, Width: 11, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006c.png"); }
+      Group { Anchor: (Left: 113, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0062.png"); }
+      Group { Anchor: (Left: 126, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+      Group { Anchor: (Left: 142, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0078.png"); }
+    }
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+  }
+  Group { Anchor: (Left: 34, Right: 34, Top: 62, Bottom: 26); LayoutMode: Top;
+  Group { LayoutMode: Left; Anchor: (Height: 22, Bottom: 8);
+   ItemIcon { Anchor: (Width: 0, Height: 0); ItemId: "Deco_Scroll"; Visible: false; }
+   Label #MailTitle { Anchor: (Width: 0); Visible: false; Style: $K.@TmTitle; }
+   Label #TownName { FlexWeight: 1; Style: (...$K.@TmEyebrowGoldC, FontSize: 11); }
+  }
+    Group #Tabs { LayoutMode: Center; Anchor: (Height: 34, Bottom: 8); Visible: false;
+     Button #TabLetters { Anchor: (Width: 150, Right: 14); Style: @TabStyle;
+      Group #TabLettersOn { Anchor: (Full: 0); Background: $K.@Glow; HitTestVisible: false; }
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
-       ItemIcon #TabLettersIcon { Anchor: (Width: 24, Height: 24, Right: 6); ItemId: "Deco_Scroll"; HitTestVisible: false; }
-       Label #TabLettersText { Text: ""; HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); }
+       ItemIcon #TabLettersIcon { Anchor: (Width: 18, Height: 18, Right: 8); ItemId: "Deco_Scroll"; HitTestVisible: false; }
+       Label #TabLettersText { Text: ""; HitTestVisible: false; Style: @TabLbl; }
       }
-      Group #TabLettersBar { Anchor: (Left: 10, Right: 10, Bottom: 3, Height: 3); Background: #d6b46a; HitTestVisible: false; }
+      Group #TabLettersBar { Anchor: (Left: 24, Right: 24, Bottom: 0, Height: 2); Background: #d6b46a; HitTestVisible: false; }
      }
-     Button #TabWrite { Anchor: (Width: 120); Style: $B.@QuietStyle;
-      Group #TabWriteOn { Anchor: (Full: 0); Background: $B.@Chosen; HitTestVisible: false; Visible: false; }
+     Button #TabWrite { Anchor: (Width: 150); Style: @TabStyle;
+      Group #TabWriteOn { Anchor: (Full: 0); Background: $K.@Glow; HitTestVisible: false; Visible: false; }
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
-       ItemIcon #TabWriteIcon { Anchor: (Width: 24, Height: 24, Right: 6); ItemId: "Deco_Inkwell"; HitTestVisible: false; }
-       Label #TabWriteText { Text: ""; HitTestVisible: false; Style: (...$B.@QuietLabel, HorizontalAlignment: Start); }
+       ItemIcon #TabWriteIcon { Anchor: (Width: 18, Height: 18, Right: 8); ItemId: "Deco_Inkwell"; HitTestVisible: false; }
+       Label #TabWriteText { Text: ""; HitTestVisible: false; Style: @TabLbl; }
       }
-      Group #TabWriteBar { Anchor: (Left: 10, Right: 10, Bottom: 3, Height: 3); Background: #d6b46a; HitTestVisible: false; Visible: false; }
+      Group #TabWriteBar { Anchor: (Left: 24, Right: 24, Bottom: 0, Height: 2); Background: #d6b46a; HitTestVisible: false; Visible: false; }
      }
     }
   Group { LayoutMode: Left; FlexWeight: 1;
-   Group { Anchor: (Width: 350, Right: 14); Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636; LayoutMode: Top; Padding: (Full: 12);
-    Group #LettersHead { LayoutMode: Left; Anchor: (Height: 40, Bottom: 10); Background: $B.@Plank; Padding: (Left: 16, Right: 16);
-     ItemIcon #MailIcon { Anchor: (Width: 26, Height: 26, Right: 8, Top: 7); ItemId: "Deco_Scroll"; }
-     Label #Summary { FlexWeight: 1; Style: $B.@PlankLabel; }
+   Group { Anchor: (Width: 340); LayoutMode: Top;
+    Group #LettersHead { LayoutMode: Left; Anchor: (Height: 24);
+     Group { Anchor: (Width: 20, Height: 20, Right: 8, Top: 2); Background: $K.@FrameDim;
+      ItemIcon #MailIcon { Anchor: (Left: 4, Top: 4, Width: 12, Height: 12); ItemId: "Deco_Scroll"; }
+     }
+     Label #Summary { FlexWeight: 1; Style: $K.@TmEyebrow; }
     }
-    // With no letters: one note pinned to the empty board.
-    Group #EmptyNote { Anchor: (Height: 132, Top: 30, Left: 24, Right: 24); Visible: false;
-     Group { Anchor: (Top: 6); Background: $B.@Paper; LayoutMode: Top; Padding: (Left: 16, Right: 16, Top: 18, Bottom: 14);
+    $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 6); }
+    // With no letters: the dashed empty frame with dim spaced caps.
+    Group #EmptyNote { Anchor: (Height: 132, Top: 30, Left: 10, Right: 10); Visible: false;
+     Group { Anchor: (Top: 6); LayoutMode: Top; Padding: (Left: 16, Right: 16, Top: 16, Bottom: 14); Background: PatchStyle(TexturePath: "AetherWalk/TM_Black.png", Border: 8, Color: #ffffff(0.6));
       Group { LayoutMode: Center; Anchor: (Height: 50, Bottom: 6);
-       Group { Anchor: (Width: 50, Height: 50); Background: $B.@Slot;
-        ItemIcon #EmptyIcon { Anchor: (Left: 6, Top: 6, Width: 38, Height: 38); ItemId: "Deco_Scroll"; }
+       Group { Anchor: (Width: 50, Height: 50); Background: $K.@FrameDim;
+        ItemIcon #EmptyIcon { Anchor: (Left: 13, Top: 13, Width: 24, Height: 24); ItemId: "Deco_Scroll"; }
        }
       }
-      Label #Empty { Anchor: (Height: 40); Style: (...$B.@InkLabel, FontSize: 14, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center); }
+      Label #Empty { Anchor: (Height: 40); Style: $K.@TmEmpty; }
      }
 
     }
@@ -49,76 +76,84 @@ $C.@PageOverlay { LayoutMode: Middle;
     }
     // Write tab: the bag, to choose what goes in the letter.
     Group #BagPanel { FlexWeight: 1; LayoutMode: Top; Visible: false;
-     Group { LayoutMode: Left; Anchor: (Height: 40, Bottom: 10); Background: $B.@Plank; Padding: (Left: 16, Right: 16);
-      ItemIcon #BagIcon { Anchor: (Width: 26, Height: 26, Right: 8, Top: 7); ItemId: "Deco_Inkwell"; }
-      Label #BagTitle { FlexWeight: 1; Style: $B.@PlankLabel; }
+     Group { LayoutMode: Left; Anchor: (Height: 24);
+      Group { Anchor: (Width: 20, Height: 20, Right: 8, Top: 2); Background: $K.@FrameDim;
+       ItemIcon #BagIcon { Anchor: (Left: 4, Top: 4, Width: 12, Height: 12); ItemId: "Deco_Inkwell"; }
+      }
+      Label #BagTitle { FlexWeight: 1; Style: $K.@TmEyebrow; }
      }
-     Label #BagHint { Anchor: (Height: 34, Bottom: 4); Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #e5e2dc); }
+     $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 8); }
+     Label #BagHint { Anchor: (Height: 34, Bottom: 4); Style: (...$K.@TmHint, FontSize: 12); }
      Group #BagScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
       Group #Bag { LayoutMode: Top; }
      }
      // Players this one takes no letters from, each with a way back.
-     Group #BlockedPanel { LayoutMode: Top; Anchor: (Top: 10);
-      Group { LayoutMode: Left; Anchor: (Height: 34, Bottom: 6); Background: $B.@Plank; Padding: (Left: 12, Right: 12);
-
-       Label #BlockedTitle { FlexWeight: 1; Style: (...$B.@PlankLabel, FontSize: 15); }
+     Group #BlockedPanel { LayoutMode: Top; Anchor: (Top: 12);
+      Group { LayoutMode: Left; Anchor: (Height: 20);
+       Label #BlockedTitle { FlexWeight: 1; Style: $K.@TmEyebrow; }
       }
-      Label #BlockedEmpty { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #e5e2dc); }
+      $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 6); }
+      Label #BlockedEmpty { Anchor: (Height: 20); Style: $K.@TmDim; }
       Group #BlockedScroll { Anchor: (Height: 150); LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle; Visible: false;
        Group #BlockedList { LayoutMode: Top; }
       }
      }
     }
     // A shared mailbox (no owner yet): someone's post, and the button to make it yours.
-    Label #SharedNote { Anchor: (Height: 18, Top: 4); Visible: false; Style: (...$C.@DefaultLabelStyle, FontSize: 12, HorizontalAlignment: Center, TextColor: #e5e2dc); }
-    Button #ClaimBox { Anchor: (Height: 34, Top: 6); Visible: false; Style: $B.@QuietStyle;
-     Label #ClaimText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
+    Label #SharedNote { Anchor: (Height: 18, Top: 4); Visible: false; Style: $K.@TmDimC; }
+    Button #ClaimBox { Anchor: (Height: 34, Top: 6, Left: 40, Right: 40); Visible: false; Style: $B.@ButtonStyle;
+     Label #ClaimText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: $K.@WBtnLbl; }
     }
    }
-   // The chosen letter, open on a sheet of paper.
-   Group #Paper { FlexWeight: 1; LayoutMode: Top; Background: $B.@Letter; OutlineSize: 1; OutlineColor: #363636; Padding: (Left: 30, Right: 30, Top: 26, Bottom: 24);
-    Group { LayoutMode: Left; Anchor: (Height: 84, Bottom: 6);
-     Group #LetterFaceSlot { Anchor: (Width: 72, Height: 72, Right: 16); Background: $B.@Slot;
-      AssetImage #LetterFace { Anchor: (Left: 5, Top: 5, Width: 62, Height: 62); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
-      ItemIcon #LetterEnvelope { Anchor: (Left: 10, Top: 10, Width: 52, Height: 52); Visible: false; }
+   // a faint line between the list and the open letter
+   Group { Anchor: (Width: 1, Left: 22, Right: 30, Top: 8, Bottom: 8); Background: #f3e5c5(0.07); }
+   // The chosen letter.
+   Group #Paper { FlexWeight: 1; LayoutMode: Top;
+    Group { LayoutMode: Left; Anchor: (Height: 84, Bottom: 2);
+     Group #LetterFaceSlot { Anchor: (Width: 76, Height: 76, Right: 18); Background: $K.@Frame;
+      AssetImage #LetterFace { Anchor: (Left: 18, Top: 18, Width: 40, Height: 40); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+      ItemIcon #LetterEnvelope { Anchor: (Left: 20, Top: 20, Width: 36, Height: 36); Visible: false; }
      }
-     Group { FlexWeight: 1; LayoutMode: Top;
-      Label #Subject { Anchor: (Height: 48); Style: (...$B.@NoteTitle, FontSize: 25, Wrap: true, WrapMaxLines: 2, VerticalAlignment: Center); }
-      Label #From { Anchor: (Height: 18); Style: (...$B.@InkBold, FontSize: 13); }
-      Label #Day { Anchor: (Height: 18); Style: $B.@InkSoftLabel; }
+     Group { FlexWeight: 1; LayoutMode: Top; Padding: (Top: 6);
+      Label #From { Anchor: (Height: 16, Bottom: 2); Style: (...$K.@TmEyebrow, TextColor: #b89b55); }
+      Label #Subject { Anchor: (Height: 44); Style: (...$K.@TmRowName, FontSize: 21, Wrap: true, WrapMaxLines: 2); }
+      Label #Day { Anchor: (Height: 16); Style: $K.@TmDim; }
      }
      Group #SealMark { Anchor: (Width: 34, Height: 34, Top: 4, Left: 8);  }
     }
-    Group { Anchor: (Height: 2, Top: 4, Bottom: 14); Background: #d6b46a(0.5); }
-    // With no letters: a sealed envelope waiting on the paper.
-    Group #EmptyArt { LayoutMode: Center; Anchor: (Height: 200, Top: 40, Bottom: 16); Visible: false;
-     Group { Anchor: (Width: 168, Height: 168); Background: $B.@Slot;
-      ItemIcon #EmptyArtIcon { Anchor: (Left: 14, Top: 14, Width: 140, Height: 140); ItemId: "Deco_Scroll"; }
+    $K.@RuleDia { Anchor: (Height: 14, Top: 6, Bottom: 14); }
+    // With no letters: a sealed envelope waiting in a big diamond.
+    Group #EmptyArt { LayoutMode: Center; Anchor: (Height: 200, Top: 30, Bottom: 16); Visible: false;
+     Group { Anchor: (Width: 168, Height: 168); Background: $K.@FrameDim;
+      ItemIcon #EmptyArtIcon { Anchor: (Left: 44, Top: 44, Width: 80, Height: 80); ItemId: "Deco_Scroll"; }
 
      }
     }
-    Label #Body { FlexWeight: 1; Style: (...$B.@InkLabel, FontSize: 15); }
-    Label #EnclosedTitle { Anchor: (Height: 20, Bottom: 4); Style: $B.@NoteHead; }
-    Group #Tiles { LayoutMode: Left; Anchor: (Height: 62, Bottom: 12); }
-    Label #Notice { Anchor: (Height: 20, Bottom: 4); Visible: false; Style: (...$B.@InkBold, FontSize: 13, TextColor: #d6b46a); }
-    Group #Actions { LayoutMode: Left; Anchor: (Height: 42);
-     Button #Block { Anchor: (Width: 150, Right: 12); Visible: false; Style: $B.@QuietStyle;
-      Label #BlockText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
+    Label #Body { FlexWeight: 1; Style: (...$K.@TmBodyWrap, FontSize: 15); }
+    Label #EnclosedTitle { Anchor: (Height: 18); Style: $K.@TmEyebrow; }
+    $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 10); }
+    Group #Tiles { LayoutMode: Left; Anchor: (Height: 62, Bottom: 8); }
+    Label #Notice { Anchor: (Height: 20, Bottom: 4); Visible: false; Style: (...$K.@TmCardName, FontSize: 13, TextColor: #d6b46a); }
+    Group #Actions { LayoutMode: Left; Anchor: (Height: 40);
+     Button #Block { Anchor: (Width: 130, Right: 10); Visible: false; Style: @TabStyle;
+      Label #BlockText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: (...$K.@WLinkLbl, TextColor: #c98a84); }
      }
-     Button #TakeAll { FlexWeight: 1; Anchor: (Right: 12); Style: $B.@ButtonStyle;
+     Group { FlexWeight: 1; }
+     Button #Delete { Anchor: (Width: 150, Right: 12); Style: @TabStyle; TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+      Label #DeleteText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: $K.@WLinkLbl; }
+      Label #DeleteTextOff { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Visible: false; Style: $K.@WLinkLblOff; }
+     }
+     Button #TakeAll { Anchor: (Width: 260); Style: $B.@ButtonStyle;
       Group { LayoutMode: Center; Anchor: (Full: 0); HitTestVisible: false;
-       ItemIcon #TakeAllIcon { Anchor: (Width: 26, Height: 26, Right: 8); ItemId: "Aetherhaven_Gold_Coin"; HitTestVisible: false; }
-       Label #TakeAllText { Text: ""; HitTestVisible: false; Style: (...$B.@ButtonLabel, HorizontalAlignment: Start); }
+       ItemIcon #TakeAllIcon { Anchor: (Width: 20, Height: 20, Right: 8); ItemId: "Aetherhaven_Gold_Coin"; HitTestVisible: false; }
+       Label #TakeAllText { Text: ""; HitTestVisible: false; Style: (...$K.@WBtnLbl, HorizontalAlignment: Start); }
       }
-     }
-     Button #Delete { Anchor: (Width: 200); Style: $B.@QuietStyle; TextTooltipStyle: $C.@DefaultTextTooltipStyle;
-      Label #DeleteText { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Style: $B.@QuietLabel; }
-      Label #DeleteTextOff { Text: ""; Anchor: (Full: 0); HitTestVisible: false; Visible: false; Style: $B.@QuietLabelOff; }
      }
     }
    }
    // Write tab: the letter being written (MailboxWrite.ui is appended here).
    Group #WriteSlot { FlexWeight: 1; LayoutMode: Top; Visible: false; }
+  }
   }
  }
 }

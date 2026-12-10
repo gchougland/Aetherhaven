@@ -455,6 +455,8 @@ $B = "MailboxTheme_Diamond.ui";
 );
 
 @JTabWord = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #8a7f64, HorizontalAlignment: Center, VerticalAlignment: Center);
+@AFGoldWord = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #8a7f64, HorizontalAlignment: Center, VerticalAlignment: Center);
+@AFGoldBtn = (Default: (Background: #000000(0.0)), Hovered: (Background: #ffffff(0.035)), Pressed: (Background: #ffffff(0.06)));
 @JPageTitle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 22, LetterSpacing: 3, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
 
 @AfDdLbl = (FontName: "Secondary", FontSize: 14, TextColor: #f3e5c5, VerticalAlignment: Center);
@@ -539,11 +541,57 @@ $C.@PageOverlay {
           LayoutMode: Middle;
           Anchor: (Height: 100, Bottom: 6);
           Group {
-            Anchor: (Width: 840, Height: 100);
+            Anchor: (Width: 1080, Height: 100);   // debug13: 120 more on each side so the ribbon can fade out past the outer tabs
             LayoutMode: Full;
-            Group { Anchor: (Left: 34, Top: 33, Width: 720, Height: 3); HitTestVisible: false; Background: (TexturePath: "AetherWalk/TM_Dash800.png"); }
+            // debug11 (Brandon picked C): a see-through dark ribbon behind the tab row, thin gold lines above and below, short faded ends;
+            // a tight shadow under each diamond; the words get the Year line's shadow (copies at -1/+1, +1/+1, 0/0, 0/+2).
+            Group { Anchor: (Left: 0, Top: 0, Width: 1028, Height: 100); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabRibbon.png"); }   // centred on the tabs (154..874), solid under every tab, fades out past Town and Settings
+            Group { Anchor: (Left: 118, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }
+            Group { Anchor: (Left: 238, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }
+            Group { Anchor: (Left: 358, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }
+            Group { Anchor: (Left: 478, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }
+            Group { Anchor: (Left: 598, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }
+            Group { Anchor: (Left: 718, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }
+            Group { Anchor: (Left: 838, Top: -2, Width: 72, Height: 72); HitTestVisible: false; Background: (TexturePath: "AetherWalk/JTabDiaShadow.png"); }
+            Group { Anchor: (Top: 75, Left: 119, Width: 840, Height: 18); LayoutMode: Left; HitTestVisible: false;
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Town"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Guide"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Quests"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Work"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Bills"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Outposts"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Settings"; }
+            }
+            Group { Anchor: (Top: 75, Left: 121, Width: 840, Height: 18); LayoutMode: Left; HitTestVisible: false;
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Town"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Guide"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Quests"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Work"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Bills"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Outposts"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Settings"; }
+            }
+            Group { Anchor: (Top: 74, Left: 120, Width: 840, Height: 18); LayoutMode: Left; HitTestVisible: false;
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Town"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Guide"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Quests"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Work"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Bills"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Outposts"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Settings"; }
+            }
+            Group { Anchor: (Top: 76, Left: 120, Width: 840, Height: 18); LayoutMode: Left; HitTestVisible: false;
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Town"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Guide"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Quests"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Work"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Bills"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Outposts"; }
+              Label { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: (...@JTabWord, TextColor: #0e0b08(0.30)); Text: "Settings"; }
+            }
+            Group { Anchor: (Left: 154, Top: 33, Width: 720, Height: 3); HitTestVisible: false; Background: (TexturePath: "AetherWalk/TM_Dash800.png"); }
             TabNavigation #JournalTabs {
-              Anchor: (Top: 0, Left: 0, Width: 840, Height: 68);
+              Anchor: (Top: 0, Left: 120, Width: 840, Height: 68);
               Style: @JournalTabsStyle;
               SelectedTab: "TOWN";
               TabButton { Id: "TOWN"; Icon: "../AfJ_TabTown.png"; }
@@ -555,7 +603,7 @@ $C.@PageOverlay {
               TabButton { Id: "SETTINGS"; Icon: "../AfJ_TabSettings.png"; }
             }
             Group {
-              Anchor: (Top: 74, Left: 0, Width: 840, Height: 18);
+              Anchor: (Top: 74, Left: 120, Width: 840, Height: 18);
               LayoutMode: Left;
               HitTestVisible: false;
               Label #TabWordTown { Anchor: (Left: -22, Width: 112, Height: 18, Right: 30); Style: @JTabWord; Text: "Town"; }
@@ -662,7 +710,7 @@ $C.@PageOverlay {
                   Group #OutpostDetail {
                     LayoutMode: Top; FlexWeight: 1;
                     Padding: (Full: 14);
-                    Background: $B.@Cork; OutlineSize: 1; OutlineColor: #363636;
+                    Background: $B.@Cork;
 
                     Group { LayoutMode: Left; Anchor: (Height: 54, Bottom: 6);
                       Group { LayoutMode: Top; FlexWeight: 1;
@@ -674,7 +722,7 @@ $C.@PageOverlay {
                         Label #DetailBeds { Anchor: (Height: 30); Style: (...$B.@InkBold, FontSize: 16, VerticalAlignment: Center); Text: ""; }
                       }
                     }
-                    Group { Anchor: (Height: 1, Bottom: 8); Background: #363636; }
+                    Group { Anchor: (Height: 1, Bottom: 8); Background: #f3e5c5(0.07); }
 
                     Label #DetailNotice { Anchor: (Height: 20, Bottom: 6); Style: (...$B.@InkSoftLabel, TextColor: #a8c8a8, Wrap: false); Text: ""; }
 
@@ -694,7 +742,7 @@ $C.@PageOverlay {
                         Label #DetailStock { Anchor: (Height: 20); Style: (...$B.@InkBold, FontSize: 15); Text: ""; }
                         Label #DetailStockNote { Anchor: (Height: 18); Style: (...$B.@InkSoftLabel, FontSize: 12, Wrap: false); Text: ""; }
                       }
-                      $C.@ProgressBar #DetailStockBar { Anchor: (Width: 180, Height: 10, Top: 14); Value: 0.0; }
+                      ProgressBar #DetailStockBar { Anchor: (Width: 180, Height: 6, Top: 16); Value: 0.0; Background: PatchStyle(Color: #26221b); Bar: PatchStyle(Color: #d6b46a); }
                     }
                   }
                 }
@@ -1409,11 +1457,37 @@ $C.@PageOverlay {
                       Group #SettingsHudGoldRow {
                         LayoutMode: Left;
                         Anchor: (Bottom: 6);
-                        Group #SettingsHudGoldCheck { LayoutMode: Left; CheckBox #CheckBox { Anchor: (Width: 32, Height: 32, Top: -3); Style: @AfCheck; } }
+                        // the box stays (hidden, same width) because Aetherhaven sets and saves its value; Auto / On / Off below (GoldMode.java)
+                        Group #SettingsHudGoldCheck { LayoutMode: Left; Anchor: (Width: 32); CheckBox #CheckBox { Visible: false; Anchor: (Width: 32, Height: 32, Top: -3); Style: @AfCheck; } }
                         Label #SettingsHudGoldLabel {
                           Anchor: (Left: 10, Top: 4);
                           Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", TextColor: #e6dcc0);
                           Text: "";
+                        }
+                        Group #AFGoldWords {
+                          LayoutMode: Left;
+                          Anchor: (Left: 18, Top: 2, Width: 170, Height: 26);
+                          Button #AFGoldAuto {
+                            LayoutMode: Full;
+                            Anchor: (Width: 62, Height: 26);
+                            Style: @AFGoldBtn;
+                            Label #GW { Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 4); HitTestVisible: false; Style: (...@AFGoldWord, TextColor: #f3e5c5); Text: "Auto"; }
+                            Group #GU { Visible: true; Anchor: (Left: 14, Right: 14, Bottom: 2, Height: 2); HitTestVisible: false; Background: #d6b46a; }
+                          }
+                          Button #AFGoldOn {
+                            LayoutMode: Full;
+                            Anchor: (Left: 4, Width: 48, Height: 26);
+                            Style: @AFGoldBtn;
+                            Label #GW { Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 4); HitTestVisible: false; Style: @AFGoldWord; Text: "On"; }
+                            Group #GU { Visible: false; Anchor: (Left: 14, Right: 14, Bottom: 2, Height: 2); HitTestVisible: false; Background: #d6b46a; }
+                          }
+                          Button #AFGoldOff {
+                            LayoutMode: Full;
+                            Anchor: (Left: 4, Width: 52, Height: 26);
+                            Style: @AFGoldBtn;
+                            Label #GW { Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 4); HitTestVisible: false; Style: @AFGoldWord; Text: "Off"; }
+                            Group #GU { Visible: false; Anchor: (Left: 14, Right: 14, Bottom: 2, Height: 2); HitTestVisible: false; Background: #d6b46a; }
+                          }
                         }
                       }
 

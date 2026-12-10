@@ -194,9 +194,9 @@ $C.@PageOverlay {
               Visible: false;
               Anchor: (Height: 1);
               Value: 0.0;
-              Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
-              Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
-              BarTexturePath: "AetherWalk/AF_Bar.png";
+              Background: PatchStyle(Color: #26221b);
+              Bar: PatchStyle(Color: #d6b46a);
+              
             }
             TextButton #Train { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: @PfPrimary; Anchor: (Height: 38, Bottom: 8); Padding: (Full: 0); Text: "Train +1 Mastery"; }
             Group { LayoutMode: Left; Anchor: (Height: 28);

@@ -1,30 +1,58 @@
 $C = "../Common.ui";
 $L = "LockpickTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
 // The strongbox lock (p3-lock): a padlock in the metal of its tier, cut away to show one bore per pin. Every bore is
 // a stack of buttons, one per height; the pick in the keyway moves to the pin last tried, the tension wrench bends as
 // wrong tries build up, and the shackle springs when the last pin sets.
+// Diamond UI: title plate, box in a diamond, eyebrows over dashed lines, no boards behind the side and the tray.
 $C.@PageOverlay { LayoutMode: Middle;
- Group #LockWindow { Anchor: (Width: 1040, Height: 744); Background: $L.@Frame; OutlineSize: 1; OutlineColor: #75694f; Padding: (Full: 26); LayoutMode: Top;
+ Group #LockWindow { Anchor: (Width: 1040, Height: 800); Background: $L.@Frame; LayoutMode: Full;
+  // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+  Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+  }
+  Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+    Group { Anchor: (Width: 266, Height: 34); LayoutMode: Full;
+      Group { Anchor: (Left: 14, Top: 0, Width: 238, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+      Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 240, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 59, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_004c.png"); }
+      Group { Anchor: (Left: 72, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+      Group { Anchor: (Left: 88, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0063.png"); }
+      Group { Anchor: (Left: 103, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006b.png"); }
+      Group { Anchor: (Left: 117, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0070.png"); }
+      Group { Anchor: (Left: 130, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+      Group { Anchor: (Left: 139, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0063.png"); }
+      Group { Anchor: (Left: 154, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006b.png"); }
+      Group { Anchor: (Left: 168, Top: 8, Width: 8, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0069.png"); }
+      Group { Anchor: (Left: 177, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006e.png"); }
+      Group { Anchor: (Left: 193, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0067.png"); }
+    }
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+  }
+  Group { Anchor: (Left: 28, Right: 28, Top: 58, Bottom: 22); LayoutMode: Top;
   Group #LockHeader { Anchor: (Height: 64, Bottom: 10); LayoutMode: Left;
-   Group { Anchor: (Width: 62, Height: 62, Right: 14); Background: $L.@Slot;
-    ItemIcon #BoxIcon { Anchor: (Left: 9, Top: 9, Width: 44, Height: 44); }
+   Group { Anchor: (Width: 62, Height: 62, Right: 16); Background: $K.@Frame;
+    ItemIcon #BoxIcon { Anchor: (Left: 15, Top: 15, Width: 32, Height: 32); }
    }
-   Group { FlexWeight: 1; LayoutMode: Top;
-    Label #BoxName { Anchor: (Height: 36); Style: $L.@NameLabel; }
-    Label #BoxTier { Anchor: (Height: 20); Style: $L.@SmallHead; }
+   Group { FlexWeight: 1; LayoutMode: Top; Padding: (Top: 6);
+    Label #BoxTier { Anchor: (Height: 16); Style: (...$L.@SmallHead, TextColor: #b89b55, LetterSpacing: 3); }
+    Label #BoxName { Anchor: (Height: 32); Style: $L.@NameLabel; }
    }
-   Group { Anchor: (Width: 54, Height: 54, Right: 12); Background: $L.@Slot;
-    ItemIcon #PickIcon { Anchor: (Left: 9, Top: 9, Width: 36, Height: 36); }
+   Group { Anchor: (Width: 52, Height: 52, Right: 12, Top: 5); Background: $K.@FrameDim;
+    ItemIcon #PickIcon { Anchor: (Left: 13, Top: 13, Width: 26, Height: 26); }
    }
    Group { Anchor: (Width: 236); LayoutMode: Top;
     Label #PickCount { Anchor: (Height: 28); Style: $L.@BigValue; }
     Group { Anchor: (Height: 26); LayoutMode: Left;
      Group #BrokenTally { LayoutMode: Left; }
-     Label #PickBroken { FlexWeight: 1; Anchor: (Left: 4); Style: (...$L.@Body, Wrap: false, FontSize: 12, VerticalAlignment: Center, TextColor: #b4a68c); }
+     Label #PickBroken { FlexWeight: 1; Anchor: (Left: 4); Style: (...$L.@Body, Wrap: false, FontSize: 12, VerticalAlignment: Center, TextColor: #96896c); }
     }
    }
   }
-  Group #LockMain { Anchor: (Height: 504, Bottom: 10); LayoutMode: Left;
+  $K.@RuleDia { Anchor: (Height: 14, Bottom: 8); }
+  Group #LockMain { Anchor: (Height: 504, Bottom: 6); LayoutMode: Left;
    Group #LockArea { Anchor: (Width: 640, Right: 12);
     Group #ShackleShut { Anchor: (Left: 274, Top: -4, Width: 132, Height: 83); HitTestVisible: false; Background: "LockpickShackleShut_Diamond.png"; }
     Group #ShackleOpen { Anchor: (Left: 274, Top: -12, Width: 132, Height: 112); HitTestVisible: false; Background: "LockpickShackleOpen_Diamond.png"; Visible: false; }
@@ -50,24 +78,27 @@ $C.@PageOverlay { LayoutMode: Middle;
     Group #Wrench3 { Anchor: (Left: 60, Top: 444, Width: 60, Height: 60); HitTestVisible: false; Background: "LockpickWrench3.png"; Visible: false; }
     Group #FlashFx { Anchor: (Left: 160, Top: 104, Width: 360, Height: 360); HitTestVisible: false; }
    }
-   Group #LockSide { FlexWeight: 1; Background: $L.@Board; Padding: (Full: 16); LayoutMode: Top;
+   Group #LockSide { FlexWeight: 1; Background: $L.@Board; Padding: (Left: 14, Top: 4); LayoutMode: Top;
     Label { Text: "TENSION"; Anchor: (Height: 18); Style: $L.@SmallHead; }
+    $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 2); }
     Group #TensionStuds { LayoutMode: Left; Anchor: (Height: 32, Top: 4, Bottom: 2); }
     Label #TensionText { Anchor: (Height: 38); Style: $L.@Body; }
     Label { Text: "LOCKPICKING SKILL"; Anchor: (Height: 18, Top: 10); Style: $L.@SmallHead; }
+    $K.@Dash { Anchor: (Height: 3, Top: 4, Bottom: 4); }
     Label #SkillLevel { Anchor: (Height: 28); Style: $L.@BigValue; }
-    Group { Anchor: (Height: 12, Bottom: 6); Background: #393939; OutlineSize: 1; OutlineColor: #393939; Padding: (Full: 2);
-     ProgressBar #SkillBar { Bar: PatchStyle(Color: #a7813f); Value: 0.0; }
+    Group { Anchor: (Height: 5, Top: 2, Bottom: 8); Background: #42392c;
+     ProgressBar #SkillBar { Bar: PatchStyle(Color: #d6b46a); Value: 0.0; }
     }
     Label #SkillText { Anchor: (Height: 38); Style: $L.@Body; }
-    Group #StatusNote { Anchor: (Height: 92, Top: 12); Background: $L.@Note; Padding: (Horizontal: 14, Vertical: 8);
-     Label #Status { Style: (...$L.@InkLabel, FontSize: 15); }
+    Group #StatusNote { Anchor: (Height: 92, Top: 12); Background: $L.@Note; Padding: (Horizontal: 6, Vertical: 8);
+     Label #Status { Style: (...$L.@InkLabel, FontSize: 15, TextColor: #d6b46a); }
     }
     Group { FlexWeight: 1; }
-    Label #LockHint { Text: "Press a height in a bore to push that pin. The pin tells you whether it sits higher or lower. Every wrong try adds tension."; Anchor: (Height: 58); Style: (...$L.@Body, TextColor: #a99b82); }
+    Label #LockHint { Text: "Press a height in a bore to push that pin. The pin tells you whether it sits higher or lower. Every wrong try adds tension."; Anchor: (Height: 58); Style: (...$L.@Body, FontSize: 12, TextColor: #96896c); }
    }
   }
-  Group #LockTray { Anchor: (Height: 96); Background: $L.@Board; LayoutMode: Left; Padding: (Horizontal: 14, Vertical: 8);
+  $K.@Dash { Anchor: (Height: 3, Bottom: 6); }
+  Group #LockTray { Anchor: (Height: 90); Background: $L.@Board; LayoutMode: Left; Padding: (Horizontal: 2, Vertical: 4);
    Group { FlexWeight: 1; LayoutMode: Top;
     Label #LootTitle { Text: "INSIDE THE BOX"; Anchor: (Height: 18); Style: $L.@SmallHead; }
     Group { Anchor: (Height: 62);
@@ -76,8 +107,9 @@ $C.@PageOverlay { LayoutMode: Middle;
     }
    }
    Group { LayoutMode: Middle; Anchor: (Width: 180);
-    TextButton #Done { Text: "Close"; Anchor: (Width: 160, Height: 44); Style: $L.@ButtonStyle; }
+    TextButton #Done { Text: "Close"; Anchor: (Width: 160, Height: 40); Style: $L.@ButtonStyle; }
    }
+  }
   }
  }
 }

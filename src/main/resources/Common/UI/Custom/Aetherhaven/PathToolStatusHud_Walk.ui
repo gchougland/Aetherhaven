@@ -366,128 +366,83 @@ $Sounds = "../Sounds.ui";
 );
 
 
+// Diamond UI debug14: one tool panel for every tool HUD (ToolPanel fade, item in a diamond, mode names, one-line keys).
+@TpEye = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TpTitle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 19, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TpTitleWrap = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 17, RenderBold: true, TextColor: #f3e5c5, Wrap: true);
+@TpHint = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
+@TpWarn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e8a0a0, Wrap: true);
+@TpMode = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpModeOn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpKey = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a);
+@TpKeyNav = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fb4d6);
+@TpKeySet = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fc48c);
+@TpKeyUndo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #e8a0a0);
+@TpKeyQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #96896c);
+@TpDesc = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDescQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpRowInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11.5, TextColor: #beb08c, Wrap: true);
 Group #PathToolStatusRoot {
-  Anchor: (Left: 0, Top: 0, Width: 712, Height: 814);
-  LayoutMode: Full;
+  Anchor: (Left: 10, Top: 14, Width: 502);
+  LayoutMode: Top;
   HitTestVisible: false;
   Group {
-    Anchor: (Full: 0);
-    HitTestVisible: false;
-    Background: (TexturePath: "AetherWalk/HudFade.png");
-  }
-  Group {
-    Anchor: (Left: 32, Top: 34, Width: 410, Height: 740);
     LayoutMode: Top;
     HitTestVisible: false;
-    Label #PathToolHudTitleText {
-      Anchor: (Height: 16);
-      Style: @HdEyebrow;
-      Text: "";
-    }
-    Label #ModeName {
-      Anchor: (Top: 2, Height: 30);
-      Style: @HdName;
-      Text: " ";
-    }
+    Padding: (Left: 22, Top: 20, Right: 108, Bottom: 40);
+    Background: PatchStyle(TexturePath: "AetherWalk/ToolPanel.png", HorizontalBorder: 110, VerticalBorder: 36);
     Group {
-      Anchor: (Top: 2, Bottom: 8, Height: 14);
+      Anchor: (Height: 42, Bottom: 8);
       LayoutMode: Left;
       HitTestVisible: false;
       Group {
-        Anchor: (Height: 14);
+        Anchor: (Width: 40, Height: 40, Top: 1, Right: 12);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+        ItemIcon {
+          Anchor: (Left: 9, Top: 9, Width: 22, Height: 22);
+          ItemId: "Aetherhaven_Path_Tool";
+        }
+      }
+      Group {
         FlexWeight: 1;
-        Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #e6dcc0);
-      }
-      Group {
-        Anchor: (Width: 14, Height: 14);
-        Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #f3e5c5);
-      }
-      Group {
-        Anchor: (Height: 14);
-        FlexWeight: 1;
-        Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #e6dcc0);
-      }
-    }
-    Label #ModeHelp {
-      Anchor: (Bottom: 8);
-      Style: @HdHint;
-      Text: " ";
-    }
-    Label #StyleLine {
-      Anchor: (Bottom: 4);
-      Style: @HdLineWrap;
-      Text: " ";
-    }
-    Label #WidthLine {
-      Anchor: (Bottom: 4);
-      Style: @HdLineWrap;
-      Text: " ";
-    }
-    Label #NodesLine {
-      Anchor: (Bottom: 4);
-      Style: @HdLineWrap;
-      Text: " ";
-    }
-    Label #TownsfolkLine {
-      Anchor: (Bottom: 8);
-      Style: @HdLineWrap;
-      Text: " ";
-    }
-    Label #PlaceModeReminder {
-      Anchor: (Bottom: 8);
-      Style: @HdError;
-      Text: " ";
-    }
-    Group #ControlRows {
-      LayoutMode: Top;
-    }
-    Group #AlsoBlock {
-      LayoutMode: Top;
-      Visible: false;
-      HitTestVisible: false;
-      Group {
-        Anchor: (Top: 4, Bottom: 12, Height: 1);
-        Background: #42392c;
-      }
-      Label {
-        Anchor: (Bottom: 8, Height: 14);
-        Style: @HdSmallCaps;
-        Text: "Also";
-      }
-      Group #AlsoRows {
         LayoutMode: Top;
+        HitTestVisible: false;
+        Label #PathToolHudTitleText {
+          Anchor: (Top: 3, Height: 14);
+          Style: @TpEye;
+          Text: "";
+        }
+        Label #ModeName {
+          Anchor: (Height: 24);
+          Style: @TpTitle;
+          Text: " ";
+        }
       }
-    }
-    Group {
-      Anchor: (Top: 6, Bottom: 12, Height: 1);
-      Background: #42392c;
-    }
-    Label {
-      Anchor: (Bottom: 10, Height: 14);
-      Style: @HdSmallCaps;
-      Text: "Modes";
     }
     Group #ModeWords {
-      Anchor: (Top: 2, Height: 80);
+      Anchor: (Height: 50, Bottom: 4);
       LayoutMode: Left;
       HitTestVisible: false;
       Group {
-        Anchor: (Width: 56, Height: 78);
+        Anchor: (Width: 52, Height: 50);
         LayoutMode: Full;
         HitTestVisible: false;
         Group {
-          Anchor: (Left: 6, Top: 3, Width: 44, Height: 44);
+          Anchor: (Left: 13, Top: 2, Width: 26, Height: 26);
           HitTestVisible: false;
           Background: (TexturePath: "AetherWalk/Tab_Dia.png");
         }
         Group {
-          Anchor: (Left: 19, Top: 16, Width: 18, Height: 18);
+          Anchor: (Left: 20, Top: 9, Width: 12, Height: 12);
           HitTestVisible: false;
-          Background: PatchStyle(TexturePath: "../move_icon_256.png", Border: 0, Color: #c8bca0);
+          Background: PatchStyle(TexturePath: "../move_icon_256.png", Border: 0, Color: #beb296);
         }
         Label {
-          Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-          Style: @HdModeName;
+          Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+          Style: @TpMode;
           HitTestVisible: false;
           Text: "Move";
         }
@@ -497,64 +452,45 @@ Group #PathToolStatusRoot {
           Visible: false;
           LayoutMode: Full;
           Group {
-            Anchor: (Left: -16, Top: -10, Width: 88, Height: 70);
+            Anchor: (Left: -2, Top: -2, Width: 56, Height: 34);
             HitTestVisible: false;
-            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.18));
+            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.24));
           }
           Group {
-            Anchor: (Left: 3, Top: 0, Width: 50, Height: 50);
+            Anchor: (Left: 11, Top: 0, Width: 30, Height: 30);
             HitTestVisible: false;
             Background: (TexturePath: "AetherWalk/ShopDiamond.png");
           }
           Group {
-            Anchor: (Left: 18, Top: 15, Width: 20, Height: 20);
+            Anchor: (Left: 19, Top: 8, Width: 14, Height: 14);
             HitTestVisible: false;
             Background: PatchStyle(TexturePath: "../move_icon_256.png", Border: 0, Color: #f3e5c5);
           }
           Label {
-            Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-            Style: @HdModeNameOn;
+            Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+            Style: @TpModeOn;
             HitTestVisible: false;
             Text: "Move";
-          }
-          Group {
-            Anchor: (Left: 5, Top: 67, Width: 46, Height: 8);
-            LayoutMode: Left;
-            HitTestVisible: false;
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Width: 8, Height: 8);
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #d6b46a);
-            }
           }
         }
       }
       Group {
-        Anchor: (Width: 56, Height: 78);
+        Anchor: (Width: 52, Height: 50);
         LayoutMode: Full;
         HitTestVisible: false;
         Group {
-          Anchor: (Left: 6, Top: 3, Width: 44, Height: 44);
+          Anchor: (Left: 13, Top: 2, Width: 26, Height: 26);
           HitTestVisible: false;
           Background: (TexturePath: "AetherWalk/Tab_Dia.png");
         }
         Group {
-          Anchor: (Left: 19, Top: 16, Width: 18, Height: 18);
+          Anchor: (Left: 20, Top: 9, Width: 12, Height: 12);
           HitTestVisible: false;
-          Background: PatchStyle(TexturePath: "../rotate_clockwise_256.png", Border: 0, Color: #c8bca0);
+          Background: PatchStyle(TexturePath: "../rotate_clockwise_256.png", Border: 0, Color: #beb296);
         }
         Label {
-          Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-          Style: @HdModeName;
+          Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+          Style: @TpMode;
           HitTestVisible: false;
           Text: "Rotate";
         }
@@ -564,64 +500,45 @@ Group #PathToolStatusRoot {
           Visible: false;
           LayoutMode: Full;
           Group {
-            Anchor: (Left: -16, Top: -10, Width: 88, Height: 70);
+            Anchor: (Left: -2, Top: -2, Width: 56, Height: 34);
             HitTestVisible: false;
-            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.18));
+            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.24));
           }
           Group {
-            Anchor: (Left: 3, Top: 0, Width: 50, Height: 50);
+            Anchor: (Left: 11, Top: 0, Width: 30, Height: 30);
             HitTestVisible: false;
             Background: (TexturePath: "AetherWalk/ShopDiamond.png");
           }
           Group {
-            Anchor: (Left: 18, Top: 15, Width: 20, Height: 20);
+            Anchor: (Left: 19, Top: 8, Width: 14, Height: 14);
             HitTestVisible: false;
             Background: PatchStyle(TexturePath: "../rotate_clockwise_256.png", Border: 0, Color: #f3e5c5);
           }
           Label {
-            Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-            Style: @HdModeNameOn;
+            Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+            Style: @TpModeOn;
             HitTestVisible: false;
             Text: "Rotate";
-          }
-          Group {
-            Anchor: (Left: 5, Top: 67, Width: 46, Height: 8);
-            LayoutMode: Left;
-            HitTestVisible: false;
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Width: 8, Height: 8);
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #d6b46a);
-            }
           }
         }
       }
       Group {
-        Anchor: (Width: 56, Height: 78);
+        Anchor: (Width: 52, Height: 50);
         LayoutMode: Full;
         HitTestVisible: false;
         Group {
-          Anchor: (Left: 6, Top: 3, Width: 44, Height: 44);
+          Anchor: (Left: 13, Top: 2, Width: 26, Height: 26);
           HitTestVisible: false;
           Background: (TexturePath: "AetherWalk/Tab_Dia.png");
         }
         Group {
-          Anchor: (Left: 19, Top: 16, Width: 18, Height: 18);
+          Anchor: (Left: 20, Top: 9, Width: 12, Height: 12);
           HitTestVisible: false;
-          Background: PatchStyle(TexturePath: "../blocks.png", Border: 0, Color: #c8bca0);
+          Background: PatchStyle(TexturePath: "../blocks.png", Border: 0, Color: #beb296);
         }
         Label {
-          Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-          Style: @HdModeName;
+          Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+          Style: @TpMode;
           HitTestVisible: false;
           Text: "Place";
         }
@@ -631,68 +548,45 @@ Group #PathToolStatusRoot {
           Visible: false;
           LayoutMode: Full;
           Group {
-            Anchor: (Left: -16, Top: -10, Width: 88, Height: 70);
+            Anchor: (Left: -2, Top: -2, Width: 56, Height: 34);
             HitTestVisible: false;
-            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.18));
+            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.24));
           }
           Group {
-            Anchor: (Left: 3, Top: 0, Width: 50, Height: 50);
+            Anchor: (Left: 11, Top: 0, Width: 30, Height: 30);
             HitTestVisible: false;
             Background: (TexturePath: "AetherWalk/ShopDiamond.png");
           }
           Group {
-            Anchor: (Left: 18, Top: 15, Width: 20, Height: 20);
+            Anchor: (Left: 19, Top: 8, Width: 14, Height: 14);
             HitTestVisible: false;
             Background: PatchStyle(TexturePath: "../blocks.png", Border: 0, Color: #f3e5c5);
           }
           Label {
-            Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-            Style: @HdModeNameOn;
+            Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+            Style: @TpModeOn;
             HitTestVisible: false;
             Text: "Place";
-          }
-          Group {
-            Anchor: (Left: 5, Top: 67, Width: 46, Height: 8);
-            LayoutMode: Left;
-            HitTestVisible: false;
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Width: 8, Height: 8);
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #d6b46a);
-            }
           }
         }
       }
       Group {
-        Anchor: (Width: 12);
-        HitTestVisible: false;
-      }
-      Group {
-        Anchor: (Width: 56, Height: 78);
+        Anchor: (Width: 52, Height: 50);
         LayoutMode: Full;
         HitTestVisible: false;
         Group {
-          Anchor: (Left: 6, Top: 3, Width: 44, Height: 44);
+          Anchor: (Left: 13, Top: 2, Width: 26, Height: 26);
           HitTestVisible: false;
           Background: (TexturePath: "AetherWalk/Tab_Dia.png");
         }
         Group {
-          Anchor: (Left: 19, Top: 16, Width: 18, Height: 18);
+          Anchor: (Left: 20, Top: 9, Width: 12, Height: 12);
           HitTestVisible: false;
-          Background: PatchStyle(TexturePath: "../bulldozer_icon_256.png", Border: 0, Color: #c8bca0);
+          Background: PatchStyle(TexturePath: "../bulldozer_icon_256.png", Border: 0, Color: #beb296);
         }
         Label {
-          Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-          Style: @HdModeName;
+          Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+          Style: @TpMode;
           HitTestVisible: false;
           Text: "Remove";
         }
@@ -702,64 +596,45 @@ Group #PathToolStatusRoot {
           Visible: false;
           LayoutMode: Full;
           Group {
-            Anchor: (Left: -16, Top: -10, Width: 88, Height: 70);
+            Anchor: (Left: -2, Top: -2, Width: 56, Height: 34);
             HitTestVisible: false;
-            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.18));
+            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.24));
           }
           Group {
-            Anchor: (Left: 3, Top: 0, Width: 50, Height: 50);
+            Anchor: (Left: 11, Top: 0, Width: 30, Height: 30);
             HitTestVisible: false;
             Background: (TexturePath: "AetherWalk/ShopDiamond.png");
           }
           Group {
-            Anchor: (Left: 18, Top: 15, Width: 20, Height: 20);
+            Anchor: (Left: 19, Top: 8, Width: 14, Height: 14);
             HitTestVisible: false;
             Background: PatchStyle(TexturePath: "../bulldozer_icon_256.png", Border: 0, Color: #f3e5c5);
           }
           Label {
-            Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-            Style: @HdModeNameOn;
+            Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+            Style: @TpModeOn;
             HitTestVisible: false;
             Text: "Remove";
-          }
-          Group {
-            Anchor: (Left: 5, Top: 67, Width: 46, Height: 8);
-            LayoutMode: Left;
-            HitTestVisible: false;
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Width: 8, Height: 8);
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #d6b46a);
-            }
           }
         }
       }
       Group {
-        Anchor: (Width: 56, Height: 78);
+        Anchor: (Width: 52, Height: 50);
         LayoutMode: Full;
         HitTestVisible: false;
         Group {
-          Anchor: (Left: 6, Top: 3, Width: 44, Height: 44);
+          Anchor: (Left: 13, Top: 2, Width: 26, Height: 26);
           HitTestVisible: false;
           Background: (TexturePath: "AetherWalk/Tab_Dia.png");
         }
         Group {
-          Anchor: (Left: 19, Top: 16, Width: 18, Height: 18);
+          Anchor: (Left: 20, Top: 9, Width: 12, Height: 12);
           HitTestVisible: false;
-          Background: PatchStyle(TexturePath: "../paintbrush.png", Border: 0, Color: #c8bca0);
+          Background: PatchStyle(TexturePath: "../paintbrush.png", Border: 0, Color: #beb296);
         }
         Label {
-          Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-          Style: @HdModeName;
+          Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+          Style: @TpMode;
           HitTestVisible: false;
           Text: "Restyle";
         }
@@ -769,64 +644,45 @@ Group #PathToolStatusRoot {
           Visible: false;
           LayoutMode: Full;
           Group {
-            Anchor: (Left: -16, Top: -10, Width: 88, Height: 70);
+            Anchor: (Left: -2, Top: -2, Width: 56, Height: 34);
             HitTestVisible: false;
-            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.18));
+            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.24));
           }
           Group {
-            Anchor: (Left: 3, Top: 0, Width: 50, Height: 50);
+            Anchor: (Left: 11, Top: 0, Width: 30, Height: 30);
             HitTestVisible: false;
             Background: (TexturePath: "AetherWalk/ShopDiamond.png");
           }
           Group {
-            Anchor: (Left: 18, Top: 15, Width: 20, Height: 20);
+            Anchor: (Left: 19, Top: 8, Width: 14, Height: 14);
             HitTestVisible: false;
             Background: PatchStyle(TexturePath: "../paintbrush.png", Border: 0, Color: #f3e5c5);
           }
           Label {
-            Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-            Style: @HdModeNameOn;
+            Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+            Style: @TpModeOn;
             HitTestVisible: false;
             Text: "Restyle";
-          }
-          Group {
-            Anchor: (Left: 5, Top: 67, Width: 46, Height: 8);
-            LayoutMode: Left;
-            HitTestVisible: false;
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Width: 8, Height: 8);
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #d6b46a);
-            }
           }
         }
       }
       Group {
-        Anchor: (Width: 56, Height: 78);
+        Anchor: (Width: 52, Height: 50);
         LayoutMode: Full;
         HitTestVisible: false;
         Group {
-          Anchor: (Left: 6, Top: 3, Width: 44, Height: 44);
+          Anchor: (Left: 13, Top: 2, Width: 26, Height: 26);
           HitTestVisible: false;
           Background: (TexturePath: "AetherWalk/Tab_Dia.png");
         }
         Group {
-          Anchor: (Left: 19, Top: 16, Width: 18, Height: 18);
+          Anchor: (Left: 20, Top: 9, Width: 12, Height: 12);
           HitTestVisible: false;
-          Background: PatchStyle(TexturePath: "../filter.png", Border: 0, Color: #c8bca0);
+          Background: PatchStyle(TexturePath: "../filter.png", Border: 0, Color: #beb296);
         }
         Label {
-          Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-          Style: @HdModeName;
+          Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+          Style: @TpMode;
           HitTestVisible: false;
           Text: "Filter";
         }
@@ -836,64 +692,45 @@ Group #PathToolStatusRoot {
           Visible: false;
           LayoutMode: Full;
           Group {
-            Anchor: (Left: -16, Top: -10, Width: 88, Height: 70);
+            Anchor: (Left: -2, Top: -2, Width: 56, Height: 34);
             HitTestVisible: false;
-            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.18));
+            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.24));
           }
           Group {
-            Anchor: (Left: 3, Top: 0, Width: 50, Height: 50);
+            Anchor: (Left: 11, Top: 0, Width: 30, Height: 30);
             HitTestVisible: false;
             Background: (TexturePath: "AetherWalk/ShopDiamond.png");
           }
           Group {
-            Anchor: (Left: 18, Top: 15, Width: 20, Height: 20);
+            Anchor: (Left: 19, Top: 8, Width: 14, Height: 14);
             HitTestVisible: false;
             Background: PatchStyle(TexturePath: "../filter.png", Border: 0, Color: #f3e5c5);
           }
           Label {
-            Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-            Style: @HdModeNameOn;
+            Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+            Style: @TpModeOn;
             HitTestVisible: false;
             Text: "Filter";
-          }
-          Group {
-            Anchor: (Left: 5, Top: 67, Width: 46, Height: 8);
-            LayoutMode: Left;
-            HitTestVisible: false;
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Width: 8, Height: 8);
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #d6b46a);
-            }
           }
         }
       }
       Group {
-        Anchor: (Width: 56, Height: 78);
+        Anchor: (Width: 52, Height: 50);
         LayoutMode: Full;
         HitTestVisible: false;
         Group {
-          Anchor: (Left: 6, Top: 3, Width: 44, Height: 44);
+          Anchor: (Left: 13, Top: 2, Width: 26, Height: 26);
           HitTestVisible: false;
           Background: (TexturePath: "AetherWalk/Tab_Dia.png");
         }
         Group {
-          Anchor: (Left: 19, Top: 16, Width: 18, Height: 18);
+          Anchor: (Left: 20, Top: 9, Width: 12, Height: 12);
           HitTestVisible: false;
-          Background: PatchStyle(TexturePath: "../grid.png", Border: 0, Color: #c8bca0);
+          Background: PatchStyle(TexturePath: "../grid.png", Border: 0, Color: #beb296);
         }
         Label {
-          Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-          Style: @HdModeName;
+          Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+          Style: @TpMode;
           HitTestVisible: false;
           Text: "Design";
         }
@@ -903,46 +740,105 @@ Group #PathToolStatusRoot {
           Visible: false;
           LayoutMode: Full;
           Group {
-            Anchor: (Left: -16, Top: -10, Width: 88, Height: 70);
+            Anchor: (Left: -2, Top: -2, Width: 56, Height: 34);
             HitTestVisible: false;
-            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.18));
+            Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.24));
           }
           Group {
-            Anchor: (Left: 3, Top: 0, Width: 50, Height: 50);
+            Anchor: (Left: 11, Top: 0, Width: 30, Height: 30);
             HitTestVisible: false;
             Background: (TexturePath: "AetherWalk/ShopDiamond.png");
           }
           Group {
-            Anchor: (Left: 18, Top: 15, Width: 20, Height: 20);
+            Anchor: (Left: 19, Top: 8, Width: 14, Height: 14);
             HitTestVisible: false;
             Background: PatchStyle(TexturePath: "../grid.png", Border: 0, Color: #f3e5c5);
           }
           Label {
-            Anchor: (Left: 0, Top: 52, Right: 0, Height: 12);
-            Style: @HdModeNameOn;
+            Anchor: (Left: -8, Top: 36, Right: -8, Height: 12);
+            Style: @TpModeOn;
             HitTestVisible: false;
             Text: "Design";
           }
-          Group {
-            Anchor: (Left: 5, Top: 67, Width: 46, Height: 8);
-            LayoutMode: Left;
-            HitTestVisible: false;
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Width: 8, Height: 8);
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #d6b46a);
-            }
-            Group {
-              Anchor: (Height: 8);
-              FlexWeight: 1;
-              Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #d6b46a);
-            }
-          }
         }
+      }
+    }
+    Group {
+      Anchor: (Top: 2, Bottom: 6, Height: 12);
+      LayoutMode: Left;
+      HitTestVisible: false;
+      Group {
+        Anchor: (Height: 12);
+        FlexWeight: 1;
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #e6dcc0);
+      }
+      Group {
+        Anchor: (Width: 12, Height: 12);
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #f3e5c5);
+      }
+      Group {
+        Anchor: (Height: 12);
+        FlexWeight: 1;
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #e6dcc0);
+      }
+    }
+    Label #ModeHelp {
+      Anchor: (Bottom: 6);
+      Style: @TpHint;
+      Text: " ";
+    }
+    Group {
+      Anchor: (Bottom: 2);
+      LayoutMode: Left;
+      HitTestVisible: false;
+      Label #StyleLine {
+        FlexWeight: 1;
+        Style: @TpInfo;
+        Text: " ";
+      }
+      Label #WidthLine {
+        FlexWeight: 1;
+        Style: @TpInfo;
+        Text: " ";
+      }
+    }
+    Group {
+      Anchor: (Bottom: 2);
+      LayoutMode: Left;
+      HitTestVisible: false;
+      Label #NodesLine {
+        FlexWeight: 1;
+        Style: @TpDim;
+        Text: " ";
+      }
+      Label #TownsfolkLine {
+        FlexWeight: 1;
+        Style: @TpDim;
+        Text: " ";
+      }
+    }
+    Label #PlaceModeReminder {
+      Anchor: (Top: 2, Bottom: 2);
+      Style: @TpWarn;
+      Text: " ";
+    }
+    Group {
+      Anchor: (Height: 6);
+    }
+    Group #ControlRows {
+      LayoutMode: Top;
+    }
+    Group #AlsoBlock {
+      LayoutMode: Top;
+      Visible: false;
+      HitTestVisible: false;
+      Group {
+        Anchor: (Top: 3, Bottom: 9, Height: 1);
+        HitTestVisible: false;
+        Background: #f3e5c5(0.13);
+      }
+      Group #AlsoRows {
+        LayoutMode: Top;
       }
     }
     TabNavigation #PathToolModeTabs {

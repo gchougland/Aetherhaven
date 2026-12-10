@@ -376,9 +376,9 @@ Group { LayoutMode: Top; Anchor: (Width: 103, Height: 104, Right: 8); Background
  ProgressBar #Growth {
    Anchor: (Height: 10, Top: 4, Bottom: 4);
    Value: 0.0;
-   Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
-   Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
-   BarTexturePath: "AetherWalk/AF_Bar.png";
+   Background: PatchStyle(Color: #26221b);
+   Bar: PatchStyle(Color: #d6b46a);
+   
  }
  Label #Status { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, Wrap: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #beb08c); }
 }

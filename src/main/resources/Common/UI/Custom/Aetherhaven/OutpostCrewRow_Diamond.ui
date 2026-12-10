@@ -1,17 +1,21 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: a possible crew member: face in a diamond, bold name, dim posting, gold skill, no box; on the crew = warm glow.
 
 Group #OutpostCrewEntry {
-  Anchor: (Height: 76, Bottom: 6);
-  Background: #121212; OutlineSize: 1; OutlineColor: #363636;
-  Group #OnCrew { Anchor: (Full: 0); Visible: false; HitTestVisible: false; Background: #1c1b18; OutlineSize: 1; OutlineColor: #776749; }
+  Anchor: (Height: 76);
+  Group #OnCrew { Anchor: (Full: 0); Visible: false; HitTestVisible: false; Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #d6b46a(0.25)); }
+  Group { Anchor: (Left: 4, Right: 4, Bottom: 0, Height: 1); Background: #f3e5c5(0.06); HitTestVisible: false; }
   Group { Anchor: (Full: 0); LayoutMode: Left;
   Padding: (Horizontal: 10, Vertical: 6);
 
 
+  Group { Anchor: (Width: 60, Height: 60, Right: 14, Top: 2); Background: $K.@Frame;
   AssetImage #CrewPortrait {
-    Anchor: (Width: 60, Height: 60, Right: 12, Top: 2);
+    Anchor: (Left: 15, Top: 15, Width: 30, Height: 30);
     FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+  }
   }
 
   Group {
@@ -20,19 +24,19 @@ Group #OutpostCrewEntry {
 
     Label #CrewName {
       Anchor: (Height: 24);
-      Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, TextColor: #f3e5c5);
+      Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, RenderBold: true, TextColor: #f3e5c5);
       Text: "";
     }
 
     Label #CrewPosting {
       Anchor: (Height: 20);
-      Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #b7b6b1);
+      Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #96896c);
       Text: "";
     }
 
     Label #CrewWhy {
       Anchor: (Height: 18);
-      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #c98a84);
+      Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #c98a84);
       Text: "";
     }
   }
@@ -47,13 +51,13 @@ Group #OutpostCrewEntry {
 
       Label #CrewSkillLevel {
         Anchor: (Height: 20);
-        Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #d6b46a);
+        Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #d6b46a);
         Text: "";
       }
 
       Label #CrewSkillRate {
         Anchor: (Height: 18);
-        Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7b6b1);
+        Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c);
         Text: "";
       }
     }

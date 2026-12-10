@@ -1,23 +1,24 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
 
-// A specialty choice in the journal's outpost detail (Diamond): one of a row of buttons.
+// Diamond UI: a specialty choice in the journal's outpost detail: a card with the item in a diamond;
+// chosen = gold edge and a short gold line.
 Button #OutpostSpecialtyEntry {
   FlexWeight: 1;
   Anchor: (Right: 6);
-  Style: $B.@QuietStyle;
-  OutlineSize: 1; OutlineColor: #363636;
+  Style: $K.@CardStyle;
 
-  Group #Chosen { Anchor: (Full: 0); Visible: false; HitTestVisible: false; OutlineSize: 1; OutlineColor: #aa9059; Background: #201e18;
-    Group { Anchor: (Bottom: 0, Left: 0, Right: 0, Height: 3); Background: #d6b46a; }
+  Group #Chosen { Anchor: (Full: 0); Visible: false; HitTestVisible: false; Background: PatchStyle(TexturePath: "AetherWalk/TM_BlackHot.png", Border: 8);
+    Group { Anchor: (Bottom: 5, Left: 24, Right: 24, Height: 2); Background: #d6b46a; }
   }
   Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Horizontal: 10, Vertical: 6); HitTestVisible: false;
-    Group { LayoutMode: Full; Anchor: (Width: 46, Height: 46, Right: 10, Top: 6); Background: $B.@Slot; Padding: 3;
+    Group { LayoutMode: Full; Anchor: (Width: 46, Height: 46, Right: 10, Top: 6); Background: $K.@Frame; Padding: 12;
       ItemIcon #SpecialtyItem { Anchor: (Full: 0); }
     }
     Group { LayoutMode: Top; FlexWeight: 1;
-      Label #SpecialtyName { Anchor: (Height: 24, Top: 4); Style: (...$B.@InkBold, FontSize: 16); Text: ""; }
-      Label #SpecialtyNote { Anchor: (Height: 30); Style: (...$B.@InkSoftLabel, FontSize: 12); Text: ""; }
+      Label #SpecialtyName { Anchor: (Height: 22, Top: 6); Style: (...$K.@TmCardName, FontSize: 14); Text: ""; }
+      Label #SpecialtyNote { Anchor: (Height: 30); Style: (...$K.@TmDim, FontSize: 11, Wrap: true, VerticalAlignment: Start); Text: ""; }
     }
   }
 }

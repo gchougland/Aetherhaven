@@ -1,0 +1,87 @@
+$C = "../Common.ui";
+// Diamond UI debug14: the horse track timer in the tool panel style (centred card, gold eyebrow, cream timer).
+@TpEye = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TpTitle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 19, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TpTitleWrap = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 17, RenderBold: true, TextColor: #f3e5c5, Wrap: true);
+@TpHint = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
+@TpWarn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e8a0a0, Wrap: true);
+@TpMode = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpModeOn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpKey = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a);
+@TpKeyNav = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fb4d6);
+@TpKeySet = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fc48c);
+@TpKeyUndo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #e8a0a0);
+@TpKeyQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #96896c);
+@TpDesc = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDescQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpRowInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11.5, TextColor: #beb08c, Wrap: true);
+@TpTimer = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 28, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center);
+@TpEyeC = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, HorizontalAlignment: Center);
+@TpInfoC = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, HorizontalAlignment: Center);
+@TpHintC = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, HorizontalAlignment: Center, Wrap: true);
+Group #HorseTrackHudRoot {
+  LayoutMode: Top;
+  Anchor: (Top: 40);
+  HitTestVisible: false;
+  Group {
+    LayoutMode: Left;
+    HitTestVisible: false;
+    Group {
+      FlexWeight: 1;
+    }
+    Group #HorseTrackPanel {
+      LayoutMode: Top;
+      Anchor: (Width: 340);
+      HitTestVisible: false;
+      Padding: (Left: 40, Right: 40, Top: 18, Bottom: 22);
+      Background: PatchStyle(TexturePath: "AetherWalk/ToolPanelC.png", HorizontalBorder: 40, VerticalBorder: 22);
+      Label #HorseTrackTitle {
+        Anchor: (Bottom: 2);
+        Style: @TpEyeC;
+        Text: "";
+      }
+      Group {
+        Anchor: (Top: 2, Bottom: 2, Height: 12);
+        LayoutMode: Left;
+        HitTestVisible: false;
+        Group {
+          FlexWeight: 1;
+        }
+        Group {
+          Anchor: (Width: 48, Height: 12);
+          Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #e6dcc0);
+        }
+        Group {
+          Anchor: (Width: 12, Height: 12);
+          Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #f3e5c5);
+        }
+        Group {
+          Anchor: (Width: 48, Height: 12);
+          Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #e6dcc0);
+        }
+        Group {
+          FlexWeight: 1;
+        }
+      }
+      Label #HorseTrackTimer {
+        Style: @TpTimer;
+        Text: "0.0";
+      }
+      Label #HorseTrackProgress {
+        Anchor: (Top: 2);
+        Style: @TpInfoC;
+        Text: "";
+      }
+      Label #HorseTrackStatus {
+        Anchor: (Top: 4);
+        Style: @TpHintC;
+        Text: "";
+      }
+    }
+    Group {
+      FlexWeight: 1;
+    }
+  }
+}

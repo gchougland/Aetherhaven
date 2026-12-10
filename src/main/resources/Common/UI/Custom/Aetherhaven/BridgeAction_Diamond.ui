@@ -1,5 +1,14 @@
 $M = "MuseumLedgerTheme_Diamond.ui";
-Group { LayoutMode: Left; Anchor: (Bottom: 6);
- Label #KeyLabel { Anchor: (Width: 105, Right: 8); Style: (...$M.@InkLabel, Wrap: true); }
- Label #DescLabel { FlexWeight: 1; Style: (...$M.@InkLabel, TextColor: #b7b6b1, Wrap: true); }
+// Diamond UI debug14: one-line key row like every tool HUD: gold key words in a 150 column, beige description.
+Group {
+  LayoutMode: Left;
+  Anchor: (Bottom: 3);
+  Label #KeyLabel {
+    Anchor: (Width: 150, Top: 2);
+    Style: (FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, Wrap: true);
+  }
+  Label #DescLabel {
+    FlexWeight: 1;
+    Style: (FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+  }
 }

@@ -1,23 +1,91 @@
 $M = "MuseumLedgerTheme_Diamond.ui";
-// Diamond style of PlotPlacementHud.ui: same ids.
-@Line = LabelStyle(...$M.@InkLabel, FontSize: 14, Wrap: true, VerticalAlignment: Center);
+$K = "DiamondKit_Diamond.ui";
+@TpEye = LabelStyle(FontName: "Secondary", FontSize: 9.5, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TpTitle = LabelStyle(FontName: "Secondary", FontSize: 19, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TpHint = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpInfo = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpGold = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #d6b46a, Wrap: true);
+@TpDim = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
+@TpWarn = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #e8a0a0, Wrap: true);
+// Diamond UI debug14: the same tool panel as every tool HUD.
 Group #PlacementHudRoot {
- Anchor: (Top: 72, Left: 20, Width: 470); LayoutMode: Top;
- Group { LayoutMode: Top; Padding: (Full: 16);
- Background: $M.@Frame; OutlineSize: 1; OutlineColor: #75694f;
- Group { LayoutMode: Left; Anchor: (Height: 52);
-  ItemIcon { Anchor: (Width: 46, Height: 46, Right: 12); ItemId: "Aetherhaven_Plot_Placement_Tool"; }
-  Group { LayoutMode: Top; FlexWeight: 1;
-   Label #PlacementHudTitle { Style: (...$M.@HeadLabel, FontSize: 15, HorizontalAlignment: Start, TextColor: #b7ad92); Anchor: (Height: 20); }
-   Label #PlacementBuilding { Style: (...$M.@HeadLabel, FontSize: 23, HorizontalAlignment: Start); Anchor: (Height: 30); }
+  Anchor: (Left: 10, Top: 14, Width: 502);
+  LayoutMode: Top;
+  HitTestVisible: false;
+  Group {
+    LayoutMode: Top;
+    HitTestVisible: false;
+    Padding: (Left: 22, Top: 20, Right: 108, Bottom: 40);
+    Background: PatchStyle(TexturePath: "AetherWalk/ToolPanel.png", HorizontalBorder: 110, VerticalBorder: 36);
+    Group {
+      Anchor: (Height: 42, Bottom: 8);
+      LayoutMode: Left;
+      HitTestVisible: false;
+      Group {
+        Anchor: (Width: 40, Height: 40, Top: 1, Right: 12);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+        ItemIcon {
+          Anchor: (Left: 9, Top: 9, Width: 22, Height: 22);
+          ItemId: "Aetherhaven_Plot_Placement_Tool";
+        }
+      }
+      Group {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        HitTestVisible: false;
+        Label #PlacementHudTitle {
+          Anchor: (Top: 3, Height: 14);
+          Style: @TpEye;
+          Text: "";
+        }
+        Label #PlacementBuilding {
+          Anchor: (Height: 24);
+          Style: @TpTitle;
+          Text: " ";
+        }
+      }
+    }
+    Group {
+      Anchor: (Top: 2, Bottom: 6, Height: 12);
+      LayoutMode: Left;
+      HitTestVisible: false;
+      Group {
+        Anchor: (Height: 12);
+        FlexWeight: 1;
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #e6dcc0);
+      }
+      Group {
+        Anchor: (Width: 12, Height: 12);
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #f3e5c5);
+      }
+      Group {
+        Anchor: (Height: 12);
+        FlexWeight: 1;
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #e6dcc0);
+      }
+    }
+    Label #PlacementMode {
+      Anchor: (Bottom: 2);
+      Style: @TpGold;
+      Text: " ";
+    }
+    Label #PlacementStatus {
+      Anchor: (Bottom: 8);
+      Style: @TpHint;
+      Text: " ";
+    }
+    Group #PlacementRows {
+      LayoutMode: Top;
+    }
+    Group {
+      Anchor: (Top: 2, Bottom: 6, Height: 1);
+      HitTestVisible: false;
+      Background: #f3e5c5(0.13);
+    }
+    Label #PlacementNote {
+      Style: @TpDim;
+      Text: " ";
+    }
   }
- }
- $M.@Rule {}
- Label #PlacementMode { Style: (...@Line, TextColor: #d6b46a); Anchor: (Bottom: 4); }
- Label #PlacementStatus { Style: @Line; Anchor: (Bottom: 6); }
- $M.@Rule {}
- Group #PlacementRows { LayoutMode: Top; }
- $M.@Rule {}
- Label #PlacementNote { Style: (...@Line, FontSize: 12, TextColor: #b7b6b1); }
-}
 }

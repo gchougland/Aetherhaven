@@ -366,24 +366,36 @@ $Sounds = "../Sounds.ui";
 );
 
 
+@TpEye = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TpTitle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 19, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TpTitleWrap = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 17, RenderBold: true, TextColor: #f3e5c5, Wrap: true);
+@TpHint = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
+@TpWarn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e8a0a0, Wrap: true);
+@TpMode = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpModeOn = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 8.5, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TpKey = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a);
+@TpKeyNav = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fb4d6);
+@TpKeySet = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #8fc48c);
+@TpKeyUndo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #e8a0a0);
+@TpKeyQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #96896c);
+@TpDesc = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpDescQ = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpRowInfo = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11.5, TextColor: #beb08c, Wrap: true);
 Group #ControlRow {
-  Anchor: (Bottom: 8);
+  Anchor: (Bottom: 3);
   LayoutMode: Left;
-  Group {
-    Anchor: (Top: 4, Right: 8, Width: 8, Height: 8);
-    HitTestVisible: false;
-    Background: PatchStyle(TexturePath: "AetherWalk/NB_Dia.png", Border: 0, Color: #b88585);
-  }
   Group #ActionWrap {
-    Anchor: (Width: 150);
+    Anchor: (Width: 150, Top: 2);
     LayoutMode: LeftWrap;
     Label #ModifierLabel {
-      Anchor: (Right: 6);
-      Style: @HdCapUndoQ;
+      Anchor: (Right: 5);
+      Style: @TpKeyQ;
       Text: "";
     }
     Label #KeyLabel {
-      Style: @HdCapUndoQ;
+      Style: @TpKeyQ;
       Text: "";
     }
   }
@@ -391,7 +403,7 @@ Group #ControlRow {
     FlexWeight: 1;
     LayoutMode: Top;
     Label #DescLabel {
-      Style: @HdDescQ;
+      Style: @TpDescQ;
       Text: "";
     }
   }

@@ -1,15 +1,19 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: a resident at the outpost: face in a diamond, bold name, dim posting, gold skill; a plain row with a hairline.
 
 Group #OutpostResidentEntry {
   LayoutMode: Left;
-  Anchor: (Height: 76, Bottom: 6);
-  Padding: (Horizontal: 10, Vertical: 6);
+  Anchor: (Height: 74);
+  Padding: (Horizontal: 4, Vertical: 6);
   Background: $B.@Paper;
 
+  Group { Anchor: (Width: 56, Height: 56, Right: 14, Top: 3); Background: $K.@Frame;
   AssetImage #PersonPortrait {
-    Anchor: (Width: 60, Height: 60, Right: 12, Top: 2);
+    Anchor: (Left: 14, Top: 14, Width: 28, Height: 28);
     FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+  }
   }
 
   Group {
@@ -18,19 +22,19 @@ Group #OutpostResidentEntry {
 
     Label #PersonName {
       Anchor: (Height: 24);
-      Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, TextColor: #f3e5c5);
+      Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, RenderBold: true, TextColor: #f3e5c5);
       Text: "";
     }
 
     Label #PersonPosting {
       Anchor: (Height: 20);
-      Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #b7b6b1);
+      Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #96896c);
       Text: "";
     }
 
     Label #PersonWhy {
       Anchor: (Height: 18);
-      Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #c98a84);
+      Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #c98a84);
       Text: "";
     }
   }
@@ -40,7 +44,7 @@ Group #OutpostResidentEntry {
     Anchor: (Width: 250, Top: 10);
 
     AssetImage #PersonSkillIcon {
-      Anchor: (Width: 32, Height: 32, Right: 8);
+      Anchor: (Width: 22, Height: 22, Right: 8, Top: 6);
       AssetPath: "UI/Custom/pickaxe.png";
     }
 
@@ -50,13 +54,13 @@ Group #OutpostResidentEntry {
 
       Label #PersonSkillLevel {
         Anchor: (Height: 20);
-        Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #d6b46a);
+        Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #d6b46a);
         Text: "";
       }
 
       Label #PersonRate {
         Anchor: (Height: 18);
-        Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7b6b1);
+        Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c);
         Text: "";
       }
     }

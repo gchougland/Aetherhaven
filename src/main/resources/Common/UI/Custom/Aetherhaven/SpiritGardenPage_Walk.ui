@@ -469,9 +469,9 @@ $C.@PageOverlay { LayoutMode: Middle;
      ProgressBar #Growth {
        Anchor: (Height: 14, Top: 4, Bottom: 6);
        Value: 0.0;
-       Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
-       Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
-       BarTexturePath: "AetherWalk/AF_Bar.png";
+       Background: PatchStyle(Color: #26221b);
+       Bar: PatchStyle(Color: #d6b46a);
+       
      }
      Label #PlanterStatus { Text: ""; Anchor: (Height: 44); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, Wrap: true, TextColor: @Leaf); }
     }

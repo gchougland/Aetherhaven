@@ -92,6 +92,7 @@ final class InfoHud {
 
    static void drop(UUID var0) {
       STATES.remove(var0);
+      QuestLetters.forget(var0);
    }
 
    static synchronized void start() {
@@ -311,13 +312,14 @@ final class InfoHud {
       }
 
       if (var4) {
-         var19.set("#WResRow.Visible", var3.res != null);
-         var19.set("#GoldRightContent.Visible", var3.reveal >= 1);
+         GoldMode.set(var19, "#WResRow.Visible", var3.res != null, var3);
+         GoldMode.set(var19, "#GoldRightContent.Visible", var3.reveal >= 1, var3);
          applyRes(var19, var3.res, var3.reveal);
          var21 = true;
       }
 
-      return var21 ? var19.getCommands() : null;
+      // Diamond UI: the quest objectives are drawn from letter pictures with the HUD's soft shadow (QuestLetters)
+      return QuestLetters.quest(var21 ? var19.getCommands() : null, var1, var0, var2);
    }
 
    static int[] dots(String var0) {
@@ -415,9 +417,9 @@ final class InfoHud {
       String var4 = "#QuestRow" + var3 + " #Q" + var3 + "TG";
       String var5 = var1.qTitle[var2];
       if (var5 != null && !var5.isEmpty() && NameFont.fits(var5, 36)) {
-         double var6 = NameFont.layout(var5, (double)16.0F, (double)330.0F).width();
+         double var6 = DiamondHudShadow.titleWidth(var5, (double)16.0F, (double)330.0F);
          int var8 = var1.season;
-         NameFont.show(var0, var4, "Q" + var3 + "T", var5, (double)16.0F, (double)330.0F, 26, 0, (String)null, (double)0.0F, (var3x) -> titleTint(var8, var3x / var6), 36);
+         DiamondHudShadow.show(var0, var4, "Q" + var3 + "T", var5, (double)16.0F, (double)330.0F, 26, 0, (String)null, (double)0.0F, (var3x) -> titleTint(var8, var3x / var6), 36);
          Anchor var9 = new Anchor();
          var9.setRight(Value.of(0));
          var9.setTop(Value.of(9));
@@ -434,11 +436,11 @@ final class InfoHud {
    }
 
    static boolean rowVisible(St var0) {
-      return var0.wantGold && (var0.coins || var0.res != null || var0.rowShown);
+      return GoldMode.want(var0) && (var0.coins || var0.res != null || GoldMode.shown(var0));
    }
 
    static int statusHeight(St var0) {
-      return 58 + (!var0.wantGold || !var0.coins && var0.res == null && !var0.rowShown ? 0 : 30) + (var0.placeOn ? 30 : 0);
+      return 58 + (!GoldMode.want(var0) || !var0.coins && var0.res == null && !GoldMode.shown(var0) ? 0 : 30) + (var0.placeOn ? 30 : 0);
    }
 
    static String rawText(String var0) {
@@ -659,7 +661,7 @@ final class InfoHud {
       }
 
       if (NameFont.fits(var1) && CLOCK.matcher(var1).matches()) {
-         NameFont.show(var0, "#WClockGlyphs", "WC", var1.trim(), (double)20.0F, (double)0.0F, 26, 0, (String)null);
+         DiamondHudShadow.show(var0, "#WClockGlyphs", "WC", var1.trim(), (double)20.0F, (double)0.0F, 26, 0, (String)null);
          double var7 = Math.ceil(NameFont.measure(var1.trim(), (double)20.0F));
          var0.setObject("#WClockGlyphs.Anchor", box((int)((double)350.0F - var7), 15, (int)var7, 26));
          var0.set("#WClockGlyphs.Visible", true);
@@ -675,37 +677,37 @@ final class InfoHud {
    static void applyDate(UICommandBuilder var0, String var1) {
       Matcher var2 = DATE.matcher(var1 == null ? "" : var1);
       int var3 = var2.matches() ? seasonIndex(var2.group(1)) : -1;
-      var0.set("#WDia.Visible", var3 >= 0);
+      DiamondHudShadow.setBool(var0, "#WDia.Visible", var3 >= 0);
       if (var3 >= 0) {
          var0.setObject("#WDia.Background", (new PatchStyle(Value.of("Aetherhaven/AetherWalk/WDia.png"))).setColor(Value.of(diaTint(var3))));
       }
 
       for(int var4 = 0; var4 < 4; ++var4) {
          String var10001 = SEASONS[var4];
-         var0.set("#WIco" + var10001 + ".Visible", var4 == var3);
+         DiamondHudShadow.setBool(var0, "#WIco" + var10001 + ".Visible", var4 == var3);
          var10001 = SEASONS[var4];
-         var0.set("#WRule" + var10001 + ".Visible", var4 == var3);
+         DiamondHudShadow.setBool(var0, "#WRule" + var10001 + ".Visible", var4 == var3);
       }
 
       if (var3 >= 0 && NameFont.fits(var2.group(1)) && NameFont.fits(var2.group(2))) {
          String var10 = var2.group(1);
          String var5 = var2.group(2);
-         NameFont.show(var0, "#WSeasonGlyphs", "WS", var10, (double)21.0F, (double)0.0F, 26, 0, tint(var3), (double)65.0F, (var1x) -> gradTint(var3, var1x));
+         DiamondHudShadow.show(var0, "#WSeasonGlyphs", "WS", var10, (double)21.0F, (double)0.0F, 26, 0, tint(var3), (double)65.0F, (var1x) -> gradTint(var3, var1x));
          double var6 = Math.ceil(NameFont.measure(var10, (double)21.0F));
          var0.setObject("#WSeasonGlyphs.Anchor", box(65, 15, (int)var6, 26));
-         NameFont.show(var0, "#WDayGlyphs", "WD", var5, (double)21.0F, (double)0.0F, 26, 0, (String)null, (double)65.0F + var6 + (double)9.0F, (var1x) -> gradTint(var3, var1x));
+         DiamondHudShadow.show(var0, "#WDayGlyphs", "WD", var5, (double)21.0F, (double)0.0F, 26, 0, (String)null, (double)65.0F + var6 + (double)9.0F, (var1x) -> gradTint(var3, var1x));
          double var8 = Math.ceil(NameFont.measure(var5, (double)21.0F));
          var0.setObject("#WDayGlyphs.Anchor", box((int)((double)65.0F + var6 + (double)9.0F), 15, (int)var8, 26));
-         var0.set("#WSeasonGlyphs.Visible", true);
-         var0.set("#WDayGlyphs.Visible", true);
-         var0.set("#WDateFallback.Visible", false);
-         var0.set("#WYear.Text", "Year " + var2.group(3));
+         DiamondHudShadow.setBool(var0, "#WSeasonGlyphs.Visible", true);
+         DiamondHudShadow.setBool(var0, "#WDayGlyphs.Visible", true);
+         DiamondHudShadow.setBool(var0, "#WDateFallback.Visible", false);
+         DiamondHudShadow.setText(var0, "#WYear.Text", "Year " + var2.group(3));
       } else {
-         var0.set("#WSeasonGlyphs.Visible", false);
-         var0.set("#WDayGlyphs.Visible", false);
-         var0.set("#WDateFallback.Text", var1 == null ? "" : var1.trim());
-         var0.set("#WDateFallback.Visible", true);
-         var0.set("#WYear.Text", "");
+         DiamondHudShadow.setBool(var0, "#WSeasonGlyphs.Visible", false);
+         DiamondHudShadow.setBool(var0, "#WDayGlyphs.Visible", false);
+         DiamondHudShadow.setText(var0, "#WDateFallback.Text", var1 == null ? "" : var1.trim());
+         DiamondHudShadow.setBool(var0, "#WDateFallback.Visible", true);
+         DiamondHudShadow.setText(var0, "#WYear.Text", "");
       }
 
    }
@@ -891,8 +893,9 @@ final class InfoHud {
                   }
                }
 
-               // The gold always shows, like Aetherhaven's own panel; the journal's gold toggle (wantGold) still hides it.
-               update(var6, var9, true, var19);
+               // The gold shows always (journal "Show total gold": On), only at shops, shop spots, quest boards and plot signs (Auto),
+               // or never (Off: the journal's gold toggle, wantGold, hides it). See GoldMode.
+               update(var6, var9, GoldMode.coins(var6, var9, var16), var19);
             }
          }
       }
@@ -901,6 +904,7 @@ final class InfoHud {
 
    static void update(PlayerRef var0, Player var1, boolean var2, int[] var3) {
       St var4 = state(var0.getUuid());
+      GoldMode.tick(var0, var1, var4);
       int[] var5 = var4.res;
       boolean var6 = !Arrays.equals(var5, var3);
       boolean var7 = var4.coins != var2;
@@ -915,8 +919,8 @@ final class InfoHud {
          if (var9 && !var8) {
             var4.rowShown = true;
             var4.reveal = 1;
-            var10.set("#GoldRow.Visible", var4.wantGold);
-            var10.set("#GoldRightContent.Visible", true);
+            GoldMode.set(var10, "#GoldRow.Visible", GoldMode.want(var4), var4);
+            GoldMode.set(var10, "#GoldRightContent.Visible", true, var4);
             var11 = true;
          } else if (!var9 && var8) {
             ++var4.revealGen;
@@ -927,8 +931,8 @@ final class InfoHud {
             } else {
                var4.rowShown = false;
                var4.reveal = 0;
-               var10.set("#GoldRow.Visible", false);
-               var10.set("#GoldRightContent.Visible", false);
+               GoldMode.set(var10, "#GoldRow.Visible", false, var4);
+               GoldMode.set(var10, "#GoldRightContent.Visible", false, var4);
             }
          } else if (var9 && var3 == null && var4.reveal > 1) {
             if (var5 != null) {
@@ -944,7 +948,7 @@ final class InfoHud {
          }
 
          if (!var12) {
-            var10.set("#WResRow.Visible", var3 != null);
+            GoldMode.set(var10, "#WResRow.Visible", var3 != null, var4);
             applyRes(var10, var3, var4.reveal);
          }
 
@@ -958,7 +962,7 @@ final class InfoHud {
          }
 
          send(var0, var1, var10);
-         if (var11 && var4.wantGold) {
+         if (var11 && GoldMode.want(var4)) {
             reveal(var0, var4, ++var4.revealGen);
          }
 
@@ -969,7 +973,7 @@ final class InfoHud {
       }
    }
 
-   private static void send(PlayerRef var0, Player var1, UICommandBuilder var2) {
+   static void send(PlayerRef var0, Player var1, UICommandBuilder var2) {
       if (Switches.diamond(var0)) {
          CustomUIHud var3 = var1.getHudManager().getCustomHud("Aetherhaven.CoreHud");
          if (var3 != null) {
@@ -1038,12 +1042,12 @@ final class InfoHud {
                         UICommandBuilder var5 = new UICommandBuilder();
                         applyRes(var5, var1.fadeRes, var1.reveal);
                         if (var1.reveal <= var1.fadeFloor && var1.fadeFloor > 0) {
-                           var5.set("#WResRow.Visible", false);
+                           GoldMode.set(var5, "#WResRow.Visible", false, var1);
                         } else if (var1.reveal <= 0) {
                            var1.rowShown = false;
-                           var5.set("#WResRow.Visible", false);
-                           var5.set("#GoldRow.Visible", false);
-                           var5.set("#GoldRightContent.Visible", false);
+                           GoldMode.set(var5, "#WResRow.Visible", false, var1);
+                           GoldMode.set(var5, "#GoldRow.Visible", false, var1);
+                           GoldMode.set(var5, "#GoldRightContent.Visible", false, var1);
                            var5.setObject("#StatusPanel.Anchor", anchor(var1, true));
                            if (var1.qTop != null) {
                               var5.setObject("#QuestPanel.Anchor", anchor(var1, false));

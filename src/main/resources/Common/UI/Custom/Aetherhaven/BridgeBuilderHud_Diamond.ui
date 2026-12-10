@@ -1,28 +1,114 @@
 $M = "MuseumLedgerTheme_Diamond.ui";
-@Line = LabelStyle(...$M.@InkLabel, FontSize: 14, Wrap: true, VerticalAlignment: Center);
+$K = "DiamondKit_Diamond.ui";
+@TpEye = LabelStyle(FontName: "Secondary", FontSize: 9.5, LetterSpacing: 2.4, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TpTitle = LabelStyle(FontName: "Secondary", FontSize: 19, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TpHint = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #beb08c, Wrap: true);
+@TpInfo = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
+@TpGold = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #d6b46a, Wrap: true);
+@TpDim = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #96896c, Wrap: true);
+@TpWarn = LabelStyle(FontName: "Secondary", FontSize: 12, TextColor: #e8a0a0, Wrap: true);
+// Diamond UI debug14: the same tool panel as every tool HUD.
 Group #BridgeHudRoot {
- Anchor: (Top: 72, Left: 20, Width: 444); LayoutMode: Top;
- Group { LayoutMode: Top; Padding: (Full: 16);
- Background: $M.@Frame; OutlineSize: 1; OutlineColor: #75694f;
- Group { LayoutMode: Left; Anchor: (Height: 52);
-  ItemIcon { Anchor: (Width: 46, Height: 46, Right: 12); ItemId: "Aetherhaven_Bridge_Builder"; }
-  Label #BridgeHudTitle { FlexWeight: 1; Style: (...$M.@HeadLabel, FontSize: 25, HorizontalAlignment: Start); }
- }
- $M.@Rule {}
- Label #BridgeHelp { Style: @Line; Anchor: (Bottom: 6); }
- Label #EndsLine { Style: @Line; Anchor: (Height: 24); }
- Group { LayoutMode: Left; Anchor: (Height: 40);
-  Label #StyleLine { FlexWeight: 1; Style: (...$M.@HeadLabel, FontSize: 21, HorizontalAlignment: Start); }
-  Label #Dimensions { Anchor: (Width: 152); Style: (...@Line, TextColor: #d6b46a, HorizontalAlignment: End); }
- }
- Group #CostRow { LayoutMode: Left;
-  ItemIcon { Anchor: (Width: 24, Height: 24, Right: 8); ItemId: "Aetherhaven_Prop_Supply_Stack"; }
-  Label #CostLine { FlexWeight: 1; Style: @Line; }
- }
- Label #WarnLine { Style: (...@Line, TextColor: #efa18c); }
- $M.@Rule {}
- Group #BridgeRows { LayoutMode: Top; }
- $M.@Rule {}
- Label #KeysNote { Style: (...@Line, TextColor: #b7b6b1); }
-}
+  Anchor: (Left: 10, Top: 14, Width: 502);
+  LayoutMode: Top;
+  HitTestVisible: false;
+  Group {
+    LayoutMode: Top;
+    HitTestVisible: false;
+    Padding: (Left: 22, Top: 20, Right: 108, Bottom: 40);
+    Background: PatchStyle(TexturePath: "AetherWalk/ToolPanel.png", HorizontalBorder: 110, VerticalBorder: 36);
+    Group {
+      Anchor: (Height: 42, Bottom: 8);
+      LayoutMode: Left;
+      HitTestVisible: false;
+      Group {
+        Anchor: (Width: 40, Height: 40, Top: 1, Right: 12);
+        HitTestVisible: false;
+        Background: (TexturePath: "AetherWalk/ShopDiamond.png");
+        ItemIcon {
+          Anchor: (Left: 9, Top: 9, Width: 22, Height: 22);
+          ItemId: "Aetherhaven_Bridge_Builder";
+        }
+      }
+      Group {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        HitTestVisible: false;
+        Label #BridgeHudTitle {
+          Anchor: (Top: 3, Height: 14);
+          Style: @TpEye;
+          Text: "";
+        }
+        Label #StyleLine {
+          Anchor: (Height: 24);
+          Style: @TpTitle;
+          Text: " ";
+        }
+      }
+    }
+    Group {
+      Anchor: (Top: 2, Bottom: 6, Height: 12);
+      LayoutMode: Left;
+      HitTestVisible: false;
+      Group {
+        Anchor: (Height: 12);
+        FlexWeight: 1;
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a8.png", Border: 0, Color: #e6dcc0);
+      }
+      Group {
+        Anchor: (Width: 12, Height: 12);
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleDia_a8.png", Border: 0, Color: #f3e5c5);
+      }
+      Group {
+        Anchor: (Height: 12);
+        FlexWeight: 1;
+        Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a8.png", Border: 0, Color: #e6dcc0);
+      }
+    }
+    Label #BridgeHelp {
+      Anchor: (Bottom: 6);
+      Style: @TpHint;
+      Text: " ";
+    }
+    Label #Dimensions {
+      Anchor: (Bottom: 2);
+      Style: @TpInfo;
+      Text: " ";
+    }
+    Label #EndsLine {
+      Anchor: (Bottom: 4);
+      Style: @TpDim;
+      Text: " ";
+    }
+    Group #CostRow {
+      Anchor: (Bottom: 4);
+      LayoutMode: Left;
+      ItemIcon {
+        Anchor: (Width: 20, Height: 20, Right: 8);
+        ItemId: "Aetherhaven_Prop_Supply_Stack";
+      }
+      Label #CostLine {
+        FlexWeight: 1;
+        Style: @TpInfo;
+        Text: " ";
+      }
+    }
+    Label #WarnLine {
+      Anchor: (Bottom: 4);
+      Style: @TpWarn;
+      Text: " ";
+    }
+    Group {
+      Anchor: (Height: 4);
+    }
+    Group #BridgeRows {
+      LayoutMode: Top;
+    }
+    // the keys show bottom right in 5.0.0, so the note about them stays hidden (the code still fills it)
+    Label #KeysNote {
+      Style: @TpDim;
+      Visible: false;
+      Text: " ";
+    }
+  }
 }

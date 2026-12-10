@@ -462,9 +462,9 @@ $C.@PageOverlay { LayoutMode: Middle;
      ProgressBar #CareReserve {
        Anchor: (Height: 14, Top: 10, Bottom: 12);
        Value: 0.0;
-       Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
-       Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
-       BarTexturePath: "AetherWalk/AF_Bar.png";
+       Background: PatchStyle(Color: #26221b);
+       Bar: PatchStyle(Color: #d6b46a);
+       
      }
      Label #CareTime { Anchor: (Height: 28); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #beb08c); }
     }

@@ -1,26 +1,47 @@
 $C = "../Common.ui";
 $M = "MuseumLedgerTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: title plate, big gold count, rooms as plain sections, dashed footer.
 // S5 The Prep Desk's report (m2-screens): what was placed, room by room, and what was refused.
 $C.@PageOverlay { LayoutMode: Middle;
- Group #PrepFrame { Anchor: (Width: 800, Height: 680); Background: $M.@Frame; OutlineSize: 1; OutlineColor: #726750; Padding: (Full: 6);
-  Group #PrepPage { Background: $M.@Page; Padding: (Full: 24, Top: 18); LayoutMode: Top;
-   Label #PrepTitle { Anchor: (Height: 52); Style: (...$M.@HeadLabel, FontSize: 36); }
-   Group { Anchor: (Height: 16);
-    Group { Anchor: (Top: 8, Height: 1); Background: #363636; }
-    Group { Anchor: (Width: 56, Height: 16); Background: $M.@Seal; }
-   }
-   Label #PrepSummary { Anchor: (Height: 32, Top: 8); Style: (FontName: "Secondary", FontSize: 24, TextColor: #f3e5c5, HorizontalAlignment: Center); }
-   Label #PrepLine { Anchor: (Height: 34); Style: (...$M.@InkLabel, FontSize: 15, HorizontalAlignment: Center, TextColor: #b7b6b1); }
-   $M.@Rule {}
+ Group #PrepFrame { Anchor: (Width: 800, Height: 700); Background: $M.@Frame; LayoutMode: Full;
+  // title plate (Diamond UI): plate, pinned diamonds, gold fades, glow
+  Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+  }
+  Group { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+    Group { Anchor: (Width: 262, Height: 34); LayoutMode: Full;
+      Group { Anchor: (Left: 14, Top: 0, Width: 234, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+      Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 236, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+      Group { Anchor: (Left: 59, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0050.png"); }
+      Group { Anchor: (Left: 73, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+      Group { Anchor: (Left: 87, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+      Group { Anchor: (Left: 100, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0070.png"); }
+      Group { Anchor: (Left: 120, Top: 8, Width: 14, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0052.png"); }
+      Group { Anchor: (Left: 136, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0065.png"); }
+      Group { Anchor: (Left: 148, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0070.png"); }
+      Group { Anchor: (Left: 161, Top: 8, Width: 15, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_006f.png"); }
+      Group { Anchor: (Left: 177, Top: 8, Width: 13, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0072.png"); }
+      Group { Anchor: (Left: 191, Top: 8, Width: 12, Height: 19); Background: (TexturePath: "AetherWalk/NameGlyph_0074.png"); }
+    }
+    Group { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+  }
+  Group #PrepPage { Background: $M.@Page; Anchor: (Left: 32, Right: 32, Top: 60, Bottom: 22); LayoutMode: Top;
+   Label #PrepTitle { Anchor: (Height: 20); Style: (...$K.@TmEyebrowGoldC, FontSize: 11); }
+   Label #PrepSummary { Anchor: (Height: 34, Top: 4); Style: (...$K.@TmGold, FontSize: 24, HorizontalAlignment: Center); }
+   Label #PrepLine { Anchor: (Height: 26); Style: (...$K.@TmDimC, FontSize: 13); }
+   $K.@RuleDia { Anchor: (Height: 14, Top: 4, Bottom: 10); }
    Group #PrepScroll { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle;
     Group #PrepRooms { LayoutMode: Top; }
-    Label #PrepRefusedHead { Anchor: (Height: 22, Top: 6); Text: "LEFT IN YOUR PACK"; Visible: false; Style: $M.@SmallHead; }
+    Label #PrepRefusedHead { Anchor: (Height: 22, Top: 10); Text: "LEFT IN YOUR PACK"; Visible: false; Style: $M.@SmallHead; }
     Group #PrepRefused { LayoutMode: Top; }
    }
-   $M.@Rule {}
+   $K.@Dash { Anchor: (Height: 3, Top: 6, Bottom: 6); }
    Group { Anchor: (Height: 40, Top: 4); LayoutMode: Right;
     Button #PrepClose { Anchor: (Width: 132, Height: 36); Style: $M.@ButtonStyle;
-     Label #PrepCloseText { Text: "Close"; Style: $M.@ButtonLabel; HitTestVisible: false; }
+     Label #PrepCloseText { Text: "Close"; Anchor: (Full: 0); Style: $M.@ButtonLabel; HitTestVisible: false; }
     }
    }
   }

@@ -1,67 +1,57 @@
 // Diamond style of ToolHudKeyRow.ui. Same ids, so the same Java fills both.
+// Diamond UI debug14: one-line key row like every tool HUD: small key caps, gold action words, beige description.
 
 Group #KeyRow {
   LayoutMode: Left;
-  Anchor: (Bottom: 8);
-
+  Anchor: (Bottom: 3);
   Group #CapWrap {
     LayoutMode: Left;
-    Anchor: (Width: 96, Right: 8);
-
+    Anchor: (Width: 72, Right: 4);
     Group #ModCap {
       LayoutMode: Left;
-      Anchor: (Height: 20, Right: 4);
+      Anchor: (Height: 16, Right: 3);
       Padding: (Full: 1);
-      Background: PatchStyle(Color: #8a7a52);
+      Background: PatchStyle(Color: #8a7440);
       Visible: false;
-
       Group {
         LayoutMode: Left;
-        Padding: (Horizontal: 6);
-        Background: PatchStyle(Color: #1b1f29);
-
+        Padding: (Horizontal: 4);
+        Background: PatchStyle(Color: #0c0d10);
         Label #ModCapLabel {
-          Style: (FontName: "Secondary", FontSize: 11, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #e6dcc0, VerticalAlignment: Center);
+          Style: (FontName: "Secondary", FontSize: 9, LetterSpacing: 0.8, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
           Text: "";
         }
       }
     }
-
     Group #KeyCap {
       LayoutMode: Left;
-      Anchor: (Height: 20);
+      Anchor: (Height: 16, Right: 3);
       Padding: (Full: 1);
-      Background: PatchStyle(Color: #8a7a52);
-
+      Background: PatchStyle(Color: #8a7440);
       Group {
         LayoutMode: Left;
-        Padding: (Horizontal: 6);
-        Background: PatchStyle(Color: #1b1f29);
-
+        Padding: (Horizontal: 4);
+        Background: PatchStyle(Color: #0c0d10);
         Label #KeyCapLabel {
-          Style: (FontName: "Secondary", FontSize: 11, LetterSpacing: 1.2, RenderBold: true, RenderUppercase: true, TextColor: #e6dcc0, VerticalAlignment: Center);
+          Style: (FontName: "Secondary", FontSize: 9, LetterSpacing: 0.8, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
           Text: "";
         }
       }
     }
   }
-
   Group #ActionWrap {
     LayoutMode: Top;
-    Anchor: (Width: 128, Right: 8);
-
+    Anchor: (Width: 74, Top: 2);
     Label #ActionLabel {
-      Style: (FontName: "Secondary", FontSize: 13, RenderBold: true, TextColor: #f3e5c5, Wrap: true);
+      Style: (FontName: "Secondary", FontSize: 9.5, LetterSpacing: 1.0, RenderBold: true, RenderUppercase: true, TextColor: #d6b46a, Wrap: true);
       Text: "";
     }
   }
-
   Group #DescWrap {
     FlexWeight: 1;
     LayoutMode: Top;
-
     Label #DescLabel {
-      Style: (FontName: "Secondary", FontSize: 13, TextColor: #b7ad92, Wrap: true);
+      Style: (FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true);
       Text: "";
     }
   }

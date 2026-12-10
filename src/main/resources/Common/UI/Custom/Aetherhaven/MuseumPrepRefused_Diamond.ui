@@ -1,10 +1,13 @@
 $M = "MuseumLedgerTheme_Diamond.ui";
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: a piece left in the pack: plain row, slot, bold name, soft red reason.
 Group { Anchor: (Height: 68);
- Group #Refused { Anchor: (Bottom: 4); Background: $M.@Card; OutlineSize: 1; OutlineColor: #363636;
+ Group #Refused { Anchor: (Bottom: 0); Background: $M.@Page;
+  Group { Anchor: (Left: 2, Right: 2, Bottom: 0, Height: 1); Background: #f3e5c5(0.06); }
   Group { Anchor: (Left: 4, Top: 2, Width: 44, Height: 44); Background: $M.@Slot;
    ItemIcon #RefusedIcon { Anchor: (Left: 8, Top: 8, Width: 28, Height: 28); }
   }
-  Label #RefusedName { Anchor: (Left: 58, Top: 4, Right: 8, Height: 18); Style: (...$M.@InkLabel, FontSize: 13, RenderBold: true); }
-  Label #RefusedWhy { Anchor: (Left: 58, Top: 23, Right: 8, Height: 36); Style: (...$M.@InkLabel, Wrap: true, FontSize: 14, TextColor: #b7b6b1); }
+  Label #RefusedName { Anchor: (Left: 58, Top: 4, Right: 8, Height: 18); Style: (...$K.@TmCardName, FontSize: 13); }
+  Label #RefusedWhy { Anchor: (Left: 58, Top: 23, Right: 8, Height: 36); Style: (...$K.@TmRed, FontSize: 12); }
  }
 }

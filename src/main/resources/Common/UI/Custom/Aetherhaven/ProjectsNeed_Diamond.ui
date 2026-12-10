@@ -1,12 +1,19 @@
 $C = "../Common.ui";
 $B = "MailboxTheme_Diamond.ui";
 $L = "LockpickTheme_Diamond.ui";
-Group { LayoutMode: Left; Anchor: (Height: 56, Bottom: 4); Background: $B.@Cork; Padding: (Left: 6, Right: 6, Top: 4, Bottom: 4);
- ItemIcon #NeedIcon { Anchor: (Width: 36, Height: 36, Right: 8); }
- Group { FlexWeight: 1; LayoutMode: Top;
-  Label #NeedName { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 13, RenderBold: true); }
-  Label #NeedCarried { Anchor: (Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 11, TextColor: #b7b6b1); }
+$K = "DiamondKit_Diamond.ui";
+// Diamond UI: one thing the project needs: item slot, name over dim "carried", gold count, small Give plate.
+Group { LayoutMode: Top; Anchor: (Height: 56);
+Group { LayoutMode: Left; Anchor: (Height: 55); Padding: (Left: 2, Right: 2, Top: 6, Bottom: 5);
+ Group { Anchor: (Width: 44, Height: 44, Right: 12); Background: $K.@Slot;
+  ItemIcon #NeedIcon { Anchor: (Left: 7, Top: 7, Width: 30, Height: 30); }
  }
- Label #NeedCount { Anchor: (Width: 80); Style: (...$C.@DefaultLabelStyle, FontSize: 13, HorizontalAlignment: End, VerticalAlignment: Center); }
- TextButton #Give { Style: $L.@ButtonStyle; Text: "Give"; Anchor: (Width: 70, Height: 34, Left: 8); }
+ Group { FlexWeight: 1; LayoutMode: Top; Padding: (Top: 3);
+  Label #NeedName { Anchor: (Height: 20); Style: (...$K.@TmCardName, FontSize: 13); }
+  Label #NeedCarried { Anchor: (Height: 16); Style: (...$K.@TmDim, FontSize: 11); }
+ }
+ Label #NeedCount { Anchor: (Width: 90); Style: (...$K.@TmAmount, FontSize: 14, HorizontalAlignment: End); }
+ TextButton #Give { Style: $K.@WGhost; Text: "Give"; Anchor: (Width: 108, Height: 32, Left: 12, Top: 6); }
+}
+$K.@Hair {}
 }
