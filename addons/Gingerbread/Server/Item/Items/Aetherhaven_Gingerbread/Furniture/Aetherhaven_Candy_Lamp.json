@@ -1,0 +1,79 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Candy_Lamp.name"
+  },
+  "ItemLevel": 10,
+  "MaxStack": 64,
+  "Categories": [
+    "Furniture.Furniture"
+  ],
+  "PlayerAnimationsId": "Block",
+  "Set": "Aetherhaven_Gingerbread",
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Food_Candy_Cane",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Furniture_Bench",
+        "Type": "Crafting",
+        "Categories": [
+          "Furniture_Lighting"
+        ]
+      }
+    ],
+    "OutputQuantity": 2
+  },
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": "Block_Secondary"
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven_Gingerbread/Furniture/Candy_Lamp.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven_Gingerbread/Furniture/Candy_Lamp_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Aetherhaven_Gingerbread_Candy_Lamp",
+    "VariantRotation": "NESW",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "ItemId": "Aetherhaven_Candy_Lamp"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Glass",
+    "PhysicalMaterialId": "Wood",
+    "ParticleColor": "#c3303b",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "Light": {
+      "Color": "#eca"
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven_Gingerbread"
+    ]
+  }
+}

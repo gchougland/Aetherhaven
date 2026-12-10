@@ -1,0 +1,183 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token_Barn",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_barn",
+  "displayName": "Gingerbread Barn",
+  "description": "A frosted gambrel barn with five iced-picket pens, a hay loft and a farming bench for Thalen's herd.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Barn.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    3,
+    1,
+    -6
+  ],
+  "productionStorageLocalPos": [
+    -4,
+    1,
+    -6
+  ],
+  "boundsLocal": {
+    "min": [
+      -7,
+      0,
+      -8
+    ],
+    "max": [
+      6,
+      12,
+      8
+    ]
+  },
+  "countsAsConstructionId": "plot_barn",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 56,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 600
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 40
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 200
+    },
+    {
+      "itemId": "Bench_Farming",
+      "count": 1
+    }
+  ],
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 3,
+  "autonomyNavRoofExclusionYBelowMaxY": 6,
+  "pois": [
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": 1,
+      "tags": [
+        "workActivity:craft",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Bench_Farming",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "rancher",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -1,
+      "localY": 1,
+      "localZ": -3,
+      "tags": [
+        "workActivity:craft",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Wood_Lightwood_Fence_Gate",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "rancher",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 0,
+      "localY": 1,
+      "localZ": -3,
+      "tags": [
+        "workActivity:craft",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Wood_Lightwood_Fence_Gate",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "rancher",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -1,
+      "localY": 1,
+      "localZ": 5,
+      "tags": [
+        "workActivity:craft",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Wood_Lightwood_Fence_Gate",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "rancher",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 0,
+      "localY": 1,
+      "localZ": 5,
+      "tags": [
+        "workActivity:craft",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Wood_Lightwood_Fence_Gate",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "rancher",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -4,
+      "localY": 1,
+      "localZ": -3,
+      "tags": [
+        "BARN_PEN"
+      ],
+      "capacity": 1,
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": -3,
+      "tags": [
+        "BARN_PEN"
+      ],
+      "capacity": 1,
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": -4,
+      "localY": 1,
+      "localZ": 1,
+      "tags": [
+        "BARN_PEN"
+      ],
+      "capacity": 1,
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -4,
+      "localY": 1,
+      "localZ": 5,
+      "tags": [
+        "BARN_PEN"
+      ],
+      "capacity": 1,
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": 5,
+      "tags": [
+        "BARN_PEN"
+      ],
+      "capacity": 1,
+      "interactionTargetYawDegrees": 90
+    }
+  ]
+}

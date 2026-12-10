@@ -1,0 +1,77 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token_Stables",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_stables",
+  "displayName": "Gingerbread Stables",
+  "description": "A long gingerbread stable with three stalls and a tack room, facing a chocolate paddock where Wren's horses wait.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Stables.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -5,
+    1,
+    5
+  ],
+  "boundsLocal": {
+    "min": [
+      -9,
+      0,
+      -7
+    ],
+    "max": [
+      9,
+      12,
+      7
+    ]
+  },
+  "countsAsConstructionId": "plot_stables",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 60,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 380
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 130
+    }
+  ],
+  "tags": [
+    "work"
+  ],
+  "touristDestination": true,
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 3,
+  "pois": [
+    {
+      "localX": -6,
+      "localY": 1,
+      "localZ": 3,
+      "tags": [
+        "workActivity:leisure",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "stablemaster",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": 2,
+      "localY": 1,
+      "localZ": -3,
+      "tags": [
+        "HORSE_PADDOCK"
+      ],
+      "interactionTargetYawDegrees": 0
+    }
+  ]
+}

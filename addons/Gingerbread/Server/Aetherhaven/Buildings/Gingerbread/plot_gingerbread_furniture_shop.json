@@ -1,0 +1,162 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token_Furniture_Shop",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_furniture_shop",
+  "displayName": "Gingerbread Furniture Shop",
+  "description": "A tall gingerbread showroom with sugar-glass windows high up, its aisles laid out as rooms of gingerbread furniture.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Furniture_Shop.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -2,
+    1,
+    5
+  ],
+  "boundsLocal": {
+    "min": [
+      -8,
+      0,
+      -5
+    ],
+    "max": [
+      8,
+      17,
+      7
+    ]
+  },
+  "countsAsConstructionId": "plot_furniture_shop",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 45,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 500
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 150
+    }
+  ],
+  "tags": [
+    "shop",
+    "work"
+  ],
+  "touristDestination": true,
+  "pois": [
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": 5,
+      "tags": [
+        "workActivity:read",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "WORK_SURFACE",
+      "interactionTargetYawDegrees": 0,
+      "workResidentKind": "furniture_merchant"
+    },
+    {
+      "localX": -1,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": 1,
+      "localY": 0,
+      "localZ": -1,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": -4,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Gingerbread_Block",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 4,
+      "localY": 0,
+      "localZ": 1,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Gingerbread_Block",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": -2,
+      "localY": 0,
+      "localZ": 2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": -4,
+      "localY": 0,
+      "localZ": 1,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 4,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    }
+  ]
+}

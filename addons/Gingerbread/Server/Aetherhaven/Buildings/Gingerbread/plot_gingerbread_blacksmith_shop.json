@@ -1,0 +1,76 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token_Blacksmith_Shop",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_blacksmith_shop",
+  "displayName": "Gingerbread Blacksmith",
+  "description": "A gingerbread smithy with a glowing hearth and a chocolate chimney, where Garren works metal for the town.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Blacksmith.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    3,
+    1,
+    6
+  ],
+  "boundsLocal": {
+    "min": [
+      -5,
+      0,
+      -9
+    ],
+    "max": [
+      5,
+      14,
+      8
+    ]
+  },
+  "countsAsConstructionId": "plot_blacksmith_shop",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 58,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 350
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 180
+    },
+    {
+      "itemId": "Bench_Armour",
+      "count": 1
+    },
+    {
+      "itemId": "Bench_Weapon",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "work"
+  ],
+  "touristDestination": true,
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 5,
+  "pois": [
+    {
+      "localX": 2,
+      "localY": 1,
+      "localZ": -6,
+      "tags": [
+        "WORK",
+        "workActivity:smith"
+      ],
+      "capacity": 1,
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "blacksmith",
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionTargetYawDegrees": -90
+    }
+  ]
+}

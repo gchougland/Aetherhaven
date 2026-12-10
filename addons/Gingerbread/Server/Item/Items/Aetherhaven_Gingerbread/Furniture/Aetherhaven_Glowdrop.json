@@ -1,0 +1,87 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Glowdrop.name"
+  },
+  "ItemLevel": 10,
+  "MaxStack": 64,
+  "Categories": [
+    "Furniture.Furniture"
+  ],
+  "PlayerAnimationsId": "Block",
+  "Set": "Aetherhaven_Gingerbread",
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Food_Candy_Cane",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Furniture_Bench",
+        "Type": "Crafting",
+        "Categories": [
+          "Furniture_Lighting"
+        ]
+      }
+    ],
+    "OutputQuantity": 2
+  },
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": "Block_Secondary"
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven_Gingerbread/Furniture/Glowdrop.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven_Gingerbread/Furniture/Glowdrop_Pink_Texture.png",
+        "Weight": 1
+      },
+      {
+        "Texture": "Blocks/Aetherhaven_Gingerbread/Furniture/Glowdrop_Violet_Texture.png",
+        "Weight": 1
+      },
+      {
+        "Texture": "Blocks/Aetherhaven_Gingerbread/Furniture/Glowdrop_Green_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Stone",
+    "HitboxType": "Aetherhaven_Gingerbread_Glowdrop",
+    "VariantRotation": "NESW",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Rocks",
+        "ItemId": "Aetherhaven_Glowdrop"
+      }
+    },
+    "BlockParticleSetId": "Stone",
+    "BlockSoundSetId": "Glass",
+    "PhysicalMaterialId": "Stone",
+    "ParticleColor": "#c3303b",
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "Light": {
+      "Color": "#eca"
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven_Gingerbread"
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_flower_shop",
+  "displayName": "Gingerbread Flower Shop",
+  "description": "A tall gingerbread flower shop with a striped awning and a frosting flower bed, where the florist sells flowers and plants.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Flower_Shop.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -3,
+    1,
+    5
+  ],
+  "boundsLocal": {
+    "min": [
+      -5,
+      0,
+      -6
+    ],
+    "max": [
+      5,
+      15,
+      7
+    ]
+  },
+  "countsAsConstructionId": "plot_flower_shop",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 45,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 430
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 160
+    }
+  ],
+  "tags": [
+    "shop",
+    "work"
+  ],
+  "touristDestination": true,
+  "pois": [
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": 5,
+      "tags": [
+        "workActivity:read",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "WORK_SURFACE",
+      "interactionTargetYawDegrees": 0,
+      "workResidentKind": "florist"
+    },
+    {
+      "localX": -2,
+      "localY": 0,
+      "localZ": 1,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 2,
+      "localY": 0,
+      "localZ": -1,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -1,
+      "localY": 0,
+      "localZ": 2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": 0,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 0
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "styleId": "gingerbread",
+  "image": "UI/Custom/Aetherhaven/StyleShowcases/Gingerbread.png",
+  "nameLangKey": "aetherhaven_gingerbread.townStyle.name",
+  "descLangKey": "aetherhaven_gingerbread.townStyle.desc",
+  "author": "Hexvane",
+  "order": 10
+}

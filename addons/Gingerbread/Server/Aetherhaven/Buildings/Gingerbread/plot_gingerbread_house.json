@@ -1,0 +1,62 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token_House",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_house",
+  "displayName": "Gingerbread House",
+  "description": "A frosted gingerbread cottage with a cosy bed. Assign who lives here from the management block.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_House.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    3,
+    1,
+    3
+  ],
+  "boundsLocal": {
+    "min": [
+      -5,
+      0,
+      -5
+    ],
+    "max": [
+      5,
+      12,
+      5
+    ]
+  },
+  "countsAsConstructionId": "plot_house",
+  "selfBuildGameDays": 0.5,
+  "treasuryGoldCoinCost": 48,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 235
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 75
+    }
+  ],
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 5,
+  "pois": [
+    {
+      "localX": -3,
+      "localY": 1,
+      "localZ": 1,
+      "blockTypeId": "Aetherhaven_Gingerbread_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    }
+  ]
+}

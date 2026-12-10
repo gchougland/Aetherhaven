@@ -1,0 +1,72 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token_Warehouse",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_warehouse",
+  "displayName": "Gingerbread Warehouse",
+  "description": "A long gingerbread loading barn with a striped porch, crate stacks and a ledger desk for Mara and the couriers.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Warehouse.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    4,
+    1,
+    5
+  ],
+  "boundsLocal": {
+    "min": [
+      -6,
+      0,
+      -8
+    ],
+    "max": [
+      8,
+      12,
+      7
+    ]
+  },
+  "countsAsConstructionId": "plot_warehouse",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 70,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 620
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 140
+    },
+    {
+      "itemId": "Aetherhaven_Warehouse_Ledger_Desk",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "work"
+  ],
+  "touristDestination": true,
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 3,
+  "pois": [
+    {
+      "localX": 2,
+      "localY": 0,
+      "localZ": 4,
+      "tags": [
+        "WORK",
+        "workActivity:leisure"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "warehouse_manager",
+      "interactionTargetYawDegrees": 180
+    }
+  ]
+}

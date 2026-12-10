@@ -1,0 +1,65 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token_Builders_Hut",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_builders_hut",
+  "displayName": "Gingerbread Builder's Hut",
+  "description": "A tall gingerbread hut with a candy-cane scaffold, where the builder designs and plans his buildings.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Builders_Hut.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    3,
+    1,
+    -3
+  ],
+  "boundsLocal": {
+    "min": [
+      -5,
+      0,
+      -5
+    ],
+    "max": [
+      7,
+      17,
+      5
+    ]
+  },
+  "countsAsConstructionId": "plot_builders_hut",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 40,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 360
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 80
+    },
+    {
+      "itemId": "Bench_Builders",
+      "count": 1
+    }
+  ],
+  "pois": [
+    {
+      "localX": 2,
+      "localY": 1,
+      "localZ": 1,
+      "tags": [
+        "WORK",
+        "workActivity:craft"
+      ],
+      "capacity": 1,
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "builder",
+      "blockTypeId": "Aetherhaven_Gingerbread_Block",
+      "interactionTargetYawDegrees": -90
+    }
+  ]
+}
