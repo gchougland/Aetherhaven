@@ -1,0 +1,212 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_player_shop",
+  "displayName": "Gingerbread Player Shop",
+  "description": "A frosted gingerbread shop under a striped candy awning, with market tables, shelves and a staffed counter.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Player_Shop.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -2,
+    1,
+    4
+  ],
+  "stockChestLocalPos": [
+    1,
+    1,
+    4
+  ],
+  "shopSafeLocalPos": [
+    2,
+    1,
+    4
+  ],
+  "boundsLocal": {
+    "min": [
+      -6,
+      0,
+      -8
+    ],
+    "max": [
+      6,
+      12,
+      6
+    ]
+  },
+  "buildingTags": [
+    "shop"
+  ],
+  "countsAsConstructionId": "plot_player_shop",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 42,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 360
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 130
+    },
+    {
+      "itemId": "Aetherhaven_Market_Table",
+      "count": 3
+    },
+    {
+      "itemId": "Aetherhaven_Display_Stand",
+      "count": 1
+    },
+    {
+      "itemId": "Aetherhaven_Display_Shelf",
+      "count": 2
+    },
+    {
+      "itemId": "Aetherhaven_Shop_Counter",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "shop",
+    "work"
+  ],
+  "touristDestination": true,
+  "pois": [
+    {
+      "localX": -1,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -1,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": 1,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 1,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 1,
+      "localY": 0,
+      "localZ": 3,
+      "tags": [
+        "workActivity:leisure",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "WORK_SURFACE",
+      "interactionTargetYawDegrees": 0
+    },
+    {
+      "localX": -4,
+      "localY": 1,
+      "localZ": -3,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Market_Table",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": -4,
+      "localY": 1,
+      "localZ": -1,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Market_Table",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": -4,
+      "localY": 1,
+      "localZ": 1,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Market_Table",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": -4,
+      "localY": 1,
+      "localZ": 3,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Display_Stand",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": 4,
+      "localY": 1,
+      "localZ": -3,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Display_Shelf",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": 4,
+      "localY": 1,
+      "localZ": 0,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Display_Shelf",
+      "interactionKind": "NONE"
+    },
+    {
+      "localX": 1,
+      "localY": 1,
+      "localZ": 2,
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "blockTypeId": "Aetherhaven_Shop_Counter",
+      "interactionKind": "NONE"
+    }
+  ]
+}

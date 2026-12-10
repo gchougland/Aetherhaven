@@ -1,0 +1,48 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_tourist_portal",
+  "displayName": "Gingerbread Tourist Portal",
+  "description": "A candy-cane archway over the portal pad, where visitors step into town each morning.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Tourist_Portal.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -4,
+    2,
+    -2
+  ],
+  "boundsLocal": {
+    "min": [
+      -5,
+      0,
+      -6
+    ],
+    "max": [
+      6,
+      9,
+      5
+    ]
+  },
+  "countsAsConstructionId": "plot_tourist_portal",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 30,
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 50
+    }
+  ],
+  "tags": [
+    "civic",
+    "tourist"
+  ],
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 5
+}

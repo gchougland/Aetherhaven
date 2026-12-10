@@ -1,0 +1,37 @@
+{
+  "id": "twig_tinselroot",
+  "displayName": "Twig Tinselroot",
+  "gender": "male",
+  "race": "kweebec",
+  "modelAssetId": "Twig_Tinselroot",
+  "personalityIds": [
+    "kweebec_forestfolk",
+    "mischievous",
+    "cheerful"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "BrightMaleHigher",
+  "moveInRequirements": [
+    {
+      "itemId": "Food_Candy_Cane",
+      "count": 2
+    },
+    {
+      "itemId": "Food_Salad_Berry",
+      "count": 1
+    }
+  ],
+  "startingSkills": {
+    "crafting": 4,
+    "farming": 3
+  },
+  "startingAttributes": {
+    "speed": 8,
+    "dexterity": 7,
+    "intelligence": 5
+  }
+}

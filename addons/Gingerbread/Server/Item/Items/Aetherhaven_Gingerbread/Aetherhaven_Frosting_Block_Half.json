@@ -1,0 +1,88 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Frosting_Block_Half.name"
+  },
+  "Parent": "Wood_Softwood_Planks_Half",
+  "Set": "Aetherhaven_Gingerbread",
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Flour",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Builders",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "WoodPlanks"
+        ]
+      }
+    ],
+    "OutputQuantity": 8
+  },
+  "BlockType": {
+    "CustomModelTexture": [
+      {
+        "Texture": "BlockTextures/Aetherhaven_Gingerbread/Frosting_Block.png",
+        "Weight": 1
+      }
+    ],
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Soils",
+        "ItemId": "Aetherhaven_Frosting_Block_Half"
+      }
+    },
+    "ParticleColor": "#ece6df",
+    "BlockSoundSetId": "Soft",
+    "PhysicalMaterialId": "Wool",
+    "TextureComputedColor": "#ece6df",
+    "State": {
+      "Definitions": {
+        "Block": {
+          "Material": "Solid",
+          "DrawType": "Cube",
+          "HitboxType": "Full",
+          "Textures": [
+            {
+              "All": "BlockTextures/Aetherhaven_Gingerbread/Frosting_Block.png",
+              "Weight": 1
+            }
+          ],
+          "Gathering": {
+            "Breaking": {
+              "GatherType": "Soils",
+              "DropList": {
+                "Container": {
+                  "Type": "Single",
+                  "Item": {
+                    "ItemId": "Aetherhaven_Frosting_Block_Half",
+                    "QuantityMax": 2,
+                    "QuantityMin": 2
+                  }
+                }
+              }
+            }
+          },
+          "Supporting": {
+            "BlockSides": [
+              {}
+            ]
+          }
+        }
+      }
+    }
+  },
+  "Tags": {
+    "Type": [
+      "Decoration"
+    ],
+    "Family": [
+      "Aetherhaven_Gingerbread"
+    ]
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Frosting_Block_Half.png"
+}

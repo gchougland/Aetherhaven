@@ -1,0 +1,69 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Gingerbread_Frosted.name"
+  },
+  "ItemLevel": 10,
+  "MaxStack": 100,
+  "Categories": [
+    "Blocks.Deco"
+  ],
+  "PlayerAnimationsId": "Block",
+  "Set": "Aetherhaven_Gingerbread",
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Dough",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Flour",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Builders",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "WoodPlanks"
+        ]
+      }
+    ],
+    "OutputQuantity": 4
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Cube",
+    "Group": "Wood",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "Textures": [
+      {
+        "Up": "BlockTextures/Aetherhaven_Gingerbread/Frosting_Block.png",
+        "Sides": "BlockTextures/Aetherhaven_Gingerbread/Gingerbread_Frosted_Side.png",
+        "Down": "BlockTextures/Aetherhaven_Gingerbread/Gingerbread_Block.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#a8622f",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "TextureComputedColor": "#a8622f"
+  },
+  "Tags": {
+    "Type": [
+      "Decoration"
+    ],
+    "Family": [
+      "Aetherhaven_Gingerbread"
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Gingerbread_Frosted.png"
+}

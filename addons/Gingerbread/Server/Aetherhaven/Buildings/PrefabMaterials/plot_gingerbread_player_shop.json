@@ -1,0 +1,94 @@
+{
+  "constructionId": "plot_gingerbread_player_shop",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Player_Shop.prefab.json",
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 90
+    },
+    {
+      "itemId": "Wood_Softwood_Roof",
+      "count": 78
+    },
+    {
+      "itemId": "Wood_Softwood_Planks",
+      "count": 74
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 70
+    },
+    {
+      "itemId": "Wood_Beech_Trunk",
+      "count": 66
+    },
+    {
+      "itemId": "Wood_Softwood_Stairs",
+      "count": 60
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Flat",
+      "count": 52
+    },
+    {
+      "itemId": "Furniture_Village_Window",
+      "count": 34
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 28
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Steep",
+      "count": 26
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 25
+    },
+    {
+      "itemId": "Wood_Softwood_Planks_Half",
+      "count": 22
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 14
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Mossy",
+      "count": 7
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 6
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 4
+    },
+    {
+      "itemId": "Aetherhaven_Market_Table",
+      "count": 3
+    },
+    {
+      "itemId": "Aetherhaven_Display_Shelf",
+      "count": 2
+    },
+    {
+      "itemId": "Deco_Rope",
+      "count": 2
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 2
+    },
+    {
+      "itemId": "Aetherhaven_Display_Stand",
+      "count": 1
+    },
+    {
+      "itemId": "Aetherhaven_Shop_Counter",
+      "count": 1
+    }
+  ]
+}

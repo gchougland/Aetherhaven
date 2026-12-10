@@ -1,0 +1,101 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_lumbermill",
+  "displayName": "Gingerbread Lumbermill",
+  "description": "A frosted mill hall with a candy-post saw shed and a log yard where Seren can cut and stack timber.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Lumbermill.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -1,
+    1,
+    -6
+  ],
+  "productionStorageLocalPos": [
+    -4,
+    1,
+    -6
+  ],
+  "boundsLocal": {
+    "min": [
+      -7,
+      0,
+      -8
+    ],
+    "max": [
+      7,
+      12,
+      8
+    ]
+  },
+  "countsAsConstructionId": "plot_lumbermill",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 60,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 270
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 60
+    },
+    {
+      "itemId": "Bench_Lumbermill",
+      "count": 1
+    }
+  ],
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 3,
+  "autonomyNavRoofExclusionYBelowMaxY": 6,
+  "pois": [
+    {
+      "localX": -2,
+      "localY": 1,
+      "localZ": 4,
+      "tags": [
+        "WORK",
+        "workActivity:chop"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Wood_Beech_Trunk",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "logger",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 2,
+      "localY": 1,
+      "localZ": 4,
+      "tags": [
+        "WORK",
+        "workActivity:chop"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Wood_Beech_Trunk",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "logger",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": 3,
+      "localY": 1,
+      "localZ": -4,
+      "tags": [
+        "WORK",
+        "workActivity:chop"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Bench_Lumbermill",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "logger",
+      "interactionTargetYawDegrees": -90
+    }
+  ]
+}

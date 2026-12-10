@@ -1,0 +1,22 @@
+{
+  "buildings": [
+    "plot_gingerbread_fishermans_shop"
+  ],
+  "displays": [
+    {
+      "block": "Aetherhaven_Market_Table",
+      "count": 3,
+      "tables": [
+        "cozy_fishing_fish"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Wall_Shelf",
+      "count": 2,
+      "tables": [
+        "cozy_fishing_bobbers",
+        "cozy_fishing_tools"
+      ]
+    }
+  ]
+}

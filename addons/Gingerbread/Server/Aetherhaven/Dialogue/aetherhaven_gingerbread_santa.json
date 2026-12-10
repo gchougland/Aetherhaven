@@ -1,0 +1,56 @@
+{
+  "id": "aetherhaven_gingerbread_santa",
+  "entry": "main_hub",
+  "nodes": {
+    "main_hub": {
+      "speaker": "aetherhaven_gingerbread.dialogue.santa.speaker",
+      "text": "aetherhaven_gingerbread.dialogue.santa.main_hub.body",
+      "choices": [
+        {
+          "id": "shop",
+          "text": "aetherhaven_gingerbread.dialogue.santa.main_hub.c_shop",
+          "icon": "UI/Custom/market.png",
+          "actions": [
+            {
+              "type": "open_barter_shop",
+              "shop": "Aetherhaven_Gingerbread_Santa"
+            }
+          ],
+          "next": null
+        },
+        {
+          "id": "furniture",
+          "text": "aetherhaven_gingerbread.dialogue.santa.main_hub.c_furniture",
+          "icon": "UI/Custom/market.png",
+          "actions": [
+            {
+              "type": "open_barter_shop",
+              "shop": "Aetherhaven_Gingerbread_Santa_Furniture"
+            }
+          ],
+          "next": null
+        },
+        {
+          "id": "about",
+          "text": "aetherhaven_gingerbread.dialogue.santa.main_hub.c_about",
+          "next": "about"
+        },
+        {
+          "id": "goodbye",
+          "text": "aetherhaven_gingerbread.dialogue.santa.main_hub.c_goodbye",
+          "next": null
+        }
+      ]
+    },
+    "about": {
+      "speaker": "aetherhaven_gingerbread.dialogue.santa.speaker",
+      "text": "aetherhaven_gingerbread.dialogue.santa.about.body",
+      "choices": [
+        {
+          "text": "aetherhaven_gingerbread.dialogue.santa.about.c_back",
+          "next": "main_hub"
+        }
+      ]
+    }
+  }
+}

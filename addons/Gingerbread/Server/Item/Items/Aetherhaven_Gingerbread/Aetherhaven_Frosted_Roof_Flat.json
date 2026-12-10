@@ -1,0 +1,57 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_gingerbread.items.Aetherhaven_Frosted_Roof_Flat.name"
+  },
+  "Parent": "Wood_Hardwood_Roof_Flat",
+  "Set": "Aetherhaven_Gingerbread",
+  "Recipe": {
+    "TimeSeconds": 1,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Dough",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Ingredient_Flour",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Builders",
+        "Type": "StructuralCrafting",
+        "Categories": [
+          "Roof"
+        ]
+      }
+    ],
+    "OutputQuantity": 4
+  },
+  "BlockType": {
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven_Gingerbread/Shapes/Frosted_Roof.png",
+        "Weight": 1
+      }
+    ],
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Soils",
+        "ItemId": "Aetherhaven_Frosted_Roof_Flat"
+      }
+    },
+    "ParticleColor": "#ece6df",
+    "BlockSoundSetId": "Soft",
+    "PhysicalMaterialId": "Wool",
+    "TextureComputedColor": "#ece6df"
+  },
+  "Tags": {
+    "Type": [
+      "Decoration"
+    ],
+    "Family": [
+      "Aetherhaven_Gingerbread"
+    ]
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Frosted_Roof_Flat.png"
+}

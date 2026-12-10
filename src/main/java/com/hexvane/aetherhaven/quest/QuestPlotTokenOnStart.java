@@ -60,13 +60,29 @@ public final class QuestPlotTokenOnStart {
             return false;
         }
         String legacyTokenId = cdef.getPlotTokenItemId();
-        if (legacyTokenId != null
-            && !legacyTokenId.isBlank()
-            && !AetherhavenConstants.PLOT_TOKEN_UNIFIED.equals(legacyTokenId.trim())) {
+        ConstructionDefinition baseDef = plugin.getConstructionCatalog().get(baseCid.trim());
+        if (usesOwnLegacyToken(cdef, baseDef)) {
             player.giveItem(new ItemStack(legacyTokenId.trim(), 1), playerRef, store);
             return true;
         }
         PlotTokenInventory.giveToPlayer(player, cdef.getId(), 1, cdef.getDisplayName(), playerRef, store);
         return true;
+    }
+
+    /**
+     * Whether the picked building's dedicated token item can be given as is. A town-look variant that names its base
+     * building's token item (an older add-on building) cannot: that item also counts for the base building, so placing
+     * it would build the base one. Such a variant gets the shared token tagged with its own id instead.
+     */
+    static boolean usesOwnLegacyToken(@Nonnull ConstructionDefinition picked, @Nullable ConstructionDefinition base) {
+        String legacy = picked.getPlotTokenItemId();
+        if (legacy == null || legacy.isBlank() || AetherhavenConstants.PLOT_TOKEN_UNIFIED.equals(legacy.trim())) {
+            return false;
+        }
+        if (base == null || base == picked || base.getId() == null || base.getId().equals(picked.getId())) {
+            return true;
+        }
+        String baseLegacy = base.getPlotTokenItemId();
+        return baseLegacy == null || !legacy.trim().equals(baseLegacy.trim());
     }
 }

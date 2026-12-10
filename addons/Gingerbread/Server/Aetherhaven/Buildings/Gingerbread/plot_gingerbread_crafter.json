@@ -1,0 +1,72 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_crafter",
+  "displayName": "Gingerbread Toy Workshop",
+  "description": "Santa's toy workshop in gingerbread: a hearthside teaching hall, a wing of benches and a loft of finished toys, where Tobin shows townsfolk practical crafting.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Artisan_Workshop.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -8,
+    1,
+    5
+  ],
+  "boundsLocal": {
+    "min": [
+      -10,
+      0,
+      -8
+    ],
+    "max": [
+      10,
+      14,
+      8
+    ]
+  },
+  "countsAsConstructionId": "plot_crafter",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 65,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 320
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 140
+    },
+    {
+      "itemId": "Bench_WorkBench",
+      "count": 2
+    }
+  ],
+  "tags": [
+    "work"
+  ],
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 5,
+  "pois": [
+    {
+      "localX": 7,
+      "localY": 1,
+      "localZ": -3,
+      "tags": [
+        "workActivity:craft",
+        "WORK"
+      ],
+      "capacity": 1,
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "crafter",
+      "equipmentProfileId": "work_builder",
+      "blockTypeId": "Aetherhaven_Gingerbread_Block",
+      "interactionTargetYawDegrees": -90
+    }
+  ]
+}

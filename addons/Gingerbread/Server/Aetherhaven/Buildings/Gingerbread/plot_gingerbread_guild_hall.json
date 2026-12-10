@@ -1,0 +1,160 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_guild_hall",
+  "displayName": "Gingerbread Guild Hall",
+  "description": "A frosted hall and gingerbread tower for the guild master, a quest board, and adventurers looking for guard work.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Guild_Hall.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    4,
+    1,
+    -4
+  ],
+  "boundsLocal": {
+    "min": [
+      -6,
+      0,
+      -9
+    ],
+    "max": [
+      6,
+      25,
+      9
+    ]
+  },
+  "countsAsConstructionId": "plot_guild_hall",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 50,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 520
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 280
+    }
+  ],
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 5,
+  "adventurerSpawnLocals": [
+    [
+      -2,
+      1,
+      -4
+    ],
+    [
+      -2,
+      1,
+      -6
+    ],
+    [
+      -2,
+      1,
+      -2
+    ],
+    [
+      2,
+      1,
+      -1
+    ],
+    [
+      0,
+      1,
+      -6
+    ],
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      0,
+      1,
+      6
+    ],
+    [
+      -1,
+      1,
+      2
+    ],
+    [
+      1,
+      1,
+      2
+    ]
+  ],
+  "adventurerSpawnYaws": [
+    1.5707963267948966,
+    1.5707963267948966,
+    1.5707963267948966,
+    0,
+    3.141592653589793,
+    1.5707963267948966,
+    1.5707963267948966,
+    3.141592653589793,
+    3.141592653589793
+  ],
+  "pois": [
+    {
+      "localX": 4,
+      "localY": 1,
+      "localZ": -4,
+      "blockTypeId": "Aetherhaven_Management_Block",
+      "interactionKind": "WORK_SURFACE",
+      "tags": [
+        "WORK"
+      ],
+      "capacity": 1,
+      "interactionTargetLocalX": 3,
+      "interactionTargetLocalY": 1,
+      "interactionTargetLocalZ": -4
+    },
+    {
+      "localX": -4,
+      "localY": 1,
+      "localZ": -6,
+      "tags": [
+        "WORK",
+        "BARD"
+      ],
+      "interactionKind": "WORK_SURFACE",
+      "capacity": 1,
+      "interactionTargetLocalX": -3,
+      "interactionTargetLocalY": 1,
+      "interactionTargetLocalZ": -6
+    },
+    {
+      "localX": -4,
+      "localY": 2,
+      "localZ": -4,
+      "blockTypeId": "Aetherhaven_Quest_Board",
+      "interactionKind": "NONE",
+      "tags": [
+        "QUEST_BOARD"
+      ],
+      "capacity": 1,
+      "interactionTargetLocalX": -3,
+      "interactionTargetLocalY": 1,
+      "interactionTargetLocalZ": -4
+    }
+  ],
+  "bardWorkPoiLocal": [
+    -4,
+    1,
+    -6
+  ],
+  "bardWorkPoiInteractionTargetLocal": [
+    -3,
+    1,
+    -6
+  ]
+}

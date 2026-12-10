@@ -1,0 +1,40 @@
+{
+  "id": "tinsel_sprigwhistle",
+  "displayName": "Tinsel Sprigwhistle",
+  "gender": "female",
+  "race": "sylvian",
+  "modelAssetId": "Tinsel_Sprigwhistle",
+  "personalityIds": [
+    "cheerful",
+    "mischievous",
+    "crafty"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist",
+    "guard"
+  ],
+  "befriendable": false,
+  "equipmentProfileId": "guard_rogue",
+  "speechVoiceId": "BrightFemaleHigher",
+  "moveInRequirements": [
+    {
+      "itemId": "Food_Candy_Cane",
+      "count": 2
+    },
+    {
+      "itemId": "Ingredient_Fabric_Scrap_Wool",
+      "count": 3
+    }
+  ],
+  "startingSkills": {
+    "crafting": 6,
+    "jewelry": 4,
+    "commerce": 3
+  },
+  "startingAttributes": {
+    "dexterity": 9,
+    "speed": 7,
+    "intelligence": 5
+  }
+}

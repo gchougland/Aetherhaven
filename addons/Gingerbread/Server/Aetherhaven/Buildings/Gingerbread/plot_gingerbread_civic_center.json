@@ -1,0 +1,49 @@
+{
+  "id": "plot_gingerbread_civic_center",
+  "displayName": "Gingerbread Community Center",
+  "description": "An old frosted gingerbread hall with sound walls and an iced roof, its rooms crumbled inside, for the whole town to restore room by room.",
+  "touristDestination": true,
+  "prefabPath": "Aetherhaven_Gingerbread/Community_Center/Community_Center_Ruined.prefab.json",
+  "selfBuildGameDays": 1.5,
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "plotAnchorOffset": [
+    0,
+    1,
+    0
+  ],
+  "managementBlockLocalPos": [
+    2,
+    1,
+    -2
+  ],
+  "rotationYaw": "None",
+  "autonomyNavFloorYAboveMinY": 1.0,
+  "autonomyNavMaxStandYSpanAboveMinY": 1.0,
+  "autonomyNavRoofExclusionYBelowMaxY": 5.0,
+  "treasuryGoldCoinCost": 100,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 500
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 450
+    }
+  ],
+  "styleId": "gingerbread",
+  "frontFacing": "South",
+  "boundsLocal": {
+    "min": [
+      -22,
+      -7,
+      -41
+    ],
+    "max": [
+      22,
+      27,
+      4
+    ]
+  },
+  "countsAsConstructionId": "plot_civic_center"
+}

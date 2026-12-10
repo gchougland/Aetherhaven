@@ -1,0 +1,162 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_festival_square",
+  "displayName": "Gingerbread festival square",
+  "description": "A chocolate-paved plaza round a frosted cake fountain, with giant candy canes at its corners. On festival days the square is decorated and the town gathers here.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Festival_Square.prefab.json",
+  "scheduleSharedUtilityPick": true,
+  "plotAnchorOffset": [
+    0,
+    1,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -6,
+    6,
+    -2
+  ],
+  "boundsLocal": {
+    "min": [
+      -14,
+      0,
+      -14
+    ],
+    "max": [
+      15,
+      54,
+      15
+    ]
+  },
+  "countsAsConstructionId": "plot_festival_square",
+  "selfBuildGameDays": 3,
+  "treasuryGoldCoinCost": 140,
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 260
+    },
+    {
+      "resourceTypeId": "Soils",
+      "count": 120
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 40
+    },
+    {
+      "itemId": "Ingredient_Life_Essence",
+      "count": 12
+    }
+  ],
+  "tags": [
+    "amenity",
+    "fun"
+  ],
+  "touristDestination": true,
+  "autonomyNavFloorYAboveMinY": 6,
+  "autonomyNavMaxStandYSpanAboveMinY": 8,
+  "autonomyNavRoofExclusionYBelowMaxY": 40,
+  "pois": [
+    {
+      "localX": -2,
+      "localY": 6,
+      "localZ": -12,
+      "tags": [
+        "FUN",
+        "SIT"
+      ],
+      "capacity": 2,
+      "blockTypeId": "Aetherhaven_Gingerbread_Bench",
+      "interactionKind": "SIT"
+    },
+    {
+      "localX": 3,
+      "localY": 6,
+      "localZ": 13,
+      "tags": [
+        "FUN",
+        "SIT"
+      ],
+      "capacity": 2,
+      "blockTypeId": "Aetherhaven_Gingerbread_Bench",
+      "interactionKind": "SIT"
+    },
+    {
+      "localX": 12,
+      "localY": 6,
+      "localZ": 3,
+      "tags": [
+        "FUN",
+        "SIT"
+      ],
+      "capacity": 2,
+      "blockTypeId": "Aetherhaven_Gingerbread_Bench",
+      "interactionKind": "SIT"
+    },
+    {
+      "localX": -12,
+      "localY": 6,
+      "localZ": -2,
+      "tags": [
+        "workActivity:read",
+        "FUN",
+        "SIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Gumdrop_Stool",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": -2,
+      "localY": 6,
+      "localZ": -7,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Gumdrop_Stool",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": 3,
+      "localY": 6,
+      "localZ": 8,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Gumdrop_Stool",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 0
+    },
+    {
+      "localX": -7,
+      "localY": 6,
+      "localZ": 3,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Gumdrop_Stool",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": 8,
+      "localY": 6,
+      "localZ": -2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Gumdrop_Stool",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    }
+  ]
+}

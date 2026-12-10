@@ -1,0 +1,102 @@
+{
+  "constructionId": "plot_gingerbread_general_store",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_General_Store.prefab.json",
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 94
+    },
+    {
+      "itemId": "Cloth_Block_Wool_White",
+      "count": 66
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 64
+    },
+    {
+      "itemId": "Wood_Softwood_Roof",
+      "count": 54
+    },
+    {
+      "itemId": "Wood_Softwood_Planks",
+      "count": 51
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 48
+    },
+    {
+      "itemId": "Wood_Beech_Trunk",
+      "count": 44
+    },
+    {
+      "itemId": "Wood_Softwood_Stairs",
+      "count": 40
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Flat",
+      "count": 36
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 26
+    },
+    {
+      "itemId": "Furniture_Village_Window",
+      "count": 24
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 22
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Steep",
+      "count": 18
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 17
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Smooth",
+      "count": 14
+    },
+    {
+      "itemId": "Wood_Softwood_Planks_Half",
+      "count": 14
+    },
+    {
+      "itemId": "Furniture_Village_Platform",
+      "count": 8
+    },
+    {
+      "itemId": "Rock_Stone_Brick_Mossy",
+      "count": 6
+    },
+    {
+      "itemId": "Deco_Rope",
+      "count": 4
+    },
+    {
+      "itemId": "Furniture_Tavern_Chest_Small",
+      "count": 4
+    },
+    {
+      "itemId": "Wood_Softwood_Beam",
+      "count": 4
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 2
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 2
+    },
+    {
+      "itemId": "Furniture_Crude_Candle",
+      "count": 1
+    }
+  ]
+}

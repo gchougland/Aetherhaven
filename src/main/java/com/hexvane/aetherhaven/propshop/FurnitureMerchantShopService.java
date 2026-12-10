@@ -1,6 +1,7 @@
 package com.hexvane.aetherhaven.propshop;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.blockpalette.BlockPaletteCatalog;
 import com.hexvane.aetherhaven.blockpalette.BlockPaletteDefinition;
 import com.hexvane.aetherhaven.blockpalette.BlockPaletteItemMetadata;
 import com.hexvane.aetherhaven.blockpalette.BlockPaletteShopPricing;
@@ -155,7 +156,8 @@ public final class FurnitureMerchantShopService {
     }
 
     private static List<String> paletteIds(AetherhavenPlugin plugin) {
-        return new ArrayList<>(plugin.getBlockPaletteCatalog().allById().keySet());
+        BlockPaletteCatalog catalog = plugin.getBlockPaletteCatalog();
+        return new ArrayList<>(catalog.allById().keySet().stream().filter(catalog::isSoldByFurnitureMerchant).toList());
     }
 
     private record InventoryRoll(List<FurnitureMerchantShopSlotRecord> props,

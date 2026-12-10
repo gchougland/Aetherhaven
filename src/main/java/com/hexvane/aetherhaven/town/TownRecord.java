@@ -550,6 +550,22 @@ public final class TownRecord {
     @SerializedName("activeFestivalNpcEntityUuids")
     private List<String> activeFestivalNpcEntityUuids;
 
+    /** The visiting merchant in town today: its definition id, entity uuid and when it leaves. */
+    @Nullable
+    @SerializedName("visitingMerchantId")
+    private String visitingMerchantId;
+
+    @Nullable
+    @SerializedName("visitingMerchantEntityUuid")
+    private String visitingMerchantEntityUuid;
+
+    @SerializedName("visitingMerchantEndEpochMinute")
+    private long visitingMerchantEndEpochMinute;
+
+    /** Game epoch day of the last visit, so a merchant who has left does not come back the same day. */
+    @SerializedName("visitingMerchantLastDay")
+    private long visitingMerchantLastDay = Long.MIN_VALUE;
+
     /** Chosen festival look per base holiday id. Missing or blank means the original look. */
     @Nullable
     @SerializedName("selectedFestivalLookByBaseId")
@@ -2746,6 +2762,37 @@ public final class TownRecord {
 
     public void setActiveFestivalNpcEntityUuids(@Nullable List<String> uuids) {
         this.activeFestivalNpcEntityUuids = uuids != null && !uuids.isEmpty() ? new ArrayList<>(uuids) : null;
+    }
+
+    @Nullable
+    public String getVisitingMerchantId() {
+        return visitingMerchantId;
+    }
+
+    @Nullable
+    public String getVisitingMerchantEntityUuid() {
+        return visitingMerchantEntityUuid;
+    }
+
+    public long getVisitingMerchantEndEpochMinute() {
+        return visitingMerchantEndEpochMinute;
+    }
+
+    public long getVisitingMerchantLastDay() {
+        return visitingMerchantLastDay;
+    }
+
+    public void setVisitingMerchant(@Nonnull String merchantId, @Nonnull String entityUuid, long endEpochMinute, long epochDay) {
+        this.visitingMerchantId = merchantId;
+        this.visitingMerchantEntityUuid = entityUuid;
+        this.visitingMerchantEndEpochMinute = endEpochMinute;
+        this.visitingMerchantLastDay = epochDay;
+    }
+
+    public void clearVisitingMerchant() {
+        this.visitingMerchantId = null;
+        this.visitingMerchantEntityUuid = null;
+        this.visitingMerchantEndEpochMinute = 0L;
     }
 
     /** Clears every field the running festival owns (called when the square swaps back to its everyday prefab). */

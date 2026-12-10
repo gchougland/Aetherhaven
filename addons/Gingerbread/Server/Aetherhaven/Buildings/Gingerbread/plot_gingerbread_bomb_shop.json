@@ -1,0 +1,130 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_bomb_shop",
+  "displayName": "Gingerbread Bomb Shop",
+  "description": "A gingerbread shop with a giant chocolate bomb on its roof, where the pyrotechnic sells bombs and powder.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Bomb_Shop.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -5,
+    1,
+    3
+  ],
+  "boundsLocal": {
+    "min": [
+      -7,
+      0,
+      -5
+    ],
+    "max": [
+      7,
+      17,
+      5
+    ]
+  },
+  "countsAsConstructionId": "plot_bomb_shop",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 50,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 360
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 100
+    },
+    {
+      "itemId": "Cloth_Block_Wool_Black",
+      "count": 20
+    }
+  ],
+  "tags": [
+    "shop",
+    "work"
+  ],
+  "touristDestination": true,
+  "pois": [
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": 2,
+      "tags": [
+        "workActivity:read",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Gingerbread_Block",
+      "interactionKind": "WORK_SURFACE",
+      "interactionTargetYawDegrees": 0,
+      "workResidentKind": "pyrotechnic"
+    },
+    {
+      "localX": -3,
+      "localY": 0,
+      "localZ": 1,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": 3,
+      "localY": 0,
+      "localZ": 1,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": 4,
+      "localY": 0,
+      "localZ": 0,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -2,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": 2,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    }
+  ]
+}

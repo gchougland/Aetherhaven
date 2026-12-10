@@ -1,0 +1,22 @@
+{
+  "buildings": [
+    "plot_gingerbread_naturalists_hut"
+  ],
+  "displays": [
+    {
+      "block": "Aetherhaven_Display_Shelf",
+      "count": 2,
+      "tables": [
+        "cozybugs_nets",
+        "cozybugs_supplies"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Display_Stand",
+      "count": 1,
+      "tables": [
+        "cozybugs_terrariums"
+      ]
+    }
+  ]
+}

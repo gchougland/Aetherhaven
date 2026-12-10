@@ -1,0 +1,140 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_miners_hut",
+  "displayName": "Gingerbread Miner's Hut",
+  "description": "A tall gingerbread hut with a chocolate chimney and a stone quarry out the back for Gorruk to dig in.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Miners_Hut.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    2,
+    1,
+    -6
+  ],
+  "productionStorageLocalPos": [
+    2,
+    1,
+    -3
+  ],
+  "boundsLocal": {
+    "min": [
+      -4,
+      -1,
+      -9
+    ],
+    "max": [
+      4,
+      12,
+      8
+    ]
+  },
+  "countsAsConstructionId": "plot_miners_hut",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 55,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 190
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 90
+    },
+    {
+      "itemId": "Bench_WorkBench",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "work"
+  ],
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 3,
+  "autonomyNavRoofExclusionYBelowMaxY": 5,
+  "productionLayout": {
+    "modRules": "4.0",
+    "mode": "mining_nodes",
+    "nodes": [
+      {
+        "x": -2,
+        "y": 0,
+        "z": 4,
+        "expectedBlockId": "Rock_Stone"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 3,
+        "expectedBlockId": "Rock_Stone"
+      },
+      {
+        "x": 0,
+        "y": 0,
+        "z": 6,
+        "expectedBlockId": "Rock_Stone"
+      },
+      {
+        "x": 2,
+        "y": 0,
+        "z": 4,
+        "expectedBlockId": "Rock_Stone"
+      },
+      {
+        "x": 1,
+        "y": 0,
+        "z": 2,
+        "expectedBlockId": "Rock_Stone"
+      }
+    ]
+  },
+  "pois": [
+    {
+      "localX": 1,
+      "localY": 0,
+      "localZ": 4,
+      "tags": [
+        "workActivity:mine",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Rock_Stone",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "miner",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -1,
+      "localY": 0,
+      "localZ": 4,
+      "tags": [
+        "workActivity:mine",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Rock_Stone",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "miner",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": 5,
+      "tags": [
+        "workActivity:mine",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Rock_Stone",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "miner",
+      "interactionTargetYawDegrees": 180
+    }
+  ]
+}

@@ -89,11 +89,12 @@ public final class TownStylePickerPage extends AetherhavenInteractiveCustomUIPag
             commandBuilder.set(card + " #ShowcaseImage.AssetPath", entry.imageAssetPath());
             commandBuilder.set(card + " #StyleName.TextSpans", Message.translation(entry.nameLangKey()));
             commandBuilder.set(card + " #StyleDesc.TextSpans", Message.translation(entry.descLangKey()));
-            if (entry.marketplace()) {
+            if (entry.marketplace() || entry.author() != null) {
                 commandBuilder.set(card + " #StyleAuthor.Visible", true);
                 commandBuilder.set(
                     card + " #StyleAuthor.TextSpans",
-                    Message.translation(MSG + ".byAuthor").param("name", authorLabel(entry.styleId()))
+                    Message.translation(MSG + ".byAuthor")
+                        .param("name", entry.author() != null ? entry.author() : authorLabel(entry.styleId()))
                 );
             } else {
                 commandBuilder.set(card + " #StyleAuthor.Visible", false);

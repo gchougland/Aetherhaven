@@ -1,0 +1,106 @@
+{
+  "constructionId": "plot_gingerbread_fishermans_shop",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Fishermans_Shop.prefab.json",
+  "materials": [
+    {
+      "itemId": "Wood_Softwood_Planks",
+      "count": 94
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 93
+    },
+    {
+      "itemId": "Rock_Stone_Cobble",
+      "count": 89
+    },
+    {
+      "itemId": "Wood_Oak_Trunk",
+      "count": 84
+    },
+    {
+      "itemId": "Wood_Softwood_Roof",
+      "count": 47
+    },
+    {
+      "itemId": "Wood_Softwood_Stairs",
+      "count": 43
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 36
+    },
+    {
+      "itemId": "Cloth_Block_Wool_White",
+      "count": 24
+    },
+    {
+      "itemId": "Ingredient_Fibre",
+      "count": 20
+    },
+    {
+      "itemId": "Rock_Stone_Brick",
+      "count": 18
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Shallow",
+      "count": 18
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 16
+    },
+    {
+      "itemId": "Furniture_Village_Window",
+      "count": 14
+    },
+    {
+      "itemId": "Wood_Softwood_Beam",
+      "count": 10
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Flat",
+      "count": 9
+    },
+    {
+      "itemId": "Wood_Softwood_Roof_Steep",
+      "count": 9
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 3
+    },
+    {
+      "itemId": "Wood_Softwood_Planks_Half",
+      "count": 2
+    },
+    {
+      "itemId": "CozyFishing_Aquarium_2x1",
+      "count": 1
+    },
+    {
+      "itemId": "CozyFishing_Fishing_Bench",
+      "count": 1
+    },
+    {
+      "itemId": "Deco_Lantern",
+      "count": 1
+    },
+    {
+      "itemId": "Deco_Rope",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Crude_Candle",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Tavern_Candle",
+      "count": 1
+    },
+    {
+      "itemId": "Furniture_Village_Door",
+      "count": 1
+    }
+  ]
+}

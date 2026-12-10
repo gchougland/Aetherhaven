@@ -1,0 +1,138 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_crystal_keepers_shop",
+  "displayName": "Gingerbread Crystal Keeper's Shop",
+  "description": "A gingerbread gem shop with a battlemented tower crowned in rock candy, where the crystal keeper cuts and sells crystals.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Crystal_Keepers_Shop.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    2,
+    1,
+    3
+  ],
+  "boundsLocal": {
+    "min": [
+      -6,
+      0,
+      -5
+    ],
+    "max": [
+      8,
+      14,
+      5
+    ]
+  },
+  "countsAsConstructionId": "plot_crystal_keepers_shop",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 100,
+  "materials": [
+    {
+      "itemId": "Ingredient_Crystal_Green",
+      "count": 10
+    },
+    {
+      "itemId": "Ingredient_Crystal_Red",
+      "count": 10
+    },
+    {
+      "itemId": "Ingredient_Crystal_Cyan",
+      "count": 10
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 360
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 130
+    }
+  ],
+  "tags": [
+    "shop",
+    "work"
+  ],
+  "touristDestination": true,
+  "pois": [
+    {
+      "localX": 5,
+      "localY": 0,
+      "localZ": 0,
+      "tags": [
+        "workActivity:craft",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Gingerbread_Block",
+      "interactionKind": "WORK_SURFACE",
+      "interactionTargetYawDegrees": -90,
+      "workResidentKind": "crystal_keeper"
+    },
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    },
+    {
+      "localX": 1,
+      "localY": 0,
+      "localZ": 1,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -1,
+      "localY": 0,
+      "localZ": -1,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": -3,
+      "localY": 0,
+      "localZ": 0,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": -2,
+      "localY": 0,
+      "localZ": 2,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Wafer_Planks",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 180
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_general_store",
+  "displayName": "Gingerbread General Store",
+  "description": "A frosted gingerbread shop for Vex to sell his wares at.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_General_Store.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    -4,
+    1,
+    5
+  ],
+  "boundsLocal": {
+    "min": [
+      -7,
+      0,
+      -7
+    ],
+    "max": [
+      7,
+      13,
+      7
+    ]
+  },
+  "countsAsConstructionId": "plot_market_stall",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 42,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 360
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 130
+    }
+  ],
+  "tags": [
+    "shop",
+    "work"
+  ],
+  "touristDestination": true,
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 5,
+  "pois": [
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": 4,
+      "tags": [
+        "workActivity:read",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "WORK_SURFACE",
+      "interactionTargetYawDegrees": 0,
+      "workResidentKind": "merchant"
+    },
+    {
+      "localX": -4,
+      "localY": 0,
+      "localZ": -1,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 4,
+      "localY": 0,
+      "localZ": -2,
+      "tags": [
+        "SHOP"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    },
+    {
+      "localX": -4,
+      "localY": 0,
+      "localZ": 2,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": 90
+    },
+    {
+      "localX": 4,
+      "localY": 0,
+      "localZ": 1,
+      "tags": [
+        "TOURIST_VISIT"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "SIT",
+      "interactionTargetYawDegrees": -90
+    }
+  ]
+}

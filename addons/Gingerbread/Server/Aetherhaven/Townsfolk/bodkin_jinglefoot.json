@@ -1,0 +1,40 @@
+{
+  "id": "bodkin_jinglefoot",
+  "displayName": "Bodkin Jinglefoot",
+  "gender": "male",
+  "race": "sylvian",
+  "modelAssetId": "Bodkin_Jinglefoot",
+  "personalityIds": [
+    "silly",
+    "curious",
+    "crafty"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist",
+    "guard"
+  ],
+  "befriendable": false,
+  "equipmentProfileId": "guard_archer",
+  "speechVoiceId": "BrightMaleHigher",
+  "moveInRequirements": [
+    {
+      "itemId": "Food_Popcorn",
+      "count": 2
+    },
+    {
+      "itemId": "Wood_Softwood_Planks",
+      "count": 6
+    }
+  ],
+  "startingSkills": {
+    "crafting": 6,
+    "building": 4,
+    "logistics": 3
+  },
+  "startingAttributes": {
+    "dexterity": 8,
+    "speed": 8,
+    "strength": 5
+  }
+}

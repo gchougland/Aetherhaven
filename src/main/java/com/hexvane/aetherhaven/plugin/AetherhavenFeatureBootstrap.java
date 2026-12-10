@@ -117,6 +117,7 @@ public final class AetherhavenFeatureBootstrap {
         register(AetherhavenPluginIds.FESTIVALS, () -> {
             FestivalsBootstrap.register(core, host);
             registerTick(core, FestivalsBootstrap.createFestivalGameTimeListener(core));
+            registerTick(core, com.hexvane.aetherhaven.visitor.VisitingMerchantService.createGameTimeListener(core));
         });
         registerAlways(
             core,

@@ -1,0 +1,16 @@
+{
+  "Parent": "Kweebec_Sapling_Christmas_Blue",
+  "Icon": "Icons/ModelsGenerated/Juniper_Frostbud.png",
+  "IconProperties": {
+    "Scale": 0.5,
+    "Rotation": [
+      0,
+      19,
+      0
+    ],
+    "Translation": [
+      0,
+      -60
+    ]
+  }
+}

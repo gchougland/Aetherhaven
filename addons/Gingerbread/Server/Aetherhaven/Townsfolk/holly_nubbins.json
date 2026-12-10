@@ -1,0 +1,37 @@
+{
+  "id": "holly_nubbins",
+  "displayName": "Holly Nubbins",
+  "gender": "female",
+  "race": "kweebec",
+  "modelAssetId": "Holly_Nubbins",
+  "personalityIds": [
+    "kweebec_forestfolk",
+    "foodie",
+    "shy"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "WarmFemaleHigher",
+  "moveInRequirements": [
+    {
+      "itemId": "Food_Candy_Cane",
+      "count": 2
+    },
+    {
+      "itemId": "Food_Pie_Apple",
+      "count": 1
+    }
+  ],
+  "startingSkills": {
+    "cooking": 4,
+    "farming": 3
+  },
+  "startingAttributes": {
+    "dexterity": 8,
+    "speed": 7,
+    "vitality": 5
+  }
+}

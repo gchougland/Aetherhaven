@@ -206,3 +206,7 @@ aetherhaven.festival.roster.status.snowflakes={lives} left
 aetherhaven.festival.roster.status.bet={pig} - {amount}g
 aetherhaven.festival.roster.status.bet_won={pig} won
 aetherhaven.festival.roster.status.bet_lost={pig} lost
+aetherhaven.festival.command.visitor.unknown=There is no visiting merchant called {id}.
+aetherhaven.festival.command.visitor.arrived={id} has come to your town and is waiting by the town charter.
+aetherhaven.festival.command.visitor.noRoom={id} could not come: the town charter is not loaded or has no free ground beside it.
+aetherhaven.festival.command.visitor.left=Your town's visiting merchant has gone.

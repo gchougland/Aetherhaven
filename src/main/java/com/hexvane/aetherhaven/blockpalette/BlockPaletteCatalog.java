@@ -39,6 +39,8 @@ public final class BlockPaletteCatalog {
     /** Palette ids per category in registration order (UI order). */
     private final ConcurrentHashMap<String, List<String>> categoryPaletteIds = new ConcurrentHashMap<>();
     private final LinkedHashSet<String> categoryOrder = new LinkedHashSet<>();
+    /** Palettes a pack keeps for its own sellers ({@code "soldByFurnitureMerchant": false}). */
+    private final java.util.Set<String> keptFromFurnitureMerchant = ConcurrentHashMap.newKeySet();
 
     private BlockPaletteCatalog() {}
 
@@ -154,6 +156,9 @@ public final class BlockPaletteCatalog {
                 continue;
             }
             registerRemapGroup(new BlockPaletteRemapGroup(groupId, category, variants));
+            if (!readBoolean(g, "soldByFurnitureMerchant", true)) {
+                variants.forEach(v -> keptFromFurnitureMerchant.add(v.paletteId()));
+            }
         }
     }
 
@@ -204,6 +209,9 @@ public final class BlockPaletteCatalog {
                 if (displayName.isEmpty()) {
                     displayName = id;
                 }
+                if (!readBoolean(p, "soldByFurnitureMerchant", true)) {
+                    keptFromFurnitureMerchant.add(id);
+                }
                 register(
                     new BlockPaletteDefinition(
                         id,
@@ -216,6 +224,16 @@ public final class BlockPaletteCatalog {
                 );
             }
         }
+    }
+
+    private static boolean readBoolean(@Nonnull JsonObject o, @Nonnull String key, boolean fallback) {
+        JsonElement el = o.get(key);
+        return el != null && el.isJsonPrimitive() && el.getAsJsonPrimitive().isBoolean() ? el.getAsBoolean() : fallback;
+    }
+
+    /** False for palettes their pack sells some other way, so the Furniture Merchant's daily stock leaves them out. */
+    public boolean isSoldByFurnitureMerchant(@Nonnull String paletteId) {
+        return !keptFromFurnitureMerchant.contains(paletteId.trim());
     }
 
     @Nonnull

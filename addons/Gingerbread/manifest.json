@@ -1,0 +1,22 @@
+{
+  "Group": "Hexvane",
+  "Name": "AetherhavenGingerbread",
+  "Version": "1.0.0",
+  "Description": "Gingerbread town look for Aetherhaven: frosted gingerbread versions of the core buildings, with candy blocks and furniture.",
+  "Authors": [
+    {
+      "Name": "Hexvane"
+    }
+  ],
+  "ServerVersion": "*",
+  "Dependencies": {
+    "Hexvane:Aetherhaven": "*"
+  },
+  "OptionalDependencies": {
+    "hexvane:Machinaria": "*",
+    "Hexvane:CozyTalesFishing": "*",
+    "Hexvane:CozyTalesBugCatching": "*"
+  },
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true
+}

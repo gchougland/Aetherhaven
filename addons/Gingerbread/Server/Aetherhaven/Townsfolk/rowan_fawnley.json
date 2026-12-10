@@ -1,0 +1,38 @@
+{
+  "id": "rowan_fawnley",
+  "displayName": "Rowan Fawnley",
+  "gender": "male",
+  "race": "human",
+  "modelAssetId": "Rowan_Fawnley",
+  "personalityIds": [
+    "shy",
+    "gardener",
+    "curious"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "MellowMale",
+  "moveInRequirements": [
+    {
+      "itemId": "Ingredient_Hay",
+      "count": 3
+    },
+    {
+      "itemId": "Food_Salad_Berry",
+      "count": 2
+    }
+  ],
+  "startingSkills": {
+    "ranching": 6,
+    "farming": 4,
+    "cooking": 2
+  },
+  "startingAttributes": {
+    "speed": 8,
+    "dexterity": 7,
+    "vitality": 5
+  }
+}

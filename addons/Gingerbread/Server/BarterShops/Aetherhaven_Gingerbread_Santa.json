@@ -1,0 +1,553 @@
+{
+  "DisplayNameKey": "aetherhaven_gingerbread.santa.shop.title",
+  "RefreshInterval": {
+    "Days": 1
+  },
+  "RestockHour": 6,
+  "TradeSlots": [
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Bricks_Gingerbread",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 48
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Bricks_Chocolate",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 48
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Cobble_Frosting",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 48
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Planks_Wafer",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 52
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Roofs_Gingerbread",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 50
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Roofs_Frosted",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 50
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Block",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Block_Stairs",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Bricks",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Bricks_Half",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Bricks_Stairs",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Frosted",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Chocolate_Tiles",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Chocolate_Tiles_Half",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Chocolate_Tiles_Stairs",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Frosting_Block",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Frosting_Block_Half",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Frosting_Block_Stairs",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Wafer_Planks",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Wafer_Planks_Half",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Wafer_Planks_Stairs",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Candy_Stripe_Block",
+          "Quantity": 16
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Candy_Cane_Beam",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Sugar_Glass",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Roof",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Roof_Flat",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Roof_Hollow",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Roof_Shallow",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Gingerbread_Roof_Steep",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Frosted_Roof",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Frosted_Roof_Flat",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Frosted_Roof_Hollow",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Frosted_Roof_Shallow",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
+          "ItemId": "Aetherhaven_Frosted_Roof_Steep",
+          "Quantity": 8
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 2
+          }
+        ],
+        "Stock": 16
+      }
+    }
+  ]
+}

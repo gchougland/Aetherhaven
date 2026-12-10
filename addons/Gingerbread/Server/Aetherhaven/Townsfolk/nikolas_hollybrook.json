@@ -1,0 +1,38 @@
+{
+  "id": "nikolas_hollybrook",
+  "displayName": "Nikolas Hollybrook",
+  "gender": "male",
+  "race": "human",
+  "modelAssetId": "Nikolas_Hollybrook",
+  "personalityIds": [
+    "cheerful",
+    "homebody",
+    "foodie"
+  ],
+  "allowedAssignmentKinds": [
+    "idle",
+    "tourist"
+  ],
+  "befriendable": false,
+  "speechVoiceId": "WarmMaleLower",
+  "moveInRequirements": [
+    {
+      "itemId": "Food_Candy_Cane",
+      "count": 3
+    },
+    {
+      "itemId": "Food_Pie_Apple",
+      "count": 1
+    }
+  ],
+  "startingSkills": {
+    "crafting": 6,
+    "commerce": 4,
+    "logistics": 4
+  },
+  "startingAttributes": {
+    "vitality": 8,
+    "strength": 6,
+    "intelligence": 6
+  }
+}

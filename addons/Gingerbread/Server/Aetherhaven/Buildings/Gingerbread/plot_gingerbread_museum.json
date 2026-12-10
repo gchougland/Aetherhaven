@@ -1,0 +1,72 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_museum",
+  "displayName": "Gingerbread Museum",
+  "description": "A grand gingerbread hall with a candy-cane portico around the Museum Door to the town's galleries. Professor Quillfeather keeps his booth on the forecourt.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Museum.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    5,
+    1,
+    -9
+  ],
+  "boundsLocal": {
+    "min": [
+      -15,
+      0,
+      -12
+    ],
+    "max": [
+      14,
+      13,
+      13
+    ]
+  },
+  "countsAsConstructionId": "plot_museum",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 80,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 118
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 665
+    },
+    {
+      "itemId": "Aetherhaven_Museum_Door",
+      "count": 1
+    }
+  ],
+  "tags": [
+    "work"
+  ],
+  "touristDestination": true,
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 3,
+  "pois": [
+    {
+      "localX": 7,
+      "localY": 0,
+      "localZ": -8,
+      "tags": [
+        "workActivity:leisure",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "curator",
+      "interactionTargetYawDegrees": 0
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "styleId": "gingerbread",
+  "plotTokenItemId": "Aetherhaven_Plot_Token",
+  "rotationYaw": "None",
+  "frontFacing": "North",
+  "id": "plot_gingerbread_doctor",
+  "displayName": "Gingerbread Clinic",
+  "description": "A tall gingerbread clinic with a candy-stripe cross and two cosy wards where Elara cares for the injured.",
+  "prefabPath": "Aetherhaven_Gingerbread/Gingerbread_Clinic.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    0,
+    0
+  ],
+  "managementBlockLocalPos": [
+    2,
+    1,
+    5
+  ],
+  "boundsLocal": {
+    "min": [
+      -8,
+      0,
+      -7
+    ],
+    "max": [
+      8,
+      14,
+      7
+    ]
+  },
+  "countsAsConstructionId": "plot_doctor",
+  "selfBuildGameDays": 1,
+  "treasuryGoldCoinCost": 75,
+  "materials": [
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 480
+    },
+    {
+      "resourceTypeId": "Rock",
+      "count": 140
+    }
+  ],
+  "tags": [
+    "work"
+  ],
+  "touristDestination": true,
+  "autonomyNavFloorYAboveMinY": 1,
+  "autonomyNavMaxStandYSpanAboveMinY": 2,
+  "autonomyNavRoofExclusionYBelowMaxY": 3,
+  "pois": [
+    {
+      "localX": 0,
+      "localY": 0,
+      "localZ": 4,
+      "tags": [
+        "workActivity:leisure",
+        "WORK"
+      ],
+      "capacity": 1,
+      "blockTypeId": "Aetherhaven_Chocolate_Tiles",
+      "interactionKind": "WORK_SURFACE",
+      "workResidentKind": "doctor",
+      "interactionTargetYawDegrees": 0
+    }
+  ]
+}

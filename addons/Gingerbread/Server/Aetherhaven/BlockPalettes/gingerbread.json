@@ -1,0 +1,68 @@
+{
+  "remapGroups": [
+    {
+      "id": "gingerbread_bricks",
+      "category": "bricks",
+      "soldByFurnitureMerchant": false,
+      "variants": [
+        {
+          "id": "bricks_gingerbread",
+          "displayName": "Gingerbread",
+          "iconBlockId": "Aetherhaven_Gingerbread_Bricks",
+          "blockPrefix": "Aetherhaven_Gingerbread_Bricks"
+        },
+        {
+          "id": "bricks_chocolate",
+          "displayName": "Chocolate",
+          "iconBlockId": "Aetherhaven_Chocolate_Tiles",
+          "blockPrefix": "Aetherhaven_Chocolate_Tiles"
+        }
+      ]
+    },
+    {
+      "id": "gingerbread_cobble",
+      "category": "cobble",
+      "soldByFurnitureMerchant": false,
+      "variants": [
+        {
+          "id": "cobble_frosting",
+          "displayName": "Frosting",
+          "iconBlockId": "Aetherhaven_Frosting_Block",
+          "blockPrefix": "Aetherhaven_Frosting_Block"
+        }
+      ]
+    },
+    {
+      "id": "gingerbread_planks",
+      "category": "planks",
+      "soldByFurnitureMerchant": false,
+      "variants": [
+        {
+          "id": "planks_wafer",
+          "displayName": "Wafer",
+          "iconBlockId": "Aetherhaven_Wafer_Planks",
+          "blockPrefix": "Aetherhaven_Wafer_Planks"
+        }
+      ]
+    },
+    {
+      "id": "gingerbread_roofs",
+      "category": "roofs",
+      "soldByFurnitureMerchant": false,
+      "variants": [
+        {
+          "id": "roofs_gingerbread",
+          "displayName": "Gingerbread",
+          "iconBlockId": "Aetherhaven_Gingerbread_Roof",
+          "blockPrefix": "Aetherhaven_Gingerbread_Roof"
+        },
+        {
+          "id": "roofs_frosted",
+          "displayName": "Frosted",
+          "iconBlockId": "Aetherhaven_Frosted_Roof",
+          "blockPrefix": "Aetherhaven_Frosted_Roof"
+        }
+      ]
+    }
+  ]
+}

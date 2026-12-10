@@ -37,6 +37,7 @@
 - **Wall styles** The Wall Wand can now build a Timber Palisade or a Mossy Rampart.
 - **Street props** A Bird Roost and a Supply Stack join the props sold by the Furniture Merchant.
 - **New townsfolk** Meet six new townsfolk, including Mortimer Graves, a kindly skeleton gravedigger.
+- **Add-on town looks** Asset packs can now add their own town looks, block palettes and visiting merchants. The Gingerbread pack brings a frosted holiday town, including a Community Center, and a Santa who visits on winter days to sell its palettes.
 - **Villagers who teach** Ask a villager about their work and your Town Journal opens at the guide page that explains it.
 
 ### Changed
