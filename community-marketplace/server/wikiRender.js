@@ -59,7 +59,7 @@ function rewriteMarkdownImages(md) {
     if (trimmed.startsWith("wiki/")) {
       let file = trimmed.slice(5);
       if (file === "welcome_banner.png") {
-        file = "welcome_banner.png?v=4";
+        file = "welcome_banner.png?v=6";
       }
       return `![${alt}](/wiki/images/${file})`;
     }
