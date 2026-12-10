@@ -10,15 +10,15 @@
   "requirements": [
     {
       "itemId": "Ingredient_Crystal_Purple",
-      "count": 30
+      "count": 150
     },
     {
       "itemId": "Ingredient_Crystal_Yellow",
-      "count": 30
+      "count": 150
     },
     {
       "itemId": "Ingredient_Charcoal",
-      "count": 60
+      "count": 300
     }
   ],
   "goldCoins": 0,

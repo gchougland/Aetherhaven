@@ -139,7 +139,7 @@ class ShopDisplaysTest {
         assertEquals("material", ShopDisplayKinds.kindOf(facts("Ingredient_Bar_Iron", false, false, false, List.of("Items.Ingredients"), List.of("Ingredient")), rules));
         assertEquals("material", ShopDisplayKinds.kindOf(facts("Rock_Stone", false, false, false, List.of("Blocks.Rocks"), List.of("Rock")), rules));
         assertEquals("small", ShopDisplayKinds.kindOf(facts("Potion_Health_Lesser", false, false, false, List.of(), List.of("Potion")), rules));
-        assertEquals("small", ShopDisplayKinds.kindOf(facts("Furniture_Chair", false, false, false, List.of("Furniture.Furniture"), List.of("Furniture")), rules));
+        assertEquals("furnishing", ShopDisplayKinds.kindOf(facts("Furniture_Chair", false, false, false, List.of("Furniture.Furniture"), List.of("Furniture")), rules));
         // Weapon stats win over a tool's: a sword that also mines is still a weapon.
         assertEquals("weapon", ShopDisplayKinds.kindOf(facts("Mod_Blade", false, true, true, List.of(), List.of()), rules));
         // Another pack names its own item.
@@ -150,7 +150,40 @@ class ShopDisplaysTest {
     }
 
     @Test
-    void aDisplayTakesOnlyItsKindsAndAtLeastTwoTakeAnything() {
+    void shelfAndRackEligibilityUsesTheShippedFixturesAndMerchandiseKind() throws Exception {
+        ShopDisplayRules rules = ShopDisplayRules.parse(Files.readString(Path.of("src/main/resources/Server/Aetherhaven/ShopDisplays/shop_displays.json")));
+        var fixtures = shippedLayouts().stream().map(ShopFixtureCatalog::parseForTests)
+            .collect(java.util.stream.Collectors.toMap(ShopFixtureCatalog.Fixture::blockId, f -> f));
+        for (var item : List.of(
+            facts("CozyBugs_Glass_Jar", false, false, true, List.of("Items.Tools"), List.of("Tool")),
+            facts("CozyBugs_Jar_Tide_Slater", false, true, true, List.of("Items.Utility"), List.of("CozyBugs_Bug")),
+            facts("Tool_Fertilizer_Crystal", false, false, true, List.of("Items.Tools"), List.of("Tool")),
+            facts("Utility_Bag_Seed", true, false, false, List.of("Items.Armors"), List.of("Utility")),
+            facts("Weapon_Bomb_Fire", false, true, false, List.of("Items.Weapons"), List.of("Weapon")),
+            facts("Potion_Health", false, true, false, List.of("Items.Potions"), List.of("Potion"))
+        )) {
+            var kind = ShopDisplayKinds.kindOf(item, rules);
+            assertEquals("small", kind, item.itemId());
+            assertFalse(ShopDisplayKinds.accepts(fixtures.get("Aetherhaven_Weapon_Rack").accepts(), kind), item.itemId());
+            assertTrue(ShopDisplayKinds.accepts(fixtures.get("Aetherhaven_Market_Table").accepts(), kind), item.itemId());
+        }
+        for (var item : List.of(
+            facts("Ore_Copper", false, false, false, List.of("Blocks.Ores"), List.of()),
+            facts("Ingredient_Bar_Copper", false, false, false, List.of("Items"), List.of()),
+            facts("Wood_Oak_Planks", false, false, false, List.of("Blocks.Wood"), List.of()),
+            facts("Furniture_Village_Chair", false, false, false, List.of("Furniture.Furniture"), List.of())
+        )) {
+            var kind = ShopDisplayKinds.kindOf(item, rules);
+            for (String shelf : List.of("Aetherhaven_Display_Shelf", "Aetherhaven_Wall_Shelf")) {
+                assertTrue(ShopDisplayKinds.accepts(fixtures.get(shelf).accepts(), kind), item.itemId());
+            }
+            assertFalse(ShopDisplayKinds.accepts(fixtures.get("Aetherhaven_Weapon_Rack").accepts(), kind), item.itemId());
+            assertFalse(ShopDisplayKinds.accepts(fixtures.get("Aetherhaven_Market_Table").accepts(), kind), item.itemId());
+        }
+    }
+
+    @Test
+    void aDisplayTakesOnlyItsKindsAndAtLeastTwoTakeAnything() throws Exception {
         assertTrue(ShopDisplayKinds.accepts(List.of("weapon", "tool"), "weapon"));
         assertFalse(ShopDisplayKinds.accepts(List.of("weapon", "tool"), "food"));
         assertTrue(ShopDisplayKinds.accepts(List.of("any"), "armor"));
@@ -377,11 +410,13 @@ class ShopDisplaysTest {
         return r;
     }
 
-    private static List<String> shippedLayouts() {
-        // The counter and stand as shipped (the art agent's files take "any" too); a typed rack for contrast.
-        return List.of(
-            "{\"blockId\":\"Aetherhaven_Shop_Counter\",\"accepts\":[\"any\"],\"copies\":[[0,0.91,0.22]]}",
-            "{\"blockId\":\"Aetherhaven_Display_Stand\",\"accepts\":[\"any\"],\"copies\":[[0,0.78,0]]}",
-            "{\"blockId\":\"Aetherhaven_Weapon_Rack\",\"accepts\":[\"weapon\",\"tool\"],\"copies\":[[0,0.5,-0.19]]}");
+    private static List<String> shippedLayouts() throws java.io.IOException {
+        try (var files = Files.list(Path.of("src/main/resources/Server/Aetherhaven/ShopFixtures"))) {
+            var layouts = new java.util.ArrayList<String>();
+            for (Path file : files.filter(p -> p.toString().endsWith(".json")).toList()) {
+                layouts.add(Files.readString(file));
+            }
+            return layouts;
+        }
     }
 }

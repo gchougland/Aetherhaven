@@ -503,6 +503,16 @@
           ]
         },
         {
+          "text": "aetherhaven_dig.curator.practice",
+          "next": "dig_practice",
+          "actions": [
+            {
+              "type": "archaeology_practice"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
           "text": "aetherhaven_dig.curator.back",
           "next": "main_hub"
         }
@@ -523,6 +533,27 @@
             }
           ]
         },
+        {
+          "text": "aetherhaven_dig.curator.practice",
+          "next": "dig_practice",
+          "actions": [
+            {
+              "type": "archaeology_practice"
+            }
+          ],
+          "speechClip": "Agree"
+        },
+        {
+          "text": "aetherhaven_dig.curator.back",
+          "next": "main_hub"
+        }
+      ],
+      "speechClip": "Talk"
+    },
+    "dig_practice": {
+      "speaker": "aetherhaven_curator.speaker",
+      "text": "aetherhaven_dig.curator.practice.body",
+      "choices": [
         {
           "text": "aetherhaven_dig.curator.back",
           "next": "main_hub"

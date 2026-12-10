@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:mage_tower_sandstone_tier2_001",
+  "nameKey": "aetherhaven_landmarks.type.mage_tower_sandstone_tier2_001.name",
+  "descriptionKey": "aetherhaven_landmarks.type.mage_tower_sandstone_tier2_001.desc",
+  "tags": [
+    "ruin",
+    "mage_tower",
+    "undead",
+    "outpost",
+    "overworld",
+    "zone2",
+    "tier2"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments.Unique.Mage_Towers.Sandstone.Tier_2.Monuments_MageTower_Sandstone_Tier2_001"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -5,
+        1,
+        -2
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        -4,
+        1,
+        -6
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -20,
+      -7,
+      -14
+    ],
+    "max": [
+      17,
+      50,
+      17
+    ]
+  },
+  "entry": {
+    "min": [
+      -20,
+      -7,
+      -14
+    ],
+    "max": [
+      17,
+      50,
+      17
+    ]
+  },
+  "roster": {
+    "rule": "authored_guardians",
+    "slots": [
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -8.425,
+          18.0,
+          11.3487
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -4.6327,
+          5.0,
+          0.2741
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          -2.8332,
+          5.0,
+          5.9626
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -1.055,
+          21.0,
+          -9.5217
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          -0.7242,
+          15.0,
+          -0.2389
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          -0.0164,
+          21.0,
+          -5.2133
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          1.7656,
+          21.0003,
+          -1.5528
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          2.4068,
+          15.0,
+          -6.6871
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          3.3798,
+          27.0,
+          0.1603
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          4.3835,
+          39.2779,
+          -3.8949
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          4.4405,
+          39.2395,
+          3.373
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          4.969,
+          27.0,
+          -3.3408
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          5.8829,
+          39.2354,
+          -0.0857
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          6.4153,
+          3.0005,
+          -0.8817
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          7.0644,
+          27.0,
+          1.7298
+        ]
+      }
+    ],
+    "boss": null
+  },
+  "clearable": true,
+  "respawn": "Never",
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:mage_tower_sandstone_tier2_001",
+    "repairedPrefab": "Aetherhaven/MageTowers/Mage_Tower_Sandstone_Tier2_001_Restored.prefab.json",
+    "constructionId": "outpost_mage_tower_sandstone_tier2_001",
+    "beds": 3,
+    "materials": [
+      {
+        "item": "resource:Rock",
+        "count": 140
+      },
+      {
+        "item": "resource:Wood_All",
+        "count": 64
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 12
+      },
+      {
+        "item": "Aetherhaven_Gold_Coin",
+        "count": 2000
+      }
+    ],
+    "product": "essences",
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 23
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

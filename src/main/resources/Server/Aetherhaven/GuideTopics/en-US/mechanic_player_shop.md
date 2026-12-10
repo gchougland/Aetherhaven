@@ -29,12 +29,16 @@ After **Vex's market stall** is built, Vex offers **Your Own Shop**:
 
 The player shop includes **shop spot** blocks and a **shop safe** that holds gold from your sales.
 
+Reconstructing restores the three market tables, two display shelves, display stand and counter. Custom displays and unsold goods go back to their owners. Moving the shop carries the current layout and stock to the new plot.
+
 ### Listing items
 
 * **Use a shop spot** while holding an item: list it for sale (player-controlled spots only).
 * **Use it again** on your own listing: remove it from the spot.
 
 Buyers use stocked spots to purchase. You receive a notification when someone buys your listing, and gold collects in the **shop safe**.
+
+Aim at a particular shelf or weapon to choose its listing. A tall shelf holds four stacks, one per tier, and a weapon rack holds three weapons or tools. The same item can go on more than one tier or hook. An armour mannequin wears one piece per body slot. Aim at the piece you want to buy.
 
 ### Who shops
 

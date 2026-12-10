@@ -1,0 +1,5 @@
+// A tick on the Diamond quest board rank bar: a dark notch through the fill.
+Group {
+  Anchor: (Width: 2);
+  Background: #0b0a08(0.85);
+}

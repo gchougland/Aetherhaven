@@ -47,6 +47,24 @@ class GrowerSiteTest {
         return town;
     }
 
+    @Test void kweebecPicksCarryTenthsAcrossHarvestsAndReloads() {
+        var site = new GrowerSite();
+        site.sync(berries, points(1), at(1));
+        var crop = site.chosen(berries);
+        for (int harvest = 0; harvest < 10; harvest++) {
+            site.advance(berries, berries.stageMinutes(), true, true);
+            var task = site.next(berries, crop, bed -> true, null);
+            assertTrue(doJob(berries, site, task, true));
+            var pick = site.next(berries, crop, bed -> true, null);
+            assertEquals(GrowerSite.Job.PICK, pick.job());
+            assertTrue(labour(berries, site, pick.bed(), pick.job()));
+            assertFalse(site.complete(berries, crop, pick.bed(), pick.job(), true, true, () -> false));
+            assertTrue(site.complete(berries, crop, pick.bed(), pick.job(), true, true, () -> true));
+            site = reload(site);
+        }
+        assertEquals(11 * crop.yield(), site.amount(crop.item()));
+    }
+
     @Test void bothGrowerSitesAreOnePlanEachAndTheMycologistGrowsEveryMushroomTheTownNeeds() {
         assertNotNull(mushrooms, "Bundled mycology plan must load");
         assertNotNull(berries, "Bundled berry plan must load");

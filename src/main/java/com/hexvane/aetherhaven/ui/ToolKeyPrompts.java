@@ -50,7 +50,13 @@ public enum ToolKeyPrompts {
     STRONGBOX("strongbox"),
     BRIDGE_BUILDER("bridgeBuilder"),
     /** Horse Whistle: one input, call your horse. */
-    HORSE_WHISTLE("horseWhistle");
+    HORSE_WHISTLE("horseWhistle"),
+    /** Tool Bag: one input, open the bag. */
+    TOOL_BAG("toolBag"),
+    /** Wall Wand: edit walls and place walls. */
+    WALL_WAND("wallWand"),
+    /** Plot Placement Staff: both inputs open the plot placement screen. */
+    PLOT_PLACEMENT("plotPlacement");
 
     /** Every critter item that sets its creature free on the secondary input (5.0 critters). */
     public static final java.util.List<String> CRITTER_ITEMS = java.util.List.of(
@@ -114,6 +120,9 @@ public enum ToolKeyPrompts {
         items.put("Aetherhaven_Strongbox_Gilded", STRONGBOX);
         items.put("Aetherhaven_Bridge_Builder", BRIDGE_BUILDER);
         items.put("Aetherhaven_Horse_Whistle", HORSE_WHISTLE);
+        items.put("Aetherhaven_Tool_Bag", TOOL_BAG);
+        items.put("Aetherhaven_Wall_Wand", WALL_WAND);
+        items.put("Aetherhaven_Plot_Placement_Tool", PLOT_PLACEMENT);
         return Collections.unmodifiableMap(items);
     }
 

@@ -50,6 +50,14 @@ public final class PlotFootprintOverlayRefresh {
             c.refreshFootprintOverlayAfterDebugClear(ref, store);
         } else if (page instanceof WallPlacementPage w) {
             w.refreshFootprintOverlayAfterDebugClear(ref, store);
+        } else if (page == null) {
+            // Key-driven placement has no page; its outline is re-sent from the session.
+            com.hypixel.hytale.server.core.entity.UUIDComponent uc =
+                store.getComponent(ref, com.hypixel.hytale.server.core.entity.UUIDComponent.getComponentType());
+            PlotPlacementSession session = uc != null ? PlotPlacementSessions.get(uc.getUuid()) : null;
+            if (session != null && session.isKeyControlled()) {
+                PlotPlacementService.refreshPreview(ref, store, session);
+            }
         }
     }
 }

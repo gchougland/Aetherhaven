@@ -280,6 +280,23 @@ public final class PlotInstance {
         return getOutpostId() != null && !isRingBuilding();
     }
 
+    /**
+     * A bridge waiting for its materials or being built: every block of it, fixed when the player confirmed it, and
+     * what it costs. Null for every other plot.
+     */
+    @Nullable
+    @SerializedName("bridgeSite")
+    private com.hexvane.aetherhaven.bridge.BridgeSite bridgeSite;
+
+    @Nullable
+    public com.hexvane.aetherhaven.bridge.BridgeSite getBridgeSite() {
+        return bridgeSite;
+    }
+
+    public void setBridgeSite(@Nullable com.hexvane.aetherhaven.bridge.BridgeSite site) {
+        this.bridgeSite = site;
+    }
+
     public PlotInstance() {}
 
     public PlotInstance(

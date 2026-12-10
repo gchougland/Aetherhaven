@@ -1,0 +1,2 @@
+# CurseForge uploads made by publishCurseForge: version, file id, time, game versions, release type
+# Earlier versions were uploaded by hand before this task existed.

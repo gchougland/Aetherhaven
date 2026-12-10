@@ -273,7 +273,7 @@ public final class ShopSpotBuyPage extends AetherhavenInteractiveCustomUIPage<Sh
             return;
         }
         World world = store.getExternalData().getWorld();
-        if (!ShopSpotPurchaseService.handleBuyFromUi(ref, store, targetBlock, buyBatches)) {
+        if (!ShopSpotPurchaseService.handleBuyFromUi(ref, store, targetBlock, spotId, buyBatches)) {
             UICommandBuilder b = new UICommandBuilder();
             refreshQty(b, store, ref);
             sendUpdate(b, null, false);
@@ -289,10 +289,8 @@ public final class ShopSpotBuyPage extends AetherhavenInteractiveCustomUIPage<Sh
         }
         ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
         ShopSpotRecord record = registry.get(spotId);
-        if (record == null) {
-            record = ShopSpotBlockInteractSupport.resolveRecord(world, plugin, targetBlock);
-        }
-        return record;
+        var root = ShopSpotBlockInteractSupport.resolveRecord(world, plugin, targetBlock);
+        return record != null && record.fixtureOwner() == root ? record : null;
     }
 
     public static boolean tryOpen(
@@ -300,10 +298,10 @@ public final class ShopSpotBuyPage extends AetherhavenInteractiveCustomUIPage<Sh
         @Nonnull CommandBuffer<EntityStore> commandBuffer,
         @Nonnull World world,
         @Nonnull AetherhavenPlugin plugin,
-        @Nonnull Vector3i targetBlock
+        @Nonnull Vector3i targetBlock,
+        @Nonnull ShopSpotRecord record
     ) {
         Store<EntityStore> store = commandBuffer.getStore();
-        ShopSpotRecord record = ShopSpotBlockInteractSupport.resolveRecord(world, plugin, targetBlock);
         if (record == null || ShopSpotBlockInteractSupport.isConfiguringPendingSpot(playerRef, store, record)) {
             return false;
         }

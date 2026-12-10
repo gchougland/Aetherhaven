@@ -4,5 +4,6 @@
   "nameLangKey": "aetherhaven_bridge.style.stone",
   "deckBlockId": "Rock_Stone_Brick",
   "railBlockId": "Rock_Stone_Brick_Wall",
-  "postBlockId": "Rock_Stone_Cobble"
+  "postBlockId": "Rock_Stone_Cobble",
+  "resourceTypeId": "Rock"
 }

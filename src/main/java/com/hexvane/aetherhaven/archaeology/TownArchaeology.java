@@ -274,4 +274,15 @@ public final class TownArchaeology {
     public void countPity(@Nonnull UUID player, boolean relic) {
         setDigsSinceRelic(player, relic ? 0 : getDigsSinceRelic(player) + 1);
     }
+
+    /**
+     * A dig failed and its find crumbled. It counts as a dig without a relic. If the find was a relic, the wait the
+     * player had before staking it comes back (plus this dig), so a relic that was due is still due next time.
+     */
+    public void loseFind(@Nonnull UUID player, boolean relic, int pityBefore) {
+        totalDigs = getTotalDigs() + 1;
+        if (relic) {
+            setDigsSinceRelic(player, Math.max(getDigsSinceRelic(player), Math.max(0, pityBefore) + 1));
+        }
+    }
 }

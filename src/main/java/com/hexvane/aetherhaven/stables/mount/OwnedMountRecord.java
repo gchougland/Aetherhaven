@@ -15,6 +15,15 @@ import javax.annotation.Nullable;
  * new one, and any older copy, wherever it was left, removes itself the moment its chunk loads.
  */
 public final class OwnedMountRecord {
+    /** The id of the one mount a rider owned before several were allowed; its entities carry no mount id. */
+    public static final String LEGACY_ID = "first";
+
+    /** Which of the rider's mounts of this type this is. Null in older saves, where it is {@link #LEGACY_ID}. */
+    private String id;
+    /** True for the mount the whistle calls; a rider's other mounts of the type wait at the Stables. */
+    private Boolean active;
+    /** Which stable name it was given (aetherhaven_stables.name.N); negative or missing when it has none. */
+    private Integer nameIndex;
     private String owner;
     private String type;
     private long generation;
@@ -33,7 +42,23 @@ public final class OwnedMountRecord {
     private String creditStat;
     private int creditLevel;
 
+    /**
+     * The look chosen in the designer ({@link MountDesignPlan} picks). Every copy spawned or loaded wears it. Null for a
+     * mount bought before the designer existed: it keeps the look it already has.
+     */
+    private Map<String, String> design;
+
     public OwnedMountRecord() {}
+
+    /** The chosen look, or null when none was chosen. */
+    @Nullable
+    public Map<String, String> design() {
+        return design == null || design.isEmpty() ? null : design;
+    }
+
+    public void setDesign(@Nullable Map<String, String> picks) {
+        this.design = picks == null || picks.isEmpty() ? null : new LinkedHashMap<>(picks);
+    }
 
     /** True when the lesson raising {@code stat} to {@code level} is already paid for. */
     public boolean hasCredit(@Nonnull MountStat stat, int level) {
@@ -51,6 +76,11 @@ public final class OwnedMountRecord {
     }
 
     public OwnedMountRecord(@Nonnull UUID owner, @Nonnull String type) {
+        this(owner, type, LEGACY_ID);
+    }
+
+    public OwnedMountRecord(@Nonnull UUID owner, @Nonnull String type, @Nonnull String id) {
+        this.id = id;
         this.owner = owner.toString();
         this.type = type;
         this.generation = 1L;
@@ -60,6 +90,34 @@ public final class OwnedMountRecord {
     @Nullable
     public UUID owner() {
         return parse(owner);
+    }
+
+    @Nonnull
+    public String id() {
+        return id == null || id.isBlank() ? LEGACY_ID : id;
+    }
+
+    public boolean active() {
+        return Boolean.TRUE.equals(active);
+    }
+
+    public void setActive(boolean value) {
+        active = value;
+    }
+
+    /** The stable name's number, or -1 when it was given none. */
+    public int nameIndex() {
+        return nameIndex == null ? -1 : nameIndex;
+    }
+
+    public void setNameIndex(int index) {
+        nameIndex = index;
+    }
+
+    /** Every stat's trained level, by stat id. */
+    @Nonnull
+    public Map<String, Integer> levels() {
+        return levels == null ? Map.of() : Map.copyOf(levels);
     }
 
     @Nonnull

@@ -47,9 +47,51 @@ class FindsAndPriceTest {
         }
         assertTrue(seen.contains("Aetherhaven_Strongbox_Wooden"), "wooden strongboxes are dug up");
         assertTrue(seen.contains("Aetherhaven_Strongbox_Iron"), "iron strongboxes are dug up");
-        // Things of the land itself: shells, ores, bone, old coins, lost travellers' tools.
-        for (String land : List.of("Deco_Coral_Shell", "Ore_Copper", "Ingredient_Bone_Fragment", "Aetherhaven_Gold_Coin", "Tool_Pickaxe_Crude")) {
-            assertTrue(seen.contains(land), land);
+        // Old pottery, coins and shells at worst; the gear of the old peoples among the better finds.
+        for (String find : List.of("Deco_Pot_Clay_Broken", "Furniture_Feran_Pot", "Aetherhaven_Gold_Coin", "Deco_Coral_Shell",
+            "Armor_Trork_Chest", "Armor_Kweebec_Head", "Weapon_Sword_Bone")) {
+            assertTrue(seen.contains(find), find);
+        }
+        // Earth and stone only ever come from a failed dig, and plain metal or crude gear never comes up at all.
+        for (String id : catalog.allItemIds()) {
+            boolean failedOnly = catalog.failedDig().stream().anyMatch(e -> e.itemId().equals(id));
+            assertFalse(seen.contains(id) && failedOnly, id + " is dug up by a successful dig");
+            assertFalse(id.startsWith("Ore_") || id.contains("_Crude") || id.startsWith("Tool_"), id);
+        }
+    }
+
+    @Test void aFailedDigGivesEarthOrStoneAndKeepsTheRelicPromise() throws Exception {
+        ArchaeologyCatalog catalog = shipped();
+        Set<String> seen = new HashSet<>();
+        Random random = new Random(11);
+        for (int i = 0; i < 200; i++) {
+            ArchaeologyLootPolicy.Drop drop = ArchaeologyLootPolicy.rollFailed(catalog.failedDig(), random, id -> true);
+            assertNotNull(drop);
+            assertFalse(drop.relic());
+            assertTrue(drop.count() >= 2 && drop.count() <= 4);
+            seen.add(drop.itemId());
+        }
+        assertEquals(Set.of("Soil_Clay", "Rubble_Stone"), seen);
+        assertNull(ArchaeologyLootPolicy.rollFailed(catalog.failedDig(), random, id -> false));
+
+        TownArchaeology state = new TownArchaeology();
+        UUID ada = UUID.randomUUID();
+        state.setDigsSinceRelic(ada, 5);
+        state.countPity(ada, true); // the relic was rolled when the pit was staked
+        state.loseFind(ada, true, 5);
+        assertTrue(ArchaeologyLootPolicy.relicIsDue(state.getDigsSinceRelic(ada), catalog.pityDigs()), "the lost relic is still due");
+        UUID bo = UUID.randomUUID();
+        state.countPity(bo, false);
+        state.loseFind(bo, false, 0);
+        assertEquals(1, state.getDigsSinceRelic(bo), "a lost ordinary find counts once, as the dig it was");
+        assertEquals(2, state.getTotalDigs());
+    }
+
+    @Test void everyFindIsAnItemTheGameHas() throws Exception {
+        var items = com.hexvane.aetherhaven.testsupport.GameItems.loadOrNull();
+        org.junit.jupiter.api.Assumptions.assumeTrue(items != null, "the installed game is not on this machine");
+        for (String id : shipped().allItemIds()) {
+            assertTrue(items.exists(id), id);
         }
     }
 

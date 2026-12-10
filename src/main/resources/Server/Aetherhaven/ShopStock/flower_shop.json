@@ -1,0 +1,25 @@
+{
+  "buildings": [
+    "plot_flower_shop"
+  ],
+  "displays": [
+    {
+      "block": "Aetherhaven_Goods_Bin",
+      "count": 5,
+      "tables": [
+        "florist_common",
+        "florist_orchid",
+        "florist_misc",
+        "florist_water",
+        "florist_common"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Display_Stand",
+      "count": 1,
+      "tables": [
+        "florist_shrubs"
+      ]
+    }
+  ]
+}

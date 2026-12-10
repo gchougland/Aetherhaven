@@ -10,15 +10,15 @@
   "requirements": [
     {
       "itemId": "Ingredient_Bolt_Wool",
-      "count": 30
+      "count": 150
     },
     {
-      "itemId": "Ingredient_Bolt_Linen",
-      "count": 30
+      "itemId": "Ingredient_Fabric_Scrap_Linen",
+      "count": 150
     },
     {
       "itemId": "Ingredient_Bar_Iron",
-      "count": 20
+      "count": 100
     }
   ],
   "goldCoins": 0,

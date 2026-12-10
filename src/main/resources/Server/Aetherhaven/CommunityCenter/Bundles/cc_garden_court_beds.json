@@ -12,13 +12,13 @@
       "resourceTypeId": "Soils",
       "iconItemId": "Soil_Dirt",
       "labelLangKey": "aetherhaven_community.need.anySoil",
-      "count": 200
+      "count": 1000
     },
     {
       "resourceTypeId": "Flowers",
       "iconItemId": "Plant_Flower_Common_White",
       "labelLangKey": "aetherhaven_community.need.anyFlowers",
-      "count": 60
+      "count": 300
     }
   ],
   "goldCoins": 0,

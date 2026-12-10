@@ -9,6 +9,14 @@
     "NameTranslationKey": {
       "Value": "server.npcRoles.Sparrow.name",
       "Description": "Translation key for NPC name display"
+    },
+    "ReturnRange": {
+      "Value": 1.0,
+      "Description": "Distance from the assigned home at which the resident turns back."
+    },
+    "WanderRadius": {
+      "Value": 1.2,
+      "Description": "Horizontal radius of the area the resident explores around its assigned home."
     }
   },
   "Appearance": {
@@ -42,7 +50,9 @@
         {
           "Sensor": {
             "Type": "Leash",
-            "Range": 1.0
+            "Range": {
+              "Compute": "ReturnRange"
+            }
           },
           "BodyMotion": {
             "Type": "Seek",
@@ -75,7 +85,9 @@
           },
           "BodyMotion": {
             "Type": "WanderInCircle",
-            "Radius": 1.2,
+            "Radius": {
+              "Compute": "WanderRadius"
+            },
             "MaxHeadingChange": 60,
             "RelativeSpeed": 0.5
           }

@@ -309,7 +309,8 @@ public final class MuseumFixturePolicy {
                 if (object.has("specimen") && object.get("specimen").isJsonObject()) {
                     JsonObject s = object.getAsJsonObject("specimen");
                     specimen = new MuseumSetPiece.Specimen(stringOr(s, "model"), doubleOr(s, "x", 0), doubleOr(s, "y", 0), doubleOr(s, "z", 0),
-                        (float) doubleOr(s, "yawDegrees", 0), doubleOr(s, "scale", 0));
+                        (float) doubleOr(s, "yawDegrees", 0), doubleOr(s, "scale", 0),
+                        s.has("posed") && s.get("posed").isJsonPrimitive() && s.get("posed").getAsBoolean());
                 }
                 int[] cell = null;
                 if (object.has("cell") && object.get("cell").isJsonArray()) {
@@ -357,6 +358,7 @@ public final class MuseumFixturePolicy {
         String mountComplete = null;
         java.util.Map<String, int[]> habitat = new java.util.LinkedHashMap<>();
         List<String> allOf = new ArrayList<>();
+        String boss = null;
         for (var entry : when.entrySet()) {
             JsonElement v = entry.getValue();
             switch (entry.getKey()) {
@@ -388,10 +390,17 @@ public final class MuseumFixturePolicy {
                     }
                     named++;
                 }
+                case "bossDefeated" -> {
+                    boss = v.getAsString();
+                    if (boss.isBlank()) {
+                        return null;
+                    }
+                    named++;
+                }
                 default -> { return null; }
             }
         }
-        return named == 1 ? new MuseumSetPiece.When(museum, wing, wingComplete, setComplete, mountComplete, habitat, allOf) : null;
+        return named == 1 ? new MuseumSetPiece.When(museum, wing, wingComplete, setComplete, mountComplete, habitat, allOf, boss) : null;
     }
 
     /** What the conditions count, over the town record, the catalogue and the plan. Pure answers, any source. */
@@ -416,6 +425,11 @@ public final class MuseumFixturePolicy {
         int habitatCount(@Nonnull String roomId, @Nonnull String habitatId);
 
         boolean shown(@Nonnull String wingId, @Nonnull String itemId);
+
+        /** A member of the town has helped defeat the boss with this memory id. */
+        default boolean bossDefeated(@Nonnull String bossId) {
+            return false;
+        }
     }
 
     /**
@@ -452,6 +466,8 @@ public final class MuseumFixturePolicy {
                 all &= wingId != null && facts.shown(wingId, item);
             }
             stage = all ? 1 : 0;
+        } else if (when.bossDefeated() != null) {
+            stage = facts.bossDefeated(when.bossDefeated()) ? 1 : 0;
         } else {
             stage = 0;
         }

@@ -101,6 +101,7 @@ status.doing.compost=Irienne is spreading compost.
 status.doing.deliver=Irienne is carrying the basket home.
 status.carrying=Irienne has {count} items in her basket.
 status.empty=Choose a crop and select cells on the map to plan this field.
+status.storesFull=Irienne leaves ripe {crop} standing because the farm stores and the compost heap are full. Collect from the stores to make room.
 status.idle=Irienne works the fields during her shift while someone from town is nearby.
 hint.permission=You need permission to manage this town's buildings to change the fields.
 hint.cleared=Plan cleared. Crops already growing stay where they are.

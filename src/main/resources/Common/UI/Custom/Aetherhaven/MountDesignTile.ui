@@ -1,0 +1,32 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+@CTile = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (FontSize: 1, TextColor: #ffffff(0.01))),
+  Hovered: (Background: PatchStyle(Color: #ffffff(0.1)), LabelStyle: (FontSize: 1, TextColor: #ffffff(0.01))),
+  Pressed: (Background: PatchStyle(Color: #000000(0.2)), LabelStyle: (FontSize: 1, TextColor: #ffffff(0.01))),
+  Sounds: $Sounds.@ButtonsLight
+);
+
+Group {
+  LayoutMode: Top;
+  Anchor: (Width: 72, Height: 86, Right: 8, Bottom: 4);
+
+  Group {
+    LayoutMode: Full;
+    Anchor: (Width: 72, Height: 60);
+
+    Group #Ring { Anchor: (Full: 0); Background: PatchStyle(Color: #e8c984); Visible: false; }
+    Group { Anchor: (Full: 3); Background: $T.@Slot; }
+    Group #Swatch { Anchor: (Left: 14, Top: 10, Width: 44, Height: 40); Background: PatchStyle(Color: #7a6a58); HitTestVisible: false; }
+    Label #Word { Style: (...$C.@DefaultLabelStyle, FontSize: 11, RenderBold: true, TextColor: #c8d0d8, HorizontalAlignment: Center, VerticalAlignment: Center); Anchor: (Full: 0); Text: ""; HitTestVisible: false; }
+    TextButton #Pick { Anchor: (Full: 0); Style: @CTile; Text: " "; }
+  }
+
+  Label #Name {
+    Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #e8dcc8, HorizontalAlignment: Center, Wrap: true);
+    Anchor: (Width: 72, Height: 22, Top: 3);
+    Text: "";
+  }
+}

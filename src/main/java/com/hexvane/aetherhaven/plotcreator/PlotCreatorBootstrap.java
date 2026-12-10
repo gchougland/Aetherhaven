@@ -158,6 +158,12 @@ public final class PlotCreatorBootstrap {
         plugin.getEntityStoreRegistry().registerSystem(new PlotCreatorSpotPreviewSanitizeSystem());
         plugin.getEntityStoreRegistry().registerSystem(new PlotCreatorSpotPreviewHideSystem());
         plugin.getEntityStoreRegistry().registerSystem(new PlotPlacementSpectatorSyncSystem());
+        com.hexvane.aetherhaven.placement.keys.PlotPlacementControls.register();
+        plugin.getEntityStoreRegistry().registerSystem(new com.hexvane.aetherhaven.placement.keys.PlotPlacementControlSystem());
+        plugin.getEventRegistry().registerGlobal(
+            com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent.class,
+            e -> com.hexvane.aetherhaven.placement.keys.PlotPlacementControlSystem.forget(e.getPlayerRef().getUuid())
+        );
         plugin.getEntityStoreRegistry().registerSystem(new PlotPlacementPlayerRemoveSystem());
         plotCreatorSelectionBoundsAdapter = new PlotCreatorSelectionBoundsAdapter();
         plotCreatorSelectionBoundsAdapter.register();

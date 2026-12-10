@@ -54,6 +54,8 @@ public record MuseumSetPiece(
      * @param mountComplete  a mount id in the piece's room: stage 1 when every bound seat of the mount is filled
      * @param habitatCount   habitat id in the piece's room to thresholds of its resident count
      * @param allOf          item ids of the piece's wing: stage 1 when all are on show
+     * @param bossDefeated   a boss memory id (e.g. {@code Goblin_Gobliterator}): stage 1 once a member of the town has
+     *                       helped defeat it
      */
     public record When(
         @Nullable double[] museumFraction,
@@ -62,9 +64,16 @@ public record MuseumSetPiece(
         @Nullable String setComplete,
         @Nullable String mountComplete,
         @Nonnull Map<String, int[]> habitatCount,
-        @Nonnull List<String> allOf
+        @Nonnull List<String> allOf,
+        @Nullable String bossDefeated
     ) {
-        public static final When NEVER = new When(null, null, null, null, null, null, null);
+        public static final When NEVER = new When(null, null, null, null, null, null, null, null);
+
+        public When(@Nullable double[] museumFraction, @Nullable double[] wingFraction, @Nullable String wingComplete,
+                    @Nullable String setComplete, @Nullable String mountComplete, @Nullable Map<String, int[]> habitatCount,
+                    @Nullable List<String> allOf) {
+            this(museumFraction, wingFraction, wingComplete, setComplete, mountComplete, habitatCount, allOf, null);
+        }
 
         public When {
             habitatCount = habitatCount == null ? Map.of() : new LinkedHashMap<>(habitatCount);
@@ -92,8 +101,15 @@ public record MuseumSetPiece(
         }
     }
 
-    /** A still model: a ModelAsset id, a point in the room's coordinates, yaw in degrees as built in a west room, scale (0: 1). */
-    public record Specimen(@Nonnull String model, double x, double y, double z, float yawDegrees, double scale) {}
+    /**
+     * A still model: a ModelAsset id, a point in the room's coordinates, yaw in degrees as built in a west room, scale (0: 1).
+     * {@code posed}: the model stands in its asset's {@code Idle} (a statue's held pose) instead of its bind pose.
+     */
+    public record Specimen(@Nonnull String model, double x, double y, double z, float yawDegrees, double scale, boolean posed) {
+        public Specimen(@Nonnull String model, double x, double y, double z, float yawDegrees, double scale) {
+            this(model, x, y, z, yawDegrees, scale, false);
+        }
+    }
 
     public MuseumSetPiece {
         schema = schema <= 0 ? 1 : schema;

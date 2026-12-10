@@ -37,19 +37,17 @@ import javax.annotation.Nullable;
  * When a town's galleries are in memory and when they are not: put to sleep once nobody is inside, woken when someone
  * comes to the Door, and removed for good with their town.
  *
- * <p>The engine (release 0.7.7, read from its bytecode) loads every folder under {@code universe/worlds} at server
- * start and has no flag to skip one, so an interior cannot stay unloaded across a start. Instead every interior found
- * loaded with nobody inside is put to sleep {@link #START_GRACE_SECONDS} after it is first seen. Sleeping is
- * {@code Universe.removeWorld} on a world whose config says {@code DeleteOnRemove: false}: the world stops, saves and
- * leaves memory, its folder stays, and {@code Universe.loadWorld} brings it back.
+ * <p>Ordinary galleries are rebuilt from the town's saved museum and prefab layout. On removal the engine deletes
+ * their generated worlds. Galleries edited in Creative keep their saved chunks on disk.
+ * Removal is serialized with gallery preparation and paused until the last visitor leaves.
  */
 public final class MuseumInteriorLifecycle {
     /** An interior nobody has been in for this long is put to sleep. */
-    public static final int IDLE_SECONDS = 180;
+    public static final int IDLE_SECONDS = 20;
     /** An interior the server loaded at start, with nobody inside, sleeps this long after it is first seen. */
-    public static final int START_GRACE_SECONDS = 60;
+    public static final int START_GRACE_SECONDS = 20;
     /** After an open ends the interior stays awake at least this long: the player it was opened for is still on the way in. */
-    public static final int HOLD_AFTER_OPEN_SECONDS = 30;
+    public static final int HOLD_AFTER_OPEN_SECONDS = 20;
     private static final int SWEEP_SECONDS = 5;
     private static final String LANG = "aetherhaven_museum_interior.";
     private static final String LIFE = "aetherhaven_museum_life.";
@@ -59,6 +57,8 @@ public final class MuseumInteriorLifecycle {
     /** Guards everything below. Begin-sleep and begin-open are decided under it, so they can never both win. */
     private static final Object LOCK = new Object();
     /** The moment (ms) a town's interior may sleep, when nothing keeps it awake until then. */
+    private static final Map<UUID, Long> ENTRY_HOLD = new HashMap<>();
+    private static final Set<UUID> VISITED = new java.util.HashSet<>();
     private static final Map<UUID, Long> SLEEP_AT = new HashMap<>();
     private static final Map<UUID, Integer> OPENS = new HashMap<>();
     private static final Map<UUID, CompletableFuture<Void>> SLEEPING = new HashMap<>();
@@ -299,6 +299,7 @@ public final class MuseumInteriorLifecycle {
             if (sleeping != null) {
                 return sleeping;
             }
+            VISITED.remove(townId);
             OPENS.merge(townId, 1, Integer::sum);
             return null;
         }
@@ -307,7 +308,8 @@ public final class MuseumInteriorLifecycle {
     static void endOpen(@Nonnull UUID townId) {
         synchronized (LOCK) {
             OPENS.computeIfPresent(townId, (id, count) -> count <= 1 ? null : count - 1);
-            keepAwake(townId, Math.max(HOLD_AFTER_OPEN_SECONDS, idleSeconds) * 1000L);
+            ENTRY_HOLD.put(townId, System.currentTimeMillis() + HOLD_AFTER_OPEN_SECONDS * 1000L);
+            keepAwake(townId, idleSeconds * 1000L);
         }
     }
 
@@ -333,7 +335,11 @@ public final class MuseumInteriorLifecycle {
                     if (SLEEPING.containsKey(townId) || DISSOLVED.contains(townId)) {
                         continue;
                     }
-                    if (world.getPlayerCount() > 0 || OPENS.containsKey(townId)) {
+                    if (world.getPlayerCount() > 0) {
+                        VISITED.add(townId);
+                        continue;
+                    }
+                    if (OPENS.containsKey(townId)) {
                         keepAwake(townId, idleSeconds * 1000L);
                         continue;
                     }
@@ -343,7 +349,7 @@ public final class MuseumInteriorLifecycle {
                         SLEEP_AT.put(townId, now + Math.min(START_GRACE_SECONDS, idleSeconds) * 1000L);
                         continue;
                     }
-                    if (now < sleepAt) {
+                    if (now < ENTRY_HOLD.getOrDefault(townId, 0L) || (now < sleepAt && !VISITED.contains(townId))) {
                         continue;
                     }
                     if (SLEEPING.size() >= MAX_SLEEPS_AT_ONCE) {
@@ -399,6 +405,7 @@ public final class MuseumInteriorLifecycle {
                     stayAwake.run();
                     return;
                 }
+                MuseumGalleryRetention.prepareRemoval(world);
                 // As the engine's own instance removal does: never on a world thread, the stop joins that thread.
                 CompletableFuture.runAsync(() -> {
                     // m2-fix-sleep (hunt2_worlds 6): looked at again under the lock right before the removal. A sleep
@@ -407,7 +414,8 @@ public final class MuseumInteriorLifecycle {
                     // until the removal below has ended.
                     boolean inUse;
                     synchronized (LOCK) {
-                        inUse = SLEEPING.get(townId) != sleep || OPENS.containsKey(townId) || DISSOLVED.contains(townId);
+                        inUse = SLEEPING.get(townId) != sleep || OPENS.containsKey(townId) || DISSOLVED.contains(townId)
+                            || world.getPlayerCount() > 0 || Universe.get().getWorld(name) != world;
                         if (inUse) {
                             SLEEPING.remove(townId, sleep);
                         } else {
@@ -433,6 +441,8 @@ public final class MuseumInteriorLifecycle {
                             REMOVING.remove(townId);
                             SLEEPING.remove(townId, sleep);
                             SLEEP_AT.remove(townId);
+                            VISITED.remove(townId);
+                            ENTRY_HOLD.remove(townId);
                             if (removed) {
                                 removals++;
                                 removalMillis += took;
@@ -441,7 +451,8 @@ public final class MuseumInteriorLifecycle {
                         }
                         sleep.complete(null);
                         if (removed) {
-                            LOG.atInfo().log("Museum interior %s: nobody inside, put to sleep (kept on disk) in %d ms", name, took);
+                            LOG.atInfo().log("Museum interior %s: empty world removed in %d ms (%s)", name, took,
+                                world.getWorldConfig().isDeleteOnRemove() ? "temporary galleries" : "authored galleries kept on disk");
                         }
                         // The next interior waiting for its sleep need not wait for the next five-second sweep.
                         try {
@@ -500,6 +511,8 @@ public final class MuseumInteriorLifecycle {
             DISSOLVED.add(townId);
             sleeping = SLEEPING.get(townId);
             SLEEP_AT.remove(townId);
+            VISITED.remove(townId);
+            ENTRY_HOLD.remove(townId);
         }
         CompletableFuture<World> opening = MuseumInteriorService.openingOf(townId);
         CompletableFuture<?> first = opening == null ? CompletableFuture.completedFuture(null) : opening.handle((done, error) -> null);

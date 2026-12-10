@@ -442,7 +442,7 @@ final class PlayerPostView {
             String p = "#Bag[" + row + "]";
             b.set(p + " #PickIcon.ItemId", s.getItemId());
             Item item = Item.getAssetMap().getAsset(s.getItemId());
-            b.set(p + " #PickName.TextSpans", item == null ? Message.raw(s.getItemId()) : Message.translation(item.getTranslationKey()));
+            b.set(p + " #PickName.TextSpans", item == null ? Message.raw(s.getItemId()) : item.getTranslationMessage());
             b.set(p + " #PickCount.TextSpans", enc == null ? Message.raw("x" + s.getQuantity())
                 : Message.translation(LANG + "write.pickPart").param("n", String.valueOf(enc.quantity())).param("of", String.valueOf(s.getQuantity())));
             b.set(p + " #PickTaken.Visible", enc != null);

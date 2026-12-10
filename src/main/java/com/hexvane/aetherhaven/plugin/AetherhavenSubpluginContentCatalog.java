@@ -43,7 +43,6 @@ public final class AetherhavenSubpluginContentCatalog {
             rule(AetherhavenPluginIds.RTS, AetherhavenConstants.RTS_STANCE_BANNER_ITEM_ID),
             rule(AetherhavenPluginIds.RTS, AetherhavenConstants.RTS_FREE_ITEM_ID),
             rule(AetherhavenPluginIds.RTS, AetherhavenConstants.RTS_EXIT_ITEM_ID),
-            rule(AetherhavenPluginIds.JEWELRY, AetherhavenConstants.ITEM_HAND_MIRROR),
             rule(AetherhavenPluginIds.JEWELRY, AetherhavenConstants.ITEM_APPRAISAL_BENCH),
             rule(AetherhavenPluginIds.JEWELRY, AetherhavenConstants.ITEM_JEWELRY_CRAFTING_BENCH),
             rule(AetherhavenPluginIds.JEWELRY, AetherhavenConstants.ITEM_RING_GLOW),

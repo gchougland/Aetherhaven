@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:mage_tower_volcanic_tier5_001",
+  "nameKey": "aetherhaven_landmarks.type.mage_tower_volcanic_tier5_001.name",
+  "descriptionKey": "aetherhaven_landmarks.type.mage_tower_volcanic_tier5_001.desc",
+  "tags": [
+    "ruin",
+    "mage_tower",
+    "undead",
+    "outpost",
+    "overworld",
+    "zone4",
+    "tier5"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments.Unique.Mage_Towers.Volcanic.Tier_5.Monuments_MageTower_Volcanic_Tier5_001"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -1,
+        2,
+        3
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        3,
+        2,
+        2
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -18,
+      -12,
+      -20
+    ],
+    "max": [
+      16,
+      59,
+      16
+    ]
+  },
+  "entry": {
+    "min": [
+      -18,
+      -12,
+      -20
+    ],
+    "max": [
+      16,
+      59,
+      16
+    ]
+  },
+  "roster": {
+    "rule": "authored_guardians",
+    "slots": [
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          -7.4106,
+          43.421,
+          0.5141
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -6.4788,
+          3.4526,
+          -1.4631
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -4.7519,
+          21.4662,
+          -2.4369
+        ]
+      },
+      {
+        "marker": "Skeleton_Soldier",
+        "localPos": [
+          -2.3433,
+          30.4211,
+          4.8225
+        ]
+      },
+      {
+        "marker": "Skeleton_Archmage",
+        "localPos": [
+          -1.433,
+          41.0883,
+          -3.2032
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          1.5176,
+          14.2206,
+          -0.784
+        ]
+      },
+      {
+        "marker": "Skeleton_Soldier",
+        "localPos": [
+          1.7745,
+          7.2463,
+          6.8061
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          1.9498,
+          14.291,
+          8.788
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          6.2357,
+          32.294,
+          9.4671
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          7.4213,
+          25.4176,
+          10.8545
+        ]
+      }
+    ],
+    "boss": "Skeleton_Archmage"
+  },
+  "clearable": true,
+  "respawn": "Never",
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:mage_tower_volcanic_tier5_001",
+    "repairedPrefab": "Aetherhaven/MageTowers/Mage_Tower_Volcanic_Tier5_001_Restored.prefab.json",
+    "constructionId": "outpost_mage_tower_volcanic_tier5_001",
+    "beds": 4,
+    "materials": [
+      {
+        "item": "resource:Rock",
+        "count": 350
+      },
+      {
+        "item": "resource:Wood_All",
+        "count": 160
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 30
+      },
+      {
+        "item": "Aetherhaven_Gold_Coin",
+        "count": 6000
+      }
+    ],
+    "product": "essences",
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 22
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

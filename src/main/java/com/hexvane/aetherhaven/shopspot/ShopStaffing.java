@@ -31,6 +31,7 @@ public final class ShopStaffing {
     /** A resident has at most one shop assignment. Moving shops does not change profession priorities. */
     public static void assign(TownRecord town, PlotInstance plot, String id) {
         id = id == null || id.isBlank() ? null : id.trim().toLowerCase(java.util.Locale.ROOT);
+        if (com.hexvane.aetherhaven.townsfolk.data.SettlementResidentIdentity.isKweebec(id)) return;
         if (id != null) for (var other : town.getPlotInstances())
             if (Objects.equals(other.getShopClerkId(), id)) other.setShopClerkId(null);
         plot.setShopClerkId(id);

@@ -22,6 +22,7 @@ public final class TownsfolkProgressService {
         if (existing != null) return existing;
         var definition = plugin.getTownsfolkCharacterCatalog().byId(characterId);
         var progress = startingProgress(definition);
+        if (definition == null) progress.bindCharacter(characterId);
         town.getTownsfolkProgress().put(key, progress);
         manager.updateTown(town);
         return progress;
@@ -29,8 +30,10 @@ public final class TownsfolkProgressService {
 
     public static TownsfolkProgress startingProgress(TownsfolkCharacterDefinition definition) {
         var progress = new TownsfolkProgress();
-        if (definition != null)
+        if (definition != null) {
+            progress.bindRace(definition.getRace());
             progress.applyStartingValues(definition.getStartingAttributes(), definition.getStartingSkills(), true);
+        }
         return progress;
     }
 }

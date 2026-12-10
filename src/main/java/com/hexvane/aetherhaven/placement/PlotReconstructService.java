@@ -134,7 +134,7 @@ public final class PlotReconstructService {
                 if (plot.getState() == PlotInstanceState.COMPLETE) {
                     var registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
                     PlayerShopLayout.pack(world, plugin, entityStore, registry, town, plot,
-                        finalAnchor, PlayerShopLayout.Operation.RECONSTRUCT);
+                        finalAnchor, PlayerShopLayout.Operation.RECONSTRUCT, prefabCells);
                 }
                 benchUpgrades.addAll(RebuildBenchCarry.capture(world, finalAnchor, yaw, prefabCells));
             };

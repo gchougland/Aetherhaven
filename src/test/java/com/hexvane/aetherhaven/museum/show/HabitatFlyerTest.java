@@ -60,7 +60,8 @@ class HabitatFlyerTest {
         assertEquals("Abstract", fly.get("Type").getAsString());
         JsonObject controller = fly.getAsJsonArray("MotionControllerList").get(0).getAsJsonObject();
         assertEquals(ShowHabitat.FLY_CONTROLLER, controller.get("Type").getAsString());
-        double max = controller.get("MaxHeightOverGround").getAsDouble();
+        String heightParameter = controller.getAsJsonObject("MaxHeightOverGround").get("Compute").getAsString();
+        double max = fly.getAsJsonObject("Parameters").getAsJsonObject(heightParameter).get("Value").getAsDouble();
         assertTrue(max <= 1.5, "flies low enough for a box two cells high: " + max);
         // Its leash and its wander circle the leash point, as the base game's passive birds do.
         String body = fly.toString();

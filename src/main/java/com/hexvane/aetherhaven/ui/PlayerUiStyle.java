@@ -1,21 +1,24 @@
 package com.hexvane.aetherhaven.ui;
 
-import com.hypixel.hytale.common.plugin.PluginIdentifier;
-import com.hypixel.hytale.server.core.plugin.PluginManager;
-import com.hypixel.hytale.server.core.plugin.PluginState;
+import com.hexvane.aetherhaven.diamondui.DiamondPlayerUiStyle;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
-import javax.annotation.Nullable;
 
-/** Player-scoped controls exposed by the optional Diamond UI addon. */
+/** Per-player presentation preferences shared by the journal, HUD and commands. */
 public interface PlayerUiStyle {
-    PluginIdentifier DIAMOND_UI = new PluginIdentifier("Jacobwasbeast", "DiamondUI");
-
     boolean usesDiamond(PlayerRef player);
     void setDiamond(PlayerRef player, boolean enabled);
 
-    @Nullable
+    /** Whether the player's journal is the Diamond one (QuestJournal_Walk.ui): Diamond, with the journal swap on. */
+    default boolean usesDiamondJournal(PlayerRef player) {
+        return usesDiamond(player);
+    }
+
+    /** Whether the player's quest board is the Diamond one (QuestBoardPage_Diamond.ui): Diamond, with the board's switch on. */
+    default boolean usesDiamondQuestBoard(PlayerRef player) {
+        return usesDiamond(player);
+    }
+
     static PlayerUiStyle available() {
-        var addon = PluginManager.get().getPlugin(DIAMOND_UI);
-        return addon instanceof PlayerUiStyle styles && addon.getState() == PluginState.ENABLED ? styles : null;
+        return DiamondPlayerUiStyle.INSTANCE;
     }
 }

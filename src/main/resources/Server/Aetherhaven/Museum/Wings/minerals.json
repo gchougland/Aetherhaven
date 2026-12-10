@@ -22,6 +22,8 @@
     {"itemId": "Ore_Mithril", "nameLangKey": "server.items.Ore_Mithril.name", "hintLangKey": "aetherhaven_museum.hint.minerals.oreMithril", "fixture": "seam_frame", "showBlock": "Ore_Mithril_Stone"},
     {"itemId": "Rock_Gem_Voidstone", "nameLangKey": "server.items.Rock_Gem_Voidstone.name", "hintLangKey": "aetherhaven_museum.hint.minerals.gemVoidstone", "set": "lapidary", "fixture": "lapidary_tray"},
     {"itemId": "Rock_Gem_Zephyr", "nameLangKey": "server.items.Rock_Gem_Zephyr.name", "hintLangKey": "aetherhaven_museum.hint.minerals.gemZephyr", "set": "lapidary", "fixture": "lapidary_tray"},
+    {"itemId": "Aetherhaven_Geode", "nameLangKey": "aetherhaven_items.items.Aetherhaven_Geode.name", "hintLangKey": "aetherhaven_museum.hint.minerals.geode", "fixture": "bell_jar"},
+    {"itemId": "Aetherhaven_Shard_Of_Gaia", "nameLangKey": "aetherhaven_reputation_unlocks.items.Aetherhaven_Shard_Of_Gaia.name", "hintLangKey": "aetherhaven_museum.hint.minerals.shardOfGaia", "fixture": "bell_jar"},
     {"itemId": "Ingredient_Crystal_Blue", "nameLangKey": "server.items.Ingredient_Crystal_Blue.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalBlue", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Blue_Medium"},
     {"itemId": "Ingredient_Crystal_Cyan", "nameLangKey": "server.items.Ingredient_Crystal_Cyan.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalCyan", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Cyan_Medium"},
     {"itemId": "Ingredient_Crystal_Green", "nameLangKey": "server.items.Ingredient_Crystal_Green.name", "hintLangKey": "aetherhaven_museum.hint.minerals.crystalGreen", "fixture": "geode_cradle", "showBlock": "Rock_Crystal_Green_Medium"},
@@ -38,6 +40,6 @@
     {"atCount": 4, "goldCoins": 15, "curatorReputation": 2},
     {"atCount": 8, "goldCoins": 30, "curatorReputation": 3, "items": [{"itemId": "Ingredient_Bar_Iron", "count": 5}]},
     {"atCount": 12, "goldCoins": 75, "curatorReputation": 5, "items": [{"itemId": "Ingredient_Bar_Gold", "count": 5}]},
-    {"atCount": 23, "goldCoins": 145, "curatorReputation": 8}
+    {"atCount": 25, "goldCoins": 145, "curatorReputation": 8}
   ]
 }

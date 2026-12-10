@@ -1,6 +1,9 @@
 package com.hexvane.aetherhaven.landmark;
 
 import com.google.gson.JsonObject;
+import com.hexvane.aetherhaven.world.PersistentWorldSupport;
+import com.hypixel.hytale.server.core.universe.Universe;
+import com.hypixel.hytale.server.core.universe.world.World;
 import java.util.List;
 import java.util.Set;
 import javax.annotation.Nonnull;
@@ -34,6 +37,7 @@ public record LandmarkType(
     @Nonnull LandmarkBox footprint,
     @Nonnull LandmarkBox entry,
     @Nullable JsonObject roster,
+    @Nonnull List<Guardian> guardians,
     boolean clearable,
     @Nullable String respawn,
     @Nullable JsonObject hosts,
@@ -46,6 +50,15 @@ public record LandmarkType(
         tags = Set.copyOf(tags);
         prefabs = List.copyOf(prefabs);
         sockets = List.copyOf(sockets);
+        guardians = List.copyOf(guardians);
+    }
+
+    public LandmarkType(String id, String nameKey, String descriptionKey, Set<String> tags, String knownIcon,
+        String clearedIcon, List<String> prefabs, List<Socket> sockets, LandmarkBox footprint, LandmarkBox entry,
+        JsonObject roster, boolean clearable, String respawn, JsonObject hosts, boolean claimable, OutpostPlan outpost,
+        boolean placeOnDemand, String source) {
+        this(id, nameKey, descriptionKey, tags, knownIcon, clearedIcon, prefabs, sockets, footprint, entry, roster,
+            List.of(), clearable, respawn, hosts, claimable, outpost, placeOnDemand, source);
     }
 
     /** One socket block: its prefab-local cell and the yaw it was authored with. */
@@ -55,8 +68,16 @@ public record LandmarkType(
         }
     }
 
+    /** Precise anchor-relative entity coordinates, including separate markers at the same spot. */
+    public record Guardian(String marker, double x, double y, double z) {}
+
     public boolean hasTag(@Nonnull String tag) {
         return tags.contains(tag);
+    }
+
+    public boolean availableIn(@Nonnull World world) {
+        if (hasTag("default_world") && world != Universe.get().getDefaultWorld()) return false;
+        return !hasTag("overworld") || !PersistentWorldSupport.isTemporaryInstance(world);
     }
 
     /** The namespace of the id ({@code aetherhaven} in {@code aetherhaven:quartzite_outpost_001}). */

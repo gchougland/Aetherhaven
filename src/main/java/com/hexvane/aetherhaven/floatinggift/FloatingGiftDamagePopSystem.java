@@ -56,6 +56,6 @@ public final class FloatingGiftDamagePopSystem extends DamageEventSystem {
         if (transform == null || velocity == null) {
             return;
         }
-        FloatingGiftTriggers.beginPop(commandBuffer, ref, gift, transform, velocity);
+        FloatingGiftTriggers.beginPop(commandBuffer, ref, gift, transform, velocity, "damage");
     }
 }

@@ -12,11 +12,11 @@
       "resourceTypeId": "Rock",
       "iconItemId": "Rock_Stone_Cobble",
       "labelLangKey": "aetherhaven_community.need.anyStone",
-      "count": 150
+      "count": 750
     },
     {
       "itemId": "Rock_Stone_Brick",
-      "count": 100
+      "count": 500
     }
   ],
   "goldCoins": 0,

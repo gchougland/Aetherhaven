@@ -3,6 +3,23 @@
   "stacksPerResident": 4,
   "specialties": [
     {
+      "id": "essences",
+      "skill": "alchemy",
+      "look": "Sacks",
+      "icon": "Ingredient_Lightning_Essence",
+      "perResidentPerHour": 0.75,
+      "items": {
+        "default": [
+          { "item": "Ingredient_Life_Essence", "share": 0.25 },
+          { "item": "Ingredient_Water_Essence", "share": 0.20 },
+          { "item": "Ingredient_Fire_Essence", "share": 0.20 },
+          { "item": "Ingredient_Ice_Essence", "share": 0.15 },
+          { "item": "Ingredient_Lightning_Essence", "share": 0.15 },
+          { "item": "Ingredient_Void_Essence", "share": 0.05 }
+        ]
+      }
+    },
+    {
       "id": "mining",
       "skill": "mining",
       "charter": "mining",
@@ -66,6 +83,24 @@
     }
   ],
   "stockpiles": {
+    "outpost_forgotten_temple_firelands": [5, 4, 2],
+    "outpost_forgotten_temple_snowlands": [5, 5, 3],
+    "outpost_forgotten_temple_drylands": [-12, 5, 1],
+    "outpost_forgotten_temple_grasslands": [-19, -10, -10],
+    "outpost_mage_tower_quartzite_tier2_001": [0, 0, -2],
+    "outpost_mage_tower_quartzite_tier2_002": [7, 1, -2],
+    "outpost_mage_tower_quartzite_tier2_003": [-3, 1, 4],
+    "outpost_mage_tower_quartzite_tier3_001": [13, 1, 6],
+    "outpost_mage_tower_sandstone_tier2_001": [4, 5, 2],
+    "outpost_mage_tower_sandstone_tier2_002": [12, 1, 1],
+    "outpost_mage_tower_sandstone_tier3_001": [8, 2, -6],
+    "outpost_mage_tower_sandstone_tier3_002": [-3, 2, -1],
+    "outpost_mage_tower_shale_tier2_001": [-10, 1, -3],
+    "outpost_mage_tower_shale_tier3_001": [-8, 15, 2],
+    "outpost_mage_tower_volcanic_tier4_001": [-7, 15, -4],
+    "outpost_mage_tower_volcanic_tier4_002": [6, 16, 5],
+    "outpost_mage_tower_volcanic_tier5_001": [-3, 25, 6],
+    "outpost_mage_tower_volcanic_tier5_002": [-1, 13, -7],
     "outpost_quartzite_001": [6, 1, 4],
     "outpost_quartzite_002": [11, 2, -4],
     "outpost_quartzite_003": [4, 1, 6],

@@ -1,0 +1,136 @@
+{
+  "id": "outpost_mage_tower_shale_tier3_001",
+  "displayName": "Shale Mage Tower",
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_mage_tower_shale_tier3_001.displayName",
+  "description": "Restore the tower and house alchemists who distill essences for the town.",
+  "prefabPath": "Aetherhaven/MageTowers/Mage_Tower_Shale_Tier3_001_Restored.prefab.json",
+  "plotAnchorOffset": [
+    2,
+    0,
+    -1
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 6,
+  "boundsLocal": {
+    "min": [
+      -22,
+      -17,
+      -16
+    ],
+    "max": [
+      25,
+      54,
+      19
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 210
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 96
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 18
+    },
+    {
+      "itemId": "Aetherhaven_Gold_Coin",
+      "count": 3000
+    }
+  ],
+  "pois": [
+    {
+      "localX": -8,
+      "localY": 15,
+      "localZ": 2,
+      "blockTypeId": "Aetherhaven_Outpost_Stockpile",
+      "interactionKind": "NONE",
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -10,
+      "localY": 8,
+      "localZ": 5,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -9,
+      "localY": 8,
+      "localZ": 11,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -9,
+      "localY": 15,
+      "localZ": -1,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -20,
+      "localY": 1,
+      "localZ": -1,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 1,
+      "localY": 23,
+      "localZ": 8,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 4,
+      "localY": 15,
+      "localZ": 11,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    }
+  ],
+  "tags": [
+    "outpost",
+    "mage_tower"
+  ],
+  "styleId": "outpost",
+  "notPlaceable": true
+}

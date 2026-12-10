@@ -41,6 +41,20 @@ final class OutpostProductionTest {
         return out;
     }
 
+    @Test void alchemistsDistillAllSixVanillaEssencesIntoTheTowerStockpile() {
+        var specialty = OutpostProductionCatalog.get().specialty("essences");
+        assertEquals(com.hexvane.aetherhaven.townsfolk.TownsfolkSkill.ALCHEMY, OutpostResidentsService.skillOf(specialty));
+        var production = new OutpostRecord.Production();
+        var conditions = online(null);
+        OutpostProduction.advance(production, specialty, crew(5, 5), 7 * H, conditions);
+        OutpostProduction.advance(production, specialty, List.of(), DAY + 7 * H, conditions);
+        assertEquals(0, production.total());
+        OutpostProduction.advance(production, specialty, crew(5, 5), 3 * DAY + 19 * H, conditions);
+        assertEquals(java.util.Set.of("Ingredient_Life_Essence", "Ingredient_Water_Essence", "Ingredient_Fire_Essence",
+            "Ingredient_Ice_Essence", "Ingredient_Lightning_Essence", "Ingredient_Void_Essence"), production.stock().keySet());
+        assertTrue(production.stock().get("Ingredient_Life_Essence") > production.stock().get("Ingredient_Void_Essence"));
+    }
+
     /** Goods made, whole and part. */
     private static double amount(OutpostRecord.Production p) {
         double n = p.total();
@@ -223,7 +237,7 @@ final class OutpostProductionTest {
         var item = JsonParser.parseString(Files.readString(
             Path.of("src/main/resources/Server/Item/Items/Aetherhaven/Aetherhaven_Outpost_Stockpile.json"))).getAsJsonObject();
         var states = item.getAsJsonObject("BlockType").getAsJsonObject("State").getAsJsonObject("Definitions");
-        for (String id : List.of("mining", "woodcutting", "farming")) {
+        for (String id : List.of("mining", "woodcutting", "farming", "essences")) {
             OutpostProduction.Specialty s = catalog.specialty(id);
             assertNotNull(s, id);
             for (OutpostProduction.Fill f : List.of(OutpostProduction.Fill.LOW, OutpostProduction.Fill.HALF, OutpostProduction.Fill.FULL)) {
@@ -277,7 +291,7 @@ final class OutpostProductionTest {
         for (String place : List.of("here", "town", "visitor", "outpost", "landmark", "away", "point")) {
             wanted.add("residentspage.posting." + place);
         }
-        for (String s : List.of("mining", "woodcutting", "farming")) {
+        for (String s : List.of("mining", "woodcutting", "farming", "essences")) {
             wanted.add("residents.specialty." + s);
             wanted.add("residentspage.specialty." + s);
             wanted.add("residentspage.specialty.note.chosen." + s);

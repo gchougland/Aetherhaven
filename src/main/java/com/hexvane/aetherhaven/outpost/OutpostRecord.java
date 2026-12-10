@@ -22,6 +22,47 @@ public final class OutpostRecord {
     private String id;
     @SerializedName("landmarkId")
     private String landmarkId;
+    /** Grasslands restoration pieces in world coordinates, including surviving native sections. */
+    List<TempleAttachments.Piece> templePieces;
+    private int templeAttachmentRevision;
+    int templeAttachmentCursor;
+    boolean templeAttachmentsDone;
+
+    boolean needsTempleAttachmentPlan() {
+        return templePieces == null || templeAttachmentRevision < 1;
+    }
+
+    void installTempleAttachmentPlan(List<TempleAttachments.Piece> pieces) {
+        TempleAttachments.resetEdits(this);
+        templePieces = List.copyOf(pieces);
+        // The previous cursor indexed a sparse list. The complete plan must compare again from the start.
+        templeAttachmentCursor = 0;
+        templeAttachmentsDone = false;
+        templeAttachmentRevision = 1;
+    }
+    @SerializedName("settlementResidents")
+    private List<String> settlementResidents;
+
+    private List<SettlementBeds.Bed> settlementBeds;
+
+    void recordSettlementBeds(List<SettlementBeds.Bed> roots) {
+        if (settlementBeds == null) settlementBeds = roots.stream().distinct().toList();
+    }
+
+    @Nullable List<SettlementBeds.Bed> settlementBeds() { return settlementBeds; }
+
+    /** This roster remains attached to the original settlement when one of its citizens moves away. */
+    public List<String> settlementResidents() {
+        return settlementResidents == null ? List.of() : List.copyOf(settlementResidents);
+    }
+
+    boolean enrollSettlementResident(String id) {
+        if (settlementResidents == null) settlementResidents = new ArrayList<>();
+        if (settlementResidents.contains(id) || settlementBeds != null && settlementResidents.size() >= settlementBeds.size()) return false;
+        settlementResidents.add(id);
+        return true;
+    }
+
     @SerializedName("centreX")
     private int centreX;
     @SerializedName("centreZ")
@@ -90,7 +131,12 @@ public final class OutpostRecord {
         /** Deposited materials already built into the walls, by item id: never refunded. */
         @SerializedName("used")
         public java.util.LinkedHashMap<String, Integer> used;
-        /** Refund or salvage that found no room in a crate yet, by item id. */
+        /** The completed fort whose legacy village walls have been checked against their neighbours. */
+        @SerializedName("connectedWallPlot")
+        String connectedWallPlot;
+        /** Checked the completed overworld temple for leftover growth and old upright column capitals. */
+        boolean templeFinishesChecked;
+        /** Unclaimed refunds and salvage, by item id. */
         @SerializedName("owedItems")
         public java.util.LinkedHashMap<String, Integer> owedItems;
 

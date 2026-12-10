@@ -122,7 +122,7 @@ public final class WorkplaceObjectiveText {
             case LANG -> Message.translation(word.value());
             case ITEM -> {
                 Item item = Item.getAssetMap().getAsset(word.value());
-                yield item == null ? Message.raw(word.value().replace('_', ' ')) : Message.translation(item.getTranslationKey());
+                yield item == null ? Message.raw(word.value().replace('_', ' ')) : item.getTranslationMessage();
             }
             case BUILDING -> {
                 ConstructionDefinition building = plugin.getConstructionCatalog().get(word.value());

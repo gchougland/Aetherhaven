@@ -496,6 +496,11 @@ public final class RuinRecognition {
 
     private static void accept(@Nonnull World world, @Nonnull State s, @Nonnull RuinMatcher.Decision d) {
         RuinMatcher.Hypothesis h = d.scored().hypothesis();
+        LandmarkType type = LandmarkTypeCatalog.get().byId(h.typeId());
+        if (type == null || !type.availableIn(world)) {
+            // The Hidden Oasis instance reuses the desert village's chieftain lodge.
+            return;
+        }
         LandmarkBox box = h.box();
         // Never a second landmark on one spot: a ruin registered by hand or by an older reading stays as it is.
         LandmarkRecord same = null;
@@ -515,10 +520,6 @@ public final class RuinRecognition {
                     same = r;
                 }
             }
-        }
-        LandmarkType type = LandmarkTypeCatalog.get().byId(h.typeId());
-        if (type == null) {
-            return;
         }
         LandmarkRecord record = same;
         if (record == null && s.forgotten.contains(h.typeId() + "@" + h.x() + "," + h.y() + "," + h.z())) {

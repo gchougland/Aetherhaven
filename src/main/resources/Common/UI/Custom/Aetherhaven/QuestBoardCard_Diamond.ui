@@ -1,0 +1,166 @@
+$C = "../Common.ui";
+$Sounds = "../Sounds.ui";
+
+// One pinned notice on the Diamond quest board. Same ids as QuestBoardCard.ui; #KindBand and #KindIcon are the
+// Diamond extras (QuestBoardPage colours the band and picks the icon for the kind of quest).
+@QbCardWidth = 348;
+// The card row of QuestBoardPage_Diamond.ui less the room its sideways scrollbar keeps.
+@QbCardHeight = 604;
+// The text column: the card less its padding (14 on each side).
+@QbInner = @QbCardWidth - 28;
+@QbIcon = 56;
+@QbTitleWidth = @QbInner - @QbIcon - 8 - @QbIcon - 8;
+
+@QbScroll = ScrollbarStyle(Size: 5, Spacing: 6, OnlyVisibleWhenHovered: false, Background: PatchStyle(TexturePath: "AetherWalk/SbTrack.png", Border: 3, Color: #ffffff(0.5)), Handle: PatchStyle(TexturePath: "AetherWalk/SbHandle.png", Border: 3, Color: #ffffff(0.55)), HoveredHandle: PatchStyle(TexturePath: "AetherWalk/SbHandleHover.png", Border: 3, Color: #ffffff(0.8)), DraggedHandle: PatchStyle(TexturePath: "AetherWalk/SbHandleDrag.png", Border: 3));
+@QbEyebrow = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 2.5, TextColor: #beb08c, RenderBold: true, RenderUppercase: true, VerticalAlignment: Center);
+@QbTitleStyle = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 17, RenderBold: true, TextColor: #f3e5c5, Wrap: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@QbBody = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #e6dcc0, Wrap: true);
+@QbObjective = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #f3e5c5, Wrap: true);
+@QbRep = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #e0a39b, Wrap: true);
+@QbDays = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, VerticalAlignment: Center, Wrap: true);
+@QbBanner = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 17, RenderBold: true, TextColor: #f3e5c5, Wrap: true, HorizontalAlignment: Center);
+@QbEmpty = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, TextColor: #96896c, Wrap: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+@QbBtnLbl = (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@QbBtnLblHot = (...@QbBtnLbl, TextColor: #fff4dc);
+@QbBtnLblOff = (...@QbBtnLbl, TextColor: #5e5644);
+@QbPrimary = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@QbBtnLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@QbBtnLblHot)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@QbBtnLblHot)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@QbBtnLblOff)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@QbSmallLbl = (...@QbBtnLbl, FontSize: 10, LetterSpacing: 1);
+@QbSmall = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@QbSmallLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@QbSmallLbl, TextColor: #fff4dc)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@QbSmallLbl, TextColor: #fff4dc)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (...@QbSmallLbl, TextColor: #5e5644)),
+  Sounds: $Sounds.@ButtonsLight
+);
+
+Group #QuestBoardCard {
+  LayoutMode: Top;
+  Anchor: (Width: @QbCardWidth, Height: @QbCardHeight, Right: 12);
+  Background: PatchStyle(TexturePath: "AetherWalk/QB_Card9.png", Border: 24);
+  Padding: (Full: 14, Top: 10);
+
+  // The coloured band at the top of the notice: one colour per kind of quest.
+  Group #KindBand { Anchor: (Height: 5, Bottom: 10, Left: 30, Right: 30); Background: PatchStyle(TexturePath: "AetherWalk/QB_Top.png", Color: #75694f); }
+
+  Group #CardInner {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    Group #CompletedOnly {
+      LayoutMode: Middle;
+      FlexWeight: 1;
+      Visible: false;
+
+      Group { LayoutMode: Center; Anchor: (Height: 72, Bottom: 12);
+        Group { Anchor: (Width: 72, Height: 72); LayoutMode: Middle; Background: PatchStyle(TexturePath: "AetherWalk/ItemSlot.png", Border: 12);
+          ItemIcon { ItemId: "Deco_Scroll"; Anchor: (Width: 48, Height: 48); }
+        }
+      }
+      Label #CompletedBanner { Padding: (Horizontal: 12); Style: @QbBanner; Text: ""; }
+    }
+
+    Group #CardBody {
+      LayoutMode: Top;
+      FlexWeight: 1;
+
+      // No fixed height: a title that wraps to three lines makes the header taller.
+      Group #CardHeader {
+        LayoutMode: Left;
+        Anchor: (Bottom: 10);
+
+        Group #PortraitFrame {
+          LayoutMode: Middle;
+          Anchor: (Width: @QbIcon, Height: @QbIcon, Right: 8);
+          Background: PatchStyle(TexturePath: "AetherWalk/ItemSlot.png", Border: 12);
+
+          AssetImage #Portrait { Anchor: (Width: 48, Height: 48); }
+        }
+
+        Group #TitleWrap {
+          LayoutMode: Middle;
+          Anchor: (Width: @QbTitleWidth, Right: 8);
+
+          Label #QuestTitle { Style: @QbTitleStyle; Text: ""; }
+        }
+
+        Group #RankBadgeFrame {
+          LayoutMode: Middle;
+          Anchor: (Width: @QbIcon, Height: @QbIcon);
+          Background: PatchStyle(TexturePath: "AetherWalk/QB_DarkBtn.png", Border: 12);
+
+          AssetImage #QuestRankIcon { Anchor: (Width: 40, Height: 40); }
+        }
+      }
+
+      Group { Anchor: (Height: 1, Bottom: 8); Background: #363636; }
+
+      // Everything below the header is as tall as its content; when a notice holds more than fits, it scrolls.
+      Group #CardDetails {
+        LayoutMode: TopScrolling;
+        FlexWeight: 1;
+        ScrollbarStyle: @QbScroll;
+
+        Label #QuestDescription { Anchor: (Bottom: 10); Style: @QbBody; Text: ""; }
+
+        Group #RequestedRow { LayoutMode: Left; Anchor: (Height: 24, Top: 2, Bottom: 6);
+          ItemIcon #KindIcon { ItemId: "Furniture_Village_Crate"; Anchor: (Width: 22, Height: 22, Right: 8); }
+          Label #RequestedLabel { FlexWeight: 1; Style: @QbEyebrow; Text: ""; }
+        }
+
+        // Wraps to a second row when a quest asks for more items than fit across the notice.
+        Group #ItemRow {
+          LayoutMode: LeftWrap;
+          Anchor: (Bottom: 4);
+        }
+
+        Label #ObjectiveText { Anchor: (Bottom: 10); Style: @QbObjective; Visible: false; Text: ""; }
+
+        Group #RewardHeadRow { LayoutMode: Left; Anchor: (Height: 24, Top: 4, Bottom: 6);
+          ItemIcon { ItemId: "Aetherhaven_Gold_Coin"; Anchor: (Width: 22, Height: 22, Right: 8); }
+          Label #RewardLabelHeader { FlexWeight: 1; Style: @QbEyebrow; Text: ""; }
+        }
+
+        Group #RewardItemsRow {
+          LayoutMode: LeftWrap;
+          Anchor: (Bottom: 4);
+          Visible: false;
+        }
+
+        Label #RewardReputationLine { Anchor: (Top: 2, Bottom: 6); Style: @QbRep; Visible: false; Text: ""; }
+      }
+    }
+
+    Group #CardFooter {
+      LayoutMode: Top;
+      Anchor: (Height: 84);
+
+      Group { Anchor: (Height: 3, Top: 6, Bottom: 8); Background: PatchStyle(TexturePath: "AetherWalk/QB_DashH.png", Color: #75694f); }
+
+      Group #FooterTop {
+        LayoutMode: Left;
+        Anchor: (Bottom: 6, Height: 24);
+
+        Label #DaysLeft { FlexWeight: 1; Style: @QbDays; Text: ""; }
+
+        TextButton #ProfileButton { Anchor: (Width: 124, Height: 24); Style: @QbSmall; Visible: false; Text: ""; }
+      }
+
+      TextButton #ActionButton { Anchor: (Height: 36); Style: @QbPrimary; Text: ""; }
+    }
+  }
+
+  Label #EmptyHint {
+    FlexWeight: 1;
+    Padding: (Horizontal: 18);
+    Style: @QbEmpty;
+    Visible: false;
+    Text: "";
+  }
+}

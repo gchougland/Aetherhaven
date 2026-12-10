@@ -72,6 +72,21 @@ public final class MuseumInteriorProtection {
         return town == null || !town.hasMemberOrOwner(playerRef.getUuid());
     }
 
+    /** Builder tools can write blocks or entities directly without emitting the ordinary place and break events. */
+    public static void onBuilderEdit(PlayerRef player) {
+        UUID worldId = player.getWorldUuid();
+        World world = worldId == null ? null : com.hypixel.hytale.server.core.universe.Universe.get().getWorld(worldId);
+        if (world == null || !MuseumInteriorService.isInterior(world)) {
+            return;
+        }
+        world.execute(() -> {
+            Ref<EntityStore> ref = player.getReference();
+            if (ref != null && ref.isValid() && ref.getStore() == world.getEntityStore().getStore() && !blocked(ref.getStore(), ref)) {
+                MuseumGalleryRetention.markEdited(world);
+            }
+        });
+    }
+
     static void warn(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref) {
         PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());
         if (playerRef == null) {
@@ -108,6 +123,8 @@ public final class MuseumInteriorProtection {
             if (!event.isCancelled() && blocked(store, ref)) {
                 event.setCancelled(true);
                 warn(store, ref);
+            } else if (!event.isCancelled()) {
+                MuseumGalleryRetention.markEdited(store.getExternalData().getWorld());
             }
         }
     }
@@ -363,6 +380,8 @@ public final class MuseumInteriorProtection {
             if (!event.isCancelled() && blocked(store, ref)) {
                 event.setCancelled(true);
                 warn(store, ref);
+            } else if (!event.isCancelled()) {
+                MuseumGalleryRetention.markEdited(store.getExternalData().getWorld());
             }
         }
     }

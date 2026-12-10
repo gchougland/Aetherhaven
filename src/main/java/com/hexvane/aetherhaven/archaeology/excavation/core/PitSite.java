@@ -59,6 +59,8 @@ public final class PitSite {
     private int pityBefore;
     /** True once the find has been lifted; the pit then only waits to be filled in. */
     private boolean lifted;
+    /** True for a pit staked on the Curator's practice mound: its find is a stand-in and nothing is ever given. */
+    private boolean practice;
 
     public PitSite() {}
 
@@ -156,6 +158,14 @@ public final class PitSite {
 
     public boolean lifted() {
         return lifted;
+    }
+
+    public boolean practice() {
+        return practice;
+    }
+
+    public void markPractice() {
+        practice = true;
     }
 
     public void markLifted() {

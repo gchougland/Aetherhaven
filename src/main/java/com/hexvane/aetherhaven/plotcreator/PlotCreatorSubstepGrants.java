@@ -68,6 +68,10 @@ public final class PlotCreatorSubstepGrants {
         if (type == PlotCreatorSubstepType.TOURIST_PORTAL_BLOCK) {
             return AetherhavenConstants.TOURIST_PORTAL_ITEM_MAX_STACK;
         }
+        // A shop's displays: one of each it needs.
+        if (type == PlotCreatorSubstepType.SPECIALTY_BLOCK) {
+            return Math.max(1, requirement.minCount());
+        }
         return 1;
     }
 

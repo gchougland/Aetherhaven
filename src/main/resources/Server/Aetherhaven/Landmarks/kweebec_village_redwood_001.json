@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:kweebec_village_redwood_001",
+  "nameKey": "aetherhaven_landmarks.type.kweebec_village_redwood_001.name",
+  "descriptionKey": "aetherhaven_landmarks.type.kweebec_village_redwood_001.desc",
+  "tags": [
+    "kweebec",
+    "settlement",
+    "outpost",
+    "zone1",
+    "tier3",
+    "overworld"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Homestead.png",
+    "cleared": "Aetherhaven_Landmark_Homestead.png"
+  },
+  "prefabs": [
+    "Npc.Kweebec.Redwood.Layout.Kweebec_Redwood_Layout_001"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -5,
+        0,
+        -4
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        -6,
+        0,
+        5
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -32,
+      -8,
+      -38
+    ],
+    "max": [
+      43,
+      28,
+      32
+    ]
+  },
+  "entry": {
+    "min": [
+      -32,
+      -8,
+      -38
+    ],
+    "max": [
+      43,
+      28,
+      32
+    ]
+  },
+  "clearable": false,
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:kweebec_village_redwood_001",
+    "purchaseGold": 2000,
+    "specialties": ["farming", "mining"],
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 46
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

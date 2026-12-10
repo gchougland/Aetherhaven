@@ -270,6 +270,18 @@ public final class ShopLootTable {
         return openFor(town).rollEntryWithRetries(maxAttempts);
     }
 
+    /** The rows whose item passes {@code keep}: a display rolls only goods it can hold. */
+    @Nonnull
+    public ShopLootTable filtered(@Nonnull java.util.function.Predicate<String> keep) {
+        List<Entry> open = new ArrayList<>(entries.size());
+        for (Entry e : entries) {
+            if (keep.test(e.itemId)) {
+                open.add(e);
+            }
+        }
+        return open.size() == entries.size() ? this : new ShopLootTable(open);
+    }
+
     /** The rows a stall of {@code town} may roll: this same table when no row is gated. */
     @Nonnull
     public ShopLootTable openFor(@Nullable TownGates town) {

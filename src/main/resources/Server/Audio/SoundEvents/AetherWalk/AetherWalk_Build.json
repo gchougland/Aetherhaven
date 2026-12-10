@@ -1,0 +1,9 @@
+{
+  "Layers": [
+    {
+      "Files": ["Sounds/AetherWalk/Construction_Build.ogg"]
+    }
+  ],
+  "Volume": 0,
+  "MaxInstance": 2
+}

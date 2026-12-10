@@ -94,6 +94,7 @@ public final class ShopSpotWorldFile {
         /** The display's own item, kept with {@link #placedBy}. */
         @Nullable
         public String placedItemId;
+        public List<Row> extraSlots;
     }
 
     @Nonnull
@@ -142,7 +143,11 @@ public final class ShopSpotWorldFile {
     ) {
         ShopSpotWorldFile f = new ShopSpotWorldFile();
         appendRows(f.getSpots(), records);
-        appendRows(f.getHeldReturns(), held);
+        for (var record : held) {
+            Row single = row(record);
+            single.extraSlots = null;
+            f.getHeldReturns().add(single);
+        }
         return f;
     }
 
@@ -180,6 +185,9 @@ public final class ShopSpotWorldFile {
         UUID placedBy = r.getPlacedBy();
         row.placedBy = placedBy != null ? placedBy.toString() : null;
         row.placedItemId = r.getPlacedItemId();
+        if (r.fixtureOwner() == r && r.slots().size() > 1) {
+            row.extraSlots = r.slots().stream().skip(1).map(ShopSpotWorldFile::row).toList();
+        }
         return row;
     }
 
@@ -248,6 +256,12 @@ public final class ShopSpotWorldFile {
                 r.setPlacedBy(UUID.fromString(row.placedBy.trim()));
             }
             r.setPlacedItemId(row.placedItemId);
+            if (row.extraSlots != null) {
+                for (Row slot : row.extraSlots) {
+                    var child = rowToRecord(slot);
+                    if (child != null) r.attachSlot(child);
+                }
+            }
             return r;
         } catch (IllegalArgumentException e) {
             LOGGER.atWarning().withCause(e).log("Skipping invalid shop spot row %s", row.spotId);

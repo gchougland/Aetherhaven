@@ -27,10 +27,13 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.chunk.section.EntitySection;
+import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.flock.StoredFlock;
 import com.hypixel.hytale.server.spawning.assets.spawnmarker.config.SpawnMarker;
 import com.hypixel.hytale.server.spawning.spawnmarkers.SpawnMarkerEntity;
+import com.hypixel.hytale.server.spawning.spawnmarkers.SpawnMarkerValidation;
 import com.hypixel.hytale.server.core.entity.reference.InvalidatablePersistentRef;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -133,13 +136,41 @@ public final class LandmarkRosterService {
         ensureLoop();
     }
 
-    static void markerUnloaded(@Nonnull World world, @Nonnull UUID marker, @Nonnull RemoveReason reason) {
+    @Nullable
+    static LandmarkRoster.MarkerFact terminalFailure(Ref<EntityStore> ref, UUID uuid, Store<EntityStore> store) {
+        var validation = store.getComponent(ref, SpawnMarkerValidation.getComponentType());
+        if (validation == null || !validation.hasFailed()) return null;
+        var m = store.getComponent(ref, SpawnMarkerEntity.getComponentType());
+        var t = store.getComponent(ref, TransformComponent.getComponentType());
+        if (m == null || m.getCachedMarker() == null || t == null || m.getSpawnCount() > 0) return null;
+        var f = fact(uuid, m, t);
+        return f.storedNpcs() || !f.npcReferences().isEmpty() || f.manualTrigger() ? null : f;
+    }
+
+    static void markerUnloaded(@Nonnull World world, @Nonnull UUID marker, @Nonnull RemoveReason reason,
+                               @Nullable LandmarkRoster.MarkerFact failed) {
         WorldState st = stateIfAny(world);
         if (st == null) {
             return;
         }
         st.liveMarkers.remove(marker);
         boolean ours = st.removingByUs.remove(marker);
+        if (!ours && failed != null) {
+            var pos = new Vector3d(failed.x(), failed.y(), failed.z());
+            for (var r : LandmarkRegistry.all(world)) {
+                var type = Landmarks.typeOf(r);
+                if (type == null || type.guardians().isEmpty() || !AuthoredGuardians.accepts(type, r, failed.markerId(), pos)) continue;
+                var roster = rosterOf(st, r);
+                var slot = roster.slot(marker);
+                if (slot == null || slot.aliveOrStoredCount() == 0) {
+                    roster.observeMarker(failed);
+                    slot = roster.slot(marker);
+                }
+                if (slot != null) slot.noteValidationFailure();
+                roster.markRemoved(marker);
+                persist(world, r.id(), roster);
+            }
+        }
         if (reason == RemoveReason.REMOVE && !ours && st.landmarkCount != 0) {
             // Someone else deleted a roster marker (an admin, another mod): it holds nobody any more.
             loadRosters(world, st);
@@ -215,7 +246,7 @@ public final class LandmarkRosterService {
         st.landmarkCount = all.size();
         if (all.isEmpty()) {
             st.rosters.clear();
-            st.orphanKills.clear();
+            st.orphanKills.keySet().retainAll(st.liveMarkers.keySet());
             return;
         }
         Store<EntityStore> store = world.getEntityStore().getStore();
@@ -259,11 +290,17 @@ public final class LandmarkRosterService {
             }
             Vector3d p = t.getPosition();
             boolean inside = bounds.contains((int) Math.floor(p.x), (int) Math.floor(p.y), (int) Math.floor(p.z));
-            if (inside || roster.hasMarker(e.getKey())) {
+            if ((inside && AuthoredGuardians.accepts(type, r, m.getSpawnMarkerId(), p)) || roster.hasMarker(e.getKey())) {
                 facts.add(fact(e.getKey(), m, t));
             }
         }
         roster.observeMarkers(facts);
+        if (!type.guardians().isEmpty() && r.state() == LandmarkState.WILD) {
+            for (var f : facts) {
+                var ref = st.liveMarkers.get(f.uuid());
+                if (ref != null && terminalFailure(ref, f.uuid(), store) != null) roster.slot(f.uuid()).noteValidationFailure();
+            }
+        }
         for (UUID[] a : roster.takeAdoptions()) {
             LOG.atInfo().log("Landmark %s roster: marker %s came back as %s at the same spot; same slot", r, a[0], a[1]);
         }
@@ -296,6 +333,9 @@ public final class LandmarkRosterService {
             }
         }
         roster.noteColumns(ticking);
+        if (completeBefore && r.state() == LandmarkState.WILD && !type.guardians().isEmpty()) {
+            restoreMissingPosts(world, st, store, r, type, roster, players);
+        }
         if (roster.slots().size() != slotsBefore) {
             for (RosterSlot s : roster.slots().subList(slotsBefore, roster.slots().size())) {
                 LOG.atInfo().log("Landmark %s roster: added marker %s (%s) at %.1f, %.1f, %.1f", r, s.key(), s.markerId(), s.x(), s.y(), s.z());
@@ -324,11 +364,13 @@ public final class LandmarkRosterService {
         LandmarkRespawnPolicy policy = LandmarkRosterSettings.policyFor(type);
         int days = LandmarkRosterSettings.respawnDays();
         RosterRules.Decision d = RosterRules.decide(roster, new RosterRules.Facts(
-            r.state(), roster.complete(bounds), policy, days, now, r.clearedAt(), inside, canRecreate));
+            r.state(), roster.complete(bounds) && AuthoredGuardians.defeated(type, r, roster), policy, days, now, r.clearedAt(), inside, canRecreate));
 
         LandmarkState newState = null;
-        if (d.removeMarkers()) {
-            removeStanding(world, st, store, r, roster);
+        boolean holdClearedFloors = r.state() == LandmarkState.WILD && !type.guardians().isEmpty()
+            && policy != LandmarkRespawnPolicy.ALWAYS;
+        if (d.removeMarkers() || holdClearedFloors) {
+            removeStanding(st, store, r, roster, holdClearedFloors);
         }
         if (d.recreate()) {
             if (recreate(world, st, store, r, roster)) {
@@ -363,11 +405,36 @@ public final class LandmarkRosterService {
     // ------------------------------------------------------------------------------------------------------------
     // Policy actions
 
+    /** A world generated before discovery can have already discarded a failed native marker. Re-arm its
+     * actual post when a player is within activation range and its section is ticking. Absence never awards a kill. */
+    private static void restoreMissingPosts(World world, WorldState st, Store<EntityStore> store, LandmarkRecord record,
+                                            LandmarkType type, LandmarkRoster roster, List<double[]> players) {
+        if (players.isEmpty()) return;
+        for (var guardian : AuthoredGuardians.missing(type, record, roster)) {
+            var pos = AuthoredGuardians.generatedPosition(guardian, record);
+            var section = world.getChunkStore().getChunkSectionReferenceAtBlock(
+                (int) Math.floor(pos.x), (int) Math.floor(pos.y), (int) Math.floor(pos.z));
+            if (section == null || !section.isValid() || section.getStore().getArchetype(section)
+                .contains(ChunkStore.REGISTRY.getNonTickingComponentType())) continue;
+            var entities = section.getStore().getComponent(section, EntitySection.getComponentType());
+            if (entities != null && !entities.getEntityHolders().isEmpty()) continue;
+            if (players.stream().noneMatch(p -> pos.distanceSquared(p[0], p[1], p[2]) <= 32 * 32)) continue;
+            var slot = new RosterSlot(UUID.randomUUID(), guardian.marker(), pos.x, pos.y, pos.z, 0, 0, 0);
+            var ref = addMarker(store, slot);
+            if (ref == null) continue;
+            var uuid = RosterSystems.uuidOf(ref, store);
+            if (uuid == null) continue;
+            st.liveMarkers.put(uuid, ref);
+            roster.observeMarker(new LandmarkRoster.MarkerFact(uuid, guardian.marker(), pos.x, pos.y, pos.z, 0, 0, 0, 0, false, false, List.of()));
+        }
+    }
+
     private static void removeStanding(
-        @Nonnull World world, @Nonnull WorldState st, @Nonnull Store<EntityStore> store, @Nonnull LandmarkRecord r,
-        @Nonnull LandmarkRoster roster
+        @Nonnull WorldState st, @Nonnull Store<EntityStore> store, @Nonnull LandmarkRecord r,
+        @Nonnull LandmarkRoster roster, boolean onlyDefeated
     ) {
         for (RosterSlot s : roster.standingSlots()) {
+            if (onlyDefeated && (!s.isClear() || (s.killed().isEmpty() && !s.terminallyEmpty()))) continue;
             Ref<EntityStore> ref = st.liveMarkers.get(s.key());
             if (ref == null || !ref.isValid()) {
                 continue; // in an unloaded chunk: removed when it loads
@@ -527,9 +594,7 @@ public final class LandmarkRosterService {
                 it.remove();
             }
         }
-        if (st.orphanKills.size() > 256) {
-            st.orphanKills.clear();
-        }
+        st.orphanKills.keySet().retainAll(st.liveMarkers.keySet());
     }
 
     /**

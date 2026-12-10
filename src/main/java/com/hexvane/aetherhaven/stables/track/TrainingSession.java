@@ -35,8 +35,11 @@ public final class TrainingSession {
     int next;
     /** Where a fall puts the rider back: the last line crossed (x, y, z, yaw degrees), track-local. */
     double[] safe;
+    double peakRiddenHeight;
     long lastHudMs;
     String lastHudKey;
+    /** Whether the course music is on for this rider (see {@link HorseTrackMusic}). */
+    volatile boolean music;
 
     TrainingSession(@Nonnull UUID player, @Nonnull MountStat stat, int level, @Nonnull HorseTrack track, @Nonnull String homeWorld) {
         this.player = player;
@@ -52,6 +55,12 @@ public final class TrainingSession {
     @Nullable
     public static TrainingSession of(@Nonnull UUID player) {
         return BY_PLAYER.get(player);
+    }
+
+    /** Whether this player is riding a course with its music on, so other music should leave them alone. */
+    public static boolean playingMusic(@Nonnull UUID player) {
+        TrainingSession session = BY_PLAYER.get(player);
+        return session != null && session.music;
     }
 
     static boolean begin(@Nonnull TrainingSession session) {

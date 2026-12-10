@@ -36,7 +36,8 @@
     {"itemId": "Potion_Morph_Pigeon", "nameLangKey": "server.items.Potion_Morph_Pigeon.name", "hintLangKey": "aetherhaven_museum.hint.alchemy.morphPigeon", "set": "remedies", "fixture": "apothecary_rack"},
     {"itemId": "Aetherhaven_Gaias_Draught", "nameLangKey": "aetherhaven_reputation_unlocks.items.Aetherhaven_Gaias_Draught.name", "hintLangKey": "aetherhaven_museum.hint.alchemy.gaiasDraught", "set": "town", "fixture": "apothecary_rack"},
     {"itemId": "Aetherhaven_Growth_Serum", "nameLangKey": "aetherhaven_reputation_unlocks.items.Aetherhaven_Growth_Serum.name", "hintLangKey": "aetherhaven_museum.hint.alchemy.growthSerum", "set": "town", "fixture": "apothecary_rack"},
-    {"itemId": "Aetherhaven_Purification_Powder", "nameLangKey": "aetherhaven_reputation_unlocks.items.Aetherhaven_Purification_Powder.name", "hintLangKey": "aetherhaven_museum.hint.alchemy.purificationPowder", "set": "town", "fixture": "apothecary_rack"}
+    {"itemId": "Aetherhaven_Purification_Powder", "nameLangKey": "aetherhaven_reputation_unlocks.items.Aetherhaven_Purification_Powder.name", "hintLangKey": "aetherhaven_museum.hint.alchemy.purificationPowder", "set": "town", "fixture": "apothecary_rack"},
+    {"itemId": "Aetherhaven_Verdant_Catalyst", "nameLangKey": "aetherhaven_reputation_unlocks.items.Aetherhaven_Verdant_Catalyst.name", "hintLangKey": "aetherhaven_museum.hint.alchemy.verdantCatalyst", "fixture": "apothecary_rack"}
   ],
   "sets": [
     {"id": "health", "nameLangKey": "aetherhaven_museum.set.alchemy.health", "reward": {"goldCoins": 10, "curatorReputation": 3}},
@@ -49,6 +50,6 @@
     {"atCount": 4, "goldCoins": 10, "curatorReputation": 2},
     {"atCount": 8, "goldCoins": 25, "curatorReputation": 3, "items": [{"itemId": "Potion_Empty", "count": 5}]},
     {"atCount": 15, "goldCoins": 60, "curatorReputation": 5, "items": [{"itemId": "Ingredient_Life_Essence", "count": 20}]},
-    {"atCount": 30, "goldCoins": 150, "curatorReputation": 8}
+    {"atCount": 31, "goldCoins": 150, "curatorReputation": 8}
   ]
 }

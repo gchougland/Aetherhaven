@@ -34,6 +34,26 @@ import org.junit.jupiter.api.Test;
  */
 @Tag("curiosities")
 class OutpostClaimTest {
+    @Test
+    void previouslyFinishedTempleRechecksItsArmsOnceAndResumesAfterReload() {
+        var gson = new com.google.gson.Gson();
+        var saved = gson.fromJson("""
+            {"stage":"CAMP","templePieces":[],"templeAttachmentCursor":42,"templeAttachmentsDone":true}
+            """, OutpostRecord.class);
+        assertTrue(saved.needsTempleAttachmentPlan());
+        var pieces = List.of(new TempleAttachments.Piece("Bridge_001", 0, 100, 0, 0, 0, 0));
+        saved.installTempleAttachmentPlan(pieces);
+        assertFalse(saved.templeAttachmentsDone);
+        assertEquals(0, saved.templeAttachmentCursor);
+        saved.templeAttachmentCursor = 32;
+
+        var resumed = gson.fromJson(gson.toJson(saved), OutpostRecord.class);
+        assertFalse(resumed.needsTempleAttachmentPlan());
+        assertEquals(pieces, resumed.templePieces);
+        assertEquals(32, resumed.templeAttachmentCursor);
+        assertTrue(resumed.isRepaired());
+    }
+
     private static final String WORLD = "default";
     /** A ruin 600 blocks from the town: a 30 by 24 footprint, so a Camp ring of 24 blocks around 600, 600. */
     private static final int CX = 600;
@@ -55,6 +75,33 @@ class OutpostClaimTest {
     private Request good() {
         return new Request(true, LandmarkState.CLEARED, true, false, null, town, owner, 2, CX, CZ, RADIUS, true, towns,
             OutpostClaimRules.DEFAULT_MARGIN);
+    }
+
+    @Test
+    void peacefulSettlementsKeepOwnershipAndCapacityChecks() {
+        Request wild = with(good(), LandmarkState.WILD, true, false, null);
+        assertTrue(OutpostClaimRules.decide(wild, false).ok());
+        assertEquals(Refusal.NO_PERMISSION,
+            OutpostClaimRules.decide(by(wild, town, UUID.randomUUID(), 2), false).refusal());
+        assertEquals(Refusal.ALREADY_CLAIMED,
+            OutpostClaimRules.decide(with(wild, LandmarkState.CLAIMED, true, false, town.getTownId()), false).refusal());
+        assertEquals(Refusal.LEVEL_TOO_LOW, OutpostClaimRules.decide(by(wild, town, owner, 1), false).refusal());
+    }
+
+    @Test
+    void purchaseConfirmationIsForOneBuyerTownSiteAndQuotedPrice() {
+        UUID site = UUID.randomUUID();
+        UUID other = UUID.randomUUID();
+        UUID townId = town.getTownId();
+        assertFalse(OutpostClaimService.confirmPurchase(owner, townId, site, 600, 2, 0));
+        assertFalse(OutpostClaimService.confirmPurchase(owner, townId, other, 600, 2, 1));
+        assertFalse(OutpostClaimService.confirmPurchase(owner, townId, other, 700, 2, 2));
+        assertFalse(OutpostClaimService.confirmPurchase(owner, townId, other, 700, 2, 10_002));
+        assertFalse(OutpostClaimService.confirmPurchase(UUID.randomUUID(), townId, other, 700, 2, 10_003));
+        assertTrue(OutpostClaimService.confirmPurchase(owner, townId, other, 700, 2, 10_004));
+        assertFalse(OutpostClaimService.confirmPurchase(owner, townId, other, 700, 2, 10_005));
+        assertFalse(OutpostClaimService.confirmPurchase(owner, townId, other, 700, 0, 10_006));
+        assertTrue(OutpostClaimService.confirmPurchase(owner, townId, other, 700, 0, 10_007));
     }
 
     private static Request with(Request r, LandmarkState state, boolean claimable, boolean insideTown, UUID claimedBy) {

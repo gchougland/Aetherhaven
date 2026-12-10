@@ -13,7 +13,8 @@ aetherhaven.dialogue.aetherhaven_tourist.tourist_house_offer.body=I like your to
 aetherhaven.dialogue.aetherhaven_tourist.tourist_house_offer.accept=I will bring {items}
 aetherhaven.dialogue.aetherhaven_tourist.tourist_house_offer.decline=Maybe later
 
-aetherhaven.dialogue.aetherhaven_tourist.tourist_house_accepted.body=Thank you. Bring me {items} when you have them. After that I will give you a house plot token. Stake the plot, finish the build, put my name on the house sign, then come back when I am living there.
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_accepted.body=Thank you. Bring me {items} when you have them. After that I will give you a house plot token.
+aetherhaven.dialogue.aetherhaven_tourist.tourist_house_accepted.body.page2=Stake the plot, finish the build, put my name on the house sign, then come back when I am living there.
 aetherhaven.dialogue.aetherhaven_tourist.tourist_house_accepted.ok=Will do
 
 aetherhaven.dialogue.aetherhaven_tourist.tourist_house_gift_received.body=Perfect. Here is your house plot token. Stake the plot, finish the build, then put my name on the house sign.

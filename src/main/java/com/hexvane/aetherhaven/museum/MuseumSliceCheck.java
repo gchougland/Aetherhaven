@@ -771,9 +771,10 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
                 return shown;
             }, home).thenCompose(shown -> {
                 World already = Universe.get().getWorld(name);
-                String how = already != null ? "was loaded by the server at start" : "was not loaded at start and was loaded from its folder";
-                require(already != null || Universe.get().isWorldLoadable(name), "interior", "no world " + name + " on this server");
-                CompletableFuture<World> world = already != null ? CompletableFuture.completedFuture(already) : Universe.get().loadWorld(name);
+                String how = already != null ? "was loaded by the server at start" : "was opened from the saved town record";
+                CompletableFuture<World> world = already != null ? CompletableFuture.completedFuture(already)
+                    : CompletableFuture.supplyAsync(() -> MuseumInteriorService.open(home, townId, new Transform(0.5, 130.0, 0.5)), home)
+                        .thenCompose(open -> open);
                 return world.thenCompose(interior -> {
                     require(MuseumInteriorService.homeOf(townId) == home, "interior", "the interior does not lead back to its town's world");
                     return MuseumInteriorService.census(home, interior, townId).thenCompose(first -> {
@@ -1023,6 +1024,7 @@ final class MuseumSliceCheck extends AbstractAsyncCommand {
 
     /** Interior thread. Lays the stub: a floor under every mount and the kind's empty block in every anchor. */
     private static int layStub(World world, Stub stub) {
+        MuseumGalleryRetention.markEdited(world);
         String floor = null;
         for (String candidate : List.of("Rock_Marble_Brick", "Rock_Stone", "Soil_Dirt")) {
             if (com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType.getAssetMap().getIndex(candidate) >= 0) {

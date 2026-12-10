@@ -15,6 +15,7 @@
   "Quality": "Rare",
   "Set": "Aetherhaven",
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Type": [
       "Tool"
     ],

@@ -38,6 +38,8 @@ public final class WorldQuestBoardPage extends AetherhavenInteractiveCustomUIPag
     private boolean templateAppended;
     @Nonnull
     private String profileId = "hub_default";
+    /** The Diamond UI board (QuestBoardPage_Diamond.ui): same ids as the classic one. */
+    private final boolean diamond;
 
     public WorldQuestBoardPage(@Nonnull PlayerRef playerRef) {
         this(playerRef, "hub_default");
@@ -45,6 +47,7 @@ public final class WorldQuestBoardPage extends AetherhavenInteractiveCustomUIPag
 
     public WorldQuestBoardPage(@Nonnull PlayerRef playerRef, @Nonnull String profileId) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction, PageData.CODEC);
+        diamond = QuestBoardDiamond.wanted(playerRef);
         this.profileId = profileId != null && !profileId.isBlank() ? profileId.trim() : "hub_default";
     }
 
@@ -60,7 +63,7 @@ public final class WorldQuestBoardPage extends AetherhavenInteractiveCustomUIPag
         @Nonnull Store<EntityStore> store
     ) {
         if (!templateAppended) {
-            commandBuilder.append("Aetherhaven/QuestBoardPage.ui");
+            commandBuilder.append(diamond ? "Aetherhaven/QuestBoardPage_Diamond.ui" : "Aetherhaven/QuestBoardPage.ui");
             templateAppended = true;
         }
         AetherhavenUiLocalization.applyQuestBoardPage(commandBuilder);
@@ -100,6 +103,11 @@ public final class WorldQuestBoardPage extends AetherhavenInteractiveCustomUIPag
         commandBuilder.set("#CardRowScroll.Visible", true);
         int xp = progress.boardRankXp(profileId);
         String tier = WorldQuestBoardService.tierIdForXp(xp, profile);
+        if (diamond) {
+            // A hub board has its rank in the label only: no rank letter and no XP bar to fill.
+            commandBuilder.set("#TownRankIcon.Visible", false);
+            commandBuilder.set("#RankXpTrack.Visible", false);
+        }
         commandBuilder.set(
             "#TownRankLabel.TextSpans",
             Message.translation("aetherhaven_ui_quest_board.aetherhaven.ui.worldQuestBoard.rankLabel")
@@ -111,7 +119,7 @@ public final class WorldQuestBoardPage extends AetherhavenInteractiveCustomUIPag
         int n = Math.min(slots.size(), profile.slotCount());
         for (int i = 0; i < n; i++) {
             QuestBoardSlotRecord slot = slots.get(i);
-            commandBuilder.append(CARD_ROW, "Aetherhaven/QuestBoardCard.ui");
+            commandBuilder.append(CARD_ROW, diamond ? "Aetherhaven/QuestBoardCard_Diamond.ui" : "Aetherhaven/QuestBoardCard.ui");
             String card = CARD_ROW + "[" + i + "]";
             QuestBoardSlotState state = slot.stateEnum();
             if (state == QuestBoardSlotState.EMPTY) {
@@ -137,6 +145,14 @@ public final class WorldQuestBoardPage extends AetherhavenInteractiveCustomUIPag
             commandBuilder.set(card + " #ItemRow.Visible", false);
             commandBuilder.set(card + " #ObjectiveText.Visible", false);
             commandBuilder.set(card + " #RewardReputationLine.Visible", false);
+            if (diamond) {
+                // A world board notice has no requested items or rewards to show under these headings.
+                commandBuilder.set(card + " #RequestedRow.Visible", false);
+                commandBuilder.set(card + " #RewardHeadRow.Visible", false);
+                commandBuilder.set(card + " #PortraitFrame.Visible", false);
+                commandBuilder.set(card + " #RankBadgeFrame.Visible", false);
+                commandBuilder.setObject(card + " #TitleWrap.Anchor", QuestBoardDiamond.fullTitle());
+            }
             if (state == QuestBoardSlotState.ACCEPTED) {
                 commandBuilder.set(
                     card + " #ActionButton.TextSpans",

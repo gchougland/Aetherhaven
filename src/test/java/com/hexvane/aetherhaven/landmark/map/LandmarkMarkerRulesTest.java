@@ -169,4 +169,83 @@ class LandmarkMarkerRulesTest {
         assertEquals(1, sent.size());
         assertTrue(sent.get(0).always());
     }
+
+    // ----------------------------------------------------------------------------------------------------------
+    // Loaded range is the viewer's own, not "some chunk in memory" (owner's report 2026-12-05: a question mark on the
+    // compass far away, nothing there, and it went as he walked up).
+
+    /** A viewer standing at x, z who has exactly these chunk columns loaded (as their ChunkTracker would say). */
+    @Nonnull
+    private Viewer viewerTracking(@Nonnull Set<UUID> known, @Nonnull List<Site> sites, double x, double z, @Nonnull Set<Long> columns) {
+        return new Viewer(known, Set.of(myTown), x, z, Set.of(), LandmarkMarkerRules.inLoadedRange(sites, columns::contains));
+    }
+
+    private static long column(double x, double z) {
+        return com.hypixel.hytale.math.util.ChunkUtil.indexChunkFromBlock((int) Math.floor(x), (int) Math.floor(z));
+    }
+
+    @Test
+    void aChunkInMemoryButNotSentToTheViewerShowsNoMarker() {
+        // The world map held the ruin's chunk for a moment to draw a tile: in memory, so the site says loaded, but
+        // the player is 800 blocks away and was never sent that chunk. Before the fix this showed a question mark.
+        UUID unentered = UUID.randomUUID();
+        UUID entered = UUID.randomUUID();
+        List<Site> sites = List.of(site(unentered, LandmarkState.WILD, null, 800, 0), site(entered, LandmarkState.CLEARED, null, -800, 0));
+        Viewer v = viewerTracking(Set.of(entered), sites, 0, 0, Set.of(column(0, 0)));
+        assertNull(LandmarkMarkerRules.choose(sites.get(0), v));
+        assertNull(LandmarkMarkerRules.choose(sites.get(1), v));
+        assertTrue(LandmarkMarkerRules.chooseAll(sites, v).isEmpty());
+    }
+
+    @Test
+    void theMarkerAppearsOnceTheViewerHasTheChunkAndStaysAsTheyWalkUp() {
+        UUID id = UUID.randomUUID();
+        Site ruin = site(id, LandmarkState.WILD, null, 300.5, 40.5);
+        List<Site> sites = List.of(ruin);
+        Set<Long> columns = new java.util.HashSet<>();
+        // Far away and not yet sent: nothing.
+        assertNull(LandmarkMarkerRules.choose(ruin, viewerTracking(Set.of(), sites, 0, 0, columns)));
+        // The player's own range reaches it: the question mark, and it stays at every step closer.
+        columns.add(column(300.5, 40.5));
+        for (double x = 0; x <= 300; x += 25) {
+            Choice c = LandmarkMarkerRules.choose(ruin, viewerTracking(Set.of(), sites, x, 40, columns));
+            assertNotNull(c, "missing at x=" + x);
+            assertEquals(LandmarkMarkerRules.ICON_UNKNOWN, c.image());
+        }
+        // Stepping inside turns it into the ruin icon in place, never a gap.
+        Choice inside = LandmarkMarkerRules.choose(ruin, viewerTracking(Set.of(id), sites, 300, 40, columns));
+        assertEquals(KNOWN, inside.image());
+        assertEquals(LandmarkMarkerRules.markerId(id), inside.markerId());
+    }
+
+    @Test
+    void aChunkTheViewerHasButTheWorldUnloadedShowsNothing() {
+        UUID id = UUID.randomUUID();
+        Site gone = new Site(id, NAME, KNOWN, CLEARED, LandmarkState.WILD, null, false, true, false, 10, 70, 10);
+        Viewer v = viewerTracking(Set.of(), List.of(gone), 0, 0, Set.of(column(10, 10)));
+        assertNull(LandmarkMarkerRules.choose(gone, v));
+    }
+
+    @Test
+    void ownOutpostsAndQuestTargetsStillShowOutsideTheViewersRange() {
+        UUID own = UUID.randomUUID();
+        UUID quest = UUID.randomUUID();
+        List<Site> sites = List.of(
+            new Site(own, NAME, KNOWN, CLEARED, LandmarkState.CLAIMED, myTown, false, true, false, 5000, 70, 0),
+            new Site(quest, NAME, KNOWN, CLEARED, LandmarkState.WILD, null, false, true, false, -5000, 70, 0));
+        Viewer v = new Viewer(Set.of(), Set.of(myTown), 0, 0, Set.of(quest), Set.of());
+        assertEquals(LandmarkMarkerRules.ICON_OUTPOST, LandmarkMarkerRules.choose(sites.get(0), v).image());
+        assertEquals(LandmarkMarkerRules.ICON_QUEST, LandmarkMarkerRules.choose(sites.get(1), v).image());
+    }
+
+    @Test
+    void inLoadedRangeUsesTheMarkerPositionsChunkColumn() {
+        UUID a = UUID.randomUUID();
+        UUID b = UUID.randomUUID();
+        // Either side of a chunk border (32 blocks), including negative coordinates.
+        List<Site> sites = List.of(site(a, LandmarkState.WILD, null, -0.5, 31.9), site(b, LandmarkState.WILD, null, 0.5, 32.1));
+        assertEquals(Set.of(a), LandmarkMarkerRules.inLoadedRange(sites, Set.of(column(-1, 31))::contains));
+        assertEquals(Set.of(b), LandmarkMarkerRules.inLoadedRange(sites, Set.of(column(0, 32))::contains));
+        assertTrue(LandmarkMarkerRules.inLoadedRange(sites, i -> false).isEmpty());
+    }
 }

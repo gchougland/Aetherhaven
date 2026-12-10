@@ -333,7 +333,9 @@ public final class ConstructionPasteOps {
                     : null;
             return container != null || ChunkSectionBlockUtil.blockEntityRefAt(world, wx, wy, wz) != null;
         }
-        return true;
+        // A stair or bed can have the correct block ID while facing the wrong way.
+        return ChunkSectionBlockUtil.rotationIndex(world, wx, wy, wz) == pb.blockRotation()
+            && ChunkSectionBlockUtil.filler(world, wx, wy, wz) == 0;
     }
 
     /**

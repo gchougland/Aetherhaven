@@ -103,7 +103,8 @@ public final class ShopSpotDailyRerollService {
                 continue;
             }
             TownRecord town = tm.getTown(record.getTownId());
-            rerollNpcStock(record, plugin, prices, town);
+            var fixture = ShopSpotDisplayService.isSpotChunkLoaded(world, record) ? ShopFixtureSlots.fixture(world, record) : null;
+            rerollNpcStock(record, plugin, prices, town, fixture);
             record.setStockEpochDay(epochDay);
             changed = true;
             if (town != null) {
@@ -126,24 +127,77 @@ public final class ShopSpotDailyRerollService {
         @Nonnull ShopPriceCatalog prices,
         @Nullable TownRecord town
     ) {
-        if (record.isPlayerControlled()) {
+        rerollNpcStock(record, plugin, prices, town, null);
+    }
+
+    /**
+     * Rolls every listing of a villager-run stall from its table. On a display with several listings (shelf tiers,
+     * rack hooks, a mannequin's body slots) each listing rolls on its own, only from goods that display can hold, and
+     * an item already shown on another listing comes up again only when the table has nothing else that fits.
+     *
+     * @param fixture the stall's display layout when its block is known; null rolls the listings it already has
+     */
+    public static void rerollNpcStock(
+        @Nonnull ShopSpotRecord record,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull ShopPriceCatalog prices,
+        @Nullable TownRecord town,
+        @Nullable com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog.Fixture fixture
+    ) {
+        ShopSpotRecord root = record.fixtureOwner();
+        if (root.isPlayerControlled()) {
             return;
         }
-        String tableId = record.getLootTableId();
+        if (fixture != null && fixture.listingSlots() > 1) {
+            root.ensureSlots(fixture.listingSlots());
+        }
+        // A display whose block cannot be read (its chunk is unloaded) restocks the goods it already shows, which are
+        // known to fit their places; it rolls new ones on a morning its block is loaded.
+        java.util.List<String> shown = null;
+        if (fixture == null && root.slots().size() > 1) {
+            shown = new java.util.ArrayList<>();
+            for (ShopSpotRecord slot : root.slots()) {
+                shown.add(slot.getItemId());
+            }
+        }
+        for (ShopSpotRecord slot : root.slots()) {
+            clearNpcListing(slot);
+        }
+        String tableId = root.getLootTableId();
         if (tableId.isBlank()) {
-            record.setItemId(null);
-            record.setStock(0);
-            ShopSpotJewelrySupport.clearJewelryListing(record);
             return;
         }
-        ShopLootTable table = ShopLootFiles.loadTable(plugin, tableId);
-        ShopLootTable.Entry loot = table.rollEntryWithRetries(32, town == null ? null : ShopLootGates.of(town));
-        if (loot == null) {
-            record.setItemId(null);
-            record.setStock(0);
-            ShopSpotJewelrySupport.clearJewelryListing(record);
-            return;
+        ShopLootTable table = ShopLootFiles.loadTable(plugin, tableId).openFor(town == null ? null : ShopLootGates.of(town));
+        for (int i = 0; i < root.slots().size(); i++) {
+            ShopSpotRecord slot = root.slots().get(i);
+            String before = shown == null ? null : shown.get(i);
+            ShopLootTable fits = shown != null
+                ? table.filtered(id -> id.equals(before))
+                : fixture == null ? table : table.filtered(id -> ShopFixtureSlots.accepts(fixture, slot, id));
+            ShopLootTable.Entry loot = fits.filtered(id -> !ShopFixtureSlots.showsElsewhere(slot, id)).rollEntryWithRetries(32);
+            if (loot == null) {
+                loot = fits.rollEntryWithRetries(32);
+            }
+            if (loot != null) {
+                fillNpcListing(slot, loot, plugin, prices);
+            }
         }
+    }
+
+    private static void clearNpcListing(@Nonnull ShopSpotRecord slot) {
+        slot.setItemId(null);
+        slot.setStock(0);
+        slot.setStackData(null);
+        slot.setQuote(null);
+        ShopSpotJewelrySupport.clearJewelryListing(slot);
+    }
+
+    private static void fillNpcListing(
+        @Nonnull ShopSpotRecord slot,
+        @Nonnull ShopLootTable.Entry loot,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull ShopPriceCatalog prices
+    ) {
         String itemId = loot.getItemId();
         int min = loot.getStockMin();
         int max = loot.getStockMax();
@@ -153,16 +207,16 @@ public final class ShopSpotDailyRerollService {
             entry.isBatched()
                 ? entry.itemsForBatchCount(rolled)
                 : rolled;
-        record.setItemId(itemId);
-        record.setStock(stock);
+        slot.setItemId(itemId);
+        slot.setStock(stock);
         // Rolled stock is new goods, even when the same item comes up again: nothing a player once listed here
         // (its metadata, its recorded price) may leak into it.
-        record.setStackData(null);
-        record.setQuote(null);
+        slot.setStackData(null);
+        slot.setQuote(null);
         if (ShopSpotJewelrySupport.isJewelryListing(itemId)) {
-            ShopSpotJewelrySupport.prepareNpcJewelryListing(record, itemId, plugin);
+            ShopSpotJewelrySupport.prepareNpcJewelryListing(slot, itemId, plugin);
         } else {
-            ShopSpotJewelrySupport.clearJewelryListing(record);
+            ShopSpotJewelrySupport.clearJewelryListing(slot);
         }
     }
 
@@ -182,11 +236,23 @@ public final class ShopSpotDailyRerollService {
         long epochDay,
         @Nullable TownRecord town
     ) {
-        if (record.isPlayerControlled() || record.hasStock()) {
+        initialRollIfNeeded(record, plugin, epochDay, town, null);
+    }
+
+    /** @param fixture the stall's display layout, so a new display fills every listing; null for a plain stall */
+    public static void initialRollIfNeeded(
+        @Nonnull ShopSpotRecord record,
+        @Nonnull AetherhavenPlugin plugin,
+        long epochDay,
+        @Nullable TownRecord town,
+        @Nullable com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog.Fixture fixture
+    ) {
+        ShopSpotRecord root = record.fixtureOwner();
+        if (root.isPlayerControlled() || root.slots().stream().anyMatch(ShopSpotRecord::hasStock)) {
             return;
         }
         ShopPriceCatalog prices = plugin.getShopPriceCatalog();
-        rerollNpcStock(record, plugin, prices, town);
-        record.setStockEpochDay(epochDay);
+        rerollNpcStock(root, plugin, prices, town, fixture);
+        root.setStockEpochDay(epochDay);
     }
 }

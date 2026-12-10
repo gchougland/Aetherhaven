@@ -26,7 +26,7 @@
     ]
   },
   "Categories": [
-    "Items.Weapons",
+    "Items.Tools",
     "Aetherhaven.All"
   ],
   "Icon": "Icons/ItemsGenerated/Aetherhaven_Wall_Wand.png",
@@ -57,7 +57,8 @@
             "Id": "AetherhavenWallEdit"
           }
         }
-      ]
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.wallWand.primary"
     },
     "Secondary": {
       "Interactions": [
@@ -67,7 +68,8 @@
             "Id": "AetherhavenWallPlacement"
           }
         }
-      ]
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.wallWand.secondary"
     }
   },
   "InteractionConfig": {
@@ -77,6 +79,7 @@
     }
   },
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Family": [
       "Aetherhaven"
     ],

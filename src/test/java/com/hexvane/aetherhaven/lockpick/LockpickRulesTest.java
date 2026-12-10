@@ -107,7 +107,7 @@ class LockpickRulesTest {
     }
 
     @Test
-    void fullTensionBreaksAPickResetsTensionAndSlipsOneSetPin() {
+    void fullTensionBreaksAPickAndResetsTensionButSetPinsStaySet() {
         // Find a lock whose first pin can be set at once and whose second pin can take three wrong probes.
         for (long seed = 0; seed < 50; seed++) {
             LockPuzzle puzzle = new LockPuzzle(2, 6, 3, seed);
@@ -129,15 +129,12 @@ class LockpickRulesTest {
             }
             if (wrong < 3) continue;
             assertTrue(last.pickBroke());
-            assertEquals(0, last.slippedPin());
             assertEquals(0, puzzle.tension());
             assertEquals(1, puzzle.brokenPicks());
-            assertFalse(puzzle.isSet(0));
-            assertTrue(puzzle.isFound(0));
-            // The slipped pin still shows where it sits, and pressing it again costs nothing.
-            assertEquals(LockPuzzle.Cell.KNOWN, puzzle.cell(0, move[1]));
-            assertEquals(LockPuzzle.Answer.SET, puzzle.probe(0, move[1]).answer());
-            assertEquals(0, puzzle.tension());
+            // A broken pick costs the pick and the clean open; the pin already set stays set.
+            assertTrue(puzzle.isSet(0));
+            assertEquals(LockPuzzle.Cell.SET, puzzle.cell(0, move[1]));
+            assertFalse(puzzle.canProbe(0, move[1]));
             assertFalse(puzzle.clean());
             return;
         }

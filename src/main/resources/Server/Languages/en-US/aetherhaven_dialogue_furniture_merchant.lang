@@ -23,7 +23,8 @@ aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_shop_offer=I want to 
 aetherhaven.dialogue.aetherhaven_furniture_merchant.root.c_goodbye=That is all for now. Fair winds.
 
 aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.speaker=Cap'n Clive
-aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.body=I have hauled props from one harbor to the next long enough. I need a proper furniture shop with room to show what is worth placing. Take this token, stake the plot with your staff, and pay the materials on the sign. When the walls are up, meet me at the counter and we will call it settled.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.body=I have hauled props from one harbor to the next long enough. I need a proper furniture shop with room to show what is worth placing.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.body.page2=Take this token, stake the plot with your staff, and pay the materials on the sign. When the walls are up, meet me at the counter and we will call it settled.
 aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.c0=We will get your shop built.
 aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_quest_shop.c1=Not right now. I need a bit more time.
 
@@ -41,7 +42,8 @@ aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_abandoned.body=That is
 aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_abandoned.c0=Fair enough. I will see you around.
 
 aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_done.speaker=Cap'n Clive
-aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_done.body=Look at that. Solid floor, honest shelves, and room for every crate I dragged ashore. My props finally have a proper berth in your town. Thank you for helping me put down an anchor.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_done.body=Look at that. Solid floor, honest shelves, and room for every crate I dragged ashore.
+aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_done.body.page2=My props finally have a proper berth in your town. Thank you for helping me put down an anchor.
 aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_done.c0=Happy to help. Come find me if the town needs more décor.
 
 aetherhaven.dialogue.aetherhaven_furniture_merchant.clive_house_offer.speaker=Cap'n Clive

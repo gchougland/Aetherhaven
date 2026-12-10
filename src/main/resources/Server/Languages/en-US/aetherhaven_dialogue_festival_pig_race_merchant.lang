@@ -10,7 +10,8 @@ aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_shop=Show me your goo
 aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_about=How do the races work?
 aetherhaven.dialogue.festival_pig_race_merchant.main_hub.c_goodbye=Maybe later.
 
-aetherhaven.dialogue.festival_pig_race_merchant.about.body=Pick how many gold coins to bet, then pick a pig. When everyone who wants in has bet, ask me to start. The pigs each run at their own pace. If yours finishes first, talk to me again for spring festival tickets. Bigger bets pay more.
+aetherhaven.dialogue.festival_pig_race_merchant.about.body=Pick how many gold coins to bet, then pick a pig. When everyone who wants in has bet, ask me to start.
+aetherhaven.dialogue.festival_pig_race_merchant.about.body.page2=The pigs each run at their own pace. If yours finishes first, talk to me again for spring festival tickets. Bigger bets pay more.
 aetherhaven.dialogue.festival_pig_race_merchant.about.c_back=Got it.
 
 aetherhaven.dialogue.festival_pig_race_merchant.bet_amount.body=How many gold coins are you putting down?

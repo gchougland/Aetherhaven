@@ -35,6 +35,7 @@ aetherhaven.ui.questJournal.questDescriptionForName={body} Assign {name} on the 
 aetherhaven.ui.dialogue.title=Dialogue
 aetherhaven.ui.dialogue.unknown=Unknown dialogue: {id}
 aetherhaven.ui.dialogue.missingNode=Missing node: {id}
+aetherhaven.ui.dialogue.continue=Continue
 
 # === UI: plot construction (resident shelf, materials) ===
 # UI — plot construction

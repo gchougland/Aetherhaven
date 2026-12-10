@@ -81,20 +81,11 @@
       "Creative": 20
     }
   },
-  "Weapon": {
-    "StatModifiers": {
-      "Mana": [
-        {
-          "Amount": 900,
-          "CalculationType": "Additive"
-        }
-      ]
-    }
-  },
   "DisplayEntityStatsHUD": [
     "Mana"
   ],
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Type": [
       "Tool"
     ],

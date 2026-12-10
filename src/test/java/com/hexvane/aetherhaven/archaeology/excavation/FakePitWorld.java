@@ -15,6 +15,8 @@ final class FakePitWorld implements PitWorld {
     final Set<String> entities = new HashSet<>();
     final Set<String> fillers = new HashSet<>();
     boolean loaded = true;
+    /** Heights whose section is missing while the column is in memory. */
+    final Set<Integer> missingY = new HashSet<>();
     int[] player;
     int writes;
 
@@ -37,6 +39,11 @@ final class FakePitWorld implements PitWorld {
     @Override
     public boolean loaded(int x, int z) {
         return loaded;
+    }
+
+    @Override
+    public boolean loaded(int x, int y, int z) {
+        return loaded && !missingY.contains(y);
     }
 
     @Nonnull
@@ -67,7 +74,7 @@ final class FakePitWorld implements PitWorld {
 
     @Override
     public boolean set(int x, int y, int z, @Nonnull String key, int rotation) {
-        if (!loaded) {
+        if (!loaded(x, y, z)) {
             return false;
         }
         writes++;

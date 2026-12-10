@@ -90,7 +90,7 @@ public final class MineshaftPlannerPage extends AetherhavenInteractiveCustomUIPa
         for(int i=0;i<controls.length;i++) {
             String item=ExcavationFittings.ITEMS.get(i);var asset=com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(item);
             b.set("#"+controls[i]+"Icon.ItemId",item);
-            b.set("#"+controls[i]+"Name.TextSpans",asset==null||asset.getTranslationKey()==null?com.hypixel.hytale.server.core.Message.raw(NativeExcavation.label(item)):com.hypixel.hytale.server.core.Message.translation(asset.getTranslationKey()));
+            b.set("#"+controls[i]+"Name.TextSpans",asset==null||asset.getTranslationKey()==null?com.hypixel.hytale.server.core.Message.raw(NativeExcavation.label(item)):asset.getTranslationMessage());
             // With no start chosen there is no route to count for, so only the town's stock is shown.
             b.set("#"+controls[i]+"Count.Text",needs.isEmpty()?"Town storage has "+stock.count(item)+".":ExcavationFittings.countLine(chosen[i],needs.getOrDefault(item,0),stock.count(item)));
             b.set("#"+controls[i]+".Text",chosen[i]?"On":"Off");

@@ -57,7 +57,8 @@ public final class TownProjectsService {
         @Nonnull String playerName,
         @Nonnull CombinedItemContainer inventory,
         @Nonnull ProjectDefinition def,
-        @Nonnull String key
+        @Nonnull String key,
+        boolean free
     ) {
         if (!town.hasMemberOrOwner(playerUuid)) return "Only members of this town can help with its projects.";
         int level = com.hexvane.aetherhaven.town.TownPopulation.levelFor(com.hexvane.aetherhaven.town.TownPopulation.count(town));
@@ -65,26 +66,33 @@ public final class TownProjectsService {
         if (locked != null) return locked + ".";
         TownProjects state = town.getProjects();
         if (state.isCompleted(def.id)) return "This project is already finished.";
-        int have = carried(inventory, def, key);
-        int take = TownProjectRules.acceptable(state, def, key, have);
-        if (TownProjectRules.remaining(state, def, key) <= 0) return "That part is already covered.";
-        if (take <= 0) return "You are not carrying anything for that part.";
-        if (ProjectDefinition.GOLD_KEY.equals(key)) {
-            if (!GoldCoinPayment.trySpend(town, inventory, take, false)) return "The coins could not be taken from your pack.";
+        int take;
+        if (free) {
+            // Creative: the whole part is covered and nothing leaves the pack.
+            take = TownProjectRules.remaining(state, def, key);
+            if (take <= 0) return "That part is already covered.";
         } else {
-            MaterialRequirement need = null;
-            for (ProjectDefinition.Requirement r : def.requirements()) {
-                if (r.key().equals(key)) {
-                    need = r.isResourceType() ? MaterialRequirement.ofResourceType(r.resourceTypeId.trim(), take)
-                        : MaterialRequirement.ofItem(r.itemId.trim(), take);
-                    break;
+            int have = carried(inventory, def, key);
+            take = TownProjectRules.acceptable(state, def, key, have);
+            if (TownProjectRules.remaining(state, def, key) <= 0) return "That part is already covered.";
+            if (take <= 0) return "You are not carrying anything for that part.";
+            if (ProjectDefinition.GOLD_KEY.equals(key)) {
+                if (!GoldCoinPayment.trySpend(town, inventory, take, false)) return "The coins could not be taken from your pack.";
+            } else {
+                MaterialRequirement need = null;
+                for (ProjectDefinition.Requirement r : def.requirements()) {
+                    if (r.key().equals(key)) {
+                        need = r.isResourceType() ? MaterialRequirement.ofResourceType(r.resourceTypeId.trim(), take)
+                            : MaterialRequirement.ofItem(r.itemId.trim(), take);
+                        break;
+                    }
                 }
+                if (need == null) return "That part is not on this project.";
+                InventoryMaterials.removeAll(inventory, List.of(need));
+                // Record only what really left the pack.
+                take = Math.min(take, have - carried(inventory, def, key));
+                if (take <= 0) return "Nothing could be taken from your pack.";
             }
-            if (need == null) return "That part is not on this project.";
-            InventoryMaterials.removeAll(inventory, List.of(need));
-            // Record only what really left the pack.
-            take = Math.min(take, have - carried(inventory, def, key));
-            if (take <= 0) return "Nothing could be taken from your pack.";
         }
         TownProjectRules.record(state, def, key, playerUuid.toString(), take);
         if (!playerName.isBlank()) state.progress(def.id).names().put(playerUuid.toString(), playerName);

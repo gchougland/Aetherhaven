@@ -29,6 +29,8 @@
     "Attack": "Root_NPC_Attack_Melee",
     "ProduceItem": "Ingredient_Poop",
     "IsMountable": true,
+    "DayTimePeriod": [ 0, 24 ],
+    "DayTimeNapWeight": 0,
     "MemoriesNameOverride": "Horse",
     "NameTranslationKey": {
       "Compute": "NameTranslationKey"

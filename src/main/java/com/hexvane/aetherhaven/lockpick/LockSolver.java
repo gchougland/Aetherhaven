@@ -4,7 +4,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Sensible play: press the known height of a pin that slipped, otherwise halve what is left of it. Used by the tests
+ * Sensible play: halve what is left of the first pin not yet set. Used by the tests
  * and by the in-server check to prove a lock can always be opened within its pick budget.
  */
 public final class LockSolver {
@@ -22,7 +22,6 @@ public final class LockSolver {
             int high = 0;
             for (int height = 1; height <= puzzle.heights(); height++) {
                 LockPuzzle.Cell cell = puzzle.cell(pin, height);
-                if (cell == LockPuzzle.Cell.KNOWN) return new int[] {pin, height};
                 if (cell == LockPuzzle.Cell.UNKNOWN) {
                     if (low == 0) low = height;
                     high = height;

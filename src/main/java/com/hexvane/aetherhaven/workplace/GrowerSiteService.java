@@ -141,6 +141,9 @@ public final class GrowerSiteService {
      * @return true when the job was done and saved state moved on
      */
     public static boolean complete(World world, ApprenticeWorkplace site, WarehouseBatch.Point point, GrowerSite.Job job) {
+        return complete(world, site, point, job, false);
+    }
+    public static boolean complete(World world, ApprenticeWorkplace site, WarehouseBatch.Point point, GrowerSite.Job job, boolean kweebec) {
         if(!WorkplaceOwnership.scope(world,site.area()).contains(point.x(),point.y(),point.z()))return false;
         var plan = plan(site.type());
         if (plan == null || !inspect(world, site).ready()) return false;
@@ -149,7 +152,7 @@ public final class GrowerSiteService {
         var crop = grower.chosen(plan);
         if (bed == null || crop == null) return false;
         boolean ripe = !plan.logBeds() && bed.stage() > plan.tends() && ripe(world, plan, point);
-        return grower.complete(plan, crop, bed, job, ripe, () -> {
+        return grower.complete(plan, crop, bed, job, ripe, kweebec, () -> {
             if (!plan.logBeds()) {
                 if (job != GrowerSite.Job.PICK) return ripe(world, plan, point) || growing(world, plan, point);
                 // The bush's own harvest: it drops back to its regrowing stage and ripens again by itself.

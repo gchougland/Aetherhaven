@@ -1,0 +1,47 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Clear_Tank_Pane.name",
+    "Description": "aetherhaven_museum_fixtures_names.items.Aetherhaven_Clear_Tank_Pane.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Museum_Tank_Glass.png",
+  "Categories": [
+    "Furniture.Signs",
+    "Aetherhaven.All"
+  ],
+  "Set": "Aetherhaven",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/Aetherhaven/Museum/Clear_Tank_Pane.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Aetherhaven/Museum/Tank_Glass.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Aetherhaven_Clear_Tank_Pane",
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Unbreakable"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#4f2f20",
+    "BlockSoundSetId": "Wood",
+    "VariantRotation": "NESW",
+    "RequiresAlphaBlending": true
+  },
+  "Tags": {
+    "Type": [
+      "Furniture"
+    ],
+    "Family": [
+      "Aetherhaven"
+    ]
+  },
+  "MaxStack": 16,
+  "ItemSoundSetId": "ISS_Blocks_Wood"
+}

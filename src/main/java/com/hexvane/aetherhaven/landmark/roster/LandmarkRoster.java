@@ -187,8 +187,10 @@ public final class LandmarkRoster {
             for (RosterSlot s : slots) {
                 if (!seen.contains(s.key()) && s.markerId().equals(f.markerId())
                     && Math.abs(s.x() - f.x()) <= SAME_SPOT && Math.abs(s.y() - f.y()) <= SAME_SPOT && Math.abs(s.z() - f.z()) <= SAME_SPOT) {
-                    adopt = s;
-                    break;
+                    // A stacked marker may share an already defeated sibling's exact position.
+                    // Restore the standing slot before reviving a removed one.
+                    if (adopt == null || adopt.removed()) adopt = s;
+                    if (!adopt.removed()) break;
                 }
             }
             if (adopt != null) {
@@ -332,7 +334,7 @@ public final class LandmarkRoster {
             if (!s.isClear()) {
                 return false;
             }
-            anyKill |= !s.killed().isEmpty();
+            anyKill |= !s.killed().isEmpty() || s.terminallyEmpty();
         }
         return anyKill;
     }

@@ -139,7 +139,8 @@ public final class GuideVillagerFactsBuilder {
     public static String itemDisplayName(@Nonnull String itemId) {
         Item it = Item.getAssetMap().getAsset(itemId.trim());
         if (it != null && it.getTranslationKey() != null && !it.getTranslationKey().isBlank()) {
-            return Message.translation(it.getTranslationKey()).getAnsiMessage();
+            // Recipe pages are named "Recipe: {itemName}"; only the translation message carries that argument.
+            return it.getTranslationMessage().getAnsiMessage();
         }
         return itemId;
     }

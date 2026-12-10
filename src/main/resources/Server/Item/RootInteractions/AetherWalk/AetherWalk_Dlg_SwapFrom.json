@@ -1,0 +1,18 @@
+{
+  "RequireNewClick": false,
+  "Cooldown": {
+    "Id": "ChangeActiveSlot",
+    "Cooldown": 0
+  },
+  "Interactions": [
+    {
+      "Type": "AetherWalkDlgWheel",
+      "Failed": {
+        "Type": "ChangeActiveSlot"
+      }
+    }
+  ],
+  "Rules": {
+    "BlockedBy": []
+  }
+}

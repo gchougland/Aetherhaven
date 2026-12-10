@@ -4,10 +4,10 @@
     "Description": "aetherhaven_items.items.Aetherhaven_Packaging_Wand.description"
   },
   "Categories": ["Items.Tools", "Aetherhaven.All"],
-  "Icon": "Icons/ItemsGenerated/Weapon_Wand_Wood.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Packaging_Wand.png",
   "Quality": "Common",
-  "Model": "Items/Weapons/Wand/Wood.blockymodel",
-  "Texture": "Items/Weapons/Wand/Wood_Texture.png",
+  "Model": "Items/Aetherhaven/Packaging_Wand/Packaging_Wand.blockymodel",
+  "Texture": "Items/Aetherhaven/Packaging_Wand/Packaging_Wand_Texture.png",
   "PlayerAnimationsId": "Wand",
   "MaxStack": 1,
   "Set": "Aetherhaven",
@@ -54,6 +54,7 @@
     "Rotation": [45, 90, 0]
   },
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Family": ["Aetherhaven"],
     "Type": ["Tool"]
   },

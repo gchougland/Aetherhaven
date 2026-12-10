@@ -1,0 +1,18 @@
+$C = "../Common.ui";
+$M = "MuseumLedgerTheme_Diamond.ui";
+Group { Anchor: (Width: 160, Height: 84);
+ Button #Step { Anchor: (Width: 152, Height: 80, Left: 0); TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: $M.@CardStyle;
+  Group #StepReady { OutlineSize: 1; OutlineColor: #d6b46a; Background: #201e19; Visible: false; HitTestVisible: false; }
+  Label #StepAt { Anchor: (Left: 10, Top: 5, Width: 56, Height: 18); Style: (...$M.@InkLabel, FontSize: 12, RenderBold: true); HitTestVisible: false; }
+  Label #StepState { Anchor: (Right: 26, Top: 5, Width: 84, Height: 18); Style: (...$M.@SmallHead, FontSize: 11, HorizontalAlignment: End); HitTestVisible: false; }
+  Group #StepCoinSlot { Anchor: (Left: 10, Top: 26, Width: 44, Height: 44); Background: $M.@Slot; HitTestVisible: false;
+   ItemIcon #StepCoin { Anchor: (Left: 8, Top: 8, Width: 28, Height: 28); }
+  }
+  Label #StepCoinCount { Anchor: (Left: 10, Top: 54, Width: 41, Height: 16); Style: (...$M.@InkLabel, FontSize: 12, RenderBold: true, HorizontalAlignment: End); HitTestVisible: false; }
+  Group #StepItemSlot { Anchor: (Left: 82, Top: 26, Width: 44, Height: 44); Background: $M.@Slot; HitTestVisible: false;
+   ItemIcon #StepItem { Anchor: (Left: 8, Top: 8, Width: 28, Height: 28); }
+  }
+  Label #StepItemCount { Anchor: (Left: 82, Top: 54, Width: 41, Height: 16); Style: (...$M.@InkLabel, FontSize: 12, RenderBold: true, HorizontalAlignment: End); HitTestVisible: false; }
+  Group #StepPaid { Anchor: (Right: 4, Top: 3, Width: 20, Height: 20); Background: $M.@Seal; Visible: false; HitTestVisible: false; }
+ }
+}

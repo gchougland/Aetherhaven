@@ -1,11 +1,13 @@
 package com.hexvane.aetherhaven.stables.track;
 
 import com.hexvane.aetherhaven.stables.StablesPolicy;
+import com.hexvane.aetherhaven.stables.mount.MountStat;
 import com.hexvane.aetherhaven.stables.mount.MountType;
 import com.hexvane.aetherhaven.stables.mount.MountTypeCatalog;
 import com.hexvane.aetherhaven.stables.mount.OwnedMountRecord;
 import com.hexvane.aetherhaven.stables.mount.OwnedMountRegistry;
 import com.hexvane.aetherhaven.stables.mount.OwnedMountService;
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.builtin.mounts.MountPlugin;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
@@ -16,6 +18,7 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.DeathComponent;
@@ -51,7 +54,8 @@ public final class HorseTrackSystem extends EntityTickingSystem<EntityStore> {
             : session.next < session.route.size() ? session.route.get(session.next) : session.track.startLine();
         return session.state + ", flag " + session.next + "/" + session.route.size() + ", next at "
             + Math.round(HorseTrainingService.ORIGIN.x + t[0]) + " " + Math.round(HorseTrainingService.ORIGIN.y + t[1]) + " "
-            + Math.round(HorseTrainingService.ORIGIN.z + t[2]) + ", clock " + String.format(java.util.Locale.ROOT, "%.1f", session.elapsedSeconds(System.currentTimeMillis()));
+            + Math.round(HorseTrainingService.ORIGIN.z + t[2]) + ", clock " + String.format(java.util.Locale.ROOT, "%.1f", session.elapsedSeconds(System.currentTimeMillis()))
+            + (session.stat == MountStat.JUMP ? String.format(Locale.ROOT, ", peak ridden height above lane %.2f blocks", session.peakRiddenHeight) : "");
     }
 
     @Nonnull
@@ -79,7 +83,14 @@ public final class HorseTrackSystem extends EntityTickingSystem<EntityStore> {
             if (!stillComing) {
                 // They are somewhere else: the trip failed, or they left the track another way.
                 TrainingSession.end(session.player);
-                buffer.run(s -> HorseTrackHud.remove(ref, s));
+                boolean music = session.music;
+                session.music = false;
+                buffer.run(s -> {
+                    HorseTrackHud.remove(ref, s);
+                    if (music) {
+                        HorseTrackMusic.set(ref, s, false);
+                    }
+                });
                 LOG.atInfo().log("Horse training: %s left the lesson", session.player);
             }
             return;
@@ -108,6 +119,12 @@ public final class HorseTrackSystem extends EntityTickingSystem<EntityStore> {
                 ride(session, ref, player, transform, world, buffer, now);
             }
         }
+        // Music from reaching the track until the lesson ends.
+        boolean wantMusic = session.state == TrainingSession.State.WAITING || session.state == TrainingSession.State.RUNNING;
+        if (wantMusic != session.music) {
+            session.music = wantMusic;
+            buffer.run(s -> HorseTrackMusic.set(ref, s, wantMusic));
+        }
         if (now - session.lastHudMs >= 200L) {
             session.lastHudMs = now;
             boolean mounted = player.getMountEntityId() != 0;
@@ -121,7 +138,15 @@ public final class HorseTrackSystem extends EntityTickingSystem<EntityStore> {
         double ly = pos.y - HorseTrainingService.ORIGIN.y;
         double lz = pos.z - HorseTrainingService.ORIGIN.z;
         HorseTrack track = session.track;
-        if (ly < track.fallY()) {
+        OwnedMountRecord record = OwnedMountRegistry.get(session.player, StablesPolicy.MOUNT_TYPE);
+        Ref<EntityStore> horse = record == null ? null : OwnedMountService.loadedCurrent(buffer.getStore(), record);
+        TransformComponent horseTransform = horse == null ? null : buffer.getComponent(horse, TransformComponent.getComponentType());
+        if (session.stat == MountStat.JUMP && horseTransform != null && player.getMountEntityId() != 0
+            && horse.equals(world.getEntityStore().getRefFromNetworkId(player.getMountEntityId()))) {
+            session.peakRiddenHeight = Math.max(session.peakRiddenHeight, horseTransform.getPosition().y - HorseTrainingService.ORIGIN.y);
+        }
+        if (ly < track.fallY() || (horseTransform != null
+            && horseTransform.getPosition().y - HorseTrainingService.ORIGIN.y < track.fallY())) {
             double[] safe = session.safe.clone();
             buffer.run(s -> putBack(session, ref, s, world, safe));
             return;
@@ -190,24 +215,59 @@ public final class HorseTrackSystem extends EntityTickingSystem<EntityStore> {
         if (!ref.isValid()) {
             return;
         }
+        double yaw = Math.toRadians(safe[3]);
+        Vector3d at = new Vector3d(HorseTrainingService.ORIGIN.x + safe[0], HorseTrainingService.ORIGIN.y + safe[1], HorseTrainingService.ORIGIN.z + safe[2]);
+        Vector3d beside = new Vector3d(at.x - Math.cos(yaw) * 2.0, at.y, at.z + Math.sin(yaw) * 2.0);
+        if (session.stat == MountStat.JUMP) {
+            int y = (int) Math.floor(at.y);
+            Landing landing = findLanding((int) Math.floor(at.x), (int) Math.floor(at.z), (x, z) -> {
+                BlockType ground = ChunkSectionBlockUtil.blockType(world, x, y - 1, z);
+                return ground != null && "Soil_Pathway".equals(ground.getId())
+                    && ChunkSectionBlockUtil.blockId(world, x, y, z) == BlockType.EMPTY_ID
+                    && ChunkSectionBlockUtil.blockId(world, x, y + 1, z) == BlockType.EMPTY_ID
+                    && ChunkSectionBlockUtil.blockId(world, x, y + 2, z) == BlockType.EMPTY_ID;
+            });
+            if (landing == null) return; // Retry when the checkpoint terrain is available.
+            at.set(landing.riderX() + 0.5, y, landing.z() + 0.5);
+            beside.set(landing.horseX() + 0.5, y, landing.z() + 0.5);
+        }
         Player player = store.getComponent(ref, Player.getComponentType());
         if (player != null && player.getMountEntityId() != 0) {
             MountPlugin.checkDismountNpc(store, ref, player);
         }
-        double yaw = Math.toRadians(safe[3]);
-        Vector3d at = new Vector3d(HorseTrainingService.ORIGIN.x + safe[0], HorseTrainingService.ORIGIN.y + safe[1], HorseTrainingService.ORIGIN.z + safe[2]);
         store.putComponent(ref, Teleport.getComponentType(), Teleport.createForPlayer(world, at, new Rotation3f(0f, (float) yaw, 0f)));
         MountType type = MountTypeCatalog.get(StablesPolicy.MOUNT_TYPE);
         OwnedMountRecord record = type == null ? null : OwnedMountRegistry.get(session.player, type.id());
         Ref<EntityStore> horse = record == null ? null : OwnedMountService.loadedCurrent(store, record);
         if (horse != null) {
-            Vector3d beside = new Vector3d(at.x - Math.cos(yaw) * 2.0, at.y, at.z + Math.sin(yaw) * 2.0);
             store.putComponent(horse, Teleport.getComponentType(), new Teleport(world, beside, new Rotation3f(0f, (float) yaw, 0f)));
         }
         PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());
         if (playerRef != null) {
             playerRef.sendMessage(Message.translation(LANG + "putBack"));
         }
+    }
+
+    record Landing(int riderX, int horseX, int z) {}
+
+    static Landing findLanding(int x, int z, java.util.function.BiPredicate<Integer, Integer> clear) {
+        for (int radius = 0; radius <= 8; radius++) {
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != radius) continue;
+                    int hx = x + dx, hz = z + dz;
+                    boolean room = true;
+                    for (int i = -1; i <= 1 && room; i++) {
+                        for (int j = -1; j <= 1 && room; j++) room = clear.test(hx + i, hz + j);
+                    }
+                    if (!room) continue;
+                    for (int side : new int[] {-2, 2}) {
+                        if (clear.test(hx + side, hz)) return new Landing(hx + side, hx, hz);
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     private static void hud(TrainingSession session, Ref<EntityStore> ref, Store<EntityStore> store, boolean mounted, long now) {

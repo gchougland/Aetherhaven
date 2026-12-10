@@ -1,6 +1,8 @@
-# Optional compile-only dependencies
+# Local libraries
 
-These JARs are **not** shipped with Aetherhaven. They exist so local builds can type-check optional mod integrations.
+## Diamond UI
+
+Diamond UI needs no JAR here. The adapted Diamond UI 1.0.0 community runtime is part of Aetherhaven's own source, in `src/main/java/com/hexvane/aetherhaven/diamondui`, and its reviewed UI, audio and credits live under `src/main/resources`. Ship only the Aetherhaven mod JAR.
 
 ## LootrHytale
 

@@ -1,5 +1,6 @@
 package com.hexvane.aetherhaven.archaeology.excavation.world;
 
+import com.hexvane.aetherhaven.archaeology.DigSpotService;
 import com.google.gson.JsonObject;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.archaeology.excavation.core.PitSiteStore;
@@ -33,12 +34,15 @@ public final class ExcavationDialogue {
     /** The node shown after the first lesson, and the one shown to a player he already taught. */
     static final String NODE_TAUGHT = "dig_taught";
     static final String NODE_AGAIN = "dig_again";
+    /** Dialogue action: hand over a practice mound, which digs like a real one and gives nothing. */
+    public static final String PRACTICE = "archaeology_practice";
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     private ExcavationDialogue() {}
 
     public static void register(@Nonnull AetherhavenPlugin core) {
         core.getDialogueActionRegistry().register(TEACH, ExcavationDialogue::teach);
+        core.getDialogueActionRegistry().register(PRACTICE, ExcavationDialogue::practice);
     }
 
     private static void teach(
@@ -67,7 +71,7 @@ public final class ExcavationDialogue {
                 return;
             }
             var inventory = InventoryComponent.getCombined(store, playerRef, InventoryComponent.EVERYTHING);
-            boolean hasTrowel = inventory != null && InventoryMaterials.count(inventory, ExcavationIds.TROWEL_ITEM) > 0;
+            boolean hasTrowel = inventory != null && com.hexvane.aetherhaven.backpack.ToolBags.has(inventory, ExcavationIds.TROWEL_ITEM);
             PitSiteStore pits = ExcavationService.store(world);
             for (String itemId : firstTools(hasTrowel)) {
                 var tx = player.giveItem(new ItemStack(itemId, 1), playerRef, store);
@@ -85,6 +89,39 @@ public final class ExcavationDialogue {
             out.setGotoNodeId(NODE_TAUGHT);
         } catch (RuntimeException e) {
             LOGGER.atWarning().withCause(e).log("Archaeology: the Curator's lesson failed");
+        }
+    }
+
+    private static void practice(
+        @Nonnull JsonObject action, @Nonnull Ref<EntityStore> playerRef, @Nonnull Store<EntityStore> store,
+        @Nonnull DialogueActionBatchResult out, @Nullable Ref<EntityStore> npc
+    ) {
+        try {
+            PlayerRef identity = store.getComponent(playerRef, PlayerRef.getComponentType());
+            Player player = store.getComponent(playerRef, Player.getComponentType());
+            TownVillagerBinding binding = npc == null || !npc.isValid() ? null : store.getComponent(npc, TownVillagerBinding.getComponentType());
+            AetherhavenPlugin plugin = AetherhavenPlugin.get();
+            if (identity == null || player == null || binding == null || binding.getTownId() == null || plugin == null) {
+                out.setCloseDialogue(true);
+                return;
+            }
+            World world = store.getExternalData().getWorld();
+            TownRecord town = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin).getTown(binding.getTownId());
+            if (town == null || !town.hasMemberOrOwner(identity.getUuid())) {
+                out.setCloseDialogue(true);
+                return;
+            }
+            var tx = player.giveItem(new ItemStack(DigSpotService.PRACTICE_MOUND_BLOCK, 1), playerRef, store);
+            PitSiteStore pits = ExcavationService.store(world);
+            if ((!tx.succeeded() || !ItemStack.isEmpty(tx.getRemainder())) && pits != null) {
+                try {
+                    pits.hold(new PitSiteStore.HeldFind(identity.getUuid(), DigSpotService.PRACTICE_MOUND_BLOCK, 1, -1));
+                } catch (java.io.IOException e) {
+                    LOGGER.atWarning().withCause(e).log("Archaeology: could not keep a practice mound for a full pack");
+                }
+            }
+        } catch (RuntimeException e) {
+            LOGGER.atWarning().withCause(e).log("Archaeology: the Curator's practice mound failed");
         }
     }
 

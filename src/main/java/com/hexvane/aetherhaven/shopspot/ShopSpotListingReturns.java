@@ -50,17 +50,16 @@ public final class ShopSpotListingReturns {
         if (!registry.removeKeepingListing(record)) {
             return;
         }
-        UUID seller = record.getSellerUuid();
-        Ref<EntityStore> sellerRef = seller != null ? onlineRef(world, seller) : null;
-        if (sellerRef != null) {
-            deliver(store, registry, sellerRef, record);
-        } else {
-            LOGGER.atInfo().log(
-                "Holding %s x%s from a removed shop stall for offline seller %s",
-                record.getItemId(),
-                record.getStock(),
-                seller
-            );
+        for (var slot : record.slots()) {
+            UUID seller = slot.getSellerUuid();
+            if (seller == null || !registry.heldReturnsFor(seller).contains(slot)) continue;
+            Ref<EntityStore> sellerRef = onlineRef(world, seller);
+            if (sellerRef != null) {
+                deliver(store, registry, sellerRef, slot);
+            } else {
+                LOGGER.atInfo().log("Holding %s x%s from a removed shop stall for offline seller %s",
+                    slot.getItemId(), slot.getStock(), seller);
+            }
         }
     }
 

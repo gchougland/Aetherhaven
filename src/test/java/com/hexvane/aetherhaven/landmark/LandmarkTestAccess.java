@@ -10,6 +10,10 @@ import javax.annotation.Nullable;
 public final class LandmarkTestAccess {
     private LandmarkTestAccess() {}
 
+    public static LandmarkTypeCatalog shippedCatalog() throws java.io.IOException {
+        return LandmarkTypeCatalogTest.shipped();
+    }
+
     /** Forces the Landmarks switch; null follows the server config again. */
     public static void forceFeature(@Nullable Boolean on) {
         LandmarksFeature.forceForTests(on);

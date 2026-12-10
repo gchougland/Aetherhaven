@@ -122,7 +122,9 @@ final class RosterSystems {
             }
             UUID uuid = uuidOf(ref, store);
             if (uuid != null) {
-                world.execute(() -> LandmarkRosterService.markerUnloaded(world, uuid, reason));
+                LandmarkRoster.MarkerFact failed = reason == RemoveReason.REMOVE
+                    ? LandmarkRosterService.terminalFailure(ref, uuid, store) : null;
+                world.execute(() -> LandmarkRosterService.markerUnloaded(world, uuid, reason, failed));
             }
         }
     }
@@ -230,14 +232,12 @@ final class RosterSystems {
             @Nonnull CommandBuffer<EntityStore> commandBuffer
         ) {
             World world = worldOf(store);
-            if (!LandmarkRosterService.listening(world)) {
-                return;
-            }
-            UUID npc = uuidOf(ref, store);
-            if (npc == null) {
-                return;
-            }
             UUID marker = markerOf(ref, store);
+            // A player can defeat a tower guard before the block matcher registers this landmark.
+            if (!LandmarkRosterService.listening(world)
+                && (marker == null || !com.hexvane.aetherhaven.landmark.LandmarksFeature.enabled())) return;
+            UUID npc = uuidOf(ref, store);
+            if (npc == null) return;
             UUID killer = killerOf(component, store);
             world.execute(() -> LandmarkRosterService.memberDied(world, npc, marker, killer));
         }

@@ -9,6 +9,21 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 public final class TownsfolkCharacterDefinition {
+    /** A settlement resident has the same character data as any pool resident, but is never a random arrival. */
+    static TownsfolkCharacterDefinition settledResident(String id, String name, String model, String species) {
+        var character = new TownsfolkCharacterDefinition();
+        character.id = id;
+        character.displayName = name;
+        character.race = species;
+        character.modelAssetId = model;
+        if ("kweebec".equals(species)) {
+            character.startingSkills = java.util.Map.of("farming", 2, "mining", 2);
+        }
+        character.personalityIds = List.of("kweebec".equals(species) ? "kweebec_forestfolk" : "feran_sunseeker");
+        character.allowedAssignmentKinds = "kweebec".equals(species) ? List.of("idle", "tourist") : List.of("idle", "tourist", "guard");
+        return character;
+    }
+
     /** Authored per character. Omitted skills start at 1 and attributes at 5; skill 0 means incapable. */
     private java.util.Map<String, Integer> startingAttributes;
     private java.util.Map<String, Integer> startingSkills;
@@ -160,6 +175,9 @@ public final class TownsfolkCharacterDefinition {
 
     public boolean supportsAssignment(@Nonnull String assignmentKind) {
         String want = assignmentKind.trim().toLowerCase();
+        if ("kweebec".equalsIgnoreCase(getRace()) && ("guard".equals(want) || "guild_adventurer".equals(want))) {
+            return false;
+        }
         for (String k : getAllowedAssignmentKinds()) {
             if (k != null && k.trim().equalsIgnoreCase(want)) {
                 return true;

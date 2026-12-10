@@ -42,11 +42,12 @@ import javax.annotation.Nullable;
 final class SocketPlacer {
     private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
     /** A quiet swap: no break particles or sound, nothing dropped. */
-    private static final int QUIET = SetBlockSettings.NO_SEND_PARTICLES | SetBlockSettings.NO_SEND_AUDIO
+    static final int QUIET = SetBlockSettings.NO_SEND_PARTICLES | SetBlockSettings.NO_SEND_AUDIO
         | SetBlockSettings.NO_DROP_ITEMS | SetBlockSettings.NO_FIRE_ON_BREAK;
-    /** Floors a socket may take the place of: the ruins' own stone and planks, and the natural ground of a yard. */
+    /** Floors a socket can stand on: the ruins' own stone and planks, and the natural ground of a yard. */
     private static final String[] FLOOR_PREFIXES = {
-        "Rock_Quartzite", "Rock_Stone", "Soil_Grass", "Soil_Dirt", "Wood_Softwood_Planks"
+        "Rock_Quartzite", "Rock_Stone", "Rock_Sandstone", "Rock_Marble", "Rock_Basalt", "Rock_Volcanic",
+        "Rock_Shale", "Soil_Grass", "Soil_Dirt", "Wood_Softwood_Planks", "Wood_Drywood_Planks"
     };
     private static final String[] NOT_FLOOR = {"_Half", "_Stairs", "_Beam", "_Wall", "_Fence", "_Roof", "_Slab", "_Pathway"};
     private static final Set<String> SAID = ConcurrentHashMap.newKeySet();
@@ -91,7 +92,7 @@ final class SocketPlacer {
 
     private static void place(@Nonnull World world, @Nonnull LandmarkRecord record, @Nonnull SocketPlanner.Plan plan, @Nonnull WorldCells cells) {
         int x = plan.x();
-        int y = plan.y();
+        int y = plan.socketY();
         int z = plan.z();
         int rotation = RotationTuple.index(Rotation.NORMAL[plan.yaw() & 3], Rotation.None, Rotation.None);
         if (!ChunkSectionBlockUtil.setBlockByKey(world, x, y, z, LandmarkSockets.BLOCK_ID, rotation, QUIET)
@@ -99,14 +100,10 @@ final class SocketPlacer {
             LOG.atWarning().log("Landmark %s: the socket could not be placed at %d, %d, %d", record, x, y, z);
             return;
         }
-        if (plan.clearedAbove() != null) {
-            ChunkSectionBlockUtil.setBlockEmpty(world, x, y + 1, z, QUIET);
-        }
         save(world, record, new LandmarkSockets.Placed(x, y, z, plan.yaw(), plan.socketIndex(), false,
-            plan.replaced(), plan.replacedRotation(), plan.clearedAbove(), plan.clearedAboveRotation(), System.currentTimeMillis()));
-        LOG.atInfo().log("Placed the socket of landmark %s at %d, %d, %d (socket %d, yaw %d), replacing %s (rotation %d)%s",
-            record, x, y, z, plan.socketIndex(), LandmarkRotation.toDegrees(plan.yaw()), plan.replaced(), plan.replacedRotation(),
-            plan.clearedAbove() == null ? "" : " and clearing " + plan.clearedAbove() + " above it");
+            plan.clearedAbove() == null ? SocketPlanner.AIR : plan.clearedAbove(), plan.clearedAboveRotation(),
+            null, 0, System.currentTimeMillis()));
+        LOG.atInfo().log("Placed the socket of landmark %s at %d, %d, %d above %s", record, x, y, z, plan.replaced());
     }
 
     private static void save(@Nonnull World world, @Nonnull LandmarkRecord record, @Nonnull LandmarkSockets.Placed placed) {

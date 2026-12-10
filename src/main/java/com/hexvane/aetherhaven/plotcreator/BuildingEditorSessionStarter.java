@@ -370,8 +370,12 @@ public final class BuildingEditorSessionStarter {
         for (int x = fp.getMinX(); x <= fp.getMaxX(); x++) {
             for (int y = fp.getMinY(); y <= fp.getMaxY(); y++) {
                 for (int z = fp.getMinZ(); z <= fp.getMaxZ(); z++) {
-                    if (!com.hexvane.aetherhaven.shopspot.ShopSpotBlockUtil.isShopSpotBlock(ChunkSectionBlockUtil.blockType(world, x, y, z))) {
+                    var stall = ChunkSectionBlockUtil.blockType(world, x, y, z);
+                    if (!com.hexvane.aetherhaven.shopspot.ShopSpotBlockUtil.isShopSpotBlock(stall)) {
                         continue;
+                    }
+                    if (com.hexvane.aetherhaven.AetherhavenConstants.SHOP_SPOT_BLOCK_TYPE_ID.equals(stall.getId())) {
+                        draft.setLegacyShopPlates(true);
                     }
                     Vector3i pos = new Vector3i(x, y, z);
                     if (!containsBlockPos(draft.getPlacedSpecialBlocks(), pos)) {

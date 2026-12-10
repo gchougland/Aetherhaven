@@ -143,7 +143,7 @@ public final class CritterCatchService {
                 return;
             }
             playerRef.sendMessage(Message.translation("aetherhaven_critters.critters.caught")
-                .param("critter", Message.translation(new ItemStack(itemId, 1).getItem().getTranslationKey())));
+                .param("critter", new ItemStack(itemId, 1).getItem().getTranslationMessage()));
             UUID townId = recordInTown(liveStore.getExternalData().getWorld(), at, playerUuid, itemId);
             CuriosityEvents.post(CuriosityEvents.CRITTER_CAUGHT, townId, playerUuid, Map.of("itemId", itemId, "critter", roleId));
         });

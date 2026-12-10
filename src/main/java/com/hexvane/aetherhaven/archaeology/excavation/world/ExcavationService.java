@@ -245,6 +245,52 @@ public final class ExcavationService {
         return true;
     }
 
+    /** The find a practice pit shows when it is uncovered. It is never given. */
+    static final String PRACTICE_FIND = "Deco_Pot_Clay_Broken";
+
+    /**
+     * A member used a practice mound: a pit like any other opens round it, but nothing is rolled, the town keeps no
+     * record and the relic promise does not move. The mound stays if there is no room, so it can be moved.
+     */
+    public static boolean stakePractice(
+        @Nonnull World world, @Nonnull Ref<EntityStore> playerRef, @Nonnull TownRecord town, int x, int y, int z
+    ) {
+        Store<EntityStore> store = playerRef.getStore();
+        PlayerRef identity = store.getComponent(playerRef, PlayerRef.getComponentType());
+        if (identity == null) {
+            return false;
+        }
+        PitSiteStore pits = store(world);
+        if (pits == null) {
+            tell(identity, Message.translation(LANG + "stake.broken"), NotificationStyle.Warning);
+            return false;
+        }
+        Random random = ThreadLocalRandom.current();
+        PitLayout layout = findLayout(world, town, x, y - 1, z, DigSpotService.PRACTICE_MOUND_BLOCK, random);
+        if (layout == null) {
+            tell(identity, Message.translation(LANG + "practice.noRoom"), NotificationStyle.Warning);
+            return false;
+        }
+        Board board = BoardGenerator.generate(random.nextLong(), BoardGenerator.Size.forFind(false, "Common"));
+        PitWorld pw = new HytalePitWorld(world);
+        PitSite site = new PitSite(town.getTownId(), identity.getUuid(), layout, nowMinute(store), board,
+            PitLifecycle.capture(pw, layout, DigSpotService.PRACTICE_MOUND_BLOCK));
+        site.setFind(PRACTICE_FIND, 1, "practice", "Common", false, 0);
+        site.markPractice();
+        try {
+            pits.add(site);
+        } catch (IOException e) {
+            LOGGER.atSevere().withCause(e).log("Archaeology: could not save a practice pit; nothing was dug");
+            tell(identity, Message.translation(LANG + "stake.broken"), NotificationStyle.Warning);
+            return false;
+        }
+        PitLifecycle.apply(pw, site, ExcavationIds::key);
+        tell(identity, Message.translation(LANG + "practice.staked"), NotificationStyle.Success);
+        UiSoundEffects.play2d(playerRef, store, ExcavationIds.SOUND_TROWEL, SoundCategory.SFX, 1f, 0.9f);
+        ExcavationHud.show(playerRef, site, Message.translation(LANG + "strip.start"));
+        return true;
+    }
+
     // ------------------------------------------------------------------ working the pit
 
     /** A player used a block of a pit with whatever is in their hand. */
@@ -298,15 +344,7 @@ public final class ExcavationService {
             return;
         }
         if (board.tired()) {
-            int lost = board.pryLoose();
-            if (!save(pits, identity)) {
-                return;
-            }
-            PitLifecycle.apply(pw, site, ExcavationIds::key);
-            Message line = Message.translation(LANG + "pry.done").param("lost", Integer.toString(lost));
-            tell(identity, line, NotificationStyle.Default);
-            UiSoundEffects.play2d(playerRef, store, ExcavationIds.SOUND_FIND_FREE, SoundCategory.SFX, 1f, 1f);
-            ExcavationHud.show(playerRef, site, line);
+            crumble(world, playerRef, player, identity, tm, town, pits, site);
             return;
         }
         Tool tool = held;
@@ -329,6 +367,11 @@ public final class ExcavationService {
             float pitch = tool == Tool.ROD ? 1.3f - 0.1f * Math.min(3, stroke.reading()) : 1f;
             String sound = tool == Tool.ROD ? ExcavationIds.SOUND_ROD : (tool == Tool.BRUSH ? ExcavationIds.SOUND_BRUSH : ExcavationIds.SOUND_TROWEL);
             UiSoundEffects.play2d(playerRef, store, sound, SoundCategory.SFX, 1f, pitch);
+        }
+        if (stroke.changed() && board.tired()) {
+            // That was the last of the Patience and the find is still in the ground: it crumbles now.
+            crumble(world, playerRef, player, identity, tm, town, pits, site);
+            return;
         }
         if (stroke.outcome() == Board.Outcome.UNCOVERED) {
             UiSoundEffects.play2dUi(playerRef, store, AetherhavenConstants.EVENT_TITLE_SHORT_SUCCESS_SOUND_ID);
@@ -364,6 +407,18 @@ public final class ExcavationService {
         Store<EntityStore> store = playerRef.getStore();
         UUID uuid = identity.getUuid();
         int condition = site.board().condition();
+        if (site.practice()) {
+            site.markLifted();
+            PitLifecycle.apply(new HytalePitWorld(world), site, ExcavationIds::key);
+            save(pits, identity);
+            Message line = Message.translation(LANG + "practice.done")
+                .param("grade", Message.translation(LANG + "grade." + Condition.grade(condition).id()))
+                .param("condition", Integer.toString(condition));
+            tell(identity, line, NotificationStyle.Success);
+            UiSoundEffects.play2d(playerRef, store, ExcavationIds.SOUND_FIND_FREE, SoundCategory.SFX, 1f, 1f);
+            ExcavationHud.finish(playerRef, line);
+            return;
+        }
         if (itemId == null || !DigSpotService.itemExists(itemId)) {
             site.markLifted();
             save(pits, identity);
@@ -415,6 +470,51 @@ public final class ExcavationService {
         UiSoundEffects.play2d(playerRef, store, ExcavationIds.SOUND_FIND_FREE, SoundCategory.SFX, 1f, 1f);
         UiSoundEffects.play2dUi(playerRef, store, AetherhavenConstants.EVENT_TITLE_SHORT_SUCCESS_SOUND_ID);
         // The dig is finished; the open pit waits out its day as the player left it, then fills in (minute pass).
+        ExcavationHud.finish(playerRef, line);
+    }
+
+    /**
+     * Out of Patience with the find still in the ground: it crumbles. The player gets a handful of earth or stone from
+     * the failed-dig list instead, and a relic that was promised stays promised. A practice pit gives nothing.
+     */
+    private static void crumble(
+        @Nonnull World world, @Nonnull Ref<EntityStore> playerRef, @Nonnull Player player, @Nonnull PlayerRef identity,
+        @Nonnull TownManager tm, @Nonnull TownRecord town, @Nonnull PitSiteStore pits, @Nonnull PitSite site
+    ) {
+        Store<EntityStore> store = playerRef.getStore();
+        UUID uuid = identity.getUuid();
+        site.markLifted();
+        PitLifecycle.apply(new HytalePitWorld(world), site, ExcavationIds::key);
+        Message line;
+        ArchaeologyLootPolicy.Drop rubble = site.practice() ? null : ArchaeologyLootPolicy.rollFailed(
+            ArchaeologyCatalog.get().failedDig(), ThreadLocalRandom.current(), DigSpotService::itemExists);
+        try {
+            if (rubble != null) {
+                ItemStack stack = new ItemStack(rubble.itemId(), rubble.count());
+                ItemStackTransaction tx = player.giveItem(stack, playerRef, store);
+                ItemStack rest = tx.getRemainder();
+                int notAdded = ItemStack.isEmpty(rest) ? (tx.succeeded() ? 0 : rubble.count()) : Math.min(rubble.count(), rest.getQuantity());
+                if (notAdded > 0) {
+                    pits.hold(new PitSiteStore.HeldFind(uuid, rubble.itemId(), notAdded, -1));
+                }
+            }
+            pits.save();
+        } catch (IOException e) {
+            LOGGER.atWarning().withCause(e).log("Archaeology: could not save a failed pit");
+        }
+        if (site.practice()) {
+            line = Message.translation(LANG + "practice.failed");
+        } else {
+            town.getArchaeology().loseFind(uuid, site.findRelic(), site.pityBefore());
+            tm.updateTown(town);
+            line = rubble == null
+                ? Message.translation(LANG + "fail.nothing")
+                : Message.translation(LANG + "fail.done")
+                    .param("count", Integer.toString(rubble.count()))
+                    .param("item", UiMaterialLabels.itemNameMessage(rubble.itemId()));
+        }
+        tell(identity, line, NotificationStyle.Warning);
+        UiSoundEffects.play2d(playerRef, store, ExcavationIds.SOUND_SCRATCH, SoundCategory.SFX, 1f, 0.8f);
         ExcavationHud.finish(playerRef, line);
     }
 
@@ -483,7 +583,7 @@ public final class ExcavationService {
         UUID owner = site.owner();
         String itemId = site.findItemId();
         site.markLifted();
-        if (town != null && owner != null && itemId != null) {
+        if (town != null && owner != null && itemId != null && !site.practice()) {
             ArchaeologyLootPolicy.Drop drop = new ArchaeologyLootPolicy.Drop(
                 itemId, site.findCount(), site.findTier(), site.findRarity(), site.findRelic());
             town.getArchaeology().returnFind(owner, new TownArchaeology.ReturnedFind(drop, site.board().condition()));

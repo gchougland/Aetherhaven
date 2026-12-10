@@ -1,0 +1,8 @@
+{
+  "Type": "SingleTrack",
+  "Track": "Music/zUnused/Crackerjackers.ogg",
+  "LoopCount": 0,
+  "FadeInDuration": 0.3,
+  "FadeOutDuration": 2.0,
+  "AudioCategory": "AudioCat_Music"
+}

@@ -43,15 +43,15 @@ HABITAT_TAGS = {"brook", "river", "jungle", "tidepool", "reef", "jelly", "deep",
                 "rockery", "frost", "tub", "lawn", "oak"}
 MODES = {"swim", "walk", "leash"}
 TEMPLATES = {"Template_Aetherhaven_Museum_Swim": "Swim", "Template_Aetherhaven_Museum_Habitat": "Habitat",
-             "Template_Aetherhaven_Museum_Leashed": "Leashed", "Template_Aetherhaven_Museum_Caged": "Caged"}
+             "Template_Aetherhaven_Museum_Habitat_Fly": "Habitat", "Template_Aetherhaven_Museum_Leashed": "Leashed", "Template_Aetherhaven_Museum_Caged": "Caged"}
 SPINE_ROOMS = {"rotunda", "hall", "end"}
 WHEN_KINDS = {"museumFraction", "wingFraction", "wingComplete", "setComplete", "mountComplete", "habitatCount",
-              "allOf"}
+              "allOf", "bossDefeated"}
 OFF_PALETTE = re.compile(r"(Aqua|Shale|Cyan|Teal|Turquoise)", re.IGNORECASE)
 # Blocks that do not fill their cell: in the outer shell the void shows round them.
 THIN = re.compile(r"(_Beam$|_Bars|_Chains|Lantern|Candle|Fence|_Glass|_Pane|_Half$|_Stairs$|Door|Plant_|Deco_)")
 ROOM_ALONG, ROOM_DEEP, ROOM_TALL = 13, 15, 8
-ROOM_EXHIBITS, ROOM_CREATURES = 40, 8
+ROOM_EXHIBITS, ROOM_CREATURES = 40, 12
 
 # The core fixture kinds (contract 4.3): kind -> (block, cells [r,u,f], show, seats, extra state blocks).
 # Read again from the core's Fixtures/*.json when --core has them.
@@ -653,9 +653,14 @@ def check_pack(pack_path, core_path=None, prefix=None, self_mode=False, overlays
         word = TEMPLATES[reference]
         if not re.fullmatch(r"[A-Z][A-Za-z0-9]*_Museum_%s_[A-Za-z0-9_]+" % word, name):
             report.error(rel, "role %s should be named <Pack>_Museum_%s_<Model>" % (name, word))
-        changed = set((data.get("Modify") or {}).keys()) - {"Appearance", "NameTranslationKey"}
+        allowed = {"Appearance", "NameTranslationKey"}
+        if reference in {"Template_Aetherhaven_Museum_Leashed", "Template_Aetherhaven_Museum_Habitat_Fly"}:
+            allowed.update({"WanderRadius", "ReturnRange"})
+        if reference == "Template_Aetherhaven_Museum_Habitat_Fly":
+            allowed.update({"MinHeightOverGround", "MaxHeightOverGround"})
+        changed = set((data.get("Modify") or {}).keys()) - allowed
         if changed:
-            report.error(rel, "changes %s; a museum creature may change only Appearance and its name" % ", ".join(sorted(changed)))
+            report.error(rel, "unsupported museum creature overrides: %s" % ", ".join(sorted(changed)))
         if not (data.get("Modify") or {}).get("Appearance"):
             report.error(rel, "has no Appearance")
         key = (((data.get("Parameters") or {}).get("NameTranslationKey")) or {}).get("Value")
@@ -1020,6 +1025,10 @@ def check_set_piece(rel, data, room_ids, room_prefabs, wings, report, prefixed, 
             stages = len(list(value.values())[0])
         else:
             report.error(rel, "set piece %s: habitatCount names one habitat id and its counts" % sid)
+    elif condition == "bossDefeated":
+        if not isinstance(value, str) or not value.strip():
+            report.error(rel, "set piece %s: bossDefeated names a boss's memory id, e.g. Goblin_Gobliterator" % sid)
+        stages = 1
     else:
         stages = 1
     blocks, writes = data.get("blocks"), data.get("writes")

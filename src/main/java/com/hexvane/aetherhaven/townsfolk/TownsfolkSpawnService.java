@@ -209,7 +209,14 @@ public final class TownsfolkSpawnService {
             );
             return Optional.empty();
         }
-        Model spawnModel = NpcModelSpawnUtil.buildScaledModel(character.getModelAssetId(), character.getModelScale());
+        Model spawnModel = null;
+        for (var citizen : town.getTouristRecords()) {
+            if (characterId.equals(citizen.getCharacterId()) && citizen.getSettlementAppearance() != null) {
+                spawnModel = citizen.getSettlementAppearance().restore();
+                break;
+            }
+        }
+        if (spawnModel == null) spawnModel = NpcModelSpawnUtil.buildScaledModel(character.getModelAssetId(), character.getModelScale());
         if (spawnModel == null) {
             LOGGER.atWarning().log("Unknown townsfolk model asset %s for character %s", character.getModelAssetId(), characterId);
             return Optional.empty();

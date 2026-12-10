@@ -3,7 +3,7 @@ package com.hexvane.aetherhaven.bridge;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/** One look of bridge, read from {@code Server/Aetherhaven/Bridges/<id>.json}. Each block id is also the item charged. */
+/** One look of bridge, read from {@code Server/Aetherhaven/Bridges/<id>.json}. The bridge costs any wood or any stone, see {@link #resourceTypeId()}. */
 public final class BridgeStyle {
     @Nullable
     private String id;
@@ -16,6 +16,9 @@ public final class BridgeStyle {
     private String railBlockId;
     @Nullable
     private String postBlockId;
+    /** What the bridge's sign asks for: {@code Wood_All} (any wood) or {@code Rock} (any stone). */
+    @Nullable
+    private String resourceTypeId;
 
     public BridgeStyle() {}
 
@@ -70,6 +73,15 @@ public final class BridgeStyle {
     @Nonnull
     public String postBlockId() {
         return postBlockId == null ? "" : postBlockId;
+    }
+
+    /** Any wood or any stone, as base buildings ask; read from the deck block when the style does not say. */
+    @Nonnull
+    public String resourceTypeId() {
+        if (resourceTypeId != null && !resourceTypeId.isBlank()) {
+            return resourceTypeId;
+        }
+        return deckBlockId().startsWith("Rock_") ? BridgeCost.ANY_STONE : BridgeCost.ANY_WOOD;
     }
 
     @Nonnull

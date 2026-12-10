@@ -7,7 +7,8 @@ aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.c_leaderboard=Look a
 aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.c_about=How does the climb work?
 aetherhaven.dialogue.festival_tree_climb_attendant.main_hub.c_goodbye=Goodbye
 
-aetherhaven.dialogue.festival_tree_climb_attendant.about.body=Joining costs ten gold coins. When everyone who wants to climb has joined, start the race. You move to a start spot and the timer begins. Stand on the pink crystal at the very top to finish. Climbs of thirteen seconds or faster earn the most summer festival tickets. Slower than seventeen seconds earns none. Leave before the race starts and you get your gold back. Only one race runs at a time.
+aetherhaven.dialogue.festival_tree_climb_attendant.about.body=Joining costs ten gold coins. When everyone who wants to climb has joined, start the race. You move to a start spot and the timer begins. Stand on the pink crystal at the very top to finish.
+aetherhaven.dialogue.festival_tree_climb_attendant.about.body.page2=Climbs of thirteen seconds or faster earn the most summer festival tickets. Slower than seventeen seconds earns none. Leave before the race starts and you get your gold back. Only one race runs at a time.
 aetherhaven.dialogue.festival_tree_climb_attendant.about.c_back=Back
 
 aetherhaven.dialogue.festival_tree_climb_attendant.joined.body=You are in! Tell me when you want to start, or wait for friends to join. Leave before we start and I will give your gold back.

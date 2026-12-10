@@ -133,24 +133,7 @@ public final class ShopSpotPlotRelocation {
     /** Everything a stall holds, for the time between a building being cleared and pasted again. */
     @Nonnull
     static ShopSpotRecord copyForRelocation(@Nonnull ShopSpotRecord src) {
-        ShopSpotRecord copy = new ShopSpotRecord();
-        copy.setSpotId(src.getSpotId());
-        copy.setWorldName(src.getWorldName());
-        copy.setBlockPosition(src.getBlockPosition());
-        copy.setTownId(src.getTownId());
-        copy.setPlotId(src.getPlotId());
-        copy.setDisplayYawRadians(src.getDisplayYawRadians());
-        copy.setPlayerControlled(src.isPlayerControlled());
-        copy.setLootTableId(src.getLootTableId());
-        copy.setItemId(src.getItemId());
-        copy.setStock(src.getStock());
-        copy.setStockEpochDay(src.getStockEpochDay());
-        copy.setJewelryMetaJson(src.getJewelryMetaJson());
-        copy.setStackData(src.getStackData());
-        copy.setQuote(src.getQuote());
-        copy.setSellerUuid(src.getSellerUuid());
-        copy.setSellerName(src.getSellerName());
-        return copy;
+        return ShopSpotWorldFile.rowToRecord(ShopSpotWorldFile.row(src));
     }
 
     private static long localKey(int x, int y, int z) {

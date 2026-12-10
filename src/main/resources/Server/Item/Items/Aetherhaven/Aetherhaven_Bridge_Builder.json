@@ -92,12 +92,13 @@
   },
   "InteractionConfig": {
     "UseDistance": {
-      "Adventure": 56,
-      "Creative": 64
+      "Adventure": 100,
+      "Creative": 110
     },
     "AllEntities": false
   },
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Family": [
       "Aetherhaven"
     ],

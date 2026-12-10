@@ -233,6 +233,28 @@
       "mount": "lapidary",
       "seat": 6,
       "itemId": "Rock_Gem_Zephyr"
+    },
+    {
+      "mount": "geode",
+      "itemId": "Aetherhaven_Geode",
+      "cell": [
+        12,
+        1,
+        11
+      ],
+      "kind": "bell_jar",
+      "facing": "north"
+    },
+    {
+      "mount": "gaia_shard",
+      "itemId": "Aetherhaven_Shard_Of_Gaia",
+      "cell": [
+        13,
+        1,
+        10
+      ],
+      "kind": "bell_jar",
+      "facing": "west"
     }
   ],
   "habitats": [],

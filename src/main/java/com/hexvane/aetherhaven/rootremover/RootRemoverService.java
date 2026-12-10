@@ -143,7 +143,7 @@ public final class RootRemoverService {
     /**
      * Log-like tree blocks used for connectivity and replacement: trunk, trunk full, branches, roots. Excludes leaves.
      */
-    static boolean isTreeWoodStructure(@Nullable BlockType blockType) {
+    public static boolean isTreeWoodStructure(@Nullable BlockType blockType) {
         if (blockType == null || blockType == BlockType.EMPTY || isLeafBlock(blockType)) {
             return false;
         }

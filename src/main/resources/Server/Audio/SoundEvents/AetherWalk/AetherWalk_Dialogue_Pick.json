@@ -1,0 +1,9 @@
+{
+  "Layers": [
+    {
+      "Files": ["Sounds/AetherWalk/Dialogue_Pick.ogg"]
+    }
+  ],
+  "Volume": 0,
+  "MaxInstance": 4
+}

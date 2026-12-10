@@ -65,7 +65,8 @@
           }
         ]
       }
-    }
+    },
+    "InteractionHint": "aetherwalk_shop.shopSpot.hint"
   },
   "Tags": {
     "Type": [

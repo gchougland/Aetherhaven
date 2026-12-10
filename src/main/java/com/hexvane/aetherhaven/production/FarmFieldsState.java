@@ -290,6 +290,8 @@ public final class FarmFieldsState {
     }
 
     public int compost() { return Math.max(0, compost); }
+    /** For test commands: fills the compost heap to the amount the farm keeps. */
+    public void fillCompost(int keep) { compost = Math.max(compost, keep); }
     /** Spare crops already set aside toward the next compost. */
     public int compostProgress() { return Math.max(0, compostProgress); }
     /** True when compost may go on soil of this richness: always on Worn soil, and on Good soil once compost enriches. */

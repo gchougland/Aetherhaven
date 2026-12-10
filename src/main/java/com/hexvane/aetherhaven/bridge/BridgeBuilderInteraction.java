@@ -33,7 +33,7 @@ import org.joml.Vector3i;
 public final class BridgeBuilderInteraction extends SimpleInstantInteraction {
     public static final String ITEM_ID = "Aetherhaven_Bridge_Builder";
     /** Matches the item's use distance: the far bank has to be within reach of a press. */
-    private static final double REACH = 56.0;
+    private static final double REACH = 110.0;
 
     @Nonnull
     public static final BuilderCodec<BridgeBuilderInteraction> CODEC = BuilderCodec

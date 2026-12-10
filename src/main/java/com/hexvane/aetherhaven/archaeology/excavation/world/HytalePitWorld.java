@@ -34,6 +34,11 @@ public final class HytalePitWorld implements PitWorld {
         return ChunkSectionBlockUtil.isChunkInMemory(world, x, z);
     }
 
+    @Override
+    public boolean loaded(int x, int y, int z) {
+        return ChunkSectionBlockUtil.isSectionInMemory(world, x, y, z);
+    }
+
     @Nonnull
     @Override
     public String blockKey(int x, int y, int z) {

@@ -1079,7 +1079,7 @@
     {"x":-1,"y":1,"z":-2,"name":"Wood_Sticks","support":15},
     {"x":0,"y":1,"z":-2,"name":"Empty"},
     {"x":1,"y":1,"z":-2,"name":"Empty"},
-    {"x":2,"y":1,"z":-2,"name":"Empty"},
+    {"x":2,"y":1,"z":-2,"name":"Aetherhaven_Management_Block","components":{"Components":{"AetherhavenManagementBlock":{"PlotId":"","TownId":""}}},"rotation":2},
     {"x":3,"y":1,"z":-2,"name":"Furniture_Village_Statue","rotation":2,"support":15},
     {"x":4,"y":1,"z":-2,"name":"Rubble_Stone_Mossy","support":15},
     {"x":5,"y":1,"z":-2,"name":"Empty"},

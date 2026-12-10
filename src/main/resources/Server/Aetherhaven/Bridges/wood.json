@@ -4,5 +4,6 @@
   "nameLangKey": "aetherhaven_bridge.style.wood",
   "deckBlockId": "Wood_Softwood_Planks",
   "railBlockId": "Wood_Softwood_Fence",
-  "postBlockId": "Wood_Oak_Trunk"
+  "postBlockId": "Wood_Oak_Trunk",
+  "resourceTypeId": "Wood_All"
 }

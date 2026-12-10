@@ -180,7 +180,7 @@ public final class FoundStrongboxRules {
 
     /**
      * The box's lock as it stands: cut from its seed with its capacity, then every recorded press played again.
-     * {@link LockPuzzle} is seeded, so the same presses give the same pins, the same broken picks and the same slips.
+     * {@link LockPuzzle} is seeded, so the same presses give the same pins and the same broken picks.
      */
     @Nonnull
     public static LockPuzzle replay(@Nonnull StrongboxTier tier, @Nonnull FoundStrongbox box) {

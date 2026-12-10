@@ -410,7 +410,7 @@ public final class AetherhavenPriceCommand extends AbstractCommandCollection {
         if (item == null || item.getTranslationKey() == null || item.getTranslationKey().isBlank()) {
             return Message.raw(itemId);
         }
-        return Message.translation(LANG + "item").param("name", Message.translation(item.getTranslationKey())).param("id", itemId);
+        return Message.translation(LANG + "item").param("name", item.getTranslationMessage()).param("id", itemId);
     }
 
     @Nonnull

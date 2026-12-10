@@ -178,10 +178,58 @@ class ShopSpotRebuildTest {
         }
     }
 
+    @Test void allShelfListingsTravelWithOneFixtureAndRefundOncePerSeller() {
+        var root = listing(2, SELLER, "Ore_Iron", 2);
+        root.ensureSlots(4);
+        for (int i = 1; i < 4; i++) {
+            var slot = root.slots().get(i);
+            slot.setItemId("Item_" + i);
+            slot.setStackData("metadata-" + i);
+            slot.setStock(4 + i);
+            slot.setSellerUuid(OTHER_SELLER);
+            slot.setQuote(new ShopPriceEntry(10 + i, 1));
+        }
+        var moved = ShopSpotPlotRelocation.copyForRelocation(root);
+        var destination = new Vector3i(13, 54, -18);
+        moved.setBlockPosition(destination);
+        var registry = registry(moved);
+        assertEquals(1, registry.listForPlot(PLOT).size());
+        assertEquals(4, registry.listPlayerListingsOnPlot(PLOT).size());
+        var file = GSON.fromJson(GSON.toJson(ShopSpotWorldFile.fromRegistry(registry)), ShopSpotWorldFile.class);
+        var loaded = ShopSpotWorldFile.toRecords(file).getFirst();
+        var restored = registry(loaded);
+        for (int i = 0; i < 4; i++) {
+            var slot = restored.get(root.slots().get(i).getSpotId());
+            assertSame(loaded, slot.fixtureOwner());
+            assertEquals(destination, slot.getBlockPosition());
+            assertEquals(root.slots().get(i).getStackData(), slot.getStackData());
+            if (i > 0) assertEquals(10 + i, slot.getQuote().getGoldPerBatch());
+        }
+        assertTrue(restored.removeKeepingListing(loaded));
+        assertFalse(restored.removeKeepingListing(loaded));
+        assertEquals(3, restored.heldReturnsFor(OTHER_SELLER).size());
+        assertEquals(1, restored.heldReturnsFor(SELLER).size());
+        assertTrue(restored.listPlayerListingsOnPlot(PLOT).isEmpty());
+        var held = ShopSpotWorldFile.toHeldReturns(ShopSpotWorldFile.fromRegistry(restored));
+        assertEquals(4, held.size());
+        assertTrue(held.stream().allMatch(r -> r.slots().size() == 1));
+    }
+
     @Test void olderSaveFilesWithoutHeldReturnsStillLoad() {
         var file = GSON.fromJson("{\"spots\":[{\"spotId\":\"" + UUID.randomUUID() + "\",\"worldName\":\"default\"}]}",
             ShopSpotWorldFile.class);
         assertEquals(1, ShopSpotWorldFile.toRecords(file).size());
         assertTrue(ShopSpotWorldFile.toHeldReturns(file).isEmpty());
+    }
+
+    @Test void reconstructReusesOnlyTheMatchingPrefabFixtureAndReturnsPlayerPlacedDisplays() {
+        var row = listing(1, SELLER, "Food_Bread", 3);
+        var pos = row.getBlockPosition();
+        var shelf = PlayerShopLayout.Fixture.capture("Aetherhaven_Display_Shelf", pos, 0, pos, Rotation.None, row);
+        assertTrue(PlayerShopLayout.isRebuiltStarter(shelf, row, java.util.Map.of(pos, shelf.block())));
+        assertFalse(PlayerShopLayout.isRebuiltStarter(shelf, row, java.util.Map.of(pos, "Aetherhaven_Market_Table")));
+        assertFalse(PlayerShopLayout.isRebuiltStarter(shelf, row, java.util.Map.of()));
+        row.setPlacedBy(OTHER_SELLER);
+        assertFalse(PlayerShopLayout.isRebuiltStarter(shelf, row, java.util.Map.of(pos, shelf.block())));
     }
 }

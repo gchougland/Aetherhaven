@@ -145,6 +145,7 @@ public final class PostingReconciler {
         @Nonnull PostingDuty duty
     ) {
         String kind = Postings.kindOf(npcKey);
+        if (duty == PostingDuty.REPAIR_CREW && com.hexvane.aetherhaven.townsfolk.data.SettlementResidentIdentity.isKweebec(Postings.idOf(npcKey))) return AssignResult.UNSUPPORTED;
         if (kind == null || Postings.idOf(npcKey).isEmpty() || Postings.KIND_VILLAGER.equals(kind)) {
             return AssignResult.UNSUPPORTED;
         }
@@ -216,6 +217,47 @@ public final class PostingReconciler {
         p.setPlace(PostingPlace.TOWN);
         p.setUntil(null);
         p.setTransit(null);
+        p.setUnseenSinceMs(0L);
+        p.setRetryAtMs(0L);
+        p.setAwaitingSaveSeq(env.saveSeq(town));
+        env.changed(town);
+        env.requestImmediateSave(town);
+        return true;
+    }
+
+    /**
+     * Makes a posted NPC again at its own place, for an admin reset. Every copy of it now loaded, and its canonical
+     * entity, becomes a tombstone; once that is saved, {@link #tick} removes them and makes a fresh one at the place,
+     * exactly as it does for a canonical entity that was out of sight too long. Touches no entity itself.
+     *
+     * <p>The entity the town's records name stays the newest tombstone, so the new copy takes over its records.
+     *
+     * @return true when the NPC is posted to a place away from town where it has an entity
+     */
+    public static boolean remakeAtPlace(@Nonnull Env env, @Nonnull TownRecord town, @Nonnull String npcKey) {
+        NpcPosting p = town.findPosting(npcKey);
+        if (p == null) {
+            return false;
+        }
+        PostingPlace place = p.getPlace();
+        if (place == null || place.isTown() || place.hasNoEntity()) {
+            return false;
+        }
+        if (p.getEntityUuid() != null && env.isConfirmedDead(town, p.getEntityUuid())) {
+            // A dead NPC is revived, never quietly remade.
+            return false;
+        }
+        UUID records = p.getEntityUuid() != null ? p.getEntityUuid() : p.lastTombstone();
+        for (LiveCopy copy : env.liveCopies(town, p.getNpcKey())) {
+            if (!copy.uuid().equals(records)) {
+                p.addTombstone(copy.uuid());
+            }
+        }
+        if (records != null) {
+            p.addTombstone(records);
+        }
+        p.setEntityUuid(null);
+        p.setTransit(new NpcPosting.Transit(place.encode(), place.encode(), NpcPosting.STEP_ARRIVING));
         p.setUnseenSinceMs(0L);
         p.setRetryAtMs(0L);
         p.setAwaitingSaveSeq(env.saveSeq(town));

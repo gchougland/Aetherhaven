@@ -104,12 +104,26 @@ public record MuseumHabitat(
         return false;
     }
 
-    /** Whether a Use on this cell means this habitat: its hatch or gate, or its board (two cells high each). */
+    /** Whether this cell belongs to the habitat's registered fixture or its two-cell resident board. */
     public boolean usedAt(int cellX, int cellY, int cellZ) {
-        if (use != null && cellX == use.x() && cellZ == use.z() && (cellY == use.y() || cellY == use.y() + 1)) {
+        if (board != null && cellX == board.x() && cellZ == board.z() && (cellY == board.y() || cellY == board.y() + 1)) {
             return true;
         }
-        return board != null && cellX == board.x() && cellZ == board.z() && (cellY == board.y() || cellY == board.y() + 1);
+        if (use == null) return false;
+        int dx = cellX - use.x(), dy = cellY - use.y(), dz = cellZ - use.z();
+        if (dx == 0 && dy == 0 && dz == 0) return true;
+        var kind = MuseumFixtureKinds.of(use.kind());
+        // The core hatch has always been usable above its anchor despite occupying one physical cell.
+        if ("keepers_hatch".equals(use.kind()) && dx == 0 && dz == 0 && dy == 1) return true;
+        // Retain the original hit area for plans whose content pack is unavailable.
+        if (kind == null) return dx == 0 && dz == 0 && dy == 1;
+        int[] right = MuseumPlanGenerator.rightOf(use.facing());
+        int[] front = MuseumPlanGenerator.frontOf(use.facing());
+        int localX = dx * right[0] + dz * right[1], localZ = dx * front[0] + dz * front[1];
+        for (int[] cell : kind.cells()) {
+            if (cell[0] == localX && cell[1] == dy && cell[2] == localZ) return true;
+        }
+        return false;
     }
 
     /** The resident seat a held item fills, or null. */

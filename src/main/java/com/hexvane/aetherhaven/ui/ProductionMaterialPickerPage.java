@@ -163,7 +163,7 @@ public final class ProductionMaterialPickerPage extends AetherhavenInteractiveCu
                 commandBuilder.set(cell + " #UnlockHit.TextTooltipStyle", DEFAULT_TEXT_TOOLTIP_STYLE);
                 Message nameMsg =
                     assetItem != null && assetItem.getTranslationKey() != null && !assetItem.getTranslationKey().isBlank()
-                        ? Message.translation(assetItem.getTranslationKey())
+                        ? assetItem.getTranslationMessage()
                         : Message.raw(itemId);
                 commandBuilder.set(cell + " #UnlockHit.TooltipTextSpans", issue == null ? nameMsg : Message.join(nameMsg, Message.raw("\n" + issue)));
                 commandBuilder.set(cell + " #UnlockHit.Disabled", issue != null);

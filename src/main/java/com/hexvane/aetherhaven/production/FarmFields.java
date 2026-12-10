@@ -50,6 +50,29 @@ public final class FarmFields {
         return production;
     }
 
+    /**
+     * A newly built farm comes with crops already growing in its beds. Without a plan the Farmer leaves them alone
+     * and the farm only produces by itself, so a new farm's own field is planned from the crops standing in it: each
+     * bed keeps the crop it has, as long as this Farmer may grow it. A farm that already has a plan, or is carrying a
+     * harvest, is never touched, and neither is an older farm that has not been rebuilt.
+     *
+     * @return how many cells were planned
+     */
+    public static int planStandingCrops(com.hypixel.hytale.server.core.universe.world.World world, TownRecord town,
+            PlotInstance plot, PlotProductionState production, ProductionCatalog.Entry entry) {
+        var farm = production.farm();
+        if (farm.adopted() || entry == null) return 0;
+        farm.home();
+        var bounds = homeBounds(plot);
+        int planned = 0;
+        for (int x = bounds.minX(); x <= bounds.maxX(); x++) for (int z = bounds.minZ(); z <= bounds.maxZ(); z++) {
+            var spot = FarmFieldWorld.inspect(world, town, plot, true, null, bounds, x, z);
+            if (!spot.ok() || spot.crop() == null || farm.owner(x, z) >= 0 || cropIssue(town, entry, spot.crop().output()) != null) continue;
+            if (farm.paint(FarmFieldsState.HOME, x, spot.y(), z, spot.crop().output())) planned++;
+        }
+        return planned;
+    }
+
     /** The ground of the farm building's own field: its plot, or the middle of a very large one. */
     public static Bounds homeBounds(PlotInstance plot) {
         var f = plot.toFootprint();

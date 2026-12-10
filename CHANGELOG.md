@@ -4,8 +4,8 @@
 
 ### Added
 
-- **Museum** Recruit Professor Hobart Quillfeather and walk your town's own museum, where armor stands on figures, fish swim in tanks and every find has a place made for it. Visitors leave gold coins in its Patrons' Box each day, more as the collection grows.
-- **Dig spots and relics** A dirt mound appears near your town each morning and opens into a pit you dig layer by layer with a brush, trowel and sounding rod. Careful digging brings out clay, gems, strongboxes and twelve relics in better condition, which sell for more.
+- **Museum** Recruit Professor Hobart Quillfeather and walk your town's own museum, where armor stands on figures, fish swim in tanks and every find has a place made for it. Visitors leave gold coins in its Patrons' Box each day, more as the collection grows. Its Breach Hall gathers the goblin gadgets and spoils of Chapter I, and raises a statue of the Gobliterator once someone from your town has defeated it.
+- **Dig spots and relics** A dirt mound appears near your town each morning and opens into a pit you dig layer by layer with a brush, trowel and sounding rod. Finds range from old pottery to gems, strongboxes, the arms and armor of the Trork, Kweebec and other peoples, and twelve relics. Careful digging keeps them in better condition, but run out of Patience and the find crumbles. The Curator hands out practice mounds for learning the dig.
 - **Critter catching** Craft a Critter Net to catch frogs, birds, crabs and other small creatures, then set them free in your garden or show them in the Museum.
 - **Festival trophies** Be in your town during a festival to take home its keepsake, eight in all.
 - **Mail** Craft a mailbox to receive letters and small gifts from your villagers, with birthday reminders and seasonal greetings. Write to other players and send them items and gold, even while they are away; your mailbox shows when post has arrived.
@@ -13,12 +13,14 @@
 - **Town Notice Board** See the day, festivals, birthdays and town news at a glance.
 - **Community Center** Raise an old public hall with Elder Lyren and restore it room by room. Each room's bundles take large amounts of materials or gold from the whole town, and a finished room is rebuilt before your eyes and gives a lasting perk such as more food, a bigger morning tithe, or choosing your geode finds.
 - **Building rentals** Craft a Rent Sign to let any completed building to another player, who can use its doors and workstations while your town keeps its storage private. The indoor Player Shop starts with seven displays that its Stock Chest can fill.
-- **Landmarks and outposts** Old outpost ruins in the wild show on your map as you find them, and Kael the monster hunter may send you to one. Clear out the guardians and raise a Town Standard to claim the ruin as an outpost, then have a crew rebuild it as a fort, later a Hold and a Stronghold, where townsfolk live and gather ore, logs or crops for your town. Each staffed farming outpost adds 20 town food points.
+- **Landmarks and outposts** Discover ruins with Kael, raise a Town Standard and rebuild them into strongholds where townsfolk gather ore, logs or crops. Each staffed farming outpost adds 20 town food points. Buy a Feran or Kweebec village from 1,000 gold with one resident per bed, or restore a Forgotten Temple to revive fallen townsfolk at its Gaia statue.
+- **Mage Towers** Defeat the tower's defenders, fund its restoration with gold and building supplies, and house townsfolk there to distill six kinds of essence.
 - **Found houses** Lone cottages now stand in the forests and plains, each home to a townsfolk who will move to your town once you do them a small favour.
-- **Stables** Recruit Wren Hartwell the Stablemaster, build her Stables and buy a horse that only you can ride. Call it anywhere with the Horse Whistle, and pay Wren to train its speed, jumping and stamina on her riding courses.
+- **Stables** Recruit Wren Hartwell the Stablemaster, build her Stables and design horses that only you can ride, choosing coat, mane and saddle in a 3D preview, including looks other mods add. Keep up to six, pick which one the Horse Whistle calls, sell them back to Wren, and pay her to train their speed, jumping and stamina on her riding courses, with music to ride to.
 - **Charter Ring** Craft a ring that carries you home to your town charter.
 - **Sapling Shears** Snip leaves with these shears to collect saplings of any tree.
-- **Bridge Builder** Mark a block on each bank and raise a bridge between them, in three styles.
+- **Tool Bag** Craft a bag from linen scraps at the Town Planning Desk that carries all your Aetherhaven tools in one slot. Tools in it still count when digging or picking a lock.
+- **Bridge Builder** Mark each bank and preview the bridge in place as you choose its style and width. Confirming puts up a sign where anyone can bring its wood or stone and raise it with the Building Staff, no town needed.
 - **Garden plots** Build a Rose Garden, a Koi Pond or an Orchard Corner as new looks for your town park.
 - **Wall styles** The Wall Wand can now build a Timber Palisade or a Mossy Rampart.
 - **Street props** A Bird Roost and a Supply Stack join the props sold by the Furniture Merchant.
@@ -27,10 +29,14 @@
 
 ### Changed
 
-- **Player Shop** Moving your shop keeps its display layout and listings, and rebuilding or demolishing it returns displays and unsold goods to their owners.
+- **Player Shop** Stock a tall display shelf with four stacks of anything, the same item or mixed, including ores, ingots and blocks, hang three weapons on a rack, or dress a mannequin in a full armor set. Moving preserves your layout, while reconstruction restores the starter displays and returns your custom fixtures and unsold goods.
+- **Villager shops** The General Store, Flower Shop, Crystal Keeper's Shop, Bomb Shop and Restaurant now sell from shelves, bins, stands and tables that stock themselves each morning, and their open-air stalls are now shops you walk into. Shops built before this keep their old shop plates until rebuilt.
+- **Shop sales** Villagers and tourists now buy building blocks a full stack at a time, paying the stack's price. Furniture and other goods still sell one at a time.
 
 - **Festival chatter** The villagers who joined in 4.0 now have their own lines at every festival. Those with a trade give their own Wintertide gifts too.
 - **Geodes** Opening a geode now shows the stone split open with your find inside.
+- **Building staff mana** Building staffs now add to the mana every player has, so each staff still holds the same total and refills just as fast.
+- **Accessories key** The Hand Mirror is gone: press L to wear your rings and necklace from anywhere. You can change the key under Settings, Controls.
 
 ## [4.0.4] - 10/31/2026
 
@@ -119,7 +125,7 @@ Aetherhaven 4.0 puts your townsfolk to work. Hire residents as apprentices, give
 
 - **Barn animals** Visit the Rancher's card based Animal Shop to buy and name 15 farm animals, costing 100, 250 or 500 gold by rarity. Choose animals for up to five pens from a picture and hearts card picker. Rounded panels show small food badges on animal portraits. Resource storage starts at 10 and gains 10 per storage upgrade. Supply food in bulk, feed each species its preferred crop or meat, and pet them daily for hearts and better yields. Animals idle and show heart particles. Couriers deliver foods; the Rancher provides building upgrades.
 
-- **Scarecrow Fields** Irienne now farms to your plan. Paint which crop grows in each square of a field map and she tills, sows, waters, harvests and sows again. Craft Farmer's Scarecrows to claim more fields anywhere in town. Changing crops keeps soil rich for double harvests and a rare Golden Harvest, spare crops become compost, and the Almanac favours two crops each week. Farm upgrades add scarecrows, reach, watering, seed saving, richer compost and a longer Almanac. A farm keeps producing by itself until you paint a plan, and Apprentice farms still provide food support only.
+- **Scarecrow Fields** Irienne now farms to your plan. Paint which crop grows in each square of a field map and she tills, sows, waters, harvests and sows again. Craft Farmer's Scarecrows to claim more fields anywhere in town. Changing crops keeps soil rich for double harvests and a rare Golden Harvest, spare crops become compost, and the Almanac favours two crops each week. Farm upgrades add scarecrows, reach, watering, seed saving, richer compost and a longer Almanac. A new farm starts with a plan for the crops already in its beds, an older farm keeps producing by itself until you paint a plan, and Apprentice farms still provide food support only.
 
 - **Rescue contracts** A new kind of quest board job. A townsfolk is tied up at a temporary camp outside town, held by goblins, trorks or outlanders. The camp is marked on your compass. Defeat the captors, cut the ropes by interacting with the captive, then talk to them and they move into your town with no move in gift to pay. They arrive a level better than usual at two skills, rising to five skills for the highest rank contracts. You can check who it is from the quest board first.
 - **Mining contracts** The Miner and Blacksmith now post jobs to mine ore yourself, from copper up to adamantite. You keep everything you dig.

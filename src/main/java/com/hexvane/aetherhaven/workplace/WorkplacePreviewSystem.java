@@ -30,6 +30,12 @@ public final class WorkplacePreviewSystem extends EntityTickingSystem<EntityStor
         var pr = chunk.getComponent(index, PlayerRef.getComponentType());
         var priorState = buffer.getComponent(ref, WorkplaceToolState.TYPE);
         var hand = InventoryComponent.getItemInHand(buffer, ref);
+        // The staff's mana pool follows the item in hand (see BuildingStaffMana for why it is not a Weapon block).
+        var stats = buffer.getComponent(ref, com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap.getComponentType());
+        if (stats != null && com.hexvane.aetherhaven.construction.assembly.BuildingStaffMana.apply(stats, hand == null || hand.isEmpty() ? null : hand.getItemId())
+            && hand != null && com.hexvane.aetherhaven.construction.assembly.BuildingStaffTiers.isBuildingStaff(hand.getItemId())) {
+            com.hexvane.aetherhaven.construction.assembly.BuildingStaffManaHudSupport.syncManaHudForHeldStaff(ref, store, buffer, player, pr);
+        }
         if (hand == null || !WorkplaceToolInteraction.isTool(hand.getItemId()) || player.getPageManager().getCustomPage() != null) {
             if (player.getHudManager().getCustomHud(HUD) != null) player.getHudManager().removeCustomHud(pr, HUD);
             return;

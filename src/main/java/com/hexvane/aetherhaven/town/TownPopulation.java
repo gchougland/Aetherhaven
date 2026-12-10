@@ -61,10 +61,11 @@ public final class TownPopulation {
         for (String source : new String[]{"plot_farm", "plot_barn"}) {
             if (town.hasCompletePlotWithConstruction(catalog, source)) food += 10;
         }
+        long tenths = food * 10L;
         for (var site : town.getApprenticeWorkplaces().sites()) {
-            if (com.hexvane.aetherhaven.workplace.WorkplaceFood.supports(site.type())) food += site.food().foodPoints();
+            if (com.hexvane.aetherhaven.workplace.WorkplaceFood.supports(site.type())) tenths += site.food().foodPointTenths();
         }
-        return food;
+        return (int) Math.min(Integer.MAX_VALUE, tenths / 10);
     }
 
     public static int levelFor(int population) {

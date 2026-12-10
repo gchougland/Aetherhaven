@@ -111,9 +111,19 @@ public final class PlotPlacementOpenHelper {
         }
         PlotPlacementSession existing = PlotPlacementSessions.get(uc.getUuid());
         if (existing != null && existing.getWorld().getName().equals(world.getName())) {
-            // Active preview: do not move anchor on block right-click; only Cancel clears the session so a new
-            // right-click on a block can start placement elsewhere.
-            return new PlotPlacementPage(playerRef, existing);
+            if (!existing.isKeyControlled()) {
+                // A page flow (moving a building from its sign) left open: back to its page.
+                return new PlotPlacementPage(playerRef, existing);
+            }
+            // Keys drive this preview; clicking a block brings the building there.
+            if (tb != null) {
+                existing.setAnchor(PlotPlacementAnchorUtil.pickAnchor(world, tb));
+                existing.clearBirdsEyeSnapshot();
+                existing.setCommitError(null);
+                existing.setConfirmArmed(false);
+                refreshLater(ref, store, existing);
+            }
+            return null;
         }
         if (tb == null) {
             playerRef.sendMessage(Message.translation("aetherhaven_common.aetherhaven.common.lookAtBlockPlot"));
@@ -149,8 +159,26 @@ public final class PlotPlacementOpenHelper {
             playerRef.sendMessage(Message.translation("aetherhaven_common.aetherhaven.common.buildingCannotMove"));
             return null;
         }
+        existing.setKeyControlled(true);
         PlotPlacementSessions.replaceClearingWorldPreview(uc.getUuid(), existing, store);
-        return new PlotPlacementPage(playerRef, existing);
+        refreshLater(ref, store, existing);
+        // No page: the staff's window and the Aetherhaven keys take it from here (PlotPlacementControls).
+        return null;
+    }
+
+    /** Shows the ghost once the interaction has finished (the preview must not be written mid-tick). */
+    private static void refreshLater(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, @Nonnull PlotPlacementSession session) {
+        store.getExternalData().getWorld().execute(() -> {
+            if (ref.isValid() && PlotPlacementSessions.get(uuidOf(ref, store)) == session) {
+                PlotPlacementService.refreshPreview(ref, store, session);
+            }
+        });
+    }
+
+    @Nonnull
+    private static UUID uuidOf(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        UUIDComponent uc = store.getComponent(ref, UUIDComponent.getComponentType());
+        return uc != null ? uc.getUuid() : new UUID(0, 0);
     }
 
     /**

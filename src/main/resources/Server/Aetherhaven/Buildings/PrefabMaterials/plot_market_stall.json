@@ -4,7 +4,7 @@
   "materials": [
     {
       "resourceTypeId": "Wood_All",
-      "count": 73
+      "count": 94
     },
     {
       "itemId": "Cloth_Block_Wool_White",
@@ -23,36 +23,32 @@
       "count": 51
     },
     {
+      "itemId": "Rock_Stone_Brick",
+      "count": 48
+    },
+    {
       "itemId": "Wood_Beech_Trunk",
       "count": 44
     },
     {
       "itemId": "Wood_Softwood_Stairs",
-      "count": 42
+      "count": 40
     },
     {
       "itemId": "Wood_Softwood_Roof_Flat",
       "count": 36
     },
     {
-      "itemId": "Rock_Stone_Brick",
-      "count": 35
-    },
-    {
       "itemId": "Wood_Hardwood_Planks",
-      "count": 32
-    },
-    {
-      "itemId": "Ingredient_Fibre",
-      "count": 24
+      "count": 26
     },
     {
       "itemId": "Furniture_Village_Window",
-      "count": 18
+      "count": 24
     },
     {
-      "itemId": "Wood_Softwood_Planks_Half",
-      "count": 18
+      "itemId": "Ingredient_Fibre",
+      "count": 22
     },
     {
       "itemId": "Wood_Softwood_Roof_Steep",
@@ -64,6 +60,10 @@
     },
     {
       "itemId": "Rock_Stone_Brick_Smooth",
+      "count": 14
+    },
+    {
+      "itemId": "Wood_Softwood_Planks_Half",
       "count": 14
     },
     {
@@ -79,6 +79,10 @@
       "count": 4
     },
     {
+      "itemId": "Furniture_Tavern_Chest_Small",
+      "count": 4
+    },
+    {
       "itemId": "Wood_Softwood_Beam",
       "count": 4
     },
@@ -87,19 +91,11 @@
       "count": 2
     },
     {
-      "itemId": "Furniture_Crude_Torch",
-      "count": 2
-    },
-    {
-      "itemId": "Furniture_Tavern_Chest_Large",
+      "itemId": "Furniture_Village_Door",
       "count": 2
     },
     {
       "itemId": "Furniture_Crude_Candle",
-      "count": 1
-    },
-    {
-      "itemId": "Furniture_Village_Door",
       "count": 1
     }
   ]

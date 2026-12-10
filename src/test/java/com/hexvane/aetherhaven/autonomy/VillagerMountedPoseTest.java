@@ -61,6 +61,25 @@ class VillagerMountedPoseTest {
         }
     }
 
+    @Test void aBigBedInARoomCornerStillHasAFloorCellBesideIt() {
+        // As the inn's 0.8 Furniture_Village_Bed stands in the test town: cells x -110..-108, z 23..24, sleeping point
+        // in the middle, walls on its head side and one long side. Every cell within a chair's reach is bed.
+        var bed = java.util.List.of(new Vector3i(-110, 82, 23), new Vector3i(-109, 82, 23), new Vector3i(-108, 82, 23),
+            new Vector3i(-110, 82, 24), new Vector3i(-109, 82, 24), new Vector3i(-108, 82, 24));
+        var seat = new Vector3d(-108.5, 82.9, 24.1);
+        java.util.function.Predicate<Vector3i> floor = c -> c.y == 82 && !bed.contains(c) && c.x > -111 && c.z > 22;
+        assertNull(VillagerBlockUtil.findSeatApproach(seat, 82, floor), "a chair's reach finds no floor: the old fault");
+        var approach = VillagerBlockUtil.findSeatApproach(seat, 82, VillagerBlockUtil.mountReach(true),
+            c -> floor.test(c) && VillagerBlockUtil.touchesFootprint(c, 82, bed::contains));
+        assertNotNull(approach, "a tired villager can walk up to the inn bed");
+        var cell = new Vector3i((int) Math.floor(approach.x), 82, (int) Math.floor(approach.z));
+        assertTrue(VillagerBlockUtil.touchesFootprint(cell, 82, bed::contains), "the spot is right beside the bed");
+        double dx = approach.x - seat.x, dz = approach.z - seat.z;
+        assertTrue(dx * dx + dz * dz <= VillagerBlockUtil.mountReach(true) * VillagerBlockUtil.mountReach(true),
+            "and close enough that the mount check accepts it");
+        assertEquals(VillagerBlockUtil.MOUNT_POI_MAX_HORIZONTAL, VillagerBlockUtil.mountReach(false), "chairs keep their reach");
+    }
+
     @Test void noFloorApproachDoesNotFallBackToStandingAboveTheBench() {
         assertNull(VillagerBlockUtil.findSeatApproach(new Vector3d(.5, 70.5, .7), 70, cell -> false));
     }

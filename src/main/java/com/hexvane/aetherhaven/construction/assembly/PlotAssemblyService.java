@@ -330,7 +330,7 @@ public final class PlotAssemblyService {
     public static void rehydrateOnWorldThread(@Nonnull World world, @Nonnull AetherhavenPlugin plugin) {
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         Store<EntityStore> entityStore = world.getEntityStore().getStore();
-        for (TownRecord town : tm.allTowns()) {
+        for (TownRecord town : tm.allTownsAndPublicWorks()) {
             for (PlotInstance plot : town.getPlotInstances()) {
                 rehydratePlotIfNeeded(world, plugin, town, plot, entityStore);
             }
@@ -377,13 +377,16 @@ public final class PlotAssemblyService {
             LOGGER.atWarning().log("Rehydrate assembly: unknown construction %s plot %s", plot.getConstructionId(), plotId);
             return null;
         }
-        Path prefabPath = PrefabResolveUtil.resolvePrefabPath(def.getPrefabPath());
-        if (prefabPath == null) {
-            LOGGER.atWarning().log("Rehydrate assembly: missing prefab %s", def.getPrefabPath());
-            return null;
-        }
-        IPrefabBuffer buffer = PrefabBufferUtil.getCached(prefabPath);
         Vector3i anchor = plot.resolvePrefabAnchorWorld(def);
+        IPrefabBuffer buffer = com.hexvane.aetherhaven.bridge.BridgePlots.bufferFor(plot, anchor);
+        if (buffer == null) {
+            Path prefabPath = PrefabResolveUtil.resolvePrefabPath(def.getPrefabPath());
+            if (prefabPath == null) {
+                LOGGER.atWarning().log("Rehydrate assembly: missing prefab %s", def.getPrefabPath());
+                return null;
+            }
+            buffer = PrefabBufferUtil.getCached(prefabPath);
+        }
         Rotation yaw = plot.resolvePrefabYaw();
         UUID owner = plot.getAssemblyOwnerUuid() != null ? plot.getAssemblyOwnerUuid() : town.getOwnerUuid();
         if (owner == null) {
@@ -587,7 +590,7 @@ public final class PlotAssemblyService {
             return;
         }
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
-        for (TownRecord town : tm.allTowns()) {
+        for (TownRecord town : tm.allTownsAndPublicWorks()) {
             if (!world.getName().equals(town.getWorldName())) {
                 continue;
             }
@@ -602,7 +605,7 @@ public final class PlotAssemblyService {
 
     public static boolean anyAssemblingPlotMissingJob(@Nonnull World world, @Nonnull AetherhavenPlugin plugin) {
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
-        for (TownRecord town : tm.allTowns()) {
+        for (TownRecord town : tm.allTownsAndPublicWorks()) {
             if (!world.getName().equals(town.getWorldName())) {
                 continue;
             }
@@ -1192,7 +1195,7 @@ public final class PlotAssemblyService {
             return;
         }
         LAST_REHYDRATE_SCAN_MS.put(worldName, now);
-        for (TownRecord town : tm.allTowns()) {
+        for (TownRecord town : tm.allTownsAndPublicWorks()) {
             for (PlotInstance plot : town.getPlotInstances()) {
                 if (plot.getState() == PlotInstanceState.ASSEMBLING
                     && AssemblyWorldRegistry.get(world, plot.getPlotId()) == null) {

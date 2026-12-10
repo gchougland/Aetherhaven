@@ -294,12 +294,12 @@ public final class ConstructionCatalog {
             LOGGER.atWarning().log("Skipping construction file with missing id: %s", label);
             return;
         }
-        if (!def.isLegacyPlotSupport() && (def.getPrefabPath() == null || def.getPrefabPath().isBlank())) {
+        if (!def.isLegacyPlotSupport() && !def.isGeneratedPrefab() && (def.getPrefabPath() == null || def.getPrefabPath().isBlank())) {
             LOGGER.atWarning().log("Skipping construction %s: missing prefabPath (%s)", def.getId(), label);
             return;
         }
         String id = def.getId();
-        if (!def.isLegacyPlotSupport()) {
+        if (!def.isLegacyPlotSupport() && !def.isGeneratedPrefab()) {
             Path prefabResolved = PrefabResolveUtil.resolvePrefabPath(def.getPrefabPath());
             if (prefabResolved == null && PrefabResolveUtil.assetPacksMounted()) {
                 LOGGER.atWarning().log(

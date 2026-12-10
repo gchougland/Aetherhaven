@@ -48,7 +48,7 @@ public final class RoomProjectSource implements ProjectSource {
     @Override
     public String contribute(@Nonnull World world, @Nonnull Store<EntityStore> store, @Nonnull TownManager tm, @Nonnull TownRecord town,
                              @Nonnull UUID playerUuid, @Nonnull String playerName, @Nonnull CombinedItemContainer inventory,
-                             @Nonnull ProjectDefinition def, @Nonnull String key) {
-        return CommunityCenterService.contribute(world, store, tm, town, playerUuid, playerName, inventory, def, key);
+                             @Nonnull ProjectDefinition def, @Nonnull String key, boolean free) {
+        return CommunityCenterService.contribute(world, store, tm, town, playerUuid, playerName, inventory, def, key, free);
     }
 }

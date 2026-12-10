@@ -162,7 +162,7 @@ public final class PatternBookPage extends AetherhavenInteractiveCustomUIPage<Pa
             b.set(path + " #PartIcon.ItemId", part.getKey().item());
             var asset = com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAsset(part.getKey().item());
             b.set(path + " #PartName.TextSpans", asset != null && asset.getTranslationKey() != null && !asset.getTranslationKey().isBlank()
-                ? com.hypixel.hytale.server.core.Message.translation(asset.getTranslationKey())
+                ? asset.getTranslationMessage()
                 : com.hypixel.hytale.server.core.Message.raw(part.getKey().label()));
             b.set(path + " #PartCount.Text", held + " / " + part.getValue());
         }

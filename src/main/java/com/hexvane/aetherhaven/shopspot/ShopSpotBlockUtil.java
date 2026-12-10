@@ -72,27 +72,17 @@ public final class ShopSpotBlockUtil {
             return false;
         }
         Store<ChunkStore> cs = blockRef.getStore();
-        cs.putComponent(blockRef, ShopSpotBlock.getComponentType(), copyBlock(block));
+        cs.putComponent(blockRef, ShopSpotBlock.getComponentType(), block.clone());
+        var state = cs.getComponent(blockRef, com.hypixel.hytale.server.core.modules.block.BlockModule.BlockStateInfo.getComponentType());
+        if (state != null) state.markNeedsSaving();
         return true;
-    }
-
-    @Nonnull
-    private static ShopSpotBlock copyBlock(@Nonnull ShopSpotBlock block) {
-        return new ShopSpotBlock(
-            block.getSpotId(),
-            block.getTownId(),
-            block.getPlotId(),
-            block.isPlayerControlled(),
-            block.getLootTableId(),
-            block.isConfigured()
-        );
     }
 
     public static void syncConfigToBlock(@Nonnull World world, @Nonnull Vector3i pos, @Nonnull ShopSpotRecord record) {
         ShopSpotBlock existing = getBlockComponent(world, pos);
         ShopSpotBlock block =
             existing != null
-                ? copyBlock(existing)
+                ? existing.clone()
                 : new ShopSpotBlock(
                     record.getSpotId().toString(),
                     record.getTownId().toString(),

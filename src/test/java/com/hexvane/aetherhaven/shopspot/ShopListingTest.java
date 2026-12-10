@@ -415,6 +415,7 @@ class ShopListingTest {
         // The floating display marks its stack; that mark must never reach a buyer.
         var display = ShopSpotJewelrySupport.buildDisplayStack(stall.getItemId(), stall);
         assertTrue(display.getOverrideDroppedItemAnimation());
+        assertTrue(display.toPacket().overrideDroppedItemAnimation);
         assertEquals(1, display.getQuantity());
         var first = ShopSpotJewelrySupport.buildListingStack(stall.getItemId(), 1, stall);
         var second = ShopSpotJewelrySupport.buildListingStack(stall.getItemId(), 1, stall);

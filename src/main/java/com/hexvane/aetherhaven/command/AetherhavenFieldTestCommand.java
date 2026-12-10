@@ -23,7 +23,7 @@ import java.util.concurrent.*;
 /** Operator-only disposable world. Never adopts a player's farm or writes a town to the town manager. */
 final class AetherhavenFieldTestCommand extends AbstractCommandCollection {
     private static final java.util.concurrent.atomic.AtomicBoolean RUNNING=new java.util.concurrent.atomic.AtomicBoolean();
-    AetherhavenFieldTestCommand(){super("fields","Inspect native Farmer crops in a temporary world");setPermissionGroups("hytale:WorldEditor");addSubCommand(new WorldCheck());}
+    AetherhavenFieldTestCommand(){super("fields","Inspect native Farmer crops in a temporary world");setPermissionGroups("hytale:WorldEditor");addSubCommand(new WorldCheck());addSubCommand(new FarmFieldInspect());addSubCommand(new FarmFieldInspect.Open());addSubCommand(new FarmFieldInspect.Stage());}
     private static final class WorldCheck extends AbstractAsyncCommand {
         WorldCheck(){super("worldcheck","Test core crop harvest and regrowth in an isolated world");setPermissionGroups("hytale:WorldEditor");}
         @Override protected CompletableFuture<Void> executeAsync(CommandContext ctx) {

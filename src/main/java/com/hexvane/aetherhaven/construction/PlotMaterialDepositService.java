@@ -94,6 +94,45 @@ public final class PlotMaterialDepositService {
         return take;
     }
 
+    /**
+     * Fills what a line still needs without taking anything, for a player in Creative. A resource line (any wood, say)
+     * is filled with the first item, by id, that has the resource type.
+     *
+     * @return how many were added
+     */
+    public static int depositFree(@Nonnull PlotInstance plot, @Nonnull MaterialRequirement line) {
+        int need = line.getCount() - depositedCount(plot, line);
+        if (need <= 0) {
+            return 0;
+        }
+        String rt = line.getResourceTypeId();
+        if (rt != null && !rt.isBlank()) {
+            String itemId = firstItemWithResourceType(rt.trim());
+            if (itemId == null) {
+                return 0;
+            }
+            addDeposited(plot, MaterialRequirement.ofItem(itemId, need), need);
+            return need;
+        }
+        if (line.getItemId() == null || line.getItemId().isBlank()) {
+            return 0;
+        }
+        addDeposited(plot, line, need);
+        return need;
+    }
+
+    @javax.annotation.Nullable
+    private static String firstItemWithResourceType(@Nonnull String resourceTypeId) {
+        String best = null;
+        for (var item : com.hypixel.hytale.server.core.asset.type.item.config.Item.getAssetMap().getAssetMap().values()) {
+            if (item != null && InventoryMaterials.itemHasResourceType(item, resourceTypeId)
+                && (best == null || item.getId().compareTo(best) < 0)) {
+                best = item.getId();
+            }
+        }
+        return best;
+    }
+
     private static int depositResourceType(
         @Nonnull PlotInstance plot,
         @Nonnull String resourceTypeId,

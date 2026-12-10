@@ -55,7 +55,6 @@ public final class Board {
     private int patience;
     private int probes;
     private int condition;
-    private boolean pried;
     private boolean lifted;
 
     public Board() {}
@@ -142,10 +141,6 @@ public final class Board {
 
     public boolean tired() {
         return patience() <= 0 && !uncovered();
-    }
-
-    public boolean pried() {
-        return pried;
     }
 
     /** True once every find cell is clear down to the bed. */
@@ -287,28 +282,6 @@ public final class Board {
         return new Stroke(outcome, removed, 1, actuallyLost, -1);
     }
 
-    /**
-     * Out of Patience: the find is worked loose anyway, losing condition for every cell still covered. A find with no
-     * cell uncovered at all comes out Worn at best. Returns the condition lost.
-     */
-    public int pryLoose() {
-        if (uncovered()) {
-            return 0;
-        }
-        int covered = findCells().size() - uncoveredCells();
-        int before = condition();
-        int next = condition - covered * Condition.PRY_PER_COVERED_CELL;
-        if (uncoveredCells() == 0) {
-            next = Math.min(next, Condition.PRIED_BLIND_CAP);
-        }
-        condition = Condition.clamp(next);
-        for (int cell : findCells()) {
-            depth[cell] = columns.get(cell).size();
-        }
-        pried = true;
-        return before - condition;
-    }
-
     /** True once the find has been lifted out: it no longer stands in the pit. */
     public boolean lifted() {
         return lifted;
@@ -331,7 +304,6 @@ public final class Board {
         b.depth = depth.clone();
         b.probe = probe.clone();
         b.condition = condition;
-        b.pried = pried;
         b.lifted = lifted;
         return b;
     }

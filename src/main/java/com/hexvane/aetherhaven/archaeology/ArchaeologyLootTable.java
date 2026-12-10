@@ -101,6 +101,7 @@ public final class ArchaeologyLootTable {
     private String id;
     private int pityDigs;
     private List<Tier> tiers;
+    private List<Entry> failedDig;
 
     public ArchaeologyLootTable() {}
 
@@ -120,6 +121,15 @@ public final class ArchaeologyLootTable {
             tiers = new ArrayList<>();
         }
         return tiers;
+    }
+
+    /** What a pit gives instead of its find when the player runs out of Patience: plain earth and stone. */
+    @Nonnull
+    public List<Entry> failedDig() {
+        if (failedDig == null) {
+            failedDig = new ArrayList<>();
+        }
+        return failedDig;
     }
 
     public boolean valid() {

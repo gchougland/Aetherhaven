@@ -364,7 +364,7 @@ public final class FoundStrongboxCheckCommand extends AbstractAsyncCommand {
         }
         StringBuilder set = new StringBuilder();
         for (int pin = 0; pin < lock.pins(); pin++) {
-            set.append(lock.isSet(pin) ? 'S' : lock.isFound(pin) ? 's' : '.');
+            set.append(lock.isSet(pin) ? 'S' : '.');
         }
         return "pins " + set + ", tension " + lock.tension() + "/" + lock.capacity() + ", " + lock.brokenPicks() + " broken, "
             + lock.beats() + " presses";

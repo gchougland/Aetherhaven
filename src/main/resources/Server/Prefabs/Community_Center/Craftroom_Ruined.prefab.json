@@ -231,7 +231,7 @@
     {"x":-13,"y":1,"z":-7,"name":"Empty"},
     {"x":-12,"y":1,"z":-7,"name":"Empty"},
     {"x":-11,"y":1,"z":-7,"name":"Empty"},
-    {"x":-10,"y":1,"z":-7,"name":"Plant_Fern","support":15},
+    {"x":-10,"y":1,"z":-7,"name":"Empty"},
     {"x":-9,"y":1,"z":-7,"name":"Deco_Bucket","support":15},
     {"x":-20,"y":1,"z":-6,"name":"Rock_Stone_Brick"},
     {"x":-19,"y":1,"z":-6,"name":"Empty"},

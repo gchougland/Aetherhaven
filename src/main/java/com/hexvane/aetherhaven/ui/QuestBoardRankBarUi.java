@@ -17,6 +17,11 @@ public final class QuestBoardRankBarUi {
     private QuestBoardRankBarUi() {}
 
     public static void apply(@Nonnull UICommandBuilder cmd, int xp, @Nonnull QuestBoardCatalog catalog) {
+        apply(cmd, xp, catalog, false);
+    }
+
+    /** {@code diamond}: the bar of QuestBoardPage_Diamond.ui, whose ticks and spacers are its own documents. */
+    public static void apply(@Nonnull UICommandBuilder cmd, int xp, @Nonnull QuestBoardCatalog catalog, boolean diamond) {
         QuestBoardRankXpDisplay display = QuestBoardRankXpDisplay.forTownXp(xp, catalog);
         cmd.set(
             "#RankXpTitle.TextSpans",
@@ -34,7 +39,7 @@ public final class QuestBoardRankBarUi {
                 Message.raw(display.currentInTier() + "/" + display.neededInTier())
             );
         }
-        applySeparators(cmd, display);
+        applySeparators(cmd, display, diamond);
     }
 
     private static void applyFill(@Nonnull UICommandBuilder cmd, @Nonnull QuestBoardRankXpDisplay display) {
@@ -49,7 +54,7 @@ public final class QuestBoardRankBarUi {
         cmd.set(track + " #RankXpFill.Visible", fillWeight > 0);
     }
 
-    private static void applySeparators(@Nonnull UICommandBuilder cmd, @Nonnull QuestBoardRankXpDisplay display) {
+    private static void applySeparators(@Nonnull UICommandBuilder cmd, @Nonnull QuestBoardRankXpDisplay display, boolean diamond) {
         cmd.clear(SEPARATORS);
         if (display.atMaxRank() || display.neededInTier() <= 1) {
             return;
@@ -61,15 +66,15 @@ public final class QuestBoardRankBarUi {
         List<Integer> weights = flexWeightsForTicks(ticks);
         int child = 0;
         for (int i = 0; i < ticks.size(); i++) {
-            appendFlexSpacer(cmd, child++, weights.get(i));
-            cmd.append(SEPARATORS, "Aetherhaven/QuestBoardXpBarSeparator.ui");
+            appendFlexSpacer(cmd, child++, weights.get(i), diamond);
+            cmd.append(SEPARATORS, diamond ? "Aetherhaven/QuestBoardXpBarSeparator_Diamond.ui" : "Aetherhaven/QuestBoardXpBarSeparator.ui");
             child++;
         }
-        appendFlexSpacer(cmd, child, weights.get(weights.size() - 1));
+        appendFlexSpacer(cmd, child, weights.get(weights.size() - 1), diamond);
     }
 
-    private static void appendFlexSpacer(@Nonnull UICommandBuilder cmd, int index, int weight) {
-        cmd.append(SEPARATORS, "Aetherhaven/QuestBoardXpBarFlex.ui");
+    private static void appendFlexSpacer(@Nonnull UICommandBuilder cmd, int index, int weight, boolean diamond) {
+        cmd.append(SEPARATORS, diamond ? "Aetherhaven/QuestBoardXpBarFlex_Diamond.ui" : "Aetherhaven/QuestBoardXpBarFlex.ui");
         cmd.set(SEPARATORS + "[" + index + "].FlexWeight", Math.max(1, weight));
     }
 

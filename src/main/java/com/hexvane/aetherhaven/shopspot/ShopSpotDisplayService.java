@@ -1,6 +1,10 @@
 package com.hexvane.aetherhaven.shopspot;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
+import com.hexvane.aetherhaven.museum.show.ShowFigure;
+import com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog;
+import com.hexvane.aetherhaven.tenancy.TenancyDisplays;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hypixel.hytale.math.util.ChunkUtil;
 import com.hypixel.hytale.component.AddReason;
@@ -113,12 +117,17 @@ public final class ShopSpotDisplayService {
         @Nonnull ShopSpotRegistry registry,
         @Nonnull ShopSpotRecord record,
         @Nonnull TownRecord town,
-        @Nonnull DisplayBatch batch
+        @Nonnull DisplayBatch batch,
+        @Nullable ShopFixtureCatalog.Fixture fixture
     ) {
         EntityWriter writer = new EntityWriter(store);
         if (!isSpotChunkLoaded(world, record)) {
             record.markDisplayReconciled(null);
             removeDisplayNow(world, store, plugin, registry, record, batch);
+            return;
+        }
+        if (fixture != null && ShopFixtureCatalog.SHOW_WORN.equals(fixture.show())) {
+            syncArmourFigure(world, store, plugin, registry, record, town, batch, fixture);
             return;
         }
         // Shops for rent: a fixture shows 1 to 3 copies, or a Sold out card. Null: one copy, as always.
@@ -140,18 +149,18 @@ public final class ShopSpotDisplayService {
             pos = new Vector3d(plan.places().get(0));
         }
         String signature = (card ? "card" : ShopSpotJewelrySupport.listingDisplaySignature(itemId, record))
-            + (plan != null ? "#fixture:" + plan.places().size() + ":" + plan.scale() + ":" + java.util.Arrays.toString(plan.rotation(0)) : "");
+            + (plan != null ? "#fixture:" + plan.places().hashCode() + ":" + plan.copyScales().hashCode() + ":" + java.util.Arrays.deepHashCode(plan.rotations() == null ? null : plan.rotations().toArray()) : "");
         UUID existing = record.getDisplayEntityUuid();
         double[] turn = plan != null && !card ? plan.rotation(0) : null;
         if (existing != null) {
             Ref<EntityStore> ref = findEntityByUuid(store, existing);
             if (ref != null && ref.isValid() && signature.equals(record.getListingDisplaySignature())) {
-                updateTransform(world, store, ref, pos, record, turn);
+                updateTransform(world, store, ref, pos, record, plan != null, turn);
                 return;
             }
         }
         removeDisplayNow(world, store, plugin, registry, record, batch);
-        float scale = plan != null ? DISPLAY_SCALE * plan.scale() : DISPLAY_SCALE;
+        float scale = plan != null && !card ? plan.scale() : DISPLAY_SCALE;
         Ref<EntityStore> spawned = spawnDisplay(writer, world, record, itemId, pos, scale, plan != null, card, turn);
         if (spawned != null && spawned.isValid()) {
             record.setListingDisplaySignature(signature);
@@ -162,12 +171,45 @@ public final class ShopSpotDisplayService {
         }
         if (plan != null) {
             for (int i = 1; i < plan.places().size(); i++) {
-                Ref<EntityStore> copy = spawnDisplay(writer, world, record, itemId, new Vector3d(plan.places().get(i)), scale, true, card, card ? null : plan.rotation(i));
+                Ref<EntityStore> copy = spawnDisplay(writer, world, record, itemId, new Vector3d(plan.places().get(i)), plan.copyScales().get(i), true, card, card ? null : plan.rotation(i));
                 UUIDComponent cu = copy != null && copy.isValid() ? store.getComponent(copy, UUIDComponent.getComponentType()) : null;
                 if (cu != null) {
                     record.copyDisplayUuids().add(cu.getUuid());
                 }
             }
+        }
+    }
+
+    private static void syncArmourFigure(World world, Store<EntityStore> store, AetherhavenPlugin plugin,
+                                        ShopSpotRegistry registry, ShopSpotRecord record, TownRecord town, DisplayBatch batch,
+                                        ShopFixtureCatalog.Fixture fixture) {
+        String[] armor = new String[ShowFigure.SLOTS];
+        java.util.Arrays.fill(armor, "");
+        for (ShopSpotRecord listing : record.slots()) {
+            if (!listing.hasStock()) continue;
+            int slot = ShowFigure.slotOf(listing.getItemId());
+            if (slot >= 0) armor[slot] = listing.getItemId();
+        }
+        var plan = TenancyDisplays.plan(world, record, town);
+        boolean card = plan != null && plan.soldOut();
+        float yaw = ShopSpotDisplayRotation.forRecord(world, record).yaw();
+        String signature = "figure:" + String.join("|", armor) + ":" + yaw + ":" + card;
+        reconcileDisplayEntities(world, store, record, batch);
+        UUID existing = record.getDisplayEntityUuid();
+        if (signature.equals(record.getListingDisplaySignature()) && existing != null
+                && findEntityByUuid(store, existing) != null) return;
+        removeDisplayNow(world, store, plugin, registry, record, batch);
+        var at = record.getBlockPosition();
+        var facing = com.hexvane.aetherhaven.plot.PlotBlockRotationUtil.readBlockYaw(world, at);
+        Vector3d feet = TenancyDisplays.place(at, facing, fixture.wearerOrigin());
+        var ref = ShowFigure.spawnShopFigure(world, feet, yaw, armor, java.util.Arrays.stream(armor).noneMatch(String::isEmpty));
+        if (ref == null || !ref.isValid()) return;
+        record.setDisplayEntityUuid(store.getComponent(ref, UUIDComponent.getComponentType()).getUuid());
+        record.setListingDisplaySignature(signature);
+        if (card) {
+            var tag = spawnDisplay(new EntityWriter(store), world, record, com.hexvane.aetherhaven.tenancy.TenancyConstants.SOLD_OUT_CARD_ID,
+                plan.places().getFirst(), DISPLAY_SCALE, true, true, null);
+            if (tag != null && tag.isValid()) record.copyDisplayUuids().add(store.getComponent(tag, UUIDComponent.getComponentType()).getUuid());
         }
     }
 
@@ -217,8 +259,11 @@ public final class ShopSpotDisplayService {
         @Nonnull ShopSpotRegistry registry,
         @Nonnull ShopSpotRecord record
     ) {
-        registry.displayUpdates.cancel(record);
-        removeDisplayNow(world, store, plugin, registry, record, new DisplayBatch(store, registry));
+        var batch = new DisplayBatch(store, registry);
+        for (var slot : record.slots()) {
+            registry.displayUpdates.cancel(slot);
+            removeDisplayNow(world, store, plugin, registry, slot, batch);
+        }
     }
 
     private static void removeDisplayNow(
@@ -253,7 +298,7 @@ public final class ShopSpotDisplayService {
     /** Coalesce overlapping tick, clock and purchase requests outside ECS processing. */
     private static void queueUpdate(World world, AetherhavenPlugin plugin, ShopSpotRegistry registry,
                                     ShopSpotRecord record, TownRecord town) {
-        if (!registry.displayUpdates.offer(record, town)) return;
+        if (!registry.displayUpdates.offer(record.fixtureOwner(), town)) return;
         world.execute(() -> {
             var updates = registry.displayUpdates.drain();
             if (!world.isAlive()) return;
@@ -262,10 +307,21 @@ public final class ShopSpotDisplayService {
             var batch = new DisplayBatch(store, registry);
             for (var update : updates) {
                 if (update.removal()) {
-                    removeDisplayNow(world, store, plugin, registry, update.record(), batch);
+                    for (var slot : update.record().slots()) removeDisplayNow(world, store, plugin, registry, slot, batch);
                 } else if (registry.get(update.record().getSpotId()) == update.record()) {
                     // Removed/replaced stalls must never be respawned by stale queued work.
-                    syncDisplayNow(world, store, plugin, registry, update.record(), update.town(), batch);
+                    var root = update.record();
+                    var fixture = ShopFixtureSlots.fixture(world, root);
+                    var slots = root.slots();
+                    int visible = fixture == null || ShopFixtureCatalog.SHOW_WORN.equals(fixture.show()) ? 1 : fixture.listingSlots();
+                    for (int i = 0; i < slots.size(); i++) {
+                        var slot = slots.get(i);
+                        if (i < visible) {
+                            syncDisplayNow(world, store, plugin, registry, slot, update.town(), batch, fixture);
+                        } else if (slot.getDisplayEntityUuid() != null || slot.copyDisplayCount() > 0) {
+                            removeDisplayNow(world, store, plugin, registry, slot, batch);
+                        }
+                    }
                 }
             }
         });
@@ -361,7 +417,7 @@ public final class ShopSpotDisplayService {
     @Nonnull
     private static Set<UUID> collectDisplayEntityIds(@Nonnull ShopSpotRegistry registry) {
         Set<UUID> ids = new LinkedHashSet<>();
-        for (ShopSpotRecord r : registry.allRecords()) {
+        for (var root : registry.allRecords()) for (var r : root.slots()) {
             UUID displayId = r.getDisplayEntityUuid();
             if (displayId != null) {
                 ids.add(displayId);
@@ -373,7 +429,7 @@ public final class ShopSpotDisplayService {
     }
 
     /** Non-ticking sections immediately unload spawned items; never recreate displays in them every refresh. */
-    static boolean isSpotChunkLoaded(@Nonnull World world, @Nonnull ShopSpotRecord record) {
+    public static boolean isSpotChunkLoaded(@Nonnull World world, @Nonnull ShopSpotRecord record) {
         return activeDisplaySection(world, record) != null;
     }
 
@@ -381,7 +437,7 @@ public final class ShopSpotDisplayService {
     private static Ref<ChunkStore> activeDisplaySection(World world, ShopSpotRecord record) {
         var chunks = world.getChunkStore();
         var section = chunks.getChunkSectionReferenceAtBlock(record.getBlockX(), record.getBlockY(), record.getBlockZ());
-        if (section == null || !section.isValid()) return null;
+        if (section == null || !section.isValid() || ChunkSectionBlockUtil.blockSectionAt(world, record.getBlockX(), record.getBlockY(), record.getBlockZ()) == null) return null;
         return chunks.getStore().getArchetype(section).contains(ChunkStore.REGISTRY.getNonTickingComponentType())
             ? null : section;
     }
@@ -397,9 +453,10 @@ public final class ShopSpotDisplayService {
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Vector3d pos,
         @Nonnull ShopSpotRecord record,
+        boolean fixture,
         @Nullable double[] turn
     ) {
-        Rotation3f rot = turned(ShopSpotDisplayRotation.forRecord(world, record), turn);
+        Rotation3f rot = displayRotation(world, record, fixture, turn);
         TransformComponent tc = store.getComponent(ref, TransformComponent.getComponentType());
         if (tc != null) {
             tc.getPosition().set(pos);
@@ -427,14 +484,16 @@ public final class ShopSpotDisplayService {
         if (item == null) {
             return null;
         }
-        Rotation3f rot = turned(ShopSpotDisplayRotation.forRecord(world, record), turn);
-        Model model = resolveItemModel(item, scale);
+        Rotation3f rot = displayRotation(world, record, fixture, turn);
+        Model model = fixture ? null : resolveItemModel(item, scale);
         Store<EntityStore> store = writer.store;
         Holder<EntityStore> holder = store.getRegistry().newHolder();
         holder.addComponent(NetworkId.getComponentType(), new NetworkId(store.getExternalData().takeNextNetworkId()));
         holder.addComponent(TransformComponent.getComponentType(), new TransformComponent(pos, rot));
         holder.addComponent(Intangible.getComponentType(), Intangible.INSTANCE);
         ItemStack stack = card ? new ItemStack(itemId, 1) : ShopSpotJewelrySupport.buildDisplayStack(itemId, record);
+        // A listing is persisted in shop_spots.json. Its rendered copies are rebuilt when the section ticks again.
+        holder.ensureComponent(EntityStore.REGISTRY.getNonSerializedComponentType());
         holder.addComponent(ItemComponent.getComponentType(), new ItemComponent(stack));
         holder.addComponent(PreventPickup.getComponentType(), PreventPickup.INSTANCE);
         holder.addComponent(PreventItemMerging.getComponentType(), PreventItemMerging.INSTANCE);
@@ -455,6 +514,13 @@ public final class ShopSpotDisplayService {
             holder.addComponent(EntityScaleComponent.getComponentType(), new EntityScaleComponent(scale));
         }
         return writer.addEntity(holder);
+    }
+
+    private static Rotation3f displayRotation(World world, ShopSpotRecord record, boolean fixture, @Nullable double[] turn) {
+        Rotation3f base = fixture
+            ? new Rotation3f(0, ShopSpotDisplayRotation.yawFromBlockAt(world, record.getBlockPosition()), 0)
+            : ShopSpotDisplayRotation.forRecord(world, record);
+        return turned(base, turn);
     }
 
     /** A display's facing with a fixture's extra [pitch, yaw, roll] in degrees (an upright sword, a hung tool). */

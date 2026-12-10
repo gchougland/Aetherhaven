@@ -37,9 +37,25 @@ public final class ShopFixtureCatalog {
         /** Where copies one, two and three stand: [dx, dy, dz]. */
         @SerializedName("copies")
         List<double[]> copies;
+        /** Consecutive copy positions reserved for each separately stocked listing. Zero uses a single listing. */
+        @SerializedName("copiesPerListing")
+        int copiesPerListing;
         /** Where the Sold out card stands. */
         @SerializedName("soldOut")
         double[] soldOut;
+        /** Available width, height and depth for each copy, in blocks. */
+        @SerializedName("copySpace")
+        double[] copySpace;
+        /** Height of mounting hooks. Short stock hangs from the hooks, tall stock rests on the base. */
+        @SerializedName("hookHeight")
+        double hookHeight;
+        /** Feet of the equipped figure relative to the center of its block. */
+        @SerializedName("wearerOrigin")
+        double[] wearerOrigin;
+
+        public double[] wearerOrigin() {
+            return wearerOrigin != null && wearerOrigin.length == 3 ? wearerOrigin : new double[3];
+        }
         /** Size of the shown items, 1 = as the Shop Spot shows them. */
         @SerializedName("scale")
         float scale = 1f;
@@ -132,10 +148,20 @@ public final class ShopFixtureCatalog {
             return out.isEmpty() ? List.of("any") : out;
         }
 
-        /**
-         * How many copy places are drawn: every one for {@code copies} and {@code upright}, only the first for
-         * {@code worn} (one armour piece on its mannequin).
-         */
+        /** Independent listings offered at this fixture. A dressed figure exposes its four armour slots. */
+        public int listingSlots() {
+            if (SHOW_WORN.equals(show())) return 4;
+            return copiesPerListing > 0 ? copies().size() / copiesPerListing : 1;
+        }
+
+        public List<Integer> copyIndices(int slot) {
+            List<Integer> result = new ArrayList<>();
+            for (int i = 0; i < positions(); i++) {
+                if (copiesPerListing == 0 ? slot == 0 : i / copiesPerListing == slot) result.add(i);
+            }
+            return result;
+        }
+
         public int positions() {
             return SHOW_WORN.equals(show()) ? Math.min(1, copies().size()) : copies().size();
         }
@@ -146,9 +172,11 @@ public final class ShopFixtureCatalog {
          */
         public boolean valid() {
             if (blockId == null || blockId.isBlank() || copies == null || copies.isEmpty() || copies.size() > MAX_COPIES
-                || soldOut() == null) {
+                || copiesPerListing < 0 || copiesPerListing > 0 && copies.size() % copiesPerListing != 0 || soldOut() == null) {
                 return false;
             }
+            if (copySpace != null && (copySpace.length != 3
+                || java.util.Arrays.stream(copySpace).anyMatch(n -> !Double.isFinite(n) || n <= 0))) return false;
             for (double[] c : copies) {
                 // Within the reach the display sweep looks for leftover copies after a restart (a display may span
                 // several cells, as wide as a wardrobe).
@@ -222,6 +250,7 @@ public final class ShopFixtureCatalog {
     }
 
     public static void reload(@Nonnull ClassLoader loader) {
+        ShopDisplayFit.clear();
         fixtures = load(loader);
     }
 

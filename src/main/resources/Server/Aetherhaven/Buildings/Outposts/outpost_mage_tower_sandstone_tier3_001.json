@@ -1,0 +1,112 @@
+{
+  "id": "outpost_mage_tower_sandstone_tier3_001",
+  "displayName": "Sandstone Mage Tower",
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_mage_tower_sandstone_tier3_001.displayName",
+  "description": "Restore the tower and house alchemists who distill essences for the town.",
+  "prefabPath": "Aetherhaven/MageTowers/Mage_Tower_Sandstone_Tier3_001_Restored.prefab.json",
+  "plotAnchorOffset": [
+    2,
+    -1,
+    5
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 4,
+  "boundsLocal": {
+    "min": [
+      -20,
+      -7,
+      -17
+    ],
+    "max": [
+      17,
+      74,
+      14
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 210
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 96
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 18
+    },
+    {
+      "itemId": "Aetherhaven_Gold_Coin",
+      "count": 3000
+    }
+  ],
+  "pois": [
+    {
+      "localX": -9,
+      "localY": 15,
+      "localZ": -5,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 6,
+      "localY": 15,
+      "localZ": -9,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -5,
+      "localY": 50,
+      "localZ": -2,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 0,
+      "localY": 50,
+      "localZ": -8,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 8,
+      "localY": 2,
+      "localZ": -6,
+      "blockTypeId": "Aetherhaven_Outpost_Stockpile",
+      "interactionKind": "NONE",
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "capacity": 1
+    }
+  ],
+  "tags": [
+    "outpost",
+    "mage_tower"
+  ],
+  "styleId": "outpost",
+  "notPlaceable": true
+}

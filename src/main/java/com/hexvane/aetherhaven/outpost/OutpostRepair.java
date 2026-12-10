@@ -290,6 +290,7 @@ public final class OutpostRepair {
     /** Why a townsfolk cannot be ticked on the crew page, or null when they can. */
     public enum Ineligible {
         NOT_EMPLOYED,
+        KWEEBEC,
         GUARD,
         VISITOR,
         POSTED_ELSEWHERE,

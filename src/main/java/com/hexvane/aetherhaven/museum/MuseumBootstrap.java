@@ -64,6 +64,8 @@ public final class MuseumBootstrap {
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Breaking());
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Damaging());
         host.getEntityStoreRegistry().registerSystem(new MuseumInteriorProtection.Placing());
+        // The Chapter 1 room's statue: towns whose members helped defeat a boss a set piece asks for.
+        host.getEntityStoreRegistry().registerSystem(new MuseumBossDefeats.Deaths());
         // m2-play-code: the lore notes each player has read, heard in every world (the Reading Room fills from them).
         MuseumNotesRead.register(host.getEntityStoreRegistry());
         MuseumNotesCheck.register(); // /ah test museumnotes

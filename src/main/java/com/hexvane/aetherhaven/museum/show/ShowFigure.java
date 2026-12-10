@@ -297,10 +297,23 @@ public final class ShowFigure implements MuseumShow {
 
     /** Spawns a figure with exactly these armour ids (an id the server does not know is written as given; checks only). */
     public static boolean spawnRaw(@Nonnull World world, @Nonnull String modelId, double x, double y, double z, float yaw, @Nonnull String[] armor) {
+        Ref<EntityStore> ref = spawnFigure(world, modelId, x, y, z, yaw, armor, true);
+        return ref != null && ref.isValid();
+    }
+
+    /** Shop figures are derived from their listings. Only the museum owns saved pose entities. */
+    @Nullable
+    public static Ref<EntityStore> spawnShopFigure(World world, Vector3d feet, float yaw, String[] armor, boolean complete) {
+        return spawnFigure(world, MODEL_PREFIX + (complete ? PROUD : REST), feet.x, feet.y, feet.z, yaw, armor, false);
+    }
+
+    @Nullable
+    private static Ref<EntityStore> spawnFigure(World world, String modelId, double x, double y, double z, float yaw,
+                                               String[] armor, boolean persistent) {
         ModelAsset asset = ModelAsset.getAssetMap().getAsset(modelId);
         if (asset == null) {
             LOGGER.atWarning().log("Museum figure: model asset %s is missing; no figure spawned", modelId);
-            return false;
+            return null;
         }
         Store<EntityStore> store = world.getEntityStore().getStore();
         Model model = Model.createScaledModel(asset, 1.0f);
@@ -310,7 +323,12 @@ public final class ShowFigure implements MuseumShow {
         holder.addComponent(HeadRotation.getComponentType(), new HeadRotation(rotation));
         holder.addComponent(ModelComponent.getComponentType(), new ModelComponent(model));
         // false = not a static model: the animation sets come back after a load, so the pose held by Idle survives.
-        holder.addComponent(PersistentModel.getComponentType(), new PersistentModel(new Model.ModelReference(modelId, 1.0f, null, false)));
+        if (persistent) {
+            holder.addComponent(PersistentModel.getComponentType(), new PersistentModel(new Model.ModelReference(modelId, 1.0f, null, false)));
+        } else {
+            holder.ensureComponent(EntityStore.REGISTRY.getNonSerializedComponentType());
+            holder.ensureComponent(com.hypixel.hytale.server.core.modules.entity.component.Intangible.getComponentType());
+        }
         holder.addComponent(ActiveAnimationComponent.getComponentType(), new ActiveAnimationComponent());
         holder.addComponent(BoundingBox.getComponentType(), new BoundingBox(Box.horizontallyCentered(0.8, 2.0, 0.8)));
         holder.addComponent(NetworkId.getComponentType(), new NetworkId(store.getExternalData().takeNextNetworkId()));
@@ -334,8 +352,7 @@ public final class ShowFigure implements MuseumShow {
         }
         worn.setOutdatedEquipment(true);
         holder.putComponent(InventoryComponent.Armor.getComponentType(), worn);
-        Ref<EntityStore> ref = store.addEntity(holder, AddReason.SPAWN);
-        return ref != null && ref.isValid();
+        return store.addEntity(holder, AddReason.SPAWN);
     }
 
     private static boolean right(@Nonnull Found found, @Nonnull Wanted wanted) {

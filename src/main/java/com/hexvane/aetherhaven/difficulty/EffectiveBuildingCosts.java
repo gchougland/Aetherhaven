@@ -53,6 +53,12 @@ public final class EffectiveBuildingCosts {
         return new EffectiveBuildingCosts(base, gold);
     }
 
+    /** A bill fixed elsewhere (a bridge's), taken as it is. */
+    @Nonnull
+    public static EffectiveBuildingCosts of(@Nonnull List<MaterialRequirement> materials, long treasuryGoldCoinCost) {
+        return new EffectiveBuildingCosts(List.copyOf(materials), treasuryGoldCoinCost);
+    }
+
     @Nonnull
     public List<MaterialRequirement> getMaterials() {
         return materials;

@@ -9,6 +9,22 @@
     "NameTranslationKey": {
       "Value": "server.npcRoles.Bluebird.name",
       "Description": "Translation key for NPC name display"
+    },
+    "ReturnRange": {
+      "Value": 1.0,
+      "Description": "Distance from the assigned home at which the resident turns back."
+    },
+    "WanderRadius": {
+      "Value": 1.0,
+      "Description": "Horizontal radius of the area the resident explores around its assigned home."
+    },
+    "MinHeightOverGround": {
+      "Value": 0.5,
+      "Description": "Lower flight height above the ground or water."
+    },
+    "MaxHeightOverGround": {
+      "Value": 1.2,
+      "Description": "Upper flight height above the ground or water."
     }
   },
   "Appearance": {
@@ -23,7 +39,7 @@
   "DefaultPlayerAttitude": "Neutral",
   "MotionControllerList": [
     {
-      "$Comment": "hkmuseum: the base game's Fly controller (Template_Birds_Passive), slowed and kept low so a flyer stays inside a box two cells high.",
+      "$Comment": "Flight height is measured above the first supporting block or fluid surface.",
       "Type": "Fly",
       "MaxHorizontalSpeed": 1.5,
       "MaxClimbSpeed": 1,
@@ -31,8 +47,12 @@
       "MinAirSpeed": 0.2,
       "Acceleration": 2,
       "Deceleration": 2,
-      "MinHeightOverGround": 0.5,
-      "MaxHeightOverGround": 1.2,
+      "MinHeightOverGround": {
+        "Compute": "MinHeightOverGround"
+      },
+      "MaxHeightOverGround": {
+        "Compute": "MaxHeightOverGround"
+      },
       "DesiredAltitudeWeight": 1,
       "MaxRollAngle": 30,
       "MaxTurnSpeed": 270
@@ -49,7 +69,9 @@
           "$Comment": "As the base game's passive birds: back toward the leash point once it strays, else circle it.",
           "Sensor": {
             "Type": "Leash",
-            "Range": 1.0
+            "Range": {
+              "Compute": "ReturnRange"
+            }
           },
           "BodyMotion": {
             "Type": "Seek",
@@ -83,7 +105,9 @@
           },
           "BodyMotion": {
             "Type": "WanderInCircle",
-            "Radius": 1.0,
+            "Radius": {
+              "Compute": "WanderRadius"
+            },
             "MaxHeadingChange": 60,
             "RelativeSpeed": 0.4
           }

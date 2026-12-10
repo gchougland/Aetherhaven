@@ -135,7 +135,7 @@ public final class SnowballHitSystem extends EntityTickingSystem<EntityStore> {
             store.getResource(CollisionModule.get().getTangibleEntitySpatialResourceType());
         tangible.getSpatialStructure().collect(centre, radius, nearby);
         SpatialResource<Ref<EntityStore>, EntityStore> networkSendable =
-            store.getResource(EntityModule.get().getNetworkSendableSpatialResourceType());
+            store.getResource(EntityModule.get().getEntitySpatialResourceType());
         networkSendable.getSpatialStructure().collect(centre, radius, nearby);
         nearby.removeIf(candidate -> !isTarget(store, projectileRef, candidate));
         return nearby;

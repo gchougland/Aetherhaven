@@ -535,24 +535,24 @@ public final class MuseumModularCheck extends AbstractAsyncCommand {
                     return until(() -> Universe.get().getWorld(name[0]) == null, System.currentTimeMillis() + 120000);
                 })
                 .thenCompose(asleep -> {
-                    if (!asleep || !Universe.get().isWorldLoadable(name[0])) {
+                    if (!asleep) {
                         throw new IllegalStateException("sleep: the empty interior did not go to sleep on disk within 120 s");
                     }
                     MuseumPlanGenerator.Generated after = MuseumPlanGenerator.variant(spine -> spine.withShape("straight"));
                     MuseumPlanGenerator.force(after);
-                    facts.add("ASLEEP on disk; the plan is now straight " + after.plan().signature());
+                    facts.add("UNLOADED; the plan is now straight " + after.plan().signature());
                     if (after.plan().signature().equals(first[0])) {
                         failures[0]++;
                     }
                     List<String> second = new ArrayList<>();
                     return openAndRead(home, town[0], second).thenApply(found -> {
                         MuseumInteriorService.OpenReport report = MuseumInteriorService.lastOpen(town[0]);
-                        boolean right = report != null && report.source() == MuseumInteriorService.Source.FROM_DISK && report.rebuilt() && report.cleared() > 0;
+                        boolean right = report != null && report.rebuilt() && (report.source() == MuseumInteriorService.Source.NEW || report.cleared() > 0);
                         if (!right) {
                             failures[0]++;
                         }
                         failures[0] += found;
-                        facts.add("WOKEN " + (right ? "from disk and rebuilt: " : "NOT AS EXPECTED: ") + report);
+                        facts.add("WOKEN " + (right ? "rebuilt: " : "NOT AS EXPECTED: ") + report);
                         facts.addAll(second);
                         return null;
                     }).thenCompose(ignored -> specimenStills("after the change", name[0], after.plan(), facts, failures));

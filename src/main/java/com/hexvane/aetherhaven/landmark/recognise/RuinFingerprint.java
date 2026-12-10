@@ -45,6 +45,7 @@ public final class RuinFingerprint {
     private final String[] palette;
     private final boolean[] keyPalette;
     private final boolean[] softPalette;
+    private final boolean[] requiredPalette;
     private final List<String> mass;
     private final int[] x;
     private final int[] y;
@@ -71,7 +72,7 @@ public final class RuinFingerprint {
     RuinFingerprint(
         @Nonnull String typeId, @Nonnull String source, @Nonnull String[] palette, @Nonnull Set<String> keys,
         @Nonnull Set<String> soft, @Nonnull List<String> mass, @Nonnull int[] flatCells, @Nonnull int[] flatAvoidColumns, double minScore, double margin, double minKeyShare,
-        int voters
+        int voters, String... required
     ) throws BadFingerprint {
         if (flatCells.length == 0 || flatCells.length % 4 != 0) {
             throw new BadFingerprint("cells must be a list of x, y, z, palette index");
@@ -87,9 +88,18 @@ public final class RuinFingerprint {
         this.palette = palette.clone();
         this.keyPalette = new boolean[palette.length];
         this.softPalette = new boolean[palette.length];
+        Set<String> requiredNames = Set.copyOf(List.of(required));
+        this.requiredPalette = new boolean[palette.length];
+        if (!List.of(palette).containsAll(requiredNames)) {
+            throw new BadFingerprint("required block missing from palette");
+        }
         for (int i = 0; i < palette.length; i++) {
             keyPalette[i] = keys.contains(palette[i]);
             softPalette[i] = soft.contains(palette[i]);
+            requiredPalette[i] = requiredNames.contains(palette[i]);
+            if (requiredPalette[i] && softPalette[i]) {
+                throw new BadFingerprint(palette[i] + " cannot be required and soft");
+            }
             if (keyPalette[i] && softPalette[i]) {
                 throw new BadFingerprint(palette[i] + " is both a key and soft: a block the generator may leave out cannot vote");
             }
@@ -192,7 +202,7 @@ public final class RuinFingerprint {
         return new RuinFingerprint(
             type, source, palette.toArray(String[]::new), keys, soft, strings(o, "mass"), ints(o, "cells"),
             ints(o, "avoidColumns"), doubleOr(o, "minScore", 0.75), doubleOr(o, "margin", 0.25), doubleOr(o, "minKeyShare", 0.4),
-            o.has("voters") ? intOf(o.get("voters"), "voters") : 0);
+            o.has("voters") ? intOf(o.get("voters"), "voters") : 0, strings(o, "required").toArray(String[]::new));
     }
 
     @Nonnull
@@ -325,6 +335,11 @@ public final class RuinFingerprint {
     /** The number of cells that vote. */
     public int keyCount() {
         return keyCount;
+    }
+
+    /** A loaded cell of this kind must match, even when the rest of the structure is intact. */
+    boolean isRequired(int paletteIndex) {
+        return requiredPalette[paletteIndex];
     }
 
     /** The share of the cells that count which must match before the ruin is recognised (0.75 for the shipped ruins). */

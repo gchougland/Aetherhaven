@@ -1,0 +1,39 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+$C.@PageOverlay { LayoutMode: Middle;
+  Group #MountHerdRoot { Anchor: (Width: 1020, Height: 640); Background: $T.@Panel; Padding: (Full: 22); LayoutMode: Top;
+    Label #Title { Anchor: (Height: 36); Style: (...$C.@TitleStyle, TextColor: #e8c984, HorizontalAlignment: Center); Text: "My Horses"; }
+    Group { FlexWeight: 1; LayoutMode: Left;
+
+      Group #PreviewFrame { Anchor: (Width: 520, Right: 14); Background: $T.@Inset; Padding: (Full: 6); LayoutMode: Full;
+        PrefabPreviewComponent #MountPreview {
+          Anchor: (Full: 0);
+          AllowDragYaw: true;
+          AllowDragPitch: true;
+          AllowZoom: true;
+          AllowPan: false;
+          ShowAnchor: false;
+        }
+        Label #PreviewHint {
+          Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a8b4c0, HorizontalAlignment: Center);
+          Anchor: (Left: 0, Right: 0, Bottom: 8, Height: 18);
+          Text: "Drag to turn, scroll to zoom";
+          HitTestVisible: false;
+        }
+      }
+
+      Group { FlexWeight: 1; Background: $T.@Inset; Padding: (Full: 12); LayoutMode: Top;
+        Label #HerdCount { Anchor: (Height: 22, Bottom: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a8b4c0); Text: ""; }
+        Group #HorseRows { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle; Anchor: (Bottom: 10); }
+        Label #ChosenName { Anchor: (Height: 26); Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #e8c984); Text: ""; }
+        Label #ChosenStats { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #e8dcc8); Text: ""; }
+        Label #ChosenState { Anchor: (Height: 20, Bottom: 8); Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a8b4c0); Text: ""; }
+        $C.@TextButton #RideButton { Anchor: (Height: 34, Bottom: 8); Text: "Ride this one"; }
+        $C.@TextButton #SellButton { Anchor: (Height: 34, Bottom: 8); Text: "Sell"; }
+        $C.@TextButton #NewHorseButton { Anchor: (Height: 34); Text: "Buy another horse"; }
+      }
+    }
+  }
+}

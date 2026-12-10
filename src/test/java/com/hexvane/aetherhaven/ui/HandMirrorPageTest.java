@@ -191,7 +191,7 @@ class HandMirrorPageTest {
         assertEquals(3, glow.quantity());
         assertNull(glow.rarity());
 
-        assertNull(Piece.of(plain("Aetherhaven_Hand_Mirror", 1), (short) 0, HandMirrorPageTest::nameKey), "Only jewelry is listed");
+        assertNull(Piece.of(plain("Ingredient_Bar_Iron", 1), (short) 0, HandMirrorPageTest::nameKey), "Only jewelry is listed");
         assertNull(Piece.of(null, (short) 0, HandMirrorPageTest::nameKey));
         assertNull(Piece.of(ItemStack.EMPTY, (short) 0, HandMirrorPageTest::nameKey));
     }

@@ -16,7 +16,7 @@ final class AetherhavenBuildingIconsTestCommand extends AbstractAsyncCommand {
     AetherhavenBuildingIconsTestCommand(){super("buildingicons","Generate all new Core building icons with the plot creator");setPermissionGroups("hytale:WorldEditor");}
     @Override protected CompletableFuture<Void> executeAsync(CommandContext ctx){
         var plugin=AetherhavenPlugin.get();var failed=new ArrayList<String>();int generated=0;
-        for(String kind:List.of("alchemist","doctor","druid","monster_hunter","warehouse","crafter","leatherworker","simple_workplace","halloween")){
+        for(String kind:List.of("alchemist","doctor","druid","monster_hunter","warehouse","crafter","leatherworker","simple_workplace","halloween","player_shop")){
             String id="plot_"+kind;
             try{
                 var def=plugin.getConstructionCatalog().get(id);

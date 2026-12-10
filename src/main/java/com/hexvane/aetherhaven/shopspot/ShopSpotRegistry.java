@@ -72,12 +72,16 @@ public final class ShopSpotRegistry {
      */
     public boolean removeKeepingListing(@Nonnull ShopSpotRecord record) {
         remove(record.getSpotId());
-        if (!ShopSpotListingReturns.isReturnable(record) || heldReturns.contains(record)) {
-            return false;
+        boolean kept = false;
+        for (var slot : record.slots()) {
+            if (ShopSpotListingReturns.isReturnable(slot)
+                    && heldReturns.stream().noneMatch(held -> held.getSpotId().equals(slot.getSpotId()))) {
+                slot.setDisplayEntityUuid(null);
+                heldReturns.add(slot);
+                kept = true;
+            }
         }
-        record.setDisplayEntityUuid(null);
-        heldReturns.add(record);
-        return true;
+        return kept;
     }
 
     public boolean hasHeldReturns() {
@@ -106,13 +110,18 @@ public final class ShopSpotRegistry {
     }
 
     public void put(@Nonnull ShopSpotRecord record) {
-        byId.put(record.getSpotId(), record);
+        record = record.fixtureOwner();
+        for (var slot : record.slots()) {
+            if (slot != record) slot.copyFixtureLocation(record);
+            byId.put(slot.getSpotId(), slot);
+        }
         byBlockKey.put(blockKey(record.getBlockX(), record.getBlockY(), record.getBlockZ()), record.getSpotId());
     }
 
     public void remove(@Nonnull UUID spotId) {
         ShopSpotRecord r = byId.remove(spotId);
         if (r != null) {
+            for (var slot : r.slots()) byId.remove(slot.getSpotId());
             byBlockKey.remove(blockKey(r.getBlockX(), r.getBlockY(), r.getBlockZ()));
         }
     }
@@ -130,14 +139,14 @@ public final class ShopSpotRegistry {
 
     @Nonnull
     public List<ShopSpotRecord> allRecords() {
-        return new ArrayList<>(byId.values());
+        return byId.values().stream().filter(r -> r.fixtureOwner() == r).toList();
     }
 
     @Nonnull
     public List<ShopSpotRecord> listForPlot(@Nonnull UUID plotId) {
         List<ShopSpotRecord> out = new ArrayList<>();
         for (ShopSpotRecord r : byId.values()) {
-            if (plotId.equals(r.getPlotId())) {
+            if (r.fixtureOwner() == r && plotId.equals(r.getPlotId())) {
                 out.add(r);
             }
         }

@@ -46,7 +46,7 @@ public final class ShopSpotPurchaseService {
         @Nonnull Vector3i targetBlock,
         int batchCount
     ) {
-        if (!executeBuy(playerRef, commandBuffer.getStore(), commandBuffer, context, targetBlock, batchCount)) {
+        if (!executeBuy(playerRef, commandBuffer.getStore(), commandBuffer, context, targetBlock, null, batchCount)) {
             fail(context);
         } else {
             context.getState().state = InteractionState.Finished;
@@ -60,7 +60,12 @@ public final class ShopSpotPurchaseService {
         @Nonnull Vector3i targetBlock,
         int batchCount
     ) {
-        return executeBuy(playerRef, store, null, null, targetBlock, batchCount);
+        return executeBuy(playerRef, store, null, null, targetBlock, null, batchCount);
+    }
+
+    public static boolean handleBuyFromUi(Ref<EntityStore> playerRef, Store<EntityStore> store, Vector3i targetBlock,
+                                           UUID listing, int batchCount) {
+        return executeBuy(playerRef, store, null, null, targetBlock, listing, batchCount);
     }
 
     private static boolean executeBuy(
@@ -69,6 +74,7 @@ public final class ShopSpotPurchaseService {
         @Nullable CommandBuffer<EntityStore> commandBuffer,
         @Nullable InteractionContext context,
         @Nonnull Vector3i targetBlock,
+        @Nullable UUID listing,
         int batchCount
     ) {
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
@@ -78,8 +84,13 @@ public final class ShopSpotPurchaseService {
         World world = store.getExternalData().getWorld();
         ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
         ShopSpotRecord record = resolveRecord(world, registry, targetBlock);
-        if (record == null) {
-            return false;
+        if (record == null) return false;
+        if (listing != null) {
+            var selected = registry.get(listing);
+            if (selected == null || selected.fixtureOwner() != record) return false;
+            record = selected;
+        } else {
+            record = ShopFixtureSlots.aimed(world, store, playerRef, registry, record, null);
         }
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord town = tm.getTown(record.getTownId());
@@ -176,10 +187,11 @@ public final class ShopSpotPurchaseService {
         if (commandBuffer != null) {
             ShopSpotDisplayService.syncDisplay(world, store, commandBuffer, plugin, registry, record, town);
         } else {
+            ShopSpotRecord purchased = record;
             world.execute(() -> {
                 Store<EntityStore> s = world.getEntityStore().getStore();
                 if (s != null) {
-                    ShopSpotDisplayService.syncDisplay(world, s, null, plugin, registry, record, town);
+                    ShopSpotDisplayService.syncDisplay(world, s, null, plugin, registry, purchased, town);
                 }
             });
         }
@@ -255,6 +267,9 @@ public final class ShopSpotPurchaseService {
             return;
         }
         UUID playerUuid = uc.getUuid();
+        var active = store.getComponent(playerRef, InventoryComponent.Hotbar.getComponentType());
+        ItemStack inHand = active == null ? null : active.getInventory().getItemStack(active.getActiveSlot());
+        record = ShopFixtureSlots.aimed(world, store, playerRef, registry, record, inHand);
         var letRole = com.hexvane.aetherhaven.tenancy.TenancyHooks.listRole(town, record, playerUuid);
         if (letRole == com.hexvane.aetherhaven.tenancy.TenancyHooks.ListRole.REFUSED) {
             notify(playerRef, commandBuffer, com.hexvane.aetherhaven.tenancy.TenancyHooks.listRefusal());
@@ -289,11 +304,9 @@ public final class ShopSpotPurchaseService {
         }
         // Typed displays: a weapon rack takes weapons and tools, a mannequin armour, and so on.
         ItemStack held = hotbar.getInventory().getItemStack(hotbar.getActiveSlot());
-        var displayBlock = com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.blockType(
-            world, record.getBlockX(), record.getBlockY(), record.getBlockZ());
-        var fixture = displayBlock == null ? null : com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog.get(displayBlock.getId());
+        var fixture = ShopFixtureSlots.fixture(world, record);
         if (!ItemStack.isEmpty(held) && fixture != null
-            && !com.hexvane.aetherhaven.shopdisplay.ShopDisplayKinds.displayAccepts(displayBlock.getId(), held.getItemId())) {
+            && !ShopFixtureSlots.accepts(fixture, record, held.getItemId())) {
             notify(playerRef, commandBuffer, com.hexvane.aetherhaven.shopdisplay.ShopDisplays.wrongKind(fixture.accepts()));
             fail(context);
             return;

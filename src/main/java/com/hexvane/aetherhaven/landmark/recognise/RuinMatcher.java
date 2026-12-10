@@ -289,6 +289,9 @@ public final class RuinMatcher {
                 unloaded++;
             } else if (id == b.paletteIds[palette]) {
                 matched++;
+            } else if (f.isRequired(palette)) {
+                // For example, the older grasslands story scenery shares the temple masonry but has no portal.
+                return new Scored(h, 0, 0, 0, view.boxLoaded(h.box()));
             } else if (id != AIR && f.isSoft(palette) && !b.ruinIds.contains(id)) {
                 // The generator writes this block only into air, and something that is no part of a ruin is here:
                 // the hillside was. Neither for nor against.

@@ -216,7 +216,7 @@ public final class MuseumInteriorService {
                 LOG.atInfo().log("Museum interior %s: woken from its folder", name);
             } else {
                 world = InstancesPlugin.get().spawnInstance(layout.template(), name, home, returnPoint, config -> {
-                    config.setDeleteOnRemove(false);
+                    config.setDeleteOnRemove(true);
                     if (com.hypixel.hytale.server.core.asset.type.gameplay.GameplayConfig.getAssetMap().getAsset(GAMEPLAY_CONFIG) != null) {
                         config.setGameplayConfig(GAMEPLAY_CONFIG);
                     }

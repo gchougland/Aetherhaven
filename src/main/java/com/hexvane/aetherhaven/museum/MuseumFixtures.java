@@ -470,6 +470,11 @@ public final class MuseumFixtures {
                 MuseumWing wing = wing(wingId);
                 return wing != null && MuseumPolicy.shown(museum, wing, itemId);
             }
+
+            @Override
+            public boolean bossDefeated(@Nonnull String bossId) {
+                return museum != null && museum.bossDefeated(bossId);
+            }
         };
     }
 
@@ -952,7 +957,8 @@ public final class MuseumFixtures {
         }
         // m2-play-code: a mounted beast is a specimen, the static model with no Idle; one an older jar stood with its
         // animation sets is taken away here and stood up again static.
-        int animated = com.hexvane.aetherhaven.museum.show.ShowSpecimen.removeAnimatedNear(world, specimen.model(), x, y, z);
+        // A posed statue is meant to play its Idle (its held pose); only a mounted beast is put back static.
+        int animated = specimen.posed() ? 0 : com.hexvane.aetherhaven.museum.show.ShowSpecimen.removeAnimatedNear(world, specimen.model(), x, y, z);
         if (animated > 0) {
             LOG.atInfo().log("Museum: set piece %s: %s animated %s replaced by the static model", piece.id(), animated, specimen.model());
         }
@@ -961,7 +967,7 @@ public final class MuseumFixtures {
         }
         float yaw = (float) ((((specimen.yawDegrees() + 90.0 * place.rotation()) % 360.0) + 360.0) % 360.0);
         float scale = specimen.scale() > 0 ? (float) specimen.scale() : 1f;
-        boolean spawned = com.hexvane.aetherhaven.museum.show.ShowSpecimen.spawnStill(world, specimen.model(), x, y, z, 0f, yaw, 0f, scale, true) != null;
+        boolean spawned = com.hexvane.aetherhaven.museum.show.ShowSpecimen.spawnStill(world, specimen.model(), x, y, z, 0f, yaw, 0f, scale, !specimen.posed()) != null;
         if (spawned) {
             LOG.atInfo().log("Museum: set piece %s stood %s at %.2f,%.2f,%.2f yaw %.0f scale %.2f", piece.id(), specimen.model(), x, y, z, yaw, scale);
         }

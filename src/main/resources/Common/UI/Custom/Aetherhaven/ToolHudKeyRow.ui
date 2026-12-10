@@ -1,0 +1,71 @@
+// One window row: a key cap, the action name, then what it does now.
+// The cap shows the action's default key (or the player's calibrated key). The client never tells the server
+// which key a player bound, so the cap is text the server sends (docs/design/INPUT_ACTIONS_AND_TOOL_KEYS.md).
+// #ModCap holds a modifier ("Shift") and is hidden unless used.
+
+Group #KeyRow {
+  LayoutMode: Left;
+  Anchor: (Vertical: 3);
+
+  Group #CapWrap {
+    LayoutMode: Left;
+    Anchor: (Width: 96, Right: 8);
+
+    Group #ModCap {
+      LayoutMode: Left;
+      Anchor: (Height: 22, Right: 4);
+      Padding: (Full: 1);
+      Background: PatchStyle(Color: #6d7d90);
+      Visible: false;
+
+      Group {
+        LayoutMode: Left;
+        Padding: (Horizontal: 6);
+        Background: PatchStyle(Color: #222b36);
+
+        Label #ModCapLabel {
+          Style: (FontSize: 12, RenderBold: true, RenderUppercase: true, TextColor: #ccd8e8, VerticalAlignment: Center);
+          Text: "";
+        }
+      }
+    }
+
+    Group #KeyCap {
+      LayoutMode: Left;
+      Anchor: (Height: 22);
+      Padding: (Full: 1);
+      Background: PatchStyle(Color: #6d7d90);
+
+      Group {
+        LayoutMode: Left;
+        Padding: (Horizontal: 6);
+        Background: PatchStyle(Color: #222b36);
+
+        Label #KeyCapLabel {
+          Style: (FontSize: 12, RenderBold: true, RenderUppercase: true, TextColor: #ccd8e8, VerticalAlignment: Center);
+          Text: "";
+        }
+      }
+    }
+  }
+
+  Group #ActionWrap {
+    LayoutMode: Top;
+    Anchor: (Width: 128, Right: 8);
+
+    Label #ActionLabel {
+      Style: (FontSize: 14, RenderBold: true, TextColor: #e6edf5, Wrap: true);
+      Text: "";
+    }
+  }
+
+  Group #DescWrap {
+    FlexWeight: 1;
+    LayoutMode: Top;
+
+    Label #DescLabel {
+      Style: (FontSize: 14, TextColor: #96a9be, Wrap: true);
+      Text: "";
+    }
+  }
+}

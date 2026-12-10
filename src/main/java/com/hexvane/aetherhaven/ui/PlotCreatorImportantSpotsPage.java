@@ -236,8 +236,8 @@ public final class PlotCreatorImportantSpotsPage
             return ranked;
         }
         out.add(PlotCreatorSpotEntry.of(PlotCreatorSubstepType.MANAGEMENT_BLOCK, 1));
-        for(String block:com.hexvane.aetherhaven.plotcreator.CoreBuildingSpecialties.required(session.getDraft(),AetherhavenPlugin.get()))
-            out.add(new PlotCreatorSpotEntry(PlotCreatorSubstepType.SPECIALTY_BLOCK,1,block));
+        for(var need:com.hexvane.aetherhaven.plotcreator.CoreBuildingSpecialties.requiredCounts(session.getDraft(),AetherhavenPlugin.get()).entrySet())
+            out.add(new PlotCreatorSpotEntry(PlotCreatorSubstepType.SPECIALTY_BLOCK,need.getValue(),need.getKey()));
         for (PlotCreatorSubstepType type : PlotCreatorSubstepType.values()) {
             if(type==PlotCreatorSubstepType.SPECIALTY_BLOCK)continue;
             if (type == PlotCreatorSubstepType.MANAGEMENT_BLOCK) {

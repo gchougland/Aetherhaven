@@ -209,6 +209,7 @@ final class MuseumEightWaysCheck extends AbstractAsyncCommand {
 
     /** Interior thread. A floor, the eight fixture blocks and a stone basin with a glass front for the tank. */
     private static int lay(World world, Stub stub) {
+        MuseumGalleryRetention.markEdited(world);
         String floor = null;
         for (String candidate : List.of("Rock_Marble_Brick", "Rock_Stone", "Soil_Dirt")) {
             if (floor == null && BlockType.getAssetMap().getIndex(candidate) >= 0) {

@@ -80,6 +80,9 @@ public final class BardMusicProximitySystem extends EntityTickingSystem<EntitySt
         }
 
         UUID playerId = uuidComponent.getUuid();
+        if (com.hexvane.aetherhaven.stables.track.TrainingSession.playingMusic(playerId)) {
+            return; // the horse course has its own music; this picks up again after the lesson
+        }
         BardMusicProximityState proximityState = store.getResource(BardMusicProximityState.getResourceType());
         boolean alreadyListening = proximityState.isListening(playerId);
 

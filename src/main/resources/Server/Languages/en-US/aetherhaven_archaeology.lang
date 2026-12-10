@@ -1,6 +1,8 @@
 # Archaeology: dig spots, the trowel and the twelve relics.
 items.Aetherhaven_Dig_Spot.name=Dig Spot
 items.Aetherhaven_Dig_Spot.description=A mound of freshly turned earth. Something is buried under it.
+items.Aetherhaven_Dig_Spot_Practice.name=Practice Mound
+items.Aetherhaven_Dig_Spot_Practice.description=A mound from the Curator for learning to dig. Set it on open ground in town and dig it. It holds nothing worth keeping.
 items.Aetherhaven_Trowel.name=Trowel
 items.Aetherhaven_Trowel.description=Digs two layers at a stroke in the dig pits around your town. Mind the crust over a find.
 
@@ -9,6 +11,7 @@ digSpot.hint=Press [{key}] to dig here
 dig.needTrowel=You need a {item} in your pack to dig here. Craft one at the Town Planning Desk.
 dig.notMember=Only the people of {town} may dig here.
 dig.nothing=Nothing but loose earth here.
+dig.outsideTown=This mound is outside your town. Claim the land for your town to dig here.
 dig.packFull=Your pack is full. Make some room and dig again for the rest.
 dig.found=You dug up {count} {item}.
 dig.relic=A relic! You unearthed the {item}.

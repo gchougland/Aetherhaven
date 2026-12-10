@@ -1,0 +1,11 @@
+// Development only: does a Custom UI KeyDown binding say which key was pressed? (/ah test keys keydown)
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$C.@PageOverlay { LayoutMode: Middle;
+  Group { Anchor: (Width: 620, Height: 300); Background: $T.@Panel; Padding: (Full: 22); LayoutMode: Top;
+    Label { Text: "Key test: press keys"; Anchor: (Height: 34); Style: (...$C.@TitleStyle, HorizontalAlignment: Center); }
+    Label { Text: "Click the box, then press a few keys (letters, Enter, arrows). Every KeyDown the page hears is printed to chat. Press Escape to close."; Anchor: (Height: 60, Bottom: 8); Style: (...$C.@DefaultLabelStyle, FontSize: 14, Wrap: true); }
+    $C.@TextField #KeySpikeField { Anchor: (Height: 34, Bottom: 10); PlaceholderText: "Click here, then press keys"; MaxLength: 40; }
+    Label #KeySpikeLast { Anchor: (Height: 60); Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #e8c984, Wrap: true); Text: ""; }
+  }
+}

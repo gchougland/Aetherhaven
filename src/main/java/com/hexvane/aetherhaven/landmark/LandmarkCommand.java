@@ -310,6 +310,7 @@ public final class LandmarkCommand extends AbstractCommandCollection {
                     }
                 }
                 case FEATURE_OFF -> ctx.sendMessage(text("cmd.off"));
+                case WRONG_WORLD -> ctx.sendMessage(text("cmd.wrongWorld"));
                 default -> {
                     StringJoiner known = new StringJoiner(", ");
                     for (LandmarkType t : LandmarkTypeCatalog.get().all()) {

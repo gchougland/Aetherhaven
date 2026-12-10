@@ -298,7 +298,7 @@ public final class ProductionStorageUnlocksPage extends AetherhavenInteractiveCu
     @Nonnull
     private static Message itemLineDisplayName(@Nonnull WorkplaceUnlockCatalog.UnlockLine line, @Nullable Item it) {
         if (it != null && it.getTranslationKey() != null && !it.getTranslationKey().isBlank()) {
-            return Message.translation(it.getTranslationKey());
+            return it.getTranslationMessage();
         }
         return Message.raw(line.itemId());
     }
@@ -496,7 +496,7 @@ public final class ProductionStorageUnlocksPage extends AetherhavenInteractiveCu
         Item unlockedItem = Item.getAssetMap().getAsset(itemId);
         Message unlockedLabel =
             unlockedItem != null && unlockedItem.getTranslationKey() != null && !unlockedItem.getTranslationKey().isBlank()
-                ? Message.translation(unlockedItem.getTranslationKey())
+                ? unlockedItem.getTranslationMessage()
                 : Message.raw(itemId);
         NotificationUtil.sendNotification(
             pr.getPacketHandler(),

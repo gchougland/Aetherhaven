@@ -1,6 +1,10 @@
 {
   "id": "aetherhaven_dig_spots",
   "pityDigs": 6,
+  "failedDig": [
+    { "itemId": "Soil_Clay", "weight": 50, "min": 2, "max": 4 },
+    { "itemId": "Rubble_Stone", "weight": 50, "min": 2, "max": 4 }
+  ],
   "tiers": [
     {
       "id": "common",
@@ -8,13 +12,21 @@
       "weight": 60,
       "relic": false,
       "entries": [
-        { "itemId": "Soil_Clay", "weight": 30, "min": 2, "max": 4 },
-        { "itemId": "Ingredient_Bone_Fragment", "weight": 25, "min": 2, "max": 5 },
-        { "itemId": "Rubble_Stone", "weight": 25, "min": 2, "max": 4 },
-        { "itemId": "Aetherhaven_Gold_Coin", "weight": 20, "min": 5, "max": 10 },
-        { "itemId": "Deco_Coral_Shell", "weight": 8, "min": 1, "max": 2 },
-        { "itemId": "Deco_Coral_Shell_Swirly", "weight": 6, "min": 1, "max": 1 },
-        { "itemId": "Deco_Coral_Shell_Sanddollar", "weight": 6, "min": 1, "max": 1 }
+        { "itemId": "Deco_Pot_Clay_Broken", "weight": 16, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Human_Ruins_Pot_Small", "weight": 12, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Human_Ruins_Pot", "weight": 8, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Village_Pot", "weight": 8, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Feran_Pot", "weight": 7, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Jungle_Pot", "weight": 7, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Ancient_Pot", "weight": 6, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Temple_Scarak_Pot", "weight": 5, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Temple_Wind_Pot", "weight": 4, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Temple_Light_Pot", "weight": 4, "min": 1, "max": 1 },
+        { "itemId": "Furniture_Temple_Dark_Pot", "weight": 3, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Gold_Coin", "weight": 14, "min": 5, "max": 10 },
+        { "itemId": "Deco_Coral_Shell", "weight": 4, "min": 1, "max": 2 },
+        { "itemId": "Deco_Coral_Shell_Swirly", "weight": 3, "min": 1, "max": 1 },
+        { "itemId": "Deco_Coral_Shell_Sanddollar", "weight": 3, "min": 1, "max": 1 }
       ]
     },
     {
@@ -23,19 +35,47 @@
       "weight": 28,
       "relic": false,
       "entries": [
-        { "itemId": "Rock_Gem_Topaz", "weight": 14, "min": 1, "max": 1 },
-        { "itemId": "Rock_Gem_Sapphire", "weight": 12, "min": 1, "max": 1 },
-        { "itemId": "Rock_Gem_Emerald", "weight": 12, "min": 1, "max": 1 },
-        { "itemId": "Rock_Gem_Ruby", "weight": 10, "min": 1, "max": 1 },
-        { "itemId": "Tool_Pickaxe_Crude", "weight": 10, "min": 1, "max": 1 },
-        { "itemId": "Tool_Hatchet_Crude", "weight": 10, "min": 1, "max": 1 },
-        { "itemId": "Tool_Sickle_Steel_Rusty", "weight": 8, "min": 1, "max": 1 },
-        { "itemId": "Deco_Pot_Clay_Broken", "weight": 10, "min": 1, "max": 1 },
-        { "itemId": "Aetherhaven_Strongbox_Wooden", "weight": 10, "min": 1, "max": 1 },
-        { "itemId": "Aetherhaven_Strongbox_Iron", "weight": 4, "min": 1, "max": 1 },
-        { "itemId": "Ore_Copper", "weight": 8, "min": 2, "max": 4 },
-        { "itemId": "Ore_Iron", "weight": 6, "min": 1, "max": 3 },
-        { "itemId": "Ore_Silver", "weight": 3, "min": 1, "max": 2 }
+        { "itemId": "Rock_Gem_Topaz", "weight": 8, "min": 1, "max": 1 },
+        { "itemId": "Rock_Gem_Sapphire", "weight": 7, "min": 1, "max": 1 },
+        { "itemId": "Rock_Gem_Emerald", "weight": 7, "min": 1, "max": 1 },
+        { "itemId": "Rock_Gem_Ruby", "weight": 6, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Strongbox_Wooden", "weight": 8, "min": 1, "max": 1 },
+        { "itemId": "Aetherhaven_Strongbox_Iron", "weight": 3, "min": 1, "max": 1 },
+
+        { "itemId": "Weapon_Battleaxe_Stone_Trork", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Mace_Stone_Trork", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Spear_Stone_Trork", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Armor_Trork_Head", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Armor_Trork_Chest", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Armor_Trork_Hands", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Armor_Trork_Legs", "weight": 2, "min": 1, "max": 1 },
+
+        { "itemId": "Armor_Kweebec_Head", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Armor_Kweebec_Chest", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Club_Tribal", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Axe_Tribal", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Blowgun_Tribal", "weight": 2, "min": 1, "max": 1 },
+
+        { "itemId": "Weapon_Sword_Bone", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Spear_Bone", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Daggers_Bone", "weight": 2, "min": 1, "max": 1 },
+
+        { "itemId": "Weapon_Sword_Doomed", "weight": 1, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Shield_Doomed", "weight": 1, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Shortbow_Doomed", "weight": 1, "min": 1, "max": 1 },
+
+        { "itemId": "Weapon_Club_Scrap_Washboard", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Shield_Scrap_Spiked", "weight": 2, "min": 1, "max": 1 },
+
+        { "itemId": "Weapon_Sword_Steel_Rusty", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Shield_Rusty", "weight": 2, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Crossbow_Ancient_Steel", "weight": 1, "min": 1, "max": 1 },
+        { "itemId": "Armor_Steel_Ancient_Head", "weight": 1, "min": 1, "max": 1 },
+        { "itemId": "Armor_Steel_Ancient_Chest", "weight": 1, "min": 1, "max": 1 },
+        { "itemId": "Armor_Steel_Ancient_Hands", "weight": 1, "min": 1, "max": 1 },
+        { "itemId": "Armor_Steel_Ancient_Legs", "weight": 1, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Spellbook_Rekindle_Embers", "weight": 1, "min": 1, "max": 1 },
+        { "itemId": "Weapon_Longsword_Scarab", "weight": 1, "min": 1, "max": 1 }
       ]
     },
     {

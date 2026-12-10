@@ -1,0 +1,11 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/AetherWalk/HeartGain.ogg"
+      ]
+    }
+  ],
+  "Volume": 0,
+  "MaxInstance": 4
+}

@@ -1,0 +1,25 @@
+$C = "../Common.ui";
+
+// One outpost in the journal's list (classic). #Picked shows on the chosen one.
+Button #OutpostsJournalEntry {
+  Anchor: (Height: 70, Bottom: 6);
+  Background: (TexturePath: "../Common/ContainerPanelPatch.png", Border: 4);
+  Style: (Default: (Background: #000000(0.0)), Hovered: (Background: #ffffff(0.08)), Pressed: (Background: #ffffff(0.12)));
+
+  Group #Picked { Anchor: (Full: 0); Visible: false; HitTestVisible: false; Background: #edc486(0.10);
+    Group { Anchor: (Left: 0, Top: 0, Bottom: 0, Width: 4); Background: #edc486; }
+  }
+  Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Horizontal: 8, Vertical: 6); HitTestVisible: false;
+    Group { LayoutMode: Full; Anchor: (Width: 52, Height: 52, Right: 10, Top: 3); Background: #0f1620(0.8); Padding: 4;
+      AssetImage #RowIcon { Anchor: (Full: 0); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+    }
+    Group { LayoutMode: Top; FlexWeight: 1;
+      Label #RowName { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, TextColor: #f0e6d2); Text: ""; }
+      Label #RowState { Anchor: (Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #c8c2b0); Text: ""; }
+      Group { LayoutMode: Left; Anchor: (Height: 18);
+        ItemIcon #RowSpecialtyItem { Anchor: (Width: 16, Height: 16, Right: 4, Top: 1); }
+        Label #RowWork { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #edc486); Text: ""; }
+      }
+    }
+  }
+}

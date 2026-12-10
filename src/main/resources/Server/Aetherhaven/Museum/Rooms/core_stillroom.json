@@ -248,7 +248,7 @@
       ],
       "kind": "apothecary_rack",
       "facing": "north",
-      "seats": 3
+      "seats": 2
     },
     {
       "mount": "rack_town",
@@ -259,6 +259,11 @@
       "mount": "rack_town",
       "seat": 2,
       "itemId": "Aetherhaven_Purification_Powder"
+    },
+    {
+      "mount": "rack_town",
+      "seat": 3,
+      "itemId": "Aetherhaven_Verdant_Catalyst"
     }
   ],
   "habitats": [],

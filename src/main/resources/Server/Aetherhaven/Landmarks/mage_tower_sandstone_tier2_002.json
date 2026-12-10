@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:mage_tower_sandstone_tier2_002",
+  "nameKey": "aetherhaven_landmarks.type.mage_tower_sandstone_tier2_002.name",
+  "descriptionKey": "aetherhaven_landmarks.type.mage_tower_sandstone_tier2_002.desc",
+  "tags": [
+    "ruin",
+    "mage_tower",
+    "undead",
+    "outpost",
+    "overworld",
+    "zone2",
+    "tier2"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments.Unique.Mage_Towers.Sandstone.Tier_2.Monuments_MageTower_Sandstone_Tier2_002"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        5,
+        0,
+        -1
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        4,
+        0,
+        5
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -25,
+      -7,
+      -26
+    ],
+    "max": [
+      17,
+      57,
+      26
+    ]
+  },
+  "entry": {
+    "min": [
+      -25,
+      -7,
+      -26
+    ],
+    "max": [
+      17,
+      57,
+      26
+    ]
+  },
+  "roster": {
+    "rule": "authored_guardians",
+    "slots": [
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -15.0121,
+          33.2541,
+          6.5608
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -12.7361,
+          16.3008,
+          0.6343
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -12.1831,
+          18.1946,
+          -12.6917
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -10.6485,
+          6.1906,
+          -0.7276
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          -7.7552,
+          10.4179,
+          15.0762
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          -7.4859,
+          26.5296,
+          -4.3394
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          -6.392,
+          10.4812,
+          0.3782
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          -4.5474,
+          26.4072,
+          17.5296
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          0.6081,
+          10.2319,
+          15.1484
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          1.5352,
+          41.0418,
+          -3.8491
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          2.1309,
+          41.0965,
+          5.1957
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          3.3421,
+          26.325,
+          -3.1972
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          3.5383,
+          17.4583,
+          13.8769
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          3.9637,
+          5.1359,
+          12.7296
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          5.9085,
+          15.2792,
+          -6.2924
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          6.8947,
+          26.2543,
+          12.0914
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          7.0623,
+          1.3591,
+          -1.338
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          12.1098,
+          1.3498,
+          0.0141
+        ]
+      }
+    ],
+    "boss": null
+  },
+  "clearable": true,
+  "respawn": "Never",
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:mage_tower_sandstone_tier2_002",
+    "repairedPrefab": "Aetherhaven/MageTowers/Mage_Tower_Sandstone_Tier2_002_Restored.prefab.json",
+    "constructionId": "outpost_mage_tower_sandstone_tier2_002",
+    "beds": 4,
+    "materials": [
+      {
+        "item": "resource:Rock",
+        "count": 140
+      },
+      {
+        "item": "resource:Wood_All",
+        "count": 64
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 12
+      },
+      {
+        "item": "Aetherhaven_Gold_Coin",
+        "count": 2000
+      }
+    ],
+    "product": "essences",
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 30
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

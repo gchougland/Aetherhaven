@@ -133,7 +133,8 @@ public final class NpcShopSpotBuyerService {
             return Result.UNAVAILABLE;
         }
         ShopPriceEntry entry = ShopSpotPricing.entry(plugin, record);
-        int buyBatches = 1;
+        // Building blocks go by the stack, everything else one lot at a time.
+        int buyBatches = ShopperLots.lotsToBuy(entry, itemId, record.getStock());
         int itemQty = entry.itemsForBatchCount(buyBatches);
         if (itemQty <= 0 || itemQty > record.getStock()) {
             return Result.UNAVAILABLE;

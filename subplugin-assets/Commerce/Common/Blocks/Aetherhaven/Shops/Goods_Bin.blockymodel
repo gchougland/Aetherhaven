@@ -429,7 +429,7 @@
           "name": "Fill",
           "position": {
             "x": 0,
-            "y": 5.5,
+            "y": 8.5,
             "z": 0
           },
           "orientation": {
@@ -454,7 +454,7 @@
               "isPiece": false,
               "size": {
                 "x": 22,
-                "y": 11,
+                "y": 17,
                 "z": 22
               }
             },

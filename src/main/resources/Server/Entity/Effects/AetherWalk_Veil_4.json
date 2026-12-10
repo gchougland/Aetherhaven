@@ -1,0 +1,9 @@
+{
+  "$Comment": "AetherhavenWalk: one layer of the black fade that hides the camera hand-back after a conversation. Layers are added/removed by the plugin; Duration is only a safety net.",
+  "OverlapBehavior": "Overwrite",
+  "Duration": 1.6,
+  "Debuff": false,
+  "ApplicationEffects": {
+    "ScreenEffect": "ScreenEffects/AetherWalk_Veil_4.png"
+  }
+}

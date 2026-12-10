@@ -1,11 +1,14 @@
 package com.hexvane.aetherhaven.landmark.map;
 
 import com.hexvane.aetherhaven.landmark.LandmarkState;
+import com.hypixel.hytale.math.util.ChunkUtil;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.LongPredicate;
 import java.util.function.Predicate;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -21,7 +24,11 @@ import javax.annotation.Nullable;
  *       the nearest that are in map range.</li>
  *   <li>Entered: the type's known icon while wild, its cleared icon once cleared or abandoned, the outpost icon when
  *       another town holds it.</li>
- *   <li>Every marker but the viewer's own outposts needs its landmark's chunk loaded.</li>
+ *   <li>Every marker but the viewer's own outposts needs its landmark in the viewer's own loaded range: the chunk
+ *       column has been sent to that player ({@link Viewer#inRange}). A chunk that is merely in memory is not enough:
+ *       the world map loads far chunks for a moment to draw its tiles, and a marker gated on that alone flickers on
+ *       hundreds of blocks away and goes again before the player gets there (design 6.2, "only while in loaded
+ *       range").</li>
  *   <li>Bound to an active quest of one of the viewer's towns: the quest marker, shown at any distance, loaded or
  *       not, entered or not, and never counted in the question mark cap (design 14.6). It wins over every other
  *       marker for that landmark, so a landmark never shows twice.</li>
@@ -85,13 +92,41 @@ public final class LandmarkMarkerRules {
     }
 
     /**
-     * One viewer: the landmarks they entered, their towns, where they stand, and the landmarks bound to their towns'
-     * active quests.
+     * One viewer: the landmarks they entered, their towns, where they stand, the landmarks bound to their towns'
+     * active quests, and the landmarks inside this viewer's own loaded range ({@link #inLoadedRange}). A null
+     * {@code inRange} means only the site's own {@code loaded} flag is asked (engine-free callers and older tests).
      */
-    public record Viewer(@Nonnull Set<UUID> known, @Nonnull Set<UUID> towns, double x, double z, @Nonnull Set<UUID> questTargets) {
-        public Viewer(@Nonnull Set<UUID> known, @Nonnull Set<UUID> towns, double x, double z) {
-            this(known, towns, x, z, Set.of());
+    public record Viewer(
+        @Nonnull Set<UUID> known, @Nonnull Set<UUID> towns, double x, double z, @Nonnull Set<UUID> questTargets,
+        @Nullable Set<UUID> inRange
+    ) {
+        public Viewer(@Nonnull Set<UUID> known, @Nonnull Set<UUID> towns, double x, double z, @Nonnull Set<UUID> questTargets) {
+            this(known, towns, x, z, questTargets, null);
         }
+
+        public Viewer(@Nonnull Set<UUID> known, @Nonnull Set<UUID> towns, double x, double z) {
+            this(known, towns, x, z, Set.of(), null);
+        }
+
+        /** Whether this viewer has the site's chunk loaded: in memory, and sent to this viewer when that is known. */
+        boolean hasLoaded(@Nonnull Site s) {
+            return s.loaded() && (inRange == null || inRange.contains(s.id()));
+        }
+    }
+
+    /**
+     * The sites whose marker position lies in a chunk column this viewer has loaded. {@code viewerHasColumn} answers
+     * for a chunk index ({@link ChunkUtil#indexChunkFromBlock}); in game it is the player's {@code ChunkTracker}.
+     */
+    @Nonnull
+    public static Set<UUID> inLoadedRange(@Nonnull List<Site> sites, @Nonnull LongPredicate viewerHasColumn) {
+        Set<UUID> out = new HashSet<>();
+        for (Site s : sites) {
+            if (viewerHasColumn.test(ChunkUtil.indexChunkFromBlock((int) Math.floor(s.x()), (int) Math.floor(s.z())))) {
+                out.add(s.id());
+            }
+        }
+        return out;
     }
 
     /** The marker one viewer gets for one landmark. */
@@ -136,7 +171,7 @@ public final class LandmarkMarkerRules {
             return new Choice(s.id(), ICON_OUTPOST, Title.OWN_OUTPOST, s.nameKey(), s.claimedBy(), true, false, d,
                 s.x(), s.y(), s.z());
         }
-        if (!s.loaded()) {
+        if (!v.hasLoaded(s)) {
             return null;
         }
         if (!v.known().contains(s.id())) {

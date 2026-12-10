@@ -65,6 +65,46 @@ public final class PlotPlacementSession {
     @Nullable
     private Vector3i lastSpectatorPreviewOriginFloored;
 
+    /** How a key-driven session (started from the staff) moves the building. */
+    public enum ControlMode {
+        /** The player stands still; the nudge keys move the building relative to where they look. */
+        MOVE,
+        /** The player walks freely; Back brings the building to them. */
+        WALK,
+        /** The player stands still under a top-down camera; the nudge keys move the building on the map's axes. */
+        OVERHEAD
+    }
+
+    /** Started from the Plot Placement Staff and driven by keys, with no page. False for the page flows. */
+    private boolean keyControlled;
+    @Nonnull
+    private ControlMode controlMode = ControlMode.MOVE;
+    /** The overhead camera's distance from the building, in blocks. */
+    private float overheadDistance = PlotPlacementCameraUtil.DEFAULT_DISTANCE;
+    /** Index into {@link PlotPlacementCameraUtil#OVERHEAD_PITCHES}: straight down, then tilted views. */
+    private int overheadAngle;
+    /** The mode to return to when the overhead camera is left. */
+    @Nonnull
+    private ControlMode modeBeforeOverhead = ControlMode.MOVE;
+    /** Moving an existing building: the first Confirm arms, the second moves. */
+    private boolean confirmArmed;
+    /** Why the building cannot go here, from the last preview check; null when it can. */
+    @Nullable
+    private String validationError;
+    /** The last refusal from a Confirm, shown until the building is moved or changed. */
+    @Nullable
+    private String commitError;
+    /** Bumped whenever anything the window shows changes. */
+    private int revision;
+
+    // Client preview state (what the placing player's client is showing), formerly kept by the placement page.
+    private boolean clientPreviewActive;
+    @Nullable
+    private String lastPreviewConstructionId;
+    private int lastPreviewRotationSteps = -1;
+    @Nullable
+    private Vector3i lastPreviewOriginFloored;
+
     public PlotPlacementSession(@Nonnull World world, @Nonnull Vector3i anchor, int rotationSteps, @Nonnull String constructionId) {
         this(world, anchor, rotationSteps, constructionId, null);
     }
@@ -140,6 +180,7 @@ public final class PlotPlacementSession {
 
     public void setAnchor(@Nonnull Vector3i anchor) {
         this.anchor = new Vector3i(anchor);
+        touch();
     }
 
     public int getRotationSteps() {
@@ -148,6 +189,7 @@ public final class PlotPlacementSession {
 
     public void setRotationSteps(int rotationSteps) {
         this.rotationSteps = (rotationSteps % 4 + 4) % 4;
+        touch();
     }
 
     public void rotateClockwise90() {
@@ -171,6 +213,7 @@ public final class PlotPlacementSession {
 
     public void setConstructionId(@Nonnull String constructionId) {
         this.constructionId = constructionId;
+        touch();
     }
 
     @Nonnull
@@ -179,7 +222,8 @@ public final class PlotPlacementSession {
     }
 
     public void nudge(int dx, int dy, int dz) {
-        anchor = anchor.add(dx, dy, dz);
+        anchor = new Vector3i(anchor).add(dx, dy, dz);
+        touch();
     }
 
     public void clearBirdsEyeSnapshot() {
@@ -255,6 +299,131 @@ public final class PlotPlacementSession {
         this.clientPrefabPreviewPathKey = null;
         this.clientPrefabPreviewRotationSteps = -1;
         this.clientPrefabPreviewPayload = null;
+    }
+
+    public boolean isKeyControlled() {
+        return keyControlled;
+    }
+
+    public void setKeyControlled(boolean keyControlled) {
+        this.keyControlled = keyControlled;
+    }
+
+    @Nonnull
+    public ControlMode getControlMode() {
+        return controlMode;
+    }
+
+    public void setControlMode(@Nonnull ControlMode controlMode) {
+        this.controlMode = controlMode;
+        touch();
+    }
+
+    public float getOverheadDistance() {
+        return overheadDistance;
+    }
+
+    public void setOverheadDistance(float overheadDistance) {
+        this.overheadDistance = Math.max(PlotPlacementCameraUtil.MIN_DISTANCE, Math.min(PlotPlacementCameraUtil.MAX_DISTANCE, overheadDistance));
+        touch();
+    }
+
+    public int getOverheadAngle() {
+        return overheadAngle;
+    }
+
+    public void setOverheadAngle(int overheadAngle) {
+        this.overheadAngle = overheadAngle;
+        touch();
+    }
+
+    @Nonnull
+    public ControlMode getModeBeforeOverhead() {
+        return modeBeforeOverhead;
+    }
+
+    public void setModeBeforeOverhead(@Nonnull ControlMode modeBeforeOverhead) {
+        this.modeBeforeOverhead = modeBeforeOverhead;
+    }
+
+    public boolean isConfirmArmed() {
+        return confirmArmed;
+    }
+
+    public void setConfirmArmed(boolean confirmArmed) {
+        if (this.confirmArmed != confirmArmed) {
+            this.confirmArmed = confirmArmed;
+            touch();
+        }
+    }
+
+    @Nullable
+    public String getValidationError() {
+        return validationError;
+    }
+
+    public void setValidationError(@Nullable String validationError) {
+        if (!java.util.Objects.equals(this.validationError, validationError)) {
+            this.validationError = validationError;
+            touch();
+        }
+    }
+
+    @Nullable
+    public String getCommitError() {
+        return commitError;
+    }
+
+    public void setCommitError(@Nullable String commitError) {
+        if (!java.util.Objects.equals(this.commitError, commitError)) {
+            this.commitError = commitError;
+            touch();
+        }
+    }
+
+    public int getRevision() {
+        return revision;
+    }
+
+    /** Marks the window as out of date. */
+    public void touch() {
+        revision++;
+    }
+
+    public boolean isClientPreviewActive() {
+        return clientPreviewActive;
+    }
+
+    @Nullable
+    public String getLastPreviewConstructionId() {
+        return lastPreviewConstructionId;
+    }
+
+    public int getLastPreviewRotationSteps() {
+        return lastPreviewRotationSteps;
+    }
+
+    @Nullable
+    public Vector3i getLastPreviewOriginFloored() {
+        return lastPreviewOriginFloored;
+    }
+
+    public void markClientPreviewShown(@Nonnull String constructionId, int rotationSteps, @Nonnull Vector3i originFloored) {
+        clientPreviewActive = true;
+        lastPreviewConstructionId = constructionId;
+        lastPreviewRotationSteps = rotationSteps;
+        lastPreviewOriginFloored = new Vector3i(originFloored);
+    }
+
+    public void setLastPreviewOriginFloored(@Nonnull Vector3i originFloored) {
+        lastPreviewOriginFloored = new Vector3i(originFloored);
+    }
+
+    public void markClientPreviewHidden() {
+        clientPreviewActive = false;
+        lastPreviewConstructionId = null;
+        lastPreviewRotationSteps = -1;
+        lastPreviewOriginFloored = null;
     }
 
     @Nonnull

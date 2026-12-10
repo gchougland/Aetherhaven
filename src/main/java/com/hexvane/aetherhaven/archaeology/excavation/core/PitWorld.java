@@ -13,6 +13,11 @@ public interface PitWorld {
     /** True when the chunk holding this column is in memory. */
     boolean loaded(int x, int z);
 
+    /** True when this cell can be read and written: its column and the section holding it are both in memory. */
+    default boolean loaded(int x, int y, int z) {
+        return loaded(x, z);
+    }
+
     /** The block id in this cell, {@link #EMPTY} for air. */
     @Nonnull
     String blockKey(int x, int y, int z);

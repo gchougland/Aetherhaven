@@ -13,13 +13,13 @@ import javax.annotation.Nonnull;
  * <p>The ends are solid blocks on the two banks and are never touched. The deck fills the gap between them, flush with
  * them, the chosen number of blocks wide. A railing stands on both outer rows of the deck. Every sixth deck block a pair of posts
  * goes down from under the outer rows to the ground or the water bed, at most {@link #MAX_POST_DEPTH} blocks. A span
- * of {@link #ARCH_MIN_LENGTH} or more lifts its middle half by one block.
+ * of {@link #ARCH_MIN_LENGTH} or more rises in one smooth arch, about a block for every ten blocks of length.
  */
 public final class BridgePlan {
     public static final int DECK_WIDTH = 3;
     public static final int MAX_WIDTH = 9;
     public static final int POST_SPACING = 6;
-    public static final int MAX_POST_DEPTH = 12;
+    public static final int MAX_POST_DEPTH = 20;
     public static final int ARCH_MIN_LENGTH = 12;
 
     public enum Part {
@@ -89,19 +89,32 @@ public final class BridgePlan {
         }
     }
 
-    /** Whether the deck block at this index (0 is beside the first end) is lifted by the arch. */
-    public static boolean arched(int index, int length) {
+    /** The highest the arch lifts a bridge's middle above the straight line between its banks. */
+    public static final int MAX_ARCH_RISE = 8;
+
+    /** How far the middle of a span of this length rises: nothing under {@link #ARCH_MIN_LENGTH}, then a block per ten. */
+    public static int archRise(int length) {
         if (length < ARCH_MIN_LENGTH) {
-            return false;
+            return 0;
         }
-        int shoulder = length / 4;
-        return index >= shoulder && index < length - shoulder;
+        return Math.min(MAX_ARCH_RISE, Math.max(1, (int) Math.round(length / 10.0)));
     }
 
-    /** Height of the deck block at this index: a steady climb from one end to the other, plus the arch. */
+    /** Whether the deck block at this index (0 is beside the first end) stands above the straight line between the banks. */
+    public static boolean arched(int index, int length) {
+        return deckY(index, length, 0, 0) > 0;
+    }
+
+    /**
+     * Height of the deck block at this index: the straight line between the banks with one smooth arch over it. The
+     * curve bends one way only, so the deck rises to its top and falls from it without ever dipping in between, and
+     * it is gentle enough that no step is more than one block.
+     */
     public static int deckY(int index, int length, int startY, int endY) {
-        int climb = (int) Math.round((endY - startY) * (index + 1) / (double) (length + 1));
-        return startY + climb + (arched(index, length) ? 1 : 0);
+        double t = (index + 1) / (double) (length + 1);
+        double line = (endY - startY) * t;
+        double arch = 4.0 * archRise(length) * t * (1.0 - t);
+        return startY + (int) Math.round(line + arch);
     }
 
     /** Whether this deck index stands on posts. The block beside a bank never does: the bank holds it. */

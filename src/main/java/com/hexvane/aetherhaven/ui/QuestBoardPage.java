@@ -48,9 +48,12 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
      * whole tree and breaks card selectors.
      */
     private boolean templateAppended;
+    /** The Diamond UI board (QuestBoardPage_Diamond.ui): same ids, so every command below goes to either document. */
+    private final boolean diamond;
 
     public QuestBoardPage(@Nonnull PlayerRef playerRef) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction, PageData.CODEC);
+        diamond = QuestBoardDiamond.wanted(playerRef);
     }
 
     @Override
@@ -61,7 +64,7 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
         @Nonnull Store<EntityStore> store
     ) {
         if (!templateAppended) {
-            commandBuilder.append("Aetherhaven/QuestBoardPage.ui");
+            commandBuilder.append(diamond ? "Aetherhaven/QuestBoardPage_Diamond.ui" : "Aetherhaven/QuestBoardPage.ui");
             templateAppended = true;
         }
         AetherhavenUiLocalization.applyQuestBoardPage(commandBuilder);
@@ -102,8 +105,8 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
         commandBuilder.set("#RankBar.Visible", true);
         commandBuilder.set("#CardRowScroll.Visible", true);
 
-        applyRankBar(commandBuilder, town, catalog);
-        applyCards(commandBuilder, eventBuilder, town, store, catalog, uc.getUuid());
+        applyRankBar(commandBuilder, town, catalog, diamond);
+        applyCards(commandBuilder, eventBuilder, town, store, catalog, uc.getUuid(), diamond);
     }
 
     private static void showBlocked(@Nonnull UICommandBuilder commandBuilder, @Nonnull Message msg) {
@@ -113,15 +116,18 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
         commandBuilder.set("#CardRowScroll.Visible", false);
     }
 
-    private static void applyRankBar(@Nonnull UICommandBuilder cmd, @Nonnull TownRecord town, @Nonnull QuestBoardCatalog catalog) {
+    private static void applyRankBar(
+        @Nonnull UICommandBuilder cmd, @Nonnull TownRecord town, @Nonnull QuestBoardCatalog catalog, boolean diamond
+    ) {
         int xp = town.getQuestBoardRankXp();
         String tier = TownQuestBoardRank.tierIdForXp(xp, catalog);
-        cmd.set("#TownRankIcon.AssetPath", TownQuestBoardRank.iconPathForRank(tier, catalog));
+        String icon = TownQuestBoardRank.iconPathForRank(tier, catalog);
+        cmd.set("#TownRankIcon.AssetPath", diamond ? QuestBoardDiamond.rankIcon(tier, icon) : icon);
         cmd.set(
             "#TownRankLabel.TextSpans",
             Message.translation("aetherhaven_ui_quest_board.aetherhaven.ui.questBoard.townRankLabel")
         );
-        QuestBoardRankBarUi.apply(cmd, xp, catalog);
+        QuestBoardRankBarUi.apply(cmd, xp, catalog, diamond);
     }
 
     private static void applyCards(
@@ -130,14 +136,15 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
         @Nonnull TownRecord town,
         @Nonnull Store<EntityStore> store,
         @Nonnull QuestBoardCatalog catalog,
-        @Nonnull UUID playerUuid
+        @Nonnull UUID playerUuid,
+        boolean diamond
     ) {
         cmd.clear(CARD_ROW);
         List<QuestBoardSlotRecord> slots = town.getQuestBoardSlots();
         int n = Math.min(slots.size(), catalog.slotCount());
         for (int i = 0; i < n; i++) {
             QuestBoardSlotRecord slot = slots.get(i);
-            cmd.append(CARD_ROW, "Aetherhaven/QuestBoardCard.ui");
+            cmd.append(CARD_ROW, diamond ? "Aetherhaven/QuestBoardCard_Diamond.ui" : "Aetherhaven/QuestBoardCard.ui");
             String card = CARD_ROW + "[" + i + "]";
             QuestBoardSlotState state = slot.stateEnum();
 
@@ -208,13 +215,19 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
             );
 
             String questRank = slot.getQuestRank() != null ? slot.getQuestRank() : "E";
-            cmd.set(card + " #QuestRankIcon.AssetPath", TownQuestBoardRank.iconPathForRank(questRank, catalog));
+            String rankIcon = TownQuestBoardRank.iconPathForRank(questRank, catalog);
+            cmd.set(card + " #QuestRankIcon.AssetPath", diamond ? QuestBoardDiamond.rankIcon(questRank, rankIcon) : rankIcon);
+            if (diamond) {
+                String kind = QuestBoardDiamond.kind(slot);
+                cmd.setObject(card + " #KindBand.Background", QuestBoardDiamond.kindBand(kind));
+                cmd.set(card + " #KindIcon.ItemId", QuestBoardDiamond.kindIcon(kind));
+            }
             cmd.set(card + " #Portrait.AssetPath", QuestBoardGiverDisplay.portraitPath(slot, store));
             cmd.set(card + " #QuestTitle.TextSpans", QuestBoardService.displayTitle(slot, town, store, catalog));
             cmd.set(card + " #QuestDescription.TextSpans", QuestBoardService.displayDescription(slot, town, store, catalog));
 
-            applyObjectiveRow(cmd, card, slot);
-            applyRewardRow(cmd, card, slot, store, town);
+            applyObjectiveRow(cmd, card, slot, diamond);
+            applyRewardRow(cmd, card, slot, store, town, diamond);
 
             if (state == QuestBoardSlotState.ACCEPTED) {
                 cmd.set(card + " #DaysLeft.Visible", true);
@@ -264,7 +277,9 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
         }
     }
 
-    private static void applyObjectiveRow(@Nonnull UICommandBuilder cmd, @Nonnull String card, @Nonnull QuestBoardSlotRecord slot) {
+    private static void applyObjectiveRow(
+        @Nonnull UICommandBuilder cmd, @Nonnull String card, @Nonnull QuestBoardSlotRecord slot, boolean diamond
+    ) {
         if (slot.isRaidQuest()) {
             cmd.set(card + " #ItemRow.Visible", false);
             cmd.set(card + " #ObjectiveText.Visible", true);
@@ -288,7 +303,7 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
             if (gridSlot == null) {
                 continue;
             }
-            cmd.append(card + " #ItemRow", "Aetherhaven/QuestBoardItemSlot.ui");
+            cmd.append(card + " #ItemRow", diamond ? "Aetherhaven/QuestBoardItemSlot_Diamond.ui" : "Aetherhaven/QuestBoardItemSlot.ui");
             String itemSel = card + " #ItemRow[" + slotIndex + "]";
             slotIndex++;
             AetherhavenUiItemGrids.setSingleSlot(cmd, itemSel + " #ItemIcon", gridSlot);
@@ -301,7 +316,8 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
         @Nonnull String card,
         @Nonnull QuestBoardSlotRecord slot,
         @Nonnull Store<EntityStore> store,
-        @Nonnull TownRecord town
+        @Nonnull TownRecord town,
+        boolean diamond
     ) {
         List<QuestReward> itemRewards = QuestBoardService.itemRewards(slot);
         QuestRewardService.ReputationRewardPreview repRw = QuestBoardService.firstReputationReward(slot);
@@ -318,7 +334,7 @@ public final class QuestBoardPage extends AetherhavenInteractiveCustomUIPage<Que
                 if (gridSlot == null) {
                     continue;
                 }
-                cmd.append(card + " #RewardItemsRow", "Aetherhaven/QuestBoardItemSlot.ui");
+                cmd.append(card + " #RewardItemsRow", diamond ? "Aetherhaven/QuestBoardItemSlot_Diamond.ui" : "Aetherhaven/QuestBoardItemSlot.ui");
                 String itemSel = card + " #RewardItemsRow[" + slotIndex + "]";
                 slotIndex++;
                 AetherhavenUiItemGrids.setSingleSlot(cmd, itemSel + " #ItemIcon", gridSlot);

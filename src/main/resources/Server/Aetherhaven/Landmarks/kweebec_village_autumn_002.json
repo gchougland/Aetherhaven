@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:kweebec_village_autumn_002",
+  "nameKey": "aetherhaven_landmarks.type.kweebec_village_autumn_002.name",
+  "descriptionKey": "aetherhaven_landmarks.type.kweebec_village_autumn_002.desc",
+  "tags": [
+    "kweebec",
+    "settlement",
+    "outpost",
+    "zone1",
+    "tier2",
+    "overworld"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Homestead.png",
+    "cleared": "Aetherhaven_Landmark_Homestead.png"
+  },
+  "prefabs": [
+    "Npc.Kweebec.Autumn.Camps.Kweebec_Autumn_Camps_002"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -5,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        -1,
+        1,
+        4
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -26,
+      -8,
+      -27
+    ],
+    "max": [
+      24,
+      24,
+      27
+    ]
+  },
+  "entry": {
+    "min": [
+      -26,
+      -8,
+      -27
+    ],
+    "max": [
+      24,
+      24,
+      27
+    ]
+  },
+  "clearable": false,
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:kweebec_village_autumn_002",
+    "purchaseGold": 1500,
+    "specialties": ["farming", "mining"],
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 30
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

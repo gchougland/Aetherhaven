@@ -28,7 +28,7 @@ public final class SocketPlanner {
     public static final int REACH_SIDEWAYS = 2;
     public static final int REACH_UP_DOWN = 4;
     /** Free cells needed above the footing, so a standard can be raised on it. */
-    public static final int CLEAR_ABOVE = 3;
+    public static final int CLEAR_ABOVE = 5;
     /** The name a cell of air answers with. */
     public static final String AIR = "Empty";
 
@@ -80,6 +80,11 @@ public final class SocketPlanner {
         @Nonnull Kind kind, int socketIndex, int x, int y, int z, int yaw,
         @Nullable String replaced, int replacedRotation, @Nullable String clearedAbove, int clearedAboveRotation
     ) {
+        /** PLACE identifies a supporting floor; ADOPT identifies the socket already standing above it. */
+        public int socketY() {
+            return kind == Kind.PLACE ? y + 1 : y;
+        }
+
         static Plan of(@Nonnull Kind kind) {
             return new Plan(kind, -1, 0, 0, 0, 0, null, 0, null, 0);
         }
@@ -140,6 +145,10 @@ public final class SocketPlanner {
             LandmarkType.Socket socket = sockets.get(s);
             for (Step step : STEPS) {
                 int[] w = world(placement, socket, step);
+                // Include the cell above the upper limit where a new socket may stand.
+                if (step.dy == REACH_UP_DOWN && socketBlock.equals(cells.blockName(w[0], w[1] + 1, w[2]))) {
+                    return new Plan(Kind.ADOPT, s, w[0], w[1] + 1, w[2], yaw(socket, placement), null, 0, null, 0);
+                }
                 String name = cells.blockName(w[0], w[1], w[2]);
                 if (name == null) {
                     unloaded = true;

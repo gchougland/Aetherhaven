@@ -51,7 +51,7 @@ final class OutpostCrewVisuals {
             return;
         }
         Map<UUID, String> crew = new HashMap<>();
-        List<String> keys = OutpostRepairService.crewKeys(town, outpost);
+        List<String> keys = OutpostRepairService.crewKeys(town, outpost).stream().filter(OutpostRepairService::canRepair).toList();
         for (String key : keys) {
             NpcPosting p = postings.get(key);
             if (p != null && p.getEntityUuid() != null && !p.inTransit()) {

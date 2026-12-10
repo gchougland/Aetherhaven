@@ -45,7 +45,7 @@
   "IsUnloadingChunks": true,
   "IsObjectiveMarkersEnabled": false,
   "DeleteOnUniverseStart": false,
-  "DeleteOnRemove": false,
+  "DeleteOnRemove": true,
   "ResourceStorage": {
     "Type": "Hytale"
   },

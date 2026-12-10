@@ -1,0 +1,16 @@
+{
+  "Type": "Simple",
+  "RunTime": 1800,
+  "OnItemChangeBehavior": "Ignore",
+  "Effects": {
+    "Zoom": {
+      "MagnificationMultiplier": 1.5,
+      "MouseSensitivityMultiplier": 1.0,
+      "DepthOfField": false,
+      "AllowCameraOrbit": false,
+      "ForcePerspective": "FirstPerson",
+      "InLerp": 0.06,
+      "OutLerp": 0.25
+    }
+  }
+}

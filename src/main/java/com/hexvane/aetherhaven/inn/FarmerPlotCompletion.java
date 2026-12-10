@@ -4,6 +4,11 @@ import com.hexvane.aetherhaven.AetherhavenConstants;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.autonomy.VillagerAutonomySystem;
 import com.hexvane.aetherhaven.poi.PoiEntry;
+import com.hexvane.aetherhaven.production.FarmFields;
+import com.hexvane.aetherhaven.production.PlotProductionState;
+import com.hexvane.aetherhaven.production.ProductionCatalog;
+import com.hexvane.aetherhaven.production.ProductionEffectiveCatalog;
+import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hexvane.aetherhaven.poi.PoiRegistry;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.ResidentRegistryService;
@@ -35,6 +40,7 @@ public final class FarmerPlotCompletion {
         @Nonnull UUID farmPlotId,
         @Nonnull TownManager tm
     ) {
+        planStandingCrops(world, plugin, town, farmPlotId, tm);
         if (!town.hasQuestActiveOrCompleted(AetherhavenConstants.QUEST_FARM_PLOT)) {
             return;
         }
@@ -91,6 +97,35 @@ public final class FarmerPlotCompletion {
         }
         tm.updateTown(town);
         LOGGER.atInfo().log("Assigned farmer to farm plot %s; pathing to work POI", farmPlotId);
+    }
+
+    /**
+     * The farm arrives with crops in its beds. They become its first crop plan, so Irienne tends and harvests them
+     * instead of standing at her post while the farm produces by itself.
+     */
+    static void planStandingCrops(
+        @Nonnull World world,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull TownRecord town,
+        @Nonnull UUID farmPlotId,
+        @Nonnull TownManager tm
+    ) {
+        PlotInstance plot = town.findPlotById(farmPlotId);
+        if (plot == null) {
+            return;
+        }
+        if (!world.isInThread()) {
+            LOGGER.atWarning().log("Farm plot %s finished off the world thread; its beds were not planned", farmPlotId);
+            return;
+        }
+        PlotProductionState production = FarmFields.production(town, plot);
+        ProductionCatalog.Entry entry = ProductionEffectiveCatalog.effective(
+            plugin.getProductionCatalog(), plugin.getWorkplaceUnlockCatalog(), FarmFields.CONSTRUCTION, production);
+        int planned = FarmFields.planStandingCrops(world, town, plot, production, entry);
+        if (planned > 0) {
+            tm.updateTown(town);
+            LOGGER.atInfo().log("Farm plot %s starts with a crop plan of %d beds from the crops it was built with", farmPlotId, planned);
+        }
     }
 
     @Nullable

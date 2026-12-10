@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "id": "core_breach_hall",
+  "wing": "breach",
+  "order": 125,
+  "arm": "arms",
+  "nameLangKey": "aetherhaven_museum.room.breach_hall.name",
+  "prefab": "Museum/Room_Breach_Hall.prefab.json",
+  "size": [
+    15,
+    8,
+    13
+  ],
+  "doorway": {
+    "side": "east",
+    "offset": 6
+  },
+  "slots": [
+    {
+      "mount": "board_tools",
+      "itemId": "Tool_Spyglass_Scrap",
+      "cell": [
+        2,
+        3,
+        1
+      ],
+      "kind": "tool_board",
+      "facing": "south",
+      "seat": 0
+    },
+    {
+      "mount": "board_tools",
+      "seat": 1,
+      "itemId": "Weapon_Bangstick"
+    },
+    {
+      "mount": "gadget_table",
+      "itemId": "Tool_Hookshot",
+      "cell": [
+        5,
+        1,
+        1
+      ],
+      "kind": "prize_table",
+      "facing": "south",
+      "seat": 0
+    },
+    {
+      "mount": "gadget_table",
+      "seat": 1,
+      "itemId": "Tool_Drill_Scrap"
+    },
+    {
+      "mount": "hook_anchor",
+      "itemId": "Scrap_Hook",
+      "cell": [
+        2,
+        2,
+        1
+      ],
+      "kind": "bell_jar",
+      "facing": "south"
+    },
+    {
+      "mount": "repair_kit",
+      "itemId": "Tool_Repair_Kit_Goblin",
+      "cell": [
+        3,
+        2,
+        1
+      ],
+      "kind": "bell_jar",
+      "facing": "south"
+    },
+    {
+      "mount": "glider",
+      "itemId": "Glider_Scrap",
+      "cell": [
+        8,
+        1,
+        1
+      ],
+      "kind": "hoist_winch",
+      "facing": "south",
+      "lift": -1.38
+    },
+    {
+      "mount": "rocket_boots",
+      "itemId": "Rocket_Boots",
+      "cell": [
+        12,
+        1,
+        1
+      ],
+      "kind": "figure_dais",
+      "facing": "south",
+      "pose": "Rest",
+      "poseComplete": "Proud"
+    },
+    {
+      "mount": "void_crystal",
+      "itemId": "Ingredient_Crystal_Void",
+      "cell": [
+        12,
+        1,
+        11
+      ],
+      "kind": "geode_cradle",
+      "facing": "north"
+    },
+    {
+      "mount": "spoils_tray",
+      "itemId": "Ingredient_Enkindled_Resource",
+      "cell": [
+        10,
+        2,
+        11
+      ],
+      "kind": "lapidary_tray",
+      "facing": "north",
+      "seat": 0
+    },
+    {
+      "mount": "spoils_tray",
+      "seat": 1,
+      "itemId": "Ingredient_Rune_Shard"
+    },
+    {
+      "mount": "spoils_tray",
+      "seat": 2,
+      "itemId": "Ingredient_Void_Essence"
+    },
+    {
+      "mount": "spoils_tray",
+      "seat": 3,
+      "itemId": "Ingredient_Gadget_Assembly"
+    },
+    {
+      "mount": "spoils_tray",
+      "seat": 4,
+      "itemId": "Ingredient_Powder_Boom"
+    },
+    {
+      "mount": "spoils_tray",
+      "seat": 5,
+      "itemId": "Ingredient_Deep_Resource"
+    },
+    {
+      "mount": "spoils_tray",
+      "seat": 6,
+      "itemId": "Weapon_Bomb"
+    },
+    {
+      "mount": "scraps",
+      "itemId": "Ingredient_Scraps",
+      "cell": [
+        7,
+        1,
+        11
+      ],
+      "kind": "packing_crate",
+      "facing": "north"
+    },
+    {
+      "mount": "fragment_hollows",
+      "itemId": "PortalKey_Goblin_Breach",
+      "cell": [
+        3,
+        2,
+        11
+      ],
+      "kind": "bell_jar",
+      "facing": "north"
+    },
+    {
+      "mount": "fragment_deepworks",
+      "itemId": "PortalKey_The_Deepworks",
+      "cell": [
+        2,
+        2,
+        11
+      ],
+      "kind": "bell_jar",
+      "facing": "north",
+      "scale": 0.4
+    },
+    {
+      "mount": "gobliterator_core",
+      "itemId": "Ingredient_Gobliterator_Core",
+      "cell": [
+        1,
+        2,
+        6
+      ],
+      "kind": "bell_jar",
+      "facing": "east",
+      "scale": 0.4
+    }
+  ],
+  "habitats": [],
+  "setPieces": [
+    "core_breach_hall__statue"
+  ],
+  "patrons": [
+    [
+      11,
+      1,
+      3
+    ],
+    [
+      11,
+      1,
+      9
+    ]
+  ]
+}

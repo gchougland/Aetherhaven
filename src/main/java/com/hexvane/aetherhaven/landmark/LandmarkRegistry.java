@@ -74,7 +74,8 @@ public final class LandmarkRegistry {
         /** No landmark type has that id. */
         UNKNOWN_TYPE,
         /** The type has no socket with that index. */
-        UNKNOWN_SOCKET
+        UNKNOWN_SOCKET,
+        WRONG_WORLD
     }
 
     /** A registration's answer; {@code record} is null unless the status is CREATED or EXISTING. */
@@ -147,8 +148,11 @@ public final class LandmarkRegistry {
         if (!LandmarksFeature.enabled()) {
             return new Result(Status.FEATURE_OFF, null);
         }
+        LandmarkTypeCatalog catalog = LandmarkTypeCatalog.get();
+        LandmarkType type = catalog.byId(typeId);
+        if (type != null && !type.availableIn(world)) return new Result(Status.WRONG_WORLD, null);
         WorldLandmarks h = holder(world);
-        Result result = registerIn(h.index, LandmarkTypeCatalog.get(), typeId, x, y, z, rotation, source,
+        Result result = registerIn(h.index, catalog, typeId, x, y, z, rotation, source,
             System.currentTimeMillis(), box -> insideAnyTown(world, box));
         if (result.status() == Status.CREATED) {
             requestSave(world, h);

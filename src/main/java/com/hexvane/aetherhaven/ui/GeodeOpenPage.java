@@ -343,7 +343,7 @@ public final class GeodeOpenPage extends AetherhavenInteractiveCustomUIPage<Geod
     static Message itemName(@Nonnull ItemStack stack) {
         Item it = stack.getItem();
         return it != null && it.getTranslationKey() != null && !it.getTranslationKey().isBlank()
-            ? Message.translation(it.getTranslationKey())
+            ? it.getTranslationMessage()
             : Message.raw(stack.getItemId());
     }
 

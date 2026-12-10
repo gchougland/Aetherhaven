@@ -469,6 +469,8 @@ public final class AetherhavenPlugin extends JavaPlugin {
         instance = this;
         com.hexvane.aetherhaven.backup.AetherhavenBackupResource.register(this::getDataDirectory);
         AetherhavenCoreBootstrap.register(this);
+        com.hexvane.aetherhaven.diamondui.DiamondUi.boot(this);
+        com.hexvane.aetherhaven.input.AetherhavenInputActions.register(this);
     }
 
     @Override
@@ -752,6 +754,7 @@ public final class AetherhavenPlugin extends JavaPlugin {
 
     @Override
     protected void shutdown() {
+        com.hexvane.aetherhaven.diamondui.DiamondUi.shutdown(this);
         com.hexvane.aetherhaven.ui.AetherhavenLanguage.shutdown();
         com.hexvane.aetherhaven.backup.AetherhavenBackupResource.shutdown();
         AetherhavenFeatureBootstrap.shutdownEnabled();

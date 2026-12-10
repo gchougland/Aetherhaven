@@ -210,7 +210,7 @@ public final class CoreMasteryPage extends AetherhavenInteractiveCustomUIPage<Co
     private static Message text(String key) { return Message.translation("aetherhaven_mastery." + key); }
     private static Message itemName(String id) {
         var item = Item.getAssetMap().getAsset(id);
-        return item == null ? Message.raw(id.replace('_', ' ')) : Message.translation(item.getTranslationKey());
+        return item == null ? Message.raw(id.replace('_', ' ')) : item.getTranslationMessage();
     }
     private EventData event(String action) { return EventData.of("Action", action).append("Frame", Long.toString(frame)); }
     private static String label(String id) { return id.replace("Tool_", "").replace('_', ' '); }

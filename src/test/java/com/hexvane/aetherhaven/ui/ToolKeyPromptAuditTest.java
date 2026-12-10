@@ -71,6 +71,8 @@ class ToolKeyPromptAuditTest {
         t.put("Aetherhaven_Building_Staff_Cobalt", new Tool(ToolKeyPrompts.BUILDING_STAFF));
         t.put("Aetherhaven_Building_Staff_Thorium", new Tool(ToolKeyPrompts.BUILDING_STAFF));
         t.put("Aetherhaven_Building_Staff_Adamantite", new Tool(ToolKeyPrompts.BUILDING_STAFF));
+        t.put("Aetherhaven_Wall_Wand", new Tool(ToolKeyPrompts.WALL_WAND));
+        t.put("Aetherhaven_Plot_Placement_Tool", new Tool(ToolKeyPrompts.PLOT_PLACEMENT));
         t.put("Aetherhaven_Poi_Tool", new Tool(ToolKeyPrompts.POI_TOOL));
         t.put("Aetherhaven_Rts_Flag", new Tool(ToolKeyPrompts.RTS_FLAG));
         t.put("Aetherhaven_Rts_Sword", new Tool(ToolKeyPrompts.RTS_SWORD));
@@ -89,6 +91,7 @@ class ToolKeyPromptAuditTest {
         }
         t.put("Aetherhaven_Charter_Ring", new Tool(ToolKeyPrompts.CHARTER_RING));
         t.put("Aetherhaven_Horse_Whistle", new Tool(ToolKeyPrompts.HORSE_WHISTLE));
+        t.put("Aetherhaven_Tool_Bag", new Tool(ToolKeyPrompts.TOOL_BAG));
         t.put("Aetherhaven_Strongbox_Wooden", new Tool(ToolKeyPrompts.STRONGBOX));
         t.put("Aetherhaven_Strongbox_Iron", new Tool(ToolKeyPrompts.STRONGBOX));
         t.put("Aetherhaven_Strongbox_Gilded", new Tool(ToolKeyPrompts.STRONGBOX));
@@ -183,6 +186,9 @@ class ToolKeyPromptAuditTest {
         for (String tool : TOOLS.keySet()) {
             JsonElement categories = items.get(tool).get("Categories");
             assertFalse(categories != null && categories.toString().contains("Items.Weapons"), tool + " is filed as a weapon");
+            // A Weapon block does the same: the building staffs carried one for their mana and showed no key list
+            // (seen in game on 0.8.0-pre.8, December 2026), while the path shovel without one did.
+            assertFalse(items.get(tool).has("Weapon"), tool + " has a Weapon block");
         }
     }
 

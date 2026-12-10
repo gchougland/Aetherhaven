@@ -1,0 +1,15 @@
+{
+  "id": "aetherhaven_bridge",
+  "displayName": "Bridge",
+  "displayNameLangKey": "aetherhaven_bridge.building.displayName",
+  "description": "A bridge planned with the Bridge Builder. Bring the wood or stone it needs, then raise it with the Building Staff.",
+  "selfBuildGameDays": 0.5,
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "notPlaceable": true,
+  "excludeFromTownJournal": true,
+  "decorationPlot": true,
+  "generatedPrefab": true,
+  "preserveWater": false,
+  "materials": []
+}

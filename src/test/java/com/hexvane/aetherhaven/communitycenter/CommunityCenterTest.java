@@ -73,7 +73,10 @@ class CommunityCenterTest {
         }
     }
 
-    /** The owner's rule: bundles are big projects of materials, or straight gold, not a collection of one of each. */
+    /**
+     * The owner's rule: bundles are big projects of materials, or straight gold, not a collection of one of each.
+     * Sized (2026-12-03, 5x the first amounts) so a town wants villagers and townsfolk producing for it.
+     */
     @Test
     void bundlesAskForMediumToLargeAmountsOrStraightGold() throws Exception {
         CommunityCenterCatalog cat = shipped();
@@ -81,16 +84,16 @@ class CommunityCenterTest {
             int gold = 0, material = 0;
             for (ProjectDefinition b : cat.bundlesOf(room)) {
                 if (b.requirements().isEmpty()) {
-                    assertTrue(b.goldCoins >= 150, b.id + " gold bundle is too small: " + b.goldCoins);
+                    assertTrue(b.goldCoins >= 750, b.id + " gold bundle is too small: " + b.goldCoins);
                     gold++;
                 } else {
                     assertEquals(0, b.goldCoins, b.id + " mixes gold into a material bundle");
                     int total = 0;
                     for (ProjectDefinition.Requirement r : b.requirements()) {
-                        assertTrue(r.count >= 20, b.id + " asks for only " + r.count + " of " + r.key());
+                        assertTrue(r.count >= 100, b.id + " asks for only " + r.count + " of " + r.key());
                         total += r.count;
                     }
-                    assertTrue(total >= 60, b.id + " totals only " + total);
+                    assertTrue(total >= 300, b.id + " totals only " + total);
                     material++;
                 }
             }
@@ -248,6 +251,18 @@ class CommunityCenterTest {
                 assertTrue(isAir(repaired.get(at)), room.id + " repaired station " + at + " is inside " + repaired.get(at));
                 assertFalse(isAir(ruined.get(below)), room.id + " station " + at + " has no floor");
                 assertFalse(isAir(repaired.get(below)), room.id + " repaired station " + at + " has no floor");
+                // The front of both station models is +Z at zero yaw.
+                int[][] fronts = {{0, 1}, {1, 0}, {0, -1}, {-1, 0}};
+                int[] front = fronts[s.quarterTurns()];
+                assertEquals(List.of("south", "east", "north", "west").get(s.quarterTurns()), s.facing);
+                int x = s.at[0] + front[0];
+                int z = s.at[2] + front[1];
+                for (var cells : List.of(ruined, repaired)) {
+                    assertFalse(isAir(cells.get(x + "," + (s.at[1] - 1) + "," + z)), room.id + " approach lacks a floor");
+                    for (int y = s.at[1]; y <= s.at[1] + 1; y++) {
+                        assertTrue(isAir(cells.get(x + "," + y + "," + z)), room.id + " blocked approach to " + at);
+                    }
+                }
             }
         }
     }

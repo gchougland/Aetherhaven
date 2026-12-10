@@ -3,6 +3,7 @@ package com.hexvane.aetherhaven.ui;
 import com.google.gson.JsonObject;
 import com.hexvane.aetherhaven.dialogue.DialogueActionBatchResult;
 import com.hexvane.aetherhaven.dialogue.DialogueActionExecutor;
+import com.hexvane.aetherhaven.dialogue.DialogueNodePaging;
 import com.hexvane.aetherhaven.dialogue.DialogueCatalog;
 import com.hexvane.aetherhaven.dialogue.DialogueChoiceItemRequirements;
 import com.hexvane.aetherhaven.dialogue.DialogueConditionEvaluator;
@@ -79,6 +80,7 @@ import com.hypixel.hytale.server.core.modules.entity.component.PersistentDisplay
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.container.CombinedItemContainer;
+import com.hypixel.hytale.server.core.modules.i18n.I18nModule;
 import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
@@ -179,9 +181,8 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
     @Nonnull
     private String nodeId;
 
-    /** Prevents re-running node-enter actions on rebuild. */
-    @Nullable
-    private String nodeEnterAppliedForNodeId;
+    /** Node-enter actions run once per node visit; a long line is shown a page at a time with Continue. */
+    private final DialogueNodePaging paging = new DialogueNodePaging();
 
     /** Last node id that started a voiced response (avoid restarting on unrelated rebuilds). */
     @Nullable
@@ -258,7 +259,7 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
             return;
         }
 
-        if (!java.util.Objects.equals(nodeEnterAppliedForNodeId, nodeId)) {
+        if (paging.shouldRunEntryActions(nodeId)) {
             for (int guard = 0; guard < 32; guard++) {
                 DialogueNodeDefinition enterNode = tree.getNode(nodeId);
                 if (enterNode == null) {
@@ -273,7 +274,7 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
                     break;
                 }
             }
-            nodeEnterAppliedForNodeId = nodeId;
+            paging.entryActionsRan(nodeId);
         }
 
         node = tree.getNode(nodeId);
@@ -326,36 +327,46 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
 
         applyPortrait(commandBuilder, store);
 
-        Message bodyMsg = resolveDialogueBody(ref, store, node, firstEverTalk);
-        bodyMsg = withWintertideBodies(ref, store, bodyMsg);
-        bodyMsg = withPlayerBirthdayBodies(store, bodyMsg);
-        bodyMsg = withGuildAdventurerHireBody(ref, store, node, bodyMsg);
-        if ("main_hub".equals(nodeId) && npcRef != null && npcRef.isValid()) {
-            AetherhavenPlugin openerPlugin = AetherhavenPlugin.get();
-            if (openerPlugin != null) {
-                World hubWorld = store.getExternalData().getWorld();
-                TownManager hubTm = AetherhavenWorldRegistries.getOrCreateTownManager(hubWorld, openerPlugin);
-                TownRecord hubTown = VillagerReputationService.findTownForPlayer(ref, store, hubTm);
-                UUIDComponent hubPu = store.getComponent(ref, UUIDComponent.getComponentType());
-                UUIDComponent hubNu = store.getComponent(npcRef, UUIDComponent.getComponentType());
-                if (hubTown != null && hubPu != null && hubNu != null) {
-                    String openerKey = VillagerReputationService.takeAndClearPendingMainHubBodyLangKey(
-                        hubTown,
-                        hubTm,
-                        hubPu.getUuid(),
-                        hubNu.getUuid()
-                    );
-                    if (openerKey != null && !openerKey.isBlank()) {
-                        bodyMsg = dialogueMessage(openerKey).insert(Message.raw("\n\n")).insert(bodyMsg);
+        final DialogueNodeDefinition shownNode = node;
+        final boolean firstTalk = firstEverTalk;
+        Message bodyMsgShown = paging.body(nodeId, () -> {
+            Message bodyMsg = resolveDialogueBody(ref, store, shownNode, firstTalk);
+            bodyMsg = withWintertideBodies(ref, store, bodyMsg);
+            bodyMsg = withPlayerBirthdayBodies(store, bodyMsg);
+            bodyMsg = withGuildAdventurerHireBody(ref, store, shownNode, bodyMsg);
+            List<Message> pages = new ArrayList<>(DialogueNodePaging.split(bodyMsg, this::hasLangKey));
+            if ("main_hub".equals(nodeId) && npcRef != null && npcRef.isValid()) {
+                AetherhavenPlugin openerPlugin = AetherhavenPlugin.get();
+                if (openerPlugin != null) {
+                    World hubWorld = store.getExternalData().getWorld();
+                    TownManager hubTm = AetherhavenWorldRegistries.getOrCreateTownManager(hubWorld, openerPlugin);
+                    TownRecord hubTown = VillagerReputationService.findTownForPlayer(ref, store, hubTm);
+                    UUIDComponent hubPu = store.getComponent(ref, UUIDComponent.getComponentType());
+                    UUIDComponent hubNu = store.getComponent(npcRef, UUIDComponent.getComponentType());
+                    if (hubTown != null && hubPu != null && hubNu != null) {
+                        String openerKey = VillagerReputationService.takeAndClearPendingMainHubBodyLangKey(
+                            hubTown,
+                            hubTm,
+                            hubPu.getUuid(),
+                            hubNu.getUuid()
+                        );
+                        if (openerKey != null && !openerKey.isBlank()) {
+                            pages.set(0, dialogueMessage(openerKey).insert(Message.raw("\n\n")).insert(pages.get(0)));
+                        }
                     }
                 }
             }
-        }
+            return pages;
+        });
 
         commandBuilder.set(SPEAKER_SPANS, resolveSpeakerMessage(store, node));
-        commandBuilder.set(BODY_TEXT_SPANS, bodyMsg);
+        commandBuilder.set(BODY_TEXT_SPANS, bodyMsgShown);
         setChoicesFrameVisible(commandBuilder, true);
-        appendChoices(ref, store, commandBuilder, eventBuilder, node);
+        if (paging.showContinue()) {
+            appendContinueRow(commandBuilder, eventBuilder);
+        } else {
+            appendChoices(ref, store, commandBuilder, eventBuilder, node);
+        }
         maybeStartVoicedSpeech(ref, store);
     }
 
@@ -816,6 +827,27 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
         commandBuilder.set(PORTRAIT_ASSET, portrait);
     }
 
+    /** The only choice on a page that is not the line's last: turns the page. */
+    private void appendContinueRow(@Nonnull UICommandBuilder commandBuilder, @Nonnull UIEventBuilder eventBuilder) {
+        commandBuilder.clear(CHOICES_ROOT);
+        commandBuilder.append(CHOICES_ROOT, "Aetherhaven/DialogueChoiceRow.ui");
+        String sel = choiceRowSelector(0);
+        commandBuilder.set(sel + " #Text.TextSpans", Message.translation(DialogueNodePaging.CONTINUE_LANG));
+        commandBuilder.set(sel + ".Disabled", false);
+        commandBuilder.set(sel + " #Text.Style.TextColor", "#f0e6d2");
+        eventBuilder.addEventBinding(
+            CustomUIEventBindingType.Activating,
+            sel,
+            new EventData().append("Action", DialogueNodePaging.CONTINUE_ACTION),
+            false
+        );
+    }
+
+    private boolean hasLangKey(@Nonnull String key) {
+        I18nModule i18n = I18nModule.get();
+        return i18n != null && DialogueNodePaging.pageShown(key, playerRef.getLanguage(), i18n::getMessage);
+    }
+
     private void appendChoices(
         @Nonnull Ref<EntityStore> ref,
         @Nonnull Store<EntityStore> store,
@@ -1031,6 +1063,12 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
         @Nonnull String kind,
         @Nonnull List<MaterialRequirement> turnInItems
     ) {}
+
+    /** The NPC this conversation is with, or null for a page opened without one. */
+    @Nullable
+    public Ref<EntityStore> getNpcRef() {
+        return npcRef;
+    }
 
     @Nullable
     private static String npcRoleId(@Nonnull Store<EntityStore> store, @Nullable Ref<EntityStore> npcRef) {
@@ -1685,7 +1723,17 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
             handleQuestBoardTurnIn(ref, store);
             return;
         }
+        if (data.action != null && data.action.equalsIgnoreCase(DialogueNodePaging.CONTINUE_ACTION)) {
+            if (paging.advance()) {
+                rebuild();
+            }
+            return;
+        }
         if (data.action == null || !data.action.equalsIgnoreCase("Choice") || data.choiceIndex == null) {
+            return;
+        }
+        if (paging.showContinue()) {
+            // The node's choices are not on screen until its last page.
             return;
         }
         int choiceIndex;
@@ -1776,6 +1824,7 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
                 finishClose(ref, store, world, batch);
                 return;
             }
+            paging.navigated();
             rebuild();
             return;
         }
@@ -1798,6 +1847,7 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
             return;
         }
         nodeId = next.trim();
+        paging.navigated();
         rebuild();
     }
 
@@ -1952,6 +2002,18 @@ public final class DialoguePage extends AetherhavenInteractiveCustomUIPage<Dialo
             world.execute(() -> {
                 if (after != null) {
                     after.run();
+                }
+                // Work that opens no page of its own (a homesteader moving to town, a message) still closes the
+                // conversation: if this dialogue is still the open page, close it now.
+                Ref<EntityStore> pref = playerRef.getReference();
+                if (pref == null || !pref.isValid()) {
+                    return;
+                }
+                Store<EntityStore> st = pref.getStore();
+                Player player = st.getComponent(pref, Player.getComponentType());
+                if (player != null && player.getPageManager().getCustomPage() == this
+                    && !FestivalRewardNotify.openWindowNow(pref, st)) {
+                    close();
                 }
             });
         } else {

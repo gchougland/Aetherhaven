@@ -97,6 +97,13 @@ tasks.register("verifyReleaseJar") {
 
         ZipFile(jarFile).use { zip ->
             val names = zip.entries().asSequence().map { it.name }.toList()
+            for (required in listOf(
+                "com/hexvane/aetherhaven/diamondui/DiamondUi.class",
+                "com/hexvane/aetherhaven/diamondui/DiamondPlayerUiStyle.class",
+                "Common/UI/Custom/Aetherhaven/VillagerBuyPage_Diamond.ui",
+                "Server/Audio/SoundEvents/AetherWalk/AetherWalk_Dialogue_Close.json",
+                "CREDITS-design.txt", "CREDITS-audio.txt", "CREDITS-icons.txt"
+            )) check(required in names) { "Missing built-in Diamond UI component: $required" }
             val editorSidecars = names.filter { name ->
                 listOf(".prefab.json.lpf", ".bak", ".tmp").any { name.endsWith(it, ignoreCase = true) }
             }
@@ -540,3 +547,6 @@ afterEvaluate {
     }
     logger.lifecycle("✅ Task 'runServerNoSync' registered (no post-exit asset sync).")
 }
+
+// CurseForge uploads: ./gradlew publishCurseForge. Settings are in gradle/curseforge.gradle.kts.
+apply(from = "gradle/curseforge.gradle.kts")

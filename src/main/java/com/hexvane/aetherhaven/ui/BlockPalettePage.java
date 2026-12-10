@@ -385,7 +385,7 @@ public final class BlockPalettePage extends AetherhavenInteractiveCustomUIPage<B
             if (blockType != null) {
                 Item item = blockType.getItem();
                 if (item != null && item.getTranslationKey() != null && !item.getTranslationKey().isBlank()) {
-                    return Message.translation(item.getTranslationKey());
+                    return item.getTranslationMessage();
                 }
             }
             return Message.raw(iconBlockId);

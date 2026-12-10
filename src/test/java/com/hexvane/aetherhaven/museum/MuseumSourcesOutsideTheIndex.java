@@ -19,6 +19,7 @@ final class MuseumSourcesOutsideTheIndex {
     private static final String DEEPWORKS = "a note block in The_Deepworks instance, whose key (PortalKey_The_Deepworks) is made at the goblin bench in the Forgotten Temple";
 
     static final Map<String, String> REASONS = Map.ofEntries(
+        Map.entry("Aetherhaven_Geode", "a bonus drop while mining stone, from code (PlayerBlockBreakBonusSystem)"),
         Map.entry("Aetherhaven_Snowball", "festival prize handed out from code (SnowballIds)"),
         Map.entry("Aetherhaven_Corin_Plushie", "festival prize handed out from code (MarketIds)"),
         Map.entry("Aetherhaven_Golden_Harvest", "town farm fields (Production/farm_fields.json)"),

@@ -73,6 +73,8 @@ public final class TownMuseum {
     private Map<String, List<String>> owed;
     /** Slot keys ({@code wing:itemId}) whose Wanted bonus was paid. Once per piece, for ever. */
     private List<String> wantedPaid;
+    /** Boss memory ids (as {@code bossDefeated} names them) a member of the town has helped defeat. Never removed. */
+    private List<String> bossesDefeated;
 
     /**
      * A deep copy for another thread. The record itself is read and written on the HOME world's thread only; the
@@ -115,6 +117,23 @@ public final class TownMuseum {
             stages = new LinkedHashMap<>();
         }
         stages.put(setPieceId, stage);
+        return true;
+    }
+
+    /** Whether a member of the town has helped defeat this boss (its memory id, e.g. {@code Goblin_Gobliterator}). */
+    public boolean bossDefeated(@Nonnull String bossId) {
+        return bossesDefeated != null && bossesDefeated.contains(bossId);
+    }
+
+    /** Records a boss defeat for good. Returns true when it was not recorded before. */
+    public boolean markBossDefeated(@Nonnull String bossId) {
+        if (bossId.isBlank() || bossDefeated(bossId)) {
+            return false;
+        }
+        if (bossesDefeated == null) {
+            bossesDefeated = new java.util.ArrayList<>();
+        }
+        bossesDefeated.add(bossId);
         return true;
     }
 

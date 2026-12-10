@@ -1,5 +1,26 @@
 package com.hexvane.aetherhaven.bridge;
 
+import com.hexvane.aetherhaven.AetherhavenConstants;
+import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.construction.ConstructionDefinition;
+import com.hexvane.aetherhaven.construction.MaterialRequirement;
+import com.hexvane.aetherhaven.construction.PlotMaterialDepositService;
+import com.hexvane.aetherhaven.construction.SiteSupplyPlanner;
+import com.hexvane.aetherhaven.construction.assembly.AssemblyWorldRegistry;
+import com.hexvane.aetherhaven.construction.assembly.PlotAssemblyBuildStartResult;
+import com.hexvane.aetherhaven.construction.assembly.PlotAssemblyJob;
+import com.hexvane.aetherhaven.construction.assembly.PlotAssemblyService;
+import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
+import com.hexvane.aetherhaven.town.PlotInstance;
+import com.hexvane.aetherhaven.town.TownManager;
+import com.hexvane.aetherhaven.town.TownRecord;
+import com.hypixel.hytale.component.Store;
+import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
+import com.hypixel.hytale.server.core.prefab.selection.buffer.impl.IPrefabBuffer;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import java.util.UUID;
+import com.hypixel.hytale.server.core.universe.world.storage.GetChunkFlags;
+import org.joml.Vector3i;
 import com.hexvane.aetherhaven.construction.ConstructionPasteOps;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.component.Ref;
@@ -58,7 +79,12 @@ final class BridgeTestCommand extends AbstractAsyncCommand {
             report(ctx, "Bridge world check: FAIL at setup: no default world");
             return CompletableFuture.completedFuture(null);
         }
-        return CompletableFuture.supplyAsync(() -> {
+        // The test area must be in memory and ticking, even on a server nobody has joined.
+        List<CompletableFuture<?>> sections = new ArrayList<>();
+        for (int cy = 5; cy <= 9; cy++) {
+            sections.add(world.getChunkStore().getChunkSectionReferenceAsync(0, cy, 0, GetChunkFlags.SET_TICKING));
+        }
+        return CompletableFuture.allOf(sections.toArray(CompletableFuture[]::new)).thenApplyAsync(ignored -> {
             try {
                 return runWorld(world);
             } catch (RuntimeException e) {
@@ -66,8 +92,179 @@ final class BridgeTestCommand extends AbstractAsyncCommand {
             }
         }, world).handle((result, error) -> {
             report(ctx, error != null ? "Bridge world check: FAIL at run: " + error : result);
+            return result != null && result.contains("PASS");
+        }).thenCompose(passed -> !passed ? CompletableFuture.completedFuture(null) : CompletableFuture.supplyAsync(() -> {
+            try {
+                return runPlot(world);
+            } catch (RuntimeException e) {
+                return "Bridge plot check: FAIL at run: " + e;
+            }
+        }, world).handle((result, error) -> {
+            report(ctx, error != null ? "Bridge plot check: FAIL at run: " + error : result);
             return null;
-        });
+        }));
+    }
+
+    /**
+     * A confirmed bridge goes through the building flow without any town: it is filed with the world's public works,
+     * which no player belongs to and which owns no land. A sign with a wood or stone bill, deposits, the Build click by
+     * a stranger, a job that survives being forgotten (as after a restart), and completion, which removes the plot and
+     * leaves every block of the bridge in place.
+     */
+    @Nonnull
+    private static String runPlot(@Nonnull World world) {
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        if (plugin == null) {
+            return "Bridge plot check: FAIL at setup: no plugin";
+        }
+        int y = findClearHeight(world);
+        if (y < 0) {
+            return "Bridge plot check: FAIL at setup: no clear sky above spawn";
+        }
+        TownManager towns = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+        UUID marker = UUID.randomUUID();
+        UUID owner = UUID.randomUUID(); // a passer-by who did not mark the bridge builds it
+        TownRecord town = towns.publicWorks();
+        Store<EntityStore> store = world.getEntityStore().getStore();
+        List<int[]> cells = new ArrayList<>();
+        StringBuilder facts = new StringBuilder();
+        UUID plotId = null;
+        try {
+            if (!town.isPublicWorks() || towns.allTowns().contains(town) || towns.findTownForPlayerInWorld(owner) != null
+                || towns.findTownContainingBlock(world.getName(), X0, Z0) == town) {
+                return "Bridge plot check: FAIL at setup: the public works shows up as a town";
+            }
+            if (!town.playerCanManageConstructions(owner)) {
+                return "Bridge plot check: FAIL at setup: a passer-by may not build public works";
+            }
+            for (int x = X0 - 2; x <= X0 + SPAN + 2; x++) {
+                for (int z = Z0 - 3; z <= Z0 + 3; z++) {
+                    put(world, cells, x, y - GROUND_DROP, z, "Soil_Dirt");
+                }
+            }
+            for (int z = Z0 - 3; z <= Z0 + 3; z++) {
+                for (int x : new int[] {X0 - 1, X0, X0 + SPAN, X0 + SPAN + 1}) {
+                    put(world, cells, x, y, z, "Rock_Stone");
+                    for (int dy = 1; dy <= 3; dy++) {
+                        cells.add(new int[] {x, y + dy, z});
+                    }
+                }
+            }
+            BridgeSessions.End a = new BridgeSessions.End(X0, y, Z0);
+            BridgeSessions.End b = new BridgeSessions.End(X0 + SPAN, y, Z0);
+            BridgePlan plan = BridgePlan.plan(a.x(), a.y(), a.z(), b.x(), b.y(), b.z(), BridgePlan.DECK_WIDTH, BridgeBuildService.terrain(world));
+            for (BridgePlan.Cell cell : plan.cells()) {
+                cells.add(new int[] {cell.x(), cell.y(), cell.z()});
+            }
+            // Something in the way for the staff to clear, and water the deck must take out.
+            BridgePlan.Cell soilCell = plan.cells().stream().filter(c -> c.part() == BridgePlan.Part.DECK).findFirst().orElseThrow();
+            put(world, cells, soilCell.x(), soilCell.y(), soilCell.z(), "Soil_Dirt");
+            BridgePlan.Cell wetCell = plan.cells().stream()
+                .filter(c -> c.part() == BridgePlan.Part.DECK && c.x() == X0 + 5 && c.z() == Z0).findFirst().orElseThrow();
+            int water = Fluid.getAssetMap().getIndex("Water_Source");
+            ConstructionPasteOps.applyPrefabFluidForCell(world, wetCell.x(), wetCell.y(), wetCell.z(), water, 1);
+            BridgeStyle style = BridgeStyleCatalog.get().at(0);
+            if (style == null) {
+                return "Bridge plot check: FAIL at style: none loaded";
+            }
+
+            PlotInstance plot = BridgeBuildService.fileBridge(world, towns, town, plan, style, a, b, BridgePlan.DECK_WIDTH, Rotation.None, marker, store);
+            if (plot == null) {
+                return "Bridge plot check: FAIL at sign: no room for the sign beside either end";
+            }
+            plotId = plot.getPlotId();
+            Vector3i sign = new Vector3i(plot.getSignX(), plot.getSignY(), plot.getSignZ());
+            cells.add(new int[] {sign.x, sign.y, sign.z});
+            if (!AetherhavenConstants.PLOT_SIGN_ITEM_ID.equals(idAt(world, sign.x, sign.y, sign.z))) {
+                return "Bridge plot check: FAIL at sign: " + idAt(world, sign.x, sign.y, sign.z) + " at the sign spot";
+            }
+            if (plan.cells().stream().anyMatch(c -> c.x() == sign.x && c.y() == sign.y && c.z() == sign.z)) {
+                return "Bridge plot check: FAIL at sign: the sign stands on the bridge";
+            }
+            if (!plot.getBridgeSite().mayCancel(marker) || plot.getBridgeSite().mayCancel(owner)) {
+                return "Bridge plot check: FAIL at sign: only the player who marked it may take it down";
+            }
+            List<MaterialRequirement> bill = SiteSupplyPlanner.required(town, plugin, plot);
+            if (bill.size() != 1 || !style.resourceTypeId().equals(bill.getFirst().getResourceTypeId())
+                || bill.getFirst().getCount() != BridgeCost.count(plan.cells().size(), 1.0)) {
+                return "Bridge plot check: FAIL at bill: " + bill.size() + " lines, expected one line of " + style.resourceTypeId();
+            }
+            if (PlotMaterialDepositService.allDeposited(plot, bill)) {
+                return "Bridge plot check: FAIL at bill: an empty sign counts as paid";
+            }
+            PlotMaterialDepositService.depositFree(plot, bill.getFirst());
+            if (!PlotMaterialDepositService.allDeposited(plot, bill)) {
+                return "Bridge plot check: FAIL at deposit: the bill is not met after depositing it";
+            }
+            facts.append("Sign at ").append(sign.x).append(", ").append(sign.y).append(", ").append(sign.z)
+                .append(" asks for ").append(bill.getFirst().getCount()).append(' ').append(style.resourceTypeId())
+                .append(" for ").append(plan.cells().size()).append(" blocks. ");
+            if (BridgePlots.blockerAtBuild(world, plot) != null) {
+                return "Bridge plot check: FAIL at build: the bridge refuses its own plot";
+            }
+
+            ConstructionDefinition def = plugin.getConstructionCatalog().get(BridgePlots.CONSTRUCTION_ID);
+            if (def == null) {
+                return "Bridge plot check: FAIL at setup: the bridge building is not in the catalog";
+            }
+            Vector3i anchor = plot.resolvePrefabAnchorWorld(def);
+            IPrefabBuffer buffer = BridgePlots.bufferFor(plot, anchor);
+            PlotAssemblyBuildStartResult started = PlotAssemblyService.startFromBuildClick(
+                plugin, world, town, plot, sign, owner, anchor, Rotation.None, def, buffer, 0L, true
+            );
+            if (started != PlotAssemblyBuildStartResult.OK) {
+                return "Bridge plot check: FAIL at build: " + started;
+            }
+            if (AetherhavenConstants.PLOT_SIGN_ITEM_ID.equals(idAt(world, sign.x, sign.y, sign.z))) {
+                return "Bridge plot check: FAIL at build: the sign is still up";
+            }
+            // As after a restart: the job is forgotten and must come back from what the plot saved.
+            AssemblyWorldRegistry.remove(world, plotId);
+            PlotAssemblyJob job = PlotAssemblyService.ensureAssemblyJob(world, plugin, town, plot, store);
+            if (job == null) {
+                return "Bridge plot check: FAIL at reload: the job did not come back";
+            }
+            if (job.pendingBlocks().size() != plan.cells().size()) {
+                return "Bridge plot check: FAIL at reload: " + job.pendingBlocks().size() + " blocks, expected " + plan.cells().size();
+            }
+            if (!PlotAssemblyService.instantCompleteJob(world, plugin, store, town, plot, job)) {
+                return "Bridge plot check: FAIL at finish: the job did not complete";
+            }
+            if (town.findPlotById(plotId) != null) {
+                return "Bridge plot check: FAIL at finish: the plot is still filed";
+            }
+            for (BridgePlan.Cell cell : plan.cells()) {
+                String want = style.blockId(cell.part());
+                String have = idAt(world, cell.x(), cell.y(), cell.z());
+                if (!want.equals(have)) {
+                    return "Bridge plot check: FAIL at finish: " + cell.part() + " at " + cell.x() + ", " + cell.y() + ", "
+                        + cell.z() + " is " + have + ", expected " + want;
+                }
+            }
+            int wet = fluidAt(world, wetCell.x(), wetCell.y(), wetCell.z());
+            if (wet != 0) {
+                return "Bridge plot check: FAIL at water: the deck cell still holds fluid " + wet;
+            }
+            facts.append("Built, forgotten, brought back and finished: all ").append(plan.cells().size())
+                .append(" blocks in place, the soil in the way gone, no water in the deck, the plot removed. No town involved: a")
+                .append(" stranger built it and only its marker could have taken it down.");
+            return "Bridge plot check: PASS. " + facts;
+        } finally {
+            if (plotId != null) {
+                AssemblyWorldRegistry.remove(world, plotId);
+            }
+            if (plotId != null && town.findPlotById(plotId) != null) {
+                town.removePlotInstance(plotId);
+                towns.updateTown(town);
+            }
+            Set<String> done = new LinkedHashSet<>();
+            for (int[] c : cells) {
+                if (done.add(c[0] + "," + c[1] + "," + c[2])) {
+                    ChunkSectionBlockUtil.setBlockEmpty(world, c[0], c[1], c[2], 2);
+                    clearFluidAt(world, c[0], c[1], c[2]);
+                }
+            }
+        }
     }
 
     private static void report(@Nonnull CommandContext ctx, @Nonnull String line) {

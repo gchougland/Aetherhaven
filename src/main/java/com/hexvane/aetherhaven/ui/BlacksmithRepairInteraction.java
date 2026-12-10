@@ -143,7 +143,7 @@ public final class BlacksmithRepairInteraction extends ChoiceInteraction {
         if (town != null && paid.fromTreasury() > 0L) {
             tm.updateTown(town);
         }
-        Message nameMsg = Message.translation(restored.getItem().getTranslationKey());
+        Message nameMsg = restored.getItem().getTranslationMessage();
         playerRef.sendMessage(Message.translation("aetherhaven_misc.aetherhaven.blacksmith.repair.success").param("itemName", nameMsg));
         pageManager.setPage(ref, store, Page.None);
         UiSoundEffects.play2dUi(ref, store, AetherhavenConstants.SFX_WEAPON_BENCH_CRAFT);

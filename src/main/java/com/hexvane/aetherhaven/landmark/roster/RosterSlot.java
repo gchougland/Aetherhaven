@@ -35,6 +35,17 @@ public final class RosterSlot {
     private boolean removed;
     /** The marker has spawned at least once this cycle, as far as the mod has seen. */
     private boolean spawnedOnce;
+    /** Native validation permanently rejected this empty post. Unloading or despawning cannot set this. */
+    private boolean validationFailed;
+
+    boolean terminallyEmpty() {
+        return validationFailed && lastSpawnCount == 0 && !holding && aliveOrStoredCount() == 0;
+    }
+
+    void noteValidationFailure() {
+        if (lastSpawnCount == 0 && !holding && aliveOrStoredCount() == 0) validationFailed = true;
+    }
+
     /** The marker's spawn count when last seen loaded. */
     private int lastSpawnCount;
     /** The marker held stored NPCs (deactivated by distance) when last seen loaded. */
@@ -165,7 +176,7 @@ public final class RosterSlot {
         if (removed) {
             return accounted;
         }
-        return spawnedOnce && accounted && lastSpawnCount == 0 && !holding;
+        return (spawnedOnce || validationFailed) && accounted && lastSpawnCount == 0 && !holding;
     }
 
     // ---- changes (package: only LandmarkRoster changes slots) ----
@@ -178,6 +189,10 @@ public final class RosterSlot {
     boolean observe(int spawnCount, boolean storedNpcs, @Nonnull Collection<UUID> npcReferences) {
         boolean changed = false;
         int count = Math.max(0, spawnCount);
+        if (validationFailed && (count > 0 || storedNpcs || !npcReferences.isEmpty())) {
+            validationFailed = false;
+            changed = true;
+        }
         if (count != lastSpawnCount) {
             lastSpawnCount = count;
             changed = true;
@@ -209,6 +224,7 @@ public final class RosterSlot {
         if (killed.contains(npc) || gone.contains(npc)) {
             return false;
         }
+        validationFailed = false;
         boolean changed = spawned.add(npc);
         if (!spawnedOnce) {
             spawnedOnce = true;
@@ -253,10 +269,12 @@ public final class RosterSlot {
             key = newKey;
         }
         removed = false;
+        validationFailed = false;
     }
 
     /** A new cycle. With {@code keepLive}, NPCs still alive or stored stay as this cycle's spawns. */
     void resetCycle(boolean keepLive) {
+        validationFailed = false;
         Set<UUID> live = new LinkedHashSet<>();
         if (keepLive) {
             for (UUID u : spawned) {
@@ -297,6 +315,7 @@ public final class RosterSlot {
         rot.add(roll);
         o.add("rot", rot);
         o.addProperty("removed", removed);
+        if (validationFailed) o.addProperty("validationFailed", true);
         o.addProperty("spawnedOnce", spawnedOnce);
         o.addProperty("spawnCount", lastSpawnCount);
         o.addProperty("holding", holding);
@@ -328,6 +347,7 @@ public final class RosterSlot {
                 rot != null && rot.size() == 3 ? rot.get(2).getAsFloat() : 0f);
             readUuids(o.get("formerKeys"), s.formerKeys);
             s.removed = bool(o.get("removed"));
+            s.validationFailed = bool(o.get("validationFailed"));
             s.spawnedOnce = bool(o.get("spawnedOnce"));
             s.lastSpawnCount = o.has("spawnCount") ? Math.max(0, o.get("spawnCount").getAsInt()) : 0;
             s.holding = bool(o.get("holding"));

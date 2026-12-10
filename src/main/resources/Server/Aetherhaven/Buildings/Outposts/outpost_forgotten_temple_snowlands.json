@@ -1,0 +1,102 @@
+{
+  "id": "outpost_forgotten_temple_snowlands",
+  "displayName": "Snowlands Forgotten Temple",
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_forgotten_temple_snowlands.displayName",
+  "description": "Restore the shale masonry, clear fallen debris and rededicate the shrine to Gaia.",
+  "prefabPath": "Aetherhaven/Temples/Forgotten_Temple_Snowlands_Restored.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    -1,
+    2
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 2,
+  "boundsLocal": {
+    "min": [
+      -31,
+      -15,
+      -20
+    ],
+    "max": [
+      20,
+      18,
+      29
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 160
+    },
+    {
+      "itemId": "Ingredient_Life_Essence",
+      "count": 10
+    }
+  ],
+  "pois": [
+    {
+      "localX": -12,
+      "localY": -13,
+      "localZ": -4,
+      "blockTypeId": "Aetherhaven_Statue_Of_Gaia_Dark_Gaia",
+      "interactionKind": "NONE",
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -11,
+      "localY": -10,
+      "localZ": 25,
+      "blockTypeId": "Furniture_Lumberjack_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -8,
+      "localY": -10,
+      "localZ": 25,
+      "blockTypeId": "Furniture_Lumberjack_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 5,
+      "localY": 5,
+      "localZ": 3,
+      "blockTypeId": "Aetherhaven_Outpost_Stockpile",
+      "interactionKind": "NONE",
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -12,
+      "localY": -13,
+      "localZ": 9,
+      "blockTypeId": "Editor_Empty",
+      "interactionKind": "NONE",
+      "tags": [
+        "EAT"
+      ],
+      "capacity": 2
+    }
+  ],
+  "tags": [
+    "outpost",
+    "forgotten_temple"
+  ],
+  "styleId": "outpost",
+  "notPlaceable": true
+}

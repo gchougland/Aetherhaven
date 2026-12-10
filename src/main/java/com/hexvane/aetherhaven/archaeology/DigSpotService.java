@@ -55,6 +55,8 @@ import javax.annotation.Nullable;
  */
 public final class DigSpotService {
     public static final String DIG_SPOT_BLOCK = "Aetherhaven_Dig_Spot";
+    /** The Curator's practice mound: a player places it to learn the dig. It digs like a mound and gives nothing. */
+    public static final String PRACTICE_MOUND_BLOCK = "Aetherhaven_Dig_Spot_Practice";
     public static final String TROWEL_ITEM = "Aetherhaven_Trowel";
     public static final String KEY_FIRST_RELIC = "aetherhaven_archaeology.townLog.firstRelic";
     /** The vanilla sound of a dirt block breaking. */
@@ -104,8 +106,9 @@ public final class DigSpotService {
             if (spot == null) {
                 continue;
             }
-            if (!ChunkSectionBlockUtil.isChunkInMemory(world, spot.getX(), spot.getZ())) {
-                // Never load a chunk for this: the record stays and is looked at again later.
+            if (!ChunkSectionBlockUtil.isSectionInMemory(world, spot.getX(), spot.getY(), spot.getZ())) {
+                // Never load a chunk for this: the record stays and is looked at again later. The section itself must
+                // be loaded, not only its column, or the mound reads as air and its record is dropped while it stands.
                 continue;
             }
             boolean standing = isDigSpot(world, spot.getX(), spot.getY(), spot.getZ());
@@ -140,7 +143,7 @@ public final class DigSpotService {
 
     /** A free cell on natural ground inside the territory and outside every plot, as x, y, z, or null. */
     @Nullable
-    private static int[] findPlace(
+    static int[] findPlace(
         @Nonnull World world, @Nonnull TownRecord town, @Nonnull TownArchaeology state, @Nonnull Random random
     ) {
         List<DigSpotPolicy.Box> plots = new ArrayList<>();
@@ -188,11 +191,22 @@ public final class DigSpotService {
     }
 
     public static boolean isDigSpot(@Nonnull World world, int x, int y, int z) {
+        return DIG_SPOT_BLOCK.equals(blockId(world, x, y, z));
+    }
+
+    /** True for a dig spot or a practice mound: both stake a pit when used. */
+    public static boolean isMound(@Nonnull World world, int x, int y, int z) {
+        String id = blockId(world, x, y, z);
+        return DIG_SPOT_BLOCK.equals(id) || PRACTICE_MOUND_BLOCK.equals(id);
+    }
+
+    @Nullable
+    private static String blockId(@Nonnull World world, int x, int y, int z) {
         if (!ChunkSectionBlockUtil.isChunkInMemory(world, x, z)) {
-            return false;
+            return null;
         }
         BlockType type = ChunkSectionBlockUtil.blockType(world, x, y, z);
-        return type != null && DIG_SPOT_BLOCK.equals(type.getId());
+        return type == null ? null : type.getId();
     }
 
     /**
@@ -201,9 +215,10 @@ public final class DigSpotService {
      */
     public static void dig(@Nonnull World world, @Nonnull Ref<EntityStore> playerRef, int x, int y, int z) {
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        if (plugin == null || !playerRef.isValid() || !isDigSpot(world, x, y, z)) {
+        if (plugin == null || !playerRef.isValid() || !isMound(world, x, y, z)) {
             return;
         }
+        boolean practice = !isDigSpot(world, x, y, z);
         Store<EntityStore> store = playerRef.getStore();
         PlayerRef identity = store.getComponent(playerRef, PlayerRef.getComponentType());
         Player player = store.getComponent(playerRef, Player.getComponentType());
@@ -220,25 +235,36 @@ public final class DigSpotService {
             return;
         }
         // A ruin's own mound is never swept away as nobody's: it waits for the ruin to be claimed.
-        if (com.hexvane.aetherhaven.landmark.hosts.LandmarkDigMounds.handle(world, playerRef, identity, town, tm, x, y, z)) {
+        if (!practice && com.hexvane.aetherhaven.landmark.hosts.LandmarkDigMounds.handle(world, playerRef, identity, town, tm, x, y, z)) {
             return;
         }
-        TownArchaeology state = town == null ? null : town.peekArchaeology();
-        TownArchaeology.DigSpot spot = state == null ? null : state.findSpot(x, y, z);
-        if (town == null || spot == null) {
-            // A mound nobody is keeping track of (placed by hand, or left behind by a town that is gone).
-            ChunkSectionBlockUtil.setBlockEmpty(world, x, y, z, 0);
-            tell(identity, Message.translation(LANG + "dig.nothing"), NotificationStyle.Default);
+        if (town == null) {
+            // Outside every town: the mound stays, so it can be dug once the land is claimed.
+            tell(identity, Message.translation(LANG + "dig.outsideTown"), NotificationStyle.Default);
             return;
         }
         var inventory = InventoryComponent.getCombined(store, playerRef, InventoryComponent.EVERYTHING);
         if (inventory == null
-            || (InventoryMaterials.count(inventory, TROWEL_ITEM) <= 0
-                && InventoryMaterials.count(inventory, ExcavationIds.BRUSH_ITEM) <= 0)) {
+            || (!com.hexvane.aetherhaven.backpack.ToolBags.has(inventory, TROWEL_ITEM)
+                && !com.hexvane.aetherhaven.backpack.ToolBags.has(inventory, ExcavationIds.BRUSH_ITEM))) {
             tell(identity,
                 Message.translation("aetherhaven_dig.stake.needTool").param("item", UiMaterialLabels.itemNameMessage(TROWEL_ITEM)),
                 NotificationStyle.Warning);
             return;
+        }
+        if (practice) {
+            // Nothing is rolled and the town keeps no record: the practice pit only teaches the dig.
+            ExcavationService.stakePractice(world, playerRef, town, x, y, z);
+            return;
+        }
+        TownArchaeology state = town.getArchaeology();
+        TownArchaeology.DigSpot spot = state.findSpot(x, y, z);
+        if (spot == null) {
+            // A mound on this town's land that the town lost track of (older versions dropped the record when the
+            // mound's section was not loaded), or one placed by hand: it is the town's, and digs like any other.
+            spot = new TownArchaeology.DigSpot(x, y, z, VillagerReputationService.currentGameEpochDay(store));
+            state.addSpot(spot);
+            tm.updateTown(town);
         }
         // The mound becomes an excavation pit. The find only ever comes out of the ground by digging it up there; a
         // find rolled for this spot by an older version (held while the pack was full) becomes this pit's find.

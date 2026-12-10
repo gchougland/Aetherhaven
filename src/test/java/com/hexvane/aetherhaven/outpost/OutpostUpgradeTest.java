@@ -212,7 +212,7 @@ class OutpostUpgradeTest {
             new PlotFootprintRecord(CX + 35, 60, CZ - 2, CX + 45, 70, CZ + 2), CX + 35, 61, CZ, 0L);
         assertFalse(OutpostUpgradeService.adoptPlacedPlot(town, straddle));
         // The two places a ring building is made and handed to the crew.
-        String placement = Files.readString(Path.of("src/main/java/com/hexvane/aetherhaven/ui/PlotPlacementPage.java"));
+        String placement = Files.readString(Path.of("src/main/java/com/hexvane/aetherhaven/placement/PlotPlacementService.java"));
         assertTrue(placement.contains("OutpostUpgradeService.adoptPlacedPlot(town, inst)"));
         String build = Files.readString(Path.of("src/main/java/com/hexvane/aetherhaven/ui/PlotConstructionPage.java"));
         int handOver = build.indexOf("OutpostUpgradeService.handOver");

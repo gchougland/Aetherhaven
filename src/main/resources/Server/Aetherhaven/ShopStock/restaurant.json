@@ -1,0 +1,16 @@
+{
+  "buildings": [
+    "plot_restaurant"
+  ],
+  "displays": [
+    {
+      "block": "Aetherhaven_Market_Table",
+      "count": 3,
+      "tables": [
+        "chef_pie",
+        "chef_salad",
+        "chef_kebab"
+      ]
+    }
+  ]
+}

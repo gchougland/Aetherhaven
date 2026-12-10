@@ -16,6 +16,18 @@ public final class TownsfolkProgress {
     private Map<String, Integer> skills = new LinkedHashMap<>();
     private Map<String, Integer> workPriorities = new LinkedHashMap<>();
     private boolean employed;
+    private transient boolean kweebec;
+
+    public void bindCharacter(String characterId) {
+        kweebec = com.hexvane.aetherhaven.townsfolk.data.SettlementResidentIdentity.isKweebec(characterId);
+    }
+    void bindRace(String race) { kweebec = "kweebec".equalsIgnoreCase(race); }
+    public boolean isKweebec() { return kweebec; }
+
+    public boolean supportsWork(TownsfolkWorkType type) {
+        return !kweebec || type == TownsfolkWorkType.MINING || type == TownsfolkWorkType.FARMING
+            || type == TownsfolkWorkType.BERRIES || type == TownsfolkWorkType.MYCOLOGY;
+    }
     private boolean courier;
     private String professionKitData;
     private transient com.hypixel.hytale.server.core.inventory.ItemStack professionKit;
@@ -55,7 +67,7 @@ public final class TownsfolkProgress {
     /** Zero disables work. One is highest priority, four is lowest. */
     public int priority(TownsfolkWorkType type) {
         migrateCourierPriority();
-        if (skill(type.skill) == 0) return 0;
+        if (!supportsWork(type) || skill(type.skill) == 0) return 0;
         Integer value = workPriorities == null ? null : workPriorities.get(type.id);
         // Clerks served their shop before Commerce had a priority. Until one is chosen it stays first, as it was.
         if (value == null && type == TownsfolkWorkType.COMMERCE) return 1;
@@ -65,7 +77,7 @@ public final class TownsfolkProgress {
     public void setPriority(TownsfolkWorkType type, int priority) {
         migrateCourierPriority();
         if (workPriorities == null) workPriorities = new LinkedHashMap<>();
-        workPriorities.put(type.id, skill(type.skill) == 0 ? 0 : Math.clamp(priority, 0, 4));
+        workPriorities.put(type.id, !supportsWork(type) || skill(type.skill) == 0 ? 0 : Math.clamp(priority, 0, 4));
     }
 
     /** A skill above this untrained level is one the townsfolk is good at. */
@@ -77,7 +89,7 @@ public final class TownsfolkProgress {
     /** Whether a new resident starts with this kind of work switched on. */
     private boolean startsWith(TownsfolkWorkType type) {
         // Commerce is left alone: a clerk is chosen at a shop, and until a priority is chosen the shop comes first.
-        return type.availableForNewWork() && type != TownsfolkWorkType.COMMERCE && skill(type.skill) > UNTRAINED_SKILL;
+        return supportsWork(type) && type.availableForNewWork() && type != TownsfolkWorkType.COMMERCE && skill(type.skill) > UNTRAINED_SKILL;
     }
 
     /**
@@ -122,6 +134,7 @@ public final class TownsfolkProgress {
     }
 
     public int skill(TownsfolkSkill skill) {
+        if (kweebec && skill != TownsfolkSkill.FARMING && skill != TownsfolkSkill.MINING) return 0;
         Integer value = skills == null ? null : skills.get(skill.id);
         return Math.clamp(value == null ? 1 : value, 0, MAX_SKILL);
     }

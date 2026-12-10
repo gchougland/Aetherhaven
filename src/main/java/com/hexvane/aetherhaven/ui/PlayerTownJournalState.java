@@ -31,6 +31,7 @@ public final class PlayerTownJournalState implements Component<EntityStore> {
         QUESTS,
         WORK,
         BILLS,
+        OUTPOSTS,
         SETTINGS;
 
         @Nonnull
@@ -43,6 +44,7 @@ public final class PlayerTownJournalState implements Component<EntityStore> {
                 case "GUIDE" -> GUIDE;
                 case "WORK" -> WORK;
                 case "BILLS" -> BILLS;
+                case "OUTPOSTS" -> OUTPOSTS;
                 case "SETTINGS" -> SETTINGS;
                 default -> QUESTS;
             };

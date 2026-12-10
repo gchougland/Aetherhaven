@@ -177,3 +177,5 @@ refuse.noRoom=Make room in your bag first. Empty slots needed: {count}.
 refuse.nothingToTake=There is nothing left to take.
 refuse.beingOpened=This parcel is being opened. Try again when you next join.
 toast.player.new=A letter from {name} is waiting at your mailbox
+letter.museum_wing_breach.subject=The Breach Hall is complete
+letter.museum_wing_breach.body=Every gadget hangs on its board, every spoil sits in its tray and both fragments stand in their cases. I wound the hookshot once to see how it works and it took a lantern with it. We will say no more about that. Professor Hobart Quillfeather

@@ -1,0 +1,14 @@
+{
+  "RequireNewClick": true,
+  "ClickQueuingTimeout": 0.15,
+  "Cooldown": {
+    "Id": "AetherWalk_Dlg_Primary",
+    "Cooldown": 0.15
+  },
+  "Interactions": [
+    "AetherWalk_Dlg_Press"
+  ],
+  "Rules": {
+    "BlockedBy": []
+  }
+}

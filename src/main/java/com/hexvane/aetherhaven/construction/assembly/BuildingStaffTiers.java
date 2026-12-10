@@ -59,7 +59,8 @@ public final class BuildingStaffTiers {
     }
 
     /**
-     * Additive max {@code Mana} while the staff is held ({@code Weapon.StatModifiers.Mana} on each item JSON).
+     * Additive max {@code Mana} while the staff is held, applied by {@link BuildingStaffMana#apply}. On top of the
+     * player's own 100 (vanilla {@code Mana} since 0.7), so each tier keeps its old total of 150/250/400/600/900.
      * Keep lang strings in sync.
      */
     public static int heldMaxManaBonus(@Nullable String itemId) {
@@ -67,45 +68,46 @@ public final class BuildingStaffTiers {
             return 0;
         }
         if (AetherhavenConstants.BUILDING_STAFF_ITEM_ID.equals(itemId)) {
-            return 150;
+            return 50;
         }
         if (STAFF_ITEM_ID_IRON.equals(itemId)) {
-            return 250;
+            return 150;
         }
         if (STAFF_ITEM_ID_THORIUM.equals(itemId)) {
-            return 400;
+            return 300;
         }
         if (STAFF_ITEM_ID_COBALT.equals(itemId)) {
-            return 600;
+            return 500;
         }
         if (STAFF_ITEM_ID_ADAMANTITE.equals(itemId)) {
-            return 900;
+            return 800;
         }
         return 0;
     }
 
     /**
      * Bonus {@code Mana} regen per second while this staff is in the main hand and secondary has been idle for
-     * {@link #IDLE_MANA_REGEN_DELAY_NS} (added on top of vanilla regen, which only applies when not channeling).
+     * {@link #IDLE_MANA_REGEN_DELAY_NS}, added on top of vanilla regen (1 per 0.3 s, always on since 0.7). Each tier is its
+     * old total (30/48/60/90/120 per second) minus the vanilla rate, rounded.
      */
     public static float heldManaRegenPerSecond(@Nullable String itemId) {
         if (itemId == null || itemId.isEmpty()) {
             return 0f;
         }
         if (AetherhavenConstants.BUILDING_STAFF_ITEM_ID.equals(itemId)) {
-            return 30f;
+            return 27f;
         }
         if (STAFF_ITEM_ID_IRON.equals(itemId)) {
-            return 48f;
+            return 45f;
         }
         if (STAFF_ITEM_ID_THORIUM.equals(itemId)) {
-            return 60f;
+            return 57f;
         }
         if (STAFF_ITEM_ID_COBALT.equals(itemId)) {
-            return 90f;
+            return 87f;
         }
         if (STAFF_ITEM_ID_ADAMANTITE.equals(itemId)) {
-            return 120f;
+            return 117f;
         }
         return 0f;
     }

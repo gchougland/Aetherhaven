@@ -240,7 +240,7 @@ public final class ProductionStoragePage extends AetherhavenInteractiveCustomUIP
                 commandBuilder.set(iconPath + ".AssetPath", ItemAssetImagePath.forItem(it, itemId));
                 Message nameMsg =
                     it != null && it.getTranslationKey() != null && !it.getTranslationKey().isBlank()
-                        ? Message.translation(it.getTranslationKey())
+                        ? it.getTranslationMessage()
                         : Message.raw(itemId);
                 commandBuilder.set(base + " #Name.TextSpans", nameMsg);
                 long have = state.getAmount(itemId);

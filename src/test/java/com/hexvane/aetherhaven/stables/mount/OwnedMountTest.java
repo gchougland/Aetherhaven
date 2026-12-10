@@ -1,11 +1,13 @@
 package com.hexvane.aetherhaven.stables.mount;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonParser;
 import java.io.StringReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -29,6 +31,7 @@ class OwnedMountTest {
     @Test
     void onlyTheCurrentGenerationSurvivesAndAStaleCopyIsNotADeath() {
         OwnedMountRecord record = new OwnedMountRecord(UUID.randomUUID(), "horse");
+        record.setActive(true);
         assertEquals(OwnedMountRules.Verdict.KEEP, OwnedMountRules.verdict(record, 1, 100));
         // The whistle could not find the horse and spawned a new one: the copy left behind is now stale.
         record.nextGeneration();
@@ -66,33 +69,106 @@ class OwnedMountTest {
     }
 
     @Test
-    void recordsAndLevelsSurviveARestartAndOneRiderHasOneHorsePerType(@TempDir Path dir) {
+    void aRiderKeepsSeveralHorsesAndTheWhistleCallsTheChosenOne(@TempDir Path dir) {
         Path file = dir.resolve("owned_mounts.json");
         OwnedMountRegistry.useFileForTest(file);
         UUID rider = UUID.randomUUID();
-        OwnedMountRecord created = OwnedMountRegistry.create(rider, "horse");
-        assertSame(created, OwnedMountRegistry.create(rider, "horse"), "a second create returns the same horse");
-        created.setLevel(MountStat.SPEED, 3);
-        created.nextGeneration();
+        OwnedMountRecord[] previous = new OwnedMountRecord[1];
+        OwnedMountRecord first = OwnedMountRegistry.create(rider, "horse", previous);
+        assertNull(previous[0]);
+        OwnedMountRecord second = OwnedMountRegistry.create(rider, "horse", previous);
+        assertSame(first, previous[0], "buying another hands back the horse ridden until now");
+        assertNotEquals(first.id(), second.id());
+        assertSame(second, OwnedMountRegistry.get(rider, "horse"), "the new horse is the riding horse");
+        assertTrue(!first.active());
+        first.setLevel(MountStat.SPEED, 3);
+        first.nextGeneration();
         UUID entity = UUID.randomUUID();
-        created.setSpawned(entity, "default");
+        first.setSpawned(entity, "default");
         OwnedMountRegistry.save();
         assertTrue(Files.isRegularFile(file));
 
         OwnedMountRegistry.useFileForTest(file); // as after a restart
-        OwnedMountRecord loaded = OwnedMountRegistry.get(rider, "horse");
+        assertEquals(2, OwnedMountRegistry.list(rider, "horse").size());
+        assertEquals(second.id(), OwnedMountRegistry.get(rider, "horse").id());
+        OwnedMountRecord loaded = OwnedMountRegistry.byId(rider, "horse", first.id());
         assertNotNull(loaded);
         assertEquals(3, loaded.level(MountStat.SPEED));
-        assertEquals(0, loaded.level(MountStat.JUMP));
         assertEquals(2L, loaded.generation());
         assertEquals(entity, loaded.entityUuid());
-        assertEquals("default", loaded.world());
         assertNull(OwnedMountRegistry.get(UUID.randomUUID(), "horse"));
-        assertNull(OwnedMountRegistry.get(rider, "griffin"), "another mount type is a separate slot");
+        assertNull(OwnedMountRegistry.get(rider, "griffin"), "another mount type is a separate herd");
 
-        OwnedMountRegistry.remove(rider, "horse");
+        assertSame(OwnedMountRegistry.get(rider, "horse"), OwnedMountRegistry.setActive(rider, "horse", first.id()));
+        assertEquals(first.id(), OwnedMountRegistry.get(rider, "horse").id());
+        assertEquals(OwnedMountRules.Verdict.REMOVE_STALE,
+            OwnedMountRules.verdict(OwnedMountRegistry.byId(rider, "horse", second.id()), 1L, 0L), "a stabled horse's copy goes away");
+
+        OwnedMountRegistry.remove(rider, "horse", first.id());
         OwnedMountRegistry.useFileForTest(file);
-        assertNull(OwnedMountRegistry.get(rider, "horse"));
+        assertEquals(1, OwnedMountRegistry.list(rider, "horse").size());
+        assertEquals(second.id(), OwnedMountRegistry.get(rider, "horse").id(), "selling the riding horse picks another");
+    }
+
+    @Test
+    void aSaveFromBeforeSeveralHorsesKeepsItsHorse(@TempDir Path dir) throws Exception {
+        Path file = dir.resolve("owned_mounts.json");
+        UUID rider = UUID.randomUUID();
+        Files.writeString(file, "{\"mounts\":[{\"owner\":\"" + rider + "\",\"type\":\"horse\",\"generation\":4,"
+            + "\"levels\":{\"speed\":2},\"design\":{\"coat\":\"black\"}}]}");
+        OwnedMountRegistry.useFileForTest(file);
+        OwnedMountRecord old = OwnedMountRegistry.get(rider, "horse");
+        assertNotNull(old, "the old horse is the riding horse");
+        assertEquals(OwnedMountRecord.LEGACY_ID, old.id());
+        assertEquals(2, old.level(MountStat.SPEED));
+        assertEquals("black", old.design().get("coat"));
+        assertTrue(old.nameIndex() >= 0, "the old horse is given a name");
+        OwnedMountComponent oldCopy = new OwnedMountComponent(); // an entity spawned before mounts had ids
+        assertEquals(OwnedMountRecord.LEGACY_ID, oldCopy.mountId());
+        assertEquals(OwnedMountRules.Verdict.KEEP, OwnedMountRules.verdict(old, 4L, 0L));
+
+        OwnedMountRegistry.create(rider, "horse", null);
+        OwnedMountRegistry.remove(rider, "horse", OwnedMountRecord.LEGACY_ID);
+        assertNull(OwnedMountRegistry.byId(rider, "horse", OwnedMountRecord.LEGACY_ID));
+        assertEquals(OwnedMountRules.Verdict.REMOVE_STALE, OwnedMountRules.verdict(null, 4L, 0L), "a sold old horse's copy goes away");
+    }
+
+    @Test
+    void wrenPaysHalfThePriceAndHalfOfTheLessons() throws Exception {
+        var horse = MountTypeCatalog.parse(new java.io.StringReader(java.nio.file.Files.readString(
+            java.nio.file.Path.of("src/main/resources/Server/Aetherhaven/Mounts/horse.json"))));
+        assertEquals(30L, com.hexvane.aetherhaven.stables.StablesPolicy.sellPrice(horse, java.util.Map.of()));
+        // Speed 2 cost 40 + 70; Jump 1 cost 40.
+        assertEquals((60L + 40L + 70L + 40L) / 2, com.hexvane.aetherhaven.stables.StablesPolicy.sellPrice(horse, java.util.Map.of("speed", 2, "jump", 1)));
+        assertEquals(6, horse.maxOwned());
+    }
+
+    @Test
+    void whistledHorseIsMountableThroughMidnightAndCannotNap() throws Exception {
+        var horse = MountTypeCatalog.parse(new StringReader(Files.readString(RESOURCES.resolve("Server/Aetherhaven/Mounts/horse.json"))));
+        var role = RESOURCES.resolve("Server/NPC/Roles/Aetherhaven/" + horse.role() + ".json");
+        var settings = JsonParser.parseString(Files.readString(role)).getAsJsonObject().getAsJsonObject("Modify");
+        var hours = settings.getAsJsonArray("DayTimePeriod");
+        assertEquals(0, hours.get(0).getAsDouble());
+        assertEquals(24, hours.get(1).getAsDouble());
+        assertEquals(0, settings.get("DayTimeNapWeight").getAsInt());
+        assertTrue(settings.get("IsMountable").getAsBoolean());
+    }
+
+    @Test
+    void riddenJumpProgressesToThreeBlocksAtFullTraining() throws Exception {
+        var horse = MountTypeCatalog.parse(new StringReader(Files.readString(RESOURCES.resolve("Server/Aetherhaven/Mounts/horse.json"))));
+        var jump = horse.stat(MountStat.JUMP);
+        assertEquals(5, jump.maxLevel());
+        float previous = 0f;
+        for (int level = 0; level <= jump.maxLevel(); level++) {
+            float force = OwnedMountRules.jumpForce(14f, jump, level);
+            assertTrue(force > previous);
+            previous = force;
+        }
+        assertEquals(3.0, previous * previous / (2 * com.hypixel.hytale.server.core.modules.physics.util.PhysicsConstants.GRAVITY_ACCELERATION), 0.001);
+        assertEquals(previous, OwnedMountRules.jumpForce(14f, jump, 99));
+        assertEquals(14f, OwnedMountRules.jumpForce(14f, null, 0));
     }
 
     @Test

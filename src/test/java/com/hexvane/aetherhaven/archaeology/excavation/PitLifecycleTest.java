@@ -142,6 +142,22 @@ class PitLifecycleTest {
         assertEquals(PitLifecycle.Restore.DONE, PitLifecycle.restore(w, site), "and the next pass fills the pit in");
     }
 
+    @Test void aPitWithOneSectionMissingStaysOpenUntilItCanAllBeFilledIn(@TempDir Path dir) throws Exception {
+        // 0.8 keeps a column in memory while some of its sections are not: the bottom of this pit is in one of them.
+        FakePitWorld w = world();
+        PitSiteStore store = PitSiteStore.open(dir.resolve("excavations.json"));
+        PitSite site = open(w, store);
+        w.missingY.add(LAYOUT.minY());
+        int writes = w.writes;
+        assertEquals(PitLifecycle.Restore.NOT_LOADED, PitLifecycle.restore(w, site), "a half-written fill-in would leave a hole");
+        assertEquals(writes, w.writes, "nothing is written while part of the pit is missing");
+        w.missingY.clear();
+        assertEquals(PitLifecycle.Restore.DONE, PitLifecycle.restore(w, site));
+        for (PitSite.Original o : site.originals()) {
+            assertEquals(o.key == null ? PitWorld.EMPTY : o.key, w.blockKey(o.x, o.y, o.z), "and then every cell is back");
+        }
+    }
+
     @Test void theRecordWinsOverAnythingThatSlippedThrough(@TempDir Path dir) throws Exception {
         FakePitWorld w = world();
         PitSiteStore store = PitSiteStore.open(dir.resolve("excavations.json"));

@@ -73,7 +73,7 @@
         },
         {
           "Id": "Aetherhaven_TownPlanning_ShopDisplays",
-          "Icon": "Icons/ItemsGenerated/Aetherhaven_Town_Planning_Desk.png",
+          "Icon": "Icons/CraftingCategories/Aetherhaven/Shop_Displays.png",
           "Name": "aetherhaven_items.benchCategories.aetherhaven.shop_displays"
         }
       ],

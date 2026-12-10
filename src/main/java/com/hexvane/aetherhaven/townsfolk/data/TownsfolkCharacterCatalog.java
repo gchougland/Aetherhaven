@@ -149,7 +149,9 @@ public final class TownsfolkCharacterCatalog {
 
     @Nullable
     public TownsfolkCharacterDefinition byId(@Nonnull String characterId) {
-        return byId.get(characterId.trim());
+        String id = characterId.trim();
+        var character = byId.get(id);
+        return character != null ? character : SettlementResidentIdentity.definition(id);
     }
 
     @Nonnull

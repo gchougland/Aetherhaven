@@ -62,7 +62,7 @@ public final class GrowerSitePage extends AetherhavenInteractiveCustomUIPage<Gro
 
     private static Message itemName(String itemId) {
         var item = Item.getAssetMap().getAsset(itemId);
-        return item == null ? Message.raw(itemId.replace('_', ' ')) : Message.translation(item.getTranslationKey());
+        return item == null ? Message.raw(itemId.replace('_', ' ')) : item.getTranslationMessage();
     }
 
     /** Using a Mushroom Log opens the Mycologist it stands in. */

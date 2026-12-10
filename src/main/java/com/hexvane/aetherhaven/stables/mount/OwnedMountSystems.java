@@ -16,6 +16,8 @@ import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.protocol.MovementSettings;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.model.config.Model;
+import com.hypixel.hytale.server.core.modules.entity.component.ModelComponent;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.entity.entities.player.movement.MovementManager;
@@ -90,7 +92,7 @@ public final class OwnedMountSystems {
             if (mark == null || owner == null || type == null) {
                 return; // A mount type a pack removed: leave the horse alone rather than delete it.
             }
-            OwnedMountRecord record = OwnedMountRegistry.get(owner, type.id());
+            OwnedMountRecord record = mark.record();
             OwnedMountRules.Verdict verdict = OwnedMountRules.verdict(record, mark.generation(), nowMinute(store));
             if (verdict != OwnedMountRules.Verdict.KEEP) {
                 LOG.atInfo().log("Owned mount: removing %s copy of %s's %s (generation %s)", verdict, owner, type.id(), mark.generation());
@@ -146,7 +148,7 @@ public final class OwnedMountSystems {
                 return;
             }
             MountType type = MountTypeCatalog.get(mark.type());
-            OwnedMountRecord record = owner == null || type == null ? null : OwnedMountRegistry.get(owner, type.id());
+            OwnedMountRecord record = owner == null || type == null ? null : mark.record();
             MovementManager movement = store.getComponent(rider, MovementManager.getComponentType());
             if (record == null || movement == null) {
                 return;
@@ -157,7 +159,7 @@ public final class OwnedMountSystems {
                 return;
             }
             float speed = (float) (base.baseSpeed * OwnedMountRules.multiplier(type.stat(MountStat.SPEED), record.level(MountStat.SPEED)));
-            float jump = (float) (base.jumpForce * OwnedMountRules.multiplier(type.stat(MountStat.JUMP), record.level(MountStat.JUMP)));
+            float jump = OwnedMountRules.jumpForce(base.jumpForce, type.stat(MountStat.JUMP), record.level(MountStat.JUMP));
             // Test only (/ah horse wallangle:N): a wider wall angle, to try whether it lets a horse step up higher.
             Float wall = WALL_ANGLE_TEST.get(riderPlayer.getUuid());
             float wallAngle = wall == null ? base.maxWallAngleDegrees : wall;
@@ -168,6 +170,54 @@ public final class OwnedMountSystems {
                 current.maxWallAngleDegrees = wallAngle;
                 movement.update(riderPlayer.getPacketHandler());
             }
+        }
+    }
+
+    /**
+     * Keeps every copy of a designed mount in its owner's design. The engine saves only a model asset and its random
+     * picks, and a reload, a mount, a dismount or another system can rebuild the model from that; whenever the model
+     * changes, this checks it once and puts the design back if it differs.
+     */
+    public static final class Design extends EntityTickingSystem<EntityStore> {
+        @Nonnull
+        @Override
+        public Query<EntityStore> getQuery() {
+            return Query.and(OwnedMountComponent.getComponentType(), ModelComponent.getComponentType());
+        }
+
+        @Override
+        public void tick(float dt, int index, @Nonnull ArchetypeChunk<EntityStore> chunk, @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> buffer) {
+            OwnedMountComponent mark = chunk.getComponent(index, OwnedMountComponent.getComponentType());
+            ModelComponent modelComponent = chunk.getComponent(index, ModelComponent.getComponentType());
+            Model model = modelComponent == null ? null : modelComponent.getModel();
+            if (mark == null || model == null) {
+                return;
+            }
+            UUID owner = mark.owner();
+            MountType type = MountTypeCatalog.get(mark.type());
+            OwnedMountRecord record = owner == null || type == null ? null : mark.record();
+            Object picks = record == null ? null : record.design();
+            if (mark.checkedModel == model && mark.checkedDesign == picks) {
+                return;
+            }
+            mark.checkedDesign = picks;
+            MountDesignPlan plan = picks == null ? null : MountDesignCatalog.plan(type);
+            if (plan == null) {
+                mark.checkedModel = model;
+                return;
+            }
+            MountDesignPlan.Resolved design = plan.resolve(record.design());
+            if (MountDesignCatalog.matches(model, design)) {
+                mark.checkedModel = model;
+                return;
+            }
+            Model wanted = MountDesignCatalog.build(design, model.getScale());
+            if (wanted == null) {
+                mark.checkedModel = model;
+                return;
+            }
+            mark.checkedModel = wanted;
+            buffer.putComponent(chunk.getReferenceTo(index), ModelComponent.getComponentType(), new ModelComponent(wanted));
         }
     }
 
@@ -183,7 +233,7 @@ public final class OwnedMountSystems {
         public void onComponentAdded(@Nonnull Ref<EntityStore> ref, @Nonnull DeathComponent component, @Nonnull Store<EntityStore> store, @Nonnull CommandBuffer<EntityStore> commands) {
             OwnedMountComponent mark = store.getComponent(ref, OwnedMountComponent.getComponentType());
             UUID owner = mark == null ? null : mark.owner();
-            OwnedMountRecord record = owner == null ? null : OwnedMountRegistry.get(owner, mark.type());
+            OwnedMountRecord record = owner == null ? null : mark.record();
             if (record == null || record.generation() != mark.generation()) {
                 return; // A stale copy dying changes nothing.
             }

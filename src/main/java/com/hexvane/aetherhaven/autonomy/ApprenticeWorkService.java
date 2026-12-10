@@ -272,6 +272,7 @@ public final class ApprenticeWorkService {
             String id=identity.getCharacterId();if(id.equalsIgnoreCase(worker))continue;
             var progress=town.getTownsfolkProgress().get(id.toLowerCase(Locale.ROOT));
             if(staffsShop(town,id,progress,type))continue;
+            if(type == TownsfolkWorkType.MINING && progress != null && treeInTunnel(town.getApprenticeWorkplaces().find(workplace),progress))continue;
             if(progress==null||progress.skill(type.skill)<=current.skill(type.skill)||!progress.canPerform(type,TownVillagerBinding.KIND_GUARD.equals(row.getKind()),town.getPayroll().overdue(id),!row.isPendingDawnRevival()))continue;
             var ref=store.getExternalData().getRefFromUUID(row.getLastEntityUuid());if(ref==null||!ref.isValid()||store.getComponent(ref,DeathComponent.getComponentType())!=null)continue;
             if(VillagerFollowPlayerSystem.shouldSkipAutonomy(store.getComponent(ref,VillagerFollowPlayerState.getComponentType()))
@@ -371,7 +372,7 @@ public final class ApprenticeWorkService {
                     if(applied && !harvested)com.hypixel.hytale.server.core.universe.world.ParticleUtil.spawnParticleEffect("Water_Can_Splash",new Vector3d(target.x()+.5,target.y()+.1,target.z()+.5),st);
                     return applied;
                 },ranchJob!=null ? ranchJob.slaughter()?"Livestock prepared for town food.":ranchJob.animal()!=null?"Young livestock grew into an adult.":"Workplace animals fed."
-                    : harvested?"Ripe crops harvested and replanted for town food.":"Crop soil watered.");
+                    : harvested?"Ripe crops harvested and replanted for town food.":"Crop soil watered.", progress.isKweebec() && site.type() == TownsfolkWorkType.FARMING);
                 if(completed && site.type()==TownsfolkWorkType.FARMING)FoodSiteService.refresh(world,site);
                 var current=st.getComponent(ref,ApprenticeWorkState.getComponentType());
                 if(current!=null) {
@@ -459,7 +460,7 @@ public final class ApprenticeWorkService {
                     ||town.getApprenticeWorkplaces().find(site.id())!=site||!area.equals(site.area()))return;
                 var actual=st.getComponent(ref,TransformComponent.getComponentType());
                 if(actual==null||actual.getPosition().distanceSquared(target.x()+.5,target.y(),target.z()+.5)>16)return;
-                boolean done=GrowerSiteService.complete(world,site,target,job);
+                boolean done=GrowerSiteService.complete(world,site,target,job,progress.isKweebec());
                 if(done&&watering)com.hypixel.hytale.server.core.universe.world.ParticleUtil.spawnParticleEffect("Water_Can_Splash",new Vector3d(target.x()+.5,target.y()+.1,target.z()+.5),st);
                 TownsfolkMastery.completed(progress,switch(job){case SEED->TownsfolkMastery.Work.GROWER_SEED;case TEND->TownsfolkMastery.Work.GROWER_TEND;case PICK->TownsfolkMastery.Work.GROWER_PICK;},done);
                 var current=st.getComponent(ref,ApprenticeWorkState.getComponentType());
@@ -475,7 +476,14 @@ public final class ApprenticeWorkService {
     }
     private static boolean excavationUsable(World world,TownRecord town,ApprenticeWorkplace site,AetherhavenPlugin plugin,TownsfolkProgress progress) {
         if(site.type()!=TownsfolkWorkType.MINING||!progress.canPerform(TownsfolkWorkType.MINING,false,false,true)||site.excavation().id()==null)return false;
-        return NativeExcavation.workIssue(world,town,site,plugin,progress.skill(TownsfolkSkill.MINING))==null;
+        if (NativeExcavation.workIssue(world,town,site,plugin,progress.skill(TownsfolkSkill.MINING)) != null) return false;
+        return !site.excavation().cargo().isEmpty() || !treeInTunnel(site, progress);
+    }
+
+    private static boolean treeInTunnel(ApprenticeWorkplace site, TownsfolkProgress progress) {
+        if (!progress.isKweebec() || site == null || site.existingExcavation() == null) return false;
+        var cell = site.excavation().next();
+        return cell != null && NativeExcavation.isTreeWood(cell.block());
     }
     private static boolean tickExcavation(float dt,Ref<EntityStore> ref,Store<EntityStore> store,CommandBuffer<EntityStore> buffer,
         NPCComponent npc,VillagerNeeds needs,VillagerAutonomyState autonomy,TownRecord town,TownManager manager,AetherhavenPlugin plugin,
@@ -494,19 +502,19 @@ public final class ApprenticeWorkService {
                 var nextClaim=claims.get(next.id());
                 if(next==site||nextClaim!=null&&nextClaim.until()>now&&!worker.equals(nextClaim.worker()))continue;
                 if(next.minePrerequisiteId()!=null&&!next.minePrerequisiteId().equals(site.id())&&NativeExcavation.workIssue(world,town,next,plugin,miningSkill)!=null)continue;
-                if(NativeExcavation.issue(world,town,next,miningSkill)==null&&plan.continueLoad(next.excavation(),worker)){
+                if(NativeExcavation.issue(world,town,next,miningSkill)==null&&!treeInTunnel(next,progress)&&plan.continueLoad(next.excavation(),worker)){
                     claims.remove(site.id());claims.put(next.id(),new Claim(worker,now+2000));stop(ref,npc,buffer,state);state.excavationSite=next.id();manager.updateTown(town);return true;
                 }
             }
         }
         boolean hasCargo=!plan.cargo().isEmpty();
         boolean ownsCargo=hasCargo&&worker.equals(plan.carrier())&&(state.active&&state.excavationCarrying||ExcavationPlan.withinPickupReach(feet,plan.cargoPoint()));
-        String digIssue=NativeExcavation.issue(world,town,site,miningSkill);
-        if((!hasCargo||ownsCargo)&&!plan.loadReady()&&plan.next()!=null&&digIssue==null&&!plan.dropsPrepared()){
+        boolean canDig = NativeExcavation.issue(world,town,site,miningSkill) == null && !treeInTunnel(site,progress);
+        if((!hasCargo||ownsCargo)&&!plan.loadReady()&&plan.next()!=null&&canDig&&!plan.dropsPrepared()){
             if(!plan.prepareNext(()->NativeExcavation.drops(plan.next()))){stop(ref,npc,buffer,state);state.retryAt=now+2000;return false;}
             manager.updateTown(town);
         }
-        boolean delivery=ownsCargo&&(plan.loadReady()||digIssue!=null);
+        boolean delivery=ownsCargo&&(plan.loadReady()||!canDig);
         boolean pickup=hasCargo&&!ownsCargo;
         boolean movingCargo=pickup||delivery;
         boolean fitting=!movingCargo&&plan.next()==null&&plan.nextFitting()!=null;
@@ -597,7 +605,7 @@ public final class ApprenticeWorkService {
                 boolean changed=pickup?plan.pickup(planId,worker,actualFeet)
                     :delivery?worker.equals(plan.carrier())&&plan.deposit(planId)
                     :fitting?plan.nextFitting()!=null&&target.equals(plan.nextFitting().point())&&NativeExcavation.placeFitting(world,town,site,actual.getPosition())
-                    :NativeExcavation.excavate(world,town,site,current.skill(TownsfolkSkill.MINING),actual.getPosition(),body==null?null:body.getBoundingBox(),()->manager.updateTown(town));
+                    :NativeExcavation.excavate(world,town,site,current.skill(TownsfolkSkill.MINING),actual.getPosition(),body==null?null:body.getBoundingBox(),current.isKweebec(),()->manager.updateTown(town));
                 if(changed) {
                     state.routeRetries.succeeded(site.id());
                     // Award each confirmed block once on base deposit, never again on core delivery.

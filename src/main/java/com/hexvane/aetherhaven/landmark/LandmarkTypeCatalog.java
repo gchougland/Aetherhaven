@@ -301,7 +301,29 @@ public final class LandmarkTypeCatalog {
         }
         boolean placeOnDemand = boolOr(row, "placeOnDemand", false);
         return new LandmarkType(id, nameKey, descriptionKey, tags, knownIcon, clearedIcon, prefabs, sockets, footprint,
-            entry, roster, clearable, respawn, hosts, claimable, outpost, placeOnDemand, source);
+            entry, roster, authoredGuardians(roster), clearable, respawn, hosts, claimable, outpost, placeOnDemand, source);
+    }
+
+    private static List<LandmarkType.Guardian> authoredGuardians(@Nullable JsonObject roster) throws BadRow {
+        if (roster == null || !"authored_guardians".equals(optString(roster, "rule"))) return List.of();
+        if (!roster.has("slots") || !roster.get("slots").isJsonArray() || roster.getAsJsonArray("slots").isEmpty()) {
+            throw new BadRow("authored_guardians needs guardian slots");
+        }
+        List<LandmarkType.Guardian> slots = new ArrayList<>();
+        for (JsonElement e : roster.getAsJsonArray("slots")) {
+            if (!e.isJsonObject()) throw new BadRow("guardian slot must be an object");
+            JsonObject slot = e.getAsJsonObject();
+            JsonElement pos = slot.get("localPos");
+            if (pos == null || !pos.isJsonArray() || pos.getAsJsonArray().size() != 3) throw new BadRow("guardian needs localPos");
+            double[] xyz = new double[3];
+            for (int i = 0; i < 3; i++) {
+                JsonElement value = pos.getAsJsonArray().get(i);
+                if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()
+                    || !Double.isFinite(xyz[i] = value.getAsDouble())) throw new BadRow("invalid guardian coordinate");
+            }
+            slots.add(new LandmarkType.Guardian(requireString(slot, "marker"), xyz[0], xyz[1], xyz[2]));
+        }
+        return List.copyOf(slots);
     }
 
     @Nonnull
@@ -345,8 +367,22 @@ public final class LandmarkTypeCatalog {
             stages.add(new OutpostPlan.Stage(stageId, radius, optString(s, "prefab"), gold, materials(s),
                 stringList(s, "plotKinds"), optString(s, "constructionId"), stageBeds));
         }
+        int price = 0;
+        if (o.has("purchaseGold")) {
+            if (!isNumber(o.get("purchaseGold"))) {
+                throw new BadRow("purchaseGold must be a positive whole number");
+            }
+            try {
+                price = o.get("purchaseGold").getAsBigDecimal().intValueExact();
+            } catch (ArithmeticException ex) {
+                throw new BadRow("purchaseGold must be a positive whole number");
+            }
+            if (price <= 0 || optString(o, "constructionId") != null || optString(o, "repairedPrefab") != null) {
+                throw new BadRow("a purchased outpost needs a positive price and no repair construction");
+            }
+        }
         return new OutpostPlan(id != null ? id : typeId, optString(o, "repairedPrefab"), optString(o, "constructionId"),
-            beds, optString(o, "keystone"), materials(o), optString(o, "product"), stringList(o, "specialties"), stages);
+            beds, optString(o, "keystone"), materials(o), optString(o, "product"), stringList(o, "specialties"), stages, price);
     }
 
     @Nonnull

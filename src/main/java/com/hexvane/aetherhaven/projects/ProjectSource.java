@@ -33,7 +33,11 @@ public interface ProjectSource {
     @Nonnull
     Message intro();
 
-    /** Takes the player's contribution to one row and returns the line shown on the page. World thread. */
+    /**
+     * Takes the player's contribution to one row and returns the line shown on the page. World thread.
+     *
+     * @param free true for a player in Creative: the row is filled without taking anything from the pack
+     */
     @Nonnull
     String contribute(
         @Nonnull World world,
@@ -44,7 +48,8 @@ public interface ProjectSource {
         @Nonnull String playerName,
         @Nonnull CombinedItemContainer inventory,
         @Nonnull ProjectDefinition def,
-        @Nonnull String key
+        @Nonnull String key,
+        boolean free
     );
 
     /** The old Town Projects board. */
@@ -77,8 +82,8 @@ public interface ProjectSource {
         @Override
         public String contribute(@Nonnull World world, @Nonnull Store<EntityStore> store, @Nonnull TownManager tm, @Nonnull TownRecord town,
                                  @Nonnull UUID playerUuid, @Nonnull String playerName, @Nonnull CombinedItemContainer inventory,
-                                 @Nonnull ProjectDefinition def, @Nonnull String key) {
-            return TownProjectsService.contribute(world, store, tm, town, playerUuid, playerName, inventory, def, key);
+                                 @Nonnull ProjectDefinition def, @Nonnull String key, boolean free) {
+            return TownProjectsService.contribute(world, store, tm, town, playerUuid, playerName, inventory, def, key, free);
         }
     };
 }

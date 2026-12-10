@@ -15,6 +15,7 @@
   "Quality": "Uncommon",
   "Set": "Aetherhaven",
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Type": [
       "Tool"
     ],

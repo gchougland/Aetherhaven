@@ -190,6 +190,26 @@ public final class PostingEngine implements PostingReconciler.Env {
         end(world, plugin, town, Postings.guardKey(characterId), reason);
     }
 
+    /** Makes a posted NPC again at its own place (an admin reset). See {@link PostingReconciler#remakeAtPlace}. */
+    public static boolean remakeAtPlace(
+        @Nonnull World world,
+        @Nullable AetherhavenPlugin plugin,
+        @Nonnull TownRecord town,
+        @Nonnull String npcKey,
+        @Nonnull String reason
+    ) {
+        if (town.getPostingsOrNull() == null) {
+            return false;
+        }
+        PostingEngine env = of(world, plugin);
+        if (env == null || !PostingReconciler.remakeAtPlace(env, town, npcKey)) {
+            return false;
+        }
+        LOGGER.atInfo().log("Posting set to be made again at its place: town=%s npcKey=%s reason=%s",
+            town.getTownId(), npcKey, reason);
+        return true;
+    }
+
     /** Ends every posting of a town. @return how many were ended */
     public static int endAll(
         @Nonnull World world,

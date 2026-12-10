@@ -89,6 +89,32 @@ public final class FarmFieldWork {
         return farm.carrying() ? new Job(Action.DELIVER, -1, null, null) : null;
     }
 
+    /**
+     * Why {@link #next} found nothing to do: every planned cell counted by what stopped it. For the field screen's
+     * status and the inspect command, so a player can see what the Farmer is waiting for.
+     */
+    public static Map<String, Integer> explain(FarmFieldsState farm, Look look, Needs needs) {
+        var why = new LinkedHashMap<String, Integer>();
+        if (!needs.onDuty()) { why.put("off duty", 1); return why; }
+        for (var claimed : farm.fields().entrySet()) for (var cell : claimed.getValue().cells()) {
+            if (!cell.planned()) continue;
+            String reason;
+            var view = look.at(claimed.getKey(), cell);
+            if (needs.skip().test(cell)) reason = "could not reach it a moment ago";
+            else if (view == null || !view.workable()) reason = "not loaded, outside town or in a workplace";
+            else if (view.standing() != null) {
+                if (view.ripe()) reason = needs.harvestWanted().test(view.standing()) ? "ripe, ready to harvest" : "ripe, but the stores and compost heap are full of " + view.standing();
+                else reason = view.thirsty() ? "growing, needs water" : "growing";
+            } else if (!view.plantable()) reason = "empty, but no soil to till or something stands on it";
+            else if (!needs.growable().test(cell.crop())) reason = "empty, crop not learnt or unlocked: " + cell.crop();
+            else if (!needs.seedReady().test(cell.crop())) reason = "empty, no seed of " + cell.crop() + " and too little Life Essence";
+            else reason = "empty, ready to plant";
+            why.merge(reason, 1, Integer::sum);
+        }
+        if (why.isEmpty()) why.put("no planned cells", 1);
+        return why;
+    }
+
     /** True when the next seed of a crop can be had: one in the seed store, or enough spare Life Essence to make one. */
     public static boolean seedReady(FarmFieldsState farm, String seed, int essenceCost, long spareEssence) {
         return seed != null && (farm.seeds(seed) > 0 || essenceCost > 0 && spareEssence >= essenceCost);

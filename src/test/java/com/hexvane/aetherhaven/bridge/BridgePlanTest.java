@@ -25,9 +25,16 @@ class BridgePlanTest {
         var start = new BridgeSessions.End(50, 64, -27);
         BridgePlan plan = BridgePlan.plan(start.x(), start.y(), start.z(), 50, 65, -14, 6, RIVER);
         for (int palette : List.of(100, 200, 300)) {
-            var preview = BridgeBuildService.preview(plan, start, part -> palette + part.ordinal());
-            assertEquals(plan.cells().size(), preview.blocksChange.length);
-            for (int i = 0; i < preview.blocksChange.length; i++) {
+            var end = new BridgeSessions.End(50, 65, -14);
+            var preview = BridgeBuildService.preview(plan, start, end, part -> palette + part.ordinal(), 999);
+            assertEquals(plan.cells().size() + 2, preview.blocksChange.length, "every block and a flag on each end");
+            var firstFlag = preview.blocksChange[plan.cells().size()];
+            var secondFlag = preview.blocksChange[plan.cells().size() + 1];
+            assertEquals(999, firstFlag.block);
+            assertEquals(1, firstFlag.y, "the flag stands on the marked block");
+            assertEquals(end.z() - start.z(), secondFlag.z);
+            assertEquals(end.y() + 1 - start.y(), secondFlag.y);
+            for (int i = 0; i < plan.cells().size(); i++) {
                 var block = preview.blocksChange[i];
                 Cell cell = plan.cells().get(i);
                 assertEquals(cell.x(), (int) preview.position.x() + block.x);
@@ -67,8 +74,8 @@ class BridgePlanTest {
         assertEquals(BridgeSpanRules.Verdict.OK, BridgeSpanRules.check(0, 64, 0, 4, 64, 0));
         assertEquals(BridgeSpanRules.Verdict.OK, BridgeSpanRules.check(5, 64, 9, 5, 67, -40));
         assertEquals(BridgeSpanRules.Verdict.TOO_SHORT, BridgeSpanRules.check(0, 64, 0, 3, 64, 0));
-        assertEquals(BridgeSpanRules.Verdict.OK, BridgeSpanRules.check(0, 64, 0, 49, 64, 0));
-        assertEquals(BridgeSpanRules.Verdict.TOO_LONG, BridgeSpanRules.check(0, 64, 0, 50, 64, 0));
+        assertEquals(BridgeSpanRules.Verdict.OK, BridgeSpanRules.check(0, 64, 0, 97, 64, 0));
+        assertEquals(BridgeSpanRules.Verdict.TOO_LONG, BridgeSpanRules.check(0, 64, 0, 98, 64, 0));
         assertEquals(BridgeSpanRules.Verdict.TOO_STEEP, BridgeSpanRules.check(0, 64, 0, 10, 68, 0));
         assertEquals(BridgeSpanRules.Verdict.NOT_STRAIGHT, BridgeSpanRules.check(0, 64, 0, 10, 64, 1));
         assertEquals(BridgeSpanRules.Verdict.NOT_STRAIGHT, BridgeSpanRules.check(0, 64, 0, 0, 70, 0));
@@ -86,7 +93,7 @@ class BridgePlanTest {
         assertEquals(68, plan.cells().size());
         for (Cell cell : plan.cells()) {
             int index = cell.x() - 1;
-            boolean lifted = index >= 3 && index <= 8;
+            boolean lifted = BridgePlan.arched(index, 12);
             if (cell.part() == Part.DECK) {
                 assertEquals(lifted ? 65 : 64, cell.y(), "deck at " + cell.x());
                 assertTrue(cell.z() >= -1 && cell.z() <= 1);
@@ -162,15 +169,37 @@ class BridgePlanTest {
             - countArchExtra());
     }
 
-    /** On a 48 block span the lifted middle makes each post under it one block longer. */
+    /** On a 48 block span the arch makes each post under it as many blocks longer as the deck is lifted there. */
     private static int countArchExtra() {
         int extra = 0;
         for (int i = 0; i < 48; i++) {
-            if (BridgePlan.posted(i, 48) && BridgePlan.arched(i, 48)) {
-                extra += 2;
+            if (BridgePlan.posted(i, 48)) {
+                extra += 2 * (BridgePlan.deckY(i, 48, 64, 64) - 64);
             }
         }
         return extra;
+    }
+
+    @Test
+    void theDeckIsOneArcThatNeverDipsAndNeverStepsMoreThanOneBlock() {
+        for (int length = BridgeSpanRules.MIN_LENGTH; length <= BridgeSpanRules.MAX_LENGTH; length++) {
+            for (int rise = -BridgeSpanRules.MAX_RISE; rise <= BridgeSpanRules.MAX_RISE; rise++) {
+                boolean falling = false;
+                int previous = 64;
+                for (int i = 0; i <= length; i++) {
+                    int y = i == length ? 64 + rise : BridgePlan.deckY(i, length, 64, 64 + rise);
+                    int step = y - previous;
+                    assertTrue(Math.abs(step) <= 1, "length " + length + " rise " + rise + " steps " + step + " at " + i);
+                    if (step < 0) {
+                        falling = true;
+                    }
+                    assertFalse(falling && step > 0, "length " + length + " rise " + rise + " dips and climbs again at " + i);
+                    previous = y;
+                }
+            }
+        }
+        assertEquals(0, BridgePlan.archRise(BridgePlan.ARCH_MIN_LENGTH - 1));
+        assertTrue(BridgePlan.archRise(BridgeSpanRules.MAX_LENGTH) > BridgePlan.archRise(24), "a longer bridge arches higher");
     }
 
     @Test

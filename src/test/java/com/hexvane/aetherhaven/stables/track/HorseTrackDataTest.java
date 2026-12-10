@@ -87,6 +87,32 @@ class HorseTrackDataTest {
     }
 
     @Test
+    void everyJumpCheckpointHasRoomToRecoverBothRiderAndHorse() throws Exception {
+        for (int level = 1; level <= 5; level++) {
+            HorseTrack track = track(MountStat.JUMP, level);
+            var blocks = JsonParser.parseString(Files.readString(RESOURCES.resolve("Server/Prefabs/" + track.prefab())))
+                .getAsJsonObject().getAsJsonArray("blocks");
+            Set<String> path = new HashSet<>();
+            Set<String> occupied = new HashSet<>();
+            for (JsonElement e : blocks) {
+                JsonObject b = e.getAsJsonObject();
+                String cell = b.get("x") + "," + b.get("z");
+                int y = b.get("y").getAsInt();
+                if (y == -1 && b.get("name").getAsString().equals("Soil_Pathway")) path.add(cell);
+                if (y >= 0 && y <= 2) occupied.add(cell);
+            }
+            path.removeAll(occupied);
+            var points = new java.util.ArrayList<>(track.route());
+            points.add(track.startLine());
+            points.add(track.start());
+            for (double[] point : points) {
+                assertNotNull(HorseTrackSystem.findLanding((int) Math.floor(point[0]), (int) Math.floor(point[2]),
+                    (x, z) -> path.contains(x + "," + z)), "Recovery at " + java.util.Arrays.toString(point) + " on Jump " + level);
+            }
+        }
+    }
+
+    @Test
     void eachKindOfLessonHasItsOwnFairWeatherSky() throws Exception {
         for (MountStat stat : MountStat.values()) {
             String name = HorseTrainingService.INSTANCE + "_" + Character.toUpperCase(stat.id().charAt(0)) + stat.id().substring(1);

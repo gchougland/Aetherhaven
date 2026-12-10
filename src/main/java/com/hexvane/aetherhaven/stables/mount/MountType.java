@@ -22,18 +22,32 @@ public final class MountType {
     private long priceGold;
     @SerializedName("NameKey")
     private String nameKey;
+    /** The model asset the role spawns with; every model asset drawing the same model is a design for it. */
+    @SerializedName("Appearance")
+    private String appearance;
     @SerializedName("Stats")
     private Map<String, StatTrack> stats;
+    /** How many of this kind one rider may own at once; missing means {@link #DEFAULT_MAX_OWNED}. */
+    @SerializedName("MaxOwned")
+    private Integer maxOwned;
+
+    public static final int DEFAULT_MAX_OWNED = 6;
 
     /** How one stat grows: the gain per level and the price of each training session. */
     public static final class StatTrack {
         @SerializedName("PerLevel")
         private double perLevel;
+        @SerializedName("MaxHeightBlocks")
+        private double maxHeightBlocks;
         @SerializedName("TrainingGold")
         private List<Long> trainingGold;
 
         public double perLevel() {
             return perLevel;
+        }
+
+        public double maxHeightBlocks() {
+            return maxHeightBlocks;
         }
 
         /** The highest level this stat can be trained to. */
@@ -86,9 +100,20 @@ public final class MountType {
         return nameKey == null ? "aetherhaven_stables.mount." + id() : nameKey;
     }
 
+    /** The model asset its designs are found from, or empty when it cannot be designed. */
+    @Nonnull
+    public String appearance() {
+        return appearance == null ? "" : appearance.trim();
+    }
+
     @Nullable
     public StatTrack stat(@Nonnull MountStat stat) {
         return stats == null ? null : stats.get(stat.jsonKey());
+    }
+
+    /** How many of this kind one rider may own at once (at least one). */
+    public int maxOwned() {
+        return maxOwned == null ? DEFAULT_MAX_OWNED : Math.max(1, maxOwned);
     }
 
     /** True when the file names everything a mount needs. */

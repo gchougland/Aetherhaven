@@ -10,6 +10,10 @@ author: Hexvane
 
 Jewelry can occasionally be found in loot chests. Bring unidentified pieces to Vex the Merchant or an Appraisal Bench to reveal their effects. Gold is stronger than silver, and necklaces are stronger than rings.
 
+## Wearing jewelry
+
+Press **L** to open your accessories from anywhere. You can wear two rings and one necklace. Pick a slot, then a piece from your bag. You can change the key under Settings, Controls.
+
 ## Apprentice jewelry crafting
 
 Recruit the Merchant, then unlock Jewelry Crafting through his building upgrades. Mark a workplace using the Building Staff and place a Jewelry Crafting Bench inside it. The bench is a work surface for Apprentices. It no longer opens a player crafting menu.

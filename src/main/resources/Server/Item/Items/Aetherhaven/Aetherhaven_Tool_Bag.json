@@ -1,0 +1,52 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_tool_bag.name",
+    "Description": "aetherhaven_tool_bag.description"
+  },
+  "Categories": ["Items.Utility", "Aetherhaven.All"],
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Tool_Bag.png",
+  "Quality": "Common",
+  "Model": "Items/Aetherhaven/Tool_Bag/Tool_Bag.blockymodel",
+  "Texture": "Items/Aetherhaven/Tool_Bag/Tool_Bag_Texture.png",
+  "PlayerAnimationsId": "Block",
+  "MaxStack": 1,
+  "Set": "Aetherhaven",
+  "Recipe": {
+    "TimeSeconds": 0,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Fabric_Scrap_Linen",
+        "Quantity": 6
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Aetherhaven_TownPlanningDesk",
+        "Type": "Crafting",
+        "Categories": [
+          "Aetherhaven_TownPlanning_Tools"
+        ]
+      }
+    ]
+  },
+  "Interactions": {
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "OpenItemStackContainer"
+        }
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.toolBag.secondary"
+    }
+  },
+  "Container": {
+    "Capacity": 24,
+    "ItemTag": "AetherhavenToolBag=Allow"
+  },
+  "IconProperties": {
+    "Scale": 1.5,
+    "Rotation": [22.5, 45, 0],
+    "Translation": [0, -10]
+  },
+  "ItemSoundSetId": "ISS_Items_Cloth"
+}

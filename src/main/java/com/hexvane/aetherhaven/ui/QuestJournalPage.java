@@ -186,6 +186,8 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
     @Nullable
     private Message workStatus;
     private final TownWorkforceUi.Layout workLayout = new TownWorkforceUi.Layout();
+    private final com.hexvane.aetherhaven.outpost.OutpostsJournalUi.State outpostsTab =
+        new com.hexvane.aetherhaven.outpost.OutpostsJournalUi.State();
 
     public QuestJournalPage(@Nonnull PlayerRef playerRef) {
         super(playerRef, CustomPageLifetime.CanDismissOrCloseThroughInteraction, PageData.CODEC);
@@ -348,6 +350,16 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
         commandBuilder.set("#SettingsPage.Visible", currentTab == PlayerTownJournalState.JournalTab.SETTINGS);
         commandBuilder.set("#WorkPage.Visible", currentTab == PlayerTownJournalState.JournalTab.WORK);
         commandBuilder.set("#BillsPage.Visible", currentTab == PlayerTownJournalState.JournalTab.BILLS);
+        commandBuilder.set("#OutpostsPage.Visible", currentTab == PlayerTownJournalState.JournalTab.OUTPOSTS);
+        var journalStyles = PlayerUiStyle.available();
+        boolean journalDiamond = journalStyles != null && journalStyles.usesDiamondJournal(playerRef);
+        if (journalDiamond) {
+            // The Diamond journal colours only the tab words it knows; with Outposts chosen it would leave the
+            // last one lit, so every word is set here (its own pass runs after this and agrees on the others).
+            for (String word : List.of("Town", "Guide", "Quests", "Work", "Bills", "Outposts", "Settings")) {
+                commandBuilder.set("#TabWord" + word + ".Style.TextColor", word.equalsIgnoreCase(currentTab.name()) ? "#d6b46a" : "#8a7f64");
+            }
+        }
 
         commandBuilder.set(
             "#PageTitle.TextSpans",
@@ -669,6 +681,13 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             } else {
                 TownBillsUi.build(commandBuilder, eventBuilder, town, plugin, uc == null ? null : uc.getUuid(), store, InventoryComponent.getCombined(store,ref,InventoryComponent.EVERYTHING));
             }
+            return;
+        }
+
+        if (currentTab == PlayerTownJournalState.JournalTab.OUTPOSTS) {
+            var town = plugin != null && uc != null ? journalTown(world, store, ref, plugin, uc.getUuid()) : null;
+            com.hexvane.aetherhaven.outpost.OutpostsJournalUi.build(commandBuilder, eventBuilder, town, plugin, world,
+                uc == null ? null : uc.getUuid(), journalDiamond, outpostsTab);
             return;
         }
 
@@ -2517,7 +2536,7 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             if (assetItem != null
                 && assetItem.getTranslationKey() != null
                 && !assetItem.getTranslationKey().isBlank()) {
-                commandBuilder.set("#RewardTitle.TextSpans", Message.translation(assetItem.getTranslationKey()));
+                commandBuilder.set("#RewardTitle.TextSpans", assetItem.getTranslationMessage());
             } else {
                 commandBuilder.set("#RewardTitle.TextSpans", Message.raw(itemRw.itemId()));
             }
@@ -2583,7 +2602,7 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
                 if (assetItem != null
                     && assetItem.getTranslationKey() != null
                     && !assetItem.getTranslationKey().isBlank()) {
-                    commandBuilder.set("#RewardTitle.TextSpans", Message.translation(assetItem.getTranslationKey()));
+                    commandBuilder.set("#RewardTitle.TextSpans", assetItem.getTranslationMessage());
                 } else {
                     commandBuilder.set("#RewardTitle.TextSpans", Message.raw(itemRw.itemId().trim()));
                 }
@@ -2647,6 +2666,7 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             case QUESTS -> "aetherhaven_ui_journal_items_tail.aetherhaven.ui.townJournal.pageTitle.quests";
             case WORK -> "aetherhaven_workforce.title";
             case BILLS -> "aetherhaven_workforce.billsTitle";
+            case OUTPOSTS -> "aetherhaven_outposts.journal.tab";
             case SETTINGS -> "aetherhaven_ui_journal_items_tail.aetherhaven.ui.townJournal.pageTitle.settings";
         };
     }
@@ -2665,6 +2685,19 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             } else residentPage=Math.max(0,residentPage+(action.equals("ResidentNext")?1:-1));
             var commands=new UICommandBuilder();var events=new UIEventBuilder();
             build(ref,commands,events,store);sendUpdate(commands,events,false);return;
+        }
+        if (com.hexvane.aetherhaven.outpost.OutpostsJournalUi.handles(action)) {
+            var plugin = AetherhavenPlugin.get();
+            var uc = store.getComponent(ref, UUIDComponent.getComponentType());
+            World w = store.getExternalData().getWorld();
+            var town = plugin == null || uc == null ? null : journalTown(w, store, ref, plugin, uc.getUuid());
+            com.hexvane.aetherhaven.outpost.OutpostsJournalUi.handle(w, plugin, town, uc == null ? null : uc.getUuid(),
+                outpostsTab, action, data.outpostId, data.outpostCharacter, data.outpostTicked, data.outpostSpecialty);
+            var cmd = new UICommandBuilder();
+            var ev = new UIEventBuilder();
+            build(ref, cmd, ev, store);
+            sendUpdate(cmd, ev, false);
+            return;
         }
         if (action.equals("WorkPriority") || action.equals("WorkEmployment") || action.equals("WorkGuardDuty") || action.equals("PayBill")) {
             var plugin = AetherhavenPlugin.get();
@@ -4150,6 +4183,7 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             case "GUIDE" -> PlayerTownJournalState.JournalTab.GUIDE;
             case "WORK" -> PlayerTownJournalState.JournalTab.WORK;
             case "BILLS" -> PlayerTownJournalState.JournalTab.BILLS;
+            case "OUTPOSTS" -> PlayerTownJournalState.JournalTab.OUTPOSTS;
             case "SETTINGS" -> PlayerTownJournalState.JournalTab.SETTINGS;
             default -> PlayerTownJournalState.JournalTab.QUESTS;
         };
@@ -4167,6 +4201,10 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
             .append(new KeyedCodec<>("WorkCharacter", Codec.STRING), (d, v) -> d.workCharacter = v, d -> d.workCharacter).add()
             .append(new KeyedCodec<>("WorkType", Codec.STRING), (d, v) -> d.workType = v, d -> d.workType).add()
             .append(new KeyedCodec<>("BillId", Codec.STRING), (d, v) -> d.billId = v, d -> d.billId).add()
+            .append(new KeyedCodec<>("OutpostId", Codec.STRING), (d, v) -> d.outpostId = v, d -> d.outpostId).add()
+            .append(new KeyedCodec<>("Character", Codec.STRING), (d, v) -> d.outpostCharacter = v, d -> d.outpostCharacter).add()
+            .append(new KeyedCodec<>("Specialty", Codec.STRING), (d, v) -> d.outpostSpecialty = v, d -> d.outpostSpecialty).add()
+            .append(new KeyedCodec<>("@Ticked", Codec.BOOLEAN), (d, v) -> d.outpostTicked = v, d -> d.outpostTicked).add()
             .append(new KeyedCodec<>("GuideTopicId", Codec.STRING), (d, v) -> d.guideTopicId = v, d -> d.guideTopicId)
             .add()
             .append(
@@ -4296,6 +4334,10 @@ public final class QuestJournalPage extends AetherhavenInteractiveCustomUIPage<Q
         private String workCharacter;
         private String workType;
         private String billId;
+        private String outpostId;
+        private String outpostCharacter;
+        private String outpostSpecialty;
+        private Boolean outpostTicked;
         @Nullable
         private String guideTopicId;
         @Nullable

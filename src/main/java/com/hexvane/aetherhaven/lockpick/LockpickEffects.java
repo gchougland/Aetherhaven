@@ -15,13 +15,12 @@ import org.joml.Vector3d;
 
 /**
  * What the lock sounds like and what the world sees. Every press plays exactly one answer for the player who holds the
- * box (a tick, a pin setting, a pick breaking with its pin slipping, the lock opening); the lid and the burst of the
+ * box (a tick, a pin setting, a pick breaking, the lock opening); the lid and the burst of the
  * open are heard and seen by everyone near, a moment later, where the box is held. Never touches the rules.
  */
 final class LockpickEffects {
     static final String TICK = "Aetherhaven_Lockpick_Tick";
     static final String PIN_SET = "Aetherhaven_Lockpick_Pin_Set";
-    static final String PIN_SLIP = "Aetherhaven_Lockpick_Pin_Slip";
     static final String PICK_BREAK = "Aetherhaven_Lockpick_Break";
     static final String LOCK_OPEN = "Aetherhaven_Lockpick_Open";
     static final String LID = "Aetherhaven_Strongbox_Lid";
@@ -49,9 +48,6 @@ final class LockpickEffects {
         }
         if (beat.pickBroke()) {
             toPlayer(ref, store, PICK_BREAK, 1.0F);
-            if (beat.slippedPin() >= 0) {
-                toPlayer(ref, store, PIN_SLIP, 0.85F);
-            }
             Vector3d at = boxAt != null ? boxAt : boxSpot(ref, store);
             if (at != null) {
                 ParticleUtil.spawnParticleEffect(SNAP_SPARKS, at, store);

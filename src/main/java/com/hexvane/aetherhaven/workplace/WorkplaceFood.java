@@ -28,7 +28,11 @@ public final class WorkplaceFood {
     public static boolean supports(TownsfolkWorkType type) {
         return type == TownsfolkWorkType.FARMING || type == TownsfolkWorkType.RANCHING;
     }
-    public int foodCapacity() { return growingCrops == null ? FOOD_POINTS : Math.max(0, growingCrops); }
+    private boolean tendedByKweebec;
+    private long capacityTenths() {
+        return growingCrops == null ? 10L * FOOD_POINTS : (tendedByKweebec ? 11L : 10L) * growingCrops();
+    }
+    public int foodCapacity() { return (int) Math.min(Integer.MAX_VALUE, capacityTenths() / 10); }
     public int growingCrops() { return growingCrops == null ? 0 : Math.max(0, growingCrops); }
     public int emptyGrowingSpaces() { return Math.max(0, emptyGrowingSpaces); }
     public void observeFarm(int crops, int emptySpaces, boolean ready) {
@@ -36,7 +40,11 @@ public final class WorkplaceFood {
         emptyGrowingSpaces = Math.max(0, emptySpaces);
         equipmentReady = ready;
     }
-    public int foodPoints() { return tended && equipmentReady && minutesSinceTending < NEGLECT_MINUTES ? foodCapacity() : 0; }
+    /** The town sums these before rounding so two small farms can earn a whole bonus food point together. */
+    public long foodPointTenths() {
+        return tended && equipmentReady && minutesSinceTending < NEGLECT_MINUTES ? capacityTenths() : 0;
+    }
+    public int foodPoints() { return (int) Math.min(Integer.MAX_VALUE, foodPointTenths() / 10); }
     public long minutesSinceTending() { return Math.max(0, minutesSinceTending); }
     public long minutesUntilNeglected() { return tended ? Math.max(0, NEGLECT_MINUTES - minutesSinceTending()) : 0; }
     public boolean needsTending() { return !tended || minutesSinceTending() >= TENDING_INTERVAL_MINUTES; }
@@ -83,8 +91,13 @@ public final class WorkplaceFood {
     }
 
     public boolean completeCare(java.util.function.BooleanSupplier action,String description) {
+        return completeCare(action, description, false);
+    }
+
+    public boolean completeCare(java.util.function.BooleanSupplier action, String description, boolean kweebecFarmer) {
         if(!needsTending() || workSeconds() < WORK_SECONDS || !action.getAsBoolean())return false;
         tended = true;
+        tendedByKweebec = kweebecFarmer;
         careIssue = null;
         lastCare = description;
         minutesSinceTending = 0;

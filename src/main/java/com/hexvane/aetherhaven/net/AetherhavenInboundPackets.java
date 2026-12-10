@@ -7,6 +7,7 @@ import com.hexvane.aetherhaven.rts.RtsCommandHotbarSlotInboundAdapter;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.protocol.ToServerPacket;
 import com.hypixel.hytale.protocol.packets.buildertools.BuilderToolArgUpdate;
+import com.hypixel.hytale.protocol.packets.buildertools.BuilderToolAction;
 import com.hypixel.hytale.protocol.packets.buildertools.BuilderToolColorAction;
 import com.hypixel.hytale.protocol.packets.buildertools.BuilderToolEntityAction;
 import com.hypixel.hytale.protocol.packets.buildertools.BuilderToolExtrudeAction;
@@ -141,7 +142,17 @@ public final class AetherhavenInboundPackets implements SubPacketHandler {
     }
 
     private boolean onBuilderToolPacket(@Nonnull PlayerRef playerRef, @Nonnull ToServerPacket packet) {
-        return PlotCreatorSelectionBoundsAdapter.handleInbound(playerRef, packet);
+        boolean consumed = PlotCreatorSelectionBoundsAdapter.handleInbound(playerRef, packet);
+        if (!consumed && (packet instanceof BuilderToolOnUseInteraction || packet instanceof BuilderToolPasteClipboard
+            || packet instanceof BuilderToolLineAction || packet instanceof BuilderToolExtrudeAction || packet instanceof BuilderToolStackArea
+            || (packet instanceof BuilderToolGeneralAction action && (action.action == BuilderToolAction.HistoryUndo || action.action == BuilderToolAction.HistoryRedo)) || packet instanceof BuilderToolColorAction || packet instanceof BuilderToolEntityAction
+            || packet instanceof BuilderToolSelectionTransform || packet instanceof BuilderToolSetEntityTransform
+            || packet instanceof BuilderToolSetEntityScale || packet instanceof BuilderToolSetEntityType
+            || packet instanceof BuilderToolSetEntityCollision || packet instanceof BuilderToolSetEntityLight
+            || packet instanceof BuilderToolSetEntityPickupEnabled)) {
+            com.hexvane.aetherhaven.museum.MuseumInteriorProtection.onBuilderEdit(playerRef);
+        }
+        return consumed;
     }
 
     /**

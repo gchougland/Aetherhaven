@@ -180,6 +180,8 @@ class MuseumFixturePolicyTest {
         public boolean mountComplete(String r, String m) { return mounts.contains(r + "/" + m); }
         public int habitatCount(String r, String h) { return habitats.getOrDefault(r + "/" + h, 0); }
         public boolean shown(String w, String i) { return shown.contains(w + ":" + i); }
+        final java.util.Set<String> bosses = new java.util.HashSet<>();
+        public boolean bossDefeated(String b) { return bosses.contains(b); }
     }
 
     private static List<MuseumFixturePolicy.ReadPiece> parse(String json, List<String> refusals) {
@@ -196,6 +198,22 @@ class MuseumFixturePolicyTest {
 
     private static int stageOf(MuseumFixturePolicy.ReadPiece read, String room, String wing, FakeFacts facts) {
         return MuseumFixturePolicy.stage(read.piece().when(), read.stages(), room, wing, facts);
+    }
+
+    @Test
+    void aBossStatueStandsOnceTheTownHasDefeatedThatBoss() {
+        FakeFacts f = new FakeFacts();
+        MuseumFixturePolicy.ReadPiece statue = one("{\"id\":\"b\",\"room\":\"r\",\"when\":{\"bossDefeated\":\"Goblin_Gobliterator\"},"
+            + "\"specimen\":{\"model\":\"M\",\"x\":7.5,\"y\":2,\"z\":6.5,\"posed\":true}}");
+        assertTrue(statue.piece().specimen().posed());
+        assertEquals(0, stageOf(statue, "r", "breach", f));
+        f.bosses.add("Other_Boss");
+        assertEquals(0, stageOf(statue, "r", "breach", f), "another boss does not raise it");
+        f.bosses.add("Goblin_Gobliterator");
+        assertEquals(1, stageOf(statue, "r", "breach", f));
+        List<String> refusals = new ArrayList<>();
+        parse("{\"id\":\"x\",\"room\":\"r\",\"when\":{\"bossDefeated\":\" \"},\"cell\":[1,1,1],\"blocks\":[\"X\"]}", refusals);
+        assertFalse(refusals.isEmpty(), "a blank boss id is refused");
     }
 
     @Test
@@ -298,7 +316,7 @@ class MuseumFixturePolicyTest {
     void theShippedCorePiecesReadAndTheFossilKeepsItsThresholds() throws Exception {
         List<String> refusals = new ArrayList<>();
         Map<String, MuseumFixturePolicy.ReadPiece> byId = new HashMap<>();
-        for (String name : List.of("core_fossil", "core_banners", "core_signs", "core_count")) {
+        for (String name : List.of("core_fossil", "core_banners", "core_signs", "core_count", "core_breach_hall__statue")) {
             try (InputStream in = getClass().getClassLoader().getResourceAsStream("Server/Aetherhaven/Museum/SetPieces/" + name + ".json")) {
                 assertNotNull(in, name);
                 for (MuseumFixturePolicy.ReadPiece piece : MuseumFixturePolicy.parseSetPieces(new InputStreamReader(in, StandardCharsets.UTF_8), name, refusals)) {
@@ -307,7 +325,7 @@ class MuseumFixturePolicyTest {
             }
         }
         assertEquals(List.of(), refusals);
-        assertEquals(4, byId.size());
+        assertEquals(5, byId.size());
         MuseumFixturePolicy.ReadPiece fossil = byId.get("core_fossil");
         FakeFacts f = new FakeFacts();
         f.museumTotal = 124;
@@ -323,5 +341,10 @@ class MuseumFixturePolicyTest {
         assertEquals(3, stageOf(count, "rotunda", null, f), "0.35 is the Count's third step, as the letters expect");
         assertTrue(byId.get("core_banners").scans() && !byId.get("core_banners").piece().sticky());
         assertTrue(byId.get("core_signs").scans() && byId.get("core_signs").piece().sticky());
+        MuseumFixturePolicy.ReadPiece statue = byId.get("core_breach_hall__statue");
+        assertTrue(statue.piece().specimen().posed() && statue.piece().sticky());
+        assertEquals(0, stageOf(statue, "core_breach_hall", "breach", f));
+        f.bosses.add("Goblin_Gobliterator");
+        assertEquals(1, stageOf(statue, "core_breach_hall", "breach", f), "the Gobliterator's memory id raises the statue");
     }
 }

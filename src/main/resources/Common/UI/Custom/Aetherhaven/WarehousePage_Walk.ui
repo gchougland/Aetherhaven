@@ -1,0 +1,546 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+
+@TabIconLbl = (FontSize: 6, TextColor: #ffffff(0.01), HorizontalAlignment: Center, VerticalAlignment: Center);
+@PgArrL = TextButtonStyle(Default: (Background: PatchStyle(TexturePath: "../AfJ_PgL.png", Color: #e6d3a3), LabelStyle: (...@TabIconLbl)), Hovered: (Background: PatchStyle(TexturePath: "../AfJ_PgL.png", Color: #ffffff), LabelStyle: (...@TabIconLbl)), Pressed: (Background: PatchStyle(TexturePath: "../AfJ_PgL.png", Color: #d6b46a), LabelStyle: (...@TabIconLbl)), Disabled: (Background: PatchStyle(TexturePath: "../AfJ_PgL.png", Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)), Sounds: $Sounds.@ButtonsLight);
+@PgArrR = TextButtonStyle(Default: (Background: PatchStyle(TexturePath: "../AfJ_PgR.png", Color: #e6d3a3), LabelStyle: (...@TabIconLbl)), Hovered: (Background: PatchStyle(TexturePath: "../AfJ_PgR.png", Color: #ffffff), LabelStyle: (...@TabIconLbl)), Pressed: (Background: PatchStyle(TexturePath: "../AfJ_PgR.png", Color: #d6b46a), LabelStyle: (...@TabIconLbl)), Disabled: (Background: PatchStyle(TexturePath: "../AfJ_PgR.png", Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)), Sounds: $Sounds.@ButtonsLight);
+@PgPlateLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, LetterSpacing: 1, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+// Tabs: the selected one (the game disables it) gets a gold line with light rising from it (AetherWalk/AfF_Sel<w>x<h>).
+@FDim2 = (FontName: "Secondary", FontSize: 10.5, LetterSpacing: 1.8, TextColor: #6d6658, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@FHov2 = (...@FDim2, TextColor: #beb08c);
+@FSel2 = (...@FDim2, TextColor: #f7e2ae);
+@AfSel340x40 = TextButtonStyle(Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@FDim2)), Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@FHov2)), Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@FHov2)), Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/AfF_Sel340x40.png"), LabelStyle: (...@FSel2)), Sounds: $Sounds.@ButtonsLight);
+@WLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", TextColor: #e6dcc0);
+@WBtnLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, LetterSpacing: 0.3, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@WBtnLblDim = (...@WBtnLbl, TextColor: #6d6658);
+@WBuyLbl = (...@WBtnLbl, TextColor: #1b1f29);
+@WLinkLbl = (...@WBtnLbl, FontSize: 13, TextColor: #beb08c);
+@WLinkLblOn = (...@WLinkLbl, TextColor: #f3e5c5);
+@WLink = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WBtnLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@WGhost = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight);
+@WGhostSm = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@WBtnLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@WBtnLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8), LabelStyle: (...@WBtnLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8), LabelStyle: (...@WBtnLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@WPrimary = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@WPrimaryS2 = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.0, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.0, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.0, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.0, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@WGhostS1 = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight);
+@WGhostS2 = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.0, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.0, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.0, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 11, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.0, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight);
+@WPrimaryS1 = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 12, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.2, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight);
+
+@TmTitle = (FontName: "Secondary", FontSize: 13, LetterSpacing: 3, TextColor: #b89b55, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TmEyebrow = (FontName: "Secondary", FontSize: 10, LetterSpacing: 2.5, TextColor: #beb08c, RenderBold: true, RenderUppercase: true, VerticalAlignment: Center);
+@TmEyebrowDim = (...@TmEyebrow, TextColor: #96896c);
+@TmEyebrowC = (...@TmEyebrow, HorizontalAlignment: Center);
+@TmNeedHunger = (...@TmEyebrow, TextColor: #e8a24a);
+@TmNeedEnergy = (...@TmEyebrow, TextColor: #5fb3e6);
+@TmNeedFun = (...@TmEyebrow, TextColor: #b48be8);
+@TmDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, VerticalAlignment: Center);
+@TmDimC = (...@TmDim, HorizontalAlignment: Center, Wrap: true);
+@TmBody = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #e6dcc0, VerticalAlignment: Center);
+@TmBodyC = (...@TmBody, HorizontalAlignment: Center, Wrap: true);
+@TmRowName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 15, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center, Wrap: true);
+@TmBig = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, LetterSpacing: 1, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TmGold = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 20, RenderBold: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TmRed = (...@TmDim, TextColor: #e8a0a0, Wrap: true);
+@TmAmount = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 18, RenderBold: true, TextColor: #d6b46a, VerticalAlignment: Center);
+@TmChance = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 36, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TmName22 = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 22, LetterSpacing: 1, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@TmCardName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@TmCardStatus = (...@TmEyebrow, FontSize: 9, TextColor: #d6b46a);
+@TmDimWrap = (...@TmDim, Wrap: true, VerticalAlignment: Start);
+@WLinkLblRed = (...@WLinkLbl, TextColor: #c98a84);
+@WLinkLblRedOn = (...@WLinkLbl, TextColor: #e8a0a0);
+@TmFilterLbl = (...@TmEyebrow, TextColor: #96896c, LetterSpacing: 1.5, HorizontalAlignment: Center);
+@TmFilterLblOn = (...@TmFilterLbl, TextColor: #f3e5c5);
+@TmFilterLblSel = (...@TmFilterLbl, TextColor: #d6b46a);
+@TmLinkRed = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblRed)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblRedOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WLinkLblRedOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WBtnLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmFilter = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@TmFilterLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@TmFilterLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@TmFilterLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@TmFilterLblSel)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmSelectRow = (
+  Default: (Background: #000000(0.0)),
+  Hovered: (Background: #ffffff(0.045)),
+  Pressed: (Background: #ffffff(0.07)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #ffffff(0.5)))
+);
+@TmTabHouse = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_house.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_house.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_house.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_house.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabNeeds = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_needs.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_needs.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_needs.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_needs.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabPlayers = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_players.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_players.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_players.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_players.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabLog = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_log.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_log.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_log.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_log.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabPaint = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_paint.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_paint.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_paint.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_paint.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmTabMove = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_move.png", Border: 0, Color: #9a8d6c), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_move.png", Border: 0, Color: #f3e5c5), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_move.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_Ico_move.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmBtnGift = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnGift.png", Border: 0, Color: #d8c9a4), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnGift.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnGift.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnGift.png", Border: 0, Color: #6d6658(0.8)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmBtnTele = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnTele.png", Border: 0, Color: #d8c9a4), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnTele.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnTele.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_BtnTele.png", Border: 0, Color: #6d6658(0.8)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmArrowL = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowL.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowL.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowL.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowL.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@TmArrowR = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowR.png", Border: 0, Color: #e8d9b0), LabelStyle: (...@TabIconLbl)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowR.png", Border: 0, Color: #ffffff), LabelStyle: (...@TabIconLbl)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowR.png", Border: 0, Color: #d6b46a), LabelStyle: (...@TabIconLbl)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/TM_ArrowR.png", Border: 0, Color: #4e493d(0.9)), LabelStyle: (...@TabIconLbl)),
+  Sounds: $Sounds.@ButtonsLight
+);
+
+
+@WhTown = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 22, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@WhCap = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #e6dcc0, HorizontalAlignment: End, VerticalAlignment: Center);
+@WhBuilding = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 17, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center);
+@WhLoc = (...@TmDim, HorizontalAlignment: End);
+@WhDescr = (...@TmDim, Wrap: true);
+@WhFootHint = (...@TmDim, Wrap: true);
+@WhQty = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: End);
+@WhName12 = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #e6dcc0, Wrap: true, HorizontalAlignment: Center);
+@WhCapTxt = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, RenderBold: true, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@WhRowName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #e6dcc0, VerticalAlignment: Center);
+@WhRowSrc = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 11, TextColor: #96896c, VerticalAlignment: Center);
+@WhRowQty = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: End, VerticalAlignment: Center);
+@WhEmpty = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 18, RenderBold: true, TextColor: #c7b889, HorizontalAlignment: Center, VerticalAlignment: Center);
+@WhTabLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, LetterSpacing: 2.5, RenderBold: true, RenderUppercase: true, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@WhTabLblOn = (...@WhTabLbl, TextColor: #f3e5c5);
+@WhTabLblCur = (...@WhTabLbl, TextColor: #d6b46a);
+@WhTab = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WhTabLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WhTabLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@WhTabLblOn)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Border: 0, Color: #ffffff(0.55)), LabelStyle: (...@WhTabLblCur)),
+  Sounds: $Sounds.@ButtonsLight
+);
+
+$C.@PageOverlay {
+  LayoutMode: Top;
+
+  Group {
+    Anchor: (Full: 0);
+    FlexWeight: 1;
+    Group {
+      Anchor: (Full: 0);
+      LayoutMode: Middle;
+      Group #TmWindow {
+        Anchor: (Width: 1120, Height: 992);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+                // (old title glow removed)
+                // title plate (0.62.89 titles): plate, pinned diamonds, gold fades, glow
+        Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+          Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+        }
+        Group #AfTTitleTextRow { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+          Group #AfTTitleTextRL { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+          Group #AfTTitleTextCl { Anchor: (Width: 319, Height: 34); LayoutMode: Full;
+            Group #AfTTitleTextPl { Anchor: (Left: 14, Top: 0, Width: 291, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+            Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group #AfTTitleTextDR { Anchor: (Left: 293, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+            Group #AfTTitleTextG { Anchor: (Full: 0); LayoutMode: Full; HitTestVisible: false;
+              Group #AfTTitleTextg0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg28 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg29 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg30 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg31 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg32 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg33 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg34 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg35 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg36 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg37 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg38 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+              Group #AfTTitleTextg39 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            }
+            Label #AfTTitleTextFb { Visible: false; Anchor: (Left: 14, Top: 0, Width: 291, Height: 34); Style: (FontName: "Secondary", FontSize: 14, LetterSpacing: 1.5, TextColor: #f3e5c5, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: ""; }
+          }
+          Group #AfTTitleTextRR { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+        }
+        Label #TitleText { Visible: false;
+          Anchor: (Left: 0, Top: 44, Right: 0, Height: 22);
+          Style: @TmTitle;
+          HitTestVisible: false;
+          Text: "";
+        }
+        Group {
+          Anchor: (Left: 44, Top: 70, Right: 44, Bottom: 22);
+          LayoutMode: Top;
+          Group {
+            Anchor: (Bottom: 8, Height: 48);
+            LayoutMode: Left;
+            Group {
+              LayoutMode: Top;
+              FlexWeight: 1;
+              Label #TownName {
+                Anchor: (Height: 30);
+                Style: @WhTown;
+              }
+              Label {
+                Anchor: (Height: 22);
+                Style: @TmDim;
+                Text: "One ledger. Every store in town.";
+              }
+            }
+            Group #CapacityPanel {
+              Anchor: (Width: 230);
+              LayoutMode: Top;
+              Padding: (Horizontal: 10, Top: 2);
+              Label #CapacityText {
+                Anchor: (Height: 22);
+                Style: @WhCap;
+              }
+              Group {
+                Anchor: (Top: 8, Height: 5);
+                Background: #42392c;
+                Group #CapacityFill {
+                  Anchor: (Left: 0, Top: 0, Width: 0, Height: 5);
+                  Background: #d6b46a;
+                }
+              }
+            }
+          }
+          Group {
+            LayoutMode: Top;
+            FlexWeight: 1;
+            Group {
+              Anchor: (Bottom: 6, Height: 40);
+              LayoutMode: Left;
+              TextButton #GENERAL {
+                Style: @AfSel340x40;
+                Anchor: (Right: 6);
+                FlexWeight: 1;
+                Text: "GENERAL STORAGE";
+  Padding: (Bottom: 8);
+}
+              TextButton #OUTPUT {
+                Style: @AfSel340x40;
+                Anchor: (Right: 6);
+                FlexWeight: 1;
+                Text: "CRAFTED GOODS";
+  Padding: (Bottom: 8);
+}
+              TextButton #PRODUCTION {
+                Style: @AfSel340x40;
+                Anchor: (Right: 0);
+                FlexWeight: 1;
+                Text: "BUILDING OUTPUTS";
+  Padding: (Bottom: 8);
+}
+            }
+            Group {
+              Anchor: (Bottom: 10, Height: 3);
+              Group {
+                Anchor: (Left: 0, Top: 0, Right: 0, Height: 3);
+                HitTestVisible: false;
+                Background: (TexturePath: "AetherWalk/TM_Dash800.png");
+              }
+            }
+            Group {
+              Anchor: (Bottom: 10, Height: 38);
+              LayoutMode: Left;
+              $C.@TextField #Search {
+                PlaceholderText: "Find an item";
+                FlexWeight: 1;
+                Anchor: (Right: 6);
+                Style: (FontName: "Secondary", FontSize: 14, TextColor: #f3e5c5);
+                PlaceholderStyle: (FontName: "Secondary", FontSize: 14, TextColor: #786e58);
+                Decoration: (Default: (Background: PatchStyle(Color: #1b1915)), Focused: (Background: PatchStyle(Color: #29231a)));
+              }
+              TextButton #SearchButton {
+                Style: @WGhostS2;
+                Anchor: (Right: 6, Width: 80);
+                Text: "Find";
+              }
+              TextButton #Sort {
+                Style: @WGhostS2;
+                Anchor: (Right: 6, Width: 136);
+                Text: "Sort: name";
+              }
+              TextButton #View {
+                Style: @WGhostS2;
+                Anchor: (Width: 112);
+                Text: "List view";
+              }
+            }
+            Label #Description {
+              Anchor: (Bottom: 4, Height: 24);
+              Style: @WhDescr;
+            }
+            Group {
+              FlexWeight: 1;
+              Background: #ffffff(0.035);
+              Padding: (Full: 10);
+              Group #Grid {
+                Anchor: (Full: 0, Left: 6);
+                LayoutMode: Top;
+              }
+              Group #List {
+                Anchor: (Full: 0);
+                LayoutMode: Top;
+                Visible: false;
+              }
+              Group #Production {
+                Anchor: (Full: 0);
+                LayoutMode: TopScrolling;
+                ScrollbarStyle: $C.@DefaultScrollbarStyle;
+                Visible: false;
+              }
+              Group #Empty {
+                Anchor: (Full: 0);
+                LayoutMode: Middle;
+                Group {
+                  Anchor: (Width: 420, Height: 88);
+                  LayoutMode: Top;
+                  Label #EmptyTitle {
+                    Anchor: (Height: 30);
+                    Style: @WhEmpty;
+                    Text: "Room for your town to grow";
+                  }
+                  Label #EmptyHelp {
+                    Anchor: (Height: 52);
+                    Style: @TmDimC;
+                    Text: "Click something in your inventory to store it here.";
+                  }
+                }
+              }
+            }
+            Group {
+              Anchor: (Top: 10, Height: 34);
+              LayoutMode: Left;
+              Group { FlexWeight: 1; }
+Group { LayoutMode: Full; Anchor: (Width: 320, Height: 30);
+  Group { Anchor: (Left: 15, Top: 1, Width: 290, Height: 28); HitTestVisible: false; Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+  Label #Page { Anchor: (Left: 30, Top: 0, Width: 260, Height: 30); Style: @PgPlateLbl; Text: ""; }
+  TextButton #Previous { Style: @PgArrL; Text: ""; Anchor: (Left: 0, Top: 0, Width: 30, Height: 30); }
+  TextButton #Next { Style: @PgArrR; Text: ""; Anchor: (Left: 290, Top: 0, Width: 30, Height: 30); }
+}
+Group { FlexWeight: 1; }
+              TextButton #Refresh {
+                Style: @WGhost;
+                Anchor: (Width: 110);
+                Text: "Refresh";
+              }
+            }
+          }
+          Group #InvPanel {
+            Anchor: (Top: 12, Height: 375);
+            LayoutMode: Top;
+            Background: #ffffff(0.035);
+            Padding: (Full: 10);
+            Label {
+              Anchor: (Height: 24);
+              Style: @TmEyebrowC;
+              Text: "YOUR INVENTORY";
+            }
+            Label #InventoryHint {
+              Anchor: (Height: 24);
+              Style: @TmDimC;
+              Text: "Left click moves a stack. Right click moves one item.";
+            }
+            Group {
+              FlexWeight: 1;
+              LayoutMode: TopScrolling;
+              ScrollbarStyle: $C.@DefaultScrollbarStyle;
+              Group {
+                LayoutMode: Center;
+                Group {
+                  LayoutMode: Left;
+                  Group #PlayerItems {
+                    Anchor: (Width: 522);
+                    LayoutMode: Top;
+                  }
+                  Group #NativeBackpackPanel {
+                    Anchor: (Left: 20, Width: 210, Height: 300);
+                    LayoutMode: Top;
+                    Background: #ffffff(0.035);
+                    Padding: (Full: 10);
+                    Label {
+                      Anchor: (Height: 24);
+                      Style: @TmEyebrowC;
+                      Text: "BACKPACK";
+                    }
+                    Group {
+                      FlexWeight: 1;
+                      LayoutMode: TopScrolling;
+                      ScrollbarStyle: $C.@DefaultScrollbarStyle;
+                      Group #NativeBackpackItems {
+                        LayoutMode: Top;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          Group {
+            Anchor: (Top: 10, Height: 3);
+            Group {
+              Anchor: (Left: 0, Top: 0, Right: 0, Height: 3);
+              HitTestVisible: false;
+              Background: (TexturePath: "AetherWalk/TM_Dash800.png");
+            }
+          }
+          Group {
+            Anchor: (Top: 10, Height: 38);
+            LayoutMode: Left;
+            Label #Hint {
+              Anchor: (Right: 12);
+              Style: @WhFootHint;
+              FlexWeight: 1;
+            }
+            TextButton #Return {
+              Style: @WGhostS2;
+              Anchor: (Right: 8, Width: 210);
+              Visible: false;
+              Text: "Back to mine planner";
+            }
+            TextButton #NoCubeDepositBags {
+              Style: @WGhostS2;
+              Anchor: (Right: 8, Width: 210);
+              Visible: false;
+              Text: "Empty resource bags";
+            }
+            TextButton #QuickStack {
+              Style: @WPrimaryS2;
+              Anchor: (Right: 8, Width: 230);
+              Text: "Store matching items";
+            }
+            TextButton #Upgrade {
+              Style: @WLink;
+              Anchor: (Width: 170);
+              Text: "Expand storage";
+            }
+          }
+        }
+      }
+    }
+  }
+}
+$C.@BackButton {}

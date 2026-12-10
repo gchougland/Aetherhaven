@@ -134,7 +134,7 @@ public final class GrovePage extends AetherhavenInteractiveCustomUIPage<GrovePag
     }
     private static Message name(String item) {
         var asset=Item.getAssetMap().getAsset(item);
-        return asset!=null&&asset.getTranslationKey()!=null&&!asset.getTranslationKey().isBlank()?Message.translation(asset.getTranslationKey()):Message.raw(item);
+        return asset!=null&&asset.getTranslationKey()!=null&&!asset.getTranslationKey().isBlank()?asset.getTranslationMessage():Message.raw(item);
     }
 
     @Override public void build(Ref<EntityStore> ref,UICommandBuilder b,UIEventBuilder e,Store<EntityStore> store) {

@@ -19,18 +19,21 @@ public final class StablesPolicy {
     public static final int PADDOCK_LOCAL_Y = 0;
     public static final int PADDOCK_LOCAL_Z = 3;
 
-    public enum Refusal { NONE, NO_STABLES, ALREADY_OWNED, PADDOCK_NOT_LOADED, NOT_ENOUGH_GOLD }
+    public enum Refusal { NONE, NO_STABLES, HERD_FULL, PADDOCK_NOT_LOADED, NOT_ENOUGH_GOLD }
+
+    /** How many stable names there are (aetherhaven_stables.name.0 ...). */
+    public static final int NAME_COUNT = 24;
 
     private StablesPolicy() {}
 
     /** The first reason a sale cannot go ahead, in the order the player should hear about them. */
     @Nonnull
-    public static Refusal check(boolean hasStables, boolean alreadyOwned, boolean paddockLoaded, boolean canAfford) {
+    public static Refusal check(boolean hasStables, boolean herdFull, boolean paddockLoaded, boolean canAfford) {
         if (!hasStables) {
             return Refusal.NO_STABLES;
         }
-        if (alreadyOwned) {
-            return Refusal.ALREADY_OWNED;
+        if (herdFull) {
+            return Refusal.HERD_FULL;
         }
         if (!paddockLoaded) {
             return Refusal.PADDOCK_NOT_LOADED;
@@ -44,9 +47,39 @@ public final class StablesPolicy {
         return switch (refusal) {
             case NONE -> "aetherhaven_stables.buy.done";
             case NO_STABLES -> "aetherhaven_stables.buy.noStables";
-            case ALREADY_OWNED -> "aetherhaven_stables.buy.owned";
+            case HERD_FULL -> "aetherhaven_stables.buy.herdFull";
             case PADDOCK_NOT_LOADED -> "aetherhaven_stables.buy.notLoaded";
             case NOT_ENOUGH_GOLD -> "aetherhaven_stables.buy.noGold";
         };
+    }
+
+    /**
+     * What Wren pays for a mount sold back: half its price and half of every lesson its levels cost. A lesson paid for
+     * and not yet passed is not counted.
+     */
+    public static long sellPrice(@Nonnull com.hexvane.aetherhaven.stables.mount.MountType type, @Nonnull java.util.Map<String, Integer> levels) {
+        long spent = type.priceGold();
+        for (com.hexvane.aetherhaven.stables.mount.MountStat stat : com.hexvane.aetherhaven.stables.mount.MountStat.values()) {
+            com.hexvane.aetherhaven.stables.mount.MountType.StatTrack track = type.stat(stat);
+            Integer level = levels.get(stat.id());
+            if (track == null || level == null) {
+                continue;
+            }
+            for (int i = 0; i < Math.min(level, track.maxLevel()); i++) {
+                spent += track.trainingGold(i);
+            }
+        }
+        return spent / 2;
+    }
+
+    /** A name for a new mount: the first stable name none of the rider's other mounts has, from a random start. */
+    public static int pickName(@Nonnull java.util.Collection<Integer> taken, int start) {
+        for (int i = 0; i < NAME_COUNT; i++) {
+            int candidate = Math.floorMod(start + i, NAME_COUNT);
+            if (!taken.contains(candidate)) {
+                return candidate;
+            }
+        }
+        return Math.floorMod(start, NAME_COUNT);
     }
 }

@@ -28,8 +28,13 @@ class TownsfolkStartingSkillsAuditTest {
                 long moderate = authored.values().stream().filter(v -> v == 2 || v == 3).count();
                 assertTrue(good >= 1 && good <= 2, character.getId());
                 assertTrue(moderate >= 1 && moderate <= 2, character.getId());
-                for (var skill : TownsfolkSkill.values())
-                    assertEquals(authored.getOrDefault(skill.id, 1).intValue(), progress.skill(skill), character.getId() + ": " + skill);
+                for (var skill : TownsfolkSkill.values()) {
+                    boolean unavailable = "kweebec".equals(character.getRace())
+                        && skill != TownsfolkSkill.MINING && skill != TownsfolkSkill.FARMING;
+                    if (unavailable) assertFalse(authored.containsKey(skill.id), character.getId() + ": " + skill);
+                    int expected = unavailable ? 0 : authored.getOrDefault(skill.id, 1);
+                    assertEquals(expected, progress.skill(skill), character.getId() + ": " + skill);
+                }
                 if (authored.containsValue(0)) incapableCount++;
                 count++;
             }

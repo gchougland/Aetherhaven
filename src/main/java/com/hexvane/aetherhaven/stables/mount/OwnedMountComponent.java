@@ -22,6 +22,8 @@ public final class OwnedMountComponent implements Component<EntityStore> {
         .add()
         .append(new KeyedCodec<>("Generation", Codec.LONG), (o, v) -> o.generation = v == null ? 0L : v, o -> o.generation)
         .add()
+        .append(new KeyedCodec<>("MountId", Codec.STRING), (o, v) -> o.mountId = v, o -> o.mountId)
+        .add()
         .build();
 
     @Nullable
@@ -32,12 +34,22 @@ public final class OwnedMountComponent implements Component<EntityStore> {
     @Nullable
     private String type;
     private long generation;
+    /** Which of the owner's mounts this is; missing on a horse spawned before riders could own several. */
+    @Nullable
+    private String mountId;
+    /** The model last found to match the owner's design; not saved. Lets the check skip a model it has already seen. */
+    @Nullable
+    transient Object checkedModel;
+    /** The design that model was checked against; a new design is checked again. Not saved. */
+    @Nullable
+    transient Object checkedDesign;
 
     public OwnedMountComponent() {}
 
-    public OwnedMountComponent(@Nonnull UUID owner, @Nonnull String type, long generation) {
+    public OwnedMountComponent(@Nonnull UUID owner, @Nonnull String type, @Nonnull String mountId, long generation) {
         this.owner = owner.toString();
         this.type = type;
+        this.mountId = mountId;
         this.generation = generation;
     }
 
@@ -75,6 +87,19 @@ public final class OwnedMountComponent implements Component<EntityStore> {
         return generation;
     }
 
+    /** Which of the owner's mounts this is: {@link OwnedMountRecord#LEGACY_ID} for a horse from before several were allowed. */
+    @Nonnull
+    public String mountId() {
+        return mountId == null || mountId.isBlank() ? OwnedMountRecord.LEGACY_ID : mountId;
+    }
+
+    /** The record this entity belongs to, or null when that mount was sold (or the mark is incomplete). */
+    @Nullable
+    public OwnedMountRecord record() {
+        UUID who = owner();
+        return who == null || type().isEmpty() ? null : OwnedMountRegistry.byId(who, type(), mountId());
+    }
+
     @Nonnull
     @Override
     public Component<EntityStore> clone() {
@@ -82,6 +107,7 @@ public final class OwnedMountComponent implements Component<EntityStore> {
         copy.owner = owner;
         copy.type = type;
         copy.generation = generation;
+        copy.mountId = mountId;
         return copy;
     }
 }

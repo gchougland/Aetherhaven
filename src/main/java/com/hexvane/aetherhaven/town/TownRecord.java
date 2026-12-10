@@ -60,8 +60,14 @@ public final class TownRecord {
         return payroll;
     }
 
+    private transient boolean workforceIdentitiesBound;
+
     public Map<String, com.hexvane.aetherhaven.townsfolk.TownsfolkProgress> getTownsfolkProgress() {
         if (townsfolkProgress == null) townsfolkProgress = new LinkedHashMap<>();
+        if (!workforceIdentitiesBound) {
+            townsfolkProgress.forEach((id, progress) -> { if (progress != null) progress.bindCharacter(id); });
+            workforceIdentitiesBound = true;
+        }
         return townsfolkProgress;
     }
 
@@ -752,6 +758,22 @@ public final class TownRecord {
     @Nullable
     @SerializedName("questKillProgress")
     private Map<String, Map<String, Integer>> questKillProgress;
+
+    /** The owner of the public works holder: nobody. */
+    public static final UUID PUBLIC_WORKS_OWNER = new UUID(0L, 0L);
+
+    /** Set on the one record per world that holds bridges for everyone: see {@link TownManager#publicWorks()}. */
+    @Nullable
+    @SerializedName("publicWorks")
+    private Boolean publicWorks;
+
+    public boolean isPublicWorks() {
+        return Boolean.TRUE.equals(publicWorks);
+    }
+
+    void markPublicWorks() {
+        this.publicWorks = Boolean.TRUE;
+    }
 
     public TownRecord() {}
 
@@ -3124,6 +3146,10 @@ public final class TownRecord {
     }
 
     public boolean playerCanManageConstructions(@Nonnull UUID playerUuid) {
+        // Public works (bridges) are built by whoever comes along with the staff.
+        if (isPublicWorks()) {
+            return true;
+        }
         return getEffectiveMemberPermissions(playerUuid).manageConstructions();
     }
 

@@ -10,11 +10,11 @@
   "requirements": [
     {
       "itemId": "Plant_Crop_Wheat_Item",
-      "count": 100
+      "count": 500
     },
     {
       "itemId": "Plant_Crop_Potato_Item",
-      "count": 80
+      "count": 400
     }
   ],
   "goldCoins": 0,

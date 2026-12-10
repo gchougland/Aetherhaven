@@ -47,7 +47,7 @@ A good way to play is to try the middle height of a pin first, then the middle o
 
 ## Tension and broken picks
 
-Every wrong try adds tension. When the tension bar is full, a lockpick breaks, the tension goes back to nothing and one pin you had set slips loose. A slipped pin still shows where it sits, so setting it again adds no tension.
+Every wrong try adds tension. When the tension bar is full, a lockpick breaks and the tension goes back to nothing. Pins you have already set stay set.
 
 You need at least one lockpick to try a pin. If you run out, close the page. A box standing in the world keeps every pin you set, even after the world restarts. A box you carry keeps its lock until the next restart.
 

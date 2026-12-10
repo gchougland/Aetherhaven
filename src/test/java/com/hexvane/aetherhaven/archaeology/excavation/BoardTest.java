@@ -94,7 +94,7 @@ class BoardTest {
         assertEquals(Slot.PENNANT_SLATE, Slot.pennant(3));
     }
 
-    @Test void runningOutOfPatienceNeverLosesTheFind() {
+    @Test void runningOutOfPatienceLeavesTheFindInTheGround() {
         Board b = simple();
         // Brush every column except the find's until the Patience is gone.
         for (int c = 0; c < 16 && b.patience() > 0; c++) {
@@ -104,30 +104,8 @@ class BoardTest {
         }
         assertEquals(0, b.patience());
         assertTrue(b.tired());
+        assertFalse(b.uncovered());
         assertEquals(Board.Outcome.TIRED, b.stroke(5, Tool.TROWEL).outcome());
-        int lost = b.pryLoose();
-        assertTrue(b.uncovered());
-        assertEquals(Condition.PRIED_BLIND_CAP, b.condition(), "no cell was uncovered, so it comes out Worn at best");
-        assertEquals(100 - Condition.PRIED_BLIND_CAP, lost);
-        assertEquals(Condition.Grade.WORN, Condition.grade(b.condition()));
-    }
-
-    @Test void prying_loses_ten_for_every_covered_cell() {
-        List<List<Material>> columns = new ArrayList<>();
-        for (int c = 0; c < 16; c++) {
-            columns.add(c == 5 || c == 6
-                ? List.of(Material.LOAM, Material.LOAM, Material.CRUST, Material.ENCRUSTED)
-                : List.of(Material.LOAM, Material.LOAM, Material.CLAY));
-        }
-        Board b = new Board(columns, List.of(5, 6), 5, 0);
-        b.stroke(5, Tool.TROWEL);
-        b.stroke(5, Tool.BRUSH);
-        b.stroke(5, Tool.BRUSH);
-        b.stroke(0, Tool.BRUSH);
-        b.stroke(0, Tool.BRUSH);
-        assertTrue(b.tired());
-        assertEquals(10, b.pryLoose());
-        assertEquals(90, b.condition());
     }
 
     @Test void aBoardSurvivesGsonExactly() {

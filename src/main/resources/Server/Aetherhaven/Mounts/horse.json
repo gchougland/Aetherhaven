@@ -1,13 +1,14 @@
 {
   "Id": "horse",
-  "$Comment": "One owned mount per player per type. Speed and Jump multiply the ridden movement profile's BaseSpeed and JumpForce; Health adds to the mount's max health. TrainingGold[i] is the price of the session that raises the stat from level i to i+1.",
+  "$Comment": "Speed scales the ridden movement profile. Jump.MaxHeightBlocks is the fully trained flat-ground jump target; PerLevel sets the force progression up to it. Health adds to max health. TrainingGold[i] raises a stat from level i to i+1.",
   "Role": "Aetherhaven_Owned_Horse",
+  "Appearance": "Horse",
   "WhistleItem": "Aetherhaven_Horse_Whistle",
   "PriceGold": 60,
   "NameKey": "aetherhaven_stables.mount.horse",
   "Stats": {
     "Speed": { "PerLevel": 0.08, "TrainingGold": [40, 70, 110, 160, 220] },
-    "Jump": { "PerLevel": 0.07, "TrainingGold": [40, 70, 110, 160, 220] },
+    "Jump": { "PerLevel": 0.07, "MaxHeightBlocks": 3.0, "TrainingGold": [40, 70, 110, 160, 220] },
     "Health": { "PerLevel": 24, "TrainingGold": [40, 70, 110, 160, 220] }
   }
 }

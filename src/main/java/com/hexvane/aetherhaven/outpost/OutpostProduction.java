@@ -59,6 +59,16 @@ public final class OutpostProduction {
         }
     }
 
+    public static double workerRate(Specialty specialty, int skill, String characterId) {
+        double rate = residentRate(specialty.perResidentPerHour(), skill);
+        if (!com.hexvane.aetherhaven.townsfolk.data.SettlementResidentIdentity.isKweebec(characterId)) return rate;
+        return switch (specialty.id()) {
+            case "farming" -> rate * 1.1;
+            case "mining" -> rate;
+            default -> 0;
+        };
+    }
+
     /** One resident: who, and their level in the specialty's skill (0 to 10). */
     public record Resident(@Nonnull String npcKey, int skill) {}
 
@@ -195,7 +205,7 @@ public final class OutpostProduction {
         }
         double perHour = 0.0;
         for (Resident r : residents) {
-            perHour += residentRate(specialty.perResidentPerHour(), r.skill());
+            perHour += workerRate(specialty, r.skill(), com.hexvane.aetherhaven.posting.Postings.idOf(r.npcKey()));
         }
         perHour *= Math.max(0.0, c.charterMultiplier());
         double hours = workSeconds / 3600.0;

@@ -28,14 +28,18 @@ import javax.annotation.Nullable;
 public final class ArchaeologyCatalog {
     public static final String PATH = "Server/Aetherhaven/Archaeology";
     private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
-    private static volatile ArchaeologyCatalog current = new ArchaeologyCatalog(List.of(), 0);
+    private static volatile ArchaeologyCatalog current = new ArchaeologyCatalog(List.of(), List.of(), 0);
 
     private final List<ArchaeologyLootTable.Tier> tiers;
+    private final List<ArchaeologyLootTable.Entry> failedDig;
     private final int pityDigs;
     private final AtomicBoolean unknownLogged = new AtomicBoolean();
 
-    private ArchaeologyCatalog(@Nonnull List<ArchaeologyLootTable.Tier> tiers, int pityDigs) {
+    private ArchaeologyCatalog(
+        @Nonnull List<ArchaeologyLootTable.Tier> tiers, @Nonnull List<ArchaeologyLootTable.Entry> failedDig, int pityDigs
+    ) {
         this.tiers = List.copyOf(tiers);
+        this.failedDig = List.copyOf(failedDig);
         this.pityDigs = pityDigs <= 0 ? ArchaeologyLootPolicy.DEFAULT_PITY_DIGS : pityDigs;
     }
 
@@ -59,6 +63,12 @@ public final class ArchaeologyCatalog {
 
     public int pityDigs() {
         return pityDigs;
+    }
+
+    /** What a pit gives when its find is lost to a failed dig. */
+    @Nonnull
+    public List<ArchaeologyLootTable.Entry> failedDig() {
+        return failedDig;
     }
 
     /** Every find of every relic tier, in file order. */
@@ -87,6 +97,11 @@ public final class ArchaeologyCatalog {
                 if (entry.valid()) {
                     out.add(entry.itemId());
                 }
+            }
+        }
+        for (ArchaeologyLootTable.Entry entry : failedDig) {
+            if (entry.valid()) {
+                out.add(entry.itemId());
             }
         }
         return out;
@@ -124,9 +139,15 @@ public final class ArchaeologyCatalog {
         Map<String, ArchaeologyLootTable.Tier> firstByTier = new LinkedHashMap<>();
         Map<String, Map<String, ArchaeologyLootTable.Entry>> entriesByTier = new LinkedHashMap<>();
         int pity = 0;
+        Map<String, ArchaeologyLootTable.Entry> failed = new LinkedHashMap<>();
         for (ArchaeologyLootTable table : byId.values()) {
             if (pity <= 0) {
                 pity = table.pityDigs();
+            }
+            for (ArchaeologyLootTable.Entry entry : table.failedDig()) {
+                if (entry != null && entry.valid()) {
+                    failed.putIfAbsent(entry.itemId(), entry);
+                }
             }
             for (ArchaeologyLootTable.Tier tier : table.tiers()) {
                 if (tier == null || !tier.valid()) {
@@ -149,7 +170,7 @@ public final class ArchaeologyCatalog {
                 first.id(), first.rarity(), first.weight(), first.relic(),
                 new ArrayList<>(entriesByTier.get(e.getKey()).values())));
         }
-        return new ArchaeologyCatalog(merged, pity);
+        return new ArchaeologyCatalog(merged, new ArrayList<>(failed.values()), pity);
     }
 
     @Nullable

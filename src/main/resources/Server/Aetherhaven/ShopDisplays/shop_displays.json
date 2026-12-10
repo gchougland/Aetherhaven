@@ -5,6 +5,22 @@
     "plot_player_shop": 16
   },
   "kinds": {
+    "small": {
+      "categories": ["Items.Potions", "Items.Recipes"],
+      "typeTags": ["CozyBugs_Bug", "Potion", "Relic"],
+      "items": [
+        "CozyBugs_Glass_Jar", "CozyBugs_Field_Guide", "CozyBugs_Loupe", "CozyBugs_Sugar_Rope",
+        "Aetherhaven_Purification_Powder", "Aetherhaven_Mining_Bomb",
+        "Farming_Collar", "Utility_Bag_Seed", "Tool_Feedbag", "Tool_Map", "Tool_Watering_Can",
+        "Container_Bucket", "Weapon_Bomb", "Prototype_Tool_Book_Mana"
+      ],
+      "itemPrefixes": ["CozyBugs_Jar_", "Potion_", "Tool_Fertilizer", "Tool_Repair_Kit_", "Weapon_Bomb_", "Weapon_Deployable_", "Aetherhaven_Ring_", "Aetherhaven_Necklace_"]
+    },
+    "furnishing": {
+      "categories": ["Furniture."],
+      "items": ["Aetherhaven_Founder_Monument"],
+      "itemPrefixes": ["Bench_", "Furniture_"]
+    },
     "armor": {
       "categories": ["Items.Armors"],
       "typeTags": ["Armor"],
@@ -26,7 +42,8 @@
       "itemPrefixes": ["Food_", "Plant_Fruit_"]
     },
     "material": {
-      "categories": ["Items.Ingredients", "Blocks."],
+      "items": ["Aetherhaven_Geode"],
+      "categories": ["Items.Ingredients", "Blocks.", "Tool.TechnicalBlocks"],
       "typeTags": ["Ingredient", "Ore", "Rock", "Wood", "Metal", "Soil", "Cloth"],
       "itemPrefixes": ["Ingredient_", "Ore_"]
     }

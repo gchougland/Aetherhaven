@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "core_breach_hall__statue",
+  "room": "core_breach_hall",
+  "wing": "breach",
+  "sticky": true,
+  "when": {
+    "bossDefeated": "Goblin_Gobliterator"
+  },
+  "specimen": {
+    "model": "Aetherhaven_Museum_Statue_Gobliterator",
+    "x": 7.5,
+    "y": 2,
+    "z": 6.5,
+    "yawDegrees": -90,
+    "scale": 0.6,
+    "posed": true
+  }
+}

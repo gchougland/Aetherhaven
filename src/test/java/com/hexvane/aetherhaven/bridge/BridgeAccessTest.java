@@ -24,10 +24,10 @@ class BridgeAccessTest {
     @Test
     void anEndCanOnlyBeMarkedWithinTheToolsReach() {
         // The far bank of the longest bridge, pressed from the near bank, is within reach.
-        assertTrue(BridgeAccess.withinMarkDistance(0.5, 65.0, 0.5, 49, 64, 0));
-        assertTrue(BridgeAccess.withinMarkDistance(0.5, 65.0, 0.5, 64, 64, 0));
+        assertTrue(BridgeAccess.withinMarkDistance(0.5, 65.0, 0.5, 97, 64, 0));
+        assertTrue(BridgeAccess.withinMarkDistance(0.5, 65.0, 0.5, 110, 64, 0));
         // A block the client claims to have pressed from far away is not.
-        assertFalse(BridgeAccess.withinMarkDistance(0.5, 65.0, 0.5, 80, 64, 0));
+        assertFalse(BridgeAccess.withinMarkDistance(0.5, 65.0, 0.5, 130, 64, 0));
         assertFalse(BridgeAccess.withinMarkDistance(0.5, 65.0, 0.5, 0, 64, 5000));
         assertFalse(BridgeAccess.withinMarkDistance(0.5, 65.0, 0.5, 0, 200, 0));
     }

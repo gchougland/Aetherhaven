@@ -23,6 +23,7 @@ import com.hypixel.hytale.protocol.packets.interface_.EventTitleStyle;
 import com.hypixel.hytale.protocol.packets.worldmap.MapMarker;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent;
+import com.hypixel.hytale.server.core.modules.entity.player.ChunkTracker;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
@@ -258,7 +259,12 @@ public final class LandmarkMapService {
                     }
                 }
             }
-            LandmarkMarkerRules.Viewer viewer = new LandmarkMarkerRules.Viewer(known, mine, pos.x, pos.z, questTargets);
+            // Loaded for this player, not merely in memory: the world map pulls far chunks in for a moment to draw
+            // its tiles, and gating on that alone showed question marks far away that vanished on the way there.
+            ChunkTracker tracker = store.getComponent(ref, ChunkTracker.getComponentType());
+            Set<UUID> inRange = tracker == null ? Set.of() : LandmarkMarkerRules.inLoadedRange(sites, tracker::isLoaded);
+            LandmarkMarkerRules.Viewer viewer =
+                new LandmarkMarkerRules.Viewer(known, mine, pos.x, pos.z, questTargets, inRange);
             List<Built> built = new ArrayList<>();
             for (LandmarkMarkerRules.Choice c : LandmarkMarkerRules.chooseAll(sites, viewer)) {
                 built.add(new Built(toMarker(c, townNames), c.always(), c.questionMark()));

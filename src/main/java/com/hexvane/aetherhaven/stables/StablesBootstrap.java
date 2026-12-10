@@ -37,6 +37,10 @@ public final class StablesBootstrap {
     public static final String CONDITION_FULLY_TRAINED = "horse_fully_trained";
     /** Dialogue action: book the next lesson in {@code stat}. */
     public static final String DIALOGUE_TRAIN = "train_horse";
+    /** Dialogue action: a free whistle for a rider who owns a horse and lost theirs. */
+    public static final String DIALOGUE_WHISTLE = "replace_horse_whistle";
+    /** Dialogue action: open the list of the rider's horses (choose the riding horse, sell one). */
+    public static final String DIALOGUE_HERD = "open_horse_herd";
 
     private StablesBootstrap() {}
 
@@ -50,13 +54,28 @@ public final class StablesBootstrap {
             // The sale spends gold and spawns an entity, so it runs as its own world task. It is queued here, not
             // through the after-close hook: that hook is for opening a follow-up page and leaves the dialogue open,
             // where a second press would buy a second horse.
-            store.getExternalData().getWorld().execute(() -> StablesService.buyHorse(core, playerRef, store, npcRef));
+            // The rider designs the horse first and the designer's Buy runs the sale; without a designable model the
+            // sale runs straight away.
+            if (MountDesignerPage.shouldOpen(playerRef, store)) {
+                out.setAfterClose(() -> MountDesignerPage.open(core, playerRef, store, npcRef));
+            } else {
+                store.getExternalData().getWorld().execute(() -> StablesService.buyHorse(core, playerRef, store, npcRef));
+            }
+        });
+        core.getDialogueActionRegistry().register(DIALOGUE_WHISTLE, (action, playerRef, store, out, npcRef) -> {
+            out.setCloseDialogue(true);
+            store.getExternalData().getWorld().execute(() -> StablesService.replaceWhistle(playerRef, store));
+        });
+        core.getDialogueActionRegistry().register(DIALOGUE_HERD, (action, playerRef, store, out, npcRef) -> {
+            out.setCloseDialogue(true);
+            out.setAfterClose(() -> MountHerdPage.open(core, playerRef, store, npcRef));
         });
         AetherhavenTestCommand.addFeatureCheck(new StablesCheckCommand());
-        // Owned mounts: one per rider and type, called with a whistle, trained at the Stables.
+        // Owned mounts: several per rider and type, one of them the riding horse, called with a whistle, trained at the Stables.
         OwnedMountComponent.register(host.getEntityStoreRegistry());
         host.getEntityStoreRegistry().registerSystem(new OwnedMountSystems.OnLoad());
         host.getEntityStoreRegistry().registerSystem(new OwnedMountSystems.Rider());
+        host.getEntityStoreRegistry().registerSystem(new OwnedMountSystems.Design());
         host.getEntityStoreRegistry().registerSystem(new OwnedMountSystems.OnDeath());
         core.getCodecRegistry(Interaction.CODEC)
             .register(WHISTLE_INTERACTION, MountWhistleInteraction.class, MountWhistleInteraction.CODEC);

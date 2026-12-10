@@ -53,7 +53,7 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
     private static final HytaleLogger LOGGER = HytaleLogger.forEnclosingClass();
 
     MuseumLifecycleCheck() {
-        super("museumlifecycle", "Walk-in Museum: sleep when empty, wake from disk, displays counted, no blocks left behind");
+        super("museumlifecycle", "Walk-in Museum: sleep when empty, restore the saved exhibits, displays counted, no blocks left behind");
         setPermissionGroups("hytale:WorldEditor");
     }
 
@@ -223,6 +223,7 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
         }
         UUID[] townBox = new UUID[1];
         World[] interiorBox = new World[1];
+        boolean[] disposable = new boolean[1];
         String[] nameBox = new String[1];
         long[] clock = new long[1];
         return CompletableFuture.supplyAsync(() -> fixtureTown(home, plugin), home).thenCompose(town -> {
@@ -246,29 +247,26 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
             facts.add(line);
             // The real timer, with a short idle time. The hold after an open still applies.
             MuseumInteriorLifecycle.setIdleSecondsForCheck(5);
+            disposable[0] = MuseumGalleryRetention.disposable(interiorBox[0].getSavePath());
             clock[0] = System.currentTimeMillis();
-            return until(() -> Universe.get().getWorld(nameBox[0]) == null, System.currentTimeMillis() + 120000);
+            return until(() -> Universe.get().getWorld(nameBox[0]) == null && !MuseumInteriorLifecycle.goingToSleep(townBox[0]), System.currentTimeMillis() + 120000);
         }).thenCompose(asleep -> {
             require(asleep, "sleep", "the empty interior was still in memory after 120 s");
-            require(Universe.get().isWorldLoadable(nameBox[0]), "sleep", "the interior left memory but its folder is not loadable");
+            require(Universe.get().isWorldLoadable(nameBox[0]) != disposable[0], "sleep", "the empty interior folder did not follow its removal policy");
             require(!interiorBox[0].isAlive(), "sleep", "the world left the universe but is still alive");
             facts.add("Nobody inside: the timer put it to sleep after " + (System.currentTimeMillis() - clock[0]) / 1000
-                + " s (world gone from the universe and stopped, folder " + folder(nameBox[0]).getFileName() + " kept).");
+                + " s (world gone from the universe and stopped, folder " + folder(nameBox[0]).getFileName() + (disposable[0] ? " deleted)." : " kept)."));
             return open(home, townBox[0]);
         }).thenCompose(interior -> {
             require(interior != interiorBox[0] && interior.isAlive(), "wake", "the open did not give a new live world");
             interiorBox[0] = interior;
             MuseumInteriorService.OpenReport opened = MuseumInteriorService.lastOpen(townBox[0]);
-            require(opened != null && opened.source() == MuseumInteriorService.Source.FROM_DISK, "wake", "the open did not load the world from its folder: " + opened);
-            // m2-glue2: on the real rooms a wake stands every figure and every posed model up again (saved without their
-            // movement state or model; m2-figures, m2-mounts). That is spawned == removed and no more than there are
-            // figures and posed exhibits; anything else is a repair. A reconcile right after it must find nothing to do.
-            MuseumPlanGenerator.Plan plan = MuseumInteriorLayout.current().plan();
+            require(opened != null && opened.source() == (disposable[0] ? MuseumInteriorService.Source.NEW : MuseumInteriorService.Source.FROM_DISK),
+                "reopen", "unexpected source " + opened);
             return MuseumInteriorService.census(home, interior, townBox[0]).thenCompose(census -> {
-                require(MuseumInteriorService.onlyRestood(opened, plan, census), "wake", "waking had to repair the room: " + opened + " (at most "
-                    + MuseumInteriorService.restandCeiling(plan, census) + " figures and posed models may be stood up again)");
-                facts.add("Opened again: " + opened + " (Universe.loadWorld; " + opened.spawned() + " figures and posed models stood up again, of at most "
-                    + MuseumInteriorService.restandCeiling(plan, census) + "; nothing was missing and nothing extra).");
+                require(census.wrong().isEmpty(), "reopen", census.line());
+                require(disposable[0] ? opened.rebuilt() : !opened.rebuilt(), "reopen", "unexpected build state: " + opened);
+                facts.add("Opened again: " + opened + "; " + census.line());
                 return MuseumInteriorService.reconcile(home, interior, townBox[0]);
             }).thenCompose(again -> {
                 require(again.spawned() == 0 && again.removed() == 0, "wake", "a second reconcile after waking got " + again);
@@ -623,8 +621,8 @@ final class MuseumLifecycleCheck extends AbstractAsyncCommand {
                 townBox[0] = town.getTownId();
                 nameBox[0] = MuseumInteriorService.worldName(town.getTownId());
                 boolean loaded = Universe.get().getWorld(nameBox[0]) != null;
-                require(loaded || Universe.get().isWorldLoadable(nameBox[0]), "setup", "the town has no interior yet");
-                facts.add("Town " + town.getTownId() + ": interior " + (loaded ? "in memory" : "asleep on disk") + " with its folder present, "
+                String state = loaded ? "in memory" : (Universe.get().isWorldLoadable(nameBox[0]) ? "asleep on disk" : "already removed");
+                facts.add("Town " + town.getTownId() + ": interior " + state + ", "
                     + (loaded ? Universe.get().getWorld(nameBox[0]).getPlayerCount() : 0) + " players inside.");
                 TownDissolutionService.dissolveTown(home, plugin, town, home.getEntityStore().getStore());
                 require(AetherhavenWorldRegistries.getOrCreateTownManager(home, plugin).getTown(town.getTownId()) == null, "dissolve", "the town is still in its manager");

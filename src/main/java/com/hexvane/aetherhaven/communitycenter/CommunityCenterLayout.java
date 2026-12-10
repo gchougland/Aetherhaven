@@ -43,13 +43,13 @@ public final class CommunityCenterLayout {
             return x >= at[0] && x <= at[0] + 1 && z >= at[2] && z <= at[2] + 1 && (y == at[1] || y == at[1] + 1);
         }
 
-        /** Quarter turns from north (0 north, 1 east, 2 south, 3 west), before the plot's own turn. */
+        /** Both station models face +Z (south) before the plot's own turn. */
         public int quarterTurns() {
             return switch (facing == null ? "" : facing.toLowerCase(Locale.ROOT)) {
                 case "east" -> 1;
-                case "south" -> 2;
+                case "south" -> 0;
                 case "west" -> 3;
-                default -> 0;
+                default -> 2;
             };
         }
     }

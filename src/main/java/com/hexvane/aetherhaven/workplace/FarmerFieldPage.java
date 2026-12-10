@@ -71,7 +71,7 @@ public final class FarmerFieldPage extends AetherhavenInteractiveCustomUIPage<Fa
         @Override public Message itemName(String item) {
             var asset = Item.getAssetMap().getAsset(item);
             return asset != null && asset.getTranslationKey() != null && !asset.getTranslationKey().isBlank()
-                ? Message.translation(asset.getTranslationKey()) : Message.raw(item);
+                ? asset.getTranslationMessage() : Message.raw(item);
         }
     }
     /** The Scarecrow the player used, while it has not claimed a field yet. */
@@ -148,6 +148,31 @@ public final class FarmerFieldPage extends AetherhavenInteractiveCustomUIPage<Fa
         var entry = ProductionEffectiveCatalog.effective(plugin.getProductionCatalog(), plugin.getWorkplaceUnlockCatalog(), FarmFields.CONSTRUCTION, production);
         return entry == null || entry.catalogSize() <= 0 ? null
             : new Context(manager, town, plot, production, entry, world, new WorldSight(world), town.playerCanManageConstructions(pr.getUuid()));
+    }
+
+    /**
+     * For server checks: opens this screen on a farm's own field as a town manager would and presses its buttons in
+     * turn, through the same code a player's clicks run. World thread only.
+     *
+     * @return what the screen would tell the player after the last press, or null when the screen would have closed
+     */
+    public static Message pressForCheck(World world, TownManager manager, TownRecord town, PlotInstance plot, String... actions) {
+        return pressForCheck(world, manager, town, plot, null, actions);
+    }
+    /** As above, on the screen a player opens by using this Scarecrow, or the farm's own when it is null. */
+    public static Message pressForCheck(World world, TownManager manager, TownRecord town, PlotInstance plot, Point scarecrow, String... actions) {
+        var plugin = AetherhavenPlugin.get();
+        var production = FarmFields.production(town, plot);
+        var entry = ProductionEffectiveCatalog.effective(plugin.getProductionCatalog(), plugin.getWorkplaceUnlockCatalog(), FarmFields.CONSTRUCTION, production);
+        if (entry == null || entry.catalogSize() <= 0) return null;
+        var c = new Context(manager, town, plot, production, entry, world, new WorldSight(world), true);
+        var page = new FarmerFieldPage(null, town.getTownId(), plot.getPlotId(), scarecrow);
+        page.draw(new UICommandBuilder(), new UIEventBuilder(), c);
+        for (String action : actions) {
+            page.act(null, null, c, action, null);
+            page.draw(new UICommandBuilder(), new UIEventBuilder(), c);
+        }
+        return page.hint();
     }
 
     private static int mastery(Context c) { return CoreVillagerMasteryService.level(c.town(), FarmFields.KIND); }
@@ -442,6 +467,13 @@ public final class FarmerFieldPage extends AetherhavenInteractiveCustomUIPage<Fa
         var doing = FieldWorkService.doing(plotId);
         if (doing != null) return t("status.doing." + doing.name().toLowerCase(Locale.ROOT));
         if (farm.carrying()) return t("status.carrying").param("count", farm.carried());
+        // Ripe crops she leaves because there is nowhere to put them: the stores and the compost heap are full.
+        for (var claimed : farm.fields().entrySet()) for (var cell : claimed.getValue().cells()) {
+            if (!cell.planned()) continue;
+            var view = c.sight().view(c.town(), cell);
+            if (view.workable() && view.standing() != null && view.ripe() && !FarmFieldJobs.harvestWanted(c.production(), c.entry(), view.standing()))
+                return t("status.storesFull").param("crop", name(c, view.standing()));
+        }
         return t(farm.plannedCount() == 0 ? "status.empty" : "status.idle");
     }
 
@@ -449,17 +481,27 @@ public final class FarmerFieldPage extends AetherhavenInteractiveCustomUIPage<Fa
 
     @Override public void handleDataEvent(Ref<EntityStore> ref, Store<EntityStore> store, Data data) {
         var c = current(ref, store); if (c == null || data.action == null) { close(); return; }
+        if (!act(ref, store, c, data.action, data.key)) return;
+        var b = new UICommandBuilder(); var e = new UIEventBuilder(); build(ref, b, e, store); sendUpdate(b, e, false);
+    }
+
+    /**
+     * One button press on the page, exactly as a player's click runs it.
+     *
+     * @return false when the press opened another page instead
+     */
+    boolean act(Ref<EntityStore> ref, Store<EntityStore> store, Context c, String action, String key) {
         hint = null;
         resolveSlot(c); scan(c);
-        boolean change = List.of("Cell", "Erase", "Bed", "Fill", "Clear", "Rotate", "Adopt", "Copy", "Seeds").contains(data.action);
+        boolean change = List.of("Cell", "Erase", "Bed", "Fill", "Clear", "Rotate", "Adopt", "Copy", "Seeds").contains(action);
         if (change && !c.manage()) hint = t("hint.permission");
-        else switch (data.action) {
-            case "Field" -> { try { int chosen = Integer.parseInt(data.key); if (chosen == PENDING || chosen >= 0 && chosen < FarmFieldsState.MAX_FIELDS) slot = chosen; } catch (NumberFormatException ignored) {} }
-            case "Brush" -> { if (data.key != null) brush = data.key; }
+        else switch (action) {
+            case "Field" -> { try { int chosen = Integer.parseInt(key); if (chosen == PENDING || chosen >= 0 && chosen < FarmFieldsState.MAX_FIELDS) slot = chosen; } catch (NumberFormatException ignored) {} }
+            case "Brush" -> { if (key != null) brush = key; }
             case "Almanac" -> almanac = !almanac;
-            case "Cell" -> paint(c, parse(data.key), brush, false);
-            case "Erase" -> paint(c, parse(data.key), BARE, false);
-            case "Bed" -> paint(c, parse(data.key), brush, true);
+            case "Cell" -> paint(c, parse(key), brush, false);
+            case "Erase" -> paint(c, parse(key), BARE, false);
+            case "Bed" -> paint(c, parse(key), brush, true);
             case "Fill" -> fill(c);
             case "Adopt" -> adopt(c);
             case "Clear" -> { if (slot >= 0 && c.production().farm().clear(slot)) { c.manager().updateTown(c.town()); hint = t("hint.cleared"); } }
@@ -470,22 +512,24 @@ public final class FarmerFieldPage extends AetherhavenInteractiveCustomUIPage<Fa
             case "Copy" -> copy(c);
             case "Seeds" -> addSeeds(ref, store, c);
             case "Collect" -> collect(ref, store, c, null);
-            case "Take" -> collect(ref, store, c, data.key);
+            case "Take" -> collect(ref, store, c, key);
             case "Unlocks" -> {
                 var player = store.getComponent(ref, Player.getComponentType());
                 if (c.manage() && player != null) player.getPageManager().openCustomPage(ref, store,
                     ProductionStorageUnlocksPage.farmFields(playerRef, townId, c.plot(), slot > FarmFieldsState.HOME || slot == PENDING ? anchor : null));
-                return;
+                return false;
             }
             case "Upgrades" -> {
                 var player = store.getComponent(ref, Player.getComponentType());
                 if (player != null) player.getPageManager().openCustomPage(ref, store, WorkplaceUpgradesPage.farm(playerRef, townId));
-                return;
+                return false;
             }
             default -> {}
         }
-        var b = new UICommandBuilder(); var e = new UIEventBuilder(); build(ref, b, e, store); sendUpdate(b, e, false);
+        return true;
     }
+    /** What the page would tell the player after the last press, for checks. */
+    Message hint() { return hint; }
     private static int parse(String key) { try { return Integer.parseInt(key); } catch (NumberFormatException ignored) { return -1; } }
 
     /** A Scarecrow claims its field with the first cell painted there. */

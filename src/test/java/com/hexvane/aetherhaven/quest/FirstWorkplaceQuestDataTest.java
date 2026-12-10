@@ -280,7 +280,10 @@ class FirstWorkplaceQuestDataTest {
             for (JsonElement choice : n.getAsJsonArray("choices")) assertPlain(node, text.get(choice.getAsJsonObject().get("text").getAsString()));
         }
         for (JsonObject choice : List.of(done, remind, offer)) assertPlain(choice.get("id").getAsString(), text.get(choice.get("text").getAsString()));
-        String closing = text.get(nodes.getAsJsonObject("workplace_done").get("text").getAsString());
+        // The line may be said in steps (K, K.page2, ...): read it whole.
+        String closingKey = nodes.getAsJsonObject("workplace_done").get("text").getAsString();
+        String closing = text.get(closingKey);
+        for (int page = 2; text.containsKey(closingKey + ".page" + page); page++) closing += " " + text.get(closingKey + ".page" + page);
         assertTrue(closing.contains("Work tab") && closing.contains("priority"), "His closing line points at the next thing to do");
     }
 

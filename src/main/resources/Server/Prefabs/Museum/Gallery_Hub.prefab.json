@@ -9851,6 +9851,12 @@
       "name": "Aetherhaven_Museum_Wing_Emblem_Smithing"
     },
     {
+      "x": 16,
+      "y": 10,
+      "z": 2,
+      "name": "Aetherhaven_Museum_Wing_Emblem_Breach"
+    },
+    {
       "x": 22,
       "y": 10,
       "z": 2,

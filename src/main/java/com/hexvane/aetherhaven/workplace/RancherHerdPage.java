@@ -6,6 +6,7 @@ import com.hexvane.aetherhaven.town.*;
 import com.hexvane.aetherhaven.mastery.CoreVillagerMasteryService;
 import com.hexvane.aetherhaven.economy.GoldCoinPayment;
 import com.hexvane.aetherhaven.ui.AetherhavenInteractiveCustomUIPage;
+import com.hexvane.aetherhaven.ui.PlayerUiStyle;
 import com.hypixel.hytale.codec.*;
 import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.*;
@@ -42,6 +43,8 @@ public final class RancherHerdPage extends AetherhavenInteractiveCustomUIPage<Ra
         var plot=town.findPlotById(plotId);if(!NativeHerdService.barn(plugin,plot))return null;
         return new Context(manager,town,plot,town.getOrCreatePlotProduction(plotId));
     }
+    /** The pen and shop card background: the barn panel, or Diamond UI's own black panel when the player uses it. */
+    private String card(boolean locked){boolean diamond=PlayerUiStyle.available().usesDiamond(playerRef);return (locked?"BarnCardLocked":"BarnCard")+(diamond?"Diamond":"");}
     private EventData event(String action,String key){return new EventData().append("Action",action).append("Key",key);}
     /** The amount the courier button moves to from this one. The button carries it, so a press cannot skip a step. */
     static int nextCourierTarget(int current){return switch(current){case 0->10;case 10->25;case 25->50;case 50->75;default->0;};}
@@ -66,7 +69,7 @@ public final class RancherHerdPage extends AetherhavenInteractiveCustomUIPage<Ra
             b.set(row+" #Title.Text","PEN "+(i+1));b.set(row+" #Lock.Visible",locked);b.set(row+" #Picture.Visible",!locked&&species!=null);
             if(species!=null){b.set(row+" #Picture.AssetPath",species.icon());b.set(row+" #FoodIcon.ItemId",species.food());}
             b.set(row+" #FoodIcon.Visible",!locked&&species!=null);
-            b.set(row+".Background",Value.ref("Aetherhaven/TownUiTheme.ui",locked?"BarnCardLocked":"BarnCard"));
+            b.set(row+".Background",Value.ref("Aetherhaven/TownUiTheme.ui",card(locked)));
             b.set(row+" #Name.Text",locked?"Building upgrade needed":animal==null?"Empty pen":animal.name());
             b.set(row+" #Status.Text",locked?"Ask the Rancher about upgrades":!pens.containsKey(i)?"Needs a clear 3 by 3 floor, 4 blocks high":animal==null?pens.get(i).automatic()?"Automatic pen ready; choose an animal":"Choose an owned animal":animal.fed(day)?"Fed today":"Waiting for food");
             // Emptying names the animal that was drawn in the pen, so it can never send another one to rest.
@@ -103,7 +106,7 @@ public final class RancherHerdPage extends AetherhavenInteractiveCustomUIPage<Ra
                 b.set(row+" #Info.Text",shop?"Mastery "+species.rarity().mastery+"  |  "+species.rarity().gold+" gold":(herd.assignedSlot(animal.id())<0?"Resting":"Active")+"  |  "+(animal.fed(day)?"Fed today":"Needs "+foodName(species.food()))+"  |  Yield +"+(animal.hearts()*20)+"%");
                 if(shop) {
                     boolean locked=mastery<species.rarity().mastery;b.set(row+" #Lock.Visible",locked);
-                    b.set(row+".Background",Value.ref("Aetherhaven/TownUiTheme.ui",locked?"BarnCardLocked":"BarnCard"));
+                    b.set(row+".Background",Value.ref("Aetherhaven/TownUiTheme.ui",card(locked)));
                     b.set(row+" #Primary.Text",locked?"Locked":"Buy "+species.rarity().gold+" gold");b.set(row+" #Primary.Disabled",locked);
                     bind(e,row+" #Primary","Buy",species.id());
                 }else {
@@ -137,7 +140,7 @@ public final class RancherHerdPage extends AetherhavenInteractiveCustomUIPage<Ra
         b.set("#EmptyList.Text",switch(tab){case "Animals"->"Talk to the Rancher to visit the Animal shop.";case "Food"->"Buy an animal to see its food here.";default->"No resources stored yet. Active, fed animals produce all their resources.";});
     }
     private static String foodName(String item){return item.replace("Plant_Crop_","").replace("_Item","").replace("Food_","").replace('_',' ');}
-    private static Message itemName(String item){var asset=Item.getAssetMap().getAsset(item);return asset==null?Message.raw(foodName(item)):Message.translation(asset.getTranslationKey());}
+    private static Message itemName(String item){var asset=Item.getAssetMap().getAsset(item);return asset==null?Message.raw(foodName(item)):asset.getTranslationMessage();}
     @Override public void handleDataEvent(Ref<EntityStore> ref,Store<EntityStore> store,Data data) {
         var c=current(ref,store);if(c==null){close();return;}var state=c.production();var herd=state.herd();var world=store.getExternalData().getWorld();
         if(data.action==null)return;

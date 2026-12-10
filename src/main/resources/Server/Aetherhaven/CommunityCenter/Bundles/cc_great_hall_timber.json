@@ -12,13 +12,13 @@
       "resourceTypeId": "Wood_Planks",
       "iconItemId": "Wood_Hardwood_Planks",
       "labelLangKey": "aetherhaven_community.need.anyPlanks",
-      "count": 200
+      "count": 1000
     },
     {
       "resourceTypeId": "Wood_All",
       "iconItemId": "Wood_Oak_Trunk",
       "labelLangKey": "aetherhaven_community.need.anyLogs",
-      "count": 80
+      "count": 400
     }
   ],
   "goldCoins": 0,

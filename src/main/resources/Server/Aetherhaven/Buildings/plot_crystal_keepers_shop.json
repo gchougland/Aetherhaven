@@ -50,9 +50,9 @@
       "interactionTargetYawDegrees": 151.09961
     },
     {
-      "localX": 5,
+      "localX": 7,
       "localY": 0,
-      "localZ": -2,
+      "localZ": -6,
       "tags": [
         "TOURIST_VISIT"
       ],
@@ -62,9 +62,9 @@
       "interactionTargetYawDegrees": 20.262207
     },
     {
-      "localX": 6,
+      "localX": 10,
       "localY": 0,
-      "localZ": -2,
+      "localZ": -7,
       "tags": [
         "TOURIST_VISIT"
       ],
@@ -74,9 +74,9 @@
       "interactionTargetYawDegrees": 7.4386077
     },
     {
-      "localX": 2,
+      "localX": 8,
       "localY": 0,
-      "localZ": -5,
+      "localZ": -8,
       "tags": [
         "TOURIST_VISIT"
       ],
@@ -86,9 +86,9 @@
       "interactionTargetYawDegrees": -70.87809
     },
     {
-      "localX": 4,
+      "localX": 8,
       "localY": 0,
-      "localZ": -2,
+      "localZ": -7,
       "tags": [
         "SHOP"
       ],
@@ -98,9 +98,9 @@
       "interactionTargetYawDegrees": 22.40036
     },
     {
-      "localX": 2,
+      "localX": 9,
       "localY": 0,
-      "localZ": -5,
+      "localZ": -6,
       "tags": [
         "SHOP"
       ],

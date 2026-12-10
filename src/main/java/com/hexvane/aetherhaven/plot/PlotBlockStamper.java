@@ -228,15 +228,15 @@ public final class PlotBlockStamper {
         return blockTypeIdMatches(blockTypeId, AetherhavenConstants.STATUE_OF_GAIA_BLOCK_TYPE_ID);
     }
 
-    @Nonnull
+    @Nullable
     private static int[] resolveGaiaStatueLocalPos(@Nonnull ConstructionDefinition def) {
         for (BuildingPoisDefinition.PoiRow row : def.getPois()) {
             String typeId = row.getBlockTypeId();
-            if (typeId != null && isGaiaStatueBlockTypeId(typeId)) {
+            if (GaiaStatueAppearance.isGaiaStatue(typeId)) {
                 return new int[] {row.getLocalX(), row.getLocalY(), row.getLocalZ()};
             }
         }
-        return new int[] {0, 2, 0};
+        return AetherhavenConstants.CONSTRUCTION_PLOT_GAIA_ALTAR.equals(def.getGameplayConstructionId()) ? new int[] {0, 2, 0} : null;
     }
 
     @Nullable
@@ -372,10 +372,10 @@ public final class PlotBlockStamper {
         boolean force,
         boolean dryRun
     ) {
-        if (!AetherhavenConstants.CONSTRUCTION_PLOT_GAIA_ALTAR.equals(def.getGameplayConstructionId())) {
+        int[] local = resolveGaiaStatueLocalPos(def);
+        if (local == null) {
             return StampOutcome.ALREADY_OK;
         }
-        int[] local = resolveGaiaStatueLocalPos(def);
         Vector3i d = PrefabLocalOffset.rotate(yaw, local[0], local[1], local[2]);
         int wx = anchor.x + d.x;
         int wy = anchor.y + d.y;

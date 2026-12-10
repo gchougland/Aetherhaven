@@ -84,6 +84,8 @@ import org.joml.Vector3i;
  *   <li>{@code finish}: the player breaks one stocked display (stock back, the block drops), then the lease ends (the
  *       tenant's displays and stock go to custody, the floor is empty).</li>
  *   <li>{@code kinds}: the kind of every priced item, counted.</li>
+ *   <li>{@code npcbuy}: the player buys one batch from each villager-run display (refusals and unreachable displays shown).</li>
+ *   <li>{@code npcshops}: every villager-run shop's stalls, the stock table each display carries and its listings.</li>
  * </ul>
  * Test town only: it refuses to run in a town not named Testhaven.
  */
@@ -92,7 +94,7 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
     private static final String P = "Shop displays proof: ";
     private static final Map<String, List<Vector3i>> PLACED = new ConcurrentHashMap<>();
     private final RequiredArg<String> playerName = withRequiredArg("player", "The player who owns the test town", ArgTypes.STRING);
-    private final RequiredArg<String> step = withRequiredArg("step", "goto, setup, shoppers, report, finish or kinds", ArgTypes.STRING);
+    private final RequiredArg<String> step = withRequiredArg("step", "goto, setup, shoppers, report, npcshops, npcbuy, finish or kinds", ArgTypes.STRING);
 
     public ShopDisplayProofCheck() {
         super("shopdisplays", "Shop displays: place, list, and watch real villagers and tourists buy (test town)");
@@ -147,6 +149,14 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
                     case "shoppers" -> shoppers(c, done);
                     case "report" -> {
                         report(c);
+                        done.complete(null);
+                    }
+                    case "npcshops" -> {
+                        npcShops(c);
+                        done.complete(null);
+                    }
+                    case "npcbuy" -> {
+                        npcBuy(c);
                         done.complete(null);
                     }
                     case "finish" -> finish(c, done);
@@ -546,6 +556,55 @@ public final class ShopDisplayProofCheck extends AbstractAsyncCommand {
         lines.add("player shop safe of " + c.player().getUsername() + ": " + c.town().getPlayerShopSafeGold(uuid(c)) + " gold");
         lines.add("treasury " + c.town().getTreasuryGoldCoinCount());
         say(c.cmd(), P + "report: " + String.join("; ", lines));
+    }
+
+    /** The player buys one batch from the last listing of every villager-run display, through the shop's own buy flow. */
+    private static void npcBuy(@Nonnull Ctx c) {
+        ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(c.world(), c.plugin());
+        for (PlotInstance plot : c.town().getPlotInstances()) {
+            if (plot == null || NpcShopStock.forConstruction(c.plugin(), plot.getConstructionId()) == null) {
+                continue;
+            }
+            List<String> lines = new ArrayList<>();
+            for (ShopSpotRecord r : registry.listForPlot(plot.getPlotId())) {
+                if (r.isPlayerControlled() || !ShopDisplays.isDisplayRecord(c.world(), r)) {
+                    continue;
+                }
+                ShopSpotRecord slot = r.slots().get(r.slots().size() - 1);
+                int before = slot.getStock();
+                boolean bought = com.hexvane.aetherhaven.shopspot.ShopSpotPurchaseService.handleBuyFromUi(
+                    c.ref(), c.store(), r.getBlockPosition(), slot.getSpotId(), 1);
+                lines.add(slot.getItemId() + " " + before + "->" + slot.getStock() + (bought ? " bought" : " refused")
+                    + (ShopDisplays.reachable(c.world(), r) ? "" : " UNREACHABLE"));
+            }
+            if (!lines.isEmpty()) {
+                say(c.cmd(), P + "npcbuy: " + plot.getConstructionId() + ": " + String.join("; ", lines));
+            }
+        }
+    }
+
+    /** Every villager-run shop with a stock list: each stall, the table it carries and what each listing holds. */
+    private static void npcShops(@Nonnull Ctx c) {
+        ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(c.world(), c.plugin());
+        for (PlotInstance plot : c.town().getPlotInstances()) {
+            if (plot == null || NpcShopStock.forConstruction(c.plugin(), plot.getConstructionId()) == null) {
+                continue;
+            }
+            List<String> lines = new ArrayList<>();
+            for (ShopSpotRecord r : registry.listForPlot(plot.getPlotId())) {
+                var block = com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.blockType(c.world(), r.getBlockX(), r.getBlockY(), r.getBlockZ());
+                List<String> goods = new ArrayList<>();
+                for (ShopSpotRecord slot : r.slots()) {
+                    boolean main = slot.getDisplayEntityUuid() != null
+                        && c.store().getExternalData().getRefFromUUID(slot.getDisplayEntityUuid()) != null;
+                    goods.add((slot.getItemId() == null ? "empty" : slot.getItemId() + " x" + slot.getStock())
+                        + " shown " + ((main ? 1 : 0) + slot.copyDisplayCount()));
+                }
+                lines.add((block == null ? "?" : block.getId()) + " " + (r.isPlayerControlled() ? "player" : r.getLootTableId())
+                    + " [" + String.join(", ", goods) + "]");
+            }
+            say(c.cmd(), P + "npcshops: " + plot.getConstructionId() + " " + plot.getState() + ": " + lines.size() + " stalls; " + String.join("; ", lines));
+        }
     }
 
     // ---- finish -------------------------------------------------------------------------------------------------

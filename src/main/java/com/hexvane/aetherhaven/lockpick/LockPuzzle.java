@@ -1,37 +1,33 @@
 package com.hexvane.aetherhaven.lockpick;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 import javax.annotation.Nonnull;
 
 /**
  * One strongbox lock, played in beats. Every pin hides a height from 1 to {@code heights}. A beat presses one cell (a
  * pin and a height) and the pin answers set, too low or too high. A wrong probe adds tension; when the tension reaches
- * the capacity a lockpick breaks, the tension resets and one set pin slips back (the player still knows where it sits).
+ * the capacity a lockpick breaks and the tension resets. Pins already set stay set.
  *
- * <p>Engine free and seeded, so the same seed always gives the same lock and the same slips.
+ * <p>Engine free and seeded, so the same seed always gives the same lock.
  */
 public final class LockPuzzle {
     /** What a pin said to one probe. */
     public enum Answer { SET, TOO_LOW, TOO_HIGH, IGNORED }
 
     /** What the player knows about one cell. */
-    public enum Cell { UNKNOWN, TOO_LOW, TOO_HIGH, SET, KNOWN }
+    public enum Cell { UNKNOWN, TOO_LOW, TOO_HIGH, SET }
 
-    /** The outcome of one beat. {@code slippedPin} is -1 when no pin slipped. */
-    public record Beat(@Nonnull Answer answer, boolean pickBroke, int slippedPin, boolean opened) {}
+    /** The outcome of one beat. */
+    public record Beat(@Nonnull Answer answer, boolean pickBroke, boolean opened) {}
 
-    private static final Beat NOTHING = new Beat(Answer.IGNORED, false, -1, false);
+    private static final Beat NOTHING = new Beat(Answer.IGNORED, false, false);
 
     private final int pins;
     private final int heights;
     private final int capacity;
     private final long seed;
-    private final Random random;
     private final int[] secret;
     private final boolean[] set;
-    private final boolean[] found;
     /** Highest height known to be too low, 0 when none. */
     private final int[] floor;
     /** Lowest height known to be too high, heights + 1 when none. */
@@ -46,10 +42,9 @@ public final class LockPuzzle {
         this.heights = Math.max(2, heights);
         this.capacity = Math.max(1, capacity);
         this.seed = seed;
-        this.random = new Random(seed);
+        Random random = new Random(seed);
         this.secret = new int[this.pins];
         this.set = new boolean[this.pins];
-        this.found = new boolean[this.pins];
         this.floor = new int[this.pins];
         this.ceiling = new int[this.pins];
         for (int pin = 0; pin < this.pins; pin++) {
@@ -68,8 +63,6 @@ public final class LockPuzzle {
     public int beats() { return beats; }
     public int wrongProbes() { return wrongProbes; }
     public boolean isSet(int pin) { return pin >= 0 && pin < pins && set[pin]; }
-    /** True once the height of the pin has been found, also after it slipped. */
-    public boolean isFound(int pin) { return pin >= 0 && pin < pins && found[pin]; }
 
     public int setCount() {
         int count = 0;
@@ -89,9 +82,9 @@ public final class LockPuzzle {
         if (pin < 0 || pin >= pins || height < 1 || height > heights) {
             return Cell.UNKNOWN;
         }
-        if (found[pin]) {
+        if (set[pin]) {
             if (height == secret[pin]) {
-                return set[pin] ? Cell.SET : Cell.KNOWN;
+                return Cell.SET;
             }
             return height < secret[pin] ? Cell.TOO_LOW : Cell.TOO_HIGH;
         }
@@ -104,7 +97,7 @@ public final class LockPuzzle {
     public boolean canProbe(int pin, int height) {
         if (opened() || pin < 0 || pin >= pins || height < 1 || height > heights) return false;
         Cell cell = cell(pin, height);
-        return cell == Cell.UNKNOWN || cell == Cell.KNOWN;
+        return cell == Cell.UNKNOWN;
     }
 
     /** How many heights a pin could still sit at. */
@@ -112,7 +105,7 @@ public final class LockPuzzle {
         int count = 0;
         for (int height = 1; height <= heights; height++) {
             Cell cell = cell(pin, height);
-            if (cell == Cell.UNKNOWN || cell == Cell.KNOWN) count++;
+            if (cell == Cell.UNKNOWN) count++;
         }
         return count;
     }
@@ -126,8 +119,7 @@ public final class LockPuzzle {
         beats++;
         if (height == secret[pin]) {
             set[pin] = true;
-            found[pin] = true;
-            return new Beat(Answer.SET, false, -1, opened());
+            return new Beat(Answer.SET, false, opened());
         }
         Answer answer;
         if (height < secret[pin]) {
@@ -140,19 +132,10 @@ public final class LockPuzzle {
         wrongProbes++;
         tension++;
         if (tension < capacity) {
-            return new Beat(answer, false, -1, false);
+            return new Beat(answer, false, false);
         }
         tension = 0;
         brokenPicks++;
-        List<Integer> held = new ArrayList<>();
-        for (int other = 0; other < pins; other++) {
-            if (set[other]) held.add(other);
-        }
-        int slipped = -1;
-        if (!held.isEmpty()) {
-            slipped = held.get(random.nextInt(held.size()));
-            set[slipped] = false;
-        }
-        return new Beat(answer, true, slipped, false);
+        return new Beat(answer, true, false);
     }
 }

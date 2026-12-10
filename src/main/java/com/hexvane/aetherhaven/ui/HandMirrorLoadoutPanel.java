@@ -10,7 +10,7 @@ import com.hypixel.hytale.server.core.Message;
 import javax.annotation.Nonnull;
 
 /**
- * The words on the Hand Mirror's cards: what a slot is called, what a piece is called, how rare it is and what it
+ * The words on the accessories page's cards: what a slot is called, what a piece is called, how rare it is and what it
  * gives. Every sentence comes from the English language file; only numbers and signs are put together here.
  *
  * <p>A message is changed in place by {@code insert}, {@code param} and {@code color}, so every method returns a new

@@ -3,7 +3,7 @@
   "anchor": "Local origin (0,0,0) is the prefab anchor: centred east-west on the building and one block inside the front of the porch apron, on the ground-floor block layer (y 0; players stand at y 1). x runs east, y up, z south; the entrance faces south. Every room overlay uses this same anchor and frame.",
   "size": [
     45,
-    34,
+    35,
     46
   ],
   "extent": {
@@ -14,7 +14,7 @@
     ],
     "max": [
       22,
-      26,
+      27,
       4
     ]
   },
@@ -113,7 +113,7 @@
           "at": [
             -18,
             1,
-            -27
+            -26
           ],
           "facing": "north"
         }
@@ -150,11 +150,11 @@
             1,
             -17
           ],
-          "facing": "north"
+          "facing": "west"
         },
         {
           "at": [
-            -10,
+            -9,
             1,
             -22
           ],
@@ -185,13 +185,13 @@
             1,
             -22
           ],
-          "facing": "north"
+          "facing": "east"
         },
         {
           "at": [
             13,
             1,
-            -22
+            -21
           ],
           "facing": "north"
         },
@@ -201,7 +201,7 @@
             1,
             -22
           ],
-          "facing": "north"
+          "facing": "west"
         }
       ]
     },
@@ -244,7 +244,7 @@
             1,
             -6
           ],
-          "facing": "north"
+          "facing": "east"
         }
       ]
     },
@@ -258,7 +258,7 @@
         ],
         "max": [
           20,
-          6,
+          7,
           -4
         ]
       },
@@ -326,7 +326,7 @@
         },
         {
           "at": [
-            6,
+            7,
             -6,
             -22
           ],

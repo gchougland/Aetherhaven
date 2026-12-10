@@ -144,6 +144,11 @@ public final class GuardHireService {
             return false;
         }
 
+        var candidate = plugin.getTownsfolkCharacterCatalog().byId(tb.getCharacterId());
+        if (candidate == null || !candidate.supportsAssignment(TownsfolkAssignmentKinds.GUARD)) {
+            return false;
+        }
+
         var admissionBlock = com.hexvane.aetherhaven.town.TownAdmission.blocked(plugin, town, adventurerUuid, null);
         if (admissionBlock != null) {
             var recipient = store.getComponent(playerRef, com.hypixel.hytale.server.core.universe.PlayerRef.getComponentType());

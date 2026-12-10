@@ -74,8 +74,8 @@ public final class LandmarkDigMounds {
         Store<EntityStore> store = playerRef.getStore();
         var inventory = InventoryComponent.getCombined(store, playerRef, InventoryComponent.EVERYTHING);
         if (inventory == null
-            || (InventoryMaterials.count(inventory, DigSpotService.TROWEL_ITEM) <= 0
-                && InventoryMaterials.count(inventory, ExcavationIds.BRUSH_ITEM) <= 0)) {
+            || (!com.hexvane.aetherhaven.backpack.ToolBags.has(inventory, DigSpotService.TROWEL_ITEM)
+                && !com.hexvane.aetherhaven.backpack.ToolBags.has(inventory, ExcavationIds.BRUSH_ITEM))) {
             return false; // dig itself says a tool is needed; the mound stays the landmark's
         }
         TownArchaeology state = town.getArchaeology();

@@ -169,7 +169,7 @@ class FoundStrongboxRulesTest {
         box.capacity = gilded.capacity(1);
         LockPuzzle live = gilded.newPuzzle(1, box.seed);
         int presses = 0;
-        // Press low to high on every pin until two are set or a pick breaks twice: wrong presses, a break and a slip.
+        // Press low to high on every pin until two are set or a pick breaks twice: wrong presses and a break.
         for (int pin = 0; pin < live.pins() && live.setCount() < 2; pin++) {
             for (int h = 1; h <= live.heights() && !live.isSet(pin); h++) {
                 if (live.canProbe(pin, h)) {
@@ -187,7 +187,6 @@ class FoundStrongboxRulesTest {
         assertEquals(live.brokenPicks(), kept.brokenPicks());
         for (int pin = 0; pin < live.pins(); pin++) {
             assertEquals(live.isSet(pin), kept.isSet(pin), "pin " + pin);
-            assertEquals(live.isFound(pin), kept.isFound(pin), "pin " + pin);
         }
         assertTrue(kept.setCount() > 0);
     }

@@ -34,7 +34,7 @@ public final class BackpackTickSystem extends EntityTickingSystem<EntityStore> {
         if(magnets.isEmpty())return;
         var position=chunk.getComponent(index,TransformComponent.getComponentType()).getPosition();
         List<Ref<EntityStore>> nearby=new ArrayList<>();
-        store.getResource(EntityModule.get().getNetworkSendableSpatialResourceType()).getSpatialStructure().collect(position,5,nearby);
+        store.getResource(EntityModule.get().getEntitySpatialResourceType()).getSpatialStructure().collect(position,5,nearby);
         int inspected=0;
         for(var itemRef:nearby){
             if(!itemRef.isValid())continue;if(++inspected>50)break;var drop=buffer.getComponent(itemRef,ItemComponent.getComponentType());

@@ -29,7 +29,7 @@ class CoreBuildingSpecialtiesTest {
     }
     @Test void everyFourPointZeroBuildingSpecialBlockIsCoveredByAGuidedStep() throws Exception {
         // These props have no gameplay interaction or specialty placement requirement.
-        var decorative=Set.of("Aetherhaven_Smokestack", "Aetherhaven_Stable_Water_Trough");
+        var decorative=Set.of("Aetherhaven_Clear_Tank_Pane", "Aetherhaven_Smokestack", "Aetherhaven_Stable_Water_Trough");
         for(String id:CoreBuildingSpecialties.auditedBuildings().keySet()) {
             // Outpost repairs are audited too; their definitions live in Buildings/Outposts under their own id.
             boolean outpost=id.startsWith("outpost_");
@@ -165,7 +165,15 @@ class CoreBuildingSpecialtiesTest {
                 var d=draft(id);d.setRotationYaw(yaw.name());d.getPois().clear();
                 // One bed short: refused by the save barrier and by both writers.
                 for(int i=0;i<want-1;i++)d.getPois().add(bed(-6+2*i,1,-4));
-                if(stockpile)d.getPois().add(stockpilePoi());
+                int equipmentX=3;
+                for(String block:CoreBuildingSpecialties.auditedBuildings().get(id)) {
+                    var equipment=new PlotCreatorPoiDraft();
+                    equipment.setLocal(equipmentX++,1,3);
+                    equipment.setBlockTypeId(block);
+                    equipment.setTags(List.of(CoreBuildingSpecialties.TAG));
+                    equipment.setInteractionKind("NONE");
+                    d.getPois().add(equipment);
+                }
                 assertEquals("bedsRequired",CoreBuildingSpecialties.validationError(d,null),id+" at "+yaw);
                 assertThrows(java.io.IOException.class,()->PlotCreatorJsonWriter.writeBuilding(dir.resolve(id+yaw+"short.json"),d));
                 assertThrows(java.io.IOException.class,()->BuildingEditorJsonWriter.writeMerged(dir.resolve(id+yaw+"short_edit.json"),d,Map.of()));
@@ -197,9 +205,6 @@ class CoreBuildingSpecialtiesTest {
     }
     private static PlotCreatorPoiDraft bed(int x,int y,int z) {
         var p=new PlotCreatorPoiDraft();p.setLocal(x,y,z);p.setBlockTypeId("Furniture_Tavern_Bed");p.setTags(List.of("SLEEP","ENERGY"));p.setInteractionKind("SLEEP");return p;
-    }
-    private static PlotCreatorPoiDraft stockpilePoi() {
-        var p=new PlotCreatorPoiDraft();p.setLocal(3,1,3);p.setBlockTypeId("Aetherhaven_Outpost_Stockpile");p.setTags(List.of(CoreBuildingSpecialties.TAG));p.setInteractionKind("NONE");return p;
     }
     @Test void arenaPreviewExactlyMatchesLiveHuntAtEveryRotation() {
         for(Rotation yaw:List.of(Rotation.None,Rotation.Ninety,Rotation.OneEighty,Rotation.TwoSeventy)) {

@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.ModScheduler;
+import com.hexvane.aetherhaven.economy.GoldCoinPayment;
 import com.hexvane.aetherhaven.landmark.LandmarkBox;
 import com.hexvane.aetherhaven.landmark.LandmarkRecord;
 import com.hexvane.aetherhaven.landmark.LandmarkRegistry;
@@ -38,6 +39,7 @@ import com.hypixel.hytale.server.core.modules.time.WorldTimeResource;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -64,6 +66,18 @@ public final class OutpostClaimService {
     /** The landmark addon data namespace holding cleanup that waits for unloaded chunks. */
     public static final String ADDON_NAMESPACE = "aetherhaven:outpost";
     private static final String CLEANUP = "cleanup";
+    private record PurchaseQuote(UUID town, UUID landmark, int price, int beds, long expires) {}
+    private static final Map<UUID, PurchaseQuote> PURCHASE_QUOTES = new HashMap<>();
+
+    static synchronized boolean confirmPurchase(UUID buyer, UUID town, UUID landmark, int price, int beds, long now) {
+        PURCHASE_QUOTES.values().removeIf(quote -> quote.expires() <= now);
+        PurchaseQuote previous = PURCHASE_QUOTES.remove(buyer);
+        if (previous != null && previous.town().equals(town) && previous.landmark().equals(landmark) && previous.price() == price && previous.beds() == beds) {
+            return true;
+        }
+        PURCHASE_QUOTES.put(buyer, new PurchaseQuote(town, landmark, price, beds, now + 10_000));
+        return false;
+    }
 
     /** Test seam for {@code /ah outpost level}: a town level to use instead of the real one, or null. */
     @Nullable
@@ -183,11 +197,19 @@ public final class OutpostClaimService {
         }
         LandmarkType type = Landmarks.typeOf(landmark);
         OutpostPlan plan = type == null ? null : type.outpost();
-        boolean claimable = type != null && type.claimable() && plan != null && !plan.stages().isEmpty();
+        boolean claimable = type != null && type.availableIn(world) && type.claimable() && plan != null && !plan.stages().isEmpty();
         LandmarkBox bounds = landmark.bounds();
         int[] centre = OutpostTerritory.centreOf(bounds);
         int radius = plan == null ? 0 : OutpostTerritory.radiusFor(OutpostTerritory.campRadius(plan), bounds);
         int maxRadius = plan == null ? 0 : OutpostTerritory.radiusFor(OutpostTerritory.largestRadius(plan), bounds);
+
+        List<TempleAttachments.Piece> attachments = null;
+        if (claimable && TempleAttachments.TYPE.equals(landmark.type())) {
+            attachments = TempleAttachments.discover(world, landmark);
+            if (attachments == null) return refused(OutpostClaimRules.Refusal.NOT_LOADED, text("refuse.not_loaded"));
+            radius = TempleAttachments.radius(attachments, centre[0], centre[1], radius);
+            maxRadius = Math.max(maxRadius, radius);
+        }
 
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord town = TownPlayerResolution.resolveActiveTown(world, store, playerRef, tm);
@@ -204,22 +226,54 @@ public final class OutpostClaimService {
             centre[0], centre[1], radius,
             claimable && ringLoaded(world, centre[0], centre[1], radius),
             townsInWorld,
-            OutpostClaimRules.DEFAULT_MARGIN));
+            OutpostClaimRules.DEFAULT_MARGIN), type == null || type.clearable());
         if (!decision.ok()) {
+            if (decision.refusal() == OutpostClaimRules.Refusal.NOT_CLEARED && type != null && type.hasTag("temple")) {
+                return refused(decision.refusal(), text("refuse.not_cleared_temple"));
+            }
             return refused(decision.refusal(), refusalMessage(decision));
         }
         if (hasCleanup(landmark)) {
             // Old posts or an old standard still wait in a chunk that is not loaded.
             return refused(OutpostClaimRules.Refusal.NOT_LOADED, text("refuse.not_loaded"));
         }
-        if (consumeItem && !takeStandard(store, playerRef)) {
+        boolean purchase = plan.purchaseGold() > 0;
+        List<SettlementBeds.Bed> villageBeds = null;
+        if (purchase && SettlementOutpostResidents.species(type) != null) {
+            Found existing = findByLandmark(tm, landmark.id());
+            if (existing != null) return refused(OutpostClaimRules.Refusal.ALREADY_CLAIMED, alreadyClaimed(existing));
+            villageBeds = SettlementBeds.survey(world, bounds);
+            if (villageBeds == null) return refused(OutpostClaimRules.Refusal.NOT_LOADED, text("refuse.not_loaded"));
+        }
+        if (purchase && consumeItem) {
+            int price = plan.purchaseGold();
+            int bedCount = villageBeds == null ? plan.beds() : villageBeds.size();
+            if (!confirmPurchase(playerUuid, town.getTownId(), landmark.id(), price, bedCount, System.currentTimeMillis())) {
+                return new Outcome(false, text("purchase.offer").param("name", landmarkName(landmark)).param("price", price).param("beds", bedCount), null);
+            }
+            CombinedItemContainer bag = InventoryComponent.getCombined(store, playerRef, InventoryComponent.HOTBAR_FIRST);
+            if (bag == null || !GoldCoinPayment.trySpend(town, bag, price, town.playerCanSpendTreasuryGold(playerUuid))) {
+                return new Outcome(false, text("purchase.short").param("price", price), null);
+            }
+        } else if (consumeItem && !takeStandard(store, playerRef)) {
             return new Outcome(false, text("refuse.no_standard"), null);
         }
 
+        if (com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.liftFromFloor(world, landmark, targetId)) {
+            y++;
+        }
         // The write, in the order of design 8.4: the town's row first, then the landmark's mirror, then both saves.
         OutpostRecord outpost = new OutpostRecord(UUID.randomUUID(), landmark.id(), centre[0], centre[1], radius, maxRadius);
+        if (villageBeds != null) outpost.recordSettlementBeds(villageBeds);
+        if (attachments != null) {
+            outpost.installTempleAttachmentPlan(attachments);
+            TempleAttachments.remember(world, landmark, attachments);
+        }
         outpost.setStandard(x, y, z, targetId, ChunkSectionBlockUtil.rotationIndex(world, x, y, z));
         outpost.setClaimed(gameSeconds(world), playerUuid);
+        if (purchase) {
+            outpost.setStage(OutpostRecord.STAGE_CAMP);
+        }
         town.addOutpost(outpost);
         tm.updateTown(town);
         UUID townId = town.getTownId();
@@ -231,7 +285,9 @@ public final class OutpostClaimService {
         int posts = OutpostBorderPosts.placeAll(world, outpost);
         // The repair is a plot on the town from the moment of the claim (design 10.2); its bill is worked out now,
         // while the ruin is loaded around the player.
-        if (OutpostRepairService.ensurePlot(world, plugin, town, outpost) != null) {
+        if (purchase) {
+            SettlementOutpostResidents.reconcile(world, plugin, town, outpost);
+        } else if (OutpostRepairService.ensurePlot(world, plugin, town, outpost) != null) {
             OutpostRepairService.ensureBill(world, plugin, town, outpost);
         }
         tm.updateTown(town);
@@ -311,7 +367,7 @@ public final class OutpostClaimService {
 
     private static boolean takeStandard(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> playerRef) {
         CombinedItemContainer inv = InventoryComponent.getCombined(store, playerRef, InventoryComponent.HOTBAR_FIRST);
-        return inv != null && inv.removeItemStack(new ItemStack(STANDARD_ITEM, 1)).succeeded();
+        return inv != null && com.hexvane.aetherhaven.backpack.ToolBags.remove(inv, STANDARD_ITEM, 1);
     }
 
     @Nullable
@@ -417,9 +473,10 @@ public final class OutpostClaimService {
             return new Outcome(false, text("lower.not_owner").param("town", found.town().getDisplayName()), null);
         }
         Message name = outpostName(world, found.outpost());
+        OutpostPlan plan = OutpostRepairService.planOf(world, found.outpost());
         abandon(world, plugin, found.town(), found.outpost(), playerUuid, "lowered", true);
         Player player = store.getComponent(playerRef, Player.getComponentType());
-        if (player != null) {
+        if (player != null && (plan == null || plan.purchaseGold() == 0)) {
             player.giveItem(new ItemStack(STANDARD_ITEM, 1), playerRef, store);
         }
         return new Outcome(true, text("lower.done").param("name", name), null);

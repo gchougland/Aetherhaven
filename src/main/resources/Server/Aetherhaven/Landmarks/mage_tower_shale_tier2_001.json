@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:mage_tower_shale_tier2_001",
+  "nameKey": "aetherhaven_landmarks.type.mage_tower_shale_tier2_001.name",
+  "descriptionKey": "aetherhaven_landmarks.type.mage_tower_shale_tier2_001.desc",
+  "tags": [
+    "ruin",
+    "mage_tower",
+    "undead",
+    "outpost",
+    "overworld",
+    "zone3",
+    "tier2"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments.Unique.Mage_Towers.Shale.Tier_2.Monuments_MageTower_Shale_Tier2_001"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        -3,
+        0,
+        -2
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -15,
+      -14,
+      -15
+    ],
+    "max": [
+      12,
+      72,
+      18
+    ]
+  },
+  "entry": {
+    "min": [
+      -15,
+      -14,
+      -15
+    ],
+    "max": [
+      12,
+      72,
+      18
+    ]
+  },
+  "roster": {
+    "rule": "authored_guardians",
+    "slots": [
+      {
+        "marker": "Skeleton_Frost_Knight",
+        "localPos": [
+          -7.777,
+          22.0336,
+          3.2733
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          -7.0632,
+          8.056,
+          -1.9844
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          -6.4848,
+          30.0876,
+          1.7394
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          -4.8715,
+          22.0585,
+          -1.2452
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Archer",
+        "localPos": [
+          -4.5466,
+          13.1637,
+          -2.1377
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Knight",
+        "localPos": [
+          -3.9837,
+          37.0,
+          2.2572
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Archer",
+        "localPos": [
+          -3.0693,
+          6.0,
+          8.5163
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Archer",
+        "localPos": [
+          -2.8594,
+          30.1617,
+          3.8846
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Knight",
+        "localPos": [
+          -1.6387,
+          45.0284,
+          1.0154
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          -1.1259,
+          -2.9835,
+          5.9593
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Mage",
+        "localPos": [
+          -1.0786,
+          57.0601,
+          10.4849
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Knight",
+        "localPos": [
+          0.4677,
+          16.0,
+          12.4394
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          0.5612,
+          1.0,
+          2.9692
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Mage",
+        "localPos": [
+          0.5969,
+          45.0,
+          -2.9309
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          1.0544,
+          13.0772,
+          -5.5342
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          1.7494,
+          13.1761,
+          -0.4194
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Archer",
+        "localPos": [
+          2.0826,
+          27.2733,
+          9.5159
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          2.2868,
+          57.0157,
+          8.3786
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          2.4382,
+          34.2277,
+          12.6507
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          2.7166,
+          27.0658,
+          -6.8961
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Knight",
+        "localPos": [
+          2.9207,
+          45.0671,
+          1.2719
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Archer",
+        "localPos": [
+          2.9388,
+          45.0001,
+          -2.3793
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          3.0123,
+          27.0763,
+          1.7293
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          3.0897,
+          41.3567,
+          13.542
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Archer",
+        "localPos": [
+          3.9503,
+          6.0068,
+          8.5079
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Archer",
+        "localPos": [
+          4.6398,
+          18.2853,
+          -6.9707
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Knight",
+        "localPos": [
+          4.9744,
+          37.0,
+          2.8918
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Soldier",
+        "localPos": [
+          5.4995,
+          13.0606,
+          6.8454
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Archer",
+        "localPos": [
+          5.523,
+          18.2439,
+          2.832
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Knight",
+        "localPos": [
+          6.4701,
+          27.0,
+          0.6894
+        ]
+      },
+      {
+        "marker": "Skeleton_Frost_Knight",
+        "localPos": [
+          6.4701,
+          27.0,
+          0.6894
+        ]
+      }
+    ],
+    "boss": null
+  },
+  "clearable": true,
+  "respawn": "Never",
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:mage_tower_shale_tier2_001",
+    "repairedPrefab": "Aetherhaven/MageTowers/Mage_Tower_Shale_Tier2_001_Restored.prefab.json",
+    "constructionId": "outpost_mage_tower_shale_tier2_001",
+    "beds": 4,
+    "materials": [
+      {
+        "item": "resource:Rock",
+        "count": 140
+      },
+      {
+        "item": "resource:Wood_All",
+        "count": 64
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 12
+      },
+      {
+        "item": "Aetherhaven_Gold_Coin",
+        "count": 2000
+      }
+    ],
+    "product": "essences",
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 21
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

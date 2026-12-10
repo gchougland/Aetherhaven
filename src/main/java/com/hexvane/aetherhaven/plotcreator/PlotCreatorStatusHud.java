@@ -131,9 +131,11 @@ public final class PlotCreatorStatusHud extends CustomUIHud {
         @Nonnull PlotBuildingKindRequirements.SubstepRequirement sub
     ) {
         if(sub.type()==PlotCreatorSubstepType.SPECIALTY_BLOCK) {
-            b.set("#StepHelp.TextSpans",Message.raw("Place and select "+CoreBuildingSpecialties.label(sub.workResidentKind())+"."));
+            boolean display=ShopDisplayAuthoring.isShopDisplay(sub.workResidentKind())&&sub.minCount()>0;
+            b.set("#StepHelp.TextSpans",Message.raw("Place and select "+(sub.minCount()>1?sub.minCount()+" x ":"")+CoreBuildingSpecialties.label(sub.workResidentKind())+"."));
             b.set("#DetailLine.TextSpans",Message.raw("Aetherhaven_Hunt_Beacon".equals(sub.workResidentKind())
                 ? "Leave a clear 9 by 9 arena. Face toward the portal, then mark the beacon. Mark it again while facing another direction to turn the portal, creature and Hunter together."
+                : display ? "This shop sells from these displays. Each one is stocked for the shop on its own when the building is finished; leave room in front of it for customers."
                 : "This equipment is required for this building. Select its base block inside the build bounds."));
             return;
         }

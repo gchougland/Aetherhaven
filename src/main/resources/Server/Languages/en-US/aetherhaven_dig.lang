@@ -1,5 +1,6 @@
 # Archaeology: the excavation pit, its tools and blocks, the dig strip and the Curator's lesson.
 hint.stake=Press [{key}] to stake out a dig
+hint.practice=Press [{key}] to stake out a practice dig
 hint.dig=Press [{key}] to dig here
 hint.lift=Press [{key}] to lift the find
 
@@ -17,20 +18,21 @@ tool.brush=You brush away one layer.
 tool.trowel=You trowel out the loose earth.
 tool.rod=The rod sinks in.
 
-probe.0=Ember: right under here.
-probe.1=Brick: very close.
-probe.2=Rust: somewhere near.
-probe.3=Slate: nothing near.
+probe.0=Green: right under here.
+probe.1=Orange: very close.
+probe.2=Red: somewhere near.
+probe.3=Grey: nothing near.
 probe.none=No probes left for this dig.
 
-pry.done=Your hands are tired, so you work the find loose. It lost {lost} condition.
+fail.done=Your Patience ran out and the find crumbled. All that's left is {count} {item}.
+fail.nothing=Your Patience ran out and the find crumbled to nothing.
 
 strip.patience=Patience
 strip.probes=Probes
 strip.condition=Condition
 strip.conditionValue={grade} ({condition})
 strip.start=Choose a column. The rod costs no Patience.
-strip.tired=Your hands are tired. Use the pit once more to pry the find loose.
+strip.tired=Your Patience ran out and the find crumbled.
 strip.uncovered=Uncovered! Use the find to lift it out.
 
 lift.done=You lifted {count} {item}. {grade} ({condition}).
@@ -65,21 +67,31 @@ items.Aetherhaven_Find_Encrusted.name=Encrusted Find
 items.Aetherhaven_Find_Encrusted.description=A find still caked in clay. One more stroke of the brush.
 items.Aetherhaven_Find_Uncovered.name=Uncovered Find
 items.Aetherhaven_Find_Uncovered.description=Free of the earth at last, waiting to be lifted.
-items.Aetherhaven_Dig_Pennant_Ember.name=Ember Pennant
+items.Aetherhaven_Dig_Pennant_Ember.name=Green Pennant
 items.Aetherhaven_Dig_Pennant_Ember.description=The rod found the find right under here.
-items.Aetherhaven_Dig_Pennant_Brick.name=Brick Pennant
+items.Aetherhaven_Dig_Pennant_Brick.name=Orange Pennant
 items.Aetherhaven_Dig_Pennant_Brick.description=The rod found the find very close.
-items.Aetherhaven_Dig_Pennant_Rust.name=Rust Pennant
+items.Aetherhaven_Dig_Pennant_Rust.name=Red Pennant
 items.Aetherhaven_Dig_Pennant_Rust.description=The rod found the find somewhere near.
-items.Aetherhaven_Dig_Pennant_Slate.name=Slate Pennant
+items.Aetherhaven_Dig_Pennant_Slate.name=Grey Pennant
 items.Aetherhaven_Dig_Pennant_Slate.description=The rod found nothing near.
 
 shop.title=Professor Quillfeather's Field Kit
 
 curator.ask=Will you teach me to dig?
-curator.teach.body=With pleasure! Every morning a mound turns up somewhere in town. Use it to stake out a dig, and you will find yourself standing at a little square of earth, four by four. Push the Sounding Rod into a column and the pennant tells you how near the find lies: ember right on it, brick close, rust near, slate nothing. Trowel the top earth out, but never through the pale crust. Brush that, gently. A find that comes out clean fetches a far better price.
+curator.teach.body=With pleasure! Every morning a mound turns up somewhere in town. Use it to stake out a dig, and you will find yourself standing at a little square of earth, four by four.
+curator.teach.body.page2=Push the Sounding Rod into a column and the pennant tells you how near the find lies: green right on it, orange close, red near, grey nothing.
+curator.teach.body.page3=Trowel the top earth out, but never through the pale crust. Brush that, gently. A find that comes out clean fetches a far better price.
 curator.teach.take=I'm ready. Hand me the tools.
-curator.taught.body=Here: a Field Brush and a Sounding Rod, and a trowel if you had none. Spares can be made at the Town Planning Desk. Mind your Patience, it runs out. If it does, you can still work the find loose, only it will not come out as nicely. And do not dawdle: a dig fills itself in again by the next day, and whatever you left in it waits for your next mound.
+curator.taught.body=Here: a Field Brush and a Sounding Rod, and a trowel if you had none. Spares can be made at the Town Planning Desk. Mind your Patience, it runs out.
+curator.taught.body.page2=If it does, the find crumbles and you are left with a handful of earth. If you'd like to try without the risk, ask me for a practice mound. And do not dawdle: a dig fills itself in again by the next day, and whatever you left in it waits for your next mound.
 curator.again.body=You already have my best brush and rod, my friend. If you need spares, I keep a little field kit for sale.
 curator.shop=Show me your field kit.
 curator.back=Back.
+curator.practice=Could I practise on a mound first?
+curator.practice.body=Of course! Here is a practice mound. Set it on open ground in town, outside any plot, and dig it just like a real one. There's only an old broken pot inside, so a mistake costs you nothing. Come back whenever you want another.
+
+practice.staked=A practice dig. Nothing worth keeping is buried here, so try every tool.
+practice.noRoom=There's no room for a dig here. Put the practice mound on open, natural ground away from plots and buildings.
+practice.done=Practice done! A real find would have come out {grade} ({condition}).
+practice.failed=Your Patience ran out. On a real dig the find would have crumbled. Ask the Curator for another practice mound.

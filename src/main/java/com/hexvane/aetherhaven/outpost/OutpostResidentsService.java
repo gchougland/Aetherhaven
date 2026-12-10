@@ -86,6 +86,7 @@ public final class OutpostResidentsService {
     /** What is kept in memory per outpost while its world runs; rebuilt from the save after a restart. */
     private static final class Runtime {
         long countedAtMs;
+        long checkedSettlersAtMs;
         long savedAtMs;
         String shownState = "?";
         boolean zoneKnown;
@@ -119,6 +120,9 @@ public final class OutpostResidentsService {
     /** The fort's own beds at the outpost's stage. */
     public static int fortBeds(@Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost) {
         OutpostPlan plan = OutpostRepairService.planOf(world, outpost);
+        if (plan != null && plan.purchaseGold() > 0) {
+            return SettlementOutpostResidents.beds(outpost);
+        }
         OutpostPlan.Stage stage = plan == null ? null : OutpostUpgrade.currentStage(plan, outpost.stage());
         if (stage != null && stage.beds() > 0) {
             return stage.beds();
@@ -384,6 +388,8 @@ public final class OutpostResidentsService {
         String townId = town.getTownId().toString();
         PlotInstance built = OutpostRepairService.plotOf(town, outpost);
         PlotInstance plot = built != null && built.getState() == PlotInstanceState.COMPLETE ? built : null;
+        OutpostPlan plan = OutpostRepairService.planOf(world, outpost);
+        boolean settlement = plan != null && plan.purchaseGold() > 0;
         List<Candidate> out = new ArrayList<>();
         for (TownsfolkPoolCheckoutRecord rec : TownsfolkPoolPersistence.getOrLoad(world, plugin).getCheckouts().values()) {
             if (!townId.equalsIgnoreCase(rec.getTownId().trim()) || TownsfolkAssignmentKinds.isGuildHallAdventurer(rec.getAssignmentKind())) {
@@ -411,7 +417,7 @@ public final class OutpostResidentsService {
             if (!resident) {
                 if (guard) {
                     why = Why.GUARD;
-                } else if (!member && houseQuest == null) {
+                } else if ((!member && houseQuest == null) || (settlement && houseQuest != null)) {
                     why = Why.VISITOR;
                 } else if (elsewhere) {
                     why = Why.POSTED_ELSEWHERE;
@@ -464,7 +470,9 @@ public final class OutpostResidentsService {
             return new Change(false, OutpostClaimService.text("refuse.feature_off"));
         }
         PlotInstance plot = OutpostRepairService.plotOf(town, outpost);
-        if (!outpost.isRepaired() || plot == null || plot.getState() != PlotInstanceState.COMPLETE) {
+        OutpostPlan plan = OutpostRepairService.planOf(world, outpost);
+        boolean settlement = plan != null && plan.purchaseGold() > 0;
+        if (!outpost.isRepaired() || (!settlement && (plot == null || plot.getState() != PlotInstanceState.COMPLETE))) {
             return new Change(false, OutpostClaimService.text("page.notice.repair_first"));
         }
         Candidate who = null;
@@ -506,7 +514,10 @@ public final class OutpostResidentsService {
                     }
                 }
             }
-            PostingEngine.assign(world, plugin, town, key, PostingPlace.TOWN, PostingDuty.RESIDENT);
+            PostingReconciler.AssignResult reassigned = PostingEngine.assign(world, plugin, town, key, PostingPlace.TOWN, PostingDuty.RESIDENT);
+            if (reassigned != PostingReconciler.AssignResult.OK && reassigned != PostingReconciler.AssignResult.UNCHANGED) {
+                return new Change(false, text("unknown"));
+            }
             tm.updateTown(town);
             TownSaveCoordinator.requestImmediateSave(tm);
             LOG.atInfo().log("Outpost %s: %s went home to town (residents now %s)", outpost, key, residentKeys(town, outpost));
@@ -517,6 +528,17 @@ public final class OutpostResidentsService {
                 .param("name", who.name()).param("beds", Integer.toString(beds)));
         }
         UUID entity = entityOf(world, town, who.characterId());
+        if (settlement) {
+            // An existing village has no construction plot. Its resident postings occupy the available beds.
+            PostingReconciler.AssignResult result = PostingEngine.assign(world, plugin, town, key,
+                PostingPlace.outpost(outpost.id()), PostingDuty.RESIDENT);
+            if (result != PostingReconciler.AssignResult.OK && result != PostingReconciler.AssignResult.UNCHANGED) {
+                return new Change(false, text("unknown"));
+            }
+            tm.updateTown(town);
+            TownSaveCoordinator.requestImmediateSave(tm);
+            return new Change(true, text("joined").param("name", who.name()));
+        }
         int slot = -1;
         // The fort's beds first, then the houses in the ring (design 13.2: their beds feed the outpost's residents).
         for (Bed bp : bedPlots(world, plugin, town, outpost)) {
@@ -727,6 +749,10 @@ public final class OutpostResidentsService {
     ) {
         Runtime rt = runtime(outpost);
         long nowMs = System.currentTimeMillis();
+        if (nowMs - rt.checkedSettlersAtMs >= 10_000L) {
+            rt.checkedSettlersAtMs = nowMs;
+            SettlementOutpostResidents.reconcileNearby(world, plugin, town, outpost);
+        }
         boolean changed = false;
         if (nowMs - rt.countedAtMs >= COUNT_EVERY_MS) {
             rt.countedAtMs = nowMs;

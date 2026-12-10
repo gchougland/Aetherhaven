@@ -47,10 +47,7 @@ class SocketPlannerTest {
 
         void apply(SocketPlanner.Plan plan) {
             assertEquals(SocketPlanner.Kind.PLACE, plan.kind());
-            world.set(plan.x(), plan.y(), plan.z(), SOCKET);
-            if (plan.clearedAbove() != null) {
-                world.set(plan.x(), plan.y() + 1, plan.z(), SocketPlanner.AIR);
-            }
+            world.set(plan.x(), plan.socketY(), plan.z(), SOCKET);
         }
     }
 
@@ -73,7 +70,7 @@ class SocketPlannerTest {
         assertEquals(SocketPlanner.Kind.PLACE, plan.kind(), what);
         assertNotNull(plan.replaced(), what);
         assertTrue(SocketPlacer.plainFloorName(plan.replaced()), what + " replaces " + plan.replaced());
-        assertEquals(plan.replaced(), site.world().get(plan.x(), plan.y(), plan.z()), what);
+        assertEquals(plan.replaced(), site.world().get(plan.x(), plan.socketY() - 1, plan.z()), what);
         assertFalse(site.world().hasBlockData(plan.x(), plan.y(), plan.z()), what + " replaces a block with data");
         int[] local = site.local(plan.x(), plan.z());
         assertFalse(site.fingerprint().avoidsColumn(local[0], local[1]), what + " stands on a dirt path column");
@@ -131,7 +128,7 @@ class SocketPlannerTest {
                         SocketPlanner.Plan next = site.plan();
                         assertEquals(SocketPlanner.Kind.ADOPT, next.kind(), v);
                         assertEquals(plan.x(), next.x());
-                        assertEquals(plan.y(), next.y());
+                        assertEquals(plan.socketY(), next.y());
                         assertEquals(plan.z(), next.z());
                         assertEquals(plan.yaw(), next.yaw());
                         assertNull(next.replaced());

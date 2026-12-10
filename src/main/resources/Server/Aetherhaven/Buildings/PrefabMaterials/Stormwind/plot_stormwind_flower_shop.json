@@ -4,7 +4,7 @@
   "materials": [
     {
       "itemId": "Wood_Hardwood_Planks",
-      "count": 195
+      "count": 189
     },
     {
       "resourceTypeId": "Wood_All",
@@ -75,6 +75,10 @@
       "count": 2
     },
     {
+      "itemId": "Furniture_Village_Chest_Small",
+      "count": 2
+    },
+    {
       "itemId": "Furniture_Village_Door",
       "count": 2
     },
@@ -85,10 +89,6 @@
     {
       "itemId": "Rock_Stone_Brick_Stairs",
       "count": 2
-    },
-    {
-      "itemId": "Furniture_Village_Chest_Large",
-      "count": 1
     },
     {
       "itemId": "Furniture_Village_Wardrobe",

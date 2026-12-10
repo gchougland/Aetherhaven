@@ -1,0 +1,126 @@
+{
+  "id": "outpost_forgotten_temple_grasslands",
+  "displayName": "Grasslands Forgotten Temple",
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_forgotten_temple_grasslands.displayName",
+  "description": "Restore the marble masonry, clear fallen debris and rededicate the shrine to Gaia.",
+  "prefabPath": "Aetherhaven/Temples/Forgotten_Temple_Grasslands_Restored.prefab.json",
+  "plotAnchorOffset": [
+    2,
+    -1,
+    0
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 4,
+  "boundsLocal": {
+    "min": [
+      -23,
+      -13,
+      -25
+    ],
+    "max": [
+      11,
+      16,
+      14
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 160
+    },
+    {
+      "itemId": "Ingredient_Life_Essence",
+      "count": 10
+    }
+  ],
+  "pois": [
+    {
+      "localX": -10,
+      "localY": -10,
+      "localZ": -21,
+      "blockTypeId": "Aetherhaven_Statue_Of_Gaia",
+      "interactionKind": "NONE",
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -17,
+      "localY": -10,
+      "localZ": -19,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -14,
+      "localY": -10,
+      "localZ": -19,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -16,
+      "localY": -10,
+      "localZ": -12,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -13,
+      "localY": -10,
+      "localZ": -12,
+      "blockTypeId": "Furniture_Tavern_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -18,
+      "localY": -10,
+      "localZ": 4,
+      "blockTypeId": "Editor_Empty",
+      "interactionKind": "NONE",
+      "tags": [
+        "EAT"
+      ],
+      "capacity": 2
+    },
+    {
+      "localX": -19,
+      "localY": -10,
+      "localZ": -10,
+      "blockTypeId": "Aetherhaven_Outpost_Stockpile",
+      "interactionKind": "NONE",
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "capacity": 1
+    }
+  ],
+  "tags": [
+    "outpost",
+    "forgotten_temple"
+  ],
+  "styleId": "outpost",
+  "notPlaceable": true
+}

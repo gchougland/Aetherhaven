@@ -245,6 +245,9 @@ public final class TownManager {
     @Nullable
     public TownRecord findTownForOwnerInWorld(@Nonnull UUID ownerUuid) {
         for (TownRecord t : byTownId.values()) {
+            if (t.isPublicWorks()) {
+                continue;
+            }
             if (t.isOwner(ownerUuid) && world.getName().equals(t.getWorldName())) {
                 return t;
             }
@@ -267,6 +270,9 @@ public final class TownManager {
     public List<TownRecord> findAllTownsForPlayerInWorld(@Nonnull UUID playerUuid) {
         List<TownRecord> out = new ArrayList<>();
         for (TownRecord t : byTownId.values()) {
+            if (t.isPublicWorks()) {
+                continue;
+            }
             if (!world.getName().equals(t.getWorldName())) {
                 continue;
             }
@@ -296,6 +302,9 @@ public final class TownManager {
     @Nullable
     public TownRecord findTownWithPendingInviteFor(@Nonnull UUID inviteeUuid) {
         for (TownRecord t : byTownId.values()) {
+            if (t.isPublicWorks()) {
+                continue;
+            }
             if (!world.getName().equals(t.getWorldName())) {
                 continue;
             }
@@ -314,6 +323,9 @@ public final class TownManager {
         }
         String lower = want.toLowerCase(Locale.ROOT);
         for (TownRecord t : byTownId.values()) {
+            if (t.isPublicWorks()) {
+                continue;
+            }
             if (!world.getName().equals(t.getWorldName())) {
                 continue;
             }
@@ -350,6 +362,9 @@ public final class TownManager {
         }
         String lower = want.toLowerCase(Locale.ROOT);
         for (TownRecord t : byTownId.values()) {
+            if (t.isPublicWorks()) {
+                continue;
+            }
             if (!world.getName().equals(t.getWorldName())) {
                 continue;
             }
@@ -376,6 +391,9 @@ public final class TownManager {
     private void dedupeDisplayNamesAfterLoad() {
         List<TownRecord> inWorld = new ArrayList<>();
         for (TownRecord t : byTownId.values()) {
+            if (t.isPublicWorks()) {
+                continue;
+            }
             if (world.getName().equals(t.getWorldName())) {
                 inWorld.add(t);
             }
@@ -552,7 +570,9 @@ public final class TownManager {
     public void putTown(@Nonnull TownRecord record) {
         record.migrateTownSocialFieldsIfNeeded();
         record.migrateFounderMonumentCountIfNeeded();
-        ensureDisplayNameUnique(record);
+        if (!record.isPublicWorks()) {
+            ensureDisplayNameUnique(record);
+        }
         byTownId.put(record.getTownId(), record);
         dirty = true;
         TownSaveCoordinator.requestSave(this);
@@ -567,7 +587,9 @@ public final class TownManager {
     public void markDirty(@Nonnull TownRecord record) {
         record.migrateTownSocialFieldsIfNeeded();
         record.migrateFounderMonumentCountIfNeeded();
-        ensureDisplayNameUnique(record);
+        if (!record.isPublicWorks()) {
+            ensureDisplayNameUnique(record);
+        }
         byTownId.put(record.getTownId(), record);
         dirty = true;
     }
@@ -602,9 +624,39 @@ public final class TownManager {
         return true;
     }
 
+    /** Every town of this world. The public works holder is not a town and is left out: see {@link #publicWorks()}. */
     @Nonnull
     public List<TownRecord> allTowns() {
+        List<TownRecord> out = new ArrayList<>(byTownId.size());
+        for (TownRecord t : byTownId.values()) {
+            if (!t.isPublicWorks()) {
+                out.add(t);
+            }
+        }
+        return out;
+    }
+
+    /** Every town and the public works holder: for sweeps over all plots, such as resuming assemblies. */
+    @Nonnull
+    public List<TownRecord> allTownsAndPublicWorks() {
         return new ArrayList<>(byTownId.values());
+    }
+
+    /**
+     * Where this world's bridges are filed: a record that holds plots but is no town. It has no members, no land and
+     * no name anyone sees; any player may deposit at its signs and build its plots. Made the first time it is needed.
+     */
+    @Nonnull
+    public TownRecord publicWorks() {
+        UUID id = UUID.nameUUIDFromBytes(("aetherhaven:public-works:" + world.getName()).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        TownRecord existing = byTownId.get(id);
+        if (existing != null) {
+            return existing;
+        }
+        TownRecord holder = new TownRecord(id, TownRecord.PUBLIC_WORKS_OWNER, world.getName(), 0, 0, 0, 0, 0, System.currentTimeMillis());
+        holder.markPublicWorks();
+        putTown(holder);
+        return holder;
     }
 
     public static int defaultTerritoryRadiusChunks(@Nonnull AetherhavenPluginConfig cfg) {

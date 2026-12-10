@@ -3,6 +3,7 @@ package com.hexvane.aetherhaven.outpost;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.shopspot.ShopSpotItemDelivery;
 import com.hexvane.aetherhaven.ModScheduler;
 import com.hexvane.aetherhaven.construction.ConstructionDefinition;
 import com.hexvane.aetherhaven.construction.ConstructionPasteOps;
@@ -60,6 +61,7 @@ import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.protocol.packets.interface_.EventTitleStyle;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
+import com.hypixel.hytale.server.core.universe.world.connectedblocks.ConnectedBlocksUtil;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
 import com.hypixel.hytale.server.core.asset.type.item.config.Item;
 import com.hypixel.hytale.server.core.entity.entities.Player;
@@ -118,6 +120,25 @@ public final class OutpostRepairService {
     private static final long RECOUNT_MS = 5_000L;
 
     private OutpostRepairService() {}
+
+    /**
+     * A turn as the block can actually hold it. Ruin prefabs carry turns a block does not allow (a stone cube turned a
+     * quarter, a wall turned half way round); the game folds those into an allowed one, so comparing the raw numbers
+     * would leave such a cell to be rebuilt forever.
+     */
+    static int turnOf(@Nullable BlockType type, int rotation) {
+        var variant = type == null ? null : type.getVariantRotation();
+        if (variant == null || rotation < 0
+            || rotation >= com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple.VALUES.length) {
+            return rotation;
+        }
+        return variant.verify(com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple.get(rotation)).index();
+    }
+
+    private static boolean countsAsAir(PlotInstance plot, @Nullable BlockType type) {
+        return AssemblyObstructionUtil.isSoftClearingSkippedBlock(type)
+            && !TempleFinishes.clearOvergrowth(plot.getConstructionId(), idOf(type));
+    }
 
     /** What is kept in memory for one outpost while its world is loaded. Rebuilt from the world after a restart. */
     static final class Runtime {
@@ -322,7 +343,7 @@ public final class OutpostRepairService {
     static final int STANDARD_HEIGHT = 4;
 
     /**
-     * Cells the repair never clears and never builds over: the standard's own cell (the socket cell the landmark
+     * Cells the repair keeps: the supporting floor, the standard's own cell (the socket cell the landmark
      * really saved, which can lie a few blocks from where its type puts it) with the four cells above it, and the
      * type's nominal socket cells only if the actual footing is unknown. The finishing pass skips them too.
      */
@@ -331,7 +352,7 @@ public final class OutpostRepairService {
         List<int[]> out = new ArrayList<>();
         int[] at = outpost.standardPos();
         if (at != null) {
-            for (int up = 0; up <= STANDARD_HEIGHT; up++) {
+            for (int up = -1; up <= STANDARD_HEIGHT; up++) {
                 out.add(new int[] {at[0], at[1] + up, at[2]});
             }
         }
@@ -340,7 +361,7 @@ public final class OutpostRepairService {
             com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.Placed saved =
                 com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.of(landmark);
             if (saved != null) {
-                for (int up = 0; up <= STANDARD_HEIGHT; up++) {
+                for (int up = -1; up <= STANDARD_HEIGHT; up++) {
                     out.add(new int[] {saved.x(), saved.y() + up, saved.z()});
                 }
             }
@@ -442,7 +463,7 @@ public final class OutpostRepairService {
                 continue;
             }
             BlockType here = ChunkSectionBlockUtil.blockType(world, x, y, z);
-            boolean soft = AssemblyObstructionUtil.isSoftClearingSkippedBlock(here);
+            boolean soft = countsAsAir(plot, here);
             BlockType target = pb.blockId() == 0 ? null : blockTypes.getAsset(pb.blockId());
             String targetId = target == null || target.getMaterial() == com.hypixel.hytale.protocol.BlockMaterial.Empty
                 ? null : idOf(target);
@@ -453,7 +474,8 @@ public final class OutpostRepairService {
                 continue;
             }
             OutpostRepair.CellAction action =
-                OutpostRepair.diff(idOf(here), 0, soft, targetId, 0, keep.contains(pack(x, y, z)));
+                OutpostRepair.diff(idOf(here), turnOf(here, ChunkSectionBlockUtil.rotationIndex(world, x, y, z)),
+                    soft, targetId, turnOf(target, pb.blockRotation()), keep.contains(pack(x, y, z)));
             if (action == OutpostRepair.CellAction.CLEAR) {
                 clears++;
             } else if (action == OutpostRepair.CellAction.PLACE) {
@@ -558,7 +580,13 @@ public final class OutpostRepairService {
         OutpostPlan plan = planOf(world, outpost);
         List<OutpostPlan.Material> fixed = fixedBill(plugin, plan, job);
         String keystone = job.isRepair() && plan != null ? plan.keystone() : null;
-        if (r.bill != null && staleUnstartedBill(r, plot, fixed, keystone)) {
+        int annexMaximum = job.isRepair() ? TempleAttachments.fullRockCost(outpost.templePieces) : 0;
+        List<OutpostPlan.Material> ceiling = fixed;
+        if (annexMaximum > 0) {
+            ceiling = new ArrayList<>(fixed);
+            ceiling.add(new OutpostPlan.Material("resource:Rock", annexMaximum));
+        }
+        if (r.bill != null && staleUnstartedBill(r, plot, ceiling, keystone)) {
             // The outpost's bill changed since this one was worked out, and nothing was handed in or built yet.
             r.bill = null;
             r.billFromPlan = null;
@@ -574,6 +602,8 @@ public final class OutpostRepairService {
             return false;
         }
         ArrayList<MaterialRequirement> bill = new ArrayList<>();
+        int annexStone = annexMaximum == 0 ? 0 : TempleAttachments.remainingRockCost(world, outpost);
+        if (annexStone < 0) return false;
         if (!fixed.isEmpty()) {
             // The plan's bill is for a whole, untouched ruin. A ruin that is already part repaired (the standard was
             // lowered and raised again) is charged only the share still to do, as a counted bill is. An upgrade or a
@@ -581,6 +611,7 @@ public final class OutpostRepairService {
             int whole = job.isRepair() ? wholeWork(world, plugin, outpost, plot) : 0;
             for (OutpostPlan.Material m : fixed) {
                 int count = OutpostRepair.shareOfBill(m.count(), scan.work(), whole);
+                if ("resource:Rock".equals(m.item())) count += annexStone;
                 if (count <= 0) {
                     continue;
                 }
@@ -625,11 +656,11 @@ public final class OutpostRepairService {
             return 0;
         }
         var blockTypes = BlockType.getAssetMap();
-        Map<Long, BlockType> ruinCells = new java.util.HashMap<>();
+        Map<Long, PendingBlock> ruinCells = new java.util.HashMap<>();
         for (PendingBlock pb : ConstructionPasteOps.buildSequence(ruin, plot.resolvePrefabYaw()).pendingBlocks()) {
             BlockType t = pb.blockId() == 0 || pb.filler() != 0 ? null : blockTypes.getAsset(pb.blockId());
             if (t != null) {
-                ruinCells.put(pack(pb.x(), pb.y() + 1024, pb.z()), t);
+                ruinCells.put(pack(pb.x(), pb.y() + 1024, pb.z()), pb);
             }
         }
         int work = 0;
@@ -642,8 +673,10 @@ public final class OutpostRepairService {
             if (targetId == null && !ConstructionPasteOps.isPureAirPrefabCell(pb)) {
                 continue;
             }
-            BlockType was = ruinCells.get(pack(pb.x(), pb.y() + 1024, pb.z()));
-            if (OutpostRepair.diff(idOf(was), 0, AssemblyObstructionUtil.isSoftClearingSkippedBlock(was), targetId, 0, false)
+            PendingBlock original = ruinCells.get(pack(pb.x(), pb.y() + 1024, pb.z()));
+            BlockType was = original == null ? null : blockTypes.getAsset(original.blockId());
+            if (OutpostRepair.diff(idOf(was), original == null ? 0 : turnOf(was, original.blockRotation()),
+                countsAsAir(plot, was), targetId, turnOf(target, pb.blockRotation()), false)
                 != OutpostRepair.CellAction.LEAVE
                 && (targetId == null || !ConstructionPasteOps.isInteractiveBlockEntityOrigin(pb, blockTypes))) {
                 work++;
@@ -728,7 +761,7 @@ public final class OutpostRepairService {
         if (!PlotMaterialDepositService.allDeposited(plot, r.bill)) {
             return Blocker.MATERIALS;
         }
-        return crewKeys(town, outpost).isEmpty() ? Blocker.CREW : null;
+        return crewKeys(town, outpost).stream().noneMatch(OutpostRepairService::canRepair) ? Blocker.CREW : null;
     }
 
     /**
@@ -740,6 +773,17 @@ public final class OutpostRepairService {
         @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull Store<EntityStore> store,
         @Nonnull Ref<EntityStore> playerRef, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
+        return deposit(world, plugin, store, playerRef, town, outpost, null);
+    }
+
+    static String lineKey(MaterialRequirement line) {
+        return line.getResourceTypeId() != null ? RESOURCE + line.getResourceTypeId() : line.getItemId();
+    }
+
+    static int deposit(
+        @Nonnull World world, @Nonnull AetherhavenPlugin plugin, @Nonnull Store<EntityStore> store,
+        @Nonnull Ref<EntityStore> playerRef, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost, @Nullable String selectedLine
+    ) {
         Job job = jobOf(town, outpost);
         PlotInstance plot = job == null ? null : job.plot();
         if (plot == null || plot.getState() == PlotInstanceState.COMPLETE) {
@@ -750,9 +794,14 @@ public final class OutpostRepairService {
         if (bag == null) {
             return 0;
         }
+        // In Creative the lines are filled for free; nothing leaves the bag.
+        boolean free = isCreative(store, playerRef);
         int taken = 0;
         for (MaterialRequirement line : requirements(world, outpost, job)) {
-            taken += PlotMaterialDepositService.depositFromContainer(plot, line, bag);
+            if (selectedLine == null || selectedLine.equals(lineKey(line))) {
+                taken += free ? PlotMaterialDepositService.depositFree(plot, line)
+                    : PlotMaterialDepositService.depositFromContainer(plot, line, bag);
+            }
         }
         if (taken > 0) {
             TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
@@ -775,13 +824,20 @@ public final class OutpostRepairService {
         if (plot == null || bag == null || plot.getState() == PlotInstanceState.COMPLETE) {
             return false;
         }
+        boolean free = isCreative(store, playerRef);
         for (MaterialRequirement line : requirements(world, outpost, job)) {
             if (PlotMaterialDepositService.depositedCount(plot, line) < line.getCount()
-                && com.hexvane.aetherhaven.inventory.InventoryMaterials.count(bag, line) > 0) {
+                && (free || com.hexvane.aetherhaven.inventory.InventoryMaterials.count(bag, line) > 0)) {
                 return true;
             }
         }
         return false;
+    }
+
+    private static boolean isCreative(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> playerRef) {
+        com.hypixel.hytale.server.core.entity.entities.Player player =
+            store.getComponent(playerRef, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
+        return player != null && player.getGameMode() == com.hypixel.hytale.protocol.GameMode.Creative;
     }
 
     /** Starts the work once the keystone, the materials and a crew are all in. True when it started now. */
@@ -840,12 +896,17 @@ public final class OutpostRepairService {
         return out;
     }
 
+    static boolean canRepair(String npcKey) {
+        return !com.hexvane.aetherhaven.townsfolk.data.SettlementResidentIdentity.isKweebec(Postings.idOf(npcKey));
+    }
+
     @Nonnull
     public static List<OutpostRepair.Worker> workers(
         @Nonnull AetherhavenPlugin plugin, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost
     ) {
         List<OutpostRepair.Worker> out = new ArrayList<>();
         for (String key : crewKeys(town, outpost)) {
+            if (!canRepair(key)) continue;
             TownsfolkProgress progress = town.getTownsfolkProgress().get(Postings.idOf(key).toLowerCase(Locale.ROOT));
             int skill = progress == null ? TownsfolkProgress.UNTRAINED_SKILL : progress.skill(TownsfolkSkill.BUILDING);
             double kit = progress == null
@@ -903,9 +964,10 @@ public final class OutpostRepairService {
             String name = def != null && def.getDisplayName() != null && !def.getDisplayName().isBlank() ? def.getDisplayName().trim() : id;
             String portrait = def != null ? NpcPortraitProvider.portraitPathForTownsfolk(def) : NpcPortraitProvider.portraitPathForRoleId("");
             String postingLabel = here ? "here" : elsewhere ? place.kind().name().toLowerCase(Locale.ROOT) : "town";
+            boolean canBuild = canRepair(Postings.townsfolkKey(id));
             out.add(new Candidate(id, name, portrait, skill, postingLabel, here,
-                OutpostRepair.eligibility(employed, guard, member, here, elsewhere, crew.size(), cap),
-                OutpostRepair.workerRate(skill, kit)));
+                !canBuild && !here ? OutpostRepair.Ineligible.KWEEBEC : OutpostRepair.eligibility(employed, guard, member, here, elsewhere, crew.size(), cap),
+                canBuild ? OutpostRepair.workerRate(skill, kit) : 0));
         }
         out.sort((a, b) -> a.onCrew() != b.onCrew() ? (a.onCrew() ? -1 : 1)
             : a.buildingSkill() != b.buildingSkill() ? Integer.compare(b.buildingSkill(), a.buildingSkill())
@@ -985,6 +1047,38 @@ public final class OutpostRepairService {
     }
 
     // ------------------------------------------------------------------------------------------------------------
+    /** Fix completed forts from before the prefab had connected wall states. Resolve against the player's actual neighbours. */
+    private static boolean reconnectExistingVillageWalls(World world, AetherhavenPlugin plugin, PlotInstance plot) {
+        ConstructionDefinition def = plugin.getConstructionCatalog().get(plot.getConstructionId());
+        if (def == null || !plot.hasStoredPrefabWorldAnchor()) {
+            return false;
+        }
+        IPrefabBuffer prefab = PrefabResolveUtil.resolvePrefabBuffer(def.getPrefabPath());
+        if (prefab == null) {
+            return false;
+        }
+        Vector3i anchor = plot.getStoredPrefabWorldAnchor();
+        Vector3i normal = new Vector3i();
+        var types = BlockType.getAssetMap();
+        for (PendingBlock block : ConstructionPasteOps.buildSequence(prefab, plot.resolvePrefabYaw()).pendingBlocks()) {
+            BlockType expected = types.getAsset(block.blockId());
+            if (expected == null || expected.getId() == null || !expected.getId().contains("Wood_Village_Wall_Full")) {
+                continue;
+            }
+            Vector3i pos = new Vector3i(anchor).add(block.x(), block.y(), block.z());
+            BlockType actual = ChunkSectionBlockUtil.blockType(world, pos.x, pos.y, pos.z);
+            if (actual == null || !"Wood_Village_Wall_Full".equals(actual.getId())) {
+                continue;
+            }
+            int rotation = ChunkSectionBlockUtil.rotationIndex(world, pos.x, pos.y, pos.z);
+            var result = ConnectedBlocksUtil.getDesiredConnectedBlockType(world.getChunkStore(), pos, actual, rotation, normal, false);
+            if (result.isPresent() && !actual.getId().equals(result.get().blockTypeKey())) {
+                ChunkSectionBlockUtil.setBlockByKey(world, pos.x, pos.y, pos.z, result.get().blockTypeKey(), result.get().rotationIndex(), 0);
+            }
+        }
+        return true;
+    }
+
     // The tick: accrual, the catch up pass and visible work
 
     /** Runs twice a second for a world. Does nothing, at once, for a world whose towns have no outposts. */
@@ -1022,9 +1116,51 @@ public final class OutpostRepairService {
         if (fort == null || at == null) {
             return;
         }
+        LandmarkRecord marker = landmarkOf(world, outpost);
+        if (marker != null && com.hexvane.aetherhaven.landmark.recognise.LandmarkSockets.liftFromFloor(world, marker, OutpostClaimService.RAISED_BLOCK)) {
+            outpost.setStandard(at[0], at[1] + 1, at[2], outpost.replacedBlock(), outpost.replacedRotation());
+            at = outpost.standardPos();
+            tm.updateTown(town);
+        }
+        boolean templeWithArms = marker != null && TempleAttachments.TYPE.equals(marker.type());
+        if (templeWithArms && (outpost.needsTempleAttachmentPlan() || !outpost.templeAttachmentsDone)
+            && ChunkSectionBlockUtil.isChunkInMemory(world, at[0], at[2])) {
+            if (outpost.needsTempleAttachmentPlan()) {
+                var pieces = TempleAttachments.discover(world, marker, outpost.templePieces);
+                if (pieces != null) {
+                    int radius = TempleAttachments.radius(pieces, outpost.centreX(), outpost.centreZ(), outpost.radius());
+                    outpost.installTempleAttachmentPlan(pieces);
+                    TempleAttachments.remember(world, marker, pieces);
+                    if (radius > outpost.radius() && OutpostUpgrade.widen(outpost, radius,
+                        tm.allTowns().stream().filter(t -> world.getName().equals(t.getWorldName())).toList(), town) == null) {
+                        OutpostUpgradeService.moveRing(world, plugin, outpost);
+                    }
+                    tm.updateTown(town);
+                }
+            }
+            if (fort.getState() == PlotInstanceState.COMPLETE && !outpost.needsTempleAttachmentPlan() && outpost.pendingRadius() == null) {
+                int before = outpost.templeAttachmentCursor;
+                if (TempleAttachments.finish(world, outpost)) outpost.templeAttachmentsDone = true;
+                if (outpost.templeAttachmentsDone || before != outpost.templeAttachmentCursor) tm.updateTown(town);
+            }
+        }
         if (outpost.isRepaired() && fort.getState() == PlotInstanceState.COMPLETE
             && ChunkSectionBlockUtil.isChunkInMemory(world, at[0], at[2]) && PlotFootprintChunkUtil.isPlotFullyLoaded(world, fort)) {
-            flushOwed(world, tm, town, outpost, fort, outpost.repairOrNull());
+            OutpostRecord.Repair repair = outpost.repairOrNull();
+            if (repair != null && marker != null && TempleFinishes.isTemple(fort.getConstructionId())
+                && !repair.templeFinishesChecked && TempleFinishes.finish(world, plugin, marker, fort)) {
+                repair.templeFinishesChecked = true;
+                tm.updateTown(town);
+            }
+            if (repair != null && !fort.getPlotId().toString().equals(repair.connectedWallPlot)
+                && reconnectExistingVillageWalls(world, plugin, fort)) {
+                repair.connectedWallPlot = fort.getPlotId().toString();
+                tm.updateTown(town);
+            }
+            if (repair != null && repair.owedItems != null && !repair.owedItems.isEmpty()) {
+                stockSalvage(outpost, repair.owedItems);
+                tm.updateTown(town);
+            }
         }
         OutpostUpgradeService.tickOutpost(world, plugin, tm, town, outpost);
         Job current = jobOf(town, outpost);
@@ -1040,6 +1176,7 @@ public final class OutpostRepairService {
         if (plot.getState() == PlotInstanceState.COMPLETE) {
             if (current.isRepair()) {
                 if (!outpost.isRepaired()) {
+                    if (templeWithArms && (outpost.needsTempleAttachmentPlan() || !outpost.templeAttachmentsDone)) return;
                     onRepaired(world, plugin, store, tm, town, outpost, plot);
                 }
             } else {
@@ -1109,7 +1246,7 @@ public final class OutpostRepairService {
                 int did = OutpostRepair.runPass(owed, stepper, arriving ? FREE_STEPS_CATCH_UP : FREE_STEPS);
                 r.spent += did;
                 stepper.drainFree(arriving ? FREE_STEPS_CATCH_UP : FREE_STEPS);
-                storeSalvage(world, town, outpost, plot, rt, r);
+                stockSalvage(outpost, rt.salvage);
                 if (arriving) {
                     rt.lastCatchUp = "catch up pass placed " + did + " of " + owed + " earned blocks";
                     LOG.atInfo().log("%s of %s: %s (earned %.2f, spent %d of %d)", jobName(current), outpost, rt.lastCatchUp,
@@ -1234,7 +1371,7 @@ public final class OutpostRepairService {
                 return !keep.contains(pack(x, y, z)) && !OutpostResidentsService.isStockpile(here)
                     && OutpostRepair.blocksFootprint(base, takenBy);
             }
-            return OutpostRepair.diff(idOf(here), 0, AssemblyObstructionUtil.isSoftClearingSkippedBlock(here), null, 0,
+            return OutpostRepair.diff(idOf(here), 0, countsAsAir(plot, here), null, 0,
                 keep.contains(pack(x, y, z))) == OutpostRepair.CellAction.CLEAR;
         }
 
@@ -1285,38 +1422,52 @@ public final class OutpostRepairService {
         }
 
         /**
-         * Whatever a container in this cell holds goes to the salvage crate before the crew clears or builds over it:
+         * Whatever a container in this cell holds goes to the stockpile before the crew clears or builds over it:
          * a lived-in fort has chests a ruin never had, and their goods are never voided. The stockpile keeps its goods
          * on the outpost's record and is left alone.
          */
-        private void drainContainer(int x, int y, int z) {
+        private boolean drainContainer(int x, int y, int z) {
             BlockType here = ChunkSectionBlockUtil.blockType(world, x, y, z);
             if (here == null || here == BlockType.EMPTY || OutpostResidentsService.isStockpile(here)) {
-                return;
+                return true;
             }
             com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.ChunkStore> ref =
                 ChunkSectionBlockUtil.blockEntityRefAt(world, x, y, z);
             if (ref == null || !ref.isValid()) {
-                return;
+                return true;
             }
             ItemContainerBlock box = world.getChunkStore().getStore().getComponent(ref, ItemContainerBlock.getComponentType());
             ItemContainer container = box == null ? null : box.getItemContainer();
             if (container == null) {
-                return;
+                return true;
             }
             int moved = 0;
             for (short i = 0; i < container.getCapacity(); i++) {
                 ItemStack stack = container.getItemStack(i);
                 if (!ItemStack.isEmpty(stack)) {
-                    rt.salvage.merge(stack.getItemId(), stack.getQuantity(), Integer::sum);
+                    if (!container.setItemStackForSlot(i, ItemStack.EMPTY).succeeded()) {
+                        return false;
+                    }
+                    if (stack.isStackableWith(new ItemStack(stack.getItemId(), 1))) {
+                        rt.salvage.merge(stack.getItemId(), stack.getQuantity(), Integer::sum);
+                    } else {
+                        // The stockpile counts fungible goods. Set down the original stack to retain wear and metadata.
+                        int[] at = outpost.standardPos();
+                        Vector3d pos = at == null ? new Vector3d(x + 0.5, y + 1, z + 0.5)
+                            : new Vector3d(at[0] + 0.5, at[1] + 0.5, at[2] + 0.5);
+                        if (!ShopSpotItemDelivery.dropOnGround(store, List.of(stack), pos)) {
+                            container.setItemStackForSlot(i, stack);
+                            return false;
+                        }
+                    }
                     moved += stack.getQuantity();
-                    container.setItemStackForSlot(i, ItemStack.EMPTY);
                 }
             }
             if (moved > 0) {
                 LOG.atInfo().log("Crew of %s emptied a %s at %d,%d,%d before building there: %d items to salvage", outpost,
                     here.getId(), x, y, z, moved);
             }
+            return true;
         }
 
         private void noteUsed(@Nonnull PendingBlock pb) {
@@ -1379,7 +1530,9 @@ public final class OutpostRepairService {
                     return OutpostRepair.Step.STOP;
                 }
                 rt.blockedPasses = 0;
-                drainContainer(clear[0], clear[1], clear[2]);
+                if (!drainContainer(clear[0], clear[1], clear[2])) {
+                    return OutpostRepair.Step.STOP;
+                }
                 ChunkSectionBlockUtil.setBlockEmpty(world, clear[0], clear[1], clear[2], ConstructionPasteOps.SET_BLOCK_SETTINGS_CLEAR);
                 rt.clears.poll();
                 noteSalvage(clear[0], clear[1], clear[2], was);
@@ -1420,8 +1573,8 @@ public final class OutpostRepairService {
                 return OutpostRepair.Step.STOP;
             }
             BlockType was = ChunkSectionBlockUtil.blockType(world, x, y, z);
-            if (!ConstructionPasteOps.isAssemblyPlacementNoOp(world, a, pb, blockTypes)) {
-                drainContainer(x, y, z);
+            if (!ConstructionPasteOps.isAssemblyPlacementNoOp(world, a, pb, blockTypes) && !drainContainer(x, y, z)) {
+                return OutpostRepair.Step.STOP;
             }
             PlotAssemblyService.PlacementAdvanceOutcome outcome =
                 PlotAssemblyService.advanceCrewPlacementAtIndex(world, plugin, store, town, plot, job, pick, false);
@@ -1477,19 +1630,8 @@ public final class OutpostRepairService {
         r.earned = r.spent;
         r.workTotal = r.spent;
         outpost.setStage(OutpostRecord.STAGE_CAMP);
-        // What was deposited is in the walls now. Anything over the bill goes back by the crate.
-        List<MaterialRequirement> over = new ArrayList<>();
-        for (MaterialRequirement d : plot.getDepositedMaterials()) {
-            int need = 0;
-            for (MaterialRequirement line : requirements(world, outpost, new Job(plot, r, null))) {
-                if (d.getItemId() != null && d.getItemId().equals(line.getItemId())) {
-                    need = line.getCount();
-                }
-            }
-            if (d.getItemId() != null && d.getCount() > need) {
-                over.add(MaterialRequirement.ofItem(d.getItemId(), d.getCount() - need));
-            }
-        }
+        // What was deposited is in the walls now. Anything over the bill goes back to the stockpile.
+        List<MaterialRequirement> over = excessDeposits(plot, requirements(world, outpost, new Job(plot, r, null)));
         PlotMaterialDepositService.clearDeposits(plot);
         owe(r, over);
         // The standard still stands in its cell, whatever the finishing pass wrote.
@@ -1524,7 +1666,7 @@ public final class OutpostRepairService {
     }
 
     /**
-     * An upgrade or a building in the ring is finished: deposits over the bill go back by the crate, the crew goes home
+     * An upgrade or a building in the ring is finished: deposits over the bill go to the stockpile, the crew goes home
      * when nothing else waits, and {@link OutpostUpgradeService#onWorkDone} does what the work was for (the stage, the
      * fort plot swap, the wider ring). Runs from the tick, so a restart mid way still finishes it.
      */
@@ -1537,18 +1679,7 @@ public final class OutpostRepairService {
         OutpostRecord.Repair r = job.progress();
         r.phase = OutpostRecord.Repair.DONE;
         r.earned = r.spent;
-        List<MaterialRequirement> over = new ArrayList<>();
-        for (MaterialRequirement d : plot.getDepositedMaterials()) {
-            int need = 0;
-            for (MaterialRequirement line : requirements(world, outpost, job)) {
-                if (d.getItemId() != null && d.getItemId().equals(line.getItemId())) {
-                    need = line.getCount();
-                }
-            }
-            if (d.getItemId() != null && d.getCount() > need) {
-                over.add(MaterialRequirement.ofItem(d.getItemId(), d.getCount() - need));
-            }
-        }
+        List<MaterialRequirement> over = excessDeposits(plot, requirements(world, outpost, job));
         PlotMaterialDepositService.clearDeposits(plot);
         // What is still owed to the town from this work moves to the outpost's own record, which outlives the work.
         owe(outpost.repair(), over);
@@ -1691,6 +1822,22 @@ public final class OutpostRepairService {
         return out;
     }
 
+    private static List<MaterialRequirement> excessDeposits(PlotInstance plot, List<MaterialRequirement> bill) {
+        Map<String, Integer> costs = new LinkedHashMap<>();
+        // Reserve exact item requirements before assigning the remaining stacks to resource requirements.
+        for (MaterialRequirement line : bill) {
+            if (line.getResourceTypeId() == null) {
+                costs.merge(lineKey(line), line.getCount(), Integer::sum);
+            }
+        }
+        for (MaterialRequirement line : bill) {
+            if (line.getResourceTypeId() != null) {
+                costs.merge(lineKey(line), line.getCount(), Integer::sum);
+            }
+        }
+        return OutpostRepair.refund(plot.getDepositedMaterials(), usedByItem(plot.getDepositedMaterials(), costs));
+    }
+
     private static void owe(@Nonnull OutpostRecord.Repair r, @Nonnull List<MaterialRequirement> items) {
         for (MaterialRequirement m : items) {
             if (m.getItemId() == null || m.getCount() <= 0) {
@@ -1703,47 +1850,12 @@ public final class OutpostRepairService {
         }
     }
 
-    private static void storeSalvage(
-        @Nonnull World world, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost, @Nonnull PlotInstance plot,
-        @Nonnull Runtime rt, @Nonnull OutpostRecord.Repair r
-    ) {
-        if (!rt.salvage.isEmpty()) {
-            if (r.owedItems == null) {
-                r.owedItems = new LinkedHashMap<>();
-            }
-            for (Map.Entry<String, Integer> e : rt.salvage.entrySet()) {
-                r.owedItems.merge(e.getKey(), e.getValue(), Integer::sum);
-            }
-            LOG.atInfo().log("Repair of %s salvaged %s", outpost, rt.salvage);
-            rt.salvage.clear();
-        }
-        int[] at = outpost.standardPos();
-        if (r.owedItems != null && !r.owedItems.isEmpty() && at != null) {
-            int before = r.owedItems.values().stream().mapToInt(Integer::intValue).sum();
-            Map<String, Integer> left = storeInCrates(world, at, plot.toFootprint(), r.owedItems);
-            r.owedItems = left.isEmpty() ? null : new LinkedHashMap<>(left);
-            int[] crate = lastCrate(world);
-            int stored = before - left.values().stream().mapToInt(Integer::intValue).sum();
-            if (stored > 0 && crate != null) {
-                // Tell the town where its things went: a crate nobody knows of is as good as lost.
-                tellMembers(world, town, OutpostClaimService.text("repair.salvage_stored").param("count", Integer.toString(stored))
-                    .param("x", Integer.toString(crate[0])).param("y", Integer.toString(crate[1])).param("z", Integer.toString(crate[2])));
-            }
-        }
-    }
-
-    private static void flushOwed(
-        @Nonnull World world, @Nonnull TownManager tm, @Nonnull TownRecord town, @Nonnull OutpostRecord outpost,
-        @Nonnull PlotInstance plot, @Nullable OutpostRecord.Repair r
-    ) {
-        int[] at = outpost.standardPos();
-        if (r == null || r.owedItems == null || r.owedItems.isEmpty() || at == null) {
-            return;
-        }
-        Map<String, Integer> left = storeInCrates(world, at, plot.toFootprint(), r.owedItems);
-        if (left.size() != r.owedItems.size() || !left.equals(r.owedItems)) {
-            r.owedItems = left.isEmpty() ? null : new LinkedHashMap<>(left);
-            tm.updateTown(town);
+    /** Preserve salvage in the outpost's saved stockpile, accessible from the standard. */
+    static void stockSalvage(@Nonnull OutpostRecord outpost, @Nonnull Map<String, Integer> items) {
+        if (!items.isEmpty()) {
+            Map<String, Integer> stock = outpost.production().stock();
+            items.forEach((item, amount) -> stock.merge(item, amount, Integer::sum));
+            items.clear();
         }
     }
 

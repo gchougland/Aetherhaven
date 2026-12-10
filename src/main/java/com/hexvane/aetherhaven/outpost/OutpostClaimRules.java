@@ -110,6 +110,11 @@ public final class OutpostClaimRules {
 
     @Nonnull
     public static Decision decide(@Nonnull Request r) {
+        return decide(r, true);
+    }
+
+    @Nonnull
+    public static Decision decide(@Nonnull Request r, boolean requiresClearing) {
         int cap = capFor(r.townLevel());
         if (!r.featureOn()) {
             return refuse(Refusal.FEATURE_OFF, null, cap, r);
@@ -120,7 +125,7 @@ public final class OutpostClaimRules {
         if (r.state() == LandmarkState.CLAIMED) {
             return refuse(Refusal.ALREADY_CLAIMED, townById(r.townsInWorld(), r.claimedBy()), cap, r);
         }
-        if (r.state() != LandmarkState.CLEARED && r.state() != LandmarkState.ABANDONED) {
+        if (requiresClearing && r.state() != LandmarkState.CLEARED && r.state() != LandmarkState.ABANDONED) {
             return refuse(Refusal.NOT_CLEARED, null, cap, r);
         }
         if (r.insideTown()) {

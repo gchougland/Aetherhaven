@@ -44,7 +44,7 @@ public final class ArchaeologyDigInteraction extends SimpleBlockInteraction {
         int x = targetBlock.x;
         int y = targetBlock.y;
         int z = targetBlock.z;
-        if (type != InteractionType.Use || playerRef == null || !DigSpotService.isDigSpot(world, x, y, z)) {
+        if (type != InteractionType.Use || playerRef == null || !DigSpotService.isMound(world, x, y, z)) {
             context.getState().state = InteractionState.Failed;
             return;
         }

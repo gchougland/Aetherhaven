@@ -1,0 +1,8 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+$C.@TextButton {
+  Anchor: (Width: 120, Height: 28, Right: 8);
+  Text: "";
+}

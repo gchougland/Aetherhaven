@@ -1,0 +1,23 @@
+$C = "../Common.ui";
+$B = "MailboxTheme_Diamond.ui";
+
+// A specialty choice in the journal's outpost detail (Diamond): one of a row of buttons.
+Button #OutpostSpecialtyEntry {
+  FlexWeight: 1;
+  Anchor: (Right: 6);
+  Style: $B.@QuietStyle;
+  OutlineSize: 1; OutlineColor: #363636;
+
+  Group #Chosen { Anchor: (Full: 0); Visible: false; HitTestVisible: false; OutlineSize: 1; OutlineColor: #aa9059; Background: #201e18;
+    Group { Anchor: (Bottom: 0, Left: 0, Right: 0, Height: 3); Background: #d6b46a; }
+  }
+  Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Horizontal: 10, Vertical: 6); HitTestVisible: false;
+    Group { LayoutMode: Full; Anchor: (Width: 46, Height: 46, Right: 10, Top: 6); Background: $B.@Slot; Padding: 3;
+      ItemIcon #SpecialtyItem { Anchor: (Full: 0); }
+    }
+    Group { LayoutMode: Top; FlexWeight: 1;
+      Label #SpecialtyName { Anchor: (Height: 24, Top: 4); Style: (...$B.@InkBold, FontSize: 16); Text: ""; }
+      Label #SpecialtyNote { Anchor: (Height: 30); Style: (...$B.@InkSoftLabel, FontSize: 12); Text: ""; }
+    }
+  }
+}

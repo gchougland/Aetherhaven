@@ -33,7 +33,9 @@ $C.@PageOverlay { LayoutMode: Middle;
        Label #PaletteTitle { Text: ""; Anchor: (Width: 120); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: @Gold); }
        Label #BrushName { Text: ""; FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, RenderBold: true, HorizontalAlignment: End); }
       }
-      Group #Palette { LayoutMode: LeftCenterWrap; Anchor: (Height: 126, Bottom: 4); }
+      Group { LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle; Anchor: (Height: 126, Bottom: 4);
+       Group #Palette { LayoutMode: LeftCenterWrap; Anchor: (Width: 404); }
+      }
       Group { LayoutMode: Left; Anchor: (Height: 34, Bottom: 6);
        $C.@SecondaryTextButton #Fill { Text: ""; Anchor: (Width: 160, Height: 34, Right: 6); TextTooltipStyle: $C.@DefaultTextTooltipStyle; }
        $C.@SecondaryTextButton #Clear { Text: ""; Anchor: (Width: 160, Height: 34, Right: 6); TextTooltipStyle: $C.@DefaultTextTooltipStyle; }

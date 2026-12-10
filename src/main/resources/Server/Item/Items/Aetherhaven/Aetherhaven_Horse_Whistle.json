@@ -34,6 +34,7 @@
   "Texture": "Items/Aetherhaven/Horse_Whistle/Horse_Whistle.png",
   "Icon": "Icons/ItemsGenerated/Aetherhaven_Horse_Whistle.png",
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Type": [
       "Tool"
     ],

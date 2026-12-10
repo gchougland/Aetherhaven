@@ -8,6 +8,6 @@
   "iconItemId": "Ingredient_Bar_Gold",
   "minimumTownLevel": 2,
   "requirements": [],
-  "goldCoins": 200,
+  "goldCoins": 1000,
   "giftGoldCoins": 20
 }

@@ -32,6 +32,14 @@ public final class ShopSpotBlockInteractSupport {
                 record = registry.get(spotId);
             }
         }
+        if (record == null) {
+            var origin = com.hexvane.aetherhaven.shopdisplay.ShopDisplays.origin(world, targetBlock);
+            record = registry.getAtBlock(origin.x, origin.y, origin.z);
+            if (record == null) {
+                record = ShopSpotBootstrap.recoverBoundDisplay(world, plugin, registry, origin);
+                if (record != null) ShopSpotPersistence.save(world, plugin, registry);
+            }
+        }
         return record;
     }
 

@@ -1,7 +1,7 @@
 package com.hexvane.aetherhaven.lockpick;
 
 /**
- * What a broken pick costs. The puzzle, tension and slips are untouched; only the item spent changes: a Fine Lockpick
+ * What a broken pick costs. The puzzle and its tension are untouched; only the item spent changes: a Fine Lockpick
  * that breaks turns into a plain Lockpick, so one Fine pick lasts two breaks. Plain picks are spent only once the
  * Fine ones are gone.
  */

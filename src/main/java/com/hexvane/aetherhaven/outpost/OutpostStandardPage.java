@@ -3,6 +3,8 @@ package com.hexvane.aetherhaven.outpost;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.construction.MaterialRequirement;
 import com.hexvane.aetherhaven.construction.PlotMaterialDepositService;
+import com.hexvane.aetherhaven.landmark.OutpostPlan;
+import com.hexvane.aetherhaven.landmark.Landmarks;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hexvane.aetherhaven.town.PlotInstanceState;
@@ -139,17 +141,23 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
         OutpostRecord.Repair r = job == null ? outpost.repair() : job.progress();
         boolean repaired = outpost.isRepaired();
         boolean busy = job != null && plot.getState() != PlotInstanceState.COMPLETE;
+        var landmark = OutpostRepairService.landmarkOf(world, outpost);
+        var type = landmark == null ? null : Landmarks.typeOf(landmark);
+        var plan = type == null ? null : type.outpost();
+        boolean purchased = plan != null && plan.purchaseGold() > 0;
+        boolean restoredTemple = repaired && type != null && type.hasTag("forgotten_temple");
         boolean working = busy && plot.getState() == PlotInstanceState.ASSEMBLING;
         UUID viewer = playerRef.getUuid();
 
-        c.set("#OutpostTitle.Text", text("title"));
-        c.set("#OutpostName.Text", OutpostRepairService.outpostName(world, outpost));
-        c.set("#OutpostState.Text", text(!repaired ? "state.ruin" : "state." + outpost.stage().toLowerCase(Locale.ROOT))
+        c.set("#OutpostTitle.TextSpans", text("title"));
+        c.set("#OutpostName.TextSpans", OutpostRepairService.outpostName(world, outpost));
+        String state = purchased ? "settlement" : restoredTemple ? "temple" : outpost.stage().toLowerCase(Locale.ROOT);
+        c.set("#OutpostState.TextSpans", text("state." + state)
             .param("town", town.getDisplayName()));
 
         // ---- the crew's work: repair, upgrade or a building in the ring ----
         String stageTo = job != null && job.isUpgrade() ? job.work().toStage.toLowerCase(Locale.ROOT) : null;
-        c.set("#RepairHeading.Text", job == null || job.isRepair() ? text("repair.heading")
+        c.set("#RepairHeading.TextSpans", job == null || job.isRepair() ? text("repair.heading")
             : job.isUpgrade() ? OutpostClaimService.text("upgrade.heading").param("stage", OutpostClaimService.text("stage." + stageTo))
             : OutpostClaimService.text("building.heading"));
         OutpostRepairService.Blocker blocker = !busy ? null : OutpostRepairService.blocker(world, plugin, town, outpost);
@@ -157,7 +165,7 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
         if (notice != null) {
             status = notice;
         } else if (repaired && !busy) {
-            status = text("repair.status.done");
+            status = text(restoredTemple ? "temple.shrine" : "repair.status.done");
         } else if (working) {
             status = text("repair.status.working").param("done", Integer.toString(Math.min(r.spent, r.workTotal)))
                 .param("total", Integer.toString(r.workTotal));
@@ -166,7 +174,7 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
         } else {
             status = text("repair.status." + blocker.name().toLowerCase(Locale.ROOT));
         }
-        c.set("#RepairStatus.Text", status);
+        c.set("#RepairStatus.TextSpans", status);
         double progress = !busy ? 1.0 : r.workTotal <= 0 ? 0.0 : Math.clamp((double) r.spent / r.workTotal, 0.0, 1.0);
         c.set("#RepairProgress.Value", (float) (working || !busy ? progress : 0.0));
 
@@ -185,40 +193,63 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
             if (picture != null && !picture.isBlank()) {
                 c.set(row + " #MaterialImage.AssetPath", picture);
             }
-            c.set(row + " #MaterialName.Text", Message.raw(UiMaterialLabels.displayLabelFor(line)));
+            c.set(row + " #MaterialName.TextSpans", Message.raw(UiMaterialLabels.displayLabelFor(line)));
             c.set(row + " #MaterialBar.Value", (float) (line.getCount() <= 0 ? 1.0 : (double) have / line.getCount()));
-            c.set(row + " #MaterialCount.Text", Message.raw(have + " / " + line.getCount()));
+            c.set(row + " #MaterialCount.TextSpans", Message.raw(have + " / " + line.getCount()));
+            c.set(row + " #SubmitMaterial.Visible", true);
+            c.set(row + " #SubmitMaterial.Disabled", ok);
+            c.set(row + " #SubmitMaterial.TextSpans", text("button.submit"));
+            e.addEventBinding(CustomUIEventBindingType.Activating, row + " #SubmitMaterial",
+                new EventData().append("Action", "SubmitMaterial").append("Row", OutpostRepairService.lineKey(line)), false);
             c.set(row + " #MaterialCount.Style.TextColor", ok ? "#d8ccb8" : "#c98a84");
         }
-        c.set("#MaterialsHeading.Text", !busy ? text("materials.none")
+        c.set("#MaterialsHeading.TextSpans", !busy ? text("materials.none")
             : lines.isEmpty() ? text("materials.counting")
             : text("materials.heading").param("missing", Integer.toString(missingLines)).param("lines", Integer.toString(lines.size())));
 
         List<OutpostRepair.Worker> crew = OutpostRepairService.workers(plugin, town, outpost);
         int cap = OutpostRepair.crewCap(outpost.stage());
-        c.set("#CrewLine.Text", !busy ? text("crew.line.done")
+        c.set("#CrewLine.TextSpans", !busy ? text("crew.line.done")
             : crew.isEmpty() ? text("crew.line.none").param("cap", Integer.toString(cap))
             : text("crew.line").param("count", Integer.toString(crew.size())).param("cap", Integer.toString(cap))
                 .param("rate", String.format(Locale.ROOT, "%.2f", OutpostRepair.crewRate(crew))));
-        c.set("#DepositButton.Text", text("button.deposit"));
-        c.set("#CrewButton.Text", text("button.crew"));
+        c.set("#DepositButton.TextSpans", text("button.deposit"));
+        c.set("#CrewButton.TextSpans", text("button.crew"));
         boolean canDeposit = busy && OutpostRepairService.bagHasWanted(world, store, ref, town, outpost);
         c.set("#DepositButton.Disabled", !canDeposit);
         c.set("#CrewButton.Disabled", !busy);
+        if (purchased && !busy) {
+            c.set("#RepairHeading.TextSpans", text("settlement.heading"));
+            c.set("#RepairStatus.TextSpans", notice != null ? notice : text("settlement.status"));
+            c.set("#MaterialsHeading.TextSpans", text("settlement.households")
+                .param("residents", OutpostResidentsService.residentKeys(town, outpost).size())
+                .param("beds", OutpostResidentsService.beds(world, plugin, town, outpost)));
+        }
+        if (purchased) {
+            c.set("#RepairProgress.Visible", busy);
+            c.set("#MaterialsScroll.Visible", busy);
+            c.set("#CrewLine.Visible", busy);
+            c.set("#RepairButtons.Visible", busy);
+        }
         e.addEventBinding(CustomUIEventBindingType.Activating, "#DepositButton", new EventData().append("Action", "Deposit"), false);
         e.addEventBinding(CustomUIEventBindingType.Activating, "#CrewButton", new EventData().append("Action", "Crew"), false);
 
         // ---- the outpost rows ----
         if (diamond) {
             c.set("#LockedNote.Visible", !repaired);
-            c.set("#LockedNote.Text", text("row.locked"));
+            c.set("#LockedNote.TextSpans", text("row.locked"));
         }
-        c.set("#OutpostHeading.Text", text("outpost.heading"));
+        c.set("#OutpostHeading.TextSpans", text("outpost.heading"));
         for (int i = 0; i < ROWS.size(); i++) {
             String id = ROWS.get(i);
+            boolean available = hasFacility(plan, id);
+            c.set("#" + id + "Row.Visible", available);
+            if (!available) {
+                continue;
+            }
             boolean ready = repaired && OPENERS.containsKey(id);
-            c.set("#" + id + "Name.Text", text("row." + id.toLowerCase(Locale.ROOT)));
-            c.set("#" + id + "Note.Text", !repaired ? text("row.locked") : ready ? text("row.open") : text("row.coming"));
+            c.set("#" + id + "Name.TextSpans", text("row." + id.toLowerCase(Locale.ROOT)));
+            c.set("#" + id + "Note.TextSpans", !repaired ? text("row.locked") : ready ? text("row.open") : text("row.coming"));
             if (diamond) {
                 c.set("#" + id + "Note.Visible", repaired);
                 c.set("#" + id + "Row.Disabled", !ready || !repaired);
@@ -231,9 +262,9 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
         // ---- lowering ----
         boolean owner = town.isOwner(viewer);
         boolean asking = owner && System.currentTimeMillis() - lowerAskedAtMs <= CONFIRM_MS;
-        c.set("#LowerNote.Text", !owner ? text("lower.not_owner").param("town", town.getDisplayName())
+        c.set("#LowerNote.TextSpans", !owner ? text("lower.not_owner").param("town", town.getDisplayName())
             : asking ? text("lower.asking") : text("lower.note"));
-        c.set("#LowerButton.Text", asking ? text("button.lower_confirm") : text("button.lower"));
+        c.set("#LowerButton.TextSpans", asking ? text("button.lower_confirm") : text("button.lower"));
         c.set("#LowerButton.Disabled", !owner);
         e.addEventBinding(CustomUIEventBindingType.Activating, "#LowerButton", new EventData().append("Action", "Lower"), false);
     }
@@ -243,6 +274,16 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
         UIEventBuilder ev = new UIEventBuilder();
         build(ref, cmd, ev, store);
         sendUpdate(cmd, ev, false);
+    }
+
+    private static boolean hasFacility(@Nullable OutpostPlan plan, String row) {
+        if (plan == null) return false;
+        return switch (row) {
+            case "Upgrade" -> plan.stages().size() > 1;
+            case "Specialty", "Stockpile" -> plan.product() != null || !plan.specialties().isEmpty();
+            case "Residents" -> plan.purchaseGold() > 0 || plan.beds() > 0 || plan.stages().stream().anyMatch(stage -> stage.beds() > 0);
+            default -> false;
+        };
     }
 
     @Override
@@ -259,9 +300,11 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
         }
         notice = null;
         switch (data.action) {
-            case "Deposit" -> {
+            case "Deposit", "SubmitMaterial" -> {
                 lowerAskedAtMs = 0L;
-                int taken = OutpostRepairService.deposit(world, plugin, store, ref, town, outpost);
+                int taken = "Deposit".equals(data.action)
+                    ? OutpostRepairService.deposit(world, plugin, store, ref, town, outpost)
+                    : data.row == null ? 0 : OutpostRepairService.deposit(world, plugin, store, ref, town, outpost, data.row);
                 notice = taken > 0 ? text("notice.deposited").param("count", Integer.toString(taken)) : text("notice.nothing_wanted");
                 refresh(ref, store);
             }
@@ -277,6 +320,10 @@ public final class OutpostStandardPage extends AetherhavenInteractiveCustomUIPag
             }
             case "Row" -> {
                 lowerAskedAtMs = 0L;
+                if (data.row == null || !hasFacility(OutpostRepairService.planOf(world, outpost), data.row)) {
+                    refresh(ref, store);
+                    return;
+                }
                 RowOpener opener = data.row == null ? null : OPENERS.get(data.row);
                 if (!outpost.isRepaired()) {
                     // Nothing else until it is repaired (design 10.0).

@@ -1,7 +1,8 @@
 # Split from server.lang - dialogue bundle (aetherhaven_dialogue_rancher)
 # Full translation keys are aetherhaven.dialogue.aetherhaven_rancher.<lineKey> (see Hytale I18nModule).
 aetherhaven.dialogue.aetherhaven_rancher.root.speaker=Thalen Meadowrun
-aetherhaven.dialogue.aetherhaven_rancher.root.body=I'm Thalen. Meadowrun. I manage the animals and the products they provide, including wool, hides, eggs, and meat. However, I can't do any of this work without a proper barn, clean bins, and a farming bench for processing. What I need from you is a dedicated barn setup. Hay in the loft, goods in storage.
+aetherhaven.dialogue.aetherhaven_rancher.root.body=I'm Thalen. Meadowrun. I manage the animals and the products they provide, including wool, hides, eggs, and meat.
+aetherhaven.dialogue.aetherhaven_rancher.root.body.page2=However, I can't do any of this work without a proper barn, clean bins, and a farming bench for processing. What I need from you is a dedicated barn setup. Hay in the loft, goods in storage.
 aetherhaven.dialogue.aetherhaven_rancher.root.hc0=You wanted to talk about a house.
 aetherhaven.dialogue.aetherhaven_rancher.root.hc1=Your name is on the house's bookshelf. You can move in when you're ready.
 aetherhaven.dialogue.aetherhaven_rancher.root.hc2=The house is still in progress.
@@ -15,7 +16,8 @@ aetherhaven.dialogue.aetherhaven_rancher.thalen_quest_barn.body=Stake the plot f
 aetherhaven.dialogue.aetherhaven_rancher.thalen_quest_barn.c0=I will get the barn built.
 aetherhaven.dialogue.aetherhaven_rancher.thalen_quest_barn.c1=I am not ready to start that yet.
 aetherhaven.dialogue.aetherhaven_rancher.thalen_accepted.speaker=Thalen Meadowrun
-aetherhaven.dialogue.aetherhaven_rancher.thalen_accepted.body=Excellent. When the roof is secure and I have a dry place to store feed, I will meet you at the farming bench inside. I will show you how I organize intake and storage for the animals' comfort.
+aetherhaven.dialogue.aetherhaven_rancher.thalen_accepted.body=Excellent. When the roof is secure and I have a dry place to store feed, I will meet you at the farming bench inside.
+aetherhaven.dialogue.aetherhaven_rancher.thalen_accepted.body.page2=I will show you how I organize intake and storage for the animals' comfort.
 aetherhaven.dialogue.aetherhaven_rancher.thalen_accepted.c0=Sounds good. I will see you when the barn is ready.
 aetherhaven.dialogue.aetherhaven_rancher.thalen_building.speaker=Thalen Meadowrun
 aetherhaven.dialogue.aetherhaven_rancher.thalen_building.body=The construction sign still lists materials owed to the site. Please finish the deliveries or let me know if you've changed your mind about it.

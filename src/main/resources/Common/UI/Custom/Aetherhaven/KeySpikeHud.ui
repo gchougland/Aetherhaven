@@ -1,0 +1,27 @@
+// Development only: the key spikes window (/ah test keys window). Top left, like the tool windows.
+Group #KeySpikeRoot {
+  LayoutMode: Top;
+  Anchor: (Top: 120, Left: 20, Width: 500);
+
+  Group #KeySpikePanel {
+    LayoutMode: Top;
+    Padding: (Full: 12);
+    Background: PatchStyle(Color: #15191f(0.88));
+
+    Label #KeySpikeTitle {
+      Anchor: (Height: 24);
+      Style: (FontSize: 16, RenderBold: true, TextColor: #e6edf5);
+      Text: "Aetherhaven keys (test)";
+    }
+
+    Label #KeySpikeStatus {
+      Anchor: (Bottom: 8);
+      Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+      Text: "";
+    }
+
+    Group #KeySpikeRows {
+      LayoutMode: Top;
+    }
+  }
+}

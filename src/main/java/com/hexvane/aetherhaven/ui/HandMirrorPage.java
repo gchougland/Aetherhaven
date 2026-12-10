@@ -30,7 +30,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * The Hand Mirror: the player's two rings and necklace on the left, the jewelry in their bag that fits the chosen slot
+ * The accessories page (opened with the accessories key; named after the old Hand Mirror item): the player's two rings and necklace on the left, the jewelry in their bag that fits the chosen slot
  * on the right. Choosing a bag card wears that piece at once; Take off returns the chosen slot's piece to the bag.
  *
  * <p>Everything drawn comes from {@link #draw}, which needs only a {@link HandMirrorView}, so the picture tests send

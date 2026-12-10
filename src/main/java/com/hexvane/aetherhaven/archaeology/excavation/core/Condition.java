@@ -3,17 +3,14 @@ package com.hexvane.aetherhaven.archaeology.excavation.core;
 import javax.annotation.Nonnull;
 
 /**
- * How well a find came out of the ground, 0 to 100. A find is never destroyed: damage only lowers its condition, and
- * the condition sets what a shop pays for it.
+ * How well a find came out of the ground, 0 to 100. Tool damage only lowers the condition, and the condition sets what
+ * a shop pays for it. Only running out of Patience loses a find, which then crumbles.
  */
 public final class Condition {
     public static final int PERFECT = 100;
     /** Damage never takes a find below this. */
     public static final int FLOOR = 5;
-    /** The best a find pried loose without a single cell uncovered can be. */
-    public static final int PRIED_BLIND_CAP = 69;
     public static final int TROWEL_SCRATCH = 15;
-    public static final int PRY_PER_COVERED_CELL = 10;
 
     /** The four names a player sees. */
     public enum Grade {

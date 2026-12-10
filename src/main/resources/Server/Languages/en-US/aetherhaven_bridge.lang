@@ -1,7 +1,7 @@
 # Bridge Builder (Aetherhaven 5.0). Never name a key here: the game lists the player's own keys while the tool is held.
 
 items.Aetherhaven_Bridge_Builder.name=Bridge Builder
-items.Aetherhaven_Bridge_Builder.description=Spans rivers and ravines. Mark a block on each bank, read the plan, then build. The bridge is paid for in blocks from your pack, then from your town's stores. While you hold the tool, your keys for its actions are shown at the bottom right of the screen.
+items.Aetherhaven_Bridge_Builder.description=Spans rivers and ravines. Mark a block on each bank, read the plan, then confirm it. A sign goes up on the bank for the wood or stone it needs, and the Building Staff raises it. While you hold the tool, your keys for its actions are shown at the bottom right of the screen.
 
 style.wood=Softwood
 style.stone=Stone Brick
@@ -14,7 +14,7 @@ msg.tooShort=That gap is too small. A bridge needs at least {min} open blocks be
 msg.tooLong=That gap is too wide. A bridge can span at most {max} blocks.
 msg.tooSteep=One bank is too high. The ends may differ by at most {max} blocks in height.
 msg.planned=Bridge planned: {length} blocks long in {style}. It needs {materials}.
-msg.plannedHint=Inspect the preview. Use Next style or Change width to adjust it, then Build to raise it.
+msg.plannedHint=Inspect the preview. Use Next style or Change width to adjust it, then Build to put up its sign.
 msg.style=Bridge style: {style}.
 msg.cancelled=Bridge plan cleared.
 msg.nothingMarked=Nothing is marked yet. Use Mark end on a block on the bank.
@@ -24,12 +24,9 @@ msg.blockedPlot=The bridge would run through a building plot or a town wall at {
 msg.blockedItems=A chest or other block holding items is in the way at {x}, {y}, {z}. Empty it or move it first.
 msg.blockedUnbreakable=A block that cannot be broken is in the way at {x}, {y}, {z}. Pick other ends.
 msg.tooFar=Part of that bridge is too far away. Move closer to the middle and try again.
-msg.noPermission=You need permission to place plots in this town to build a bridge here.
-msg.missing=You still need {materials}.
-msg.payFailed=The materials could not be taken. Nothing was built and nothing was spent.
+msg.noPermission=You need permission to place plots in this town to mark a bridge out here.
 msg.noStyles=No bridge style is available right now.
 msg.busy=Your bridge is still going up. Give it a moment.
-msg.built=Your bridge is finished, {length} blocks from bank to bank.
 
 # The panel shown while the Bridge Builder is held.
 hud.title=BRIDGE BUILDER
@@ -37,16 +34,20 @@ hud.helpShort=The two ends must be straight across. The bridge builds through gr
 hud.endsNone=Ends marked: none yet.
 hud.endsOne=Ends marked: one. Now mark the far bank.
 hud.endsBoth=Ends marked: both.
+hud.building=Building your bridge.
 hud.span=Span: {length} blocks.
 hud.spanStyle={length} blocks of {style}.
 hud.style=Style: {style}.
 hud.cost=Cost: {materials}.
-hud.costFree=Cost: free in Creative.
-hud.building=Building your bridge.
+hud.costFree=Cost: free in Creative once the sign is up.
 hud.row.primary=Mark one bank, then the other.
 hud.width=Width: {width} blocks.
 hud.row.ability4=Change the width.
 hud.row.ability1=Change the look.
-hud.row.use=Build it. Blocks come from your pack, then town stores.
+hud.row.use=Put up its sign for materials.
 hud.row.secondary=Clear both ends.
 hud.dimensions={length} long  ×  {width} wide
+
+building.displayName=Bridge
+msg.noSignSpot=There is no room for the bridge's sign on either bank. Clear a spot beside one of the ends and try again.
+msg.signPlaced=Bridge marked out. Anyone can bring {materials} to its sign on the bank and raise it with the Building Staff.

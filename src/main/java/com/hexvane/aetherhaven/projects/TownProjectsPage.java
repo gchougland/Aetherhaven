@@ -46,6 +46,8 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
     private final ProjectSource source;
     private String selected;
     private Message note;
+    /** The player is in Creative: every row can be filled without carrying anything. */
+    private boolean creative;
     private final boolean diamond;
     private boolean appended;
 
@@ -87,6 +89,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
     private boolean fill(Ref<EntityStore> ref, UICommandBuilder b, UIEventBuilder e, Store<EntityStore> store) {
         var c = current(ref, store);
         if (c == null) { close(); return false; }
+        creative = isCreative(ref, store);
         if (!appended) {
             b.append(diamond ? "Aetherhaven/ProjectsPage_Diamond.ui" : PAGE);
             appended = true;
@@ -132,6 +135,12 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         return true;
     }
 
+    private static boolean isCreative(Ref<EntityStore> ref, Store<EntityStore> store) {
+        com.hypixel.hytale.server.core.entity.entities.Player player =
+            store.getComponent(ref, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
+        return player != null && player.getGameMode() == com.hypixel.hytale.protocol.GameMode.Creative;
+    }
+
     private void drawDetail(UICommandBuilder b, UIEventBuilder e, Context c, @Nullable TownProjects state) {
         ProjectDefinition def = source.byId(selected);
         b.clear("#Needs");
@@ -170,7 +179,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
             b.set(path + " #NeedCarried.TextSpans", remaining > 0 ? text("carry").param("count", Integer.toString(have)) : text("covered"));
             b.set(path + " #Give.Text", giveWord);
             if (diamond) b.set(path + " #Give.Visible", remaining > 0);
-            b.set(path + " #Give.Disabled", remaining <= 0 || have <= 0 || locked != null);
+            b.set(path + " #Give.Disabled", remaining <= 0 || (have <= 0 && !creative) || locked != null);
             e.addEventBinding(CustomUIEventBindingType.Activating, path + " #Give",
                 EventData.of("Action", "Give").append("Key", def.id + "|" + key), false);
         }
@@ -198,7 +207,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
         if (req.labelLangKey != null && !req.labelLangKey.isBlank()) return Message.translation(req.labelLangKey);
         Item asset = icon.isBlank() ? null : Item.getAssetMap().getAsset(icon);
         if (asset != null && asset.getTranslationKey() != null && !asset.getTranslationKey().isBlank()) {
-            return Message.translation(asset.getTranslationKey());
+            return asset.getTranslationMessage();
         }
         return Message.raw(icon);
     }
@@ -267,7 +276,7 @@ public final class TownProjectsPage extends AetherhavenInteractiveCustomUIPage<T
                 if (def != null) {
                     note = Message.raw(source.contribute(store.getExternalData().getWorld(), store, c.manager(), c.town(),
                         playerRef.getUuid(), playerRef.getUsername() == null ? "" : playerRef.getUsername(), c.inventory(), def,
-                        data.key.substring(bar + 1)));
+                        data.key.substring(bar + 1), isCreative(ref, store)));
                     int gift = TownProjectsService.deliverGifts(c.manager(), c.town(), playerRef.getUuid(), c.inventory());
                     if (gift > 0) note = Message.join(note, Message.raw(" "), text("giftThanks").param("gold", Integer.toString(gift)));
                 }

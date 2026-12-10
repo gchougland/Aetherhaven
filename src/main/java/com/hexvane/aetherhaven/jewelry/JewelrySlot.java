@@ -2,7 +2,7 @@ package com.hexvane.aetherhaven.jewelry;
 
 import javax.annotation.Nonnull;
 
-/** Hand mirror loadout slots (extend when adding trinket slots). */
+/** Accessory loadout slots (the accessories page) (extend when adding trinket slots). */
 public enum JewelrySlot {
     RING_1(0),
     RING_2(1),

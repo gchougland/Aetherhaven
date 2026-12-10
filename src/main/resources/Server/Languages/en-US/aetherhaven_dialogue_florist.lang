@@ -22,7 +22,8 @@ aetherhaven.dialogue.aetherhaven_florist.root.c_shop_offer=I want to help you op
 aetherhaven.dialogue.aetherhaven_florist.root.c_goodbye=That is all for now. I will see you later.
 
 aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.speaker=Ivy Bloomwell
-aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.body=My little plants deserve better than crates and cart wheels. I need a real flower shop with room to grow, display, and breathe. Take this token, stake the plot with your staff, and pay the materials listed on the sign. When it stands, meet me at the counter so we can close the order.
+aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.body=My little plants deserve better than crates and cart wheels. I need a real flower shop with room to grow, display, and breathe.
+aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.body.page2=Take this token, stake the plot with your staff, and pay the materials listed on the sign. When it stands, meet me at the counter so we can close the order.
 aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.c0=We will get your shop built.
 aetherhaven.dialogue.aetherhaven_florist.ivy_quest_shop.c1=Not right now. I need a bit more time.
 
@@ -40,11 +41,13 @@ aetherhaven.dialogue.aetherhaven_florist.ivy_abandoned.body=That is all right. T
 aetherhaven.dialogue.aetherhaven_florist.ivy_abandoned.c0=Fair enough. I will see you around.
 
 aetherhaven.dialogue.aetherhaven_florist.ivy_done.speaker=Ivy Bloomwell
-aetherhaven.dialogue.aetherhaven_florist.ivy_done.body=Oh, look at it. Warm light, honest shelves, and room for every cutting I brought on the road. My plants finally have a proper home in your town. Thank you for helping them grow here.
+aetherhaven.dialogue.aetherhaven_florist.ivy_done.body=Oh, look at it. Warm light, honest shelves, and room for every cutting I brought on the road.
+aetherhaven.dialogue.aetherhaven_florist.ivy_done.body.page2=My plants finally have a proper home in your town. Thank you for helping them grow here.
 aetherhaven.dialogue.aetherhaven_florist.ivy_done.c0=Happy to help. Come find me if the town needs more green.
 
 aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.speaker=Ivy Bloomwell
-aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.body=The shop is for work. I would still love a little house with a sunny window for my potted friends and a shelf for tea when the day is done. Same house plot as everyone else, if you are willing.
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.body=The shop is for work. I would still love a little house with a sunny window for my potted friends and a shelf for tea when the day is done.
+aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.body.page2=Same house plot as everyone else, if you are willing.
 aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.c0=I will stake a house for you.
 aetherhaven.dialogue.aetherhaven_florist.ivy_house_offer.c1=Another time.
 

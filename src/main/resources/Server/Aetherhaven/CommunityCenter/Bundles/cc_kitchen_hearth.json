@@ -10,15 +10,15 @@
   "requirements": [
     {
       "itemId": "Rock_Stone_Brick",
-      "count": 120
+      "count": 600
     },
     {
       "itemId": "Soil_Clay",
-      "count": 60
+      "count": 300
     },
     {
       "itemId": "Ingredient_Charcoal",
-      "count": 40
+      "count": 200
     }
   ],
   "goldCoins": 0,

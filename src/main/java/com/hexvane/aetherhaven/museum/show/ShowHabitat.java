@@ -593,7 +593,10 @@ public final class ShowHabitat implements MuseumShow {
         Vector3d at = new Vector3d(home);
         boolean swims = role.contains("_Museum_Swim_");
         boolean spread = swims && MuseumHabitat.SWIM.equals(habitat.mode());
-        if (box != null && !spread) {
+        // An authored airborne or raised home is also the release point inside an open habitat.
+        boolean raisedHome = box != null && home.y > box[1] + 0.02 && MuseumHabitat.LEASH.equals(habitat.mode())
+            && habitat.homes().containsKey(seated.seat().itemId());
+        if (box != null && !spread && !raisedHome) {
             Box hit = Model.createUnitScaleModel(asset).getBoundingBox();
             double height = (hit == null ? 1.0 : hit.height()) * scale;
             // A swimmer starts in the middle of its water, a walker on the floor of its box.

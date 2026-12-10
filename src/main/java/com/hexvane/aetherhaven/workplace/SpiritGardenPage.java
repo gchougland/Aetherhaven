@@ -51,7 +51,7 @@ public final class SpiritGardenPage extends AetherhavenInteractiveCustomUIPage<S
     private static Message name(String item) {
         var asset = Item.getAssetMap().getAsset(item);
         return asset != null && asset.getTranslationKey() != null && !asset.getTranslationKey().isBlank()
-            ? Message.translation(asset.getTranslationKey()) : Message.raw(item);
+            ? asset.getTranslationMessage() : Message.raw(item);
     }
 
     /** The Conservatory that owns this planter, or else the first one with a planter to spare. */

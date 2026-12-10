@@ -1,0 +1,41 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+$C.@PageOverlay { LayoutMode: Middle;
+  Group #MountDesignerRoot { Anchor: (Width: 1020, Height: 680); Background: $T.@Panel; Padding: (Full: 22); LayoutMode: Top;
+    Label #Title { Anchor: (Height: 36); Style: (...$C.@TitleStyle, TextColor: #e8c984, HorizontalAlignment: Center); Text: "Wren's Stable"; }
+    Group { FlexWeight: 1; LayoutMode: Left;
+
+      Group #PreviewFrame { Anchor: (Width: 540, Right: 14); Background: $T.@Inset; Padding: (Full: 6); LayoutMode: Full;
+        PrefabPreviewComponent #MountPreview {
+          Anchor: (Full: 0);
+          AllowDragYaw: true;
+          AllowDragPitch: true;
+          AllowZoom: true;
+          AllowPan: false;
+          ShowAnchor: false;
+        }
+        Label #PreviewHint {
+          Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a8b4c0, HorizontalAlignment: Center);
+          Anchor: (Left: 0, Right: 0, Bottom: 8, Height: 18);
+          Text: "Drag to turn, scroll to zoom";
+          HitTestVisible: false;
+        }
+      }
+
+      Group { FlexWeight: 1; Background: $T.@Inset; Padding: (Full: 12); LayoutMode: Top;
+        Group #KindTabs { LayoutMode: Left; Anchor: (Height: 32, Bottom: 10); Visible: false; }
+        Label #MountName { Anchor: (Height: 26, Bottom: 4); Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #e8c984); Text: ""; }
+        Group #Sections { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle; Anchor: (Bottom: 10); }
+        $C.@TextButton #RandomButton { Anchor: (Height: 30, Bottom: 10); Text: "Surprise me"; }
+        Group #PriceRow { LayoutMode: Left; Anchor: (Height: 26);
+          Label { Anchor: (Width: 56); Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #a8b4c0); Text: "Price"; }
+          Label #PriceLine { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 17, RenderBold: true, TextColor: #e8c984); Text: ""; }
+        }
+        Label #FundsLine { Anchor: (Height: 20, Bottom: 8); Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a8b4c0); Text: ""; }
+        $C.@TextButton #BuyButton { Anchor: (Height: 38); Text: "Buy"; }
+      }
+    }
+  }
+}

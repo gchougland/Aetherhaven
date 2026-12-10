@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:mage_tower_volcanic_tier4_001",
+  "nameKey": "aetherhaven_landmarks.type.mage_tower_volcanic_tier4_001.name",
+  "descriptionKey": "aetherhaven_landmarks.type.mage_tower_volcanic_tier4_001.desc",
+  "tags": [
+    "ruin",
+    "mage_tower",
+    "undead",
+    "outpost",
+    "overworld",
+    "zone4",
+    "tier4"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments.Unique.Mage_Towers.Volcanic.Tier_4.Monuments_MageTower_Volcanic_Tier4_001"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -4,
+        6,
+        3
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        -2,
+        6,
+        6
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -22,
+      -15,
+      -30
+    ],
+    "max": [
+      18,
+      81,
+      37
+    ]
+  },
+  "entry": {
+    "min": [
+      -22,
+      -15,
+      -30
+    ],
+    "max": [
+      18,
+      70,
+      37
+    ]
+  },
+  "roster": {
+    "rule": "authored_guardians",
+    "slots": [
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          -20.4844,
+          33.2518,
+          -0.5276
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          -18.6602,
+          22.1211,
+          4.6973
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          -10.6826,
+          26.2133,
+          6.1088
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -7.7021,
+          15.4385,
+          6.2093
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          -6.4023,
+          36.0661,
+          -0.4255
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          -4.0299,
+          41.1111,
+          7.3547
+        ]
+      },
+      {
+        "marker": "Golem_Firesteel",
+        "localPos": [
+          -3.0065,
+          57.1449,
+          2.08
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          -2.0175,
+          41.0934,
+          -2.5548
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -1.1967,
+          22.0004,
+          5.9599
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          0.0547,
+          15.4518,
+          8.1754
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          0.6562,
+          22.308,
+          4.3763
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          3.8574,
+          43.1697,
+          20.8049
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          4.2402,
+          7.3823,
+          -2.7872
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          9.9609,
+          42.5793,
+          11.0222
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          10.79,
+          19.3939,
+          13.4338
+        ]
+      }
+    ],
+    "boss": "Golem_Firesteel"
+  },
+  "clearable": true,
+  "respawn": "Never",
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:mage_tower_volcanic_tier4_001",
+    "repairedPrefab": "Aetherhaven/MageTowers/Mage_Tower_Volcanic_Tier4_001_Restored.prefab.json",
+    "constructionId": "outpost_mage_tower_volcanic_tier4_001",
+    "beds": 4,
+    "materials": [
+      {
+        "item": "resource:Rock",
+        "count": 280
+      },
+      {
+        "item": "resource:Wood_All",
+        "count": 128
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 24
+      },
+      {
+        "item": "Aetherhaven_Gold_Coin",
+        "count": 4500
+      }
+    ],
+    "product": "essences",
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 38
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

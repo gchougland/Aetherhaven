@@ -74,7 +74,7 @@ public final class ShopSpotLookAtSystem extends EntityTickingSystem<EntityStore>
                 record = registry.get(spotId);
             }
             if (record == null) {
-                record = registry.getAtBlock(block.x(), block.y(), block.z());
+                record = ShopSpotBlockInteractSupport.resolveRecord(world, plugin, block);
             }
         }
         if (record == null) {
@@ -89,6 +89,9 @@ public final class ShopSpotLookAtSystem extends EntityTickingSystem<EntityStore>
             return;
         }
 
+        var hotbar = store.getComponent(playerRef, com.hypixel.hytale.server.core.inventory.InventoryComponent.Hotbar.getComponentType());
+        var held = hotbar == null ? null : hotbar.getInventory().getItemStack(hotbar.getActiveSlot());
+        record = ShopFixtureSlots.aimed(world, store, playerRef, registry, record, held);
         if (st == null) {
             st = new ShopSpotPlayerComponent();
         }

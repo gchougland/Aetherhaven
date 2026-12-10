@@ -1,0 +1,124 @@
+{
+  "id": "outpost_mage_tower_sandstone_tier3_002",
+  "displayName": "Sandstone Mage Tower",
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_mage_tower_sandstone_tier3_002.displayName",
+  "description": "Restore the tower and house alchemists who distill essences for the town.",
+  "prefabPath": "Aetherhaven/MageTowers/Mage_Tower_Sandstone_Tier3_002_Restored.prefab.json",
+  "plotAnchorOffset": [
+    0,
+    -1,
+    4
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 5,
+  "boundsLocal": {
+    "min": [
+      -18,
+      -7,
+      -17
+    ],
+    "max": [
+      33,
+      74,
+      14
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 210
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 96
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 18
+    },
+    {
+      "itemId": "Aetherhaven_Gold_Coin",
+      "count": 3000
+    }
+  ],
+  "pois": [
+    {
+      "localX": -6,
+      "localY": 57,
+      "localZ": 2,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -3,
+      "localY": 2,
+      "localZ": -1,
+      "blockTypeId": "Aetherhaven_Outpost_Stockpile",
+      "interactionKind": "NONE",
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -5,
+      "localY": 33,
+      "localZ": 4,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -1,
+      "localY": 21,
+      "localZ": -4,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 1,
+      "localY": 33,
+      "localZ": -4,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 3,
+      "localY": 2,
+      "localZ": 9,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    }
+  ],
+  "tags": [
+    "outpost",
+    "mage_tower"
+  ],
+  "styleId": "outpost",
+  "notPlaceable": true
+}

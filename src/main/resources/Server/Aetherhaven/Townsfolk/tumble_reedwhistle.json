@@ -11,8 +11,7 @@
   ],
   "allowedAssignmentKinds": [
     "idle",
-    "tourist",
-    "guard"
+    "tourist"
   ],
   "befriendable": false,
   "equipmentProfileId": "guard_rogue",
@@ -25,8 +24,7 @@
   ],
   "startingSkills": {
     "farming": 5,
-    "alchemy": 3,
-    "crafting": 2
+    "mining": 3
   },
   "startingAttributes": {
     "dexterity": 7,

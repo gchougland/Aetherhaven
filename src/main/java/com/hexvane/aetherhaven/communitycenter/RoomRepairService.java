@@ -20,7 +20,6 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
-import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
 import com.hypixel.hytale.server.core.prefab.PrefabRotation;
 import com.hypixel.hytale.server.core.prefab.selection.buffer.impl.IPrefabBuffer;
 import com.hypixel.hytale.server.core.universe.world.World;
@@ -171,9 +170,10 @@ public final class RoomRepairService {
             ProjectDefinition bundle = bundles.get(i);
             String want = stationBlock(bundle);
             BlockType there = ChunkSectionBlockUtil.blockType(world, at.x, at.y, at.z);
-            if (there == null || !isStation(there.getId(), want)) {
-                Rotation turn = Rotation.values()[(s.quarterTurns() + yaw.ordinal()) % 4];
-                ChunkSectionBlockUtil.setBlockByKey(world, at.x, at.y, at.z, want, RotationTuple.index(turn, Rotation.None, Rotation.None), 0);
+            int rotation = PrefabRotation.fromRotation(yaw).getRotation(s.quarterTurns());
+            boolean matches = there != null && isStation(there.getId(), want);
+            if (!matches || ChunkSectionBlockUtil.rotationIndex(world, at.x, at.y, at.z) != rotation) {
+                ChunkSectionBlockUtil.setBlockByKey(world, at.x, at.y, at.z, matches ? there.getId() : want, rotation, 0);
                 there = ChunkSectionBlockUtil.blockType(world, at.x, at.y, at.z);
             }
             if (there != null) syncFill(world, at, there, fillState(town.peekProjects(), bundle));

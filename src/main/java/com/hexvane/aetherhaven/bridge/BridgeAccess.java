@@ -5,10 +5,10 @@ package com.hexvane.aetherhaven.bridge;
  */
 public final class BridgeAccess {
     /**
-     * How far from the player a marked end may be: the tool's longest use distance (64 in Creative) plus slack for
+     * How far from the player a marked end may be: the tool's longest use distance (110 in Creative) plus slack for
      * the eye height and a moving player.
      */
-    public static final double MAX_MARK_DISTANCE = 72.0;
+    public static final double MAX_MARK_DISTANCE = 118.0;
 
     private BridgeAccess() {}
 

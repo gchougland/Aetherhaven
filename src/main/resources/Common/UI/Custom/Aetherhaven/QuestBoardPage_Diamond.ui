@@ -1,0 +1,157 @@
+$C = "../Common.ui";
+
+// Diamond UI quest board (the town management family: PanelCard frame, title plate, Secondary type, cream and
+// tan on black). Same ids and nesting as QuestBoardPage.ui, so QuestBoardPage and WorldQuestBoardPage send the
+// same commands to either document. TitlePlate draws the title from #QuestBoardTitleText.
+@QbScroll = ScrollbarStyle(Size: 6, Spacing: 8, OnlyVisibleWhenHovered: false, Background: PatchStyle(TexturePath: "AetherWalk/SbTrack.png", Border: 3, Color: #ffffff(0.5)), Handle: PatchStyle(TexturePath: "AetherWalk/SbHandle.png", Border: 3, Color: #ffffff(0.55)), HoveredHandle: PatchStyle(TexturePath: "AetherWalk/SbHandleHover.png", Border: 3, Color: #ffffff(0.8)), DraggedHandle: PatchStyle(TexturePath: "AetherWalk/SbHandleDrag.png", Border: 3));
+@QbEyebrow = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 2.5, TextColor: #beb08c, RenderBold: true, RenderUppercase: true, Wrap: true);
+@QbXpText = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, LetterSpacing: 1, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@QbBlocked = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 18, RenderBold: true, TextColor: #c7b889, Wrap: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@QbTitle = (FontName: "Secondary", FontSize: 13, LetterSpacing: 3, TextColor: #b89b55, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+$C.@PageOverlay {
+  LayoutMode: Middle;
+
+  Group #QuestBoardRoot {
+    Anchor: (Width: 1176, Height: 820);
+    LayoutMode: Full;
+    Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+    // title plate: plate, pinned diamonds, tan fades, glow (TitlePlate fills the letters)
+    Group { Anchor: (Left: 0, Right: 0, Top: -10, Height: 80); LayoutMode: Center; HitTestVisible: false;
+      Group { Anchor: (Width: 360, Height: 80); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.7)); }
+    }
+    Group #AfTQuestBoardTitleTextRow { Anchor: (Left: 0, Right: 0, Top: 14, Height: 34); LayoutMode: Center; HitTestVisible: false;
+      Group #AfTQuestBoardTitleTextRL { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleL_a7.png", Color: #d6b46a); } }
+      Group #AfTQuestBoardTitleTextCl { Anchor: (Width: 319, Height: 34); LayoutMode: Full;
+        Group #AfTQuestBoardTitleTextPl { Anchor: (Left: 14, Top: 0, Width: 291, Height: 34); Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0); }
+        Group { Anchor: (Left: 2, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group #AfTQuestBoardTitleTextDR { Anchor: (Left: 293, Top: 5, Width: 24, Height: 24); Background: PatchStyle(TexturePath: "AetherWalk/WDia.png", Color: #f3e5c5); }
+        Group #AfTQuestBoardTitleTextG { Anchor: (Full: 0); LayoutMode: Full; HitTestVisible: false;
+          Group #AfTQuestBoardTitleTextg0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg28 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg29 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg30 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg31 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg32 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg33 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg34 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg35 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg36 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg37 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg38 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #AfTQuestBoardTitleTextg39 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+        }
+        Label #AfTQuestBoardTitleTextFb { Visible: false; Anchor: (Left: 14, Top: 0, Width: 291, Height: 34); Style: (FontName: "Secondary", FontSize: 14, LetterSpacing: 1.5, TextColor: #f3e5c5, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center); Text: ""; }
+      }
+      Group #AfTQuestBoardTitleTextRR { Anchor: (Width: 150, Height: 34); Group { Anchor: (Left: 0, Right: 0, Top: 10, Height: 14); Background: PatchStyle(TexturePath: "AetherWalk/RuleR_a7.png", Color: #d6b46a); } }
+    }
+    Label #QuestBoardTitleText { Visible: false; Anchor: (Left: 0, Top: 44, Right: 0, Height: 22); Style: @QbTitle; HitTestVisible: false; Text: ""; }
+
+    Group #Content {
+      Anchor: (Left: 40, Top: 66, Right: 40, Bottom: 30);
+      LayoutMode: Top;
+
+      Group #RankBar {
+        LayoutMode: Left;
+        Anchor: (Height: 78, Bottom: 14);
+        Padding: (Horizontal: 18, Vertical: 9);
+        Background: PatchStyle(TexturePath: "AetherWalk/TM_Black.png", Border: 8);
+
+        Group { Anchor: (Width: 60, Height: 60, Right: 14); LayoutMode: Middle; Background: PatchStyle(TexturePath: "AetherWalk/ItemSlot.png", Border: 12);
+          ItemIcon { ItemId: "Aetherhaven_Quest_Board"; Anchor: (Width: 42, Height: 42); }
+        }
+
+        Group #TownRankBlock {
+          LayoutMode: Top;
+          Anchor: (Width: 130, Right: 18);
+
+          Label #TownRankLabel { Anchor: (Bottom: 2); Style: (...@QbEyebrow, HorizontalAlignment: Center); Text: ""; }
+          Group { LayoutMode: Center; Anchor: (Height: 40);
+            AssetImage #TownRankIcon { Anchor: (Width: 40, Height: 40); }
+          }
+        }
+
+        Group #RankXpTrack {
+          LayoutMode: Top;
+          FlexWeight: 1;
+          Padding: (Top: 6);
+
+          Label #RankXpTitle { Anchor: (Bottom: 6); Style: @QbEyebrow; Text: ""; }
+
+          Group #RankXpBarStack {
+            LayoutMode: Full;
+            Anchor: (Height: 24);
+
+            Group #RankXpFillTrack {
+              LayoutMode: Left;
+              Anchor: (Left: 3, Right: 3, Top: 4, Bottom: 4);
+              Background: #1a1814;
+
+              Group #RankXpFill { FlexWeight: 1; Background: #a8453f; }
+              Group #RankXpFillRemainder { FlexWeight: 999; }
+            }
+
+            Group #RankXpSeparators {
+              LayoutMode: Left;
+              Anchor: (Left: 3, Right: 3, Top: 4, Bottom: 4);
+            }
+
+            Group #RankXpBorder { Anchor: (Full: 0); OutlineSize: 1; OutlineColor: #75694f; }
+
+            Label #RankXpText { Anchor: (Full: 0); Style: @QbXpText; Text: ""; }
+          }
+        }
+      }
+
+      // The cards sit in one row that scrolls sideways when a board has more slots than fit.
+      Group #CardRowScroll {
+        LayoutMode: LeftScrolling;
+        Padding: (Left: 14);
+        FlexWeight: 1;
+        ScrollbarStyle: @QbScroll;
+
+        Group #CardRow {
+          LayoutMode: Left;
+        }
+      }
+
+      Label #BlockedMessage {
+        FlexWeight: 1;
+        Padding: (Horizontal: 80);
+        Style: @QbBlocked;
+        Visible: false;
+        Text: "";
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

@@ -72,9 +72,44 @@ class LandmarkTypeCatalogTest {
     }
 
     @Test
+    void nativeSettlementsHaveSizeBasedPurchasePricesAndNoRepairStages() throws IOException {
+        var settlements = shipped().all().stream().filter(type -> type.hasTag("settlement")).toList();
+        assertEquals(17, settlements.size());
+        for (var type : settlements) {
+            assertTrue(type.claimable() && type.hasTag("overworld"), type.id());
+            var plan = type.outpost();
+            assertNotNull(plan);
+            int price = type.hasTag("tier1") ? 1000 : type.hasTag("tier2") ? 1500 : 2000;
+            assertEquals(price, plan.purchaseGold(), type.id());
+            assertEquals(List.of("camp"), plan.stages().stream().map(OutpostPlan.Stage::id).toList());
+            assertNull(plan.repairedPrefab());
+            assertTrue(plan.materials().isEmpty());
+            // Residents of a bought settlement work too: Kweebecs only at farming and mining.
+            assertEquals(type.hasTag("kweebec") ? List.of("farming", "mining") : List.of("mining", "woodcutting", "farming"),
+                plan.specialties(), type.id());
+        }
+    }
+
+    @Test
+    void templesMustBeClearedOfTheirGolemBeforeAClaim() throws IOException {
+        var temples = shipped().all().stream().filter(type -> type.hasTag("temple")).toList();
+        assertEquals(4, temples.size());
+        for (var type : temples) {
+            // Clearable means the claim waits for the roster to see every guardian in the footprint dead.
+            assertTrue(type.clearable() && type.claimable(), type.id());
+            assertNotNull(type.roster(), type.id());
+            assertEquals("prefab_markers", type.roster().get("rule").getAsString(), type.id());
+            var wild = new com.hexvane.aetherhaven.outpost.OutpostClaimRules.Request(true, LandmarkState.WILD, true, false, null,
+                null, java.util.UUID.randomUUID(), 2, 0, 0, 32, true, List.of(), 16);
+            assertEquals(com.hexvane.aetherhaven.outpost.OutpostClaimRules.Refusal.NOT_CLEARED,
+                com.hexvane.aetherhaven.outpost.OutpostClaimRules.decide(wild, type.clearable()).refusal(), type.id());
+        }
+    }
+
+    @Test
     void shipsTheFourZoneOneOutpostRuinsWithPlansAndNames() throws IOException {
         LandmarkTypeCatalog catalog = shipped();
-        assertEquals(4, catalog.all().size());
+        assertEquals(4, catalog.all().stream().filter(t -> t.hasTag("quartzite")).count());
         Properties lang = new Properties();
         try (Reader r = Files.newBufferedReader(LANG, StandardCharsets.UTF_8)) {
             lang.load(r);
@@ -122,12 +157,12 @@ class LandmarkTypeCatalogTest {
     void aPackOverridesABaseTypeByIdAndAddsItsOwn() throws IOException {
         List<LandmarkTypeCatalog.Source> sources = new ArrayList<>();
         try (Stream<Path> files = Files.list(DIR)) {
-            files.sorted().forEach(p -> sources.add(file(p)));
+            files.filter(p -> p.toString().endsWith(".json")).sorted().forEach(p -> sources.add(file(p)));
         }
         sources.add(source("mypack:retune.json", minimal("aetherhaven:quartzite_outpost_002", "mypack.retuned")));
         sources.add(source("mypack:crypt.json", minimal("mymod:crypt", "mymod.crypt")));
         LandmarkTypeCatalog catalog = LandmarkTypeCatalog.fromSources(sources);
-        assertEquals(5, catalog.all().size());
+        assertEquals(shipped().all().size() + 1, catalog.all().size());
         LandmarkType retuned = catalog.byId("aetherhaven:quartzite_outpost_002");
         assertEquals("mypack.retuned", retuned.nameKey());
         assertEquals("mypack:retune.json", retuned.source());

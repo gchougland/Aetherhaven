@@ -16,7 +16,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * What the Hand Mirror shows: the three worn slots and the jewelry in the bag, read from the real stacks. It holds no
+ * What the accessories page shows: the three worn slots and the jewelry in the bag, read from the real stacks. It holds no
  * screen code and needs no world, so the rules of the page (what fits where, which slot is chosen first, what a piece
  * says about itself) can be tested directly.
  */

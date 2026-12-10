@@ -1601,7 +1601,8 @@
       "x": 13,
       "y": 1,
       "z": 10,
-      "name": "Furniture_Village_Crate"
+      "name": "Aetherhaven_Museum_Bell_Jar",
+      "rotation": 3
     },
     {
       "x": 14,
@@ -1686,7 +1687,8 @@
       "x": 12,
       "y": 1,
       "z": 11,
-      "name": "Furniture_Village_Crate"
+      "name": "Aetherhaven_Museum_Bell_Jar",
+      "rotation": 2
     },
     {
       "x": 13,

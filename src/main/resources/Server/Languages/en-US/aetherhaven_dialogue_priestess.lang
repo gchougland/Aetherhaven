@@ -1,6 +1,7 @@
 # Split from server.lang - dialogue bundle (aetherhaven_dialogue_priestess)
 # Full translation keys are aetherhaven.dialogue.aetherhaven_priestess.<lineKey> (see Hytale I18nModule).
-aetherhaven.dialogue.aetherhaven_priestess.root.body=Serah Thornwell. I administer Gaia's protections and teach others about Her grace. The inn provides shelter, but I cannot perform essential rites wedged into a small room and surrounded by noise. I require a dedicated altar outside: paths, seating, and a statue where people can pray without inhaling kitchen smoke.
+aetherhaven.dialogue.aetherhaven_priestess.root.body=Serah Thornwell. I administer Gaia's protections and teach others about Her grace. The inn provides shelter, but I cannot perform essential rites wedged into a small room and surrounded by noise.
+aetherhaven.dialogue.aetherhaven_priestess.root.body.page2=I require a dedicated altar outside: paths, seating, and a statue where people can pray without inhaling kitchen smoke.
 aetherhaven.dialogue.aetherhaven_priestess.root.c0=You wanted to speak about a home.
 aetherhaven.dialogue.aetherhaven_priestess.root.c1=You're registered on the bookshelf as requested.
 aetherhaven.dialogue.aetherhaven_priestess.root.c2=The house is still unfinished.
@@ -11,7 +12,8 @@ aetherhaven.dialogue.aetherhaven_priestess.root.c6=You said you needed ground fo
 aetherhaven.dialogue.aetherhaven_priestess.root.c7=I'll leave you to it.
 aetherhaven.dialogue.aetherhaven_priestess.root.speaker=Serah Thornwell
 aetherhaven.dialogue.aetherhaven_priestess.draught_hub.speaker=Serah Thornwell
-aetherhaven.dialogue.aetherhaven_priestess.draught_hub.body=The altar has opened a channel. Bring a flask and I can refill it, widen how much it holds, or strengthen its healing. When you need full mending, ask me here. That stays separate from the draught.
+aetherhaven.dialogue.aetherhaven_priestess.draught_hub.body=The altar has opened a channel. Bring a flask and I can refill it, widen how much it holds, or strengthen its healing.
+aetherhaven.dialogue.aetherhaven_priestess.draught_hub.body.page2=When you need full mending, ask me here. That stays separate from the draught.
 aetherhaven.dialogue.aetherhaven_priestess.draught_hub.c_quest=About the undead hunt for the draught.
 aetherhaven.dialogue.aetherhaven_priestess.draught_hub.c_progress=I am still clearing the restless dead.
 aetherhaven.dialogue.aetherhaven_priestess.draught_hub.c_turnin=The hunt is finished. I am ready for the draught.
@@ -65,14 +67,16 @@ aetherhaven.dialogue.aetherhaven_priestess.serah_house_accepted.speaker=Serah Th
 aetherhaven.dialogue.aetherhaven_priestess.serah_house_finish.body=Blessings upon you. A humble place for comfortable rest is exactly what I needed.
 aetherhaven.dialogue.aetherhaven_priestess.serah_house_finish.c0=You deserve it.
 aetherhaven.dialogue.aetherhaven_priestess.serah_house_finish.speaker=Serah Thornwell
-aetherhaven.dialogue.aetherhaven_priestess.serah_house_offer.body=The altar serves everyone. I still require a small house of my own, same as anyone else, so I am not living out of the inn hall indefinitely. Build it using the standard token, then register me on the bookshelf when it's ready.
+aetherhaven.dialogue.aetherhaven_priestess.serah_house_offer.body=The altar serves everyone. I still require a small house of my own, same as anyone else, so I am not living out of the inn hall indefinitely.
+aetherhaven.dialogue.aetherhaven_priestess.serah_house_offer.body.page2=Build it using the standard token, then register me on the bookshelf when it's ready.
 aetherhaven.dialogue.aetherhaven_priestess.serah_house_offer.c0=I'll stake a house plot for you.
 aetherhaven.dialogue.aetherhaven_priestess.serah_house_offer.c1=Another time.
 aetherhaven.dialogue.aetherhaven_priestess.serah_house_offer.speaker=Serah Thornwell
 aetherhaven.dialogue.aetherhaven_priestess.serah_house_remind.body=Construction takes time. When the house is done, register me on the bookshelf, then come talk with me.
 aetherhaven.dialogue.aetherhaven_priestess.serah_house_remind.c0=I'll come back.
 aetherhaven.dialogue.aetherhaven_priestess.serah_house_remind.speaker=Serah Thornwell
-aetherhaven.dialogue.aetherhaven_priestess.serah_quest_altar.body=Stake a Gaia altar plot: paths, stools, and the statue where I can stand and folk can sit. I will provide the placement requirements. Use your staff and pay the sign cost. When built, meet me at the statue so we can consecrate it properly.
+aetherhaven.dialogue.aetherhaven_priestess.serah_quest_altar.body=Stake a Gaia altar plot: paths, stools, and the statue where I can stand and folk can sit. I will provide the placement requirements.
+aetherhaven.dialogue.aetherhaven_priestess.serah_quest_altar.body.page2=Use your staff and pay the sign cost. When built, meet me at the statue so we can consecrate it properly.
 aetherhaven.dialogue.aetherhaven_priestess.serah_quest_altar.c0=We'll get it built.
 aetherhaven.dialogue.aetherhaven_priestess.serah_quest_altar.c1=Not right now.
 aetherhaven.dialogue.aetherhaven_priestess.serah_quest_altar.speaker=Serah Thornwell

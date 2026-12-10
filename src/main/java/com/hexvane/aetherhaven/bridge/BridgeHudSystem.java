@@ -15,7 +15,9 @@ import com.hypixel.hytale.server.core.inventory.InventoryComponent;
 import com.hypixel.hytale.server.core.inventory.ItemStack;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import java.util.Map;
+import org.joml.Vector3d;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
@@ -68,7 +70,11 @@ final class BridgeHudSystem extends EntityTickingSystem<EntityStore> {
         ItemStack hand = InventoryComponent.getItemInHand(commandBuffer, ref);
         boolean holding = hand != null && !hand.isEmpty() && BridgeBuilderInteraction.ITEM_ID.equals(hand.getItemId());
         CustomUIHud existing = player.getHudManager().getCustomHud(BridgeBuilderHud.HUD_KEY);
+        BridgeSessions.Session guideSession = BridgeSessions.peek(id);
         if (!holding || player.getPageManager().getCustomPage() != null) {
+            if (guideSession != null) {
+                BridgeBuildService.hideGuide(playerRef, guideSession);
+            }
             if (existing instanceof BridgeBuilderHud shown) {
                 shown.preview(playerRef, null);
                 player.getHudManager().removeCustomHud(playerRef, BridgeBuilderHud.HUD_KEY);
@@ -79,6 +85,12 @@ final class BridgeHudSystem extends EntityTickingSystem<EntityStore> {
         BridgeSessions.Session session = BridgeSessions.peek(id);
         if (session != null && session.first != null && !store.getExternalData().getWorld().getName().equals(session.worldName)) {
             session.clearEnds();
+        }
+        if (session != null) {
+            TransformComponent at = store.getComponent(ref, TransformComponent.getComponentType());
+            if (at != null) {
+                BridgeBuildService.drawGuide(playerRef, session, new Vector3d(at.getPosition()));
+            }
         }
         boolean free = player.getGameMode() == GameMode.Creative;
         BridgeBuilderHud.View view = view(playerRef, session, free);

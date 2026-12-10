@@ -38,5 +38,8 @@
         }
       ]
     }
+  },
+  "Tags": {
+    "AetherhavenToolBag": ["Allow"]
   }
 }

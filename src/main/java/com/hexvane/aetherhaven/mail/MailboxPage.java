@@ -293,6 +293,13 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
 
     @Nonnull
     static Message body(@Nullable MailLetter letter, @Nonnull TownMail.Entry entry, @Nonnull String townName) {
+        return body(letter, entry, townName, id -> Item.getAssetMap().getAsset(id));
+    }
+
+    /** @param items looks up the gift item by id */
+    @Nonnull
+    static Message body(@Nullable MailLetter letter, @Nonnull TownMail.Entry entry, @Nonnull String townName,
+            @Nonnull java.util.function.Function<String, Item> items) {
         if (letter == null) {
             return Message.raw("");
         }
@@ -303,13 +310,18 @@ public final class MailboxPage extends AetherhavenInteractiveCustomUIPage<Mailbo
             VillagerDefinition def = plugin.getVillagerDefinitionCatalog().byNpcRoleId(role);
             villagerName = def == null || def.getDisplayName() == null ? role : def.getDisplayName();
         }
-        Message gift = Message.translation(LANG + "page.giftFallback");
         String giftId = entry.params().get("gift");
-        Item item = giftId == null ? null : Item.getAssetMap().getAsset(giftId);
-        if (item != null) {
-            gift = Message.translation(item.getTranslationKey());
-        }
-        return Message.translation(letter.bodyLangKey()).param("town", townName).param("villager", villagerName).param("gift", gift);
+        Item item = giftId == null ? null : items.apply(giftId);
+        return Message.translation(letter.bodyLangKey()).param("town", townName).param("villager", villagerName).param("gift", itemName(item));
+    }
+
+    /**
+     * An item's name as the game shows it. Recipe pages and other items whose name takes arguments
+     * ({@code Recipe: {itemName}}) need the item's own name arguments, which only {@link Item#getTranslationMessage()} carries.
+     */
+    @Nonnull
+    static Message itemName(@Nullable Item item) {
+        return item == null ? Message.translation(LANG + "page.giftFallback") : item.getTranslationMessage();
     }
 
     /** Item id and count label for each enclosure, gold first. */

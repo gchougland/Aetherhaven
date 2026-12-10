@@ -24,8 +24,13 @@ public record OutpostPlan(
     @Nonnull List<Material> materials,
     @Nullable String product,
     @Nonnull List<String> specialties,
-    @Nonnull List<Stage> stages
+    @Nonnull List<Stage> stages,
+    int purchaseGold
 ) {
+    public OutpostPlan(String id, String repairedPrefab, String constructionId, int beds, String keystone,
+        List<Material> materials, String product, List<String> specialties, List<Stage> stages) {
+        this(id, repairedPrefab, constructionId, beds, keystone, materials, product, specialties, stages, 0);
+    }
     public OutpostPlan {
         materials = List.copyOf(materials);
         specialties = List.copyOf(specialties);

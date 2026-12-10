@@ -154,7 +154,7 @@ public final class StablesCheckCommand extends AbstractAsyncCommand {
             "whistle", "item " + horse.whistleItem() + " did not load");
         require(horse.priceGold() > 0 && horse.priceGold() % 5 == 0, "price", "not a multiple of five");
         require(StablesPolicy.check(true, false, true, true) == StablesPolicy.Refusal.NONE, "rules", "a first horse was refused");
-        require(StablesPolicy.check(true, true, true, true) == StablesPolicy.Refusal.ALREADY_OWNED, "rules", "a second horse was sold");
+        require(StablesPolicy.check(true, true, true, true) == StablesPolicy.Refusal.HERD_FULL, "rules", "a horse past the limit was sold");
         require(
             StablesPolicy.check(true, false, false, true) == StablesPolicy.Refusal.PADDOCK_NOT_LOADED,
             "rules", "a sale went ahead with the paddock unloaded");

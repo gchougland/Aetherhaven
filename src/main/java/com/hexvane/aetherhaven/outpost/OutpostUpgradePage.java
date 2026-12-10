@@ -130,43 +130,43 @@ public final class OutpostUpgradePage extends AetherhavenInteractiveCustomUIPage
             close();
             return;
         }
-        c.set("#UpgradeTitle.Text", text("title"));
-        c.set("#UpgradeOutpostName.Text", OutpostRepairService.outpostName(world, outpost));
-        c.set("#UpgradeOutpostState.Text", OutpostClaimService.text("page.state." + outpost.stage().toLowerCase(Locale.ROOT))
+        c.set("#UpgradeTitle.TextSpans", text("title"));
+        c.set("#UpgradeOutpostName.TextSpans", OutpostRepairService.outpostName(world, outpost));
+        c.set("#UpgradeOutpostState.TextSpans", OutpostClaimService.text("page.state." + outpost.stage().toLowerCase(Locale.ROOT))
             .param("town", town.getDisplayName()));
 
         // ---- the two stages ----
-        c.set("#NowLabel.Text", text("now"));
-        c.set("#NowName.Text", stageName(v.current()));
+        c.set("#NowLabel.TextSpans", text("now"));
+        c.set("#NowName.TextSpans", stageName(v.current()));
         c.set("#NowPicture.AssetPath", picture(plan, v.current()));
-        c.set("#NextLabel.Text", v.running() != null ? text("building") : text("next"));
-        c.set("#NextName.Text", v.next() == null ? text("last") : stageName(v.next()));
+        c.set("#NextLabel.TextSpans", v.running() != null ? text("building") : text("next"));
+        c.set("#NextName.TextSpans", v.next() == null ? text("last") : stageName(v.next()));
         c.set("#NextPicture.AssetPath", picture(plan, v.next() == null ? v.current() : v.next()));
 
         // ---- what changes, with a picture on every row ----
         boolean last = v.next() == null;
-        c.set("#ChangesHeading.Text", text(last ? "changes.last" : "changes"));
-        c.set("#RingName.Text", text("ring"));
-        c.set("#RingNow.Text", text("blocks").param("count", Integer.toString(v.radiusNow())));
-        c.set("#RingNext.Text", last ? Message.raw("-") : text("blocks").param("count", Integer.toString(v.radiusNext())));
-        c.set("#BedsName.Text", text("beds"));
-        c.set("#BedsNow.Text", Message.raw(Integer.toString(v.bedsNow())));
-        c.set("#BedsNext.Text", Message.raw(last ? "-" : Integer.toString(v.bedsNext())));
-        c.set("#CrewName.Text", text("crew"));
-        c.set("#CrewNow.Text", Message.raw(Integer.toString(OutpostRepair.crewCap(outpost.stage()))));
-        c.set("#CrewNext.Text", Message.raw(last ? "-" : Integer.toString(v.crewCapNext())));
-        c.set("#PlotsName.Text", text("plots"));
-        c.set("#PlotsNow.Text", kinds(v.current()));
-        c.set("#PlotsNext.Text", last ? Message.raw("-") : kinds(v.next()));
+        c.set("#ChangesHeading.TextSpans", text(last ? "changes.last" : "changes"));
+        c.set("#RingName.TextSpans", text("ring"));
+        c.set("#RingNow.TextSpans", text("blocks").param("count", Integer.toString(v.radiusNow())));
+        c.set("#RingNext.TextSpans", last ? Message.raw("-") : text("blocks").param("count", Integer.toString(v.radiusNext())));
+        c.set("#BedsName.TextSpans", text("beds"));
+        c.set("#BedsNow.TextSpans", Message.raw(Integer.toString(v.bedsNow())));
+        c.set("#BedsNext.TextSpans", Message.raw(last ? "-" : Integer.toString(v.bedsNext())));
+        c.set("#CrewName.TextSpans", text("crew"));
+        c.set("#CrewNow.TextSpans", Message.raw(Integer.toString(OutpostRepair.crewCap(outpost.stage()))));
+        c.set("#CrewNext.TextSpans", Message.raw(last ? "-" : Integer.toString(v.crewCapNext())));
+        c.set("#PlotsName.TextSpans", text("plots"));
+        c.set("#PlotsNow.TextSpans", kinds(v.current()));
+        c.set("#PlotsNext.TextSpans", last ? Message.raw("-") : kinds(v.next()));
 
         // ---- cost ----
-        c.set("#CostHeading.Text", text("cost"));
-        c.set("#GoldName.Text", text("gold"));
+        c.set("#CostHeading.TextSpans", text("cost"));
+        c.set("#GoldName.TextSpans", text("gold"));
         int gold = v.next() == null ? 0 : v.next().gold();
-        c.set("#GoldCount.Text", v.running() != null ? text("gold.paid") : text("gold.count").param("gold", Integer.toString(gold)).param("have", Long.toString(v.goldAvailable())));
+        c.set("#GoldCount.TextSpans", v.running() != null ? text("gold.paid") : text("gold.count").param("gold", Integer.toString(gold)).param("have", Long.toString(v.goldAvailable())));
         c.set("#GoldCount.Style.TextColor", v.running() != null || v.goldAvailable() >= gold ? "#d8ccb8" : "#c98a84");
         List<MaterialRequirement> lines = bill(v.next());
-        c.set("#BillHeading.Text", text(lines.isEmpty() ? "bill.none" : "bill"));
+        c.set("#BillHeading.TextSpans", text(lines.isEmpty() ? "bill.none" : "bill"));
         c.clear(BILL_ROWS);
         for (int i = 0; i < lines.size(); i++) {
             MaterialRequirement line = lines.get(i);
@@ -176,9 +176,9 @@ public final class OutpostUpgradePage extends AetherhavenInteractiveCustomUIPage
             if (icon != null && !icon.isBlank()) {
                 c.set(row + " #MaterialImage.AssetPath", icon);
             }
-            c.set(row + " #MaterialName.Text", Message.raw(UiMaterialLabels.displayLabelFor(line)));
+            c.set(row + " #MaterialName.TextSpans", Message.raw(UiMaterialLabels.displayLabelFor(line)));
             c.set(row + " #MaterialBar.Visible", false);
-            c.set(row + " #MaterialCount.Text", Message.raw(Integer.toString(line.getCount())));
+            c.set(row + " #MaterialCount.TextSpans", Message.raw(Integer.toString(line.getCount())));
             c.set(row + " #MaterialCount.Style.TextColor", "#d8ccb8");
         }
 
@@ -194,14 +194,14 @@ public final class OutpostUpgradePage extends AetherhavenInteractiveCustomUIPage
         } else {
             status = OutpostUpgradeService.refusalMessage(d, v.next());
         }
-        c.set("#UpgradeStatus.Text", status);
+        c.set("#UpgradeStatus.TextSpans", status);
         if (diamond) {
-            c.set("#StandardButton.Text", text("button.standard"));
+            c.set("#StandardButton.TextSpans", text("button.standard"));
             c.set("#StartButton.Visible", !last && v.running() == null);
             c.set("#CostPanel.Visible", !last);
             e.addEventBinding(CustomUIEventBindingType.Activating, "#StandardButton", new EventData().append("Action", "Standard"), false);
         }
-        c.set("#StartButton.Text", v.running() != null ? text("button.standard") : text("button.start").param("stage", stageName(v.next())));
+        c.set("#StartButton.TextSpans", v.running() != null ? text("button.standard") : text("button.start").param("stage", stageName(v.next())));
         c.set("#StartButton.Disabled", v.running() == null && !d.ok());
         e.addEventBinding(CustomUIEventBindingType.Activating, "#StartButton", new EventData().append("Action", v.running() != null ? "Standard" : "Start"), false);
     }

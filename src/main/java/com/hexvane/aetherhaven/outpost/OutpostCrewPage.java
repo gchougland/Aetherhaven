@@ -87,8 +87,8 @@ public final class OutpostCrewPage extends AetherhavenInteractiveCustomUIPage<Ou
             return;
         }
         int cap = OutpostRepair.crewCap(outpost.stage());
-        c.set("#CrewTitle.Text", text("title"));
-        c.set("#CrewIntro.Text", notice != null ? notice : text("intro").param("cap", Integer.toString(cap)));
+        c.set("#CrewTitle.TextSpans", text("title"));
+        c.set("#CrewIntro.TextSpans", notice != null ? notice : text("intro").param("cap", Integer.toString(cap)));
         c.clear(ROWS);
         List<OutpostRepairService.Candidate> rows = OutpostRepairService.candidates(world, plugin, town, outpost);
         for (int i = 0; i < rows.size(); i++) {
@@ -96,12 +96,12 @@ public final class OutpostCrewPage extends AetherhavenInteractiveCustomUIPage<Ou
             c.append(ROWS, diamond ? "Aetherhaven/OutpostCrewRow_Diamond.ui" : "Aetherhaven/OutpostCrewRow.ui");
             String row = ROWS + "[" + i + "]";
             c.set(row + " #CrewPortrait.AssetPath", who.portrait());
-            c.set(row + " #CrewName.Text", Message.raw(who.name()));
-            c.set(row + " #CrewPosting.Text", text("posting." + who.posting()));
-            c.set(row + " #CrewWhy.Text", who.why() == null ? Message.raw("")
+            c.set(row + " #CrewName.TextSpans", Message.raw(who.name()));
+            c.set(row + " #CrewPosting.TextSpans", text("posting." + who.posting()));
+            c.set(row + " #CrewWhy.TextSpans", who.why() == null ? Message.raw("")
                 : text("why." + who.why().name().toLowerCase(Locale.ROOT)).param("cap", Integer.toString(cap)));
-            c.set(row + " #CrewSkillLevel.Text", text("skill").param("level", Integer.toString(who.buildingSkill())));
-            c.set(row + " #CrewSkillRate.Text", text("pace").param("seconds",
+            c.set(row + " #CrewSkillLevel.TextSpans", text("skill").param("level", Integer.toString(who.buildingSkill())));
+            c.set(row + " #CrewSkillRate.TextSpans", text("pace").param("seconds",
                 String.format(Locale.ROOT, "%.1f", BuildingOrders.duration(who.buildingSkill(), OutpostRepair.BENCH_TIER))));
             if (diamond) {
                 c.set(row + " #OnCrew.Visible", who.onCrew());
@@ -113,21 +113,21 @@ public final class OutpostCrewPage extends AetherhavenInteractiveCustomUIPage<Ou
                     .append("@Ticked", row + " #CrewCheck.Value"), false);
         }
         c.set("#CrewEmpty.Visible", rows.isEmpty());
-        c.set("#CrewEmpty.Text", text("empty"));
+        c.set("#CrewEmpty.TextSpans", text("empty"));
 
         List<OutpostRepair.Worker> crew = OutpostRepairService.workers(plugin, town, outpost);
         double rate = OutpostRepair.crewRate(crew);
         // The crew's numbers are those of its job now: the repair, an upgrade or a building in the ring.
         OutpostRepairService.Job job = OutpostRepairService.jobOf(town, outpost);
         OutpostRecord.Repair r = job == null ? outpost.repair() : job.progress();
-        c.set("#SummaryCrew.Text", text("summary.crew").param("count", Integer.toString(crew.size()))
+        c.set("#SummaryCrew.TextSpans", text("summary.crew").param("count", Integer.toString(crew.size()))
             .param("cap", Integer.toString(cap)).param("rate", String.format(Locale.ROOT, "%.2f", rate)));
         double left = OutpostRepair.secondsToFinish(r.workTotal, r.earned, rate);
-        c.set("#SummaryTime.Text", crew.isEmpty() ? text("summary.none")
+        c.set("#SummaryTime.TextSpans", crew.isEmpty() ? text("summary.none")
             : r.bill == null ? text("summary.counting")
             : text("summary.time").param("time", plainTime(left))
                 .param("blocks", Integer.toString(Math.max(0, r.workTotal - (int) Math.floor(r.earned)))));
-        c.set("#CrewDone.Text", text("done"));
+        c.set("#CrewDone.TextSpans", text("done"));
         e.addEventBinding(CustomUIEventBindingType.Activating, "#CrewDone", new EventData().append("Action", "Done"), false);
     }
 

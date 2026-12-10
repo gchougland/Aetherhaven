@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
@@ -28,10 +29,21 @@ import org.junit.jupiter.api.Test;
  */
 class UiAtlasBudgetTest {
     private static final Path UI = Path.of("src/main/resources/Common/UI/Custom");
-    /** Sum of width x height over every PNG under Common/UI/Custom (both densities count). */
-    private static final long BUDGET_PIXELS = 2_500_000L;
+    /**
+     * Sum of width x height over every PNG under Common/UI/Custom (both densities count). Raised from 2.5 to 5 MPx on
+     * 2026-12-02 for the Diamond UI art (about 2.7 MPx, already trimmed) once it moved into this pack. Halving its
+     * {@code @2x} pieces was tested and visibly softened their edges at higher UI scales. 4.0 shipped with 6.12 MPx.
+     */
+    private static final long BUDGET_PIXELS = 5_000_000L;
     /** No single UI texture may be larger than this (a 592 x 592 square). */
     private static final long MAX_TEXTURE_PIXELS = 350_000L;
+    /**
+     * Base-game textures this pack replaces at the same path, with the base game's size in pixels. A replacement takes the
+     * base texture's place in the atlas instead of adding to it, so it only has to stay no larger than the base one.
+     * BackgroundModal: the base game's 3840 x 1074 modal background redrawn at half size, which saves about 3.1 MPx.
+     */
+    private static final Map<String, Long> BASE_GAME_OVERRIDES = Map.of(
+        "Common/BackgroundModal@2x.png", 3840L * 1074L);
 
     @Test
     void customUiTexturesStayWithinTheAtlasBudget() throws IOException {
@@ -43,9 +55,15 @@ class UiAtlasBudgetTest {
             for (Path png : files.filter(p -> p.toString().toLowerCase().endsWith(".png")).sorted().toList()) {
                 int[] size = pngSize(png);
                 long pixels = (long) size[0] * size[1];
-                total += pixels;
+                String rel = UI.relativize(png).toString().replace('\\', '/');
                 count++;
-                String line = UI.relativize(png).toString().replace('\\', '/') + " " + size[0] + "x" + size[1];
+                Long base = BASE_GAME_OVERRIDES.get(rel);
+                if (base != null) {
+                    assertTrue(pixels <= base, rel + " replaces a base-game texture and must not be larger than it");
+                    continue;
+                }
+                total += pixels;
+                String line = rel + " " + size[0] + "x" + size[1];
                 if (pixels > MAX_TEXTURE_PIXELS) tooLarge.add(line);
                 if (pixels >= 100_000) biggest.add(line);
             }

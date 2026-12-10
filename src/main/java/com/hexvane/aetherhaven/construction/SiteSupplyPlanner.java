@@ -36,6 +36,7 @@ public final class SiteSupplyPlanner {
 
     /** Materials for this building under the town's difficulty, exactly as the plot sign asks for them. */
     public static List<MaterialRequirement> required(TownRecord town, AetherhavenPlugin plugin, PlotInstance plot) {
+        if (plot.getBridgeSite() != null) return plot.getBridgeSite().materials();
         ConstructionDefinition definition = plugin.getConstructionCatalog().get(plot.getConstructionId());
         if (definition == null) return List.of();
         return EffectiveBuildingCosts.forDefinition(definition, town.effectiveDifficultyForGameplay(), plugin.getPrefabMaterialsCatalog())

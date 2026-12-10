@@ -343,6 +343,7 @@ public final class ShopDisplays {
         record.setPlacedBy(placer);
         record.setPlacedItemId(fixtureId);
         ShopSpotBlock block = new ShopSpotBlock(record.getSpotId().toString(), townId.toString(), plotId.toString(), true, "", true);
+        block.applyRecord(record);
         if (!ShopSpotBlockUtil.writeBlockComponent(world, pos, block) && attempt < 3) {
             // The block entity is made a moment after the block; try again on the next task.
             world.execute(() -> finishPlace(world, plugin, pos, townId, plotId, placer, fixtureId, pr, attempt + 1));
@@ -391,7 +392,7 @@ public final class ShopDisplays {
         }
         ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
         ShopSpotRecord record = registry.getAtBlock(pos.x, pos.y, pos.z);
-        if (record == null) {
+        if (record == null || !ShopSpotDisplayService.isSpotChunkLoaded(world, record)) {
             return;
         }
         BlockType bt = ChunkSectionBlockUtil.blockType(world, pos.x, pos.y, pos.z);
@@ -624,6 +625,7 @@ public final class ShopDisplays {
     public static void onGameMinute(@Nonnull World world, @Nonnull AetherhavenPlugin plugin) {
         world.execute(() -> {
             try {
+                com.hexvane.aetherhaven.shopspot.ShopSpotBootstrap.restoreLoadedDisplays(world, plugin);
                 sweepLostDisplays(world, plugin);
                 clearHandedBack(world, plugin);
                 ShopStockRestock.run(world, plugin);
@@ -642,7 +644,7 @@ public final class ShopDisplays {
         ShopSpotRegistry registry = AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin);
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         for (ShopSpotRecord r : registry.allRecords()) {
-            if (r.getPlacedBy() == null || !ChunkSectionBlockUtil.isChunkInMemory(world, r.getBlockX(), r.getBlockZ())) {
+            if (r.getPlacedBy() == null || !ShopSpotDisplayService.isSpotChunkLoaded(world, r)) {
                 continue;
             }
             TownRecord town = tm.getTown(r.getTownId());
@@ -847,15 +849,11 @@ public final class ShopDisplays {
     /** The refusal for listing an item a display does not take, naming what it takes. */
     @Nonnull
     public static Message wrongKind(@Nonnull List<String> takes) {
-        List<Message> names = new ArrayList<>();
-        for (String k : takes) {
-            names.add(Message.translation(LANG + "kind." + k));
+        Message names = Message.translation(LANG + "kind." + (takes.isEmpty() ? ShopDisplayKinds.ANY : takes.getFirst()));
+        for (int i = 1; i < takes.size(); i++) {
+            names = Message.translation(LANG + (i == takes.size() - 1 ? "list.or" : "list.join"))
+                .param("left", names).param("right", Message.translation(LANG + "kind." + takes.get(i)));
         }
-        Message m = Message.translation(LANG + "list.wrongKind" + Math.min(3, Math.max(1, names.size())));
-        String[] params = {"a", "b", "c"};
-        for (int i = 0; i < Math.min(3, names.size()); i++) {
-            m = m.param(params[i], names.get(i));
-        }
-        return m;
+        return Message.translation(LANG + "list.wrongKind").param("kinds", names);
     }
 }

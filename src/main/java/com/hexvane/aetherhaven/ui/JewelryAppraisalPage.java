@@ -140,7 +140,7 @@ public final class JewelryAppraisalPage extends AetherhavenInteractiveCustomUIPa
             Item it = stack.getItem();
             Message itemName =
                 it != null && it.getTranslationKey() != null && !it.getTranslationKey().isBlank()
-                    ? Message.translation(it.getTranslationKey())
+                    ? it.getTranslationMessage()
                     : Message.raw(stack.getItemId());
             Message statusMsg =
                 JewelryMetadata.isAppraised(stack)
@@ -182,7 +182,7 @@ public final class JewelryAppraisalPage extends AetherhavenInteractiveCustomUIPa
         Item itCur = cur.getItem();
         Message selName =
             itCur != null && itCur.getTranslationKey() != null && !itCur.getTranslationKey().isBlank()
-                ? Message.translation(itCur.getTranslationKey())
+                ? itCur.getTranslationMessage()
                 : Message.raw(cur.getItemId());
         commandBuilder.set(
             "#DetailPick.TextSpans",

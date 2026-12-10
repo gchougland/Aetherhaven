@@ -1,0 +1,23 @@
+{
+  "TranslationProperties": {
+    "Name": "aetherhaven_stables.track.halfHay"
+  },
+  "Icon": "Icons/ItemsGenerated/Deco_Hay.png",
+  "PlayerAnimationsId": "Block",
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "CustomModel": "Blocks/Structures/Base_Shapes/HalfBlock.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "BlockTextures/Deco_Hay_Top.png",
+        "Weight": 1
+      }
+    ],
+    "HitboxType": "Block_Half",
+    "BlockSoundSetId": "LeavesGround",
+    "BlockParticleSetId": "Grass",
+    "PhysicalMaterialId": "Foliage",
+    "ParticleColor": "#e7bf74"
+  }
+}

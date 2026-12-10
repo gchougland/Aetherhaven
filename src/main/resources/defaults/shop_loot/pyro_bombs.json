@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "itemId": "Weapon_Bomb",
+      "weight": 2,
+      "stockMin": 5,
+      "stockMax": 15
+    },
+    {
+      "itemId": "Weapon_Bomb_Popberry",
+      "weight": 2,
+      "stockMin": 25,
+      "stockMax": 50
+    },
+    {
+      "itemId": "Weapon_Bomb_Potion_Poison",
+      "weight": 2,
+      "stockMin": 25,
+      "stockMax": 50
+    },
+    {
+      "itemId": "Aetherhaven_Mining_Bomb",
+      "weight": 2,
+      "stockMin": 25,
+      "stockMax": 50
+    }
+  ]
+}

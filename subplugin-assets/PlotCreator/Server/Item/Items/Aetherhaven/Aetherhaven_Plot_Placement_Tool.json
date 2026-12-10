@@ -19,7 +19,7 @@
       }
     ]
   },
-  "Categories": ["Items.Weapons", "Aetherhaven.All"],
+  "Categories": ["Items.Tools", "Aetherhaven.All"],
   "Icon": "Icons/ItemsGenerated/Aetherhaven_Plot_Placement_Tool.png",
   "Quality": "Common",
   "Model": "Items/Aetherhaven/Plot_Placement_Staff/Plot_Placement_Staff.blockymodel",
@@ -39,7 +39,8 @@
           "Type": "OpenCustomUI",
           "Page": { "Id": "AetherhavenPlotPlacement" }
         }
-      ]
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.plotPlacement.primary"
     },
     "Secondary": {
       "Interactions": [
@@ -47,7 +48,8 @@
           "Type": "OpenCustomUI",
           "Page": { "Id": "AetherhavenPlotPlacement" }
         }
-      ]
+      ],
+      "HudInputBindingEntry": "aetherhaven_tool_keys.aetherhaven.toolKeys.plotPlacement.secondary"
     }
   },
   "InteractionConfig": {
@@ -59,6 +61,7 @@
     "AllEntities": true
   },
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Family": ["Aetherhaven"],
     "Type": ["Tool"]
   },

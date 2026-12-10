@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:kweebec_village_oak_medium_001",
+  "nameKey": "aetherhaven_landmarks.type.kweebec_village_oak_medium_001.name",
+  "descriptionKey": "aetherhaven_landmarks.type.kweebec_village_oak_medium_001.desc",
+  "tags": [
+    "kweebec",
+    "settlement",
+    "outpost",
+    "zone1",
+    "tier2",
+    "overworld"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Homestead.png",
+    "cleared": "Aetherhaven_Landmark_Homestead.png"
+  },
+  "prefabs": [
+    "Npc.Kweebec.Oak.Camps.Kweebec_Oak_Camps_Medium_001"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        1,
+        3,
+        -6
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        -10,
+        3,
+        -7
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -41,
+      -12,
+      -26
+    ],
+    "max": [
+      38,
+      24,
+      28
+    ]
+  },
+  "entry": {
+    "min": [
+      -41,
+      -12,
+      -26
+    ],
+    "max": [
+      38,
+      24,
+      28
+    ]
+  },
+  "clearable": false,
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:kweebec_village_oak_medium_001",
+    "purchaseGold": 1500,
+    "specialties": ["farming", "mining"],
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 44
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:mage_tower_volcanic_tier4_002",
+  "nameKey": "aetherhaven_landmarks.type.mage_tower_volcanic_tier4_002.name",
+  "descriptionKey": "aetherhaven_landmarks.type.mage_tower_volcanic_tier4_002.desc",
+  "tags": [
+    "ruin",
+    "mage_tower",
+    "undead",
+    "outpost",
+    "overworld",
+    "zone4",
+    "tier4"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments.Unique.Mage_Towers.Volcanic.Tier_4.Monuments_MageTower_Volcanic_Tier4_002"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -1,
+        15,
+        11
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        6,
+        15,
+        11
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -33,
+      -6,
+      -23
+    ],
+    "max": [
+      20,
+      90,
+      34
+    ]
+  },
+  "entry": {
+    "min": [
+      -33,
+      -6,
+      -23
+    ],
+    "max": [
+      20,
+      89,
+      34
+    ]
+  },
+  "roster": {
+    "rule": "authored_guardians",
+    "slots": [
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -25.5592,
+          50.3208,
+          3.1037
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          -18.2301,
+          51.9806,
+          -10.4588
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          -16.2646,
+          40.105,
+          -0.0578
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          -12.388,
+          30.0431,
+          9.0833
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -12.1923,
+          63.0531,
+          8.4716
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -9.1409,
+          31.118,
+          -2.2932
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -7.6937,
+          24.0781,
+          2.914
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          -4.5322,
+          40.3172,
+          -13.2845
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          -1.888,
+          66.0351,
+          -1.8185
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -1.0015,
+          16.0669,
+          -1.6488
+        ]
+      },
+      {
+        "marker": "Golem_Firesteel",
+        "localPos": [
+          -0.8678,
+          50.552,
+          1.558
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          1.4449,
+          66.1788,
+          2.7029
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          1.7469,
+          45.0498,
+          -5.9126
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          3.2315,
+          40.0496,
+          -3.7123
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          3.371,
+          24.5058,
+          3.3581
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          3.5949,
+          30.1264,
+          10.9488
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          4.5302,
+          51.1304,
+          -13.463
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          5.2616,
+          55.1056,
+          16.8992
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          6.8076,
+          31.0694,
+          -11.9786
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          7.2346,
+          70.0735,
+          -8.7035
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          8.5643,
+          31.0623,
+          -10.1161
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          9.2498,
+          18.0891,
+          -11.5867
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          11.7811,
+          60.094,
+          10.6951
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          13.1574,
+          66.0604,
+          -3.5267
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          13.79,
+          28.3939,
+          10.4338
+        ]
+      }
+    ],
+    "boss": "Golem_Firesteel"
+  },
+  "clearable": true,
+  "respawn": "Never",
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:mage_tower_volcanic_tier4_002",
+    "repairedPrefab": "Aetherhaven/MageTowers/Mage_Tower_Volcanic_Tier4_002_Restored.prefab.json",
+    "constructionId": "outpost_mage_tower_volcanic_tier4_002",
+    "beds": 4,
+    "materials": [
+      {
+        "item": "resource:Rock",
+        "count": 280
+      },
+      {
+        "item": "resource:Wood_All",
+        "count": 128
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 24
+      },
+      {
+        "item": "Aetherhaven_Gold_Coin",
+        "count": 4500
+      }
+    ],
+    "product": "essences",
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 33
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

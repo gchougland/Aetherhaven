@@ -39,7 +39,7 @@ Three halls lead from the rotunda, each through a great archway with the emblems
 - **Aquarium: Reef and Deep**. Walk through the reef between two tanks, past jellies in glass columns, into the dark where the deep sea creatures live and the whale and hammerhead hang from their hoists.
 - **The Garden Court**. Every flower and mushroom grows in its own bed round a fountain, and fruit lies in trugs.
 - **Bestiary**. A hunter's lodge with hides laced on frames, feathers pinned in boxes and small finds under glass bell jars.
-- **Minerals and Gems**. A mine gallery. Each ore becomes part of the rock wall in its Seam Frame, crystals sit in split geodes and gems lie in the assayer's tray.
+- **Minerals and Gems**. A mine gallery. Each ore becomes part of the rock wall in its Seam Frame, crystals sit in split geodes and gems lie in the assayer's tray. A whole geode and a Shard of Gaia sit under glass by the door.
 - **The Stillroom**. The alchemist's health, stamina and energy plants grow tier by tier on a terraced herb bed, and every potion stands on an apothecary's rack beside the iron still.
 
 ## Arms rooms
@@ -47,7 +47,8 @@ Three halls lead from the rotunda, each through a great archway with the emblems
 - **The Forge Line** and **The High Forge**. Seven metal bays, from wood, copper and iron to thorium, cobalt, adamantite and mithril. In each bay a wooden figure wears that metal's armour, and its sword, shield and other arms rest on mounts made for them.
 - **Arms of the Peoples**. A practice salle with axes and maces on scarred posts and long blades on their rests, then a trophy of arms for each people you have fought.
 - **Relics of Orbis**. A dig, where each relic stands brushed out in its own pegged square.
-- **The Forge**. Bars cool in moulds, tools hang in their painted outlines and a blade lies on the anvil. The forge glows brighter as the room fills.
+- **The Forge**. Bars cool in moulds, tools hang on a pegboard and a blade lies on the anvil. The forge glows brighter as the room fills.
+- **The Breach Hall**. The goblin gadgets of Chapter I hang on a tool board, lie on a table and stand under glass, a wooden figure wears the Rocket Boots, the Scrap Glider hangs open from the ceiling, and the spoils of the breaches fill an assayer's tray. Once someone from your town has helped defeat the Gobliterator, its statue rises on the dais.
 
 ## Town rooms
 

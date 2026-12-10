@@ -1,0 +1,112 @@
+{
+  "id": "outpost_mage_tower_volcanic_tier5_001",
+  "displayName": "Volcanic Mage Tower",
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_mage_tower_volcanic_tier5_001.displayName",
+  "description": "Restore the tower and house alchemists who distill essences for the town.",
+  "prefabPath": "Aetherhaven/MageTowers/Mage_Tower_Volcanic_Tier5_001_Restored.prefab.json",
+  "plotAnchorOffset": [
+    1,
+    -2,
+    -3
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 4,
+  "boundsLocal": {
+    "min": [
+      -18,
+      -12,
+      -20
+    ],
+    "max": [
+      16,
+      59,
+      16
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 350
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 160
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 30
+    },
+    {
+      "itemId": "Aetherhaven_Gold_Coin",
+      "count": 6000
+    }
+  ],
+  "pois": [
+    {
+      "localX": -3,
+      "localY": 25,
+      "localZ": 6,
+      "blockTypeId": "Aetherhaven_Outpost_Stockpile",
+      "interactionKind": "NONE",
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -8,
+      "localY": 3,
+      "localZ": -2,
+      "blockTypeId": "Furniture_Human_Ruins_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 9,
+      "localY": 3,
+      "localZ": 1,
+      "blockTypeId": "Furniture_Human_Ruins_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -8,
+      "localY": 3,
+      "localZ": 3,
+      "blockTypeId": "Furniture_Human_Ruins_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 3,
+      "localY": 3,
+      "localZ": -3,
+      "blockTypeId": "Furniture_Human_Ruins_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    }
+  ],
+  "tags": [
+    "outpost",
+    "mage_tower"
+  ],
+  "styleId": "outpost",
+  "notPlaceable": true
+}

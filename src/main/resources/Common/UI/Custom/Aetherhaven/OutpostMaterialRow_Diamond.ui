@@ -1,0 +1,56 @@
+$C = "../Common.ui";
+$B = "MailboxTheme_Diamond.ui";
+@Secondary = TextButtonStyle(
+  Default: (Background: $B.@Paper, LabelStyle: $B.@QuietLabel),
+  Hovered: (Background: $B.@PaperYellow, LabelStyle: $B.@QuietLabel),
+  Pressed: (Background: $B.@Chosen, LabelStyle: $B.@QuietLabel),
+  Disabled: (Background: $B.@PaperOff, LabelStyle: $B.@QuietLabelOff),
+  Sounds: $C.@ButtonSounds);
+
+Group #OutpostMaterialEntry {
+  LayoutMode: Left;
+  Anchor: (Height: 52, Bottom: 6);
+  Padding: (Horizontal: 8, Vertical: 4);
+  Background: $B.@Cork;
+
+  // The same picture the plot construction page shows: the item's icon, or the picture of a kind ("any wood").
+  Group #MaterialIconBox {
+    LayoutMode: Full;
+    Anchor: (Width: 40, Height: 40, Right: 12, Top: 2);
+    Background: #121212;
+    Padding: 2;
+
+    AssetImage #MaterialImage {
+      Anchor: (Full: 0);
+      FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+    }
+  }
+
+  Group {
+    LayoutMode: Top;
+    FlexWeight: 1;
+
+    Label #MaterialName {
+      Anchor: (Height: 22);
+      Style: (...$C.@DefaultLabelStyle, FontSize: 14, TextColor: #f3e5c5);
+      Text: "";
+    }
+
+    $C.@ProgressBar #MaterialBar {
+      Anchor: (Height: 8, Top: 4);
+      Value: 0.0;
+    }
+  }
+
+  Label #MaterialCount {
+    Anchor: (Width: 110, Left: 12, Top: 10);
+    Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, HorizontalAlignment: End, TextColor: #c98a84);
+    Text: "";
+  }
+  TextButton #SubmitMaterial {
+    Style: @Secondary;
+    Anchor: (Width: 96, Height: 32, Left: 8, Top: 5);
+    Visible: false;
+    Text: "";
+  }
+}

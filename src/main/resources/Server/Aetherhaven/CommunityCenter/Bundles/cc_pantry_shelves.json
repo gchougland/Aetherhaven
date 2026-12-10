@@ -12,11 +12,11 @@
       "resourceTypeId": "Wood_Planks",
       "iconItemId": "Wood_Hardwood_Planks",
       "labelLangKey": "aetherhaven_community.need.anyPlanks",
-      "count": 150
+      "count": 750
     },
     {
       "itemId": "Ingredient_Bar_Iron",
-      "count": 30
+      "count": 150
     }
   ],
   "goldCoins": 0,

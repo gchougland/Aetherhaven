@@ -223,6 +223,8 @@ public final class PlotCreatorDraft {
     private Vector3i stagingChestWorldPos;
     @Nonnull
     private final List<Vector3i> placedSpecialBlocks = new ArrayList<>();
+    /** An edited building that still sells from plain Shop Spot plates: it keeps them instead of display counts. */
+    private boolean legacyShopPlates;
 
     @Nullable
     private String editingConstructionId;
@@ -1143,6 +1145,14 @@ public final class PlotCreatorDraft {
     }
 
     @Nonnull
+    public boolean hasLegacyShopPlates() {
+        return legacyShopPlates;
+    }
+
+    public void setLegacyShopPlates(boolean legacyShopPlates) {
+        this.legacyShopPlates = legacyShopPlates;
+    }
+
     public List<Vector3i> getPlacedSpecialBlocks() {
         return placedSpecialBlocks;
     }

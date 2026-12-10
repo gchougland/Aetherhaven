@@ -36,6 +36,7 @@
     ]
   },
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Family": ["Aetherhaven"],
     "Type": ["Tool"]
   }

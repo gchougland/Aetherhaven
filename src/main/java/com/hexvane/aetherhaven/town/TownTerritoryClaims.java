@@ -20,6 +20,10 @@ public final class TownTerritoryClaims {
     private TownTerritoryClaims() {}
 
     public static void migrateIfNeeded(@Nonnull TownRecord town) {
+        // The public works holder owns no land.
+        if (town.isPublicWorks()) {
+            return;
+        }
         List<ClaimedTerritoryChunkRecord> list = town.getClaimedTerritoryChunksMutable();
         if (!list.isEmpty()) {
             return;

@@ -1,5 +1,10 @@
 $C = "../Common.ui";
 
+// The Outposts tab.
+@OjHead = (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, RenderUppercase: true, TextColor: #f0e6d2);
+@OjSoft = (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true, TextColor: #c8c2b0);
+@OjPanel = (TexturePath: "../Common/ContainerPanelPatch.png", Border: 4);
+
 @JournalTabAnchor = Anchor(Width: 82, Height: 74, Right: 5, Bottom: -14);
 
 @JournalTopTabStyle = TabStyleState(
@@ -66,7 +71,18 @@ $C.@PageOverlay {
               TabButton { Id: "QUESTS"; Icon: "../quest.png"; TooltipText: "Quests"; }
               TabButton { Id: "WORK"; Icon: "../hammer.png"; TooltipText: "Work priorities"; }
               TabButton { Id: "BILLS"; Icon: "../Bill.png"; TooltipText: "Bills"; }
+              TabButton { Id: "OUTPOSTS"; Icon: "../outposts.png"; TooltipText: "Outposts"; }
               TabButton { Id: "SETTINGS"; Icon: "../cog.png"; TooltipText: "Settings"; }
+            }
+            // The Diamond journal's tab words, hidden here, so the colour the page sets them is safe in either journal.
+            Group { Visible: false; Anchor: (Width: 1, Height: 1);
+              Label #TabWordTown { Style: (TextColor: #8a7f64); Text: ""; }
+              Label #TabWordGuide { Style: (TextColor: #8a7f64); Text: ""; }
+              Label #TabWordQuests { Style: (TextColor: #8a7f64); Text: ""; }
+              Label #TabWordWork { Style: (TextColor: #8a7f64); Text: ""; }
+              Label #TabWordBills { Style: (TextColor: #8a7f64); Text: ""; }
+              Label #TabWordOutposts { Style: (TextColor: #8a7f64); Text: ""; }
+              Label #TabWordSettings { Style: (TextColor: #8a7f64); Text: ""; }
             }
           }
         }
@@ -102,6 +118,61 @@ $C.@PageOverlay {
 
               Group #WorkPage { LayoutMode: Top; FlexWeight: 1; Visible: false; }
               Group #BillsPage { LayoutMode: Top; FlexWeight: 1; Visible: false; }
+              // The Outposts tab (OutpostsJournalUi fills it). Each journal carries its own style of it.
+              Group #OutpostsPage { LayoutMode: Top; FlexWeight: 1; Visible: false;
+                Group {
+                  LayoutMode: Left; FlexWeight: 1;
+
+                  Group #OutpostListPane {
+                    LayoutMode: Top; Anchor: (Width: 360, Right: 14);
+
+                    Label #OutpostListHeading { Anchor: (Height: 24, Bottom: 4); Style: @OjHead; Text: ""; }
+                    Label #OutpostListIntro { Anchor: (Height: 38, Bottom: 6); Style: @OjSoft; Text: ""; }
+                    Label #OutpostListEmpty { Visible: false; Anchor: (Height: 90); Style: @OjSoft; Text: ""; }
+                    Group { LayoutMode: TopScrolling; FlexWeight: 1; ScrollbarStyle: $C.@DefaultScrollbarStyle;
+                      Group #OutpostRows { LayoutMode: Top; }
+                    }
+                  }
+
+                  Group #OutpostDetail {
+                    LayoutMode: Top; FlexWeight: 1;
+                    Padding: (Full: 12);
+                    Background: @OjPanel;
+
+                    Group { LayoutMode: Left; Anchor: (Height: 52, Bottom: 8);
+                      Group { LayoutMode: Top; FlexWeight: 1;
+                        Label #DetailName { Anchor: (Height: 28); Style: (...$C.@DefaultLabelStyle, FontSize: 20, RenderBold: true, TextColor: #f0e6d2); Text: ""; }
+                        Label #DetailState { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #edc486); Text: ""; }
+                      }
+                      Group { LayoutMode: Left; Anchor: (Width: 150, Top: 8);
+                        AssetImage { Anchor: (Width: 30, Height: 30, Right: 8); AssetPath: "UI/Custom/blocks.png"; }
+                        Label #DetailBeds { Anchor: (Height: 30); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true, VerticalAlignment: Center, TextColor: #d8ccb8); Text: ""; }
+                      }
+                    }
+
+                    Label #DetailNotice { Anchor: (Height: 20, Bottom: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 13, TextColor: #a8c8a8); Text: ""; }
+
+                    Group #DetailSpecialty { LayoutMode: Top; Anchor: (Height: 96, Bottom: 8);
+                      Label #DetailSpecialtyHeading { Anchor: (Height: 22, Bottom: 4); Style: @OjHead; Text: ""; }
+                      Group #DetailSpecialtyRows { LayoutMode: Left; Anchor: (Height: 66); }
+                    }
+
+                    Label #DetailPeopleHeading { Anchor: (Height: 22, Bottom: 4); Style: @OjHead; Text: ""; }
+                    Group { LayoutMode: TopScrolling; FlexWeight: 1; ScrollbarStyle: $C.@DefaultScrollbarStyle;
+                      Group #DetailPeopleRows { LayoutMode: Top; }
+                    }
+                    Label #DetailLocked { Visible: false; Anchor: (Height: 60); Style: @OjSoft; Text: ""; }
+
+                    Group { LayoutMode: Left; Anchor: (Height: 46, Top: 8); Padding: (Horizontal: 8, Vertical: 4); Background: #0f1620(0.7);
+                      Group { LayoutMode: Top; FlexWeight: 1;
+                        Label #DetailStock { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #d8ccb8); Text: ""; }
+                        Label #DetailStockNote { Anchor: (Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #94a7bb); Text: ""; }
+                      }
+                      $C.@ProgressBar #DetailStockBar { Anchor: (Width: 180, Height: 10, Top: 14); Value: 0.0; }
+                    }
+                  }
+                }
+              }
 
               Group #QuestsPage {
                 LayoutMode: Top;

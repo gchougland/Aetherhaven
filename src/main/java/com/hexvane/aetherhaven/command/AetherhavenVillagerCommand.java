@@ -2,6 +2,8 @@ package com.hexvane.aetherhaven.command;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.inn.InnPoolService;
+import com.hexvane.aetherhaven.outpost.OutpostRecord;
+import com.hexvane.aetherhaven.outpost.OutpostTerritory;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.BuildingQuestResidentReconcileService;
 import com.hexvane.aetherhaven.town.VillagerTownResetService;
@@ -35,6 +37,7 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
@@ -294,13 +297,62 @@ public final class AetherhavenVillagerCommand extends AbstractCommandCollection 
             }
             Vector3d base = new Vector3d(tc.getPosition());
             TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
-            String err = VillagerTownResetService.resetAllTownVillagersNearPlayer(world, plugin, town, tm, store, base);
+            UUIDComponent uc = store.getComponent(ref, UUIDComponent.getComponentType());
+            // Another town's outpost counts only for the player's own towns they may run quests in, and never when
+            // an explicit target names a town that is not theirs.
+            List<TownRecord> playerTowns = List.of();
+            if (uc != null) {
+                List<TownRecord> mine = tm.findAllTownsForPlayerInWorld(uc.getUuid());
+                if (mine.contains(town)) {
+                    playerTowns = mine.stream().filter(t -> t.playerHasQuestPermission(uc.getUuid())).toList();
+                }
+            }
+            ResetPlace place = resetPlaceAt(town, playerTowns, (int) Math.floor(base.x), (int) Math.floor(base.z));
+            if (place.outpost() != null) {
+                int count = VillagerTownResetService.resetOutpostResidents(world, plugin, place.town(), place.outpost());
+                playerRef.sendMessage(Message.translation(count > 0
+                        ? "aetherhaven_commands_help.aetherhaven.villager.resetOutpostDone"
+                        : "aetherhaven_commands_help.aetherhaven.villager.resetOutpostNone")
+                    .param("count", Integer.toString(count)));
+                return;
+            }
+            String err = VillagerTownResetService.resetAllTownVillagersNearPlayer(world, plugin, town, tm, store, base, true);
             if (err != null) {
                 playerRef.sendMessage(Message.translation("aetherhaven_commands_help.aetherhaven.villager.resetFailed").param("reason", err));
                 return;
             }
-            playerRef.sendMessage(Message.translation("aetherhaven_commands_help.aetherhaven.villager.resetDone"));
+            playerRef.sendMessage(Message.translation("aetherhaven_commands_help.aetherhaven.villager.resetTownDone"));
         }
+    }
+
+    /** What {@code /ah villager reset} resets: one outpost's residents, or (outpost null) the town's own villagers. */
+    record ResetPlace(@Nonnull TownRecord town, @Nullable OutpostRecord outpost) {}
+
+    /**
+     * Inside the land of an outpost of the target town, or of another town the player belongs to, the reset is that
+     * outpost's; anywhere else it is the target town's.
+     */
+    @Nonnull
+    static ResetPlace resetPlaceAt(
+        @Nonnull TownRecord target,
+        @Nonnull List<TownRecord> playerTowns,
+        int blockX,
+        int blockZ
+    ) {
+        OutpostRecord here = OutpostTerritory.outpostAtBlock(target, blockX, blockZ);
+        if (here != null) {
+            return new ResetPlace(target, here);
+        }
+        for (TownRecord other : playerTowns) {
+            if (other == target) {
+                continue;
+            }
+            here = OutpostTerritory.outpostAtBlock(other, blockX, blockZ);
+            if (here != null) {
+                return new ResetPlace(other, here);
+            }
+        }
+        return new ResetPlace(target, null);
     }
 
     private static final class RespawnSubCommand extends AbstractPlayerCommand {

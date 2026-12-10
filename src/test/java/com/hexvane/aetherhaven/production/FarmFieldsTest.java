@@ -155,6 +155,28 @@ class FarmFieldsTest {
         assertNull(FarmFieldWork.next(fields, look, new FarmFieldWork.Needs(true, 24, crop -> false, seeds::contains, crop -> true, false, cell -> false, cell -> cell.x())));
     }
 
+    @Test void whenSheFindsNothingToDoEachCellSaysWhy() {
+        var production = farm(); var fields = production.farm();
+        for (int x = 0; x < 5; x++) assertTrue(fields.paint(HOME, x, 101, 0, WHEAT));
+        var views = new HashMap<Integer, View>();
+        views.put(0, new View(true, false, WHEAT, true, false));   // ripe, but nowhere to put it
+        views.put(1, new View(true, false, WHEAT, false, false));  // growing
+        views.put(2, new View(true, false, null, false, false));   // bed broken: no soil
+        views.put(3, new View(true, true, null, false, false));    // empty, no seed
+        views.put(4, View.FAR);
+        FarmFieldWork.Look look = (slot, cell) -> views.get(cell.x());
+        var needs = new FarmFieldWork.Needs(true, 24, crop -> true, crop -> false, crop -> false, false, cell -> false, cell -> cell.x());
+        assertNull(FarmFieldWork.next(fields, look, needs));
+        var why = FarmFieldWork.explain(fields, look, needs);
+        assertEquals(1, why.get("ripe, but the stores and compost heap are full of " + WHEAT));
+        assertEquals(1, why.get("growing"));
+        assertEquals(1, why.get("empty, but no soil to till or something stands on it"));
+        assertEquals(1, why.get("empty, no seed of " + WHEAT + " and too little Life Essence"));
+        assertEquals(1, why.get("not loaded, outside town or in a workplace"));
+        assertEquals(java.util.Map.of("off duty", 1), FarmFieldWork.explain(fields, look,
+            new FarmFieldWork.Needs(false, 24, crop -> true, crop -> true, crop -> true, false, cell -> false, cell -> cell.x())));
+    }
+
     @Test void aFullBasketGoesHomeAndOffDutySheOnlyCarriesWhatSheHolds() {
         var production = farm(); var fields = production.farm();
         for (int x = 0; x < 3; x++) assertTrue(fields.paint(HOME, x, 101, 0, WHEAT));

@@ -11,6 +11,7 @@ import com.hexvane.aetherhaven.quest.QuestProgressionService;
 import com.hexvane.aetherhaven.placement.PlotFootprintUtil;
 import com.hexvane.aetherhaven.placement.PlotPlacementCommit;
 import com.hexvane.aetherhaven.placement.PlotPlacementHeights;
+import com.hexvane.aetherhaven.placement.PlotPlacementService;
 import com.hexvane.aetherhaven.placement.PlotPlacementSession;
 import com.hexvane.aetherhaven.placement.PlotPlacementSessions;
 import com.hexvane.aetherhaven.placement.PlotPlacementRotationUtil;
@@ -87,13 +88,6 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
 
     /** Coalesces {@link #scheduleRefreshPreview} when {@link #build} runs many times in one frame (avoids debug clear spam). */
     private int placementWireframeRefreshSerial;
-
-    @Nullable
-    private String lastPreviewConstructionId;
-    private int lastPreviewRotationSteps = -1;
-    @Nullable
-    private Vector3i lastPreviewOriginFloored;
-    private boolean clientPrefabPreviewActive;
 
     /** Selected plot type dropdown value (construction id or move:plotUuid). */
     @Nullable
@@ -291,22 +285,7 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
      * origin corner).
      */
     private void applyRotatePreservingFootprintCenter() {
-        AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        ConstructionDefinition def = plugin != null ? plugin.getConstructionCatalog().get(session.getConstructionId()) : null;
-        if (def == null) {
-            session.rotateClockwise90();
-            return;
-        }
-        Path prefabPath = resolvePrefabAssetPath(def.getPrefabPath());
-        if (prefabPath == null) {
-            session.rotateClockwise90();
-            return;
-        }
-        IPrefabBuffer buf = PrefabBufferUtil.getCached(prefabPath);
-        try {
-            PlotPlacementRotationUtil.rotateClockwise90PreservingFootprintCenter(session, def, buf);
-        } finally {
-        }
+        PlotPlacementService.rotate(session);
     }
 
     private static void bind(@Nonnull UIEventBuilder eventBuilder, @Nonnull String selector, @Nonnull String action) {
@@ -554,33 +533,7 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
      * unavailable). Does not run again when the preview moves.
      */
     private void captureBirdsEyeSnapshot(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
-        AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        Vector3i anchor = session.getAnchor();
-        if (plugin == null) {
-            session.setBirdsEyeSnapshot(anchor.x + 0.5, anchor.y + 0.5, anchor.z + 0.5);
-            return;
-        }
-        ConstructionDefinition def = plugin.getConstructionCatalog().get(session.getConstructionId());
-        if (def == null) {
-            session.setBirdsEyeSnapshot(anchor.x + 0.5, anchor.y + 0.5, anchor.z + 0.5);
-            return;
-        }
-        Path prefabPath = resolvePrefabAssetPath(def.getPrefabPath());
-        if (prefabPath == null) {
-            session.setBirdsEyeSnapshot(anchor.x + 0.5, anchor.y + 0.5, anchor.z + 0.5);
-            return;
-        }
-        IPrefabBuffer buf = PrefabBufferUtil.getCached(prefabPath);
-        try {
-            Vector3i prefabOrigin = def.resolvePrefabAnchorWorld(anchor, session.getPrefabYaw());
-            PlotFootprintRecord fp = PlotFootprintUtil.computeFootprint(prefabOrigin, session.getPrefabYaw(), buf, def);
-            session.setBirdsEyeSnapshot(
-                (fp.getMinX() + fp.getMaxX() + 1) / 2.0,
-                (fp.getMinY() + fp.getMaxY() + 1) / 2.0,
-                (fp.getMinZ() + fp.getMaxZ() + 1) / 2.0
-            );
-        } finally {
-        }
+        PlotPlacementService.captureOverheadFocus(session);
     }
 
     private void scheduleSmoothPan(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store, double totalDx, double totalDz) {
@@ -653,204 +606,11 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
 
     private boolean tryPlace(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
         placementError = null;
-        AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        if (plugin == null) {
-            return false;
+        String err = PlotPlacementService.tryPlace(ref, store, session);
+        if (err != null && !err.isEmpty()) {
+            placementError = err;
         }
-        UUIDComponent uc = store.getComponent(ref, UUIDComponent.getComponentType());
-        if (uc == null) {
-            return false;
-        }
-        if (session.isMoveMode()) {
-            boolean ok = PlotBuildingRelocation.tryCommit(ref, store, session, uc.getUuid());
-            if (ok && session.isMoveViaToken()) {
-                UUID movePlotId = session.getMovePlotId();
-                Player playerMove = store.getComponent(ref, Player.getComponentType());
-                CombinedItemContainer invMove =
-                    playerMove != null ? InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING) : null;
-                if (movePlotId != null && invMove != null) {
-                    PlotTokenInventory.consumeMoveToken(invMove, movePlotId);
-                }
-            }
-            return ok;
-        }
-        World world = store.getExternalData().getWorld();
-        TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
-        TownRecord town =
-            TownPlayerResolution.resolveTownForPlotPlacement(tm, world.getName(), uc.getUuid(), session.getAnchor());
-        if (town == null) {
-            sendError(store, ref, "You need a town (place a charter) first.");
-            return false;
-        }
-        if (!town.playerCanPlacePlots(uc.getUuid())) {
-            sendError(store, ref, "You do not have permission to place buildings for this town.");
-            return false;
-        }
-        ConstructionDefinition def = plugin.getConstructionCatalog().get(session.getConstructionId());
-        if (def == null) {
-            sendError(store, ref, "Unknown construction: " + session.getConstructionId());
-            return false;
-        }
-        if (def.isLegacyPlotSupport()) {
-            sendError(store, ref, "This building now comes from the marketplace.");
-            return false;
-        }
-        if (def.isNotPlaceable()) {
-            sendError(store, ref, "This building cannot be placed as a plot.");
-            return false;
-        }
-        String unloaded = unloadedBlocksError(def);
-        if (unloaded != null) {
-            sendError(store, ref, unloaded);
-            return false;
-        }
-        Player player = store.getComponent(ref, Player.getComponentType());
-        CombinedItemContainer inv =
-            player != null ? InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING) : null;
-        if (inv == null || !PlotTokenInventory.hasPlotToken(inv, def)) {
-            sendError(store, ref, "You need the plot token for this building in your inventory to place it.");
-            return false;
-        }
-        Vector3i previewAnchor = session.getAnchor();
-        Path prefabPathEarly = resolvePrefabAssetPath(def.getPrefabPath());
-        PlotPlacementHeights.ResolvedPlacement resolved;
-        if (prefabPathEarly != null) {
-            IPrefabBuffer groundBuf = PrefabBufferUtil.getCached(prefabPathEarly);
-            try {
-                resolved =
-                    PlotPlacementHeights.resolve(
-                        world, previewAnchor, def, session.getPrefabYaw(), groundBuf
-                    );
-            } finally {
-            }
-        } else {
-            Vector3i buildingAnchor = def.resolvePrefabAnchorWorld(previewAnchor, session.getPrefabYaw());
-            resolved = new PlotPlacementHeights.ResolvedPlacement(previewAnchor, buildingAnchor);
-        }
-        Vector3i placedSignPos = resolved.signCell();
-        Vector3i buildingAnchor = resolved.buildingPrefabAnchor();
-        String err =
-            prefabPathEarly != null
-                ? PlotPlacementValidator.validateWithResolvedHeights(
-                    world,
-                    tm,
-                    town,
-                    uc.getUuid(),
-                    previewAnchor,
-                    placedSignPos,
-                    buildingAnchor,
-                    session.getPrefabYaw(),
-                    def,
-                    plugin,
-                    session.getMovePlotId()
-                )
-                : PlotPlacementValidator.validate(
-                    world,
-                    tm,
-                    town,
-                    uc.getUuid(),
-                    previewAnchor,
-                    session.getPrefabYaw(),
-                    def,
-                    plugin,
-                    session.getMovePlotId()
-                );
-        if (err != null) {
-            sendError(store, ref, err);
-            return false;
-        }
-        if (!tm.isInsideTerritory(town, placedSignPos.x, placedSignPos.z)) {
-            sendError(store, ref, "Plot sign position is outside your town territory.");
-            return false;
-        }
-        if (!PlotPlacementCommit.canPlacePlotSign(world, placedSignPos, session.getPrefabYaw())) {
-            sendError(store, ref, "The plot sign needs clear space across its full width and height. Move the preview or clear that spot.");
-            return false;
-        }
-        if (!PlotTokenInventory.consumePlotToken(inv, def)) {
-            sendError(store, ref, "Could not consume plot token (inventory changed?).");
-            return false;
-        }
-        UUID plotId = UUID.randomUUID();
-        boolean placed =
-            PlotPlacementCommit.placePlotSign(
-                world,
-                placedSignPos.x,
-                placedSignPos.y,
-                placedSignPos.z,
-                session.getPrefabYaw(),
-                session.getConstructionId(),
-                plotId,
-                store
-            );
-        if (!placed) {
-            inv.addItemStack(PlotTokenInventory.createTokenStack(session.getConstructionId(), 1, null));
-            sendError(store, ref, "Could not place plot sign (blocked or invalid spot).");
-            return false;
-        }
-        Path prefabPath = prefabPathEarly != null ? prefabPathEarly : resolvePrefabAssetPath(def.getPrefabPath());
-        if (prefabPath != null) {
-            IPrefabBuffer buf = PrefabBufferUtil.getCached(prefabPath);
-            try {
-                Vector3i prefabOrigin = buildingAnchor;
-                PlotFootprintRecord fp = PlotFootprintUtil.computeFootprint(prefabOrigin, session.getPrefabYaw(), buf, def);
-                PlotInstance inst =
-                    new PlotInstance(
-                        plotId,
-                        session.getConstructionId(),
-                        PlotInstanceState.BLUEPRINTING,
-                        fp,
-                        placedSignPos.x,
-                        placedSignPos.y,
-                        placedSignPos.z,
-                        System.currentTimeMillis()
-                    );
-                inst.captureProductionLayout(def);
-                inst.setPrefabWorldPlacement(prefabOrigin.x, prefabOrigin.y, prefabOrigin.z, session.getPrefabYaw());
-                town.addPlotInstance(inst);
-                // Inside an outpost's ring the plot is the outpost's to build: only its posted crew builds it.
-                com.hexvane.aetherhaven.outpost.OutpostUpgradeService.adoptPlacedPlot(town, inst);
-            } finally {
-            }
-        } else {
-            PlotFootprintRecord mini =
-                new PlotFootprintRecord(
-                    placedSignPos.x,
-                    placedSignPos.y,
-                    placedSignPos.z,
-                    placedSignPos.x,
-                    placedSignPos.y,
-                    placedSignPos.z
-                );
-            PlotInstance miniPlot =
-                new PlotInstance(
-                    plotId,
-                    session.getConstructionId(),
-                    PlotInstanceState.BLUEPRINTING,
-                    mini,
-                    placedSignPos.x,
-                    placedSignPos.y,
-                    placedSignPos.z,
-                    System.currentTimeMillis()
-                );
-            miniPlot.captureProductionLayout(def);
-            miniPlot.setPrefabWorldPlacement(
-                buildingAnchor.x,
-                buildingAnchor.y,
-                buildingAnchor.z,
-                session.getPrefabYaw()
-            );
-            town.addPlotInstance(miniPlot);
-        }
-        // The new project appears on a Builder's yard without the player adding it by hand.
-        com.hexvane.aetherhaven.workplace.BuildingProjectAutoQueue.offer(town, town.findPlotById(plotId), uc.getUuid());
-        QuestProgressionService.onConstructionPlaced(plugin, town, session.getConstructionId());
-        tm.updateTown(town);
-        PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
-        if (pr != null) {
-            pr.sendMessage(Message.translation("aetherhaven_world_debug.aetherhaven.plotSign.placed"));
-        }
-        return true;
+        return err == null;
     }
 
     private void scheduleRefreshPreview(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
@@ -928,155 +688,18 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
     }
 
     private void refreshPreview(@Nonnull Ref<EntityStore> ref, @Nonnull Store<EntityStore> store) {
+        PlotPlacementService.refreshPreview(ref, store, session);
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
-        PlayerRef pr = store.getComponent(ref, PlayerRef.getComponentType());
-        if (plugin == null) {
-            return;
+        ConstructionDefinition def = plugin != null ? plugin.getConstructionCatalog().get(session.getConstructionId()) : null;
+        String unloaded = def != null ? PlotPlacementService.unloadedBlocksError(def) : null;
+        if (unloaded != null && !unloaded.equals(placementError)) {
+            sendError(store, ref, unloaded);
+            rebuild();
         }
-        ConstructionDefinition def = plugin.getConstructionCatalog().get(session.getConstructionId());
-        if (def == null) {
-            if (pr != null) {
-                clearClientPrefabPreview(pr);
-                PlotPlacementWireframeOverlay.clearFor(pr);
-            }
-            return;
-        }
-        String unloaded = unloadedBlocksError(def);
-        if (unloaded != null) {
-            if (pr != null) {
-                clearClientPrefabPreview(pr);
-                PlotPlacementWireframeOverlay.clearFor(pr);
-            }
-            if (!unloaded.equals(placementError)) {
-                sendError(store, ref, unloaded);
-                rebuild();
-            }
-            return;
-        }
-        IPrefabBuffer buf = resolvePrefabBuffer(def.getPrefabPath());
-        if (buf == null) {
-            if (pr != null) {
-                clearClientPrefabPreview(pr);
-                PlotPlacementWireframeOverlay.clearFor(pr);
-            }
-            return;
-        }
-        UUIDComponent uc = store.getComponent(ref, UUIDComponent.getComponentType());
-        if (uc == null) {
-            if (pr != null) {
-                clearClientPrefabPreview(pr);
-                PlotPlacementWireframeOverlay.clearFor(pr);
-            }
-            return;
-        }
-        World world = store.getExternalData().getWorld();
-        TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
-        TownRecord town =
-            TownPlayerResolution.resolveTownForPlotPlacement(tm, world.getName(), uc.getUuid(), session.getAnchor());
-        String placementErr;
-        if (town == null) {
-            placementErr = "You need a town (place a charter) first.";
-        } else if (!town.playerCanPlacePlots(uc.getUuid())) {
-            placementErr = "You do not have permission to place buildings for this town.";
-        } else {
-            placementErr =
-                PlotPlacementValidator.validate(
-                    world,
-                    tm,
-                    town,
-                    uc.getUuid(),
-                    session.getAnchor(),
-                    session.getPrefabYaw(),
-                    def,
-                    plugin,
-                    session.getMovePlotId()
-                );
-        }
-        boolean placementValid = placementErr == null;
-        Vector3i prefabOrigin = def.resolvePrefabAnchorWorld(session.getAnchor(), session.getPrefabYaw());
-                PlotFootprintRecord fp = PlotFootprintUtil.computeFootprint(prefabOrigin, session.getPrefabYaw(), buf, def);
-        if (pr != null) {
-            boolean placerNeedFull =
-                !clientPrefabPreviewActive
-                    || !session.getConstructionId().equals(lastPreviewConstructionId)
-                    || session.getRotationSteps() != lastPreviewRotationSteps;
-            syncClientPrefabPreview(pr, def, prefabOrigin);
-            PlotPlacementPreviewSync.syncSpectators(world, uc.getUuid(), session, def, prefabOrigin, placerNeedFull);
-            PlotPlacementWireframeOverlay.send(pr, fp, placementValid, town);
-            PlotAssemblyPreviewSystem.repaintFrontierAfterExternalDebugClear(ref, store);
-        }
-    }
-
-    private void syncClientPrefabPreview(
-        @Nonnull PlayerRef pr,
-        @Nonnull ConstructionDefinition def,
-        @Nonnull Vector3i prefabOriginWorld
-    ) {
-        boolean needFull =
-            !clientPrefabPreviewActive
-                || !session.getConstructionId().equals(lastPreviewConstructionId)
-                || session.getRotationSteps() != lastPreviewRotationSteps;
-        if (needFull) {
-            boolean ok =
-                PlotPlacementClientPrefabPreview.sendFull(
-                    pr,
-                    def.getPrefabPath(),
-                    session.getRotationSteps(),
-                    prefabOriginWorld,
-                    session.getPrefabYaw(),
-                    session
-                );
-            if (!ok) {
-                clearClientPrefabPreview(pr);
-                return;
-            }
-            clientPrefabPreviewActive = true;
-            lastPreviewConstructionId = session.getConstructionId();
-            lastPreviewRotationSteps = session.getRotationSteps();
-            lastPreviewOriginFloored =
-                PlotPlacementClientPrefabPreview.flooredClientPreviewOrigin(
-                    prefabOriginWorld,
-                    session,
-                    session.getPrefabYaw()
-                );
-            return;
-        }
-        PlotPlacementClientPrefabPreview.Payload payload = session.getClientPrefabPreviewPayload();
-        Vector3i floored =
-            PlotPlacementClientPrefabPreview.flooredClientPreviewOrigin(
-                prefabOriginWorld,
-                session,
-                session.getPrefabYaw()
-            );
-        if (lastPreviewOriginFloored != null && lastPreviewOriginFloored.equals(floored)) {
-            return;
-        }
-        if (payload != null) {
-            PlotPlacementClientPrefabPreview.sendPositionOnly(
-                pr,
-                prefabOriginWorld,
-                payload,
-                session.getPrefabYaw(),
-                session
-            );
-        }
-        lastPreviewOriginFloored = floored;
     }
 
     private void clearClientPrefabPreview(@Nonnull PlayerRef pr) {
-        PlotPlacementPreviewSync.hideSpectators(session.getWorld(), pr.getUuid(), session);
-        Ref<EntityStore> entityRef = pr.getReference();
-        if (entityRef != null) {
-            PlotPlacementClientPrefabPreview.clearWorldPreview(entityRef.getStore(), session);
-        }
-        if (clientPrefabPreviewActive) {
-            PlotPlacementClientPrefabPreview.hide(pr);
-        }
-        clientPrefabPreviewActive = false;
-        lastPreviewConstructionId = null;
-        lastPreviewRotationSteps = -1;
-        lastPreviewOriginFloored = null;
-        PlotPlacementClientPrefabPreview.clearSessionCache(session);
+        PlotPlacementService.clearClientPrefabPreview(pr, session);
     }
 
     /**
@@ -1162,29 +785,6 @@ public final class PlotPlacementPage extends AetherhavenInteractiveCustomUIPage<
         CombinedItemContainer inv = InventoryComponent.getCombined(store, ref, InventoryComponent.EVERYTHING);
         PlotTokenPlacementOption option = PlotTokenInventory.defaultPlacementOption(plugin, inv);
         return option != null ? option.getConstructionId() : null;
-    }
-
-    /**
-     * The prefab file, or null when it is missing or names a block or fluid that is not loaded. Everything this page
-     * reads runs on the world thread, where the engine's reader would stop the world on such a name (see
-     * {@link PrefabBlockCheck}); the file is checked as it is now, not as it was when the catalog loaded.
-     */
-    @Nullable
-    private static Path resolvePrefabAssetPath(@Nullable String key) {
-        Path path = PrefabResolveUtil.resolvePrefabPath(key);
-        return path != null && PrefabBlockCheck.missing(path).isEmpty() ? path : null;
-    }
-
-    @Nullable
-    private static IPrefabBuffer resolvePrefabBuffer(@Nullable String key) {
-        return resolvePrefabAssetPath(key) != null ? PrefabResolveUtil.resolvePrefabBuffer(key) : null;
-    }
-
-    /** The player-facing refusal for a prefab that names blocks that are not loaded, or null when it names none. */
-    @Nullable
-    private static String unloadedBlocksError(@Nonnull ConstructionDefinition def) {
-        List<String> missing = PrefabBlockCheck.missing(PrefabResolveUtil.resolvePrefabPath(def.getPrefabPath()));
-        return missing.isEmpty() ? null : "This building cannot be placed: its prefab names blocks that do not exist: " + missing;
     }
 
     public static final class PageData {

@@ -1,0 +1,11 @@
+{
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/AetherWalk/LevelUp.ogg"
+      ]
+    }
+  ],
+  "Volume": 0,
+  "MaxInstance": 4
+}

@@ -37,7 +37,7 @@ Group #OutpostResidentEntry {
 
   Group #PersonSkill {
     LayoutMode: Left;
-    Anchor: (Width: 170, Top: 10);
+    Anchor: (Width: 250, Top: 10);
 
     AssetImage #PersonSkillIcon {
       Anchor: (Width: 32, Height: 32, Right: 8);

@@ -24,6 +24,7 @@ public final class FloatingGiftsBootstrap {
         FloatingGiftComponent.register(plugin.getEntityStoreRegistry());
         plugin.getEntityStoreRegistry().registerSystem(new FloatingGiftSchedulerSystem());
         plugin.getEntityStoreRegistry().registerSystem(new FloatingGiftSystem());
+        plugin.getEntityStoreRegistry().registerSystem(new FloatingGiftProjectileHitSystem());
         plugin.getEntityStoreRegistry().registerSystem(new FloatingGiftDamagePopSystem());
         core.registerAetherhavenSubcommand(new AetherhavenFloatingGiftCommand());
     }

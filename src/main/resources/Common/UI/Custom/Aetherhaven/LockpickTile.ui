@@ -1,7 +1,7 @@
 $C = "../Common.ui";
 $L = "LockpickTheme.ui";
 // One height of one bore. The pin answers with a mark: slate pointing up (it sits higher), maroon pointing down (it
-// sits lower), a brass pin when it sets, a dropped bronze pin when it slipped, an iron plug where it cannot be.
+// sits lower), a brass pin when it sets, an iron plug where it cannot be.
 Group { Anchor: (Width: 84, Height: 42);
   Button #Tile { Anchor: (Width: 76, Height: 42); TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: $L.@CellStyle;
     Group #TileLow { Anchor: (Left: 6, Right: 6, Top: 1, Bottom: 1); Background: #2e3d55(0.62); Visible: false; HitTestVisible: false; LayoutMode: Center;
@@ -15,9 +15,6 @@ Group { Anchor: (Width: 84, Height: 42);
     Group #TileOff { Anchor: (Full: 0); Background: "LockpickCellOff.png"; Visible: false; HitTestVisible: false; }
     Group #TileSet { Anchor: (Full: 0); Background: "LockpickPinSet.png"; Visible: false; HitTestVisible: false;
       Label { Text: "SET"; Anchor: (Top: 18, Height: 22); Style: (FontSize: 12, RenderBold: true, TextColor: #4a3414, HorizontalAlignment: Center, VerticalAlignment: Center); }
-    }
-    Group #TileSlipped { Anchor: (Full: 0); Background: "LockpickPinSlipped.png"; Visible: false; HitTestVisible: false;
-      Label { Text: "SLIPPED"; Anchor: (Top: 22, Height: 18); Style: (FontSize: 11, RenderBold: true, TextColor: #f6dcb4, HorizontalAlignment: Center, VerticalAlignment: Center); }
     }
     Label #TileHeight { Anchor: (Full: 0); Style: (FontName: "Secondary", FontSize: 18, TextColor: #b8ad98, HorizontalAlignment: Center, VerticalAlignment: Center); HitTestVisible: false; }
   }

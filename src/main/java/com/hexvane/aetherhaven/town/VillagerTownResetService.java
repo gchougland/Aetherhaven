@@ -42,6 +42,7 @@ import com.hypixel.hytale.server.npc.NPCPlugin;
 import com.hypixel.hytale.server.npc.components.NPCComponent;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -97,18 +98,55 @@ public final class VillagerTownResetService {
         @Nonnull Store<EntityStore> store,
         @Nonnull Vector3d basePosition
     ) {
+        return resetAllTownVillagersNearPlayer(world, plugin, town, tm, store, basePosition, false);
+    }
+
+    /**
+     * As {@link #resetAllTownVillagersNearPlayer(World, AetherhavenPlugin, TownRecord, TownManager, Store, Vector3d)};
+     * with {@code keepOutpostResidents} the residents posted to the town's outposts are left exactly where they are
+     * (their postings, entities and records untouched) and only the town's own villagers are gathered.
+     *
+     * @return English diagnostic when reset cannot proceed safely, otherwise null
+     */
+    @Nullable
+    public static String resetAllTownVillagersNearPlayer(
+        @Nonnull World world,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull TownRecord town,
+        @Nonnull TownManager tm,
+        @Nonnull Store<EntityStore> store,
+        @Nonnull Vector3d basePosition,
+        boolean keepOutpostResidents
+    ) {
         town.migrateInnFieldsIfNeeded();
+        Set<String> keptKeys = keepOutpostResidents ? outpostResidentKeys(town) : Set.of();
+        Set<UUID> keptUuids = keptKeys.isEmpty() ? Set.of() : keptEntityUuids(town, store, keptKeys);
         // A reset gathers everyone at the player: it ends every posting, and the copies left elsewhere are tombstoned.
-        com.hexvane.aetherhaven.posting.PostingEngine.endAll(world, plugin, town, "villager_reset");
+        if (keptKeys.isEmpty()) {
+            com.hexvane.aetherhaven.posting.PostingEngine.endAll(world, plugin, town, "villager_reset");
+        } else {
+            Map<String, com.hexvane.aetherhaven.posting.NpcPosting> postings = town.getPostingsOrNull();
+            if (postings != null) {
+                for (String key : new ArrayList<>(postings.keySet())) {
+                    if (!keptKeys.contains(com.hexvane.aetherhaven.posting.Postings.normalizeKey(key))) {
+                        com.hexvane.aetherhaven.posting.PostingEngine.end(world, plugin, town, key, "villager_reset");
+                    }
+                }
+            }
+        }
         BuildingQuestResidentReconcileService.reconcileForTown(world, plugin, town, tm, store);
         // Sync visitor bindings / resident registry with completed job plots (fixes "quest completed but still visitor").
         InnPoolService.repairInnPoolForTown(world, plugin, town, tm, store, false);
-        LinkedHashMap<UUID, CapturedNpc> captured = captureNpcs(town, store, plugin);
+        LinkedHashMap<UUID, CapturedNpc> captured = captureNpcs(town, store, plugin, keptKeys);
+        captured.keySet().removeAll(keptUuids);
         InnPoolService.reconcileInnVisitorEntities(world, town, tm, store, true);
         purgeLoadedTouristCitizenDuplicates(world, store, town, captured);
+        // Loaded copies of outpost residents are never strays of this reset.
+        Set<UUID> spared = new HashSet<>(captured.keySet());
+        spared.addAll(keptUuids);
         int genericDupesPurged = 0;
         if (townHasTouristSettler(town)) {
-            genericDupesPurged = purgeDuplicateGenericTownsfolkResidents(store, town, captured.keySet());
+            genericDupesPurged = purgeDuplicateGenericTownsfolkResidents(store, town, spared);
         }
         if (genericDupesPurged > 0) {
             LOGGER.atInfo().log(
@@ -117,7 +155,7 @@ public final class VillagerTownResetService {
                 town.getTownId()
             );
         }
-        int straysPurged = purgeStrayLoadedVillagerNpcsForTownReset(store, town, tm, captured.keySet());
+        int straysPurged = purgeStrayLoadedVillagerNpcsForTownReset(store, town, tm, spared);
         if (straysPurged > 0) {
             LOGGER.atInfo().log("Reset: removed %s stray loaded villager NPC(s) for town %s", straysPurged, town.getTownId());
         }
@@ -257,7 +295,8 @@ public final class VillagerTownResetService {
                     }
                 }
                 if (townHasTouristSettler(town)) {
-                    town.getResidentNpcRecords().removeIf(VillagerTownResetService::isGenericTownsfolkResidentRecord);
+                    // Rows of residents kept at an outpost stay.
+                    town.getResidentNpcRecords().removeIf(row -> isGenericTownsfolkResidentRecord(row) && !isKeptRow(row, keptKeys));
                 }
             } else {
                 UUID spawned = spawnResidentLikeNpc(store, town, tm, c, pos, innPlot);
@@ -291,6 +330,80 @@ public final class VillagerTownResetService {
             }
         );
         return null;
+    }
+
+    /**
+     * Debug/admin: makes every resident posted to this outpost again at the outpost, through the posting system's
+     * own placement ({@link com.hexvane.aetherhaven.posting.PostingEngine#remakeAtPlace}). Nobody in town is touched.
+     * The old copies go and the new ones appear once the save has landed and a player is near the outpost.
+     *
+     * @return how many residents were set to be made again
+     */
+    public static int resetOutpostResidents(
+        @Nonnull World world,
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull TownRecord town,
+        @Nonnull com.hexvane.aetherhaven.outpost.OutpostRecord outpost
+    ) {
+        int count = 0;
+        for (String key : com.hexvane.aetherhaven.outpost.OutpostResidentsService.residentKeys(town, outpost)) {
+            if (com.hexvane.aetherhaven.posting.PostingEngine.remakeAtPlace(world, plugin, town, key, "villager_reset")) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static boolean isKeptRow(@Nonnull ResidentNpcRecord row, @Nonnull Set<String> keptKeys) {
+        if (keptKeys.isEmpty()) {
+            return false;
+        }
+        String key = com.hexvane.aetherhaven.posting.Postings.keyOf(row);
+        return key != null && keptKeys.contains(com.hexvane.aetherhaven.posting.Postings.normalizeKey(key));
+    }
+
+    /** Normalised keys of every resident posted to one of the town's outposts. */
+    @Nonnull
+    static Set<String> outpostResidentKeys(@Nonnull TownRecord town) {
+        List<com.hexvane.aetherhaven.outpost.OutpostRecord> outposts = town.peekOutposts();
+        if (outposts == null) {
+            return Set.of();
+        }
+        Set<String> out = new HashSet<>();
+        for (com.hexvane.aetherhaven.outpost.OutpostRecord outpost : outposts) {
+            for (String key : com.hexvane.aetherhaven.outpost.OutpostResidentsService.residentKeys(town, outpost)) {
+                out.add(com.hexvane.aetherhaven.posting.Postings.normalizeKey(key));
+            }
+        }
+        return out;
+    }
+
+    /** Every entity a kept posting names (canonical and tombstones) plus every loaded copy of its NPC. */
+    @Nonnull
+    private static Set<UUID> keptEntityUuids(
+        @Nonnull TownRecord town,
+        @Nonnull Store<EntityStore> store,
+        @Nonnull Set<String> keptKeys
+    ) {
+        Set<UUID> out = new HashSet<>();
+        Map<String, com.hexvane.aetherhaven.posting.NpcPosting> postings = town.getPostingsOrNull();
+        if (postings == null) {
+            return out;
+        }
+        for (com.hexvane.aetherhaven.posting.NpcPosting p : postings.values()) {
+            if (p == null || !keptKeys.contains(com.hexvane.aetherhaven.posting.Postings.normalizeKey(p.getNpcKey()))) {
+                continue;
+            }
+            if (p.getEntityUuid() != null) {
+                out.add(p.getEntityUuid());
+            }
+            out.addAll(p.getTombstones());
+            for (com.hexvane.aetherhaven.posting.PostingReconciler.LiveCopy copy
+                : com.hexvane.aetherhaven.posting.PostingEngine.liveCopies(store, town.getTownId(), p.getNpcKey())) {
+                out.add(copy.uuid());
+            }
+        }
+        return out;
     }
 
     /**
@@ -438,12 +551,16 @@ public final class VillagerTownResetService {
     private static LinkedHashMap<UUID, CapturedNpc> captureNpcs(
         @Nonnull TownRecord town,
         @Nonnull Store<EntityStore> store,
-        @Nonnull AetherhavenPlugin plugin
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull Set<String> keptKeys
     ) {
         LinkedHashMap<UUID, CapturedNpc> map = new LinkedHashMap<>();
 
         for (ResidentNpcRecord r : town.getResidentNpcRecords()) {
             if (TownVillagerBinding.isVisitorKind(r.getKind())) {
+                continue;
+            }
+            if (isKeptRow(r, keptKeys)) {
                 continue;
             }
             UUID old = r.getLastEntityUuid();
@@ -535,8 +652,8 @@ public final class VillagerTownResetService {
             map.put(old, new CapturedNpc(old, false, roleId, kind, null, true, null, null, null, false, null, null, null, false));
         }
 
-        captureHiredGuards(map, town, store, plugin);
-        captureTouristSettlers(map, town, store, plugin);
+        captureHiredGuards(map, town, store, plugin, keptKeys);
+        captureTouristSettlers(map, town, store, plugin, keptKeys);
 
         return map;
     }
@@ -549,7 +666,8 @@ public final class VillagerTownResetService {
         @Nonnull LinkedHashMap<UUID, CapturedNpc> map,
         @Nonnull TownRecord town,
         @Nonnull Store<EntityStore> store,
-        @Nonnull AetherhavenPlugin plugin
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull Set<String> keptKeys
     ) {
         for (TouristRecord rec : town.getTouristRecords()) {
             if (!isTouristSettler(rec)) {
@@ -557,6 +675,10 @@ public final class VillagerTownResetService {
             }
             String characterId = rec.getCharacterId().trim();
             if (characterId.isEmpty()) {
+                continue;
+            }
+            if (keptKeys.contains(com.hexvane.aetherhaven.posting.Postings.normalizeKey(
+                com.hexvane.aetherhaven.posting.Postings.townsfolkKey(characterId)))) {
                 continue;
             }
             UUID resolved = resolveTouristSettlerEntityUuid(store, town, rec);
@@ -864,7 +986,8 @@ public final class VillagerTownResetService {
         @Nonnull LinkedHashMap<UUID, CapturedNpc> map,
         @Nonnull TownRecord town,
         @Nonnull Store<EntityStore> store,
-        @Nonnull AetherhavenPlugin plugin
+        @Nonnull AetherhavenPlugin plugin,
+        @Nonnull Set<String> keptKeys
     ) {
         UUID guildJobPlot = null;
         PlotInstance guildPlot = town.findCompletePlotWithConstruction(
@@ -875,6 +998,10 @@ public final class VillagerTownResetService {
             guildJobPlot = guildPlot.getPlotId();
         }
         for (HiredGuardRecord rec : town.getHiredGuardRecords()) {
+            if (rec.getCharacterId() != null && keptKeys.contains(com.hexvane.aetherhaven.posting.Postings.normalizeKey(
+                com.hexvane.aetherhaven.posting.Postings.guardKey(rec.getCharacterId())))) {
+                continue;
+            }
             UUID resolved = resolveGuardEntityUuid(store, town, rec);
             if (resolved == null || NIL_UUID.equals(resolved)) {
                 continue;

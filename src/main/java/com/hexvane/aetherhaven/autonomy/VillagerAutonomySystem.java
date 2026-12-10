@@ -520,8 +520,10 @@ public final class VillagerAutonomySystem extends EntityTickingSystem<EntityStor
         )) {
             return;
         }
-        // Urgent need breaks bypass nextDecisionEpochMs (same as feast gather) so work shifts interrupt immediately.
-        if (tryBeginUrgentNeedBreak(
+        // Urgent need breaks bypass nextDecisionEpochMs (same as feast gather) so work shifts interrupt immediately,
+        // except right after a failed trip: retrying the same bed every tick froze tired villagers in place.
+        boolean retryAfterFailure = autonomy.getPathFailureReason().isEmpty() || now >= autonomy.getNextDecisionEpochMs();
+        if (retryAfterFailure && tryBeginUrgentNeedBreak(
             ref, store, commandBuffer, world, npc, reg, pois, needs, binding, autonomy, now, plugin, townRecord, tc, daytime
         )) {
             return;

@@ -58,7 +58,7 @@ final class FarmFieldWorldCheck {
                 chain = chain.thenCompose(ignored -> tally(cycle(world, crop, order, at), results, report, "Scarecrow Fields " + item,
                     "plan, till, seed, sow, water, growth, harvest, replant, wear, compost, rotation, favoured sprout, Golden Harvest, stores and save passed."));
             }
-            int scarecrow = offset++, legacy = offset++, automatic = offset++, almanac = offset;
+            int scarecrow = offset++, legacy = offset++, automatic = offset++, almanac = offset++, built = offset++, filled = offset;
             chain = chain.thenCompose(ignored -> tally(secondScarecrow(world, scarecrow), results, report, "Scarecrow Fields second Scarecrow",
                 "block, claim, limit, reach, farmyard, own plan, wider reach and release passed."));
             chain = chain.thenCompose(ignored -> tally(oldFieldWork(world, legacy), results, report, "Scarecrow Fields old save with field work",
@@ -67,6 +67,10 @@ final class FarmFieldWorldCheck {
                 "stays automatic until a plan is painted, keeps its stock and gets its first seeds once."));
             chain = chain.thenCompose(ignored -> tally(almanacAndItems(world, almanac), results, report, "Scarecrow Fields Almanac and Golden Harvest",
                 "weeks on the game's own clock, a week boundary, favoured crops, the item, its shop price and every villager's love passed."));
+            chain = chain.thenCompose(ignored -> tally(filledFromPage(world, filled), results, report, "Scarecrow Fields Fill button",
+                "a farm on automatic production filled with wheat from its screen keeps the plan through a save and a reload, and she chooses the ripe bed."));
+            chain = chain.thenCompose(ignored -> tally(newFarm(world, built), results, report, "Scarecrow Fields newly built farm",
+                "the crops it was built with became its plan through the real build completion, she chooses the ripe bed and harvests it, and nothing outside the farm or not yet learnt was planned."));
             return chain.whenComplete((done, error) -> universe.removeWorld(name));
         });
     }
@@ -404,6 +408,110 @@ final class FarmFieldWorldCheck {
                 "Painting a plan did not hand the farm to the Farmer");
             require(production.getAmount("Plant_Crop_Wheat_Item") == 25, "Painting a plan lost stock");
         }));
+    }
+
+    // A newly built farm -----------------------------------------------------------------------------------------
+
+    /**
+     * A farm is built with crops already growing in its beds (the shipped farm has 48). Before the fix the Farmer
+     * stood at her post forever, because a farm with no plan only produces by itself and nothing planned those beds.
+     * This finishes a farm through the game's own build completion and checks she then has work and does it.
+     */
+    private static CompletableFuture<Void> newFarm(World world, int offset) {
+        var f = farm(world, offset, null);
+        int x = f.x(), y = f.y(), z = f.z();
+        var wheat = NativeFarmCrops.byOutput("Plant_Crop_Wheat_Item"); var lettuce = NativeFarmCrops.byOutput("Plant_Crop_Lettuce_Item");
+        var carrot = NativeFarmCrops.byOutput("Plant_Crop_Carrot_Item");
+        var a = new Point(x, y, z); var b = new Point(x + 1, y, z); var c = new Point(x + 2, y, z); var outside = new Point(x + 5, y, z);
+        var plugin = AetherhavenPlugin.get();
+        f.plot().setState(PlotInstanceState.ASSEMBLING);
+        var chain = load(world, x).thenCompose(ignored -> onWorld(world, () -> {
+            for (var p : List.of(a, b, c, outside)) f.ground(p.x(), p.z(), "Soil_Dirt_Tilled");
+            require(ChunkSectionBlockUtil.setBlockByKey(world, a.x(), y, z, wheat.block(), 0) && ChunkSectionBlockUtil.setBlockByKey(world, b.x(), y, z, lettuce.block(), 0)
+                && ChunkSectionBlockUtil.setBlockByKey(world, c.x(), y, z, carrot.block(), 0) && ChunkSectionBlockUtil.setBlockByKey(world, outside.x(), y, z, wheat.block(), 0),
+                "The farm's crops could not be placed");
+        }));
+        chain = chain.thenCompose(ignored -> after(world, () -> ripen(world, a, wheat)));
+        chain = chain.thenCompose(ignored -> eventually(world, () -> FarmFieldWorld.ripe(world, a, wheat), "The farm's wheat did not ripen", 40));
+        chain = chain.thenCompose(ignored -> onWorld(world, () -> {
+            var manager = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+            manager.putTown(f.town());
+            require(!f.production().usesFarmFields(), "The farm had a plan before it was finished");
+            com.hexvane.aetherhaven.construction.ConstructionCompleter.finishBuild(world, plugin, f.town().getOwnerUuid(), f.plot().getPlotId(),
+                new org.joml.Vector3i(x, y, z), com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation.None);
+            require(f.plot().getState() == PlotInstanceState.COMPLETE, "The farm did not finish");
+            var fields = f.fields();
+            require(f.production().usesFarmFields(), "A newly built farm with crops in its beds still has no plan, so the Farmer would only stand at her post");
+            require(fields.cell(HOME, a.x(), a.z()) != null && wheat.output().equals(fields.cell(HOME, a.x(), a.z()).crop()) && fields.cell(HOME, a.x(), a.z()).y() == y,
+                "The wheat bed was not planned as wheat");
+            require(fields.cell(HOME, b.x(), b.z()) != null && lettuce.output().equals(fields.cell(HOME, b.x(), b.z()).crop()), "The lettuce bed was not planned as lettuce");
+            var carrotCell = fields.cell(HOME, c.x(), c.z());
+            require(carrotCell == null || !carrotCell.planned(), "Carrots were planned for a Farmer who has not learnt them");
+            require(fields.plannedCount() == 2, "Ground outside the farm was planned: " + fields.plannedCount() + " cells");
+            require(FarmFields.planStandingCrops(world, f.town(), f.plot(), f.production(), f.entry()) == 0, "A farm that already has a plan was planned again");
+            // Exactly what her work service asks for, on duty.
+            var rules = FarmFieldRules.get(); var entry = f.entry();
+            var job = FarmFieldWork.next(fields, (slot, cell) -> FarmFieldWorld.view(world, f.town(), cell), new FarmFieldWork.Needs(true, rules.work().basket(),
+                crop -> FarmFields.cropIssue(f.town(), entry, crop) == null,
+                crop -> FarmFieldJobs.seedReady(f.town(), f.plot(), f.production(), crop),
+                crop -> FarmFieldJobs.harvestWanted(f.production(), entry, crop), FarmUpgrades.compostEnriches(f.production()),
+                cell -> false, cell -> Math.abs(cell.x() - x) + Math.abs(cell.z() - z)));
+            require(job != null && job.action() == FarmFieldWork.Action.HARVEST && job.cell().point().equals(a), "She does not choose the ripe wheat: " + job);
+            var cut = f.harvest(HOME, a, List.of(), PLAIN);
+            require(cut != null && cut.crops() >= 1 && fields.carried() >= 1, "She could not harvest the farm's ripe wheat");
+            require(wheat.block().equals(cropBlock(world, a)), "The harvested bed was not sown again");
+            require(wheat.equals(FarmFieldWorld.cropAt(world, outside)), "A crop outside the farm was touched");
+        }));
+        return chain;
+    }
+
+    /**
+     * The owner's report: a farm still on automatic production, filled with wheat from its screen with the Fill button.
+     * The plan must reach the town save and come back after a reload, and her work selection must find the ripe bed.
+     */
+    private static CompletableFuture<Void> filledFromPage(World world, int offset) {
+        var f = farm(world, offset, null);
+        int x = f.x(), y = f.y(), z = f.z();
+        var wheat = NativeFarmCrops.byOutput("Plant_Crop_Wheat_Item"); var carrot = NativeFarmCrops.byOutput("Plant_Crop_Carrot_Item");
+        var a = new Point(x, y, z); var b = new Point(x + 1, y, z); var c = new Point(x + 2, y, z); var d = new Point(x + 3, y, z);
+        var plugin = AetherhavenPlugin.get();
+        var chain = load(world, x).thenCompose(ignored -> onWorld(world, () -> {
+            for (var p : List.of(a, b, c)) f.ground(p.x(), p.z(), "Soil_Dirt_Tilled");
+            f.ground(d.x(), d.z(), "Soil_Dirt");
+            require(ChunkSectionBlockUtil.setBlockByKey(world, a.x(), y, z, wheat.block(), 0) && ChunkSectionBlockUtil.setBlockByKey(world, b.x(), y, z, carrot.block(), 0),
+                "The farm's crops could not be placed");
+        }));
+        chain = chain.thenCompose(ignored -> after(world, () -> ripen(world, a, wheat)));
+        chain = chain.thenCompose(ignored -> eventually(world, () -> FarmFieldWorld.ripe(world, a, wheat), "The farm's wheat did not ripen", 40));
+        chain = chain.thenCompose(ignored -> onWorld(world, () -> {
+            var manager = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
+            manager.putTown(f.town());
+            require(!f.production().usesFarmFields(), "The farm already had a plan");
+            var hint = com.hexvane.aetherhaven.workplace.FarmerFieldPage.pressForCheck(world, manager, f.town(), f.plot(), "Fill");
+            require(hint != null, "The field screen would have closed instead of filling");
+            String said = com.hypixel.hytale.server.core.util.MessageUtil.formatMessageToPlainString(hint.getFormattedMessage());
+            var fields = f.fields();
+            require(f.production().usesFarmFields() && fields.plannedCount() >= 4, "Fill did not plan the field: " + fields.plannedCount() + " cells, the screen said " + hint.getFormattedMessage().messageId + " " + said);
+            for (var p : List.of(a, b, c, d))
+                require(fields.cell(HOME, p.x(), p.z()) != null && wheat.output().equals(fields.cell(HOME, p.x(), p.z()).crop()), "Fill left a cell without wheat at " + p);
+            // Through the town save and back, as a restart would.
+            var gson = new Gson();
+            var reloaded = gson.fromJson(gson.toJson(f.town()), TownRecord.class);
+            var plot = reloaded.findPlotById(f.plot().getPlotId());
+            var production = FarmFields.production(reloaded, plot);
+            require(production.usesFarmFields() && production.farm().plannedCount() == fields.plannedCount(), "The filled plan did not survive a save and reload");
+            reloaded.clampPlotProductionToCatalog(plugin.getProductionCatalog(), plugin.getWorkplaceUnlockCatalog(), plugin.getConstructionCatalog());
+            require(FarmFields.production(reloaded, plot).farm().plannedCount() == fields.plannedCount(), "Loading the save cleared the filled plan");
+            // Exactly what her work service asks for, on duty.
+            var rules = FarmFieldRules.get(); var entry = f.entry();
+            var job = FarmFieldWork.next(fields, (slot, cell) -> FarmFieldWorld.view(world, f.town(), cell), new FarmFieldWork.Needs(true, rules.work().basket(),
+                crop -> FarmFields.cropIssue(f.town(), entry, crop) == null,
+                crop -> FarmFieldJobs.seedReady(f.town(), f.plot(), f.production(), crop),
+                crop -> FarmFieldJobs.harvestWanted(f.production(), entry, crop), FarmUpgrades.compostEnriches(f.production()),
+                cell -> false, cell -> Math.abs(cell.x() - x) + Math.abs(cell.z() - z)));
+            require(job != null && job.action() == FarmFieldWork.Action.HARVEST && job.cell().point().equals(a), "After Fill she does not choose the ripe wheat: " + job);
+        }));
+        return chain;
     }
 
     // The Almanac and the Golden Harvest -------------------------------------------------------------------------

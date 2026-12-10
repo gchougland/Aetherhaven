@@ -1,6 +1,6 @@
 package com.hexvane.aetherhaven.tenancy;
 
-import com.hexvane.aetherhaven.construction.PrefabLocalOffset;
+import com.hypixel.hytale.server.core.prefab.PrefabRotation;
 import com.hexvane.aetherhaven.plot.PlotBlockRotationUtil;
 import com.hexvane.aetherhaven.shopspot.ShopSpotRecord;
 import com.hexvane.aetherhaven.town.TownRecord;
@@ -26,9 +26,9 @@ public final class TenancyDisplays {
      *
      * @param rotations extra [pitch, yaw, roll] of each copy (an entry may be null), or null for none
      */
-    public record Plan(@Nonnull List<Vector3d> places, float scale, boolean soldOut, @Nullable List<double[]> rotations) {
+    public record Plan(@Nonnull List<Vector3d> places, float scale, boolean soldOut, @Nullable List<double[]> rotations, List<Float> copyScales) {
         public Plan(@Nonnull List<Vector3d> places, float scale, boolean soldOut) {
-            this(places, scale, soldOut, null);
+            this(places, scale, soldOut, null, List.of());
         }
 
         /** The extra turn of copy {@code i}, or null. */
@@ -51,15 +51,29 @@ public final class TenancyDisplays {
         Rotation yaw = PlotBlockRotationUtil.readBlockYaw(world, at);
         if (!record.hasStock()) {
             ShopLease lease = TenancyService.leaseOf(town, record.getPlotId());
-            boolean card = record.isSoldOut() && record.isPlayerControlled() && lease != null && lease.hasTenant();
+            boolean card = record.fixtureOwner() == record && record.isPlayerControlled() && lease != null && lease.hasTenant()
+                && record.slots().stream().noneMatch(ShopSpotRecord::hasStock)
+                && record.slots().stream().anyMatch(ShopSpotRecord::isSoldOut);
             return card ? new Plan(List.of(place(at, yaw, fixture.soldOut())), 1f, true) : new Plan(List.of(), 1f, false);
         }
-        List<Vector3d> places = places(at, yaw, fixture, record.getStock());
-        List<double[]> turns = new ArrayList<>(places.size());
-        for (int i = 0; i < places.size(); i++) {
-            turns.add(record.getItemId() != null && record.getItemId().startsWith("Potion_") ? null : fixture.rotation(i));
+        List<Vector3d> places = new ArrayList<>();
+        var slots = record.fixtureOwner().slots();
+        List<Integer> indices = fixture.copyIndices(slots.indexOf(record));
+        List<double[]> turns = new ArrayList<>();
+        List<Float> scales = new ArrayList<>();
+        for (int i = 0; i < Math.min(record.getStock(), indices.size()); i++) {
+            var copy = ShopDisplayFit.fit(fixture, indices.get(i), record.getItemId());
+            places.add(place(at, yaw, copy.offset()));
+            turns.add(copy.rotation());
+            scales.add(copy.entityScale());
         }
-        return new Plan(places, fixture.scale(), false, turns);
+        return new Plan(places, scales.isEmpty() ? 1f : scales.getFirst(), false, turns, scales);
+    }
+
+    static double[] rotationFor(ShopFixtureCatalog.Fixture fixture, int index, @Nullable String item) {
+        boolean upright = item != null && (item.startsWith("Potion_") || item.startsWith("CozyBugs_Jar_")
+            || item.equals("CozyBugs_Glass_Jar"));
+        return upright ? null : fixture.rotation(index);
     }
 
     /** The world places of the copies a stock shows on this fixture at this block and facing. Pure. */
@@ -76,7 +90,8 @@ public final class TenancyDisplays {
     /** A fixture-local offset (blocks, default facing) at this block, turned with it. */
     @Nonnull
     public static Vector3d place(@Nonnull Vector3i block, @Nonnull Rotation yaw, @Nonnull double[] offset) {
-        Vector3i d = PrefabLocalOffset.rotate(yaw, (int) Math.round(offset[0] * 32), 0, (int) Math.round(offset[2] * 32));
-        return new Vector3d(block.x + 0.5 + d.x / 32.0, block.y + offset[1], block.z + 0.5 + d.z / 32.0);
+        Vector3d d = new Vector3d(offset[0], offset[1], offset[2]);
+        PrefabRotation.fromRotation(yaw).rotate(d);
+        return d.add(block.x + 0.5, block.y, block.z + 0.5);
     }
 }

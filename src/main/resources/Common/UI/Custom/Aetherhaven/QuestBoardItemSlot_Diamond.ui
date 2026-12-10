@@ -1,0 +1,19 @@
+// One item on a Diamond quest board notice (asked for, or given as a reward). Same ids as QuestBoardItemSlot.ui.
+@QbSlot = 50;
+
+Group #QuestBoardItemSlot {
+  LayoutMode: Middle;
+  // Bottom is the gap between rows when a row of items wraps.
+  Anchor: (Width: @QbSlot, Height: @QbSlot, Right: 8, Bottom: 6);
+
+  ItemGrid #ItemIcon {
+    Anchor: (Width: @QbSlot, Height: @QbSlot);
+    SlotsPerRow: 1;
+    Style: (
+      SlotSize: @QbSlot,
+      SlotIconSize: 40,
+      SlotSpacing: 0,
+      SlotBackground: "AetherWalk/ItemSlot.png"
+    );
+  }
+}

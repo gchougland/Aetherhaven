@@ -44,12 +44,13 @@ public final class PlotCreatorProductionRules {
             draft.getSelectedSpots().removeIf(s->s.type()==PlotCreatorSubstepType.PRODUCTION_STORAGE);
             draft.getSelectedSpots().add(PlotCreatorSpotEntry.of(PlotCreatorSubstepType.PRODUCTION_STORAGE,1));
         }
-        for(String block:CoreBuildingSpecialties.required(draft,AetherhavenPlugin.get())) {
+        for(var need:CoreBuildingSpecialties.requiredCounts(draft,AetherhavenPlugin.get()).entrySet()) {
+            String block=need.getKey();
             if (AetherhavenConstants.SHOP_SAFE_BLOCK_TYPE_ID.equals(block)) {
                 draft.getSelectedSpots().removeIf(s -> s.type() == PlotCreatorSubstepType.SHOP_SAFE_BLOCK);
             }
             draft.getSelectedSpots().removeIf(s->s.type()==PlotCreatorSubstepType.SPECIALTY_BLOCK&&block.equals(s.workResidentKind()));
-            draft.getSelectedSpots().add(new PlotCreatorSpotEntry(PlotCreatorSubstepType.SPECIALTY_BLOCK,1,block));
+            draft.getSelectedSpots().add(new PlotCreatorSpotEntry(PlotCreatorSubstepType.SPECIALTY_BLOCK,need.getValue(),block));
         }
         if(requiresBarnPens(draft,AetherhavenPlugin.get())&&draft.getSelectedSpots().stream().noneMatch(s->s.type()==PlotCreatorSubstepType.BARN_PEN))
             draft.getSelectedSpots().add(PlotCreatorSpotEntry.of(PlotCreatorSubstepType.BARN_PEN,5));

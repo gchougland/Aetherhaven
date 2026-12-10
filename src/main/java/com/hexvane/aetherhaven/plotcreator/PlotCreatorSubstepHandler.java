@@ -309,7 +309,11 @@ public final class PlotCreatorSubstepHandler {
                     yield true;
                 }
                 int[] at=PlotCreatorLocalCoords.toLocal(draft,base);
-                draft.getPois().removeIf(p->CoreBuildingSpecialties.matches(p,specialty));
+                // A building needing several of this block (a shop's displays) records each one; one needing a
+                // single block moves its record to the newly selected one.
+                if (req.minCount() <= 1) draft.getPois().removeIf(p->CoreBuildingSpecialties.matches(p,specialty));
+                else draft.getPois().removeIf(p->CoreBuildingSpecialties.matches(p,specialty)
+                    && p.getLocalX()==at[0] && p.getLocalY()==at[1] && p.getLocalZ()==at[2]);
                 var poi=new PlotCreatorPoiDraft();poi.setLocal(at[0],at[1],at[2]);
                 poi.setTags(List.of(CoreBuildingSpecialties.TAG));poi.setBlockTypeId(specialty);poi.setInteractionKind("NONE");
                 if (com.hexvane.aetherhaven.hunter.HuntService.BEACON.equals(specialty)) {
@@ -318,7 +322,9 @@ public final class PlotCreatorSubstepHandler {
                         PlotCreatorSpotPlacement.prefabYawFromWorld(draft, head.getRotation().yaw())));
                 }
                 draft.getPois().add(poi);
-                playerRef.sendMessage(com.hypixel.hytale.server.core.Message.raw(CoreBuildingSpecialties.label(specialty)+" recorded."));
+                long have = draft.getPois().stream().filter(p->CoreBuildingSpecialties.matches(p,specialty)).count();
+                playerRef.sendMessage(com.hypixel.hytale.server.core.Message.raw(CoreBuildingSpecialties.label(specialty)
+                    + (req.minCount() > 1 ? " recorded (" + Math.min(have, req.minCount()) + " of " + req.minCount() + ")." : " recorded.")));
                 yield true;
             }
             case MANAGEMENT_BLOCK -> {

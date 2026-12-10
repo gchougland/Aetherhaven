@@ -4,11 +4,11 @@ $C.@PageOverlay { LayoutMode: Middle;
  $C.@DecoratedContainer #ProjectsWindow { Anchor: (Width: 1000, Height: 790);
   #Title { Label #ProjectsTitle { Text: ""; Style: (...$C.@TitleStyle, HorizontalAlignment: Center); } }
   #Content { LayoutMode: Top; Padding: (Full: 24);
-   Group { LayoutMode: Left; Anchor: (Height: 26);
+   Group { LayoutMode: Left; Anchor: (Height: 36);
     Label #Summary { Text: ""; Anchor: (Width: 240); Style: (...$C.@DefaultLabelStyle, FontSize: 16, RenderBold: true, TextColor: #dec68d); }
-    Label #Perks { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, HorizontalAlignment: End, TextColor: #b7c9bb); }
+    Label #Perks { FlexWeight: 1; Style: (...$C.@DefaultLabelStyle, FontSize: 13, HorizontalAlignment: End, TextColor: #b7c9bb, Wrap: true); }
    }
-   Label #Intro { Text: ""; Anchor: (Height: 44, Bottom: 8); Style: (...$C.@DefaultLabelStyle, FontSize: 14, Wrap: true); }
+   Label #Intro { Text: ""; Anchor: (Height: 40, Bottom: 2); Style: (...$C.@DefaultLabelStyle, FontSize: 14, Wrap: true); }
    Group { LayoutMode: Left; Anchor: (Height: 560, Bottom: 10);
     Group { FlexWeight: 1; Anchor: (Right: 16); Background: $T.@Panel; Padding: (Full: 10);
      Group #GridScroll { LayoutMode: TopScrolling; Anchor: (Full: 0); ScrollbarStyle: $C.@DefaultScrollbarStyle;
@@ -27,8 +27,8 @@ $C.@PageOverlay { LayoutMode: Middle;
       }
      }
      Label #DetailDesc { Anchor: (Height: 58); Style: (...$C.@DefaultLabelStyle, FontSize: 13, Wrap: true); }
-     Label #DetailPerk { Anchor: (Height: 22, Bottom: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #dec68d); }
-     Group #Needs { LayoutMode: Top; Anchor: (Height: 260); }
+     Label #DetailPerk { Anchor: (Height: 40, Bottom: 6); Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #dec68d, Wrap: true); }
+     Group #Needs { LayoutMode: Top; Anchor: (Height: 242); }
      Label #Helpers { Anchor: (Height: 76); Style: (...$C.@DefaultLabelStyle, FontSize: 12, Wrap: true, TextColor: #b7c9bb); }
     }
    }

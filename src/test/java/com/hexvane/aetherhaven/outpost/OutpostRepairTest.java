@@ -45,12 +45,74 @@ import org.junit.jupiter.api.Test;
 class OutpostRepairTest {
     private static final Path MAIN = Path.of("src/main/java/com/hexvane/aetherhaven");
 
+    @Test
+    void templeCrewsClearMossVinesAndRootsFromExplicitAirCells() {
+        for (String biome : List.of("grasslands", "drylands", "snowlands", "firelands")) {
+            for (String id : List.of("Plant_Moss_Rug_Green", "Plant_Roots_Cave_Small", "Plant_Vine", "Plant_Vine_Wall_Dead")) {
+                boolean countsAsAir = !TempleFinishes.clearOvergrowth("outpost_forgotten_temple_" + biome, id);
+                assertEquals(OutpostRepair.CellAction.CLEAR, OutpostRepair.diff(id, 0, countsAsAir, null, 0, false));
+            }
+        }
+        assertFalse(TempleFinishes.clearOvergrowth("outpost_quartzite_001", "Plant_Vine"));
+        assertFalse(TempleFinishes.clearOvergrowth("outpost_forgotten_temple_grasslands", "Plant_Grass"));
+    }
+
+    @Test
+    void capitalTouchupOnlyReorientsTheMatchingUprightBase() {
+        String id = "Rock_Stone_Pillar_Base";
+        for (int yaw = 0; yaw < 4; yaw++) {
+            assertTrue(TempleFinishes.oldCapital(id, 8 + yaw, id, yaw));
+            assertFalse(TempleFinishes.oldCapital(id, 8 + yaw, id, 8 + yaw));
+            assertFalse(TempleFinishes.oldCapital(id, 8 + yaw, "Rock_Other_Pillar_Base", yaw));
+            assertFalse(TempleFinishes.oldCapital(id, yaw, id, yaw));
+        }
+    }
+
     private static PlotInstance crewPlot() {
         PlotInstance plot = new PlotInstance(UUID.randomUUID(), "outpost_quartzite_001", PlotInstanceState.ASSEMBLING,
             new PlotFootprintRecord(0, 60, 0, 20, 80, 20), 5, 64, 5, 0L);
         plot.setOutpostId(UUID.randomUUID().toString());
         plot.setCrewOnly(true);
         return plot;
+    }
+
+    @Test
+    void salvageGoesToThePersistedStockpileOnce() {
+        OutpostRecord outpost = new OutpostRecord(UUID.randomUUID(), UUID.randomUUID(), 0, 0, 30, 60);
+        outpost.production().stock().put("Wood_Softwood_Planks", 4);
+        Map<String, Integer> salvage = new HashMap<>(Map.of("Wood_Softwood_Planks", 6, "Rock_Stone", 3));
+        OutpostRepairService.stockSalvage(outpost, salvage);
+        OutpostRepairService.stockSalvage(outpost, salvage);
+        Gson gson = new Gson();
+        OutpostRecord loaded = gson.fromJson(gson.toJson(outpost), OutpostRecord.class);
+        assertEquals(Map.of("Wood_Softwood_Planks", 10, "Rock_Stone", 3), loaded.production().stock());
+        assertTrue(salvage.isEmpty());
+    }
+
+    @Test
+    void shippedVillageWallsMatchTheirVerticalNeighboursAtEveryOutpostStage() throws IOException {
+        Path dir = Path.of("src/main/resources/Server/Prefabs/Aetherhaven/Outposts");
+        try (var files = Files.list(dir)) {
+            for (Path file : files.filter(p -> p.toString().endsWith(".prefab.json")).toList()) {
+                Map<Vector3i, String> walls = new HashMap<>();
+                var blocks = com.google.gson.JsonParser.parseString(Files.readString(file)).getAsJsonObject().getAsJsonArray("blocks");
+                for (var entry : blocks) {
+                    var block = entry.getAsJsonObject();
+                    String id = block.get("name").getAsString();
+                    if (id.contains("Wood_Village_Wall_Full")) {
+                        walls.put(new Vector3i(block.get("x").getAsInt(), block.get("y").getAsInt(), block.get("z").getAsInt()), id);
+                    }
+                }
+                assertFalse(walls.isEmpty(), file.toString());
+                walls.forEach((cell, id) -> {
+                    boolean above = walls.containsKey(new Vector3i(cell).add(0, 1, 0));
+                    boolean below = walls.containsKey(new Vector3i(cell).add(0, -1, 0));
+                    String expected = above && below ? "Middle" : above ? "Bottom" : below ? "Top" : null;
+                    assertEquals(expected == null ? "Wood_Village_Wall_Full" : "*Wood_Village_Wall_Full_State_Definitions_" + expected,
+                        id, file + " " + cell);
+                });
+            }
+        }
     }
 
     // ---- speed: the sum of per worker rates (10.3) ----
@@ -402,7 +464,7 @@ class OutpostRepairTest {
         assertTrue(new Gson().fromJson("{\"id\":\"outpost_quartzite_001\",\"notPlaceable\":true}",
             com.hexvane.aetherhaven.construction.ConstructionDefinition.class).isNotPlaceable());
         for (String file : List.of("ui/BuildingEditorPage.java", "plot/PlotCraftingCatalog.java",
-            "plotcreator/PlotCreatorMainConstructions.java", "plot/PlotTokenInventory.java", "ui/PlotPlacementPage.java")) {
+            "plotcreator/PlotCreatorMainConstructions.java", "plot/PlotTokenInventory.java", "placement/PlotPlacementService.java")) {
             assertTrue(Files.readString(MAIN.resolve(file), StandardCharsets.UTF_8).contains("isNotPlaceable()"), file);
         }
         // Every outpost command needs operator rights, as the mod's other test commands do.

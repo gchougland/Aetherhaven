@@ -1,7 +1,8 @@
 # Split from server.lang - dialogue bundle (aetherhaven_dialogue_miner)
 # Full translation keys are aetherhaven.dialogue.aetherhaven_miner.<lineKey> (see Hytale I18nModule).
 aetherhaven.dialogue.aetherhaven_miner.root.speaker=Gorruk Stonevein
-aetherhaven.dialogue.aetherhaven_miner.root.body=I plan to dig up stone and ore for the town, but I need a real miner's hut before I can do this properly. I require somewhere dry to sleep and a sturdy workbench. My old crew said you follow the vein, and I still live by that truth. Give me the hut, and I will keep your bins stocked with what the earth offers.
+aetherhaven.dialogue.aetherhaven_miner.root.body=I plan to dig up stone and ore for the town, but I need a real miner's hut before I can do this properly. I require somewhere dry to sleep and a sturdy workbench.
+aetherhaven.dialogue.aetherhaven_miner.root.body.page2=My old crew said you follow the vein, and I still live by that truth. Give me the hut, and I will keep your bins stocked with what the earth offers.
 aetherhaven.dialogue.aetherhaven_miner.root.hc0=You wanted to talk about a house.
 aetherhaven.dialogue.aetherhaven_miner.root.hc1=Your name is on the registry in a new home like you asked.
 aetherhaven.dialogue.aetherhaven_miner.root.hc2=The house is still in progress.

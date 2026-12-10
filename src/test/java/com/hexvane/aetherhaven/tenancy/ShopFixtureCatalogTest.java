@@ -19,6 +19,30 @@ class ShopFixtureCatalogTest {
     private static final Path COMMERCE_ITEMS = Path.of("subplugin-assets/Commerce/Server/Item/Items/Aetherhaven");
 
     @Test
+    void shippedDisplaysGroupItemsByTierWeaponHookAndArmorSlot() throws IOException {
+        var shelf = ShopFixtureCatalog.parse(Files.readString(DIR.resolve("Aetherhaven_Display_Shelf.json")));
+        var rack = ShopFixtureCatalog.parse(Files.readString(DIR.resolve("Aetherhaven_Weapon_Rack.json")));
+        var figure = ShopFixtureCatalog.parse(Files.readString(DIR.resolve("Aetherhaven_Armour_Mannequin.json")));
+        assertEquals(4, shelf.listingSlots());
+        Set<Double> levels = new HashSet<>();
+        for (int i = 0; i < 4; i++) {
+            var group = shelf.copyIndices(i);
+            assertEquals(3, group.size());
+            double y = shelf.copies().get(group.getFirst())[1];
+            assertTrue(levels.add(y));
+            assertTrue(group.stream().allMatch(index -> shelf.copies().get(index)[1] == y));
+        }
+        assertEquals(3, rack.listingSlots());
+        for (int i = 0; i < 3; i++) assertEquals(java.util.List.of(i), rack.copyIndices(i));
+        assertEquals(4, figure.listingSlots());
+        var table = ShopFixtureCatalog.parse(Files.readString(DIR.resolve("Aetherhaven_Market_Table.json")));
+        assertNull(TenancyDisplays.rotationFor(table, 0, "CozyBugs_Jar_Azurewing"));
+        assertNull(TenancyDisplays.rotationFor(table, 0, "CozyBugs_Glass_Jar"));
+        assertNull(TenancyDisplays.rotationFor(table, 0, "Potion_Health"));
+        assertArrayEquals(table.rotation(0), TenancyDisplays.rotationFor(table, 0, "Food_Bread"));
+    }
+
+    @Test
     void everyShippedLayoutIsValidAndNamesARealDisplayFixture() throws IOException {
         Set<String> seen = new HashSet<>();
         java.util.Map<String, ShopFixtureCatalog.Fixture> loaded = new java.util.HashMap<>();

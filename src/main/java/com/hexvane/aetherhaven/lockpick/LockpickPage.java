@@ -164,8 +164,8 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
             close();
             return false;
         }
-        int finePicks = InventoryMaterials.count(pack, LockpickSpend.FINE_ITEM);
-        int picks = LockpickSpend.usable(InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM), finePicks);
+        int finePicks = com.hexvane.aetherhaven.backpack.ToolBags.count(pack, LockpickSpend.FINE_ITEM);
+        int picks = LockpickSpend.usable(com.hexvane.aetherhaven.backpack.ToolBags.count(pack, LockpickCatalog.LOCKPICK_ITEM), finePicks);
         Flourish beat = flourish;
         flourish = null;
         boolean showLoot = done && revealed;
@@ -225,9 +225,9 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
             String bore = "#Pins[" + pin + "]";
             b.set(bore + " #PinName.Text", "PIN " + (pin + 1));
             b.set(bore + " #PinState.Text", puzzle.isSet(pin) ? "Set"
-                : puzzle.isFound(pin) ? "Slipped" : puzzle.candidates(pin) == 1 ? "1 height left" : puzzle.candidates(pin) + " heights left");
+                : puzzle.candidates(pin) == 1 ? "1 height left" : puzzle.candidates(pin) + " heights left");
             String cells = bore + " #PinCells";
-            boolean found = puzzle.isFound(pin);
+            boolean found = puzzle.isSet(pin);
             for (int row = 0; row < puzzle.heights(); row++) {
                 int height = puzzle.heights() - row;
                 b.append(cells, diamond ? "Aetherhaven/LockpickTile_Diamond.ui" : TILE);
@@ -238,13 +238,11 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
                 b.set(tile + " #TileHeight.Visible", cell == LockPuzzle.Cell.UNKNOWN);
                 b.set(tile + " #TileLow.Visible", !found && cell == LockPuzzle.Cell.TOO_LOW);
                 b.set(tile + " #TileHigh.Visible", !found && cell == LockPuzzle.Cell.TOO_HIGH);
-                b.set(tile + " #TileOff.Visible", found && cell != LockPuzzle.Cell.SET && cell != LockPuzzle.Cell.KNOWN);
+                b.set(tile + " #TileOff.Visible", found && cell != LockPuzzle.Cell.SET);
                 b.set(tile + " #TileSet.Visible", cell == LockPuzzle.Cell.SET);
-                b.set(tile + " #TileSlipped.Visible", cell == LockPuzzle.Cell.KNOWN);
                 b.set(tile + ".Disabled", !pressable);
                 b.set(tile + ".TooltipText", switch (cell) {
                     case SET -> "This pin is set at height " + height + ".";
-                    case KNOWN -> "This pin slipped. Press here to set it again. It adds no tension.";
                     case TOO_LOW -> found ? "Not where this pin sits." : "Too low. This pin sits higher.";
                     case TOO_HIGH -> found ? "Not where this pin sits." : "Too high. This pin sits lower.";
                     case UNKNOWN -> picks > 0 ? "Try pin " + (pin + 1) + " at height " + height + "." : "You need a lockpick to try this.";
@@ -367,8 +365,8 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         } catch (NumberFormatException ex) {
             return;
         }
-        if (LockpickSpend.usable(InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM),
-                InventoryMaterials.count(pack, LockpickSpend.FINE_ITEM)) < 1) {
+        if (LockpickSpend.usable(com.hexvane.aetherhaven.backpack.ToolBags.count(pack, LockpickCatalog.LOCKPICK_ITEM),
+                com.hexvane.aetherhaven.backpack.ToolBags.count(pack, LockpickSpend.FINE_ITEM)) < 1) {
             status = "You have no lockpicks left. The box keeps its lock until you come back with more.";
             return;
         }
@@ -393,15 +391,15 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
         LockpickEffects.beat(ref, store, beat, box == null ? null : FoundStrongboxService.centre(box));
         boolean fineBroke = false;
         if (beat.pickBroke()) {
-            // A Fine pick that breaks is still good as a plain one: swap it before the slip is shown.
+            // A Fine pick that breaks is still good as a plain one: swap it before the break is shown.
             LockpickSpend.Change spend = LockpickSpend.onBreak(
-                InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM), InventoryMaterials.count(pack, LockpickSpend.FINE_ITEM));
+                com.hexvane.aetherhaven.backpack.ToolBags.count(pack, LockpickCatalog.LOCKPICK_ITEM), com.hexvane.aetherhaven.backpack.ToolBags.count(pack, LockpickSpend.FINE_ITEM));
             fineBroke = spend.fineTaken() > 0;
             if (spend.fineTaken() > 0) {
-                pack.removeItemStack(new ItemStack(LockpickSpend.FINE_ITEM, spend.fineTaken()));
+                com.hexvane.aetherhaven.backpack.ToolBags.remove(pack, LockpickSpend.FINE_ITEM, spend.fineTaken());
             }
             if (spend.plainTaken() > 0) {
-                pack.removeItemStack(new ItemStack(LockpickCatalog.LOCKPICK_ITEM, spend.plainTaken()));
+                com.hexvane.aetherhaven.backpack.ToolBags.remove(pack, LockpickCatalog.LOCKPICK_ITEM, spend.plainTaken());
             }
             if (spend.plainGiven() > 0) {
                 ItemStack plain = new ItemStack(LockpickCatalog.LOCKPICK_ITEM, spend.plainGiven());
@@ -417,14 +415,12 @@ public final class LockpickPage extends AetherhavenInteractiveCustomUIPage<Lockp
             case IGNORED -> "";
         };
         if (beat.pickBroke()) {
-            heard += beat.slippedPin() >= 0
-                ? " The lockpick snapped and pin " + (beat.slippedPin() + 1) + " slipped loose."
-                : " The lockpick snapped.";
+            heard += " The lockpick snapped.";
             if (fineBroke) {
                 heard += " Your fine pick is still good as a plain one.";
             }
-            if (LockpickSpend.usable(InventoryMaterials.count(pack, LockpickCatalog.LOCKPICK_ITEM),
-                    InventoryMaterials.count(pack, LockpickSpend.FINE_ITEM)) < 1) {
+            if (LockpickSpend.usable(com.hexvane.aetherhaven.backpack.ToolBags.count(pack, LockpickCatalog.LOCKPICK_ITEM),
+                    com.hexvane.aetherhaven.backpack.ToolBags.count(pack, LockpickSpend.FINE_ITEM)) < 1) {
                 heard += " That was your last one.";
             }
         }

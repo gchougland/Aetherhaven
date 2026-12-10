@@ -10,15 +10,15 @@
   "requirements": [
     {
       "itemId": "Rock_Stone_Brick",
-      "count": 100
+      "count": 500
     },
     {
       "itemId": "Ingredient_Crystal_Cyan",
-      "count": 40
+      "count": 200
     },
     {
       "itemId": "Ingredient_Bar_Silver",
-      "count": 20
+      "count": 100
     }
   ],
   "goldCoins": 0,

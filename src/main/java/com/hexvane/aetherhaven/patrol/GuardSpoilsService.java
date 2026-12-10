@@ -56,7 +56,7 @@ public final class GuardSpoilsService {
         String owner=GuardSpoils.owner(town,guard);
         if(item==null||!owner.equals(GuardSpoils.owner(item.getItemStack()))){
             state.target=null;state.active=false;state.destination=null;
-            List<Ref<EntityStore>> nearby=new ArrayList<>();store.getResource(EntityModule.get().getNetworkSendableSpatialResourceType()).getSpatialStructure().collect(pos,20,nearby);
+            List<Ref<EntityStore>> nearby=new ArrayList<>();store.getResource(EntityModule.get().getEntitySpatialResourceType()).getSpatialStructure().collect(pos,20,nearby);
             double best=Double.MAX_VALUE;
             for(var candidate:nearby){if(!candidate.isValid())continue;var drop=buffer.getComponent(candidate,ItemComponent.getComponentType());var pt=buffer.getComponent(candidate,TransformComponent.getComponentType());
                 if(drop==null||pt==null||!drop.canPickUp()||!owner.equals(GuardSpoils.owner(drop.getItemStack())))continue;

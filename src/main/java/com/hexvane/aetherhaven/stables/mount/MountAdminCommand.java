@@ -19,7 +19,7 @@ import java.util.Locale;
  */
 public final class MountAdminCommand extends AbstractPlayerCommand {
     private final RequiredArg<String> action =
-        withRequiredArg("action", "info, give, buy, call, kill, rest, wake, speed:N, jump:N, health:N, book:STAT, track:STAT:LEVEL, lessonpass, lessonfail, wallangle:N|off, ride, rideother, dismount, speedcheck, onfoot, route", ArgTypes.STRING);
+        withRequiredArg("action", "info, give, buy, design, look, call, kill, rest, wake, speed:N, jump:N, health:N, book:STAT, track:STAT:LEVEL, lessonpass, lessonfail, wallangle:N|off, ride, rideother, dismount, speedcheck, onfoot, route", ArgTypes.STRING);
 
     public MountAdminCommand() {
         super("horse", "Inspect or adjust your owned horse for testing");
@@ -67,9 +67,19 @@ public final class MountAdminCommand extends AbstractPlayerCommand {
         OwnedMountRecord record = OwnedMountRegistry.get(pr.getUuid(), type.id());
         switch (raw) {
             case "give" -> {
-                record = OwnedMountRegistry.create(pr.getUuid(), type.id());
+                OwnedMountRecord[] previous = new OwnedMountRecord[1];
+                record = OwnedMountRegistry.create(pr.getUuid(), type.id(), previous);
+                if (previous[0] != null) {
+                    OwnedMountService.sendToStables(previous[0]);
+                }
+                // A random design, as if it had been designed at the Stables.
+                MountDesignPlan givePlan = MountDesignCatalog.plan(type);
+                if (givePlan != null) {
+                    record.setDesign(givePlan.random(java.util.concurrent.ThreadLocalRandom.current()));
+                    OwnedMountRegistry.save();
+                }
                 boolean gave = OwnedMountService.giveWhistle(player, store, type);
-                ctx.sendMessage(Message.raw("You own a horse (generation " + record.generation() + ")"
+                ctx.sendMessage(Message.raw("You own another horse, now your riding horse (" + OwnedMountRegistry.list(pr.getUuid(), type.id()).size() + " in all)"
                     + (gave ? "; whistle given." : "; the whistle did not fit.")));
                 return;
             }
@@ -86,6 +96,11 @@ public final class MountAdminCommand extends AbstractPlayerCommand {
                 com.hexvane.aetherhaven.stables.StablesService.buyHorse(com.hexvane.aetherhaven.AetherhavenPlugin.get(), player, store, wren);
                 return;
             }
+            case "design" -> {
+                com.hexvane.aetherhaven.stables.MountDesignerPage.open(
+                    com.hexvane.aetherhaven.AetherhavenPlugin.get(), player, store, nearestStablemaster(store));
+                return;
+            }
             case "lessonpass", "lessonfail" -> {
                 boolean ok = com.hexvane.aetherhaven.stables.track.HorseTrainingService.testFinish(pr.getUuid(), raw.equals("lessonpass"));
                 ctx.sendMessage(Message.raw(ok ? "Lesson ended (" + raw + ")." : "You are not in a lesson."));
@@ -98,6 +113,24 @@ public final class MountAdminCommand extends AbstractPlayerCommand {
             return;
         }
         long now = OwnedMountSystems.nowMinute(store);
+        if (raw.equals("look")) {
+            // Test only: the chosen design and what the loaded horse is wearing.
+            Ref<EntityStore> horse = OwnedMountService.loadedCurrent(store, record);
+            var modelComponent = horse == null ? null : store.getComponent(horse,
+                com.hypixel.hytale.server.core.modules.entity.component.ModelComponent.getComponentType());
+            var model = modelComponent == null ? null : modelComponent.getModel();
+            StringBuilder worn = new StringBuilder();
+            if (model != null && model.getAttachments() != null) {
+                for (var a : model.getAttachments()) {
+                    worn.append(' ').append(a.getTexture());
+                }
+            }
+            MountDesignPlan lookPlan = MountDesignCatalog.plan(type);
+            boolean matches = lookPlan != null && record.design() != null && MountDesignCatalog.matches(model, lookPlan.resolve(record.design()));
+            ctx.sendMessage(Message.raw("Design " + record.design() + " | asset " + (model == null ? "none" : model.getModelAssetId())
+                + " | wearing" + worn + " | matches " + matches));
+            return;
+        }
         if (raw.equals("ride") || raw.equals("rideother")) {
             // Test only: mounts you on your horse (or, with rideother, someone else's) exactly as the game's Mount
             // action does, for a client-less test.
@@ -108,7 +141,7 @@ public final class MountAdminCommand extends AbstractPlayerCommand {
                 return;
             }
             var mount = store.ensureAndGetComponent(horse, com.hypixel.hytale.builtin.mounts.NPCMountComponent.getComponentType());
-            mount.setOriginalRoleIndex(com.hypixel.hytale.server.npc.NPCPlugin.get().getIndex(npc.getRoleName()));
+            mount.setOriginalRoleName(npc.getRoleName());
             mount.setOwnerPlayerRef(pr);
             mount.setAnchorNodeName("Mount-Attachment");
             com.hypixel.hytale.server.npc.systems.RoleChangeSystem.requestRoleChange(horse, npc.getRole(),

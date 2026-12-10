@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:kweebec_village_swamp_001",
+  "nameKey": "aetherhaven_landmarks.type.kweebec_village_swamp_001.name",
+  "descriptionKey": "aetherhaven_landmarks.type.kweebec_village_swamp_001.desc",
+  "tags": [
+    "kweebec",
+    "settlement",
+    "outpost",
+    "zone1",
+    "tier3",
+    "overworld"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Homestead.png",
+    "cleared": "Aetherhaven_Landmark_Homestead.png"
+  },
+  "prefabs": [
+    "Npc.Kweebec.Swamp.Camps.Kweebec_Swamp_Camps_001"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        9,
+        -1,
+        -9
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        10,
+        2,
+        -5
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -33,
+      -18,
+      -29
+    ],
+    "max": [
+      28,
+      61,
+      32
+    ]
+  },
+  "entry": {
+    "min": [
+      -33,
+      -18,
+      -29
+    ],
+    "max": [
+      28,
+      61,
+      32
+    ]
+  },
+  "clearable": false,
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:kweebec_village_swamp_001",
+    "purchaseGold": 2000,
+    "specialties": ["farming", "mining"],
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 36
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

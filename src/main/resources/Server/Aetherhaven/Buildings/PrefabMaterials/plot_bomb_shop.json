@@ -55,16 +55,12 @@
       "count": 16
     },
     {
-      "itemId": "Wood_Hardwood_Planks",
-      "count": 16
-    },
-    {
-      "itemId": "Wood_Deadwood_Planks",
-      "count": 13
-    },
-    {
       "itemId": "Cloth_Block_Wool_Yellow_Light",
       "count": 11
+    },
+    {
+      "itemId": "Wood_Hardwood_Planks",
+      "count": 10
     },
     {
       "itemId": "Ingredient_Bar_Iron",
@@ -76,6 +72,10 @@
     },
     {
       "itemId": "Cloth_Block_Wool_White",
+      "count": 5
+    },
+    {
+      "itemId": "Wood_Deadwood_Planks",
       "count": 5
     },
     {
@@ -96,10 +96,6 @@
     },
     {
       "itemId": "Furniture_Village_Door",
-      "count": 1
-    },
-    {
-      "itemId": "Wood_Deadwood_Fence_Gate",
       "count": 1
     }
   ]

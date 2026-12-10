@@ -111,6 +111,46 @@ public final class ShopSpotRecord {
         reconciledDisplayChunk = loadedChunk;
     }
 
+    private final java.util.List<ShopSpotRecord> extraSlots = new java.util.ArrayList<>();
+    private ShopSpotRecord fixtureOwner;
+
+    /** Slot zero is the original stall, preserving existing saves and authored block components. */
+    public ShopSpotRecord fixtureOwner() {
+        return fixtureOwner == null ? this : fixtureOwner;
+    }
+
+    public java.util.List<ShopSpotRecord> slots() {
+        var root = fixtureOwner();
+        if (root.extraSlots.isEmpty()) return java.util.List.of(root);
+        var result = new java.util.ArrayList<ShopSpotRecord>();
+        result.add(root);
+        result.addAll(root.extraSlots);
+        return result;
+    }
+
+    public void ensureSlots(int count) {
+        while (extraSlots.size() + 1 < count) {
+            var child = new ShopSpotRecord();
+            child.setSpotId(UUID.randomUUID());
+            attachSlot(child);
+        }
+    }
+
+    void attachSlot(ShopSpotRecord child) {
+        child.fixtureOwner = this;
+        extraSlots.add(child);
+        child.copyFixtureLocation(this);
+    }
+
+    void copyFixtureLocation(ShopSpotRecord root) {
+        setWorldName(root.getWorldName());
+        setBlockPosition(root.getBlockPosition());
+        setPlotId(root.getPlotId());
+        setTownId(root.getTownId());
+        setPlayerControlled(root.isPlayerControlled());
+        setDisplayYawRadians(root.getDisplayYawRadians());
+    }
+
     public ShopSpotRecord() {}
 
     @Nonnull

@@ -18,12 +18,14 @@ public final class FloatingGiftTriggers {
         @Nonnull Ref<EntityStore> ref,
         @Nonnull FloatingGiftComponent gift,
         @Nonnull TransformComponent transform,
-        @Nonnull Velocity velocity
+        @Nonnull Velocity velocity,
+        @Nonnull String cause
     ) {
         if (gift.getState() != FloatingGiftState.FLOATING) {
             return;
         }
         gift.setState(FloatingGiftState.FALLING);
+        gift.setPopCause(cause);
         gift.resetPopSeconds();
         gift.resetPopHoldClipApplied();
         gift.resetFloatClipRetriggerAccum();

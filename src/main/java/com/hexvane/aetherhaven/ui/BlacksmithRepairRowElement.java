@@ -30,7 +30,7 @@ public final class BlacksmithRepairRowElement extends ChoiceElement {
         int cost = BlacksmithRepairInteraction.goldCost(this.itemStack, AetherhavenConstants.BLACKSMITH_REPAIR_COST_FULL);
         commandBuilder.append("#ElementList", "Aetherhaven/BlacksmithRepairElement.ui");
         commandBuilder.set(selector + " #Icon.ItemId", this.itemStack.getItemId().toString());
-        commandBuilder.set(selector + " #Name.TextSpans", Message.translation(this.itemStack.getItem().getTranslationKey()));
+        commandBuilder.set(selector + " #Name.TextSpans", this.itemStack.getItem().getTranslationMessage());
         commandBuilder.set(
             selector + " #Cost.TextSpans",
             Message.translation("aetherhaven_misc.aetherhaven.blacksmith.repair.rowCost").param("cost", cost)

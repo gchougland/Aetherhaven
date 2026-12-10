@@ -536,10 +536,12 @@ class MuseumPlanGeneratorTest {
         // brings 30 and the Reading Room six more notes
         assertTrue(wings.stream().noneMatch(w -> w.id().equals("wardrobe")), "the switched-off Atelier is not in the catalogue");
         assertTrue(all.contains("Museum: wing wardrobe of wardrobe.json is switched off"), all);
-        assertEquals(30, wings.stream().filter(w -> w.id().equals("alchemy")).findFirst().orElseThrow().exhibits().size(), all);
+        assertEquals(31, wings.stream().filter(w -> w.id().equals("alchemy")).findFirst().orElseThrow().exhibits().size(), all);
         assertEquals(12, wings.stream().filter(w -> w.id().equals("library")).findFirst().orElseThrow().exhibits().size(), all);
-        assertEquals(315, total, all);
-        assertEquals(14, wings.size());
+        // Chapter 1: the Breach Hall brings 20; the Geode, the Shard of Gaia and the Verdant Catalyst three more
+        assertEquals(20, wings.stream().filter(w -> w.id().equals("breach")).findFirst().orElseThrow().exhibits().size(), all);
+        assertEquals(338, total, all);
+        assertEquals(15, wings.size());
     }
 
     // ------------------------------------------------------------------ m2-fix-packs: what a stranger's pack may do
@@ -587,12 +589,14 @@ class MuseumPlanGeneratorTest {
         }
         // p3-rooms: the Stillroom joins and the Receiving Room is not built (nothing is homeless with the Atelier off):
         // 192 mounts - 19 crates + 9 beds + 5 racks + 2 Reading Room shelves
-        assertEquals(16, plan.rooms().size(), String.valueOf(plan.refusals()));
+        // Chapter 1: the Breach Hall (12 mounts) joins, and the Seam gains two bell jars
+        assertEquals(17, plan.rooms().size(), String.valueOf(plan.refusals()));
         assertTrue(plan.rooms().stream().noneMatch(room -> room.id().startsWith("core_receiving_room")), String.valueOf(plan.rooms()));
         assertNotNull(plan.room("core_stillroom"));
-        assertEquals(189, plan.mounts().size());
+        assertNotNull(plan.room("core_breach_hall"));
+        assertEquals(203, plan.mounts().size());
         long seated = plan.seats().stream().filter(seat -> seat.itemId() != null).count();
-        assertEquals(315, seated);
+        assertEquals(338, seated);
         assertEquals(List.of(), plan.inStorage());
     }
 
@@ -654,7 +658,9 @@ class MuseumPlanGeneratorTest {
         List<String> lines = new ArrayList<>();
         MuseumPlanGenerator.Spine spine = MuseumPlanGenerator.readSpine(LOADER, lines).withShape("hub");
         List<MuseumPlanGenerator.RoomFile> rooms = new ArrayList<>(MuseumPlanGenerator.readRooms(LOADER, lines));
-        rooms.add(MuseumPlanGenerator.parseRoom(new StringReader(HONEST.replace("t_room", "own_room")), "Hexvane:Own", "own_room.json", new ArrayList<>()));
+        // on the life arm every socket is turned (the arms arm's free sockets stand as built since the Breach Hall)
+        rooms.add(MuseumPlanGenerator.parseRoom(new StringReader(HONEST.replace("t_room", "own_room").replace("\"wing\":\"relics\",", "\"wing\":\"relics\",\"arm\":\"life\",")),
+            "Hexvane:Own", "own_room.json", new ArrayList<>()));
         MuseumSetPiece own = piece("own_piece", "own_room", List.of(new MuseumSetPiece.Write(2, 1, 2, "Rock_Stone"), new MuseumSetPiece.Write(2, 1, 13, "Rock_Stone")));
         MuseumPlanGenerator.Plan plan = MuseumPlanGenerator.generate(spine, rooms, wings(new ArrayList<>()), List.of(own), Map.of("own_piece", "Hexvane:Own"),
             PREFABS, 30, true, lines).plan();

@@ -151,7 +151,8 @@ public final class ConstructionBootstrap {
                 }
                 TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
                 TownRecord town = tm.findTownOwningPlot(plotUuid);
-                if (TownMemberBlockAccess.denyIfNotMember(playerRef, town, playerUuid)) {
+                // A bridge's sign is for anyone who passes by.
+                if ((town == null || !town.isPublicWorks()) && TownMemberBlockAccess.denyIfNotMember(playerRef, town, playerUuid)) {
                     return null;
                 }
                 return new PlotConstructionPage(playerRef, blockRef, blockWorld, false);

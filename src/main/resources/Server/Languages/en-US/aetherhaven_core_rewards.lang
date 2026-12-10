@@ -2,4 +2,5 @@ chef.25=A cook needs the right tools close at hand. I have shared my utensil rol
 chef.75=Good kitchens need more than one set of hands. I have shared my utensil roll plans with the town. A skilled crafter can make more at a tier two workbench.
 merchant.25=Fine jewelry takes a steady hand and good tools. I have shared my jeweler case plans with the town. Your jewelers can make one.
 rancher.25=Good tools make caring for animals easier. I have shared my ranching tool plans with the town. Your leatherworkers can make a set.
-blacksmith.75=You have earned my finest plans. A skilled Apprentice can forge this tool chest at a tier two anvil. Equip it through their profile for quicker smithing. Good tools never replace practice.
+blacksmith.75=You have earned my finest plans. A skilled Apprentice can forge this tool chest at a tier two anvil.
+blacksmith.75.page2=Equip it through their profile for quicker smithing. Good tools never replace practice.

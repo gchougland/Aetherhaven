@@ -12,11 +12,11 @@
       "resourceTypeId": "Vegetables",
       "iconItemId": "Plant_Crop_Carrot_Item",
       "labelLangKey": "aetherhaven_community.need.anyVegetables",
-      "count": 100
+      "count": 500
     },
     {
       "itemId": "Food_Bread",
-      "count": 40
+      "count": 200
     }
   ],
   "goldCoins": 0,

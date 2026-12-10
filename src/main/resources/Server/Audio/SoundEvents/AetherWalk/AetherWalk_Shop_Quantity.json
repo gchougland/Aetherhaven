@@ -1,0 +1,9 @@
+{
+  "Layers": [
+    {
+      "Files": ["Sounds/AetherWalk/Shop_Quantity.ogg"]
+    }
+  ],
+  "Volume": 0,
+  "MaxInstance": 3
+}

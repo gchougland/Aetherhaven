@@ -33,11 +33,11 @@ class MuseumCatalogueFilesTest {
     /** Firm and pending exhibits per wing, recomputed from the sourcing pass (DESIGN 2.4, notes museum2/sources.md). */
     private static final Map<String, int[]> COUNTS = Map.ofEntries(
         Map.entry("vivarium", new int[] {13, 0}), Map.entry("angler", new int[] {36, 0}), Map.entry("flora", new int[] {20, 0}),
-        Map.entry("bestiary", new int[] {19, 1}), Map.entry("minerals", new int[] {23, 0}), Map.entry("armoury", new int[] {56, 7}),
+        Map.entry("bestiary", new int[] {19, 1}), Map.entry("minerals", new int[] {25, 0}), Map.entry("armoury", new int[] {56, 7}),
         Map.entry("arms", new int[] {35, 0}), Map.entry("wardrobe", new int[] {5, 40}), Map.entry("relics", new int[] {12, 0}),
         Map.entry("smithing", new int[] {20, 0}), Map.entry("culinary", new int[] {17, 0}), Map.entry("trophies", new int[] {10, 0}),
         Map.entry("treasures", new int[] {12, 0}), Map.entry("library", new int[] {12, 5}), Map.entry("gallery", new int[] {0, 6}),
-        Map.entry("alchemy", new int[] {30, 2}));
+        Map.entry("alchemy", new int[] {31, 2}), Map.entry("breach", new int[] {20, 0}));
 
     /**
      * Today's 124 exhibits before Museum 2, less the Hunt Beacon (m2-game2: removed on Gibson's word, it cannot be
@@ -132,7 +132,7 @@ class MuseumCatalogueFilesTest {
     void everyWingIsSchemaOneWithAUniqueOrderAnArmAndNoPendingLine() throws IOException {
         var orders = new HashMap<Integer, String>();
         var wings = wings();
-        assertEquals(COUNTS.keySet(), wings.keySet(), "the sixteen wings of the roster");
+        assertEquals(COUNTS.keySet(), wings.keySet(), "the seventeen wings of the roster");
         for (var entry : wings.entrySet()) {
             JsonObject wing = entry.getValue();
             assertEquals(1, wing.get("schema").getAsInt(), entry.getKey());
@@ -167,7 +167,7 @@ class MuseumCatalogueFilesTest {
             totalFirm += entry.getValue()[0];
             totalPending += entry.getValue()[1];
         }
-        assertEquals(320, totalFirm);
+        assertEquals(343, totalFirm);
         assertEquals(61, totalPending);
     }
 

@@ -93,6 +93,7 @@ public final class AetherhavenTestCommand extends AbstractCommandCollection {
         addSubCommand(new AetherhavenTestTownCommand());
         addSubCommand(new AetherhavenToolKeysTestCommand());
         addSubCommand(new AetherhavenMyKeysTestCommand());
+        addSubCommand(new AetherhavenKeysSpikeCommand());
         addSubCommand(new AetherhavenWorkUiTestCommand());
         addSubCommand(new AetherhavenWorkQuestTestCommand());
         addSubCommand(new AetherhavenPagesTestCommand());
@@ -100,6 +101,7 @@ public final class AetherhavenTestCommand extends AbstractCommandCollection {
         addSubCommand(new AetherhavenShopMetaTestCommand());
         addSubCommand(new AetherhavenMobsTestCommand());
         addSubCommand(new AetherhavenGeodeChoiceTestCommand());
+        addSubCommand(new AetherhavenGiftPopTestCommand());
     }
 
     private static final class Shop extends AbstractPlayerCommand {

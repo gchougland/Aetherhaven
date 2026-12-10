@@ -342,6 +342,12 @@ public final class NativeExcavation {
         return !occupied[0]&&plan.fit(plan.id(),fitting,()->town.getWarehouse().placeFromStock(fitting.item(),
             ()->ChunkSectionBlockUtil.setBlockByKey(world,p.x(),p.y(),p.z(),fitting.block(),fitting.rotation(),0)));
     }
+    /** Includes resource-tagged modded trunks as well as the game's branches and roots. */
+    public static boolean isTreeWood(String block) {
+        return block != null && com.hexvane.aetherhaven.rootremover.RootRemoverService.isTreeWoodStructure(
+            BlockType.getAssetMap().getAsset(block));
+    }
+
     public static Map<String,Integer> drops(ExcavationPlan.Cell cell) {
         var type=BlockType.getAssetMap().getAsset(cell.block());if(type==null)return Map.of();
         var gathering=type.getGathering();var breaking=gathering==null?null:gathering.getBreaking();
@@ -362,18 +368,23 @@ public final class NativeExcavation {
     }
     public static double duration(ExcavationPlan.Cell cell){return 4+2*cell.skill();}
     public static boolean excavate(World world,TownRecord town,ApprenticeWorkplace site,int skill,WarehouseBatch.Point standing,Runnable changed) {
-        return excavate(world,town,site,skill,standing,null,null,changed);
+        return excavate(world,town,site,skill,standing,null,null,false,changed);
     }
     public static boolean excavate(World world,TownRecord town,ApprenticeWorkplace site,int skill,org.joml.Vector3d position,
         com.hypixel.hytale.math.shape.Box bounds,Runnable changed){
-        return excavate(world,town,site,skill,ExcavationApproach.feet(position),position,bounds,changed);
+        return excavate(world,town,site,skill,position,bounds,false,changed);
+    }
+    public static boolean excavate(World world,TownRecord town,ApprenticeWorkplace site,int skill,org.joml.Vector3d position,
+        com.hypixel.hytale.math.shape.Box bounds,boolean protectTrees,Runnable changed){
+        return excavate(world,town,site,skill,ExcavationApproach.feet(position),position,bounds,protectTrees,changed);
     }
     private static boolean excavate(World world,TownRecord town,ApprenticeWorkplace site,int skill,WarehouseBatch.Point standing,
-        org.joml.Vector3d position,com.hypixel.hytale.math.shape.Box bounds,Runnable changed){
+        org.joml.Vector3d position,com.hypixel.hytale.math.shape.Box bounds,boolean protectTrees,Runnable changed){
         var plan=site.excavation();var plugin=AetherhavenPlugin.get();if(issue(world,town,site,skill)!=null||plugin==null||plan.next()==null)return false;
         var id=plan.id();var p=plan.next().point();
         // The order now names the block that is really there. A part of a larger block is cleared by breaking its base.
         var found=found(world,town,site,p);if(found.kind()!=ExcavationPlan.Found.Kind.ROCK)return false;
+        if (protectTrees && isTreeWood(found.block())) return false;
         var at=found.breakAt();
         boolean supported=position!=null&&bounds!=null
             ?ExcavationApproach.supported(position,bounds.min.x,bounds.max.x,bounds.min.z,bounds.max.z,

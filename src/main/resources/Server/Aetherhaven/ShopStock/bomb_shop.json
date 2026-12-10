@@ -1,0 +1,21 @@
+{
+  "buildings": [
+    "plot_bomb_shop"
+  ],
+  "displays": [
+    {
+      "block": "Aetherhaven_Display_Shelf",
+      "count": 2,
+      "tables": [
+        "pyro_bombs"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Goods_Bin",
+      "count": 1,
+      "tables": [
+        "pyro_powder"
+      ]
+    }
+  ]
+}

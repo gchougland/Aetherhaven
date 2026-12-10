@@ -40,13 +40,15 @@ public final class ShopSpotExtractor {
         ConstructionDefinition def = plugin.getConstructionCatalog().get(plot.getConstructionId());
         boolean layoutRestored = def != null && PlayerShopLayout.unpack(world, plugin, store, registry, town, plot, plot.resolvePrefabAnchorWorld(def));
         int activated = 0;
+        var binding = com.hexvane.aetherhaven.shopdisplay.NpcShopDisplayBinding.begin(plugin, plot, def);
         WorldTimeResource wtr = store.getResource(WorldTimeResource.getResourceType());
         long epochDay = wtr != null ? wtr.getGameDateTime().toLocalDate().toEpochDay() : Long.MIN_VALUE;
 
         for (int x = fp.getMinX(); x <= fp.getMaxX(); x++) {
             for (int y = fp.getMinY(); y <= fp.getMaxY(); y++) {
                 for (int z = fp.getMinZ(); z <= fp.getMaxZ(); z++) {
-                    if (!ShopSpotBlockUtil.isShopSpotBlock(ChunkSectionBlockUtil.blockType(world, x, y, z))
+                    var block = ChunkSectionBlockUtil.blockType(world, x, y, z);
+                    if (!ShopSpotBlockUtil.isShopSpotBlock(block)
                         || ChunkSectionBlockUtil.filler(world, x, y, z) != 0) {
                         continue;
                     }
@@ -75,8 +77,10 @@ public final class ShopSpotExtractor {
                             plot,
                             def,
                             pos,
+                            block.getId(),
                             blockComp,
-                            epochDay
+                            epochDay,
+                            binding
                         );
                 }
             }
@@ -106,7 +110,7 @@ public final class ShopSpotExtractor {
 
     /** Unloaded terrain counts as standing: only a block we can read may retire a stall. */
     private static boolean stallStillStands(@Nonnull World world, @Nonnull ShopSpotRecord record) {
-        if (!ChunkSectionBlockUtil.isChunkInMemory(world, record.getBlockX(), record.getBlockZ())) {
+        if (!ShopSpotDisplayService.isSpotChunkLoaded(world, record)) {
             return true;
         }
         return ChunkSectionBlockUtil.filler(world, record.getBlockX(), record.getBlockY(), record.getBlockZ()) == 0
@@ -125,10 +129,17 @@ public final class ShopSpotExtractor {
         @Nonnull PlotInstance plot,
         @Nullable ConstructionDefinition def,
         @Nonnull Vector3i pos,
+        @Nonnull String blockId,
         @Nullable ShopSpotBlock blockComp,
-        long epochDay
+        long epochDay,
+        @Nullable com.hexvane.aetherhaven.shopdisplay.NpcShopDisplayBinding.Pass binding
     ) {
         ShopSpotRecord existing = registry.getAtBlock(pos.x, pos.y, pos.z);
+        // A display the building's own prefab put there belongs to the villager's shop, whatever data it was saved
+        // with (a Plot Creator export keeps the item's player-shop defaults).
+        if (blockComp != null && com.hexvane.aetherhaven.shopdisplay.NpcShopDisplayBinding.claims(binding, pos, blockId)) {
+            blockComp = null;
+        }
         boolean templateConfigured = blockComp != null && blockComp.isConfigured();
         // Same building pasted again where it stood: the saved row, and anything listed on it, stays.
         boolean keep =
@@ -158,16 +169,25 @@ public final class ShopSpotExtractor {
                 record.setDisplayYawRadians(ShopSpotDisplayRotation.yawFromBlockAt(world, pos));
             }
         }
+        boolean fresh = record == null;
         if (record == null) {
             record = new ShopSpotRecord();
             record.setSpotId(UUID.randomUUID());
             record.setDisplayYawRadians(ShopSpotDisplayRotation.yawFromBlockAt(world, pos));
             if (blockComp != null && blockComp.isConfigured()) {
                 blockComp.applyToRecord(record);
+            } else if (com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog.isDisplay(blockId)
+                    && ShopSpotPurchaseService.isPlayerShopPlot(plugin, town, plotId)) {
+                // A freshly pasted starter fixture can be scanned before its block entity initializes.
+                record.setPlayerControlled(true);
             }
-            if (!record.isPlayerControlled()) {
-                ShopSpotDailyRerollService.initialRollIfNeeded(record, plugin, epochDay, town);
-            }
+        }
+        // A villager-run shop's display gets its table from the shop's stock list, then stock on every listing.
+        boolean bound =
+            com.hexvane.aetherhaven.shopdisplay.NpcShopDisplayBinding.bind(binding, world, registry, plotId, pos, blockId, record);
+        if ((fresh || bound) && !record.isPlayerControlled()) {
+            ShopSpotDailyRerollService.initialRollIfNeeded(record, plugin, epochDay, town,
+                com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog.get(blockId));
         }
         record.setWorldName(world.getName());
         record.setBlockPosition(pos);

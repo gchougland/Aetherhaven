@@ -1,0 +1,100 @@
+{
+  "id": "outpost_mage_tower_sandstone_tier2_001",
+  "displayName": "Sandstone Mage Tower",
+  "displayNameLangKey": "aetherhaven_outpostbuildings.buildings.outpost_mage_tower_sandstone_tier2_001.displayName",
+  "description": "Restore the tower and house alchemists who distill essences for the town.",
+  "prefabPath": "Aetherhaven/MageTowers/Mage_Tower_Sandstone_Tier2_001_Restored.prefab.json",
+  "plotAnchorOffset": [
+    5,
+    -1,
+    2
+  ],
+  "rotationYaw": "None",
+  "consumesPlotToken": false,
+  "maxHomeResidents": 3,
+  "boundsLocal": {
+    "min": [
+      -20,
+      -7,
+      -14
+    ],
+    "max": [
+      17,
+      50,
+      17
+    ]
+  },
+  "materials": [
+    {
+      "resourceTypeId": "Rock",
+      "count": 140
+    },
+    {
+      "resourceTypeId": "Wood_All",
+      "count": 64
+    },
+    {
+      "itemId": "Ingredient_Bar_Iron",
+      "count": 12
+    },
+    {
+      "itemId": "Aetherhaven_Gold_Coin",
+      "count": 2000
+    }
+  ],
+  "pois": [
+    {
+      "localX": 1,
+      "localY": 5,
+      "localZ": 11,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": -5,
+      "localY": 21,
+      "localZ": -7,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 6,
+      "localY": 15,
+      "localZ": -6,
+      "blockTypeId": "Furniture_Desert_Bed",
+      "interactionKind": "SLEEP",
+      "tags": [
+        "SLEEP",
+        "ENERGY"
+      ],
+      "capacity": 1
+    },
+    {
+      "localX": 4,
+      "localY": 5,
+      "localZ": 2,
+      "blockTypeId": "Aetherhaven_Outpost_Stockpile",
+      "interactionKind": "NONE",
+      "tags": [
+        "BUILDING_SPECIALTY"
+      ],
+      "capacity": 1
+    }
+  ],
+  "tags": [
+    "outpost",
+    "mage_tower"
+  ],
+  "styleId": "outpost",
+  "notPlaceable": true
+}

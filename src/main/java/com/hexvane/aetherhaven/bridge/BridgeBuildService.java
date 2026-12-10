@@ -1,17 +1,17 @@
 package com.hexvane.aetherhaven.bridge;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
-import com.hexvane.aetherhaven.construction.PlotMaterialDepositService;
-import com.hexvane.aetherhaven.crafter.PatternBookPayment;
+import com.hexvane.aetherhaven.construction.MaterialRequirement;
+import com.hexvane.aetherhaven.placement.PlotPlacementCommit;
+import com.hexvane.aetherhaven.town.PlotFootprintRecord;
+import com.hexvane.aetherhaven.town.PlotInstanceState;
 import com.hexvane.aetherhaven.pathtool.PathDebugPreviewUtil;
-import com.hexvane.aetherhaven.plugin.CuriosityEvents;
 import com.hexvane.aetherhaven.town.AetherhavenWorldRegistries;
 import com.hexvane.aetherhaven.town.PlotInstance;
 import com.hexvane.aetherhaven.town.TownManager;
 import com.hexvane.aetherhaven.town.TownRecord;
 import com.hexvane.aetherhaven.town.WallSegmentRecord;
 import com.hexvane.aetherhaven.ui.AetherhavenLanguage;
-import com.hexvane.aetherhaven.warehouse.TownWarehouse;
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hypixel.hytale.component.Holder;
 import com.hypixel.hytale.component.Ref;
@@ -19,16 +19,10 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.BlockMaterial;
 import com.hypixel.hytale.protocol.packets.interface_.BlockChange;
 import com.hypixel.hytale.protocol.packets.player.ShowTriggerVolumePastePrefabPreview;
-import com.hypixel.hytale.protocol.GameMode;
 import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.BlockType;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.Rotation;
 import com.hypixel.hytale.server.core.asset.type.blocktype.config.RotationTuple;
-import com.hypixel.hytale.server.core.asset.type.item.config.Item;
-import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.inventory.InventoryComponent;
-import com.hypixel.hytale.server.core.inventory.ItemStack;
-import com.hypixel.hytale.server.core.inventory.container.ItemContainer;
 import com.hypixel.hytale.server.core.modules.block.components.ItemContainerBlock;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -38,9 +32,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.ChunkStore;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.hypixel.hytale.server.core.util.FillerBlockUtil;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.function.ToIntFunction;
 import javax.annotation.Nonnull;
@@ -59,7 +51,43 @@ final class BridgeBuildService {
     private static final int PLACE_SETTINGS = 2;
     /** How far below a pressed plant the bank is looked for. */
     private static final int MAX_PLANT_DROP = 3;
-    private static final Vector3f END_COLOR = new Vector3f(1.0f, 0.78f, 0.2f);
+    /** The guide line from the first end: green while the player stands straight across from it, red otherwise. */
+    private static final Vector3f LINE_STRAIGHT = new Vector3f(0.35f, 0.85f, 0.35f);
+    private static final Vector3f LINE_CROOKED = new Vector3f(0.85f, 0.25f, 0.2f);
+    private static final double LINE_THICKNESS = 0.06;
+    private static final long LINE_REDRAW_MILLIS = 150L;
+
+    /**
+     * Draws the line from the marked first end to the player, so they can see whether the far bank they are about to
+     * mark is straight across. Only debug shapes are sent; nothing in the world changes.
+     */
+    static void drawGuide(@Nonnull PlayerRef player, @Nonnull BridgeSessions.Session session, @Nonnull Vector3d at) {
+        BridgeSessions.End end = session.first;
+        if (end == null || session.second != null) {
+            hideGuide(player, session);
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - session.guideDrawnAtMillis < LINE_REDRAW_MILLIS) {
+            return;
+        }
+        session.guideDrawnAtMillis = now;
+        int bx = (int) Math.floor(at.x());
+        int bz = (int) Math.floor(at.z());
+        boolean straight = (bx == end.x()) != (bz == end.z());
+        Vector3d from = new Vector3d(end.x() + 0.5, end.y() + 1.05, end.z() + 0.5);
+        Vector3d to = new Vector3d(at.x(), at.y() + 0.1, at.z());
+        PathDebugPreviewUtil.clear(player);
+        PathDebugPreviewUtil.drawLine(player, from, to, straight ? LINE_STRAIGHT : LINE_CROOKED, LINE_THICKNESS);
+        session.guideShown = true;
+    }
+
+    static void hideGuide(@Nonnull PlayerRef player, @Nonnull BridgeSessions.Session session) {
+        if (session.guideShown) {
+            PathDebugPreviewUtil.clear(player);
+            session.guideShown = false;
+        }
+    }
 
     private BridgeBuildService() {}
 
@@ -101,7 +129,15 @@ final class BridgeBuildService {
      */
     @Nonnull
     static BridgeObstacles.Refusal refusalAt(@Nonnull World world, @Nullable TownManager towns, int x, int y, int z) {
-        boolean insidePlot = towns != null && insidePlot(world, towns, x, y, z);
+        return refusalAt(world, towns, x, y, z, null);
+    }
+
+    /** As above, with the bridge's own plot left out of the plots it must keep clear of. */
+    @Nonnull
+    static BridgeObstacles.Refusal refusalAt(
+        @Nonnull World world, @Nullable TownManager towns, int x, int y, int z, @Nullable UUID ownPlot
+    ) {
+        boolean insidePlot = towns != null && insidePlot(world, towns, x, y, z, ownPlot);
         Vector3i main = mainCell(world, x, y, z);
         BlockType type = ChunkSectionBlockUtil.blockType(world, main.x(), main.y(), main.z());
         if (type == null) {
@@ -129,11 +165,18 @@ final class BridgeBuildService {
     /** The first cell of the plan the bridge may not take, or null when it may take them all. */
     @Nullable
     static Blocker firstBlocker(@Nonnull World world, @Nullable TownManager towns, @Nonnull BridgePlan plan) {
-        for (BridgePlan.Cell cell : plan.cells()) {
+        return firstBlocker(world, towns, plan.cells(), null);
+    }
+
+    @Nullable
+    static Blocker firstBlocker(
+        @Nonnull World world, @Nullable TownManager towns, @Nonnull List<BridgePlan.Cell> cells, @Nullable UUID ownPlot
+    ) {
+        for (BridgePlan.Cell cell : cells) {
             if (!ChunkSectionBlockUtil.isChunkInMemory(world, cell.x(), cell.z())) {
                 continue;
             }
-            BridgeObstacles.Refusal refusal = refusalAt(world, towns, cell.x(), cell.y(), cell.z());
+            BridgeObstacles.Refusal refusal = refusalAt(world, towns, cell.x(), cell.y(), cell.z(), ownPlot);
             if (refusal != BridgeObstacles.Refusal.NONE) {
                 return new Blocker(refusal, cell.x(), cell.y(), cell.z());
             }
@@ -141,12 +184,25 @@ final class BridgeBuildService {
         return null;
     }
 
-    private static boolean insidePlot(@Nonnull World world, @Nonnull TownManager towns, int x, int y, int z) {
+    private static boolean insidePlot(
+        @Nonnull World world, @Nonnull TownManager towns, int x, int y, int z, @Nullable UUID ownPlot
+    ) {
+        // A bridge out in the wild is filed with a town whose land it is not on: look at every bridge waiting or being built.
+        for (TownRecord any : towns.allTownsAndPublicWorks()) {
+            for (PlotInstance plot : any.getPlotInstances()) {
+                if (plot.getBridgeSite() != null && !plot.getPlotId().equals(ownPlot) && plot.toFootprint().containsBlock(x, y, z)) {
+                    return true;
+                }
+            }
+        }
         TownRecord town = towns.findTownContainingBlock(world.getName(), x, z);
         if (town == null) {
             return false;
         }
         for (PlotInstance plot : town.getPlotInstances()) {
+            if (ownPlot != null && ownPlot.equals(plot.getPlotId())) {
+                continue;
+            }
             if (plot.toFootprint().containsBlock(x, y, z)) {
                 return true;
             }
@@ -255,7 +311,7 @@ final class BridgeBuildService {
             session.second = null;
             session.clearPlan();
             PathDebugPreviewUtil.clear(player);
-            PathDebugPreviewUtil.drawPlannedBlock(player, end.x(), end.y(), end.z(), END_COLOR, world);
+            session.preview = markerPreview(end);
             player.sendMessage(Message.translation(LANG + "firstEnd"));
             return;
         }
@@ -297,13 +353,13 @@ final class BridgeBuildService {
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
         TownManager towns = plugin == null ? null : AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         Blocker blocker = firstBlocker(world, towns, plan);
-        String cost = materials(player, plan.materials(style));
+        String cost = bill(new BridgeSite(plan, style, 1.0));
         session.plannedLength = plan.length();
         session.plannedCost = cost;
         session.plannedBlocker = blocker == null ? null : blocker.message();
         session.revision++;
         PathDebugPreviewUtil.clear(player);
-        session.preview = preview(plan, a, part -> BlockType.getAssetMap().getIndex(style.blockId(part)));
+        session.preview = preview(plan, a, b, part -> BlockType.getAssetMap().getIndex(style.blockId(part)), markerIndex());
         player.sendMessage(Message.translation(LANG + "planned")
             .param("length", Integer.toString(plan.length()))
             .param("style", name(player, style.nameLangKey(), style.id()))
@@ -315,17 +371,56 @@ final class BridgeBuildService {
         }
     }
 
-    static ShowTriggerVolumePastePrefabPreview preview(BridgePlan plan, BridgeSessions.End a,
-                                                       ToIntFunction<BridgePlan.Part> blockIndex) {
+    /** The planned bridge as a hologram, with a boundary flag standing on each marked end. */
+    static ShowTriggerVolumePastePrefabPreview preview(BridgePlan plan, BridgeSessions.End a, @Nullable BridgeSessions.End b,
+                                                       ToIntFunction<BridgePlan.Part> blockIndex, int markerIndex) {
+        var preview = emptyPreview(a);
+        List<BlockChange> changes = new ArrayList<>();
+        for (BridgePlan.Cell cell : plan.cells()) {
+            changes.add(new BlockChange(
+                cell.x() - a.x(), cell.y() - a.y(), cell.z() - a.z(),
+                blockIndex.applyAsInt(cell.part()), (byte) rotation(cell.part(), plan.alongZ())
+            ));
+        }
+        addMarker(changes, a, a, markerIndex);
+        if (b != null) {
+            addMarker(changes, a, b, markerIndex);
+        }
+        preview.blocksChange = changes.toArray(BlockChange[]::new);
+        return preview;
+    }
+
+    /** The flag the outposts mark their boundary with, shown (never placed) on a marked end. */
+    static final String MARKER_BLOCK = "Aetherhaven_Boundary_Post";
+
+    @Nonnull
+    static ShowTriggerVolumePastePrefabPreview markerPreview(@Nonnull BridgeSessions.End end) {
+        var preview = emptyPreview(end);
+        List<BlockChange> changes = new ArrayList<>();
+        addMarker(changes, end, end, markerIndex());
+        preview.blocksChange = changes.toArray(BlockChange[]::new);
+        return preview;
+    }
+
+    private static ShowTriggerVolumePastePrefabPreview emptyPreview(@Nonnull BridgeSessions.End origin) {
         var preview = new ShowTriggerVolumePastePrefabPreview();
-        preview.position = new Vector3f(a.x(), a.y(), a.z());
+        preview.position = new Vector3f(origin.x(), origin.y(), origin.z());
         preview.biomeTint = 0xffffff;
         preview.waterTint = 0xffffff;
-        preview.blocksChange = plan.cells().stream().map(cell -> new BlockChange(
-            cell.x() - a.x(), cell.y() - a.y(), cell.z() - a.z(),
-            blockIndex.applyAsInt(cell.part()), (byte) rotation(cell.part(), plan.alongZ())
-        )).toArray(BlockChange[]::new);
         return preview;
+    }
+
+    static int markerIndex() {
+        return BlockType.getAssetMap().getIndex(MARKER_BLOCK);
+    }
+
+    private static void addMarker(
+        @Nonnull List<BlockChange> changes, @Nonnull BridgeSessions.End origin, @Nonnull BridgeSessions.End end, int id
+    ) {
+        if (id < 0) {
+            return;
+        }
+        changes.add(new BlockChange(end.x() - origin.x(), end.y() + 1 - origin.y(), end.z() - origin.z(), id, (byte) RotationTuple.NONE_INDEX));
     }
 
     static void cancel(@Nonnull PlayerRef player) {
@@ -375,7 +470,10 @@ final class BridgeBuildService {
         }
     }
 
-    /** Checks everything first, then takes the materials, then places the blocks. A refusal costs nothing. */
+    /**
+     * Checks everything first, then puts up the bridge's sign beside its first end. The bridge belongs to no town: any
+     * player may deposit at its sign and raise it with the Building Staff. Nothing is spent here.
+     */
     static void confirm(@Nonnull World world, @Nonnull Ref<EntityStore> ref, @Nonnull PlayerRef player) {
         UUID playerId = player.getUuid();
         BridgeSessions.Session session = BridgeSessions.of(playerId);
@@ -400,7 +498,6 @@ final class BridgeBuildService {
         }
         BridgePlan plan = BridgePlan.plan(a.x(), a.y(), a.z(), b.x(), b.y(), b.z(), session.width, terrain(world));
         TownManager towns = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
-        TownRecord bridgeTown = null;
         for (BridgePlan.Cell cell : plan.cells()) {
             if (!ChunkSectionBlockUtil.isChunkInMemory(world, cell.x(), cell.z())) {
                 player.sendMessage(Message.translation(LANG + "tooFar"));
@@ -411,98 +508,151 @@ final class BridgeBuildService {
                 player.sendMessage(new Blocker(refusal, cell.x(), cell.y(), cell.z()).message());
                 return;
             }
-            // Inside a town a bridge needs what a wall needs: a member with the right to place plots. In the wild
-            // anyone may build. Membership is asked first: the permission alone answers yes for a stranger.
+            // Inside a town a bridge needs what a wall needs: a member with the right to place plots. Membership is
+            // asked first: the permission alone answers yes for a stranger.
             TownRecord town = towns.findTownContainingBlock(world.getName(), cell.x(), cell.z());
             if (town != null) {
                 if (!BridgeAccess.mayBuildInTown(town.hasMemberOrOwner(playerId), town.playerCanPlacePlots(playerId))) {
                     player.sendMessage(Message.translation(LANG + "noPermission"));
                     return;
                 }
-                if (bridgeTown == null) {
-                    bridgeTown = town;
-                }
             }
         }
+        // Every bridge belongs to no town: its sign is for anyone who passes by.
+        TownRecord holder = towns.publicWorks();
         Store<EntityStore> store = ref.getStore();
-        Player playerEntity = store.getComponent(ref, Player.getComponentType());
-        boolean free = playerEntity != null && playerEntity.getGameMode() == GameMode.Creative;
-        Map<String, Integer> cost = plan.materials(style);
-        if (!free) {
-            ItemContainer pack = InventoryComponent.getCombined(store, ref, InventoryComponent.HOTBAR_STORAGE_BACKPACK);
-            if (pack == null) {
-                return;
-            }
-            // The pack first, then the stores of the town the bridge stands in, when the player may open them.
-            TownWarehouse stock = PatternBookPayment.stockFor(bridgeTown, playerId);
-            Map<String, Integer> missing = new LinkedHashMap<>();
-            for (Map.Entry<String, Integer> part : cost.entrySet()) {
-                long have = PatternBookPayment.available(pack, stock, part.getKey());
-                if (have < part.getValue()) {
-                    missing.put(part.getKey(), (int) (part.getValue() - have));
-                }
-            }
-            if (!missing.isEmpty()) {
-                player.sendMessage(Message.translation(LANG + "missing").param("materials", materials(player, missing)));
-                return;
-            }
-            if (!PatternBookPayment.pay(pack, stock, cost)) {
-                player.sendMessage(Message.translation(LANG + "payFailed"));
-                return;
-            }
-            if (stock != null && bridgeTown != null) {
-                // Save what was taken from the town's stores, as every other payer from the warehouse does.
-                towns.updateTown(bridgeTown);
-            }
+        TransformComponent transform = store.getComponent(ref, TransformComponent.getComponentType());
+        Rotation signYaw = transform == null ? Rotation.None : cardinal(transform.getRotation().yaw());
+        PlotInstance plot = fileBridge(world, towns, holder, plan, style, a, b, session.width, signYaw, playerId, store);
+        if (plot == null) {
+            player.sendMessage(Message.translation(LANG + "noSignSpot"));
+            return;
         }
-        session.startBuilding();
-        Job job = new Job(world, towns, ref, player, session, plan, style, bridgeTown == null ? null : bridgeTown.getTownId(), !free);
-        placeBatch(job, 0);
+        BridgeSite site = plot.getBridgeSite();
+        session.clearEnds();
+        PathDebugPreviewUtil.clear(player);
+        player.sendMessage(Message.translation(LANG + "signPlaced").param("materials", bill(site)));
     }
 
-    /** One bridge being placed. {@code skipped} collects blocks that could not go in after all, by item id. */
-    private record Job(
-        @Nonnull World world,
-        @Nonnull TownManager towns,
-        @Nonnull Ref<EntityStore> ref,
-        @Nonnull PlayerRef player,
-        @Nonnull BridgeSessions.Session session,
-        @Nonnull BridgePlan plan,
-        @Nonnull BridgeStyle style,
-        @Nullable UUID townId,
-        boolean charged,
-        @Nonnull Map<String, Integer> skipped
+    /**
+     * Puts up the sign and files the bridge with the world's public works as a plot waiting for its materials.
+     *
+     * @return the new plot, or null when there is no room for the sign on either bank
+     */
+    @Nullable
+    static PlotInstance fileBridge(
+        @Nonnull World world, @Nonnull TownManager towns, @Nonnull TownRecord holder, @Nonnull BridgePlan plan,
+        @Nonnull BridgeStyle style, @Nonnull BridgeSessions.End a, @Nonnull BridgeSessions.End b, int width,
+        @Nonnull Rotation signYaw, @Nullable UUID markedBy, @Nonnull Store<EntityStore> store
     ) {
-        Job(
-            World world, TownManager towns, Ref<EntityStore> ref, PlayerRef player, BridgeSessions.Session session,
-            BridgePlan plan, BridgeStyle style, UUID townId, boolean charged
-        ) {
-            this(world, towns, ref, player, session, plan, style, townId, charged, new LinkedHashMap<>());
+        Vector3i sign = signSpot(world, plan, a, b, width, signYaw);
+        if (sign == null) {
+            return null;
         }
+        UUID plotId = UUID.randomUUID();
+        if (!PlotPlacementCommit.placePlotSign(world, sign.x, sign.y, sign.z, signYaw, BridgePlots.CONSTRUCTION_ID, plotId, store)) {
+            return null;
+        }
+        PlotInstance plot = new PlotInstance(
+            plotId, BridgePlots.CONSTRUCTION_ID, PlotInstanceState.BLUEPRINTING, footprint(plan, sign),
+            sign.x, sign.y, sign.z, System.currentTimeMillis()
+        );
+        plot.setPrefabWorldPlacement(a.x(), a.y(), a.z(), Rotation.None);
+        BridgeSite site = new BridgeSite(plan, style, 1.0);
+        site.setMarkedBy(markedBy);
+        plot.setBridgeSite(site);
+        holder.addPlotInstance(plot);
+        towns.updateTown(holder);
+        return plot;
     }
 
-    private static void placeBatch(@Nonnull Job job, int from) {
-        List<BridgePlan.Cell> cells = job.plan().cells();
-        // The whole bridge goes in within the one world task that took the payment, so a player
-        // who leaves or a server that stops cannot be left with paid blocks that were never placed.
-        int to = cells.size();
-        try {
-            for (int i = from; i < to; i++) {
-                BridgePlan.Cell cell = cells.get(i);
-                String blockId = job.style().blockId(cell.part());
-                if (!placeCell(job.world(), job.towns(), cell, blockId, job.plan().alongZ())) {
-                    job.skipped().merge(blockId, 1, Integer::sum);
+    /** What a sign asks for, as the plot screen names it: "40 Any Wood". */
+    @Nonnull
+    static String bill(@Nonnull BridgeSite site) {
+        List<String> parts = new ArrayList<>();
+        for (MaterialRequirement line : site.materials()) {
+            parts.add(line.getCount() + " " + com.hexvane.aetherhaven.ui.UiMaterialLabels.displayLabelFor(line));
+        }
+        return String.join(", ", parts);
+    }
+
+    private static Rotation cardinal(float yawRadians) {
+        int quarter = Math.floorMod((int) Math.round(yawRadians / (Math.PI * 0.5)), 4);
+        return switch (quarter) {
+            case 1 -> Rotation.Ninety;
+            case 2 -> Rotation.OneEighty;
+            case 3 -> Rotation.TwoSeventy;
+            default -> Rotation.None;
+        };
+    }
+
+    /** Every cell of the bridge, and its sign. */
+    @Nonnull
+    private static PlotFootprintRecord footprint(@Nonnull BridgePlan plan, @Nonnull Vector3i sign) {
+        int minX = sign.x, minY = sign.y, minZ = sign.z, maxX = sign.x, maxY = sign.y, maxZ = sign.z;
+        for (BridgePlan.Cell cell : plan.cells()) {
+            minX = Math.min(minX, cell.x());
+            minY = Math.min(minY, cell.y());
+            minZ = Math.min(minZ, cell.z());
+            maxX = Math.max(maxX, cell.x());
+            maxY = Math.max(maxY, cell.y());
+            maxZ = Math.max(maxZ, cell.z());
+        }
+        return new PlotFootprintRecord(minX, minY, minZ, maxX, maxY, maxZ);
+    }
+
+    /**
+     * Where the sign goes: on the bank beside an end, just outside the railing so it never stands on the way onto the
+     * bridge. The first end is tried before the far one, and a spot a block higher or lower before giving up.
+     */
+    @Nullable
+    private static Vector3i signSpot(
+        @Nonnull World world, @Nonnull BridgePlan plan, @Nonnull BridgeSessions.End a, @Nonnull BridgeSessions.End b,
+        int width, @Nonnull Rotation yaw
+    ) {
+        int stepX = Integer.signum(b.x() - a.x());
+        int stepZ = Integer.signum(b.z() - a.z());
+        int sideX = stepX == 0 ? 1 : 0;
+        int sideZ = stepZ == 0 ? 1 : 0;
+        int out = width / 2 + 1;
+        java.util.Set<Long> taken = new java.util.HashSet<>();
+        for (BridgePlan.Cell cell : plan.cells()) {
+            taken.add(cellKey(cell.x(), cell.y(), cell.z()));
+        }
+        BridgeSessions.End[] ends = {a, b};
+        // Away from the gap: behind the first end, beyond the far one.
+        int[] towardLand = {-1, 1};
+        for (int e = 0; e < 2; e++) {
+            BridgeSessions.End end = ends[e];
+            int backX = stepX * towardLand[e];
+            int backZ = stepZ * towardLand[e];
+            int[][] offsets = {
+                {sideX * out, sideZ * out}, {-sideX * out, -sideZ * out},
+                {sideX * out + backX, sideZ * out + backZ}, {-sideX * out + backX, -sideZ * out + backZ}
+            };
+            for (int dy : new int[] {1, 2, 0}) {
+                for (int[] offset : offsets) {
+                    int x = end.x() + offset[0];
+                    int z = end.z() + offset[1];
+                    int y = end.y() + dy;
+                    if (taken.contains(cellKey(x, y, z)) || !ChunkSectionBlockUtil.isChunkInMemory(world, x, z)) {
+                        continue;
+                    }
+                    if (open(world, x, y - 1, z)) {
+                        continue;
+                    }
+                    Vector3i spot = new Vector3i(x, y, z);
+                    if (PlotPlacementCommit.canPlacePlotSign(world, spot, yaw)) {
+                        return spot;
+                    }
                 }
             }
-        } catch (RuntimeException e) {
-            job.session().stopBuilding();
-            throw e;
         }
-        if (to < cells.size()) {
-            job.world().execute(() -> placeBatch(job, to));
-        } else {
-            finish(job);
-        }
+        return null;
+    }
+
+    private static long cellKey(int x, int y, int z) {
+        return (((long) x & 0x1fffff) << 42) | (((long) y & 0x1fffff) << 21) | ((long) z & 0x1fffff);
     }
 
     /**
@@ -520,40 +670,15 @@ final class BridgeBuildService {
 
     /** Fences and walls join their neighbours when the cells around them are updated. */
     static void joinRails(@Nonnull World world, @Nonnull BridgePlan plan) {
-        for (BridgePlan.Cell cell : plan.cells()) {
+        joinRails(world, plan.cells());
+    }
+
+    static void joinRails(@Nonnull World world, @Nonnull List<BridgePlan.Cell> cells) {
+        for (BridgePlan.Cell cell : cells) {
             if (cell.part() == BridgePlan.Part.RAIL) {
                 ChunkSectionBlockUtil.performBlockUpdate(world, cell.x(), cell.y(), cell.z(), false);
             }
         }
-    }
-
-    private static void finish(@Nonnull Job job) {
-        job.session().stopBuilding();
-        job.session().clearEnds();
-        joinRails(job.world(), job.plan());
-        if (job.charged() && !job.skipped().isEmpty() && job.ref().isValid()) {
-            Store<EntityStore> store = job.ref().getStore();
-            Player playerEntity = store.getComponent(job.ref(), Player.getComponentType());
-            TransformComponent transform = store.getComponent(job.ref(), TransformComponent.getComponentType());
-            if (playerEntity != null && transform != null) {
-                // What does not fit in the pack is dropped at the player's feet, so a paid block is never lost.
-                List<ItemStack> refund = new ArrayList<>();
-                for (Map.Entry<String, Integer> part : job.skipped().entrySet()) {
-                    refund.add(new ItemStack(part.getKey(), part.getValue()));
-                }
-                PlotMaterialDepositService.refundItemStacksToPlayer(
-                    playerEntity, job.ref(), store, refund, new Vector3d(transform.getPosition())
-                );
-            }
-        }
-        PathDebugPreviewUtil.clear(job.player());
-        job.player().sendMessage(Message.translation(LANG + "built").param("length", Integer.toString(job.plan().length())));
-        CuriosityEvents.post(
-            CuriosityEvents.BRIDGE_BUILT,
-            job.townId(),
-            job.player().getUuid(),
-            Map.of("length", Integer.toString(job.plan().length()))
-        );
     }
 
     static boolean blocksExist(@Nonnull BridgeStyle style) {
@@ -571,17 +696,6 @@ final class BridgeBuildService {
             }
         }
         return missing;
-    }
-
-    @Nonnull
-    private static String materials(@Nonnull PlayerRef player, @Nonnull Map<String, Integer> cost) {
-        List<String> parts = new ArrayList<>(cost.size());
-        for (Map.Entry<String, Integer> part : cost.entrySet()) {
-            Item item = Item.getAssetMap().getAsset(part.getKey());
-            String key = item == null ? null : item.getTranslationKey();
-            parts.add(part.getValue() + " " + name(player, key, part.getKey()));
-        }
-        return String.join(", ", parts);
     }
 
     /** A translated name in this player's language, or the fallback when there is none. */

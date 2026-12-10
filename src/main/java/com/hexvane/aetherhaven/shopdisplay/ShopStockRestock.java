@@ -3,7 +3,6 @@ package com.hexvane.aetherhaven.shopdisplay;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.shopspot.ShopSpotDisplayService;
 import com.hexvane.aetherhaven.shopspot.ShopSpotPersistence;
-import com.hexvane.aetherhaven.shopspot.ShopSpotPurchaseService;
 import com.hexvane.aetherhaven.shopspot.ShopSpotRecord;
 import com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog;
 import com.hexvane.aetherhaven.tenancy.StockChestUseInteraction;
@@ -42,14 +41,17 @@ final class ShopStockRestock {
         var towns = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         Map<UUID, List<Display>> byPlot = new HashMap<>();
         for (var record : registry.allRecords()) {
-            if (!record.isPlayerControlled() || record.hasStock() || record.getPlotId() == null
+            if (!record.isPlayerControlled() || record.getPlotId() == null
                 || !ChunkSectionBlockUtil.isChunkInMemory(world, record.getBlockX(), record.getBlockZ())) {
                 continue;
             }
             var block = ChunkSectionBlockUtil.blockType(world, record.getBlockX(), record.getBlockY(), record.getBlockZ());
             var fixture = block == null ? null : ShopFixtureCatalog.get(block.getId());
             if (fixture != null) {
-                byPlot.computeIfAbsent(record.getPlotId(), id -> new ArrayList<>()).add(new Display(record, fixture));
+                com.hexvane.aetherhaven.shopspot.ShopFixtureSlots.prepare(registry, record, fixture);
+                for (var slot : record.slots()) {
+                    if (!slot.hasStock()) byPlot.computeIfAbsent(record.getPlotId(), id -> new ArrayList<>()).add(new Display(slot, fixture));
+                }
             }
         }
         for (var displays : byPlot.values()) {
@@ -63,9 +65,8 @@ final class ShopStockRestock {
             displays.sort(Comparator.comparingInt(Display::priority));
             for (var display : displays) {
                 var record = display.record();
-                boolean filled = ShopSpotPurchaseService.listFirstMatchingSlot(plugin.getShopPriceCatalog(), record,
-                    stock.slots(), stock.seller(), stock.name(),
-                    id -> ShopDisplayKinds.displayAccepts(display.fixture().blockId(), id));
+                boolean filled = com.hexvane.aetherhaven.shopspot.ShopFixtureSlots.restock(plugin.getShopPriceCatalog(),
+                    display.fixture(), record, stock.slots(), stock.seller(), stock.name());
                 if (filled) {
                     registry.put(record);
                     ShopSpotPersistence.save(world, plugin, registry);

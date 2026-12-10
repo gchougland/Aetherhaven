@@ -140,6 +140,12 @@ public final class PitLifecycle {
         List<PitSite.Original> cells = new ArrayList<>(site.originals());
         cells.sort(Comparator.comparingInt((PitSite.Original o) -> o.y));
         for (PitSite.Original o : cells) {
+            // A column can be in memory with some of its sections missing: fill in only when every cell can be written.
+            if (!world.loaded(o.x, o.y, o.z)) {
+                return Restore.NOT_LOADED;
+            }
+        }
+        for (PitSite.Original o : cells) {
             world.clearFluid(o.x, o.y, o.z);
             world.set(o.x, o.y, o.z, o.key == null ? PitWorld.EMPTY : o.key, o.rotation);
         }

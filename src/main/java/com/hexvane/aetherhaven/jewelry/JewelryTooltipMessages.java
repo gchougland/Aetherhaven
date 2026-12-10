@@ -16,7 +16,7 @@ public final class JewelryTooltipMessages {
             return Message.raw("");
         }
         if (JewelryPieceKind.isArtifact(stack.getItemId())) {
-            return Message.translation("aetherhaven_jewelry_geode.aetherhaven.jewelry.artifact.wornLight").color("#C9E8FF");
+            return withEquipHint(Message.translation("aetherhaven_jewelry_geode.aetherhaven.jewelry.artifact.wornLight").color("#C9E8FF"));
         }
         if (!JewelryMetadata.hasJewelryMeta(stack)) {
             return withEquipHint(Message.translation("aetherhaven_jewelry_geode.aetherhaven.ui.handmirror.tooltipUnattuned"));
@@ -55,7 +55,14 @@ public final class JewelryTooltipMessages {
     private static Message withEquipHint(@Nonnull Message body) {
         return body
             .insert(Message.raw("\n"))
-            .insert(Message.translation("aetherhaven_jewelry_geode.aetherhaven.jewelry.equipHint").color("#8A8F98"));
+            .insert(equipHint());
+    }
+
+    /** "Press [L] to wear jewelry": the last tooltip line, naming the accessories key. */
+    @Nonnull
+    static Message equipHint() {
+        return Message.translation("aetherhaven_jewelry_geode.aetherhaven.jewelry.equipHint")
+            .param("key", AccessoriesKey.keyLabel()).color("#8A8F98");
     }
 
     /**

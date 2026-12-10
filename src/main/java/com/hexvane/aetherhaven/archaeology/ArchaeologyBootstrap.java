@@ -42,6 +42,7 @@ public final class ArchaeologyBootstrap {
         ExcavationDialogue.register(core);
         AetherhavenTestCommand.addFeatureCheck(new ArchaeologyCheckCommand());
         AetherhavenTestCommand.addFeatureCheck(new ExcavationCheckCommand());
+        AetherhavenTestCommand.addFeatureCheck(new DigMoundCheckCommand());
     }
 
     /** This feature's game-time listener, or null when it needs none. */

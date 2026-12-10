@@ -546,7 +546,7 @@ public final class WorkplaceOrdersPage extends AetherhavenInteractiveCustomUIPag
     private static Message materialName(MaterialQuantity material) {
         if(material.getItemId()!=null) {
             var item=Item.getAssetMap().getAsset(material.getItemId());
-            return item==null?Message.raw(material.getItemId()):Message.translation(item.getTranslationKey());
+            return item==null?Message.raw(material.getItemId()):item.getTranslationMessage();
         }
         return Message.raw(material.getResourceTypeId()==null?"Matching material":material.getResourceTypeId().replace('_',' '));
     }

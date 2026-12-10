@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:mage_tower_quartzite_tier3_001",
+  "nameKey": "aetherhaven_landmarks.type.mage_tower_quartzite_tier3_001.name",
+  "descriptionKey": "aetherhaven_landmarks.type.mage_tower_quartzite_tier3_001.desc",
+  "tags": [
+    "ruin",
+    "mage_tower",
+    "undead",
+    "outpost",
+    "overworld",
+    "zone1",
+    "tier3"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments.Unique.Mage_Towers.Quartzite.Tier_3.Monuments_MageTower_Quartzite_Tier3_001"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -1,
+        1,
+        0
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        0,
+        0,
+        5
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -17,
+      -16,
+      -16
+    ],
+    "max": [
+      18,
+      74,
+      17
+    ]
+  },
+  "entry": {
+    "min": [
+      -17,
+      -16,
+      -16
+    ],
+    "max": [
+      18,
+      74,
+      17
+    ]
+  },
+  "roster": {
+    "rule": "authored_guardians",
+    "slots": [
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          -12.9352,
+          24.1094,
+          5.2252
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          -12.5784,
+          18.0,
+          -4.6129
+        ]
+      },
+      {
+        "marker": "Skeleton_Soldier",
+        "localPos": [
+          -4.502,
+          6.5006,
+          -6.1981
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -3.8542,
+          18.0,
+          0.7794
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          -3.1855,
+          18.0,
+          2.5561
+        ]
+      },
+      {
+        "marker": "Skeleton_Soldier",
+        "localPos": [
+          -2.4638,
+          27.0009,
+          2.4218
+        ]
+      },
+      {
+        "marker": "Skeleton_Soldier",
+        "localPos": [
+          -2.4537,
+          27.0,
+          -0.5836
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          1.3425,
+          1.0,
+          7.9125
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          1.7411,
+          51.0,
+          2.7015
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          2.1067,
+          12.0,
+          10.0654
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          2.4514,
+          51.0,
+          -3.1022
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          3.4929,
+          4.0003,
+          0.6002
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          3.5927,
+          32.0004,
+          -14.7519
+        ]
+      },
+      {
+        "marker": "Skeleton_Soldier",
+        "localPos": [
+          4.0607,
+          12.0003,
+          8.1341
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          4.2031,
+          12.0,
+          10.3113
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          4.3529,
+          54.0,
+          -4.4678
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          4.4988,
+          54.0,
+          4.5153
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          6.7755,
+          12.0,
+          -9.8741
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          7.8733,
+          55.0,
+          -0.0012
+        ]
+      },
+      {
+        "marker": "Skeleton_Soldier",
+        "localPos": [
+          9.8139,
+          18.0,
+          -10.4622
+        ]
+      },
+      {
+        "marker": "Skeleton_Knight",
+        "localPos": [
+          9.8691,
+          1.0,
+          7.1957
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          11.3204,
+          37.0,
+          -10.8242
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          13.4905,
+          12.0,
+          -5.5843
+        ]
+      },
+      {
+        "marker": "Skeleton_Mage",
+        "localPos": [
+          13.8237,
+          32.0861,
+          -1.7324
+        ]
+      },
+      {
+        "marker": "Skeleton_Archer",
+        "localPos": [
+          16.6565,
+          37.0,
+          -1.3825
+        ]
+      }
+    ],
+    "boss": null
+  },
+  "clearable": true,
+  "respawn": "Never",
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:mage_tower_quartzite_tier3_001",
+    "repairedPrefab": "Aetherhaven/MageTowers/Mage_Tower_Quartzite_Tier3_001_Restored.prefab.json",
+    "constructionId": "outpost_mage_tower_quartzite_tier3_001",
+    "beds": 6,
+    "materials": [
+      {
+        "item": "resource:Rock",
+        "count": 210
+      },
+      {
+        "item": "resource:Wood_All",
+        "count": 96
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 18
+      },
+      {
+        "item": "Aetherhaven_Gold_Coin",
+        "count": 3000
+      }
+    ],
+    "product": "essences",
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 22
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

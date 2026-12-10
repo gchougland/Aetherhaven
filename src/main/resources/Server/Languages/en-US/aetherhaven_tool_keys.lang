@@ -81,3 +81,10 @@ aetherhaven.toolKeys.bridgeBuilder.secondary = Cancel
 aetherhaven.toolKeys.bridgeBuilder.use = Build
 aetherhaven.toolKeys.bridgeBuilder.ability1 = Next style
 aetherhaven.toolKeys.bridgeBuilder.ability4 = Change width
+
+aetherhaven.toolKeys.wallWand.primary = Edit walls
+aetherhaven.toolKeys.wallWand.secondary = Place walls
+
+aetherhaven.toolKeys.plotPlacement.primary = Choose a plot
+aetherhaven.toolKeys.plotPlacement.secondary = Choose a plot
+aetherhaven.toolKeys.toolBag.secondary = Open tool bag

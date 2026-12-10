@@ -30,6 +30,9 @@ public final class BuildingStaffManaHudSupport {
         EntityStatMap map = store.getComponent(playerRef, EntityStatMap.getComponentType());
         if (map != null) {
             map.getStatModifiersManager().recalculateEntityStatModifiers(playerRef, map, commandBuffer);
+            com.hypixel.hytale.server.core.inventory.ItemStack hand =
+                com.hypixel.hytale.server.core.inventory.InventoryComponent.getItemInHand(commandBuffer, playerRef);
+            BuildingStaffMana.apply(map, hand == null || hand.isEmpty() ? null : hand.getItemId());
         }
         player.getHudManager().showHudComponents(playerRefComponent, HudComponent.Mana);
         if (map != null) {

@@ -48,7 +48,7 @@ public final class UiMaterialLabels {
     public static Message itemNameMessage(@Nonnull String itemId) {
         Item item = Item.getAssetMap().getAsset(itemId);
         if (item != null && item.getTranslationKey() != null && !item.getTranslationKey().isBlank()) {
-            return Message.translation(item.getTranslationKey());
+            return item.getTranslationMessage();
         }
         return Message.translation("server.items." + itemId + ".name");
     }

@@ -21,7 +21,7 @@ Tenants can open the building's doors and use its workstations with their own ma
 
 1. Craft displays at the Town Planning Desk: counters, shelves, stands, racks, tables, bins and an armour mannequin.
 2. Place them anywhere inside your shop. Each one becomes a working display.
-3. Some displays only take some goods. A weapon rack takes weapons and tools, the mannequin armour, a goods bin materials. The counter and the display stand take anything.
+3. Hang weapons and long-handled tools on the rack, dress the mannequin in armour, or fill a goods bin with materials. Both shelf styles can show ores, ingots, blocks, furnishings and small goods such as bug jars. Counters and display stands take anything with a shop price.
 4. Leave a free space in front of each display, or beside it, so customers can reach it. You are warned when one cannot be reached.
 5. To move a display, break it. Its goods come back to you first, then the display drops as an item.
 

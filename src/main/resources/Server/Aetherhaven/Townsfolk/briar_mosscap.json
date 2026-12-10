@@ -11,8 +11,7 @@
   ],
   "allowedAssignmentKinds": [
     "idle",
-    "tourist",
-    "guard"
+    "tourist"
   ],
   "befriendable": false,
   "equipmentProfileId": "guard_archer",
@@ -29,8 +28,7 @@
   ],
   "startingSkills": {
     "farming": 5,
-    "ranching": 3,
-    "crafting": 2
+    "mining": 2
   },
   "startingAttributes": {
     "dexterity": 8,

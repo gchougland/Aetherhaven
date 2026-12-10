@@ -36,7 +36,7 @@ class StablesPolicyTest {
     @Test
     void refusalsComeInTheOrderAPlayerShouldHearThem() {
         assertEquals(StablesPolicy.Refusal.NO_STABLES, StablesPolicy.check(false, true, false, false));
-        assertEquals(StablesPolicy.Refusal.ALREADY_OWNED, StablesPolicy.check(true, true, false, false));
+        assertEquals(StablesPolicy.Refusal.HERD_FULL, StablesPolicy.check(true, true, false, false));
         assertEquals(StablesPolicy.Refusal.PADDOCK_NOT_LOADED, StablesPolicy.check(true, false, false, false));
         assertEquals(StablesPolicy.Refusal.NOT_ENOUGH_GOLD, StablesPolicy.check(true, false, true, false));
         assertEquals(StablesPolicy.Refusal.NONE, StablesPolicy.check(true, false, true, true));
@@ -83,5 +83,12 @@ class StablesPolicyTest {
                 }
             }
         }
+    }
+
+    @Test
+    void aNewHorseGetsANameNoneOfTheOthersHas() {
+        assertEquals(3, StablesPolicy.pickName(java.util.List.of(), 3));
+        assertEquals(5, StablesPolicy.pickName(java.util.List.of(3, 4), 3));
+        assertEquals(0, StablesPolicy.pickName(java.util.List.of(StablesPolicy.NAME_COUNT - 1), StablesPolicy.NAME_COUNT - 1));
     }
 }

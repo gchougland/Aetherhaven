@@ -42,7 +42,7 @@ public final class CoreBuildingSpecialties {
             if(entry.getKey().equals(id)||id!=null&&plugin!=null&&plugin.getConstructionCatalog().matchesGameplayConstruction(id,entry.getKey()))most=Math.max(most,entry.getValue());
         return most;
     }
-    public static boolean isSpecialty(String block){return block!=null&&BUILDINGS.values().stream().anyMatch(b->b.contains(block));}
+    public static boolean isSpecialty(String block){return block!=null&&(BUILDINGS.values().stream().anyMatch(b->b.contains(block))||ShopDisplayAuthoring.isShopDisplay(block));}
     public static String label(String block) {
         if("Aetherhaven_Hunt_Beacon".equals(block))return "Hunt Beacon and arena preview";
         if("Aetherhaven_Warehouse_Ledger_Desk".equals(block))return "Warehouse Ledger Desk";
@@ -54,17 +54,33 @@ public final class CoreBuildingSpecialties {
         return block==null?"Specialty block":block.replace("Aetherhaven_","").replace('_',' ');
     }
     public static List<String> required(PlotCreatorDraft draft,AetherhavenPlugin plugin) {
-        if(draft.isDecorationOnly()||draft.isFestivalMode()||draft.isPropMode()||draft.isWallMode())return List.of();
+        return List.copyOf(requiredCounts(draft,plugin).keySet());
+    }
+    /** Each required block with how many the building needs: one of each audited block, and a shop's displays by its stock list. */
+    public static Map<String,Integer> requiredCounts(PlotCreatorDraft draft,AetherhavenPlugin plugin) {
+        var result=audited(draft,plugin);
+        if(result.isEmpty()&&(draft.isDecorationOnly()||draft.isFestivalMode()||draft.isPropMode()||draft.isWallMode()))return Map.of();
+        ShopDisplayAuthoring.requiredDisplays(draft,plugin).forEach((block,count)->result.merge(block,count,Math::max));
+        return Collections.unmodifiableMap(result);
+    }
+    /** The audited equipment alone, one of each block, from core_building_specialties.json. */
+    static LinkedHashMap<String,Integer> audited(PlotCreatorDraft draft,AetherhavenPlugin plugin) {
+        if(draft.isDecorationOnly()||draft.isFestivalMode()||draft.isPropMode()||draft.isWallMode())return new LinkedHashMap<>();
         var ids=new HashSet<>(draft.getCountsAsConstructionIds());ids.add(draft.getConstructionId());ids.add(draft.getEditingConstructionId());
-        var result=new LinkedHashSet<String>();
+        var result=new LinkedHashMap<String,Integer>();
         for(var entry:BUILDINGS.entrySet())for(String id:ids)
-            if(entry.getKey().equals(id)||id!=null&&plugin!=null&&plugin.getConstructionCatalog().matchesGameplayConstruction(id,entry.getKey()))result.addAll(entry.getValue());
-        return List.copyOf(result);
+            if(entry.getKey().equals(id)||id!=null&&plugin!=null&&plugin.getConstructionCatalog().matchesGameplayConstruction(id,entry.getKey()))
+                for(String block:entry.getValue())result.merge(block,1,Math::max);
+        return result;
+    }
+    /** How many of a required block the draft needs (0 when it is not required). */
+    public static int requiredCount(PlotCreatorDraft draft,AetherhavenPlugin plugin,String block) {
+        return requiredCounts(draft,plugin).getOrDefault(block,0);
     }
     static void enforce(PlotCreatorDraft draft,AetherhavenPlugin plugin,List<PlotBuildingKindRequirements.SubstepRequirement> steps) {
-        for(String block:required(draft,plugin)) {
-            steps.removeIf(r->r.type()==PlotCreatorSubstepType.SPECIALTY_BLOCK&&block.equals(r.workResidentKind()));
-            steps.add(new PlotBuildingKindRequirements.SubstepRequirement(PlotCreatorSubstepType.SPECIALTY_BLOCK,1,block));
+        for(var need:requiredCounts(draft,plugin).entrySet()) {
+            steps.removeIf(r->r.type()==PlotCreatorSubstepType.SPECIALTY_BLOCK&&need.getKey().equals(r.workResidentKind()));
+            steps.add(new PlotBuildingKindRequirements.SubstepRequirement(PlotCreatorSubstepType.SPECIALTY_BLOCK,need.getValue(),need.getKey()));
         }
         // Audited beds: the sleep step asks for every bed, whatever was selected or confirmed.
         int beds=requiredBeds(draft,plugin);
@@ -79,22 +95,23 @@ public final class CoreBuildingSpecialties {
     }
     /** Re-read actual blocks on editor load and before export: deleted markers cannot satisfy the save barrier. */
     static void refresh(com.hypixel.hytale.server.core.universe.world.World world,PlotCreatorDraft draft,AetherhavenPlugin plugin) {
-        var required=required(draft,plugin);if(required.isEmpty())return;
+        var counts=requiredCounts(draft,plugin);var required=counts.keySet();if(required.isEmpty())return;
         var min=draft.boundsMin();var max=draft.boundsMax();
         long volume=((long)max.x-min.x+1)*((long)max.y-min.y+1)*((long)max.z-min.z+1);
         var previous = List.copyOf(draft.getPois());
         draft.getPois().removeIf(p->p.getTags().contains(TAG)&&required.contains(p.getBlockTypeId()));
         if(volume<=0||volume>2_000_000)return;
-        var found=new HashSet<String>();
+        var found=new java.util.HashMap<String,Integer>();
         for(int x=min.x;x<=max.x;x++)for(int z=min.z;z<=max.z;z++)for(int y=min.y;y<=max.y;y++) {
             var section=com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.blockSectionAt(world,x,y,z);
             if(section==null||section.getFiller(x,y,z)!=0)continue;
             var block=com.hexvane.aetherhaven.world.ChunkSectionBlockUtil.blockType(world,x,y,z);if(block==null)continue;
             String id=block.getDefaultStateKey()==null?block.getId():block.getDefaultStateKey();
-            if(!required.contains(id)||!found.add(id))continue;
+            if(!required.contains(id)||found.getOrDefault(id,0)>=counts.get(id))continue;
+            found.merge(id,1,Integer::sum);
             int[] local=PlotCreatorLocalCoords.toLocal(draft,new org.joml.Vector3i(x,y,z));
             var poi=new PlotCreatorPoiDraft();poi.setLocal(local[0],local[1],local[2]);poi.setTags(List.of(TAG));poi.setBlockTypeId(id);poi.setInteractionKind("NONE");preserveFacing(previous,poi);draft.getPois().add(poi);
-            if(found.containsAll(required))return;
+            if(counts.entrySet().stream().allMatch(e->found.getOrDefault(e.getKey(),0)>=e.getValue()))return;
         }
     }
     /** Revalidation must retain authored facing on the same specialty block. */
@@ -116,8 +133,9 @@ public final class CoreBuildingSpecialties {
     static String validationError(PlotCreatorDraft draft,AetherhavenPlugin plugin) {
         int beds=requiredBeds(draft,plugin);
         if(beds>0&&draft.getPois().stream().filter(p->p.getTags().contains("SLEEP")&&draft.isInsideBounds(PlotCreatorLocalCoords.toWorldBlock(draft,new int[]{p.getLocalX(),p.getLocalY(),p.getLocalZ()}))).count()<beds)return "bedsRequired";
-        for(String block:required(draft,plugin))
-            if(draft.getPois().stream().noneMatch(p->matches(p,block)&&draft.isInsideBounds(PlotCreatorLocalCoords.toWorldBlock(draft,new int[]{p.getLocalX(),p.getLocalY(),p.getLocalZ()}))))return "specialtyRequired";
+        for(var need:requiredCounts(draft,plugin).entrySet())
+            if(draft.getPois().stream().filter(p->matches(p,need.getKey())&&draft.isInsideBounds(PlotCreatorLocalCoords.toWorldBlock(draft,new int[]{p.getLocalX(),p.getLocalY(),p.getLocalZ()})))
+                .map(p->p.getLocalX()+":"+p.getLocalY()+":"+p.getLocalZ()).distinct().count()<need.getValue())return "specialtyRequired";
         return null;
     }
 }

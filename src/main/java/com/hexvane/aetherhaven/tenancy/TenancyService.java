@@ -297,8 +297,8 @@ public final class TenancyService {
         }
         // The building goes back to its own state: no goods, and no Sold out cards either.
         for (ShopSpotRecord r : lease.commercial() ? registry.listForPlot(plot.getPlotId()) : List.<ShopSpotRecord>of()) {
-            if (r.isSoldOut() && !r.hasStock()) {
-                r.setSoldOut(false);
+            for (var slot : r.slots()) {
+                if (!slot.hasStock()) slot.setSoldOut(false);
             }
             ShopSpotDisplayService.syncDisplay(world, store, plugin, registry, r, town);
         }
@@ -468,7 +468,7 @@ public final class TenancyService {
         if (tenant == null) {
             return out;
         }
-        for (ShopSpotRecord record : registry.listForPlot(plotId)) {
+        for (ShopSpotRecord record : registry.listPlayerListingsOnPlot(plotId)) {
             if (record.isPlayerControlled() && record.hasStock() && tenant.equals(record.getSellerUuid())) {
                 out.add(record);
             }

@@ -678,7 +678,6 @@ public final class AetherhavenConstants {
     /** Free appraisal UI on the placed bench; must match {@code Aetherhaven_Appraisal_Bench.json}. */
     public static final String PAGE_JEWELRY_APPRAISAL_BENCH = "AetherhavenJewelryAppraisalBench";
 
-    public static final String ITEM_HAND_MIRROR = "Aetherhaven_Hand_Mirror";
 
     /** Block item id for the appraisal bench. */
     public static final String ITEM_APPRAISAL_BENCH = "Aetherhaven_Appraisal_Bench";

@@ -1,7 +1,7 @@
 $C = "../Common.ui";
 $T = "TownUiTheme.ui";
-Group { Anchor: (Width: 262, Height: 104);
-  Button #Card { Anchor: (Width: 256, Height: 98);
+Group { Anchor: (Width: 262, Height: 134);
+  Button #Card { Anchor: (Width: 256, Height: 128);
     Style: (Default: (Background: $T.@Card), Hovered: (Background: $T.@CardHovered), Pressed: (Background: $T.@CardPressed), Disabled: (Background: $T.@CardLocked));
     Group #Chosen { Anchor: (Full: 0); Background: $T.@CardPressed; Visible: false; HitTestVisible: false; }
     Group { Anchor: (Left: 8, Top: 10, Width: 52, Height: 52); Background: $T.@Slot; HitTestVisible: false;
@@ -9,12 +9,12 @@ Group { Anchor: (Width: 262, Height: 104);
       AssetImage #IconArt { Anchor: (Left: 4, Top: 4, Width: 44, Height: 44); Visible: false; }
     }
     Label #Name { Anchor: (Left: 68, Top: 8, Right: 8, Height: 22); Style: (...$C.@DefaultLabelStyle, FontSize: 15, RenderBold: true); HitTestVisible: false; }
-    Label #Perk { Anchor: (Left: 68, Top: 30, Right: 8, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d); HitTestVisible: false; }
-    $C.@ProgressBar #Bar { Anchor: (Left: 68, Right: 12, Top: 54, Height: 10); Value: 0.0; HitTestVisible: false; }
+    Label #Perk { Anchor: (Left: 10, Top: 68, Right: 8, Height: 54); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #dec68d, Wrap: true); HitTestVisible: false; }
+    $C.@ProgressBar #Bar { Anchor: (Left: 68, Right: 12, Top: 52, Height: 10); Value: 0.0; HitTestVisible: false; }
     // A locked card is shaded over everything but the line that says when it opens.
     Group #LockShade { Anchor: (Full: 0); Background: #0b1118(0.55); Visible: false; HitTestVisible: false; }
-    Label #State { Anchor: (Left: 68, Top: 68, Right: 8, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7c9bb); HitTestVisible: false; }
-    Group #Stamp { Anchor: (Left: 6, Top: 66, Width: 58, Height: 22); Background: #7a2430; Visible: false; HitTestVisible: false;
+    Label #State { Anchor: (Left: 68, Top: 31, Right: 70, Height: 18); Style: (...$C.@DefaultLabelStyle, FontSize: 12, TextColor: #b7c9bb); HitTestVisible: false; }
+    Group #Stamp { Anchor: (Right: 10, Top: 29, Width: 58, Height: 22); Background: #7a2430; Visible: false; HitTestVisible: false;
       Label #StampText { Text: ""; Anchor: (Full: 0); Style: (...$C.@DefaultLabelStyle, FontSize: 12, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center, TextColor: #f5efde); }
     }
   }

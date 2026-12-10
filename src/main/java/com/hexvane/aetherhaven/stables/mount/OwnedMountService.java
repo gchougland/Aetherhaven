@@ -1,6 +1,7 @@
 package com.hexvane.aetherhaven.stables.mount;
 
 import com.hexvane.aetherhaven.autonomy.VillagerBlockUtil;
+import com.hexvane.aetherhaven.npc.NpcSupportUtil;
 import com.hypixel.hytale.builtin.mounts.NPCMountComponent;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.RemoveReason;
@@ -8,6 +9,8 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.math.vector.Rotation3f;
 import com.hypixel.hytale.server.core.Message;
+import com.hypixel.hytale.server.core.asset.type.model.config.Model;
+import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
 import com.hypixel.hytale.server.core.entity.entities.Player;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
@@ -80,6 +83,13 @@ public final class OwnedMountService {
                 return CallResult.FAILED;
             }
             store.putComponent(existing, Teleport.getComponentType(), new Teleport(world, spot, facing));
+            var state = NpcSupportUtil.stateSupport(store, existing);
+            if (state != null) {
+                int sleep = state.getStateHelper().getStateIndex("Sleep");
+                if (sleep >= 0 && state.inState(sleep)) {
+                    state.setState(existing, "Idle", null, store);
+                }
+            }
             player.sendMessage(Message.translation("aetherhaven_stables.whistle.came"));
             return CallResult.CALLED_HERE;
         }
@@ -117,19 +127,66 @@ public final class OwnedMountService {
             LOG.atWarning().log("Owned mount: role %s is not loaded", type.role());
             return null;
         }
-        var spawned = NPCPlugin.get().spawnNPC(store, type.role(), null, at, facing);
+        // A designed mount spawns already wearing its design, so it never shows a random look for a moment.
+        Model designed = designedModel(type, record, -1f);
+        var spawned = designed == null
+            ? NPCPlugin.get().spawnNPC(store, type.role(), null, at, facing)
+            : NPCPlugin.get().spawnEntity(store, NPCPlugin.get().getIndex(type.role()), at, facing, designed, null, null);
         Ref<EntityStore> ref = spawned == null ? null : spawned.first();
         if (ref == null || !ref.isValid()) {
             LOG.atWarning().log("Owned mount: %s did not spawn at %s", type.role(), at);
             return null;
         }
-        store.putComponent(ref, OwnedMountComponent.getComponentType(), new OwnedMountComponent(owner, type.id(), record.generation()));
+        store.putComponent(ref, OwnedMountComponent.getComponentType(), new OwnedMountComponent(owner, type.id(), record.id(), record.generation()));
         OwnedMountSystems.applyHealth(ref, store, type, record);
         UUIDComponent id = store.getComponent(ref, UUIDComponent.getComponentType());
         record.clearRest();
         record.setSpawned(id == null ? null : id.getUuid(), store.getExternalData().getWorld().getName());
         OwnedMountRegistry.save();
         return ref;
+    }
+
+    /**
+     * The model the record's design asks for, at {@code scale} (or a scale in the asset's own range when it is not
+     * positive). Null when the record has no design or no model asset for it is loaded.
+     */
+    @Nullable
+    public static Model designedModel(@Nonnull MountType type, @Nonnull OwnedMountRecord record, float scale) {
+        var picks = record.design();
+        MountDesignPlan plan = picks == null ? null : MountDesignCatalog.plan(type);
+        if (plan == null) {
+            return null;
+        }
+        MountDesignPlan.Resolved design = plan.resolve(picks);
+        if (scale <= 0f) {
+            ModelAsset asset = ModelAsset.getAssetMap().getAsset(design.assetId());
+            scale = asset == null ? 1f : asset.generateRandomScale();
+        }
+        return MountDesignCatalog.build(design, scale);
+    }
+
+    /**
+     * Sends a mount back to the Stables: any copy of it out in the world goes away (now if its world has it loaded,
+     * otherwise when its chunk next loads), and nothing of it is left to ride until the whistle calls it again.
+     */
+    public static void sendToStables(@Nonnull OwnedMountRecord record) {
+        UUID entity = record.entityUuid();
+        String worldName = record.world();
+        long generation = record.generation();
+        record.nextGeneration();
+        record.setSpawned(null, null);
+        OwnedMountRegistry.save();
+        removeLoadedCopy(entity, worldName, generation);
+    }
+
+    /** True when the player is riding this mount right now. */
+    public static boolean isRiding(@Nonnull Ref<EntityStore> playerRef, @Nonnull Store<EntityStore> store, @Nonnull OwnedMountRecord record) {
+        Player player = store.getComponent(playerRef, Player.getComponentType());
+        if (player == null || player.getMountEntityId() == 0) {
+            return false;
+        }
+        Ref<EntityStore> current = loadedCurrent(store, record);
+        return current != null && store.getComponent(current, NPCMountComponent.getComponentType()) != null;
     }
 
     /** True when the player carries this mount type's whistle. */

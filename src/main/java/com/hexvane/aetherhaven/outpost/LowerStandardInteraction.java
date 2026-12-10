@@ -23,8 +23,7 @@ import javax.annotation.Nullable;
 import org.joml.Vector3i;
 
 /**
- * Using a raised Town Standard (design 10.0). A member of the town that holds the outpost first deposits whatever
- * the repair still wants from their bag, then gets the standard's page: materials, crew and lowering the standard.
+ * Using a raised Town Standard (design 10.0). A member of the town that holds the outpost opens its page: materials, crew and lowering the standard.
  * Lowering is asked twice on that page ({@link OutpostStandardPage#CONFIRM_MS}); it used to be a second use here.
  * The type id is unchanged, so the block's own asset needs no edit.
  */
@@ -96,16 +95,7 @@ public final class LowerStandardInteraction extends SimpleBlockInteraction {
             return OutpostClaimService.text("standard.not_member").param("town", found.town().getDisplayName());
         }
         OutpostRepairService.ensurePlot(world, plugin, found.town(), found.outpost());
-        Message notice = null;
-        if (OutpostRepairService.jobOf(found.town(), found.outpost()) != null
-            && OutpostRepairService.bagHasWanted(world, store, ref, found.town(), found.outpost())) {
-            // Using the standard with wanted items in the bag deposits them, as at a plot sign.
-            int taken = OutpostRepairService.deposit(world, plugin, store, ref, found.town(), found.outpost());
-            if (taken > 0) {
-                notice = OutpostClaimService.text("page.notice.deposited").param("count", Integer.toString(taken));
-            }
-        }
-        OutpostStandardPage.open(ref, store, found.town().getTownId(), found.outpost().id(), notice);
+        OutpostStandardPage.open(ref, store, found.town().getTownId(), found.outpost().id(), null);
         return null;
     }
 

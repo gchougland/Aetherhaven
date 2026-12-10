@@ -122,6 +122,14 @@ public final class ChunkSectionBlockUtil {
         return chunkRefIfInMemory(world, blockX, blockZ) != null;
     }
 
+    /**
+     * True when the section holding this cell is loaded. A column can be in memory while some of its sections are
+     * not (0.8 loads sections on their own), and a block read in a missing section gives air.
+     */
+    public static boolean isSectionInMemory(@Nonnull World world, int x, int y, int z) {
+        return isChunkInMemory(world, x, z) && blockSectionAt(world, x, y, z) != null;
+    }
+
     @Nullable
     public static WorldChunk worldChunkIfTicking(@Nonnull World world, long chunkIndex) {
         WorldChunk chunk = worldChunkIfInMemory(world, chunkIndex);

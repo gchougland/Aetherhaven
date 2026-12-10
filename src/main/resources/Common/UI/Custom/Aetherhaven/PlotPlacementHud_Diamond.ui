@@ -1,0 +1,23 @@
+$M = "MuseumLedgerTheme_Diamond.ui";
+// Diamond style of PlotPlacementHud.ui: same ids.
+@Line = LabelStyle(...$M.@InkLabel, FontSize: 14, Wrap: true, VerticalAlignment: Center);
+Group #PlacementHudRoot {
+ Anchor: (Top: 72, Left: 20, Width: 470); LayoutMode: Top;
+ Group { LayoutMode: Top; Padding: (Full: 16);
+ Background: $M.@Frame; OutlineSize: 1; OutlineColor: #75694f;
+ Group { LayoutMode: Left; Anchor: (Height: 52);
+  ItemIcon { Anchor: (Width: 46, Height: 46, Right: 12); ItemId: "Aetherhaven_Plot_Placement_Tool"; }
+  Group { LayoutMode: Top; FlexWeight: 1;
+   Label #PlacementHudTitle { Style: (...$M.@HeadLabel, FontSize: 15, HorizontalAlignment: Start, TextColor: #b7ad92); Anchor: (Height: 20); }
+   Label #PlacementBuilding { Style: (...$M.@HeadLabel, FontSize: 23, HorizontalAlignment: Start); Anchor: (Height: 30); }
+  }
+ }
+ $M.@Rule {}
+ Label #PlacementMode { Style: (...@Line, TextColor: #d6b46a); Anchor: (Bottom: 4); }
+ Label #PlacementStatus { Style: @Line; Anchor: (Bottom: 6); }
+ $M.@Rule {}
+ Group #PlacementRows { LayoutMode: Top; }
+ $M.@Rule {}
+ Label #PlacementNote { Style: (...@Line, FontSize: 12, TextColor: #b7b6b1); }
+}
+}

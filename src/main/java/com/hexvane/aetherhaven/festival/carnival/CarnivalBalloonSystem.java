@@ -136,7 +136,7 @@ public final class CarnivalBalloonSystem extends EntityTickingSystem<EntityStore
         SpatialResource<Ref<EntityStore>, EntityStore> tangible =
             store.getResource(CollisionModule.get().getTangibleEntitySpatialResourceType());
         SpatialResource<Ref<EntityStore>, EntityStore> networkSendable =
-            store.getResource(EntityModule.get().getNetworkSendableSpatialResourceType());
+            store.getResource(EntityModule.get().getEntitySpatialResourceType());
         List<Ref<EntityStore>> nearby = SpatialResource.getThreadLocalReferenceList();
         Set<Ref<EntityStore>> candidates = new HashSet<>();
         nearby.clear();

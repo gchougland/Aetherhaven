@@ -24,11 +24,11 @@
   "materials": [
     {
       "resourceTypeId": "Wood_All",
-      "count": 235
+      "count": 118
     },
     {
       "resourceTypeId": "Rock",
-      "count": 1330
+      "count": 665
     },
     {
       "itemId": "Aetherhaven_Museum_Door",

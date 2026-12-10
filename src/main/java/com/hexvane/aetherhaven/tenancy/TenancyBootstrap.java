@@ -40,5 +40,6 @@ public final class TenancyBootstrap {
     public static void reloadCatalogs(@Nonnull ClassLoader loader) {
         ShopFixtureCatalog.reload(loader);
         com.hexvane.aetherhaven.shopdisplay.ShopDisplayRules.reload(loader);
+        com.hexvane.aetherhaven.shopdisplay.NpcShopStock.reload(loader);
     }
 }

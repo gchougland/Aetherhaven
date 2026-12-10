@@ -20,7 +20,8 @@ aetherhaven.dialogue.aetherhaven_clown.root.c_tent_offer=Bozo, I want to help yo
 aetherhaven.dialogue.aetherhaven_clown.root.c_goodbye=That is all for now.
 
 aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.speaker=Bozo Bleak
-aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.body=I cheer people up for a living. It is exhausting. Give me a tent, a little shade, and somewhere to hang the nose when nobody is looking. Take this token, stake the plot, and build the tent. When it stands, come tell me so I can pretend to be excited.
+aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.body=I cheer people up for a living. It is exhausting. Give me a tent, a little shade, and somewhere to hang the nose when nobody is looking.
+aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.body.page2=Take this token, stake the plot, and build the tent. When it stands, come tell me so I can pretend to be excited.
 aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.c0=We will get you a tent.
 aetherhaven.dialogue.aetherhaven_clown.pip_quest_tent.c1=Not right now.
 

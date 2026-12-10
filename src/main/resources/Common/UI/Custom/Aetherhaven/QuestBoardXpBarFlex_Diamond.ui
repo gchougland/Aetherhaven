@@ -1,0 +1,4 @@
+// A spacer between the ticks of the Diamond quest board rank bar.
+Group {
+  FlexWeight: 1;
+}

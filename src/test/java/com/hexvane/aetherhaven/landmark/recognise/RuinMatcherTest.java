@@ -6,6 +6,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.hexvane.aetherhaven.landmark.LandmarkBox;
+import com.hexvane.aetherhaven.landmark.LandmarkRotation;
+import com.hexvane.aetherhaven.landmark.LandmarkTestAccess;
+import com.hexvane.aetherhaven.landmark.LandmarkTypeCatalog;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -65,10 +68,147 @@ class RuinMatcherTest {
         return new ZipFile(RuinTestWorld.assets().toFile());
     }
 
+    private static List<RuinMatcher.Bound> bindAll(RuinFingerprintCatalog catalog, LandmarkTypeCatalog types, RuinTestWorld world) {
+        return catalog.all().stream().map(f -> new RuinMatcher.Bound(f, types.byId(f.typeId()).footprint(), world::id)).toList();
+    }
+
+    @Test
+    void allMageTowersMatchTheOriginalWithReachableStandardFootingsAtEveryRotation() throws Exception {
+        var types = LandmarkTestAccess.shippedCatalog();
+        var towers = types.all().stream().filter(type -> type.hasTag("mage_tower")).toList();
+        assertEquals(14, towers.size());
+        var catalog = RuinFingerprintCatalog.loadClasspath(getClass().getClassLoader());
+        try (ZipFile zip = game()) {
+            for (var tower : towers) {
+                String path = "Server/Prefabs/" + tower.prefabs().getFirst().replace('.', '/') + ".prefab.json";
+                var prefab = RuinTestWorld.prefab(zip, path);
+                try (var reader = new java.io.InputStreamReader(zip.getInputStream(zip.getEntry(path)), StandardCharsets.UTF_8)) {
+                    var source = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+                    var guardians = new ArrayList<>(tower.guardians());
+                    for (var entity : source.getAsJsonArray("entities")) {
+                        var c = entity.getAsJsonObject().getAsJsonObject("Components");
+                        String marker = c.getAsJsonObject("SpawnMarkerComponent").get("SpawnMarker").getAsString();
+                        if (Set.of("Kweebec", "Eel_Moray", "Snake_Rattle").contains(marker)) continue;
+                        var pos = c.getAsJsonObject("Transform").getAsJsonObject("Position");
+                        double x = pos.get("X").getAsDouble() - source.get("anchorX").getAsInt();
+                        double y = pos.get("Y").getAsDouble() - source.get("anchorY").getAsInt();
+                        double z = pos.get("Z").getAsDouble() - source.get("anchorZ").getAsInt();
+                        var slot = guardians.stream().filter(g -> marker.equals(g.marker())
+                            && Math.abs(g.x() - x) < .001 && Math.abs(g.y() - y) < .001 && Math.abs(g.z() - z) < .001)
+                            .findFirst().orElseThrow(() -> new AssertionError("Missing native guardian " + marker + " in " + path));
+                        guardians.remove(slot);
+                    }
+                    assertTrue(guardians.isEmpty(), path);
+                }
+                for (int rotation = 0; rotation < 4; rotation++) {
+                    var world = new RuinTestWorld();
+                    var fixtures = bindAll(catalog, types, world);
+                    world.paste(null, prefab, -18, 119, 39, rotation, 0);
+                    var accepted = run(world, fixtures).accepted();
+                    assertEquals(1, accepted.size(), path + " rotation " + rotation);
+                    var h = accepted.getFirst().scored().hypothesis();
+                    assertEquals(tower.id(), h.typeId(), path);
+                    var placement = new LandmarkRotation.Placement(h.x(), h.y(), h.z(), h.rotation());
+                    assertEquals(new LandmarkRotation.Placement(-18, 119, 39, rotation), placement);
+                    var flag = SocketPlanner.plan(tower.sockets(), placement, h.ruin().fingerprint()::avoidsColumn,
+                        LandmarkSockets.BLOCK_ID, world);
+                    var expected = LandmarkRotation.socketInWorld(tower.sockets().getFirst(), placement);
+                    assertEquals(SocketPlanner.Kind.PLACE, flag.kind());
+                    assertEquals(List.of(expected[0], expected[1], expected[2]), List.of(flag.x(), flag.y(), flag.z()), path);
+                }
+            }
+        }
+    }
+
+    @Test
+    void everyKweebecVillageHasOnePurchasableStandardAtEveryRotation() throws Exception {
+        var types = LandmarkTestAccess.shippedCatalog();
+        var villages = types.all().stream().filter(type -> type.hasTag("kweebec")).toList();
+        assertEquals(14, villages.size());
+        var catalog = RuinFingerprintCatalog.loadClasspath(getClass().getClassLoader());
+        try (ZipFile zip = game()) {
+            for (var type : villages) {
+                String path = "Server/Prefabs/" + type.prefabs().getFirst().replace('.', '/') + ".prefab.json";
+                var prefab = RuinTestWorld.prefab(zip, path);
+                for (int rotation = 0; rotation < 4; rotation++) {
+                    var world = new RuinTestWorld();
+                    var ruins = bindAll(catalog, types, world);
+                    world.paste(null, prefab, -18, 119, 39, rotation, 0);
+                    var accepted = run(world, ruins).accepted();
+                    assertEquals(1, accepted.size(), path);
+                    var found = accepted.getFirst().scored().hypothesis();
+                    assertEquals(type.id(), found.typeId(), path);
+                    var at = new LandmarkRotation.Placement(found.x(), found.y(), found.z(), found.rotation());
+                    assertEquals(new LandmarkRotation.Placement(-18, 119, 39, rotation), at, path);
+                    var socket = SocketPlanner.plan(type.sockets(), at, found.ruin().fingerprint()::avoidsColumn,
+                        LandmarkSockets.BLOCK_ID, world);
+                    assertEquals(SocketPlanner.Kind.PLACE, socket.kind(), path);
+                    assertEquals(0, socket.socketIndex(), path);
+                }
+            }
+            for (String folder : List.of("Npc/Kweebec/Oak/Houses_Small/", "Npc/Kweebec/Redwood/Small_Plot/House/",
+                "Orbis/NPC/Kweebec/Building_Medium/")) {
+                String entry = zip.stream().map(ZipEntry::getName)
+                    .filter(name -> name.startsWith("Server/Prefabs/" + folder) && name.endsWith(".prefab.json"))
+                    .findFirst().orElseThrow();
+                var world = new RuinTestWorld();
+                var ruins = bindAll(catalog, types, world);
+                world.paste(null, RuinTestWorld.prefab(zip, entry), 0, 100, 0, 0, 0);
+                assertTrue(run(world, ruins).accepted().isEmpty(), "An isolated dwelling cannot be purchased as a village: " + entry);
+            }
+        }
+    }
+
+    @Test
+    void occupiedDesertSettlementsAndWorkingTempleEntrancesAreRecoveredFromSavedBlocks() throws Exception {
+        String templeDir = "Monuments/Unique/Temple/Portal/";
+        String feranDir = "Npc/Feran/Tier";
+        var sources = new java.util.LinkedHashMap<String, String>();
+        for (String biome : List.of("Grasslands", "Grasslands_Spawn", "Drylands", "Snowlands", "Firelands")) {
+            sources.put(templeDir + biome + "/", "forgotten_temple_" + biome.replace("_Spawn", "").toLowerCase(Locale.ROOT));
+        }
+        for (int tier = 1; tier <= 3; tier++) {
+            sources.put(feranDir + tier + "/Chieftain/", "feran_settlement_tier" + tier);
+        }
+        try (ZipFile zip = game()) {
+            var catalog = RuinFingerprintCatalog.loadClasspath(getClass().getClassLoader());
+            var types = LandmarkTestAccess.shippedCatalog();
+            for (var source : sources.entrySet()) {
+                String name = zip.stream().map(ZipEntry::getName)
+                    .filter(p -> p.startsWith("Server/Prefabs/" + source.getKey()) && p.endsWith(".prefab.json"))
+                    .findFirst().orElseThrow();
+                var prefab = RuinTestWorld.prefab(zip, name);
+                for (int rotation = 0; rotation < 4; rotation++) {
+                    var world = new RuinTestWorld();
+                    var fixtures = bindAll(catalog, types, world);
+                    world.paste(null, prefab, -17, 111, 38, rotation, 0);
+                    var accepted = run(world, fixtures).accepted();
+                    assertEquals(1, accepted.size(), name + " rotation " + rotation);
+                    var h = accepted.getFirst().scored().hypothesis();
+                    assertEquals("aetherhaven:" + source.getValue(), h.typeId());
+                    assertEquals(List.of(-17, 111, 38, rotation), List.of(h.x(), h.y(), h.z(), h.rotation()), name);
+                    var placement = new LandmarkRotation.Placement(h.x(), h.y(), h.z(), h.rotation());
+                    var flag = SocketPlanner.plan(types.byId(h.typeId()).sockets(), placement,
+                        h.ruin().fingerprint()::avoidsColumn, LandmarkSockets.BLOCK_ID, world);
+                    assertEquals(SocketPlanner.Kind.PLACE, flag.kind(), name);
+                    assertEquals(0, flag.socketIndex(), "first-choice flag footing at " + name);
+                }
+            }
+            for (String prefix : List.of("Monuments/Story/Forgotten_temple/Grasslands/", "Npc/Feran/Tier2/Hut/")) {
+                String name = zip.stream().map(ZipEntry::getName)
+                    .filter(p -> p.startsWith("Server/Prefabs/" + prefix) && p.endsWith(".prefab.json")).findFirst().orElseThrow();
+                var world = new RuinTestWorld();
+                var fixtures = bindAll(catalog, types, world);
+                world.paste(null, RuinTestWorld.prefab(zip, name), 0, 100, 0, 0, 0);
+                assertTrue(run(world, fixtures).accepted().isEmpty(), name);
+            }
+        }
+    }
+
     @Test
     void theShippedFingerprintsLoadAndAreSound() throws Exception {
         RuinFingerprintCatalog catalog = RuinFingerprintCatalog.loadClasspath(getClass().getClassLoader());
-        assertEquals(4, catalog.all().size());
+        assertEquals(4, catalog.all().stream().filter(f -> f.typeId().startsWith("aetherhaven:quartzite_outpost_")).count());
         for (String v : RuinTestWorld.VARIANTS) {
             RuinFingerprint f = catalog.byType("aetherhaven:quartzite_outpost_" + v);
             assertNotNull(f, v);

@@ -1,5 +1,6 @@
 package com.hexvane.aetherhaven.landmark.recognise;
 
+import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.hexvane.aetherhaven.landmark.LandmarkRecord;
@@ -44,8 +45,8 @@ public final class LandmarkSockets {
      * @param yawQuarterTurns the block's yaw, 0 to 3
      * @param socketIndex which of the type's sockets it is
      * @param adopted true when the block was found already standing and only recorded
-     * @param replacedBlock the floor block the socket took the place of; null when adopted
-     * @param clearedAbove a tuft of grass that stood on that floor block and was cleared with it, or null
+     * @param replacedBlock the cell the socket replaced (air or a plant; a floor for old sockets), or null when adopted
+     * @param clearedAbove a plant cleared above an old socket when it replaced a floor, or null
      * @param placedAt wall clock time, epoch milliseconds
      */
     public record Placed(
@@ -103,6 +104,35 @@ public final class LandmarkSockets {
         } catch (RuntimeException e) {
             return null;
         }
+    }
+
+    /** Lift a socket or standard placed by an older build, restoring the exact floor it replaced. */
+    public static boolean liftFromFloor(@Nonnull World world, @Nonnull LandmarkRecord record, @Nonnull String fixture) {
+        Placed p = of(record);
+        if (p == null || p.replacedBlock() == null || !SocketPlacer.plainFloorName(p.replacedBlock())) {
+            return false;
+        }
+        SocketPlacer.WorldCells cells = new SocketPlacer.WorldCells(world);
+        if (!fixture.equals(cells.blockName(p.x(), p.y(), p.z()))) {
+            return false;
+        }
+        for (int dy = 1; dy <= SocketPlanner.CLEAR_ABOVE; dy++) {
+            if (!SocketPlanner.AIR.equals(cells.blockName(p.x(), p.y() + dy, p.z()))) {
+                return false;
+            }
+        }
+        int rot = cells.rotationIndex(p.x(), p.y(), p.z());
+        if (!ChunkSectionBlockUtil.setBlockByKey(world, p.x(), p.y(), p.z(), p.replacedBlock(), p.replacedRotation(), SocketPlacer.QUIET)) {
+            return false;
+        }
+        if (!ChunkSectionBlockUtil.setBlockByKey(world, p.x(), p.y() + 1, p.z(), fixture, rot, SocketPlacer.QUIET)) {
+            ChunkSectionBlockUtil.setBlockByKey(world, p.x(), p.y(), p.z(), fixture, rot, SocketPlacer.QUIET);
+            return false;
+        }
+        Placed lifted = new Placed(p.x(), p.y() + 1, p.z(), p.yawQuarterTurns(), p.socketIndex(), false,
+            p.clearedAbove() == null ? SocketPlanner.AIR : p.clearedAbove(), p.clearedAboveRotation(), null, 0, p.placedAt());
+        LandmarkRegistry.edit(world, record.id(), edit -> write(edit.addonData(ADDON_NAMESPACE), lifted));
+        return true;
     }
 
     /** Whether the record's saved socket is this cell. */

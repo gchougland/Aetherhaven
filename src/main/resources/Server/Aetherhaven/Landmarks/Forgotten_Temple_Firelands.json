@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:forgotten_temple_firelands",
+  "nameKey": "aetherhaven_landmarks.type.forgotten_temple_firelands.name",
+  "descriptionKey": "aetherhaven_landmarks.type.forgotten_temple_firelands.desc",
+  "tags": [
+    "ruin",
+    "temple",
+    "forgotten_temple",
+    "outpost",
+    "overworld",
+    "default_world"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments/Unique/Temple/Portal/Firelands/Unique_Portal_Firelands_Monuments.Unique.Portal.Firelands_001.prefab.json"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        0,
+        3,
+        3
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        6,
+        -4,
+        -1
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -13,
+      -27,
+      -32
+    ],
+    "max": [
+      13,
+      16,
+      21
+    ]
+  },
+  "entry": {
+    "min": [
+      -13,
+      -27,
+      -32
+    ],
+    "max": [
+      13,
+      16,
+      21
+    ]
+  },
+  "roster": {
+    "rule": "prefab_markers",
+    "slots": [],
+    "boss": null
+  },
+  "clearable": true,
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:forgotten_temple_firelands",
+    "repairedPrefab": "Aetherhaven/Temples/Forgotten_Temple_Firelands_Restored.prefab.json",
+    "constructionId": "outpost_forgotten_temple_firelands",
+    "beds": 2,
+    "specialties": [
+      "mining",
+      "woodcutting",
+      "farming"
+    ],
+    "materials": [
+      {
+        "item": "resource:Rock",
+        "count": 160
+      },
+      {
+        "item": "Ingredient_Life_Essence",
+        "count": 10
+      }
+    ],
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 32
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

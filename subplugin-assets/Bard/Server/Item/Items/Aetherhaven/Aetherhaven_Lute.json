@@ -28,6 +28,7 @@
     ]
   },
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Type": [
       "Tool"
     ],

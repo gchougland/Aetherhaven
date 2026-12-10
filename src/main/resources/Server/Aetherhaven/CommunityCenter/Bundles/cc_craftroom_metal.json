@@ -10,11 +10,11 @@
   "requirements": [
     {
       "itemId": "Ingredient_Bar_Iron",
-      "count": 60
+      "count": 300
     },
     {
       "itemId": "Ingredient_Bar_Copper",
-      "count": 60
+      "count": 300
     }
   ],
   "goldCoins": 0,

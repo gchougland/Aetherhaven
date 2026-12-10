@@ -114,7 +114,7 @@ public final class FloatingGiftSystem extends EntityTickingSystem<EntityStore> {
      * <p>
      * Combat staff orbs use {@link com.hypixel.hytale.server.core.modules.entity.component.Intangible}
      * ({@code LaunchProjectileInteraction}) and are omitted from the tangible KD-tree â€” those are collected via
-     * {@link EntityModule#getNetworkSendableSpatialResourceType()} instead.
+     * {@link EntityModule#getEntitySpatialResourceType()} instead.
      */
     private static void tickFloating(
         float dt,
@@ -177,7 +177,7 @@ public final class FloatingGiftSystem extends EntityTickingSystem<EntityStore> {
         SpatialResource<Ref<EntityStore>, EntityStore> tangible =
             store.getResource(CollisionModule.get().getTangibleEntitySpatialResourceType());
         SpatialResource<Ref<EntityStore>, EntityStore> networkSendable =
-            store.getResource(EntityModule.get().getNetworkSendableSpatialResourceType());
+            store.getResource(EntityModule.get().getEntitySpatialResourceType());
         List<Ref<EntityStore>> nearby = SpatialResource.getThreadLocalReferenceList();
         Set<Ref<EntityStore>> candidates = new HashSet<>();
         nearby.clear();
@@ -202,7 +202,7 @@ public final class FloatingGiftSystem extends EntityTickingSystem<EntityStore> {
             }
             Box pWorld = worldBounds(pTransform.getPosition(), pBb);
             if (aabbOverlap(hitVolume, pWorld)) {
-                FloatingGiftTriggers.beginPop(commandBuffer, giftRef, gift, giftTransform, giftVelocity);
+                FloatingGiftTriggers.beginPop(commandBuffer, giftRef, gift, giftTransform, giftVelocity, "projectile overlap");
                 return;
             }
         }

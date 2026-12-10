@@ -307,6 +307,17 @@ public final class ConstructionDefinition {
     private boolean decorationPlot;
 
     /**
+     * Each plot of this building carries its own blocks, worked out when it was placed (a bridge), so the building has
+     * no prefab file. Such a building is never offered for placement.
+     */
+    @SerializedName("generatedPrefab")
+    private boolean generatedPrefab;
+
+    public boolean isGeneratedPrefab() {
+        return generatedPrefab;
+    }
+
+    /**
      * Plot level tags for schedule and leisure targeting (e.g. amenity, nature, fun). Villagers can prefer plots whose
      * tags match personality leisure weights when multiple plots qualify.
      */

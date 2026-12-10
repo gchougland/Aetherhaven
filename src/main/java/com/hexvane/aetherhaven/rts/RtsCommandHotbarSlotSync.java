@@ -141,7 +141,9 @@ public final class RtsCommandHotbarSlotSync {
                 InteractionState.Finished,
                 null,
                 inbound.operationBaseIndex,
-                null
+                null,
+                inbound.inputActionId,
+                inbound.inputActionTrigger
             );
         }
         playerRef.getPacketHandler().writeNoCache(new SyncInteractionChains(acks));

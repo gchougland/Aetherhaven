@@ -1,0 +1,37 @@
+$M = "MuseumLedgerTheme_Diamond.ui";
+@Head = LabelStyle(FontSize: 12, RenderUppercase: true, TextColor: #d6b46a, VerticalAlignment: Center);
+Group #DigStrip { Anchor: (Top: 80, Width: 660, Height: 108); Background: $M.@Frame; OutlineSize: 1; OutlineColor: #75694f; Padding: (Full: 5);
+ Group { LayoutMode: Left; OutlineSize: 1; OutlineColor: #353535; Padding: (Full: 9);
+  Group { Anchor: (Width: 54, Height: 54, Top: 10); Background: $M.@Slot; OutlineSize: 1; OutlineColor: #363636;
+   ItemIcon #DigIcon { Anchor: (Width: 48, Height: 48); Visible: false; }
+  }
+  Group { FlexWeight: 1; LayoutMode: Top; Padding: (Left: 14);
+   Group { LayoutMode: Left; Anchor: (Height: 24);
+    Label #DigHeadPatience { Anchor: (Width: 80); Style: @Head; }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip0 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip1 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip2 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip3 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip4 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip5 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip6 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip7 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip8 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip9 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip10 { Background: #d6b46a; } }
+    Group { Anchor: (Width: 10, Height: 10, Top: 7, Right: 4); Background: #393939; Group #DigPip11 { Background: #d6b46a; } }
+    Label #DigPatience { Anchor: (Width: 94); Style: (...$M.@InkLabel, VerticalAlignment: Center); }
+    Label #DigHeadProbes { Anchor: (Width: 68); Style: @Head; }
+    Group { Anchor: (Width: 11, Height: 11, Top: 6, Right: 6); Background: "DigProbeEmpty_Diamond.png"; Group #DigProbe0 { Background: "DigProbeFull_Diamond.png"; } }
+    Group { Anchor: (Width: 11, Height: 11, Top: 6, Right: 6); Background: "DigProbeEmpty_Diamond.png"; Group #DigProbe1 { Background: "DigProbeFull_Diamond.png"; } }
+    Group { Anchor: (Width: 11, Height: 11, Top: 6, Right: 6); Background: "DigProbeEmpty_Diamond.png"; Group #DigProbe2 { Background: "DigProbeFull_Diamond.png"; } }
+   }
+   Group { LayoutMode: Left; Anchor: (Height: 25);
+    Label #DigHeadCondition { Anchor: (Width: 80); Style: (...$M.@InkLabel, TextColor: #b7b6b1, VerticalAlignment: Center); }
+    Label #DigCondition { FlexWeight: 1; Style: (...$M.@InkLabel, FontName: "Secondary", FontSize: 16, VerticalAlignment: Center); }
+   }
+   Group { Anchor: (Height: 1, Top: 3, Bottom: 4); Background: #363636; }
+   Label #DigLine { FlexWeight: 1; Style: (...$M.@InkLabel, FontSize: 13, Wrap: true, VerticalAlignment: Center); }
+  }
+ }
+}

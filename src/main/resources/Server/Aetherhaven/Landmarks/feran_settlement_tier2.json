@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:feran_settlement_tier2",
+  "nameKey": "aetherhaven_landmarks.type.feran_settlement_tier2.name",
+  "descriptionKey": "aetherhaven_landmarks.type.feran_settlement_tier2.desc",
+  "tags": [
+    "feran",
+    "settlement",
+    "outpost",
+    "zone2",
+    "tier2",
+    "overworld"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Homestead.png",
+    "cleared": "Aetherhaven_Landmark_Homestead.png"
+  },
+  "prefabs": [
+    "Npc.Feran.Tier2.Chieftain.Feran_Tier2_Chieftain_001"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        -2,
+        0,
+        7
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        -1,
+        1,
+        4
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -33,
+      -10,
+      -32
+    ],
+    "max": [
+      31,
+      25,
+      30
+    ]
+  },
+  "entry": {
+    "min": [
+      -33,
+      -10,
+      -32
+    ],
+    "max": [
+      31,
+      25,
+      30
+    ]
+  },
+  "clearable": false,
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:feran_settlement_tier2",
+    "purchaseGold": 1500,
+    "specialties": ["mining", "woodcutting", "farming"],
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 48
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

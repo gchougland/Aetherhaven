@@ -1,0 +1,26 @@
+$C = "../Common.ui";
+$B = "MailboxTheme_Diamond.ui";
+
+// One outpost in the journal's list (Diamond). #Picked shows on the chosen one.
+Button #OutpostsJournalEntry {
+  Anchor: (Height: 70, Bottom: 6);
+  Style: $B.@QuietStyle;
+  OutlineSize: 1; OutlineColor: #262626;
+
+  Group #Picked { Anchor: (Full: 0); Visible: false; HitTestVisible: false; OutlineSize: 1; OutlineColor: #aa9059; Background: #201e18;
+    Group { Anchor: (Left: 0, Top: 0, Bottom: 0, Width: 3); Background: #d6b46a; }
+  }
+  Group { LayoutMode: Left; Anchor: (Full: 0); Padding: (Horizontal: 10, Vertical: 6); HitTestVisible: false;
+    Group { LayoutMode: Full; Anchor: (Width: 52, Height: 52, Right: 10, Top: 3); Background: $B.@Slot; Padding: 4;
+      AssetImage #RowIcon { Anchor: (Full: 0); FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png"; }
+    }
+    Group { LayoutMode: Top; FlexWeight: 1;
+      Label #RowName { Anchor: (Height: 22); Style: (...$B.@InkBold, FontSize: 15); Text: ""; }
+      Label #RowState { Anchor: (Height: 18); Style: (...$B.@InkSoftLabel, FontSize: 12, Wrap: false); Text: ""; }
+      Group { LayoutMode: Left; Anchor: (Height: 18);
+        ItemIcon #RowSpecialtyItem { Anchor: (Width: 16, Height: 16, Right: 4, Top: 1); }
+        Label #RowWork { FlexWeight: 1; Style: (...$B.@InkSoftLabel, FontSize: 12, TextColor: #d6b46a, Wrap: false); Text: ""; }
+      }
+    }
+  }
+}

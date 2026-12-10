@@ -2,6 +2,7 @@ package com.hexvane.aetherhaven.shopspot;
 
 import com.hexvane.aetherhaven.AetherhavenPlugin;
 import com.hexvane.aetherhaven.construction.PrefabLocalOffset;
+import com.hexvane.aetherhaven.construction.ConstructionPasteOps.PendingBlock;
 import com.hexvane.aetherhaven.shopdisplay.ShopDisplays;
 import com.hexvane.aetherhaven.tenancy.ShopFixtureCatalog;
 import com.hexvane.aetherhaven.town.PlotInstance;
@@ -17,6 +18,8 @@ import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 import org.joml.Vector3d;
 import org.joml.Vector3i;
@@ -42,6 +45,11 @@ public final class PlayerShopLayout {
 
     public static void pack(World world, AetherhavenPlugin plugin, Store<EntityStore> store, ShopSpotRegistry registry,
                             TownRecord town, PlotInstance plot, Vector3i anchor, Operation operation) {
+        pack(world, plugin, store, registry, town, plot, anchor, operation, List.of());
+    }
+
+    public static void pack(World world, AetherhavenPlugin plugin, Store<EntityStore> store, ShopSpotRegistry registry,
+                            TownRecord town, PlotInstance plot, Vector3i anchor, Operation operation, List<PendingBlock> prefab) {
         UUID plotId = plot.getPlotId();
         if (!ShopSpotPurchaseService.isPlayerShopPlot(plugin, town, plotId)) return;
         var sourceCells = displayCells(world, plot, registry);
@@ -73,12 +81,31 @@ public final class PlayerShopLayout {
         else registry.pastingLayouts.add(plotId);
         clearDisplays(world, sourceCells);
         if (operation != Operation.MOVE) {
-            for (Fixture fixture : saved) refund(store, registry, town, fixture);
-            if (operation == Operation.DEMOLISH) registry.layouts.remove(plotId);
-            else registry.layouts.put(plotId, List.of());
+            Map<Vector3i, String> starterDisplays = new HashMap<>();
+            for (PendingBlock cell : prefab) {
+                if (cell.blockId() == 0 || cell.filler() != 0) continue;
+                BlockType type = BlockType.getAssetMap().getAsset(cell.blockId());
+                if (type != null && ShopFixtureCatalog.isDisplay(type.getId())) {
+                    starterDisplays.put(new Vector3i(cell.x(), cell.y(), cell.z()).add(anchor), ShopFixtureCatalog.get(type.getId()).blockId());
+                }
+            }
+            for (Fixture fixture : saved) {
+                ShopSpotRecord record = ShopSpotWorldFile.rowToRecord(fixture.listing());
+                if (isRebuiltStarter(fixture, record, starterDisplays)) {
+                    registry.removeKeepingListing(record);
+                } else {
+                    refund(store, registry, town, fixture);
+                }
+            }
+            // Only a move should replace the pasted fixtures with a saved layout.
+            registry.layouts.remove(plotId);
             ShopSpotPersistence.save(world, plugin, registry);
             ShopSpotListingReturns.deliverToOnlineSellers(world, plugin);
         }
+    }
+
+    static boolean isRebuiltStarter(Fixture fixture, ShopSpotRecord record, Map<Vector3i, String> starterDisplays) {
+        return record.getPlacedBy() == null && fixture.block().equals(starterDisplays.get(record.getBlockPosition()));
     }
 
     static boolean unpack(World world, AetherhavenPlugin plugin, Store<EntityStore> store, ShopSpotRegistry registry, TownRecord town,

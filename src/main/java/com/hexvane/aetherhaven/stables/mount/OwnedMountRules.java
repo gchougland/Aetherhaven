@@ -1,5 +1,6 @@
 package com.hexvane.aetherhaven.stables.mount;
 
+import com.hypixel.hytale.server.core.modules.physics.util.PhysicsConstants;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -14,13 +15,13 @@ public final class OwnedMountRules {
     private OwnedMountRules() {}
 
     /**
-     * Decides whether an entity marked as an owned mount may stay. A copy from an older generation, one whose owner
-     * has no record any more, or one found while its mount is resting after a death, is removed. Removing is not a
-     * death: nothing is recorded and no rest starts.
+     * Decides whether an entity marked as an owned mount may stay. A copy from an older generation, one whose mount
+     * was sold, one of a mount waiting at the Stables (not the one the whistle calls), or one found while its mount is
+     * resting after a death, is removed. Removing is not a death: nothing is recorded and no rest starts.
      */
     @Nonnull
     public static Verdict verdict(@Nullable OwnedMountRecord record, long entityGeneration, long nowMinute) {
-        if (record == null || entityGeneration != record.generation()) {
+        if (record == null || !record.active() || entityGeneration != record.generation()) {
             return Verdict.REMOVE_STALE;
         }
         if (record.isResting(nowMinute)) {
@@ -47,6 +48,16 @@ public final class OwnedMountRules {
         }
         int clamped = Math.max(0, Math.min(level, track.maxLevel()));
         return 1.0 + track.perLevel() * clamped;
+    }
+
+    /** Scale the takeoff speed along the training curve, using v² = 2gh at the configured maximum. */
+    public static float jumpForce(float profileForce, @Nullable MountType.StatTrack track, int level) {
+        double gain = multiplier(track, level);
+        if (track == null || !(track.maxHeightBlocks() > 0.0) || !Double.isFinite(track.maxHeightBlocks())) {
+            return (float) (profileForce * gain);
+        }
+        double topForce = Math.sqrt(2.0 * PhysicsConstants.GRAVITY_ACCELERATION * track.maxHeightBlocks());
+        return (float) (topForce * gain / multiplier(track, track.maxLevel()));
     }
 
     /** The max health added to the mount for a level. */

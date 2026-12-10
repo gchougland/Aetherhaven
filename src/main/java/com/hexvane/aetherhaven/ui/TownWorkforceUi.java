@@ -102,7 +102,7 @@ final class TownWorkforceUi {
                 if (fresh) c.append(row + " #Cells", "Aetherhaven/TownWorkCell.ui");
                 String selector = row + " #Cells[" + cell++ + "] #Priority";
                 int priority = progress.priority(type);
-                int skill = progress.skill(type.skill);
+                int skill = progress.supportsWork(type) ? progress.skill(type.skill) : 0;
                 String skillLabel=row+" #Cells["+(cell-1)+"] #Skill";
                 c.set(skillLabel+".Text","Lv "+skill);
                 c.set(skillLabel+".Style.TextColor",skill==0?"#778591":skill>=7?"#eccb81":skill>=4?"#86d9b0":"#becdd9");
@@ -129,7 +129,7 @@ final class TownWorkforceUi {
             if (progress.isEmployed()) town.getPayroll().ensureCurrentBill(character);
         } else {
             var type = TownsfolkWorkType.byId(workType);
-            if (type == null || !columns().contains(type) || progress.skill(type.skill) == 0) return;
+            if (type == null || !columns().contains(type) || !progress.supportsWork(type) || progress.skill(type.skill) == 0) return;
             progress.setPriority(type, (progress.priority(type) + 1) % 5);
         }
         manager.updateTown(town);

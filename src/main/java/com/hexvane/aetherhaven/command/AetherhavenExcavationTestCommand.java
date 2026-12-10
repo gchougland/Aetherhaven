@@ -248,6 +248,8 @@ final class AetherhavenExcavationTestCommand extends AbstractCommandCollection {
             require(!NativeExcavation.clearReach(world,remote,target),"Worker can mine through an intervening wall");
             fixtureBlock(world,10,128,10,"Empty");
             fixtureBlock(world,10,129,10,"Empty");
+            require(!NativeExcavation.excavate(world,town,site,10,new org.joml.Vector3d(10.5,128,10.5),null,true,()->{}),
+                "Kweebec miner removed a living tree trunk");
             require(NativeExcavation.excavate(world,town,site,10,stand,()->{}),"Timber removal failed");
             require("Rock_Stone_Cobble".equals(NativeExcavation.observe(world,floor).block()),"Excavated floor gap was not filled");
             require("Rock_Stone_Cobble".equals(NativeExcavation.observe(world,new WarehouseBatch.Point(10,127,12)).block()),"Existing air floor gap was not filled");

@@ -1,6 +1,9 @@
 package com.hexvane.aetherhaven.tourist;
 
 import com.google.gson.annotations.SerializedName;
+import com.hypixel.hytale.server.core.asset.type.model.config.Model;
+import com.hypixel.hytale.server.core.asset.type.model.config.ModelAsset;
+import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
@@ -12,6 +15,33 @@ public final class TouristRecord {
 
     @SerializedName("entityUuid")
     private String entityUuid = "";
+
+    /** The original model choices of a settlement resident, also used when postings recreate the actor. */
+    public record SettlementAppearance(String modelId, float scale, Map<String, String> attachments,
+                                  Map<String, String> conditionalAttachments) {
+        public static SettlementAppearance capture(Model model) {
+            return new SettlementAppearance(model.getModelAssetId(), model.getScale(), model.getRandomAttachmentIds(),
+                model.getConditionalAttachmentIds());
+        }
+
+        @Nullable
+        public Model restore() {
+            ModelAsset asset = ModelAsset.getAssetMap().getAsset(modelId);
+            return asset == null ? null : Model.createScaledModel(asset, scale, attachments, conditionalAttachments, null, false);
+        }
+    }
+
+    @SerializedName(value = "settlementAppearance", alternate = "feranAppearance")
+    private SettlementAppearance settlementAppearance;
+
+    public void setSettlementAppearance(SettlementAppearance appearance) {
+        settlementAppearance = appearance;
+    }
+
+    @Nullable
+    public SettlementAppearance getSettlementAppearance() {
+        return settlementAppearance;
+    }
 
     @SerializedName("portalId")
     private String portalId = "";

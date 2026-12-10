@@ -115,6 +115,9 @@ public final class ConstructionCompleter {
             // Keep prefab management shelves as inert props (e.g. Jimmy's School). The plot is not registered, so
             // they are not town-linked; stripping them removed the furniture from decoration builds. A building the
             // player chose to build as a decoration has already had them left out, see DecorationBuild.
+            if (plot.getBridgeSite() != null) {
+                com.hexvane.aetherhaven.bridge.BridgePlots.onBuilt(world, town, plot, ownerUuid);
+            }
             town.removePlotInstance(plotId);
             retireYardProjectAfterPlacement(world, tm, town, plotId);
             tm.updateTown(town);

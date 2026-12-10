@@ -32,6 +32,8 @@ import org.joml.Vector3i;
 public final class VillagerBlockUtil {
     /** Max horizontal distance from a free seat (XZ) for bed/chair/bench mount attempts. */
     public static final double MOUNT_POI_MAX_HORIZONTAL = 1.1;
+    /** Mount reach for beds; see {@link #mountReach}. */
+    public static final double BED_MOUNT_MAX_HORIZONTAL = 2.6;
 
     /** Max blocks to raycast downward when resolving stand placement from air clicks. */
     public static final double DOWNCAST_MAX_DISTANCE = 32.0;
@@ -726,9 +728,11 @@ public final class VillagerBlockUtil {
         Vector3i base = resolveMountBaseBlock(world, x, y, z);
         Vector3d seat = preferredAvailableSeatWorldPosition(world, base);
         if (seat == null) return null;
-        Vector3d approach = findSeatApproach(seat, base.y, cell ->
+        boolean bed = furnitureMountKind(world, base.x, base.y, base.z) == FurnitureMountKind.BED;
+        Vector3d approach = findSeatApproach(seat, base.y, mountReach(bed), cell ->
             isNpcStandColumn(world, cell.x, cell.y, cell.z)
-                && !isFurnitureMountPoi(world, cell.x, cell.y - 1, cell.z));
+                && !isFurnitureMountPoi(world, cell.x, cell.y - 1, cell.z)
+                && (!bed || touchesFootprint(cell, base.y, c -> resolveMountBaseBlock(world, c.x, c.y, c.z).equals(base))));
         if (approach != null) {
             approach.y = resolveFeetYForStandCell(world, (int) Math.floor(approach.x),
                 (int) Math.floor(approach.y), (int) Math.floor(approach.z));
@@ -736,17 +740,39 @@ public final class VillagerBlockUtil {
         return approach;
     }
 
+    /**
+     * How far from its mount point a villager may stand to mount. Beds reach further: the 0.8 village bed is three
+     * cells by two with the sleeping point in the middle, so no floor cell lies within a chair's reach.
+     */
+    public static double mountReach(boolean bed) {
+        return bed ? BED_MOUNT_MAX_HORIZONTAL : MOUNT_POI_MAX_HORIZONTAL;
+    }
+
+    /** True when a floor cell touches (shares a side with) a cell of the furniture at the furniture's height. */
+    static boolean touchesFootprint(Vector3i cell, int baseY, java.util.function.Predicate<Vector3i> partOfFurniture) {
+        return partOfFurniture.test(new Vector3i(cell.x + 1, baseY, cell.z))
+            || partOfFurniture.test(new Vector3i(cell.x - 1, baseY, cell.z))
+            || partOfFurniture.test(new Vector3i(cell.x, baseY, cell.z + 1))
+            || partOfFurniture.test(new Vector3i(cell.x, baseY, cell.z - 1));
+    }
+
     @Nullable
     static Vector3d findSeatApproach(Vector3d seat, int baseY, java.util.function.Predicate<Vector3i> standable) {
+        return findSeatApproach(seat, baseY, MOUNT_POI_MAX_HORIZONTAL, standable);
+    }
+
+    @Nullable
+    static Vector3d findSeatApproach(Vector3d seat, int baseY, double reach, java.util.function.Predicate<Vector3i> standable) {
         Vector3d best = null;
         double bestScore = Double.POSITIVE_INFINITY;
         int sx = (int) Math.floor(seat.x), sz = (int) Math.floor(seat.z);
+        int span = (int) Math.ceil(reach) + 1;
         for (int dy : new int[]{0, -1, 1}) {
-            for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
+            for (int dx = -span; dx <= span; dx++) for (int dz = -span; dz <= span; dz++) {
                 var cell = new Vector3i(sx + dx, baseY + dy, sz + dz);
                 double hx = cell.x + .5 - seat.x, hz = cell.z + .5 - seat.z;
                 double distance = hx * hx + hz * hz;
-                if (distance > MOUNT_POI_MAX_HORIZONTAL * MOUNT_POI_MAX_HORIZONTAL || !standable.test(cell)) continue;
+                if (distance > reach * reach || !standable.test(cell)) continue;
                 double score = distance + Math.abs(dy) * 2;
                 if (score < bestScore) {
                     bestScore = score;
@@ -891,7 +917,8 @@ public final class VillagerBlockUtil {
         }
         double hdx = npcX - seatPos.x;
         double hdz = npcZ - seatPos.z;
-        if (hdx * hdx + hdz * hdz > MOUNT_POI_MAX_HORIZONTAL * MOUNT_POI_MAX_HORIZONTAL) {
+        double reach = mountReach(furnitureMountKind(world, base.x, base.y, base.z) == FurnitureMountKind.BED);
+        if (hdx * hdx + hdz * hdz > reach * reach) {
             return false;
         }
         if (npcYFeet < base.y - 1.25 || npcYFeet > base.y + 2.75) {

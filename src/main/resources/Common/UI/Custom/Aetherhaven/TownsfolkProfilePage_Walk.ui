@@ -1,0 +1,228 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+@PfBtnLbl = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, LetterSpacing: 0.3, TextColor: #f3e5c5, RenderBold: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfBtnLblDim = (...@PfBtnLbl, TextColor: #6d6658);
+@PfBuyLbl = (...@PfBtnLbl, FontSize: 14, LetterSpacing: 1.5, RenderUppercase: true, TextColor: #1b1f29);
+@PfLinkLbl = (...@PfBtnLbl, FontSize: 11, TextColor: #beb08c);
+@PfLinkLblOn = (...@PfLinkLbl, TextColor: #f3e5c5);
+@PfLinkLblDim = (...@PfLinkLbl, TextColor: #5a5242);
+@PfLink = TextButtonStyle(
+  Default: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLbl)),
+  Hovered: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblOn)),
+  Pressed: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblOn)),
+  Disabled: (Background: PatchStyle(Color: #000000(0)), LabelStyle: (...@PfLinkLblDim)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@PfPrimary = TextButtonStyle(
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #fff4dc, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0), LabelStyle: (FontName: "Secondary", FontSize: 13, RenderBold: true, RenderUppercase: true, LetterSpacing: 1.5, TextColor: #5e5644, HorizontalAlignment: Center, VerticalAlignment: Center)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@PfEyebrow = (FontName: "Secondary", FontSize: 11, LetterSpacing: 2.5, TextColor: #96896c, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfEyebrowL = (...@PfEyebrow, HorizontalAlignment: Start);
+@PfEyebrowR = (...@PfEyebrow, HorizontalAlignment: End);
+@PfDim = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfDimWrap = (...@PfDim, Wrap: true);
+@PfTown = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 14, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 26, LetterSpacing: 1, RenderBold: true, RenderUppercase: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfKit = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, RenderBold: true, TextColor: #e6dcc0, Wrap: true, VerticalAlignment: Center);
+@PfAttrNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 28, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfAttrName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfSkillName = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@PfSkillNum = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 16, RenderBold: true, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+
+$C.@PageOverlay {
+  LayoutMode: Top;
+
+  Group {
+    Anchor: (Full: 0);
+    FlexWeight: 1;
+    Group {
+      Anchor: (Full: 0);
+      LayoutMode: Middle;
+      Group #PfWindow {
+        Anchor: (Width: 1200, Height: 840);
+        LayoutMode: Full;
+        Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
+
+        Group {
+          Anchor: (Left: 400, Top: 6, Width: 400, Height: 98);
+          HitTestVisible: false;
+          Background: (TexturePath: "AetherWalk/ShopGlow.png");
+        }
+        Label #VillagerName { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Style: @PfDim; Text: ""; }
+
+        // ---------------------------------------------------------------- the card (left)
+        Group #PfCard {
+          Anchor: (Left: 30, Top: 36, Width: 380, Height: 708);
+          LayoutMode: Full;
+          Background: PatchStyle(TexturePath: "AetherWalk/PfCard.png", Border: 28);
+
+          Group { Anchor: (Left: 180, Top: 8, Width: 20, Height: 20); HitTestVisible: false; Background: (TexturePath: "AetherWalk/NB_Stud.png"); }
+          Label #DutyLabel { Anchor: (Left: 0, Top: 28, Right: 0, Height: 16); Style: @PfEyebrow; Text: "TOWNSFOLK"; }
+
+          AssetImage #Portrait { Anchor: (Left: 70, Top: 52, Width: 240, Height: 240); }
+          Group { Anchor: (Left: 70, Top: 52, Width: 240, Height: 240); HitTestVisible: false; Background: (TexturePath: "AetherWalk/PfDiamondMask.png"); }
+
+          Group {
+            Anchor: (Left: 0, Top: 292, Right: 0, Height: 52);
+            LayoutMode: Middle;
+            HitTestVisible: false;
+            Label #Identity { Anchor: (Width: 340, Height: 52); Style: (...@PfName, FontSize: 22, LetterSpacing: 0.5, Wrap: true); Text: ""; }
+            Group #PfNameGlyphs {
+              Visible: false;
+              LayoutMode: Full;
+              Anchor: (Width: 1, Height: 40);
+              HitTestVisible: false;
+          Group #PFG0 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG1 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG2 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG3 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG4 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG5 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG6 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG7 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG8 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG9 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG10 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG11 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG12 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG13 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG14 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG15 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG16 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG17 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG18 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG19 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG20 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG21 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG22 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG23 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG24 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG25 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG26 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+          Group #PFG27 { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Background: (TexturePath: "AetherWalk/Clear.png"); }
+            }
+          }
+
+          Group {
+            Anchor: (Left: 28, Right: 28, Top: 346, Height: 14);
+            LayoutMode: Left;
+            Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleL_a8.png"); }
+            Group { Anchor: (Width: 14, Height: 14); Background: (TexturePath: "AetherWalk/RuleDia_a8.png"); }
+            Group { FlexWeight: 1; Anchor: (Height: 14); Background: (TexturePath: "AetherWalk/RuleR_a8.png"); }
+          }
+          Label #TownName { Anchor: (Left: 20, Right: 20, Top: 364, Height: 22); Style: @PfTown; Text: ""; }
+
+          Group { Anchor: (Left: 20, Top: 400, Width: 112, Height: 58); LayoutMode: Top;
+            Label { Anchor: (Height: 16); Style: @PfEyebrow; Text: "Mastery"; }
+            Label #MasteryNum { Anchor: (Height: 36); Style: @PfNum; Text: ""; }
+          }
+          Group { Anchor: (Left: 134, Top: 400, Width: 112, Height: 58); LayoutMode: Top;
+            Label { Anchor: (Height: 16); Style: @PfEyebrow; Text: "Skill pts"; }
+            Label #SkillPtsNum { Anchor: (Height: 36); Style: @PfNum; Text: ""; }
+          }
+          Group { Anchor: (Left: 248, Top: 400, Width: 112, Height: 58); LayoutMode: Top;
+            Label { Anchor: (Height: 16); Style: @PfEyebrow; Text: "Attr pts"; }
+            Label #AttrPtsNum { Anchor: (Height: 36); Style: @PfNum; Text: ""; }
+          }
+          Label #Summary { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Style: @PfDim; Text: ""; }
+          Label #SkillPoints { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Style: @PfDim; Text: ""; }
+          Label #AttributePoints { Visible: false; Anchor: (Left: 0, Top: 0, Width: 1, Height: 1); Style: @PfDim; Text: ""; }
+
+          Group {
+            Anchor: (Left: 28, Top: 474, Width: 324, Height: 14);
+            LayoutMode: Left;
+            Group #MasteryPip0 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip1 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip2 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip3 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip4 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip5 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip6 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip7 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip8 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip9 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip10 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip11 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip12 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip13 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip14 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip15 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip16 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip17 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip18 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+            Group #MasteryPip19 { Anchor: (Width: 14, Height: 14, Right: 2); Background: PatchStyle(TexturePath: "AetherWalk/TM_Pip.png", Color: #3a3225); }
+          }
+          Group { Anchor: (Left: 28, Top: 498, Width: 324, Height: 6); Background: #2c261d;
+            Group #XpFill { Anchor: (Left: 0, Top: 0, Width: 0, Height: 6); Background: #d6b46a; }
+          }
+          Label #MasteryXp { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Anchor: (Left: 20, Right: 20, Top: 508, Height: 20); Style: @PfDim; Text: ""; }
+          ProgressBar #MasteryXpBar {
+            Visible: false;
+            Anchor: (Left: 0, Top: 0, Width: 1, Height: 1);
+            Value: 0.0;
+            Background: PatchStyle(TexturePath: "AetherWalk/AF_BarTrack.png", Border: 3);
+            Bar: PatchStyle(TexturePath: "AetherWalk/AF_Bar.png", Border: 3);
+            BarTexturePath: "AetherWalk/AF_Bar.png";
+          }
+
+          Button #Equipment {
+            TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+            LayoutMode: Left;
+            Anchor: (Left: 28, Right: 28, Top: 552, Height: 64);
+            Padding: (Full: 10);
+            Style: (
+              Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8)),
+              Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8)),
+              Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8)),
+              Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8))
+            );
+            ItemIcon #KitIcon { Anchor: (Width: 42, Height: 42, Right: 10); }
+            Label #KitName { FlexWeight: 1; Style: @PfKit; }
+          }
+          Button #GuardEquipment {
+            TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+            LayoutMode: Left;
+            Anchor: (Left: 28, Right: 28, Top: 626, Height: 64);
+            Padding: (Full: 10);
+            Style: (
+              Default: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8)),
+              Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8)),
+              Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtnHover.png", Border: 8)),
+              Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/ShopBtn.png", Border: 8))
+            );
+            ItemIcon #GuardKitIcon { Anchor: (Width: 42, Height: 42, Right: 10); }
+            Label #GuardKitName { FlexWeight: 1; Style: @PfKit; }
+          }
+          Group { Anchor: (Left: 180, Top: 680, Width: 20, Height: 20); HitTestVisible: false; Background: (TexturePath: "AetherWalk/NB_Stud.png"); }
+        }
+
+        // ---------------------------------------------------------------- attributes
+        Label { Anchor: (Left: 430, Top: 40, Width: 300, Height: 18); Style: @PfEyebrowL; Text: "Attributes"; }
+        Label { Anchor: (Left: 800, Top: 40, Width: 370, Height: 18); Style: @PfEyebrowR; Text: "Train with Gaia Shards"; }
+        Group #Attributes { Anchor: (Left: 430, Top: 66, Width: 740, Height: 168); LayoutMode: Left; }
+
+        // ---------------------------------------------------------------- skills
+        Label { Anchor: (Left: 430, Top: 252, Width: 300, Height: 18); Style: @PfEyebrowL; Text: "Profession skills"; }
+        Label { Anchor: (Left: 800, Top: 252, Width: 370, Height: 18); Style: @PfEyebrowR; Text: "Train with Verdant Catalysts"; }
+        Group #SkillRow0 { Anchor: (Left: 471, Top: 280, Width: 564, Height: 108); LayoutMode: Left; }
+        Group #SkillRow1 { Anchor: (Left: 565, Top: 388, Width: 564, Height: 108); LayoutMode: Left; }
+        Group #SkillRow2 { Anchor: (Left: 471, Top: 496, Width: 564, Height: 108); LayoutMode: Left; }
+        Group #SkillRow3 { Anchor: (Left: 565, Top: 604, Width: 564, Height: 108); LayoutMode: Left; }
+
+        // ---------------------------------------------------------------- bottom
+        Label #Hint { Anchor: (Left: 430, Top: 724, Width: 470, Height: 44); Style: @PfDimWrap; Text: ""; }
+        TextButton #ReturnToJournal { Visible: false; Style: @PfLink; Anchor: (Left: 430, Top: 782, Width: 150, Height: 34); Padding: (Full: 0); Text: "Back to Journal"; }
+        TextButton #Refresh { Style: @PfLink; Anchor: (Left: 930, Top: 782, Width: 90, Height: 34); Padding: (Full: 0); Text: "Refresh"; }
+        TextButton #GuardDuty { TextTooltipStyle: $C.@DefaultTextTooltipStyle; Style: @PfPrimary; Anchor: (Left: 1030, Top: 780, Width: 140, Height: 38); Padding: (Full: 0); Text: "Guard duty"; }
+      }
+    }
+  }
+}
+$C.@BackButton {}

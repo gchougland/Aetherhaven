@@ -20,7 +20,7 @@ class VillagerGiftPatchApplierTest {
             """
             {
               "npcRoleId": "Aetherhaven_Merchant",
-              "giftLoves": ["Aetherhaven_Hand_Mirror"],
+              "giftLoves": ["Aetherhaven_Appraisal_Bench"],
               "giftLikes": ["Food_Bread"]
             }
             """,
@@ -34,7 +34,7 @@ class VillagerGiftPatchApplierTest {
             {
               "schemaVersion": 1,
               "targetNpcRoleId": "Aetherhaven_Merchant",
-              "addGiftLoves": ["Fish_Salmon_Item", "Aetherhaven_Hand_Mirror"],
+              "addGiftLoves": ["Fish_Salmon_Item", "Aetherhaven_Appraisal_Bench"],
               "addGiftLikes": ["CozyFishing_Wooden_Rod"],
               "addGiftDislikes": ["Deco_Trash"]
             }
@@ -44,7 +44,7 @@ class VillagerGiftPatchApplierTest {
 
         assertTrue(VillagerGiftPatchApplier.applyPatch(byRole, patch, "test"));
         assertEquals(2, merchant.getGiftLoves().size());
-        assertEquals("Aetherhaven_Hand_Mirror", merchant.getGiftLoves().get(0));
+        assertEquals("Aetherhaven_Appraisal_Bench", merchant.getGiftLoves().get(0));
         assertEquals("Fish_Salmon_Item", merchant.getGiftLoves().get(1));
         assertEquals(2, merchant.getGiftLikes().size());
         assertEquals(1, merchant.getGiftDislikes().size());

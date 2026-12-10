@@ -10,10 +10,8 @@ import javax.annotation.Nullable;
 
 /**
  * Which kind of goods an item is, for displays that take only some (a weapon rack, an armour mannequin). Read from the
- * game's own item data first: an item with armour stats is armour, with weapon stats a weapon, with tool stats a tool.
- * Then its categories, its {@code Tags.Type} and its id, matched against {@link ShopDisplayRules} (a data file other
- * packs extend). The first kind that matches wins, in the order of {@link #ORDER}; an item that is none is
- * {@link #SMALL}.
+ * item's categories, tags and id using {@link ShopDisplayRules}. Explicit merchandise descriptions take precedence
+ * over equipment components that can also be used to implement consuming or interacting with an item.
  */
 public final class ShopDisplayKinds {
     public static final String ANY = "any";
@@ -23,8 +21,9 @@ public final class ShopDisplayKinds {
     public static final String FOOD = "food";
     public static final String MATERIAL = "material";
     public static final String SMALL = "small";
+    public static final String FURNISHING = "furnishing";
     /** The order kinds are tried in; the first match is the item's kind. */
-    public static final List<String> ORDER = List.of(ARMOR, WEAPON, TOOL, FOOD, MATERIAL);
+    public static final List<String> ORDER = List.of(SMALL, FOOD, FURNISHING, ARMOR, TOOL, WEAPON, MATERIAL);
 
     /** What the classifier reads about one item. */
     public record Facts(@Nonnull String itemId, boolean armorStats, boolean weaponStats, boolean toolStats,
@@ -57,16 +56,13 @@ public final class ShopDisplayKinds {
     @Nonnull
     public static String kindOf(@Nonnull Facts f, @Nonnull ShopDisplayRules rules) {
         for (String kind : ORDER) {
-            boolean stats = switch (kind) {
-                case ARMOR -> f.armorStats();
-                case WEAPON -> f.weaponStats();
-                case TOOL -> f.toolStats();
-                default -> false;
-            };
-            if (stats || matches(f, rules.kind(kind))) {
+            if (matches(f, rules.kind(kind))) {
                 return kind;
             }
         }
+        if (f.armorStats()) return ARMOR;
+        if (f.weaponStats()) return WEAPON;
+        if (f.toolStats()) return TOOL;
         return SMALL;
     }
 

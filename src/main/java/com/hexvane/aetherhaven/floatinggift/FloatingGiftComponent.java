@@ -81,6 +81,9 @@ public final class FloatingGiftComponent implements Component<EntityStore> {
     /** Player this balloon was spawned for (natural scheduler or debug spawn); not persisted. */
     @Nullable
     private UUID ownerPlayerUuid;
+    /** What popped this balloon ("projectile hit", "projectile overlap", "damage"); diagnostics only, not persisted. */
+    @Nullable
+    private String popCause;
 
     public static void register(@Nonnull ComponentRegistryProxy<EntityStore> registry) {
         componentType =
@@ -262,6 +265,15 @@ public final class FloatingGiftComponent implements Component<EntityStore> {
         c.needsDeferredSpawnFloatAnimation = false;
         c.popHoldClipApplied = false;
         return c;
+    }
+
+    @Nullable
+    public String getPopCause() {
+        return popCause;
+    }
+
+    public void setPopCause(@Nullable String popCause) {
+        this.popCause = popCause;
     }
 
     public boolean isPopHoldClipApplied() {

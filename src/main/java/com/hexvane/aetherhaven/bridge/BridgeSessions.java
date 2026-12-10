@@ -40,6 +40,9 @@ final class BridgeSessions {
         /** Why the plan last shown cannot be built, or null when nothing protected is in its way. */
         @Nullable
         com.hypixel.hytale.server.core.Message plannedBlocker;
+        /** When the guide line from the first end was last drawn, and whether it is on screen. */
+        long guideDrawnAtMillis;
+        boolean guideShown;
         /** Bumped on every change the HUD shows, so it only redraws when something changed. */
         int revision;
 

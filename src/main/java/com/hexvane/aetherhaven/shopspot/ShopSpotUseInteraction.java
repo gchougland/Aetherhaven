@@ -67,6 +67,8 @@ public final class ShopSpotUseInteraction extends SimpleBlockInteraction {
             context.getState().state = InteractionState.Failed;
             return;
         }
+        record = ShopFixtureSlots.aimed(world, commandBuffer.getStore(), playerRef,
+            AetherhavenWorldRegistries.getOrCreateShopSpotRegistry(world, plugin), record, itemInHand);
         UUIDComponent uc = commandBuffer.getComponent(playerRef, UUIDComponent.getComponentType());
         if (record.isPlayerControlled()
             && record.hasStock()
@@ -92,7 +94,7 @@ public final class ShopSpotUseInteraction extends SimpleBlockInteraction {
             context.getState().state = InteractionState.Failed;
             return;
         }
-        if (ShopSpotBuyPage.tryOpen(playerRef, commandBuffer, world, plugin, targetBlock)) {
+        if (ShopSpotBuyPage.tryOpen(playerRef, commandBuffer, world, plugin, targetBlock, record)) {
             context.getState().state = InteractionState.Finished;
         } else {
             context.getState().state = InteractionState.Failed;

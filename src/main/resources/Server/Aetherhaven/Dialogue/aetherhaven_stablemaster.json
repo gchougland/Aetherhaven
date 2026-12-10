@@ -30,21 +30,10 @@
           "text": "aetherhaven_stablemaster.buy",
           "next": null,
           "condition": {
-            "type": "and",
-            "conditions": [
-              {
-                "type": "not",
-                "condition": {
-                  "type": "npc_binding_is_visitor"
-                }
-              },
-              {
-                "type": "not",
-                "condition": {
-                  "type": "player_owns_horse"
-                }
-              }
-            ]
+            "type": "not",
+            "condition": {
+              "type": "npc_binding_is_visitor"
+            }
           },
           "whenFalse": "hide",
           "actions": [
@@ -73,7 +62,31 @@
           "whenFalse": "hide",
           "actions": [
             {
-              "type": "buy_horse"
+              "type": "replace_horse_whistle"
+            }
+          ]
+        },
+        {
+          "text": "aetherhaven_stablemaster.herd",
+          "next": null,
+          "condition": {
+            "type": "and",
+            "conditions": [
+              {
+                "type": "not",
+                "condition": {
+                  "type": "npc_binding_is_visitor"
+                }
+              },
+              {
+                "type": "player_owns_horse"
+              }
+            ]
+          },
+          "whenFalse": "hide",
+          "actions": [
+            {
+              "type": "open_horse_herd"
             }
           ]
         },

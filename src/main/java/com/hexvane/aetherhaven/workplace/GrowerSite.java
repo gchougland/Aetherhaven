@@ -171,13 +171,24 @@ public final class GrowerSite {
      * call on the world thread, so a harvest reaches the store exactly once.
      */
     public boolean complete(GrowerPlan plan, GrowerPlan.Crop crop, Bed bed, Job job, boolean ripeInWorld, BooleanSupplier world) {
+        return complete(plan, crop, bed, job, ripeInWorld, false, world);
+    }
+
+    // Carried between harvests and saved with the beds, so even one-item yields earn a full bonus.
+    private int kweebecYieldTenths;
+
+    public boolean complete(GrowerPlan plan, GrowerPlan.Crop crop, Bed bed, Job job, boolean ripeInWorld, boolean kweebec, BooleanSupplier world) {
         if (crop == null || bed == null || bed(bed.point) != bed || job != job(plan, bed, ripeInWorld)) return false;
+        long tenths = kweebec && job == Job.PICK ? (long) kweebecYieldTenths + crop.yield() : 0;
+        long quantity = crop.yield() + tenths / 10;
+        if (job == Job.PICK && (long) stored() + quantity > plan.storeCapacity()) return false;
         if (bed.work() < plan.seconds(job) || full(plan, crop) || !world.getAsBoolean()) return false;
         switch (job) {
             case SEED -> bed.stage = 1;
             case TEND -> bed.stage++;
             case PICK -> {
-                store().merge(crop.item(), crop.yield(), Integer::sum);
+                store().merge(crop.item(), (int) quantity, Integer::sum);
+                if (kweebec) kweebecYieldTenths = (int) (tenths % 10);
                 if (picks < Long.MAX_VALUE) picks++;
                 bed.stage = plan.logBeds() ? 0 : 1;
             }

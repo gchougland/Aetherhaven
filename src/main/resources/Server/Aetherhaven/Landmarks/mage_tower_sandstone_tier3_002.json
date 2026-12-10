@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "id": "aetherhaven:mage_tower_sandstone_tier3_002",
+  "nameKey": "aetherhaven_landmarks.type.mage_tower_sandstone_tier3_002.name",
+  "descriptionKey": "aetherhaven_landmarks.type.mage_tower_sandstone_tier3_002.desc",
+  "tags": [
+    "ruin",
+    "mage_tower",
+    "undead",
+    "outpost",
+    "overworld",
+    "zone2",
+    "tier3"
+  ],
+  "icons": {
+    "known": "Aetherhaven_Landmark_Ruin.png",
+    "cleared": "Aetherhaven_Landmark_Ruin_Cleared.png"
+  },
+  "prefabs": [
+    "Monuments.Unique.Mage_Towers.Sandstone.Tier_3.Monuments_MageTower_Sandstone_Tier3_002"
+  ],
+  "sockets": [
+    {
+      "localPos": [
+        0,
+        1,
+        -4
+      ],
+      "yaw": 0
+    },
+    {
+      "localPos": [
+        -5,
+        1,
+        0
+      ],
+      "yaw": 0
+    }
+  ],
+  "footprint": {
+    "min": [
+      -18,
+      -7,
+      -17
+    ],
+    "max": [
+      33,
+      74,
+      14
+    ]
+  },
+  "entry": {
+    "min": [
+      -18,
+      -7,
+      -17
+    ],
+    "max": [
+      33,
+      74,
+      14
+    ]
+  },
+  "roster": {
+    "rule": "authored_guardians",
+    "slots": [
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -14.4018,
+          21.0485,
+          -0.2925
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          -13.9795,
+          15.3503,
+          -0.5574
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -9.0438,
+          47.0,
+          10.3213
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -8.0165,
+          41.0859,
+          -8.7359
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          -7.4065,
+          39.8498,
+          -0.8391
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -7.3508,
+          16.3236,
+          8.0901
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          -6.0221,
+          45.1225,
+          3.2973
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          -5.8175,
+          2.2369,
+          -0.521
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          -3.6598,
+          21.3746,
+          -0.2485
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          -3.578,
+          57.0,
+          9.3509
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Mage",
+        "localPos": [
+          -3.5129,
+          13.1583,
+          3.5051
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          -2.762,
+          51.1633,
+          6.0025
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          -2.5302,
+          33.0186,
+          0.0563
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Mage",
+        "localPos": [
+          -2.1034,
+          51.19,
+          -3.2011
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          -1.7432,
+          13.1832,
+          -6.4857
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          -1.3066,
+          57.1227,
+          -4.5448
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Mage",
+        "localPos": [
+          -1.2461,
+          62.3351,
+          -3.6202
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          0.4137,
+          -5.8335,
+          3.2135
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          0.4956,
+          2.1898,
+          -7.3658
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          0.5099,
+          -5.6178,
+          -5.1309
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Mage",
+        "localPos": [
+          0.5682,
+          7.0465,
+          1.9653
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          0.5758,
+          21.0859,
+          -12.9163
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          0.8759,
+          38.7066,
+          -3.4697
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          0.8816,
+          15.0601,
+          -3.0951
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          0.9869,
+          39.0,
+          13.4699
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Mage",
+        "localPos": [
+          1.128,
+          62.0831,
+          8.9591
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          2.0781,
+          45.0343,
+          11.9223
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          2.2241,
+          45.2605,
+          -2.4575
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          3.5057,
+          51.1995,
+          -2.99
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Mage",
+        "localPos": [
+          3.5848,
+          51.2927,
+          5.5246
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Mage",
+        "localPos": [
+          3.7334,
+          57.0839,
+          3.7874
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Assassin",
+        "localPos": [
+          4.2423,
+          59.2161,
+          -4.7344
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          5.3254,
+          32.9718,
+          -3.8089
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          6.3154,
+          39.0001,
+          10.2542
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          7.1821,
+          9.093,
+          -7.0135
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          8.8638,
+          22.4398,
+          -0.3875
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          10.2604,
+          50.0,
+          -6.8681
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          13.7604,
+          28.199,
+          -0.3414
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          21.7742,
+          14.4293,
+          0.2095
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          22.9007,
+          28.479,
+          0.5319
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Soldier",
+        "localPos": [
+          23.7867,
+          33.2714,
+          -0.0183
+        ]
+      },
+      {
+        "marker": "Skeleton_Sand_Archer",
+        "localPos": [
+          32.4134,
+          28.1408,
+          -0.1748
+        ]
+      }
+    ],
+    "boss": null
+  },
+  "clearable": true,
+  "respawn": "Never",
+  "claimable": true,
+  "outpost": {
+    "id": "aetherhaven:mage_tower_sandstone_tier3_002",
+    "repairedPrefab": "Aetherhaven/MageTowers/Mage_Tower_Sandstone_Tier3_002_Restored.prefab.json",
+    "constructionId": "outpost_mage_tower_sandstone_tier3_002",
+    "beds": 5,
+    "materials": [
+      {
+        "item": "resource:Rock",
+        "count": 210
+      },
+      {
+        "item": "resource:Wood_All",
+        "count": 96
+      },
+      {
+        "item": "Ingredient_Bar_Iron",
+        "count": 18
+      },
+      {
+        "item": "Aetherhaven_Gold_Coin",
+        "count": 3000
+      }
+    ],
+    "product": "essences",
+    "stages": [
+      {
+        "id": "camp",
+        "radius": 30
+      }
+    ]
+  },
+  "placeOnDemand": false
+}

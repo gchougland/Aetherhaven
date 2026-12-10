@@ -204,6 +204,7 @@ public final class AetherhavenCoreBootstrap {
         com.hexvane.aetherhaven.villagercosmetic.VillagerCosmeticsBootstrap.register(plugin);
 
         plugin.initAetherhavenCommand(new AetherhavenCommand());
+        com.hexvane.aetherhaven.command.AetherhavenTestCommand.addFeatureCheck(new com.hexvane.aetherhaven.backpack.ToolBagCheckCommand());
         CalendarBootstrap.registerCommands(plugin);
         plugin.registerAetherhavenSubcommand(new AetherhavenJournalCommand());
         plugin.registerAetherhavenSubcommand(new AetherhavenHudCommand());

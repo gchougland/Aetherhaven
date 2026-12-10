@@ -12,7 +12,7 @@
       "resourceTypeId": "Fish",
       "iconItemId": "Fish_Bluegill_Item",
       "labelLangKey": "aetherhaven_community.need.anyFish",
-      "count": 60
+      "count": 300
     }
   ],
   "goldCoins": 0,

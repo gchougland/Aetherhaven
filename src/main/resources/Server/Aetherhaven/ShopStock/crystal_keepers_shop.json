@@ -1,0 +1,28 @@
+{
+  "buildings": [
+    "plot_crystal_keepers_shop"
+  ],
+  "displays": [
+    {
+      "block": "Aetherhaven_Display_Shelf",
+      "count": 1,
+      "tables": [
+        "crystal_keeper_crystals"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Wall_Shelf",
+      "count": 2,
+      "tables": [
+        "crystal_keeper_shards"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Goods_Bin",
+      "count": 1,
+      "tables": [
+        "crystal_keeper_blocks"
+      ]
+    }
+  ]
+}

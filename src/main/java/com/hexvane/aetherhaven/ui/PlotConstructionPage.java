@@ -1,5 +1,7 @@
 package com.hexvane.aetherhaven.ui;
 
+import com.hexvane.aetherhaven.bridge.BridgePlots;
+
 import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 import com.hexvane.aetherhaven.AetherhavenConstants;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
@@ -398,7 +400,9 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
         commandBuilder.set("#BuildButton.Disabled", !canBuild);
 
         boolean canPickupPlot =
-            def.getPlotTokenItemId() != null && !def.getPlotTokenItemId().isBlank();
+            (def.getPlotTokenItemId() != null && !def.getPlotTokenItemId().isBlank())
+                || (blueprintPlot != null && blueprintPlot.getBridgeSite() != null
+                    && blueprintPlot.getBridgeSite().mayCancel(playerRef.getUuid()));
         commandBuilder.set("#PickUpPlotButton.Visible", showPlotActions);
         commandBuilder.set("#PickUpPlotButton.Disabled", !canPickupPlot);
 
@@ -2466,10 +2470,21 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
         }
         Rotation yawEarly = plotEarly.resolvePrefabYaw();
         Vector3i anchorEarly = plotEarly.resolvePrefabAnchorWorld(def);
-        Path prefabPathEarly = PrefabResolveUtil.resolvePrefabPath(def.getPrefabPath());
-        if (prefabPathEarly == null) {
+        IPrefabBuffer bridgeBuffer = com.hexvane.aetherhaven.bridge.BridgePlots.bufferFor(plotEarly, anchorEarly);
+        Path prefabPathEarly = bridgeBuffer != null ? null : PrefabResolveUtil.resolvePrefabPath(def.getPrefabPath());
+        if (bridgeBuffer == null && prefabPathEarly == null) {
             sendBuildError(store, ref, "Prefab not found for path: " + def.getPrefabPath());
             return;
+        }
+        if (bridgeBuffer != null) {
+            Message blocked = com.hexvane.aetherhaven.bridge.BridgePlots.blockerAtBuild(store.getExternalData().getWorld(), plotEarly);
+            if (blocked != null) {
+                PlayerRef blockedFor = store.getComponent(ref, PlayerRef.getComponentType());
+                if (blockedFor != null) {
+                    blockedFor.sendMessage(blocked);
+                }
+                return;
+            }
         }
         long goldCost = effectiveCosts.getTreasuryGoldCoinCost();
         if (goldCost > 0 && !plotReqBypassCreative) {
@@ -2518,7 +2533,7 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
         PlotInstance buildPlot = plotEarly;
         Rotation yaw = yawEarly;
         Vector3i anchor = anchorEarly;
-        IPrefabBuffer buffer = PrefabBufferUtil.getCached(prefabPathEarly);
+        IPrefabBuffer buffer = bridgeBuffer != null ? bridgeBuffer : PrefabBufferUtil.getCached(prefabPathEarly);
         UUID ownerUuid = uc.getUuid();
         boolean creativeBypass = plotReqBypassCreative;
         long goldCostFinal = goldCost;
@@ -2620,7 +2635,8 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
             return null;
         }
         String tokenId = def.getPlotTokenItemId();
-        if (tokenId == null || tokenId.isBlank()) {
+        boolean bridge = BridgePlots.CONSTRUCTION_ID.equals(def.getId());
+        if (!bridge && (tokenId == null || tokenId.isBlank())) {
             return null;
         }
         Store<ChunkStore> cstore = blockRef.getStore();
@@ -2645,6 +2661,13 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
         World world = store.getExternalData().getWorld();
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord town = tm.findTownOwningPlot(plotId);
+        if (bridge) {
+            PlotInstance bridgePlot = town == null ? null : town.findPlotById(plotId);
+            if (bridgePlot == null || bridgePlot.getBridgeSite() == null || !bridgePlot.getBridgeSite().mayCancel(uc.getUuid())) {
+                return "Only the player who marked this bridge out can take it down.";
+            }
+            return null;
+        }
         if (town == null || !town.isOwner(uc.getUuid())) {
             return "Only the town owner can pick up this plot.";
         }
@@ -2663,7 +2686,8 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
             return;
         }
         String tokenId = def.getPlotTokenItemId();
-        if (tokenId == null || tokenId.isBlank()) {
+        boolean bridge = BridgePlots.CONSTRUCTION_ID.equals(def.getId());
+        if (!bridge && (tokenId == null || tokenId.isBlank())) {
             return;
         }
         Store<ChunkStore> cstore = blockRef.getStore();
@@ -2692,10 +2716,15 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
         World world = store.getExternalData().getWorld();
         TownManager tm = AetherhavenWorldRegistries.getOrCreateTownManager(world, plugin);
         TownRecord town = tm.findTownOwningPlot(plotId);
-        if (town == null || !town.isOwner(uc.getUuid())) {
+        if (town == null) {
             return;
         }
         PlotInstance piPickup = town.findPlotById(plotId);
+        if (bridge
+            ? piPickup == null || piPickup.getBridgeSite() == null || !piPickup.getBridgeSite().mayCancel(uc.getUuid())
+            : !town.isOwner(uc.getUuid())) {
+            return;
+        }
         List<MaterialRequirement> refunded =
             piPickup != null ? PlotMaterialDepositService.refundAll(piPickup) : List.of();
         if (piPickup != null) {
@@ -2991,6 +3020,11 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
 
     @Nonnull
     private EffectiveBuildingCosts resolveEffectiveCosts(@Nonnull Store<EntityStore> store, @Nonnull ConstructionDefinition def) {
+        PlotInstance bridgePlot = resolveBlueprintPlot(store);
+        if (bridgePlot != null && bridgePlot.getBridgeSite() != null) {
+            // A bridge's bill was fixed when it was confirmed, from its own blocks.
+            return EffectiveBuildingCosts.of(bridgePlot.getBridgeSite().materials(), 0L);
+        }
         AetherhavenPlugin plugin = AetherhavenPlugin.get();
         if (plugin == null) {
             return EffectiveBuildingCosts.forDefinition(def, TownDifficultySettings.normalUntilChosen(), PrefabMaterialsCatalog.empty());
@@ -3003,6 +3037,11 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
 
     @Nullable
     private PlotInstance resolveBlueprintPlot(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref) {
+        return resolveBlueprintPlot(store);
+    }
+
+    @Nullable
+    private PlotInstance resolveBlueprintPlot(@Nonnull Store<EntityStore> store) {
         AetherhavenPlugin p = AetherhavenPlugin.get();
         if (p == null) {
             return null;

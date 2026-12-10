@@ -13,3 +13,6 @@ $C = "../Common.ui";
 
 @BarnCard = PatchStyle(TexturePath: "BarnPanel.png", Border: 8, Color: #253648);
 @BarnCardLocked = PatchStyle(TexturePath: "BarnPanel.png", Border: 8, Color: #30353d);
+// The same cards in Diamond UI: its black panel, and a darker warm shade for a locked one.
+@BarnCardDiamond = PatchStyle(TexturePath: "AetherWalk/TM_Black.png", Border: 8);
+@BarnCardLockedDiamond = PatchStyle(Color: #0e0c0a);

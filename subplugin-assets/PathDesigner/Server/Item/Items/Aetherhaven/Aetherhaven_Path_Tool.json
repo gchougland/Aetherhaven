@@ -23,13 +23,13 @@
       }
     ]
   },
-  "Icon": "Icons/ItemsGenerated/Tool_Shovel_Iron.png",
+  "Icon": "Icons/ItemsGenerated/Aetherhaven_Path_Tool.png",
   "Categories": [
     "Items.Tools",
     "Aetherhaven.All"
   ],
-  "Model": "Items/Tools/Shovel/Iron.blockymodel",
-  "Texture": "Items/Tools/Shovel/Iron_Texture.png",
+  "Model": "Items/Aetherhaven/Path_Designer_Shovel/Path_Designer_Shovel.blockymodel",
+  "Texture": "Items/Aetherhaven/Path_Designer_Shovel/Path_Designer_Shovel_Texture_Painted.png",
   "PlayerAnimationsId": "Item",
   "MaxStack": 1,
   "IconProperties": {
@@ -97,6 +97,7 @@
   "Quality": "Uncommon",
   "Set": "Aetherhaven",
   "Tags": {
+    "AetherhavenToolBag": ["Allow"],
     "Family": ["Aetherhaven"],
     "Type": ["Tool"]
   }

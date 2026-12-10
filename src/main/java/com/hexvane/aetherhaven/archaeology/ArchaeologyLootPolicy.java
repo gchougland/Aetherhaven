@@ -157,4 +157,39 @@ public final class ArchaeologyLootPolicy {
         int count = found.min() + (found.max() > found.min() ? random.nextInt(found.max() - found.min() + 1) : 0);
         return new Drop(found.itemId(), count, tier.id(), tier.rarity(), tier.relic());
     }
+
+    /** The tier id a failed dig's earth and stone is reported under. */
+    public static final String FAILED_TIER = "failed";
+
+    /**
+     * What a pit gives instead of its find when the player ran out of Patience: one of the failed-dig entries the game
+     * knows. Null when there is none, and the player then gets nothing.
+     */
+    @Nullable
+    public static Drop rollFailed(
+        @Nonnull List<ArchaeologyLootTable.Entry> failedDig, @Nonnull Random random, @Nonnull Predicate<String> itemExists
+    ) {
+        List<ArchaeologyLootTable.Entry> usable = new ArrayList<>();
+        int total = 0;
+        for (ArchaeologyLootTable.Entry entry : failedDig) {
+            if (entry != null && entry.valid() && itemExists.test(entry.itemId())) {
+                usable.add(entry);
+                total += entry.weight();
+            }
+        }
+        if (usable.isEmpty()) {
+            return null;
+        }
+        int pick = random.nextInt(total);
+        ArchaeologyLootTable.Entry found = usable.getFirst();
+        for (ArchaeologyLootTable.Entry entry : usable) {
+            pick -= entry.weight();
+            if (pick < 0) {
+                found = entry;
+                break;
+            }
+        }
+        int count = found.min() + (found.max() > found.min() ? random.nextInt(found.max() - found.min() + 1) : 0);
+        return new Drop(found.itemId(), count, FAILED_TIER, "Common", false);
+    }
 }

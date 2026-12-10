@@ -26,6 +26,8 @@ public final class ShopSpotBlock implements Component<ChunkStore> {
         .add()
         .append(new KeyedCodec<>("Configured", Codec.BOOLEAN), (s, v) -> s.configured = v, s -> s.configured)
         .add()
+        .append(new KeyedCodec<>("PlacedBy", Codec.STRING), (s, v) -> s.placedBy = v, s -> s.placedBy).add()
+        .append(new KeyedCodec<>("PlacedItemId", Codec.STRING), (s, v) -> s.placedItemId = v, s -> s.placedItemId).add()
         .build();
 
     @Nullable
@@ -50,6 +52,8 @@ public final class ShopSpotBlock implements Component<ChunkStore> {
     private boolean playerControlled;
     private String lootTableId = "";
     private boolean configured;
+    private String placedBy = "";
+    private String placedItemId = "";
 
     public ShopSpotBlock() {}
 
@@ -131,11 +135,21 @@ public final class ShopSpotBlock implements Component<ChunkStore> {
         plotId = record.getPlotId().toString();
         playerControlled = record.isPlayerControlled();
         lootTableId = record.getLootTableId();
+        placedBy = record.getPlacedBy() == null ? "" : record.getPlacedBy().toString();
+        placedItemId = record.getPlacedItemId() == null ? "" : record.getPlacedItemId();
         configured = true;
     }
 
     public void applyToRecord(@Nonnull ShopSpotRecord record) {
         record.setPlayerControlled(playerControlled);
+        if (!isTemplatePlacement() && placedBy != null && !placedBy.isBlank()) {
+            try {
+                record.setPlacedBy(java.util.UUID.fromString(placedBy));
+                record.setPlacedItemId(placedItemId);
+            } catch (IllegalArgumentException ignored) {
+                // An older or hand-authored marker can lack a usable placement owner.
+            }
+        }
         if (!playerControlled) {
             record.setLootTableId(lootTableId != null ? lootTableId.trim() : "");
         } else {
@@ -147,7 +161,10 @@ public final class ShopSpotBlock implements Component<ChunkStore> {
 
     @Nullable
     @Override
-    public Component<ChunkStore> clone() {
-        return new ShopSpotBlock(spotId, townId, plotId, playerControlled, lootTableId, configured);
+    public ShopSpotBlock clone() {
+        var copy = new ShopSpotBlock(spotId, townId, plotId, playerControlled, lootTableId, configured);
+        copy.placedBy = placedBy;
+        copy.placedItemId = placedItemId;
+        return copy;
     }
 }

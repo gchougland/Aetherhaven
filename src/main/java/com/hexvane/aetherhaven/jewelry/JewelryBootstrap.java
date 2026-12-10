@@ -6,8 +6,6 @@ import com.hexvane.aetherhaven.plugin.AetherhavenFeatures;
 import com.hexvane.aetherhaven.plugin.AetherhavenPluginIds;
 import com.hexvane.aetherhaven.ui.JewelryAppraisalPage;
 import com.hexvane.aetherhaven.ui.JewelryCraftingPage;
-import com.hexvane.aetherhaven.ui.OpenHandMirrorUiInteraction;
-import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.server.OpenCustomUIInteraction;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import javax.annotation.Nonnull;
@@ -16,13 +14,6 @@ public final class JewelryBootstrap {
     private JewelryBootstrap() {}
 
     public static void registerAssetCodecs(@Nonnull AetherhavenPlugin core) {
-        core
-            .getCodecRegistry(Interaction.CODEC)
-            .register(
-                "AetherhavenOpenHandMirror",
-                OpenHandMirrorUiInteraction.class,
-                OpenHandMirrorUiInteraction.CODEC
-            );
         OpenCustomUIInteraction.registerSimple(
             core,
             JewelryAppraisalPage.class,
@@ -69,5 +60,6 @@ public final class JewelryBootstrap {
         core.registerJewelryNativeTooltipHooks();
         core.registerJewelryRarityBorderPackets();
         core.registerAetherhavenSubcommand(new com.hexvane.aetherhaven.command.AetherhavenJewelryCommand());
+        AccessoriesKey.register();
     }
 }

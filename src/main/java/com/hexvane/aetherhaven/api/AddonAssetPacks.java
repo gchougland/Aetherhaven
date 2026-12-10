@@ -3,6 +3,7 @@ package com.hexvane.aetherhaven.api;
 import com.hexvane.aetherhaven.plugin.AetherhavenEmbeddedSubpluginPacks;
 import com.hypixel.hytale.common.plugin.PluginIdentifier;
 import com.hypixel.hytale.logger.HytaleLogger;
+import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.asset.AssetModule;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
 import java.io.IOException;
@@ -101,6 +102,11 @@ public final class AddonAssetPacks {
 
     private static void unregister(@Nonnull String packId) {
         try {
+            // During server shutdown a pack unload would restart file watchers on the addon's JAR.
+            HytaleServer server = HytaleServer.get();
+            if (server != null && server.isShuttingDown()) {
+                return;
+            }
             AssetModule assets = AssetModule.get();
             if (assets != null && assets.getAssetPack(packId) != null) {
                 assets.unregisterPack(packId);

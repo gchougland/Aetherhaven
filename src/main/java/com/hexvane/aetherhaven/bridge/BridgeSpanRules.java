@@ -8,7 +8,7 @@ import javax.annotation.Nonnull;
  */
 public final class BridgeSpanRules {
     public static final int MIN_LENGTH = 3;
-    public static final int MAX_LENGTH = 48;
+    public static final int MAX_LENGTH = 96;
     public static final int MAX_RISE = 3;
 
     public enum Verdict {

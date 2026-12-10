@@ -631,8 +631,9 @@ final class MuseumFixtureCheck extends AbstractAsyncCommand {
             return CompletableFuture.supplyAsync(() -> shownWant(home, townId), home).thenCompose(want -> {
                 require(want.shown() > 0, "town", "the saved record of " + townId + " shows nothing");
                 World already = Universe.get().getWorld(name);
-                require(already != null || Universe.get().isWorldLoadable(name), "interior", "no world " + name);
-                CompletableFuture<World> world = already != null ? CompletableFuture.completedFuture(already) : Universe.get().loadWorld(name);
+                CompletableFuture<World> world = already != null ? CompletableFuture.completedFuture(already)
+                    : CompletableFuture.supplyAsync(() -> MuseumInteriorService.open(home, townId, new Transform(0.5, 130.0, 0.5)), home)
+                        .thenCompose(open -> open);
                 return world.thenCompose(interior -> MuseumFixtures.wake(interior, layout)
                     .thenCompose(ignored -> CompletableFuture.supplyAsync(() -> {
                         String wrong = MuseumFixtures.mismatch(interior, layout, want);

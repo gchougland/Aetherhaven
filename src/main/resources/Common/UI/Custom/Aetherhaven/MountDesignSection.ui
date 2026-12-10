@@ -1,0 +1,11 @@
+$C = "../Common.ui";
+$T = "TownUiTheme.ui";
+$Sounds = "../Sounds.ui";
+
+Group {
+  LayoutMode: Top;
+  Anchor: (Bottom: 6);
+
+  Label #Heading { Anchor: (Height: 22, Bottom: 4); Style: (...$C.@DefaultLabelStyle, FontSize: 14, RenderBold: true, TextColor: #e8dcc8); Text: ""; }
+  Group #Tiles { LayoutMode: LeftWrap; }
+}

@@ -188,6 +188,10 @@ public final class PlotBuildingKindRequirements {
         if (com.hexvane.aetherhaven.tenancy.TenancyAuthoring.isRentable(draft, plugin)) {
             return false;
         }
+        // A shop type with a stock list is authored with its displays, which get their tables when it is built.
+        if (ShopDisplayAuthoring.stockFor(draft, plugin) != null) {
+            return false;
+        }
         for (String id : candidateConstructionIds(draft)) {
             if (AetherhavenConstants.CONSTRUCTION_PLOT_FURNITURE_SHOP.equals(id.trim())) {
                 return false;

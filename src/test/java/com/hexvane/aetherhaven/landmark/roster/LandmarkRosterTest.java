@@ -65,6 +65,61 @@ class LandmarkRosterTest {
         return new UUID[] {m1, m2, a, b};
     }
 
+    @Test
+    void eachNativeTowerGuardianMustDieEvenAfterUnloadsAndSaveReloads() throws Exception {
+        var catalog = com.hexvane.aetherhaven.landmark.LandmarkTestAccess.shippedCatalog();
+        for (var type : catalog.all()) {
+            if (!type.hasTag("mage_tower")) continue;
+            var record = com.hexvane.aetherhaven.landmark.LandmarkTestAccess.record(type.id(), 14, 23, LandmarkState.WILD);
+            var roster = new LandmarkRoster();
+            var guardians = type.guardians();
+            assertFalse(guardians.isEmpty());
+            for (var g : guardians) {
+                var point = new org.joml.Vector3d(14 + g.x(), 64 + g.y(), 23 + g.z());
+                assertFalse(AuthoredGuardians.accepts(type, record, "Kweebec", point));
+                assertFalse(AuthoredGuardians.accepts(type, record, "Eel_Moray", point));
+                assertTrue(AuthoredGuardians.accepts(type, record, g.marker(), point));
+                assertFalse(AuthoredGuardians.defeated(type, record, roster), "unseen guardian " + g);
+                UUID key = UUID.randomUUID();
+                UUID npc = UUID.randomUUID();
+                roster.observeMarker(new LandmarkRoster.MarkerFact(key, g.marker(), point.x, point.y, point.z,
+                    0, 0, 0, 1, true, false, List.of(npc)));
+                roster.retainLoaded(Set.of());
+                assertFalse(AuthoredGuardians.defeated(type, record, roster), "unloaded " + g);
+                roster.recordKill(npc, key, null);
+                roster.markRemoved(key);
+            }
+            assertTrue(AuthoredGuardians.defeated(type, record,
+                LandmarkRoster.fromJson(roster.slotsJson(), roster.metaJson())), type.id());
+        }
+    }
+
+    @Test
+    void onlyAnExplicitlyFailedEmptyPostCanBeExcused() {
+        UUID key = UUID.randomUUID();
+        UUID npc = UUID.randomUUID();
+        var roster = new LandmarkRoster();
+        roster.observeMarker(marker(key, "Skeleton_Archmage", 10, 10, 0, false));
+        var slot = roster.slot(key);
+        roster.retainLoaded(Set.of());
+        assertFalse(slot.isClear());
+        assertFalse(roster.allClear());
+        roster.observeMarker(marker(key, "Skeleton_Archmage", 10, 10, 1, true, npc));
+        slot.noteValidationFailure();
+        assertFalse(slot.terminallyEmpty());
+        roster.observeMarker(marker(key, "Skeleton_Archmage", 10, 10, 0, false));
+        assertFalse(roster.allClear(), "despawning alone cannot clear a post");
+        slot.noteValidationFailure();
+        roster.markRemoved(key);
+        var restored = LandmarkRoster.fromJson(roster.slotsJson(), roster.metaJson());
+        assertTrue(restored.slot(key).terminallyEmpty());
+        assertTrue(restored.allClear());
+        assertEquals(0, restored.totalKills());
+        restored.observeMarker(marker(key, "Skeleton_Archmage", 10, 10, 1, false, UUID.randomUUID()));
+        assertFalse(restored.slot(key).terminallyEmpty());
+        assertFalse(restored.allClear());
+    }
+
     // ---- 7.4 cases ----
 
     @Test

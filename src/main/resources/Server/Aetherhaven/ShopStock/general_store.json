@@ -1,0 +1,44 @@
+{
+  "buildings": [
+    "plot_market_stall"
+  ],
+  "displays": [
+    {
+      "block": "Aetherhaven_Display_Shelf",
+      "count": 2,
+      "tables": [
+        "merchant_furniture"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Display_Stand",
+      "count": 2,
+      "tables": [
+        "merchant_large_furniture"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Wall_Shelf",
+      "count": 1,
+      "tables": [
+        "merchant_potions"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Market_Table",
+      "count": 1,
+      "tables": [
+        "merchant_food"
+      ]
+    },
+    {
+      "block": "Aetherhaven_Goods_Bin",
+      "count": 3,
+      "tables": [
+        "merchant_blocks",
+        "merchant_blocks2",
+        "merchant_metal_blocks"
+      ]
+    }
+  ]
+}

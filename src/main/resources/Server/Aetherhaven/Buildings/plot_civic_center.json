@@ -11,6 +11,11 @@
     1,
     0
   ],
+  "managementBlockLocalPos": [
+    2,
+    1,
+    -2
+  ],
   "rotationYaw": "None",
   "autonomyNavFloorYAboveMinY": 1.0,
   "autonomyNavMaxStandYSpanAboveMinY": 1.0,
@@ -37,7 +42,7 @@
     ],
     "max": [
       22,
-      26,
+      27,
       4
     ]
   }
