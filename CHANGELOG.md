@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **Staff controls** Scrolling away from a staff no longer leaves its controls on your next item, so tools like pickaxes work again straight away.
+
 ## [5.0.3] - 12/10/2026
 
 ### Fixed

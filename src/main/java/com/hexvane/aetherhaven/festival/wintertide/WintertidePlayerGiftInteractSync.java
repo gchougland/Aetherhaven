@@ -37,7 +37,7 @@ public final class WintertidePlayerGiftInteractSync {
             commandBuffer.removeComponent(ref, Interactions.getComponentType());
         }
         // Interactable is what draws the F prompt, so it has to go too or the hint stays on a player with no gift.
-        if ((ours || existing == null) && commandBuffer.getArchetype(ref).contains(Interactable.getComponentType())) {
+        if ((ours || existing == null || existing.isEmpty()) && commandBuffer.getArchetype(ref).contains(Interactable.getComponentType())) {
             commandBuffer.removeComponent(ref, Interactable.getComponentType());
         }
     }
@@ -50,7 +50,7 @@ public final class WintertidePlayerGiftInteractSync {
         if (ours) {
             store.tryRemoveComponent(ref, Interactions.getComponentType());
         }
-        if (ours || existing == null) {
+        if (ours || existing == null || existing.isEmpty()) {
             store.tryRemoveComponent(ref, Interactable.getComponentType());
         }
     }

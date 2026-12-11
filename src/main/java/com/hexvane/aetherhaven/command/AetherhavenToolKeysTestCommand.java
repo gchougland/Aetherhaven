@@ -273,7 +273,7 @@ final class AetherhavenToolKeysTestCommand extends AbstractAsyncCommand {
         }
         if (want.isEmpty()) {
             // A tool whose only prompt is the one the client lists from the item itself.
-            return store.getComponent(ref, Interactions.getComponentType()) == null ? null : "a component was added for nothing";
+            return entries(store, ref).isEmpty() ? null : "entries were added for nothing";
         }
         Interactions interactions = store.getComponent(ref, Interactions.getComponentType());
         if (interactions == null) {
@@ -319,11 +319,11 @@ final class AetherhavenToolKeysTestCommand extends AbstractAsyncCommand {
         if (!want.equals(entries(store, ref))) {
             return "after the spectator style override the overrides are " + entries(store, ref) + ", expected " + want;
         }
-        // Put away with nobody else there: the component itself goes.
+        // Put away with nobody else there: the entries go, the emptied component stays until the world is left.
         hotbar.setActiveSlot(empty, ref, store);
         ToolKeyPromptOverrides.reconcile(ref, store);
-        if (store.getComponent(ref, Interactions.getComponentType()) != null) {
-            return "put away, the override component stayed: " + entries(store, ref);
+        if (!entries(store, ref).isEmpty()) {
+            return "put away, the overrides stayed: " + entries(store, ref);
         }
         return null;
     }

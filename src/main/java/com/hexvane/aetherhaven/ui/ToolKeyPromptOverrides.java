@@ -254,10 +254,10 @@ public final class ToolKeyPromptOverrides {
             }
             return changes.size();
         }
+        // An emptied component stays on until the player leaves the world (strip). Its contents go to the client as a
+        // whole new map, which arrives in order; removing the component is sent apart from updates, and a removal and
+        // an update in the same tick could leave the client running the old tool's inputs on the new item.
         apply(interactions, changes);
-        if (interactions.isEmpty()) {
-            store.tryRemoveComponent(ref, Interactions.getComponentType());
-        }
         return changes.size();
     }
 
@@ -272,7 +272,7 @@ public final class ToolKeyPromptOverrides {
         }
         List<Change> changes = plan(interactions.getInteractions(), false, Map.of(), ToolKeyPromptOverrides::isPromptRoot);
         apply(interactions, changes);
-        if (!changes.isEmpty() && interactions.isEmpty()) {
+        if (interactions.isEmpty()) {
             holder.tryRemoveComponent(Interactions.getComponentType());
         }
         return changes.size();
