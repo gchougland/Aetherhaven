@@ -295,7 +295,9 @@ public final class VillagerLifeSystem extends EntityTickingSystem<EntityStore> {
             response.gesture(), response.bubble(), response.hearts(), store);
         if (now < session.nextBeatMs) return;
         if (!session.romance.isEmpty()) {
-            var beat = session.romance.get(session.beat);
+            var beat = session.nextRomanceBeat();
+            // A late last response is shown on the tick the script ends; the session finishes next tick.
+            if (beat == null) return;
             Ref<EntityStore> speaker = beat.firstSpeaks() ? a : b;
             Ref<EntityStore> listener = beat.firstSpeaks() ? b : a;
             long duration = VillagerLifeVisuals.romance(speaker, listener,

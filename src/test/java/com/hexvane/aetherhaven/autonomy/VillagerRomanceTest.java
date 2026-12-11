@@ -57,6 +57,23 @@ class VillagerRomanceTest {
         assertTrue(session.finishedTalking(36_000), "Ordinary conversations retain their timer");
     }
 
+    @Test void lateLastResponseDoesNotRunPastTheScript() {
+        // A skipped or lagging tick leaves the last listener response pending past nextBeatMs.
+        var session = new VillagerLifeState.Session(UUID.randomUUID(), UUID.randomUUID(), 1000, "Home");
+        session.talkingSinceMs = 1000;
+        session.romance = VillagerRomance.choose(0, 0);
+        session.beat = 3;
+        session.respondLater(false, "Agree", "Love", true, 10_000);
+        session.nextBeatMs = 12_000;
+        long now = 20_000;
+        assertFalse(session.finishedTalking(now), "The pending response still has to be shown");
+        assertNotNull(session.takeResponse(now));
+        assertNull(session.nextRomanceBeat(), "No fourth beat to play");
+        assertTrue(session.finishedTalking(now));
+        session.beat = 2;
+        assertSame(session.romance.get(2), session.nextRomanceBeat());
+    }
+
     @Test void allRomanticBeatsHaveVoicedBodyAndFaceTracksAtEveryPitch() {
         for (double outcome : new double[]{0, .99}) {
             for (var beat : VillagerRomance.choose(0, outcome)) {

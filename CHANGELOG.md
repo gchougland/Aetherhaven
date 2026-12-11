@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.0.3] - 12/10/2026
+
+### Fixed
+
+- **Villager romance** A lag spike at the end of a villager romance no longer crashes the world.
+
 ## [5.0.2] - 12/10/2026
 
 ### Added

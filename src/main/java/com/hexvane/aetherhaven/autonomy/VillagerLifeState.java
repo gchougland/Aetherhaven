@@ -110,6 +110,11 @@ public final class VillagerLifeState implements Component<EntityStore> {
             return romance.isEmpty() ? now - talkingSinceMs >= VillagerLifePolicy.CONVERSATION_MS : beat >= romance.size();
         }
 
+        /** The next romance beat, or null once all of them have been played. */
+        VillagerRomance.Beat nextRomanceBeat() {
+            return beat < romance.size() ? romance.get(beat) : null;
+        }
+
         Session(UUID first, UUID second, long now, String topic) {
             this.first = first;
             this.second = second;
