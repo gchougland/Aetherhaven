@@ -62,6 +62,13 @@ public final class QuestObjective {
     @Nullable
     private List<String> entityIdsAny;
 
+    /**
+     * For {@code entity_kills}: kills made before the quest starts count too, so a boss slain early need not be
+     * fought again once its quest opens. Earlier kills are remembered for a quest the town has not finished.
+     */
+    @SerializedName("countEarlierKills")
+    private boolean countEarlierKills;
+
     @SerializedName("entityTagsAll")
     @Nullable
     private List<String> entityTagsAll;
@@ -210,6 +217,10 @@ public final class QuestObjective {
 
     public int killCount() {
         return killCount;
+    }
+
+    public boolean countEarlierKills() {
+        return countEarlierKills;
     }
 
     @Nonnull

@@ -104,6 +104,10 @@ public final class QuestKillProgressSystem extends DeathSystems.OnDeathSystem {
         }
         TownRecord town = TownPlayerResolution.resolveTownAtPlayerOrActive(world, store, killerRef, tm);
         if (town == null) {
+            // Bosses are often fought in instance and portal worlds, which hold no towns: credit the killer's town.
+            town = AetherhavenWorldRegistries.findTownForPlayerAcrossWorlds(ku.getUuid(), tm);
+        }
+        if (town == null) {
             return;
         }
         QuestCatalog cat = plugin.getQuestCatalog();
@@ -138,12 +142,45 @@ public final class QuestKillProgressSystem extends DeathSystems.OnDeathSystem {
                 sendKillProgressNotification(killerRef, store, next, need, obj);
             }
         }
+        changed |= recordEarlierKills(victimRef, store, town, cat);
         changed |= processBoardHuntKills(victimRef, store, town, killerRef);
 
         if (changed) {
-            tm.updateTown(town);
+            TownManager owning = AetherhavenWorldRegistries.townManagerForTown(town);
+            (owning != null ? owning : tm).updateTown(town);
             AetherhavenHudRefreshSystem.requestRefresh(world);
         }
+    }
+
+    /** Counts a kill toward quests not started yet whose kill objectives ask for it ({@code countEarlierKills}). */
+    private static boolean recordEarlierKills(
+        @Nonnull Ref<EntityStore> victimRef,
+        @Nonnull Store<EntityStore> store,
+        @Nonnull TownRecord town,
+        @Nonnull QuestCatalog cat
+    ) {
+        boolean changed = false;
+        java.util.Set<String> active = new java.util.HashSet<>(town.getActiveQuestIdsSnapshot());
+        for (QuestDefinition def : cat.all().values()) {
+            String qid = def.idOrEmpty();
+            if (qid.isEmpty() || active.contains(qid) || town.hasQuestCompleted(qid)) {
+                continue;
+            }
+            for (QuestObjective obj : def.objectivesOrEmpty()) {
+                if (!obj.countEarlierKills() || obj.id() == null || obj.kind() == null
+                    || !"entity_kills".equalsIgnoreCase(obj.kind().trim())) {
+                    continue;
+                }
+                int need = Math.max(1, obj.killCount());
+                int cur = town.getQuestKillCount(qid, obj.id().trim());
+                if (cur >= need || !QuestEntityKillMatcher.matches(victimRef, store, obj)) {
+                    continue;
+                }
+                town.setQuestKillCount(qid, obj.id().trim(), cur + 1);
+                changed = true;
+            }
+        }
+        return changed;
     }
 
     private static boolean processBoardRaidKills(
