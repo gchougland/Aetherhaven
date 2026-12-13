@@ -329,6 +329,16 @@ public final class MuseumPlanGenerator {
     public static final int LAYOUT_VERSION = 5;
     /** Contract 4.2: the largest room, along its hall, away from it and tall. */
     static final int MAX_ALONG = 13, MAX_AWAY = 15, MAX_HEIGHT = 8;
+    /** A room's {@code placement}: on a hall bay (the default), or at the far end of its arm's hall. */
+    static final String PLACEMENT_BAY = "bay", PLACEMENT_END = "end";
+    /**
+     * An end room stands where the arm's end wall would, so its doorway wall must close the hall's mouth (8 wide and 11
+     * high on the shipped hall, under a stepped vault): at least 10 along its doorway wall and 13 tall, at most 33 along,
+     * 33 away and 24 tall. Its doorway wall may stand open anywhere within 4 cells either side of the doorway's centre and
+     * up to y 11, where it looks into the hall and not the void.
+     */
+    static final int END_MIN_ALONG = 10, END_MAX_ALONG = 33, END_MAX_AWAY = 33, END_MIN_HEIGHT = 13, END_MAX_HEIGHT = 24,
+        END_MOUTH_HALF = 4, END_MOUTH_TOP = 11;
     private static final HytaleLogger LOG = HytaleLogger.forEnclosingClass();
     private static final Object LOCK = new Object();
     private static final Set<String> LEGACY_KINDS = Set.of("plinth", "case", "wall", "tank", "shelf");
@@ -401,15 +411,29 @@ public final class MuseumPlanGenerator {
     record RoomFile(@Nonnull String id, @Nonnull String wing, int order, @Nullable String arm, @Nonnull String nameLangKey, @Nullable String pack,
         boolean repeatable, @Nonnull String prefab, int sizeX, int sizeY, int sizeZ, @Nonnull String doorSide, int doorOffset,
         @Nonnull List<MountSpec> mounts, @Nonnull List<HabitatSpec> habitats, @Nonnull List<String> setPieces, @Nonnull List<int[]> patrons,
-        @Nonnull String source) {
+        @Nonnull String source, @Nonnull String placement) {
+        /** The shape before end rooms: every room opens on a hall bay. */
+        RoomFile(@Nonnull String id, @Nonnull String wing, int order, @Nullable String arm, @Nonnull String nameLangKey, @Nullable String pack,
+            boolean repeatable, @Nonnull String prefab, int sizeX, int sizeY, int sizeZ, @Nonnull String doorSide, int doorOffset,
+            @Nonnull List<MountSpec> mounts, @Nonnull List<HabitatSpec> habitats, @Nonnull List<String> setPieces, @Nonnull List<int[]> patrons,
+            @Nonnull String source) {
+            this(id, wing, order, arm, nameLangKey, pack, repeatable, prefab, sizeX, sizeY, sizeZ, doorSide, doorOffset, mounts, habitats, setPieces,
+                patrons, source, PLACEMENT_BAY);
+        }
+
         boolean core() {
             return pack == null;
+        }
+
+        /** Whether the room stands at the far end of its arm's hall, in place of the end wall ({@code "placement": "end"}). */
+        boolean atEnd() {
+            return PLACEMENT_END.equals(placement);
         }
 
         @Nonnull
         RoomFile as(@Nonnull String newId) {
             return new RoomFile(newId, wing, order, arm, nameLangKey, pack, repeatable, prefab, sizeX, sizeY, sizeZ, doorSide, doorOffset, mounts,
-                habitats, setPieces, patrons, source);
+                habitats, setPieces, patrons, source, placement);
         }
     }
 
@@ -833,7 +857,7 @@ public final class MuseumPlanGenerator {
         }
         return new RoomFile(id, wing, integer(root, "order", 1000), textOrNull(root, "arm"), text(root, "nameLangKey", ""), pack,
             root.has("repeatable") && root.get("repeatable").getAsBoolean(), prefab, size[0], size[1], size[2], side, offset,
-            new ArrayList<>(mounts.values()), habitats, pieces, patrons, source);
+            new ArrayList<>(mounts.values()), habitats, pieces, patrons, source, text(root, "placement", PLACEMENT_BAY));
     }
 
     /** The first mount whose bound seat numbers are not exactly 0 to n-1, as the refusal reason, or null. */
@@ -895,18 +919,32 @@ public final class MuseumPlanGenerator {
         if (!List.of("east", "west", "north", "south").contains(room.doorSide())) {
             return "doorway side " + room.doorSide() + " is not east, west, north or south";
         }
+        if (!PLACEMENT_BAY.equals(room.placement()) && !PLACEMENT_END.equals(room.placement())) {
+            return "placement " + room.placement() + " is not bay or end";
+        }
         // Contract 4.2: a room is at most 13 along its hall, 15 away from it and 8 tall. Only rooms are checked for
         // overlap when placed, never hall bays, so a bigger room could stand inside another arm's hall.
         boolean sideways = "north".equals(room.doorSide()) || "south".equals(room.doorSide());
         int lengthAlong = sideways ? room.sizeX() : room.sizeZ();
         int away = sideways ? room.sizeZ() : room.sizeX();
-        if (lengthAlong > MAX_ALONG || away > MAX_AWAY || room.sizeY() > MAX_HEIGHT || lengthAlong < 3 || away < 2 || room.sizeY() < 5) {
+        if (room.atEnd()) {
+            if (lengthAlong > END_MAX_ALONG || away > END_MAX_AWAY || room.sizeY() > END_MAX_HEIGHT || lengthAlong < END_MIN_ALONG || away < 5
+                || room.sizeY() < END_MIN_HEIGHT) {
+                return "size " + room.sizeX() + "," + room.sizeY() + "," + room.sizeZ() + " is " + lengthAlong + " along its doorway wall, " + away
+                    + " away from it and " + room.sizeY() + " tall; an end room is " + END_MIN_ALONG + " to " + END_MAX_ALONG + " along, 5 to "
+                    + END_MAX_AWAY + " away and " + END_MIN_HEIGHT + " to " + END_MAX_HEIGHT + " tall";
+            }
+            if (room.doorOffset() < END_MOUTH_HALF + 1 || room.doorOffset() > lengthAlong - END_MOUTH_HALF - 2) {
+                return "doorway offset " + room.doorOffset() + " leaves no room for the hall's mouth (an end room's is " + (END_MOUTH_HALF + 1) + " to "
+                    + (lengthAlong - END_MOUTH_HALF - 2) + " for a wall " + lengthAlong + " long)";
+            }
+        } else if (lengthAlong > MAX_ALONG || away > MAX_AWAY || room.sizeY() > MAX_HEIGHT || lengthAlong < 3 || away < 2 || room.sizeY() < 5) {
             return "size " + room.sizeX() + "," + room.sizeY() + "," + room.sizeZ() + " is " + lengthAlong + " along the hall, " + away + " away from it and "
                 + room.sizeY() + " tall; a room is 3 to " + MAX_ALONG + " along, 2 to " + MAX_AWAY + " away and 5 to " + MAX_HEIGHT + " tall";
         }
         // A doorway off the wall would read as open (no prefab cell there) and pass: it must sit inside the wall,
         // its three cells clear of the corners.
-        if (room.doorOffset() < 2 || room.doorOffset() > lengthAlong - 3) {
+        if (!room.atEnd() && (room.doorOffset() < 2 || room.doorOffset() > lengthAlong - 3)) {
             return "doorway offset " + room.doorOffset() + " is not inside its " + room.doorSide() + " wall (2 to " + (lengthAlong - 3) + " for a wall " + lengthAlong + " long)";
         }
         Map<Long, PrefabCell> at = new HashMap<>();
@@ -1027,8 +1065,11 @@ public final class MuseumPlanGenerator {
     private static String shellHoles(@Nonnull RoomFile room, @Nonnull Map<Long, PrefabCell> at, @Nonnull int[] door, @Nonnull int[] out) {
         int sx = room.sizeX(), sy = room.sizeY(), sz = room.sizeZ();
         Set<Long> doorway = new HashSet<>();
-        for (int along = -1; along <= 1; along++) {
-            for (int y = 1; y <= 3; y++) {
+        // An end room's doorway wall faces the hall's mouth: open cells there look into the hall, never the void.
+        int half = room.atEnd() ? END_MOUTH_HALF : 1;
+        int top = room.atEnd() ? END_MOUTH_TOP : 3;
+        for (int along = -half; along <= half; along++) {
+            for (int y = 1; y <= top; y++) {
                 doorway.add(key(door[0] + (out[0] == 0 ? along : 0), y, door[1] + (out[1] == 0 ? along : 0)));
             }
         }
@@ -1223,6 +1264,56 @@ public final class MuseumPlanGenerator {
             top = Math.max(top, cell.y());
         }
         return top + 1;
+    }
+
+    /**
+     * The hall's mouth, read from the bay prefab's cross-section at its far end: {centre x, lowest open x, highest open
+     * x, highest open y} in hall-local cells, the centre being where an end room's doorway stands. Open means no block
+     * below the first full row above the floor. Null when the prefab is not read or has no opening.
+     */
+    @Nullable
+    static int[] hallMouth(@Nullable Prefabs prefabs, @Nonnull String bay) {
+        List<PrefabCell> cells = prefabs == null ? null : prefabs.cells(bay);
+        if (cells == null || cells.isEmpty()) {
+            return null;
+        }
+        int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, minZ = Integer.MAX_VALUE, maxY = 0;
+        for (PrefabCell cell : cells) {
+            minX = Math.min(minX, cell.x());
+            maxX = Math.max(maxX, cell.x());
+            minZ = Math.min(minZ, cell.z());
+            maxY = Math.max(maxY, cell.y());
+        }
+        Set<Long> solid = new HashSet<>();
+        for (PrefabCell cell : cells) {
+            if (cell.z() == minZ && !cell.block().isEmpty()) {
+                solid.add(key(cell.x(), cell.y(), 0));
+            }
+        }
+        int roof = maxY;
+        for (int y = 1; y <= maxY && roof == maxY; y++) {
+            boolean full = true;
+            for (int x = minX; x <= maxX && full; x++) {
+                full = solid.contains(key(x, y, 0));
+            }
+            if (full) {
+                roof = y;
+            }
+        }
+        int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE, top = 0;
+        for (int y = 1; y < roof; y++) {
+            for (int x = minX; x <= maxX; x++) {
+                if (!solid.contains(key(x, y, 0))) {
+                    low = Math.min(low, x);
+                    high = Math.max(high, x);
+                    top = Math.max(top, y);
+                }
+            }
+        }
+        if (low > high) {
+            return null;
+        }
+        return new int[] {(low + high + 1) / 2, low, high, top};
     }
 
     /** The tight box of a prefab of this size pasted at {@code anchor} with {@code rotation}: {minX, minY, minZ, maxX, maxY, maxZ}. */
@@ -1459,6 +1550,31 @@ public final class MuseumPlanGenerator {
             }
         }
         int cap = spine.isHub() ? spine.maxBays() : Integer.MAX_VALUE / 4;
+        // A room left out after its seats were given: its exhibits go to storage.
+        java.util.function.Consumer<RoomFile> toStorage = room -> {
+            String prefix = room.id() + "/";
+            for (var entry : new ArrayList<>(given.entrySet())) {
+                if (entry.getKey().startsWith(prefix)) {
+                    given.remove(entry.getKey());
+                    inStorage.add(MuseumSeat.key(entry.getValue()[0], entry.getValue()[1]));
+                }
+            }
+            for (HabitatSpec habitat : room.habitats()) {
+                for (String itemId : residents.getOrDefault(prefix + habitat.id(), List.of())) {
+                    inStorage.add(MuseumSeat.key(room.wing(), itemId));
+                }
+            }
+        };
+        // End rooms: the hall's mouth (hall-local x and top y of the bay's open cross-section) and where a doorway
+        // is centred on it. Every hall bay laid so far, so an end room never stands inside a hall.
+        int[] mouth = hallMouth(prefabs, spine.bay());
+        List<int[]> hallBoxes = new ArrayList<>();
+        int hallWideAll = spine.hallMaxX() - spine.hallMinX() + 1;
+        boolean mainEnd = false;
+        // 3a. Every arm's side rooms first, so an end room only takes what they leave and never moves one of them.
+        Map<String, Set<Integer>> takenOf = new HashMap<>();
+        Map<String, Integer> baysOf = new HashMap<>();
+        Map<String, List<RoomFile>> endRoomsOf = new HashMap<>();
         for (Arm arm : arms) {
             String tag = spine.isHub() ? arm.id() + "_" : "";
             int q = arm.turn();
@@ -1466,7 +1582,12 @@ public final class MuseumPlanGenerator {
             Set<Integer> taken = new HashSet<>();
             int socket = arm.neck() * 2;
             int lastBay = arm.neck() - 1;
+            List<RoomFile> endRooms = new ArrayList<>();
             for (RoomFile room : byArm.get(arm.id())) {
+                if (room.atEnd()) {
+                    endRooms.add(room);
+                    continue;
+                }
                 Placed at = null;
                 while (at == null && socket / 2 < cap + arm.neck()) {
                     int bay = socket / 2;
@@ -1500,24 +1621,75 @@ public final class MuseumPlanGenerator {
                 }
                 if (at == null) {
                     refusals.add("Museum: room " + room.id() + " is left out, the " + arm.id() + " arm holds at most " + cap + " bays; its exhibits are in storage");
-                    String prefix = room.id() + "/";
-                    for (var entry : new ArrayList<>(given.entrySet())) {
-                        if (entry.getKey().startsWith(prefix)) {
-                            given.remove(entry.getKey());
-                            inStorage.add(MuseumSeat.key(entry.getValue()[0], entry.getValue()[1]));
-                        }
-                    }
-                    for (HabitatSpec habitat : room.habitats()) {
-                        for (String itemId : residents.getOrDefault(prefix + habitat.id(), List.of())) {
-                            inStorage.add(MuseumSeat.key(room.wing(), itemId));
-                        }
-                    }
+                    toStorage.accept(room);
                     continue;
                 }
                 placed.add(at);
                 lines.add(room.id() + "=" + tag + "bay" + (at.bay() + 1) + (at.west() ? "W" : "E") + (at.rotation() == 0 ? "" : "*r" + at.rotation()));
             }
             int bays = spine.isHub() ? lastBay + 1 : Math.max(1, lastBay + 1);
+            for (int bay = 0; bay < bays; bay++) {
+                int[] world = aboutPivot(q, spine.pivot(), spine.hallMinX(), -spine.bayLength() * (bay + 1));
+                hallBoxes.add(boxOf(o[0] + world[0], o[1], o[2] + world[1], q, hallWideAll, hallTall, spine.bayLength()));
+            }
+            takenOf.put(arm.id(), taken);
+            baysOf.put(arm.id(), bays);
+            endRoomsOf.put(arm.id(), endRooms);
+        }
+        // 3b. Each arm's end room, then its hall: bays, plugs and the end wall, unless a room stands there.
+        for (Arm arm : arms) {
+            String tag = spine.isHub() ? arm.id() + "_" : "";
+            int q = arm.turn();
+            Set<Integer> taken = takenOf.get(arm.id());
+            int bays = baysOf.get(arm.id());
+            // The end room, if the arm has one: past the last bay, its doorway facing back down the hall (south before
+            // the arm's turn), centred on the hall's mouth. Only the first end room of an arm is built.
+            Placed endAt = null;
+            for (RoomFile room : endRoomsOf.get(arm.id())) {
+                String why = null;
+                if (endAt != null) {
+                    why = "the " + arm.id() + " arm already ends in room " + endAt.room().id();
+                } else if (mouth == null) {
+                    why = "the hall's bay prefab " + spine.bay() + " cannot be read, so its mouth is not known";
+                } else if (mouth[2] - mouth[0] > END_MOUTH_HALF || mouth[0] - mouth[1] > END_MOUTH_HALF || mouth[3] > END_MOUTH_TOP) {
+                    why = "the hall's mouth is wider or taller than an end room's doorway wall may open";
+                }
+                Placed at = null;
+                if (why == null) {
+                    int rotation = Math.floorMod(FACINGS.indexOf("south") - FACINGS.indexOf(room.doorSide()), 4);
+                    int[] door = doorCell(room);
+                    int[] turned = turnCell(rotation, door[0], door[1]);
+                    int localX = spine.hallMinX() + mouth[0] - turned[0];
+                    int localZ = -spine.bayLength() * bays - 1 - turned[1];
+                    int[] world = aboutPivot(q, spine.pivot(), localX, localZ);
+                    int total = Math.floorMod(rotation + q, 4);
+                    int[] box = boxOf(o[0] + world[0], o[1], o[2] + world[1], total, room.sizeX(), room.sizeY(), room.sizeZ());
+                    String hit = overlap(box, rotundaBox) ? "the rotunda" : null;
+                    for (Placed other : placed) {
+                        if (hit == null && overlap(box, other.box())) {
+                            hit = "room " + other.room().id();
+                        }
+                    }
+                    for (int[] hall : hallBoxes) {
+                        if (hit == null && overlap(box, hall)) {
+                            hit = "a hall";
+                        }
+                    }
+                    if (hit != null) {
+                        why = "it does not fit the end of the " + arm.id() + " arm, it would overlap " + hit;
+                    } else {
+                        at = new Placed(room, arm.id(), q, bays, true, total, o[0] + world[0], o[1], o[2] + world[1], box);
+                    }
+                }
+                if (at == null) {
+                    refusals.add("Museum: room " + room.id() + " is left out, " + why + "; its exhibits are in storage");
+                    toStorage.accept(room);
+                    continue;
+                }
+                endAt = at;
+                placed.add(at);
+                lines.add(room.id() + "=" + tag + "end" + (at.rotation() == 0 ? "" : "*r" + at.rotation()));
+            }
             for (int bay = 0; bay < bays; bay++) {
                 int[] world = aboutPivot(q, spine.pivot(), spine.hallMinX(), -spine.bayLength() * (bay + 1));
                 modules.add(new MuseumInteriorLayout.Module("hall_" + tag + "bay_" + (bay + 1), spine.bay(), o[0] + world[0], o[1], o[2] + world[1], null, q));
@@ -1532,22 +1704,40 @@ public final class MuseumPlanGenerator {
                 }
             }
             int[] end = aboutPivot(q, spine.pivot(), spine.hallMinX(), -spine.bayLength() * bays - 1);
-            modules.add(new MuseumInteriorLayout.Module("hall_" + tag + "end", spine.end(), o[0] + end[0], o[1], o[2] + end[1], null, q));
+            if (endAt == null) {
+                modules.add(new MuseumInteriorLayout.Module("hall_" + tag + "end", spine.end(), o[0] + end[0], o[1], o[2] + end[1], null, q));
+            }
             int hallWide = spine.hallMaxX() - spine.hallMinX() + 1;
             int[] first = aboutPivot(q, spine.pivot(), spine.hallMinX(), -spine.bayLength());
             Room hallPiece = new Room(HALL + ":" + arm.id(), "*", "", null, 0, arm.id(), spine.bay(), 1, true, q, o[0] + first[0], o[1], o[2] + first[1],
                 boxOf(o[0] + first[0], o[1], o[2] + first[1], q, hallWide, hallTall, spine.bayLength()), null, List.of());
             Room endPiece = new Room(END + ":" + arm.id(), "*", "", null, 0, arm.id(), spine.end(), bays, true, q, o[0] + end[0], o[1], o[2] + end[1],
                 boxOf(o[0] + end[0], o[1], o[2] + end[1], q, hallWide, endTall, 1), null, List.of());
+            // An arm that ends in a room has no end wall, so set pieces on "end" (its alcove) skip it.
             if (spine.isHub()) {
                 spinePieces.add(hallPiece);
-                spinePieces.add(endPiece);
+                if (endAt == null) {
+                    spinePieces.add(endPiece);
+                }
             }
             if (arm == mainArm) {
                 spinePieces.add(new Room(HALL, "*", "", null, 0, arm.id(), spine.bay(), 1, true, q, hallPiece.originX(), hallPiece.originY(), hallPiece.originZ(),
                     hallPiece.box(), null, List.of()));
-                spinePieces.add(new Room(END, "*", "", null, 0, arm.id(), spine.end(), bays, true, q, endPiece.originX(), endPiece.originY(), endPiece.originZ(),
-                    endPiece.box(), null, List.of()));
+                if (endAt == null) {
+                    spinePieces.add(new Room(END, "*", "", null, 0, arm.id(), spine.end(), bays, true, q, endPiece.originX(), endPiece.originY(),
+                        endPiece.originZ(), endPiece.box(), null, List.of()));
+                    mainEnd = true;
+                }
+            }
+        }
+        // The main arm ends in a room: "end" names the first arm that still has its end wall.
+        if (!mainEnd) {
+            for (Room piece : new ArrayList<>(spinePieces)) {
+                if (piece.id().startsWith(END + ":")) {
+                    spinePieces.add(new Room(END, "*", "", null, 0, piece.arm(), piece.prefab(), piece.bay(), true, piece.rotation(), piece.originX(),
+                        piece.originY(), piece.originZ(), piece.box(), null, List.of()));
+                    break;
+                }
             }
         }
 
@@ -1563,8 +1753,16 @@ public final class MuseumPlanGenerator {
             int r = at.rotation();
             roomIds.add(room.id());
             int[] doorAt = doorCell(room);
-            int[] doorTurned = turnCell(r, doorAt[0], doorAt[1]);
             int[] outwardLocal = outward(room.doorSide());
+            if (room.atEnd()) {
+                // A side room's door entry is its own wall cell, with the hall's two-thick wall beyond it, and the hall
+                // sign hangs two cells out, in the frame on the hall's face. An end room has no hall wall: its own
+                // doorway wall (two thick, the outer layer carrying the frame) faces the hall. So its door entry is
+                // two cells in from the outer layer: the doorway check walks the two layers inside it, the outer
+                // layer being open by the room's own check, and the sign hangs in the frame on the outer layer.
+                doorAt = new int[] {doorAt[0] - 2 * outwardLocal[0], doorAt[1] - 2 * outwardLocal[1]};
+            }
+            int[] doorTurned = turnCell(r, doorAt[0], doorAt[1]);
             int[] outwardTurned = turnCell(r, outwardLocal[0], outwardLocal[1]);
             doors.put(room.id(), new int[] {at.x() + doorTurned[0], at.y(), at.z() + doorTurned[1], outwardTurned[0], outwardTurned[1]});
             MuseumWing wing = wingById.get(room.wing());

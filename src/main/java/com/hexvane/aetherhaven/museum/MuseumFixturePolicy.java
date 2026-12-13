@@ -391,10 +391,19 @@ public final class MuseumFixturePolicy {
                     named++;
                 }
                 case "bossDefeated" -> {
-                    boss = v.getAsString();
-                    if (boss.isBlank()) {
+                    // One memory id, or a list of them (any one defeated counts: a boss's normal and hard roles).
+                    List<String> ids = new ArrayList<>();
+                    if (v.isJsonArray()) {
+                        for (JsonElement item : v.getAsJsonArray()) {
+                            ids.add(item.getAsString().trim());
+                        }
+                    } else {
+                        ids.add(v.getAsString().trim());
+                    }
+                    if (ids.isEmpty() || ids.stream().anyMatch(id -> id.isEmpty() || id.contains(MuseumSetPiece.BOSS_SEPARATOR))) {
                         return null;
                     }
+                    boss = String.join(MuseumSetPiece.BOSS_SEPARATOR, ids);
                     named++;
                 }
                 default -> { return null; }
@@ -467,7 +476,13 @@ public final class MuseumFixturePolicy {
             }
             stage = all ? 1 : 0;
         } else if (when.bossDefeated() != null) {
-            stage = facts.bossDefeated(when.bossDefeated()) ? 1 : 0;
+            stage = 0;
+            for (String bossId : MuseumSetPiece.bossIds(when.bossDefeated())) {
+                if (facts.bossDefeated(bossId)) {
+                    stage = 1;
+                    break;
+                }
+            }
         } else {
             stage = 0;
         }

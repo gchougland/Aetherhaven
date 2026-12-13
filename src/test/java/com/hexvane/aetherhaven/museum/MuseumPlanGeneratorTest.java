@@ -708,4 +708,135 @@ class MuseumPlanGeneratorTest {
         assertEquals(alone.signature(), refused.signature(), "the same modules in the same places: no hole, no plug moved");
         assertEquals(coreSeats(alone), coreSeats(refused));
     }
+    // ---------------------------------------------------------------------------------------------- end rooms
+
+    private static final String END_PREFAB = "Test/End_Room.prefab.json";
+
+    /**
+     * A plain shell for an end room: {@code deep} x {@code tall} x {@code along}, built as a west room (doorway in its
+     * east wall, centred on {@code along / 2}), with an arch 5 wide and 4 high where the doorway is.
+     */
+    private static MuseumPlanGenerator.Prefabs withEndRoom(int deep, int tall, int along) {
+        List<MuseumPlanGenerator.PrefabCell> shell = new ArrayList<>();
+        int door = along / 2;
+        for (int x = 0; x < deep; x++) {
+            for (int y = 0; y < tall; y++) {
+                for (int z = 0; z < along; z++) {
+                    boolean wall = x == 0 || x == deep - 1 || y == 0 || y == tall - 1 || z == 0 || z == along - 1;
+                    boolean arch = x == deep - 1 && y >= 1 && y <= 4 && Math.abs(z - door) <= 2;
+                    if (wall && !arch) {
+                        shell.add(new MuseumPlanGenerator.PrefabCell(x, y, z, "Rock_Stone_Brick", 0, 0, false));
+                    }
+                }
+            }
+        }
+        return prefab -> END_PREFAB.equals(prefab) ? shell : PREFABS.cells(prefab);
+    }
+
+    private static String endRoomJson(String id, int deep, int tall, int along) {
+        return "{\"schema\":1,\"id\":\"" + id + "\",\"wing\":\"relics\",\"arm\":\"arms\",\"order\":9000,\"placement\":\"end\",\"prefab\":\""
+            + END_PREFAB + "\",\"size\":[" + deep + "," + tall + "," + along + "],\"doorway\":{\"side\":\"east\",\"offset\":" + (along / 2) + "}}";
+    }
+
+    private static MuseumPlanGenerator.Generated hubWith(MuseumPlanGenerator.Prefabs prefabs, String... rooms) {
+        List<String> lines = new ArrayList<>();
+        MuseumPlanGenerator.Spine spine = MuseumPlanGenerator.readSpine(LOADER, lines).withShape("hub");
+        List<MuseumPlanGenerator.RoomFile> files = new ArrayList<>(MuseumPlanGenerator.readRooms(LOADER, lines));
+        for (String json : rooms) {
+            files.add(MuseumPlanGenerator.parseRoom(new StringReader(json), "Hexvane:Test", "end.json", new ArrayList<>()));
+        }
+        return MuseumPlanGenerator.generate(spine, files, wings(new ArrayList<>()), List.of(), prefabs, 30, true, lines);
+    }
+
+    @Test
+    void anEndRoomTakesThePlaceOfItsArmsEndWallFacingBackDownTheHall() {
+        MuseumPlanGenerator.Prefabs prefabs = withEndRoom(25, 16, 24);
+        MuseumPlanGenerator.Generated made = hubWith(prefabs, endRoomJson("t_end", 25, 16, 24));
+        MuseumPlanGenerator.Plan plan = made.plan();
+        MuseumPlanGenerator.Room end = plan.room("t_end");
+        assertNotNull(end, String.valueOf(plan.refusals()));
+        assertTrue(made.placed().stream().anyMatch(line -> line.startsWith("t_end=arms_end")), String.valueOf(made.placed()));
+        Set<String> moduleIds = new HashSet<>();
+        int lastBay = 0;
+        for (MuseumInteriorLayout.Module module : made.modules()) {
+            moduleIds.add(module.id());
+            if (module.id().startsWith("hall_arms_bay_")) {
+                lastBay = Math.max(lastBay, Integer.parseInt(module.id().substring("hall_arms_bay_".length())));
+            }
+        }
+        assertFalse(moduleIds.contains("hall_arms_end"), "the arms arm keeps no end wall");
+        assertTrue(moduleIds.contains("hall_life_end") && moduleIds.contains("hall_town_end"), String.valueOf(moduleIds));
+        // The doorway wall stands where the end wall would (z = -13 * bays - 1 on the unturned north arm), the doorway
+        // on the hall's centre line (hall x 7 + 6), looking south; the door entry is two cells in from its outer layer.
+        int[] door = made.doors().get("t_end");
+        assertEquals(List.of(7 + 6, 128, -13 * lastBay - 1 - 2, 0, 1), List.of(door[0], door[1], door[2], door[3], door[4]));
+        // "end" set pieces go to an arm that still has its end wall.
+        assertNotEquals("arms", plan.spine(MuseumPlanGenerator.END).arm());
+        assertNoOverlap(plan);
+        for (MuseumPlanGenerator.RoomFile file : roomFiles()) {
+            assertTrue(placed(plan, file) || !wantedRoomFiles(plan).contains(file), file.id() + " moved out by the end room");
+        }
+        Set<Long> solid = new HashSet<>();
+        for (MuseumInteriorLayout.Module module : made.modules()) {
+            for (MuseumPlanGenerator.PrefabCell cell : prefabs.cells(module.prefab())) {
+                if (!cell.block().isEmpty()) {
+                    int[] t = MuseumPlanGenerator.turnCell(module.rotation(), cell.x(), cell.z());
+                    solid.add(key(module.x() + t[0], module.y() + cell.y(), module.z() + t[1]));
+                }
+            }
+        }
+        int[] o = made.spine().origin();
+        int[] a = made.spine().arrival();
+        List<int[]> missed = MuseumPlanGenerator.unreachable(c -> solid.contains(key(c[0], c[1], c[2])),
+            new int[] {o[0] + a[0], o[1] + a[1], o[2] + a[2]}, List.of(end.doorwayInside()), 400000);
+        assertTrue(missed.isEmpty(), "the end room cannot be walked to");
+        // The hall's mouth is closed: every cell just past the last bay is the room's wall, but for its arch.
+        for (int x = 7; x <= 18; x++) {
+            for (int y = 0; y <= 12; y++) {
+                long cell = key(x, 128 + y, -13 * lastBay - 1);
+                boolean arch = y >= 1 && y <= 4 && Math.abs(x - 13) <= 2;
+                assertTrue(solid.contains(cell) || arch, "the hall opens on the void at " + x + "," + y);
+            }
+        }
+    }
+
+    @Test
+    void anEndRoomOutOfItsSizeOrSecondOnItsArmIsLeftOutWithALine() {
+        MuseumPlanGenerator.Plan big = hubWith(withEndRoom(25, 16, 35), endRoomJson("t_big", 25, 16, 35)).plan();
+        assertTrue(big.refusals().toString().contains("Museum: room t_big refused: size 25,16,35 is 35 along its doorway wall"), String.valueOf(big.refusals()));
+        MuseumPlanGenerator.Plan low = hubWith(withEndRoom(25, 8, 24), endRoomJson("t_low", 25, 8, 24)).plan();
+        assertTrue(low.refusals().toString().contains("an end room is 10 to 33 along, 5 to 33 away and 13 to 24 tall"), String.valueOf(low.refusals()));
+        MuseumPlanGenerator.Prefabs prefabs = withEndRoom(25, 16, 24);
+        MuseumPlanGenerator.Plan two = hubWith(prefabs, endRoomJson("t_one", 25, 16, 24), endRoomJson("t_two", 25, 16, 24).replace("9000", "9001")).plan();
+        assertNotNull(two.room("t_one"));
+        assertNull(two.room("t_two"));
+        assertTrue(two.refusals().toString().contains("Museum: room t_two is left out, the arms arm already ends in room t_one; its exhibits are in storage"),
+            String.valueOf(two.refusals()));
+        // A side room is held to the old size: an end room's size on a bay room is still refused.
+        String side = endRoomJson("t_side", 25, 16, 24).replace(",\"placement\":\"end\"", "");
+        assertTrue(hubWith(prefabs, side).plan().refusals().toString().contains("Museum: room t_side refused: size 25,16,24 is 24 along the hall"));
+    }
+
+    @Test
+    void anEndRoomThatWouldOverlapARoomIsLeftOutAndTheEndWallStays() {
+        // With no neck bays the town arm's first rooms stand right beside the rotunda; a wide end room on the life arm,
+        // whose hall then holds only its rooms' bays, is checked against them like any room.
+        MuseumPlanGenerator.Prefabs prefabs = withEndRoom(33, 16, 33);
+        List<String> lines = new ArrayList<>();
+        MuseumPlanGenerator.Spine spine = MuseumPlanGenerator.readSpine(LOADER, lines).withShape("hub").withNecks(0);
+        List<MuseumPlanGenerator.RoomFile> files = new ArrayList<>();
+        for (MuseumPlanGenerator.RoomFile file : MuseumPlanGenerator.readRooms(LOADER, lines)) {
+            if (!"life".equals(file.arm())) {
+                files.add(file);
+            }
+        }
+        files.add(MuseumPlanGenerator.parseRoom(new StringReader(endRoomJson("t_wide", 33, 16, 33).replace("\"arms\"", "\"life\"")), "Hexvane:Test",
+            "end.json", new ArrayList<>()));
+        MuseumPlanGenerator.Generated made = MuseumPlanGenerator.generate(spine, files, wings(new ArrayList<>()), List.of(), prefabs, 30, true, lines);
+        String all = String.valueOf(made.plan().refusals());
+        assertTrue(all.contains("Museum: room t_wide is left out, it does not fit the end of the life arm, it would overlap"), all);
+        assertNull(made.plan().room("t_wide"));
+        assertTrue(made.modules().stream().anyMatch(m -> m.id().equals("hall_life_end")), "the life arm keeps its end wall");
+        assertNoOverlap(made.plan());
+    }
 }

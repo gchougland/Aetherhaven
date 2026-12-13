@@ -51,6 +51,11 @@ OFF_PALETTE = re.compile(r"(Aqua|Shale|Cyan|Teal|Turquoise)", re.IGNORECASE)
 # Blocks that do not fill their cell: in the outer shell the void shows round them.
 THIN = re.compile(r"(_Beam$|_Bars|_Chains|Lantern|Candle|Fence|_Glass|_Pane|_Half$|_Stairs$|Door|Plant_|Deco_)")
 ROOM_ALONG, ROOM_DEEP, ROOM_TALL = 13, 15, 8
+# An end room ("placement": "end") stands at the far end of its arm's hall in place of the end wall
+# (MuseumPlanGenerator.END_*): 10 to 33 along its doorway wall, 5 to 33 deep, 13 to 24 tall, and its doorway wall may
+# stand open 4 cells either side of the doorway's centre up to y 11, where it looks into the hall's mouth.
+END_MIN_ALONG, END_MAX_ALONG, END_MAX_DEEP, END_MIN_TALL, END_MAX_TALL = 10, 33, 33, 13, 24
+END_MOUTH_HALF, END_MOUTH_TOP = 4, 11
 ROOM_EXHIBITS, ROOM_CREATURES = 40, 12
 
 # The core fixture kinds (contract 4.3): kind -> (block, cells [r,u,f], show, seats, extra state blocks).
@@ -715,15 +720,36 @@ def check_room(src, rel, data, wings, added, pending, kinds, report, room_prefab
         report.error(rel, "room %s: size must be [deep, tall, along] in whole cells" % rid)
         return
     sx, sy, sz = size
-    if sz != ROOM_ALONG:
-        report.error(rel, "room %s: size along the hall (the third number) must be %d, not %d" % (rid, ROOM_ALONG, sz))
-    if sx > ROOM_DEEP or sx < 5:
-        report.error(rel, "room %s: depth (the first number) must be 5 to %d, not %d" % (rid, ROOM_DEEP, sx))
-    if sy != ROOM_TALL:
-        report.error(rel, "room %s: height (the second number) must be %d, not %d" % (rid, ROOM_TALL, sy))
+    placement = data.get("placement", "bay")
+    at_end = placement == "end"
     door = data.get("doorway") or {}
-    if door.get("side") != "east" or door.get("offset") != 6:
-        report.error(rel, 'room %s: build it as a west room with "doorway": {"side": "east", "offset": 6}' % rid)
+    if placement not in ("bay", "end"):
+        report.error(rel, "room %s: placement %r is not bay or end" % (rid, placement))
+    if at_end:
+        if not END_MIN_ALONG <= sz <= END_MAX_ALONG:
+            report.error(rel, "room %s: an end room's size along its doorway wall (the third number) must be %d to %d, not %d"
+                         % (rid, END_MIN_ALONG, END_MAX_ALONG, sz))
+        if not 5 <= sx <= END_MAX_DEEP:
+            report.error(rel, "room %s: an end room's depth (the first number) must be 5 to %d, not %d" % (rid, END_MAX_DEEP, sx))
+        if not END_MIN_TALL <= sy <= END_MAX_TALL:
+            report.error(rel, "room %s: an end room's height (the second number) must be %d to %d, not %d" % (rid, END_MIN_TALL, END_MAX_TALL, sy))
+        door_z = door.get("offset")
+        if door.get("side") != "east" or not isinstance(door_z, int) or not END_MOUTH_HALF + 1 <= door_z <= sz - END_MOUTH_HALF - 2:
+            report.error(rel, 'room %s: build an end room as a west room with "doorway": {"side": "east", "offset": %d to %d}'
+                         % (rid, END_MOUTH_HALF + 1, sz - END_MOUTH_HALF - 2))
+            door_z = sz // 2
+    else:
+        if sz != ROOM_ALONG:
+            report.error(rel, "room %s: size along the hall (the third number) must be %d, not %d" % (rid, ROOM_ALONG, sz))
+        if sx > ROOM_DEEP or sx < 5:
+            report.error(rel, "room %s: depth (the first number) must be 5 to %d, not %d" % (rid, ROOM_DEEP, sx))
+        if sy != ROOM_TALL:
+            report.error(rel, "room %s: height (the second number) must be %d, not %d" % (rid, ROOM_TALL, sy))
+        if door.get("side") != "east" or door.get("offset") != 6:
+            report.error(rel, 'room %s: build it as a west room with "doorway": {"side": "east", "offset": 6}' % rid)
+        door_z = 6
+    # Where the east wall may stand open: the doorway, or an end room's mouth.
+    open_half, open_top = (END_MOUTH_HALF, END_MOUTH_TOP) if at_end else (1, 3)
     prefab_path = data.get("prefab")
     rel_prefab = "Server/Prefabs/" + prefab_path if prefab_path else None
     if not prefab_path:
@@ -755,13 +781,13 @@ def check_room(src, rel, data, wings, added, pending, kinds, report, room_prefab
             report.warn(rel_prefab, "%s at %s grows in water, and a room prefab holds none (a habitat's water comes later, from code)" % (block["name"], where_cell(cell)))
         if OFF_PALETTE.search(block["name"]):
             report.warn(rel_prefab, "%s at %s is teal or cyan; the museum's rooms keep away from it" % (block["name"], where_cell(cell)))
-    # the doorway: 3 wide, 3 high from y 1, centred on z 6, in the east wall (x = depth - 1) and the layer inside it
+    # the doorway: 3 wide, 3 high from y 1, centred on its offset, in the east wall (x = depth - 1) and the layer inside it
     for x in (sx - 1, sx - 2):
-        for z in (5, 6, 7):
+        for z in (door_z - 1, door_z, door_z + 1):
             for y in (1, 2, 3):
                 if prefab.solid(x, y, z):
-                    report.error(rel_prefab, refuse + "doorway cell %d,%d,%d holds %s, it must be open (3 wide, 3 high from y 1, centred on offset 6 of the east wall)"
-                                 % (x, y, z, prefab.name(x, y, z)))
+                    report.error(rel_prefab, refuse + "doorway cell %d,%d,%d holds %s, it must be open (3 wide, 3 high from y 1, centred on offset %d of the east wall)"
+                                 % (x, y, z, prefab.name(x, y, z), door_z))
     # closed on every side but the doorway (the room stands in a void)
     holes = []
     for x in range(sx):
@@ -777,7 +803,7 @@ def check_room(src, rel, data, wings, added, pending, kinds, report, room_prefab
         for z in range(1, sz - 1):
             if not prefab.solid(0, y, z):
                 holes.append((0, y, z))
-            if not prefab.solid(sx - 1, y, z) and not (z in (5, 6, 7) and y in (1, 2, 3)):
+            if not prefab.solid(sx - 1, y, z) and not (abs(z - door_z) <= open_half and 1 <= y <= open_top):
                 holes.append((sx - 1, y, z))
     if holes:
         report.error(rel_prefab, refuse + "%d holes in the shell, first %s" % (len(holes), ", ".join(where_cell(h) for h in holes[:4])))
@@ -1026,8 +1052,10 @@ def check_set_piece(rel, data, room_ids, room_prefabs, wings, report, prefixed, 
         else:
             report.error(rel, "set piece %s: habitatCount names one habitat id and its counts" % sid)
     elif condition == "bossDefeated":
-        if not isinstance(value, str) or not value.strip():
-            report.error(rel, "set piece %s: bossDefeated names a boss's memory id, e.g. Goblin_Gobliterator" % sid)
+        ids = value if isinstance(value, list) else [value]
+        if not ids or not all(isinstance(i, str) and i.strip() and "|" not in i for i in ids):
+            report.error(rel, "set piece %s: bossDefeated names a boss's memory id, or a list of them (any one counts), "
+                              "e.g. Goblin_Gobliterator" % sid)
         stages = 1
     else:
         stages = 1

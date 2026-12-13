@@ -217,6 +217,22 @@ class MuseumFixturePolicyTest {
     }
 
     @Test
+    void aBossStatueMayNameSeveralRolesAndStandsForAnyOfThem() {
+        FakeFacts f = new FakeFacts();
+        MuseumFixturePolicy.ReadPiece statue = one("{\"id\":\"b\",\"room\":\"r\",\"when\":{\"bossDefeated\":[\"Heart\",\"Heart_Hard\"]},"
+            + "\"specimen\":{\"model\":\"M\",\"x\":7.5,\"y\":2,\"z\":6.5}}");
+        assertEquals(List.of("Heart", "Heart_Hard"), MuseumSetPiece.bossIds(statue.piece().when().bossDefeated()));
+        assertTrue(MuseumBossDefeats.tracked("Heart_Hard", List.of(statue.piece())));
+        assertFalse(MuseumBossDefeats.tracked("Heart_Easy", List.of(statue.piece())));
+        assertEquals(0, stageOf(statue, "r", "w", f));
+        f.bosses.add("Heart_Hard");
+        assertEquals(1, stageOf(statue, "r", "w", f), "the hard role alone raises it");
+        List<String> refusals = new ArrayList<>();
+        parse("{\"id\":\"x\",\"room\":\"r\",\"when\":{\"bossDefeated\":[]},\"cell\":[1,1,1],\"blocks\":[\"X\"]}", refusals);
+        assertFalse(refusals.isEmpty(), "an empty list is refused");
+    }
+
+    @Test
     void everyConditionKindCountsItsOwnThing() {
         FakeFacts f = new FakeFacts();
         MuseumFixturePolicy.ReadPiece museum = one("{\"id\":\"a\",\"room\":\"rotunda\",\"when\":{\"museumFraction\":[0.0,0.08,0.35,0.65,1.0]},\"cell\":[8,2,8],\"blocks\":[\"B1\",\"B2\",\"B3\",\"B4\",\"B5\"]}");

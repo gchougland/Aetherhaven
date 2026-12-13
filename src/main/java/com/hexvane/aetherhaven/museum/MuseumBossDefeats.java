@@ -26,11 +26,12 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * The bosses a town's members have helped defeat, for set pieces with {@code "when": {"bossDefeated": "<id>"}} (the
+ * The bosses a town's members have helped defeat, for set pieces with {@code "when": {"bossDefeated": "<id>"}} or a list of ids, any one of them (the
  * Chapter 1 room's Gobliterator statue).
  *
  * <p>A boss is named by its memory id, the one the base game's Memories use: the role's {@code MemoriesNameOverride},
- * else its role name. Credit follows the base game's own kill memory ({@code NPCMemory.KillMemoriesSystem}): every
+ * else its role name. Its role name is recorded too when it differs, for a boss whose memory id it shares with lesser
+ * NPCs. Credit follows the base game's own kill memory ({@code NPCMemory.KillMemoriesSystem}): every
  * player within the role's {@code MemoriesKillRange} (150 blocks when it sets none) when the boss dies, whoever struck
  * the last blow. The Gobliterator's last phase dies by a scripted arena death, so a killer is often not known at all.
  * Only the ids some loaded set piece asks for are recorded ({@link #tracked}).
@@ -47,7 +48,7 @@ public final class MuseumBossDefeats {
     /** Whether some loaded set piece asks for this boss. */
     static boolean tracked(@Nonnull String bossId, @Nonnull Iterable<MuseumSetPiece> pieces) {
         for (MuseumSetPiece piece : pieces) {
-            if (piece.when() != null && bossId.equals(piece.when().bossDefeated())) {
+            if (piece.when() != null && MuseumSetPiece.bossIds(piece.when().bossDefeated()).contains(bossId)) {
                 return true;
             }
         }
@@ -85,8 +86,16 @@ public final class MuseumBossDefeats {
             if (role == null || npc.getRoleName() == null) {
                 return;
             }
-            String bossId = memoryId(role.getMemoriesNameOverride(), npc.getRoleName());
-            if (!tracked(bossId, MuseumFixtures.setPieces())) {
+            // The memory id, and the role name too when it differs: a role whose template shares its memory with
+            // lesser NPCs (Dungeon Bosses' Cinder_Spawn remembers as Spawn_Void, like every Void Spawn) can then be
+            // named exactly.
+            List<String> bossIds = new ArrayList<>();
+            for (String id : List.of(memoryId(role.getMemoriesNameOverride(), npc.getRoleName()), npc.getRoleName())) {
+                if (!bossIds.contains(id) && tracked(id, MuseumFixtures.setPieces())) {
+                    bossIds.add(id);
+                }
+            }
+            if (bossIds.isEmpty()) {
                 return;
             }
             TransformComponent transform = store.getComponent(ref, TransformComponent.getComponentType());
@@ -111,7 +120,9 @@ public final class MuseumBossDefeats {
             }
             for (UUID player : players) {
                 for (TownRecord town : AetherhavenWorldRegistries.listTownsForPlayerAcrossWorlds(player)) {
-                    credit(town.getTownId(), town.getWorldName(), bossId);
+                    for (String bossId : bossIds) {
+                        credit(town.getTownId(), town.getWorldName(), bossId);
+                    }
                 }
             }
         }

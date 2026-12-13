@@ -57,6 +57,15 @@ public record MuseumSetPiece(
      * @param bossDefeated   a boss memory id (e.g. {@code Goblin_Gobliterator}): stage 1 once a member of the town has
      *                       helped defeat it
      */
+    /** Joins the memory ids of a {@code bossDefeated} list in {@link When#bossDefeated()}. */
+    public static final String BOSS_SEPARATOR = "|";
+
+    /** The memory ids a {@code bossDefeated} condition names (any one defeated counts). */
+    @Nonnull
+    public static List<String> bossIds(@Nullable String bossDefeated) {
+        return bossDefeated == null || bossDefeated.isEmpty() ? List.of() : List.of(bossDefeated.split("\\|"));
+    }
+
     public record When(
         @Nullable double[] museumFraction,
         @Nullable double[] wingFraction,

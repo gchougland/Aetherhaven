@@ -349,7 +349,8 @@ public final class MuseumFixtures {
                 if (MuseumPlanGenerator.HALL.equals(roomId)) {
                     return module;
                 }
-                if (MuseumPlanGenerator.END.equals(roomId)) {
+                if (MuseumPlanGenerator.END.equals(roomId) && module.id().endsWith("end")) {
+                    // Only an end wall: an arm that ends in a room has none, and "end" never lands in a bay.
                     found = module;
                 }
             }
