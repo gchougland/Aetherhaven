@@ -1,0 +1,2 @@
+# CurseForge uploads made by publishCurseForge: version, file id, time, game versions, release type
+1.0.1	10366858	2026-12-16T23:16:17.169462100Z	0.8	release
