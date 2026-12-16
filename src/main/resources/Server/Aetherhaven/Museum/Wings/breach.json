@@ -64,7 +64,7 @@
       "fixture": "prize_table"
     },
     {
-      "itemId": "Tool_Spyglass_Scrap",
+      "itemId": "Tool_Spyglass",
       "nameLangKey": "server.items.Tool_Spyglass.name",
       "hintLangKey": "aetherhaven_museum.hint.breach.spyglass",
       "set": "gadgets",

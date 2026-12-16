@@ -49,6 +49,23 @@ class TownMuseumSaveTest {
         assertNotNull(museum.snapshot());
     }
 
+    /** Hytale 0.8.2 renamed the scrap spyglass: one given under the old id still counts for the exhibit, and saves under the new id. */
+    @Test
+    void aDonationUnderARenamedItemMovesToTheNewId() {
+        TownMuseum loaded = GSON.fromJson(
+            "{\"wings\":{\"breach\":{\"donated\":{\"Tool_Spyglass_Scrap\":{\"donor\":\"Ana\"},\"Tool_Hookshot\":{\"donor\":\"Bo\"}}}}}",
+            TownMuseum.class
+        );
+        TownMuseum.Donation spyglass = loaded.donation("breach", "Tool_Spyglass");
+        assertNotNull(spyglass, "the old donation counts for the renamed exhibit");
+        assertEquals("Ana", spyglass.donor());
+        assertNull(loaded.donation("breach", "Tool_Spyglass_Scrap"));
+        assertNotNull(loaded.donation("breach", "Tool_Hookshot"), "other donations are left alone");
+        assertEquals(2, loaded.wing("breach").donated().size());
+        String saved = GSON.toJson(loaded);
+        assertTrue(saved.contains("\"Tool_Spyglass\"") && !saved.contains("Tool_Spyglass_Scrap"), saved);
+    }
+
     /** m2-fix-give (D5): the week a Wanted bounty was claimed survives a save and a load, and the snapshot. */
     @Test
     void theWantedClaimWeekIsSavedAndLoaded() {

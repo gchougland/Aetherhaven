@@ -15,6 +15,12 @@ import javax.annotation.Nullable;
  * and is shown again when the item comes back.
  */
 public final class TownMuseum {
+    /**
+     * Exhibit item ids the game has renamed: a donation saved under the old id counts for the new one. Hytale 0.8.2
+     * renamed the scrap spyglass.
+     */
+    static final Map<String, String> RENAMED_ITEMS = Map.of("Tool_Spyglass_Scrap", "Tool_Spyglass");
+
     /** Wing id to what that wing holds. */
     private Map<String, WingState> wings;
 
@@ -297,6 +303,9 @@ public final class TownMuseum {
         /** Set when the wing was first filled, so the town log line and the event happen once. */
         private boolean completed;
 
+        /** Set once {@link #RENAMED_ITEMS} has been applied to this wing's donations since it was loaded. */
+        private transient boolean renamesApplied;
+
         public WingState() {}
 
         @Nonnull
@@ -304,7 +313,29 @@ public final class TownMuseum {
             if (donated == null) {
                 donated = new LinkedHashMap<>();
             }
+            applyRenames();
             return donated;
+        }
+
+        /** The donations as saved, or null when nothing was ever donated. Never creates the map. */
+        @Nullable
+        Map<String, Donation> donatedOrNull() {
+            applyRenames();
+            return donated;
+        }
+
+        /** Moves a donation saved under an item id the game has since renamed onto the new id. */
+        private void applyRenames() {
+            if (renamesApplied || donated == null) {
+                return;
+            }
+            renamesApplied = true;
+            for (Map.Entry<String, String> rename : RENAMED_ITEMS.entrySet()) {
+                Donation old = donated.remove(rename.getKey());
+                if (old != null) {
+                    donated.putIfAbsent(rename.getValue(), old);
+                }
+            }
         }
 
         @Nonnull
@@ -381,6 +412,7 @@ public final class TownMuseum {
     @Nullable
     public Donation donation(@Nonnull String wingId, @Nonnull String itemId) {
         WingState state = peekWing(wingId);
-        return state == null || state.donated == null ? null : state.donated.get(itemId);
+        Map<String, Donation> donated = state == null ? null : state.donatedOrNull();
+        return donated == null ? null : donated.get(itemId);
     }
 }

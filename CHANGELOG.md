@@ -5,6 +5,9 @@
 ### Fixed
 
 - **Staff controls** Scrolling away from a staff no longer leaves its controls on your next item, so tools like pickaxes work again straight away.
+- **Build materials menu** The plot creator's build materials menu fits inside its frame again, with every button reachable.
+- **Geodes and tree climb leaderboard** Cracking geodes and viewing the tree climb leaderboard no longer disconnect you, and the geode screen now matches the rest of the town menus.
+- **Museum spyglass** The museum's spyglass exhibit works with Hytale 0.8.2, and spyglasses already donated stay on display.
 
 ## [5.0.3] - 12/10/2026
 

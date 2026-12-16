@@ -377,7 +377,7 @@ $C.@PageOverlay {
   LayoutMode: Full;
   Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
 
-    Anchor: (Width: 520, Height: 560);
+    Anchor: (Width: 560, Height: 610);
 
     
 
@@ -463,7 +463,7 @@ $C.@PageOverlay {
       Group #MaterialListScroll {
         LayoutMode: TopScrolling;
         ScrollbarStyle: @TnScroll;
-        Anchor: (Height: 280, Bottom: 10);
+        Anchor: (Height: 220, Bottom: 10);
 
         Group #MaterialRows {
           LayoutMode: Top;
@@ -476,44 +476,56 @@ $C.@PageOverlay {
         Anchor: (Bottom: 10);
       }
 
-      TextButton #AddFromInventoryButton {
-  Style: @WPrimary;
+      Group #ActionRowA {
+        LayoutMode: Left;
         Anchor: (Bottom: 8, Height: 40);
-        Text: "";
+
+        TextButton #AddFromInventoryButton {
+  Style: @WPrimary;
+          FlexWeight: 1;
+          Anchor: (Right: 8);
+          Text: "";
+        }
+
+        TextButton #AddResourceTypeButton {
+  Style: @WPrimary;
+          FlexWeight: 1;
+          Text: "";
+        }
       }
 
-      TextButton #AddResourceTypeButton {
-  Style: @WPrimary;
+      Group #ActionRowB {
+        LayoutMode: Left;
         Anchor: (Bottom: 8, Height: 40);
-        Text: "";
-      }
 
-      TextButton #FillFromBuildShapeButton {
+        TextButton #FillFromBuildShapeButton {
   Style: @WPrimary;
-        Anchor: (Bottom: 8, Height: 40);
-        Text: "";
-      }
+          FlexWeight: 1;
+          Anchor: (Right: 8);
+          Text: "";
+        }
 
-      TextButton #SuggestResourcesButton {
+        TextButton #SuggestResourcesButton {
   Style: @WPrimary;
-        Anchor: (Bottom: 8, Height: 40);
-        Text: "";
-      }
-
-      TextButton #ClearPrefabMaterialsButton {
-  Style: @WPrimary;
-        Anchor: (Bottom: 8, Height: 40);
-        Text: "";
+          FlexWeight: 1;
+          Text: "";
+        }
       }
 
       Group #ButtonRow {
         LayoutMode: Left;
-        Anchor: (Top: 8);
+        Anchor: (Top: 8, Height: 40);
+
+        TextButton #ClearPrefabMaterialsButton {
+  Style: @WPrimary;
+          FlexWeight: 1;
+          Anchor: (Right: 8);
+          Text: "";
+        }
 
         TextButton #PageCloseButton {
   Style: @WPrimary;
           FlexWeight: 1;
-          Anchor: (Height: 40);
           Text: "";
         }
       }

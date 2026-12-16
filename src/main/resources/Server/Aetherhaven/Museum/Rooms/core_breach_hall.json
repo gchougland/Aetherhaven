@@ -18,7 +18,7 @@
   "slots": [
     {
       "mount": "board_tools",
-      "itemId": "Tool_Spyglass_Scrap",
+      "itemId": "Tool_Spyglass",
       "cell": [
         2,
         3,

@@ -31,6 +31,24 @@ $Sounds = "../Sounds.ui";
   Sounds: $Sounds.@ButtonsLight
 );
 
+@GeoName = (...$C.@DefaultLabelStyle, FontName: "Secondary", RenderBold: true, TextColor: #f3e5c5, HorizontalAlignment: Center, VerticalAlignment: Center);
+@GeoCount = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #d6b46a, HorizontalAlignment: Center, VerticalAlignment: Center);
+@GeoNote = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 13, TextColor: #beb08c, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true);
+@GeoLegend = (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, VerticalAlignment: Center);
+@GeoPocket = (Default: (Background: #000000(0.0)), Hovered: (Background: PatchStyle(TexturePath: "GeodePocketHover.png")), Pressed: (Background: PatchStyle(TexturePath: "GeodePocketRing.png")), Sounds: $Sounds.@ButtonsLight);
+@GeoBtn = (
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_A.png", HorizontalBorder: 20, VerticalBorder: 0)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0)),
+  Disabled: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0)),
+  Sounds: $Sounds.@ButtonsLight
+);
+@GeoBtnGhost = (
+  Default: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AOff.png", HorizontalBorder: 20, VerticalBorder: 0)),
+  Hovered: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_AHot.png", HorizontalBorder: 20, VerticalBorder: 0)),
+  Pressed: (Background: PatchStyle(TexturePath: "AetherWalk/Btn_APress.png", HorizontalBorder: 20, VerticalBorder: 0)),
+  Sounds: $Sounds.@ButtonsLight
+);
 @TmTitle = (FontName: "Secondary", FontSize: 13, LetterSpacing: 3, TextColor: #b89b55, RenderBold: true, RenderUppercase: true, HorizontalAlignment: Center, VerticalAlignment: Center);
 @TmEyebrow = (FontName: "Secondary", FontSize: 10, LetterSpacing: 2.5, TextColor: #beb08c, RenderBold: true, RenderUppercase: true, VerticalAlignment: Center);
 @TmEyebrowDim = (...@TmEyebrow, TextColor: #96896c);
@@ -374,7 +392,7 @@ Group  {
   LayoutMode: Full;
   Background: PatchStyle(TexturePath: "AetherWalk/PanelCard.png", Border: 28);
 
-  Anchor: (Width: 620, Height: 700);
+  Anchor: (Width: 660, Height: 728);
 
   
 
@@ -447,57 +465,111 @@ Group  {
     }
   
   }
-  Group { Anchor: (Left: 0, Right: 0, Top: $C.@TitleHeight, Bottom: 0); Padding: (Horizontal: 36, Top: 10, Bottom: 32);
-  Group #Content {
-    LayoutMode: Top;
+  // Body: the geode on a dark tray (whole, cracked with its reward, or split into three pockets to pick from),
+  // the reward under it, the "Found inside" odds (filled by the diamond style), and the footer with the Crack button.
+  // Ids match GeodeOpen.ui, which GeodeOpenPage fills; pictures come from the Jewelry pack's own geode art.
+  Group #Content { Anchor: (Left: 0, Right: 0, Top: $C.@TitleHeight, Bottom: 0); Padding: (Horizontal: 36, Top: 12, Bottom: 30); LayoutMode: Top;
 
-    Label #Hint {
-      Anchor: (Top: 6, Height: 44, Bottom: 6);
-      Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", Wrap: true, VerticalAlignment: Start, HorizontalAlignment: Center, TextColor: #ffffff(0.7));
-      Text: "";
+    Group #Stage { Anchor: (Height: 264); LayoutMode: Full; Background: #050608(0.55);
+      Group { Anchor: (Left: 0, Right: 0, Top: 0, Height: 1); Background: #b89b55(0.45); }
+      Group { Anchor: (Left: 0, Right: 0, Bottom: 0, Height: 1); Background: #b89b55(0.45); }
+      Group { Anchor: (Width: 360, Height: 80, Top: 92); Background: PatchStyle(TexturePath: "AetherWalk/ShopGlow.png", Color: #ffffff(0.35)); HitTestVisible: false; }
+      Group #WholeArt { Anchor: (Width: 240, Height: 210); Background: "GeodeWhole.png"; }
+      Group #EmptyArt { Anchor: (Width: 120, Height: 104); Background: PatchStyle(TexturePath: "GeodeRubble.png"); Visible: false; }
+      Group #CrackedArt { Anchor: (Width: 340, Height: 256, Top: 4); Background: "GeodeCracked.png"; Visible: false;
+        ItemIcon #SingleIcon { Anchor: (Left: 126, Top: 73, Width: 88, Height: 88); }
+      }
+      Group #PocketsArt { Anchor: (Width: 560, Height: 240, Top: 12); Background: "GeodePockets.png"; Visible: false;
+        Group #Pocket1 { Anchor: (Left: 40, Top: 53, Width: 136, Height: 118);
+          Group #Pocket1Ring { Background: PatchStyle(TexturePath: "GeodePocketRing.png"); Visible: false; }
+          ItemIcon #Pocket1Icon { Anchor: (Width: 64, Height: 64); }
+          Group #Pocket1Rubble { Anchor: (Width: 120, Height: 104); Background: PatchStyle(TexturePath: "GeodeRubble.png"); Visible: false; }
+          Button #Pocket1Pick { Style: @GeoPocket; }
+        }
+        Group #Pocket2 { Anchor: (Left: 212, Top: 53, Width: 136, Height: 118);
+          Group #Pocket2Ring { Background: PatchStyle(TexturePath: "GeodePocketRing.png"); Visible: false; }
+          ItemIcon #Pocket2Icon { Anchor: (Width: 64, Height: 64); }
+          Group #Pocket2Rubble { Anchor: (Width: 120, Height: 104); Background: PatchStyle(TexturePath: "GeodeRubble.png"); Visible: false; }
+          Button #Pocket2Pick { Style: @GeoPocket; }
+        }
+        Group #Pocket3 { Anchor: (Left: 384, Top: 53, Width: 136, Height: 118);
+          Group #Pocket3Ring { Background: PatchStyle(TexturePath: "GeodePocketRing.png"); Visible: false; }
+          ItemIcon #Pocket3Icon { Anchor: (Width: 64, Height: 64); }
+          Group #Pocket3Rubble { Anchor: (Width: 120, Height: 104); Background: PatchStyle(TexturePath: "GeodeRubble.png"); Visible: false; }
+          Button #Pocket3Pick { Style: @GeoPocket; }
+        }
+      }
     }
 
-    Group {
-      LayoutMode: Middle;
-      Anchor: (Height: 14, Bottom: 8);
+    Group #SingleResult { Anchor: (Height: 50, Top: 8); LayoutMode: Top; Visible: false;
+      Label #SingleName { Anchor: (Height: 28); Text: ""; Style: (...@GeoName, FontSize: 20); }
+      Label #SingleCount { Anchor: (Height: 20); Text: ""; Style: @GeoCount; }
+    }
+    Group #ChoiceResult { Anchor: (Height: 50, Top: 8); LayoutMode: Center; Visible: false;
+      Group #Choice1 { Anchor: (Width: 172); LayoutMode: Top;
+        Label #Choice1Name { Anchor: (Height: 26, Left: -14, Right: -14); Text: ""; Style: (...@GeoName, FontSize: 15); }
+        Label #Choice1Count { Anchor: (Height: 20); Text: ""; Style: @GeoCount; }
+      }
+      Group #Choice2 { Anchor: (Width: 172); LayoutMode: Top;
+        Label #Choice2Name { Anchor: (Height: 26, Left: -14, Right: -14); Text: ""; Style: (...@GeoName, FontSize: 15); }
+        Label #Choice2Count { Anchor: (Height: 20); Text: ""; Style: @GeoCount; }
+      }
+      Group #Choice3 { Anchor: (Width: 172); LayoutMode: Top;
+        Label #Choice3Name { Anchor: (Height: 26, Left: -14, Right: -14); Text: ""; Style: (...@GeoName, FontSize: 15); }
+        Label #Choice3Count { Anchor: (Height: 20); Text: ""; Style: @GeoCount; }
+      }
+    }
+
+    Label #GeodeNote { Anchor: (Height: 24, Top: 4); Text: ""; Style: @GeoNote; }
+
+    Group { LayoutMode: Middle; Anchor: (Height: 14, Top: 2, Bottom: 2);
       Group { Anchor: (Height: 1, Left: 0, Right: 0); Background: #b89b55(0.35); }
       Group { Anchor: (Width: 9, Height: 9); Background: #b89b55; }
     }
-
-    Group #GeodeRows {
-      FlexWeight: 1;
-      LayoutMode: TopScrolling;
-      ScrollbarStyle: @TnScroll;
-      Padding: (Top: 6);
+    Label { Anchor: (Height: 20); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 2.5, RenderBold: true, RenderUppercase: true, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Found inside"; }
+    Group { LayoutMode: Center; Anchor: (Height: 56);
+      Group #FoundRow0 { Visible: false; LayoutMode: Left; Anchor: (Width: 548, Height: 56); Group #Lead { Anchor: (Width: 0, Height: 1); } }
     }
-
-    Group {
-      Anchor: (Height: 1, Top: 6, Bottom: 10);
-      Background: #b89b55(0.25);
+    Group { LayoutMode: Center; Anchor: (Height: 56);
+      Group #FoundRow1 { Visible: false; LayoutMode: Left; Anchor: (Width: 548, Height: 56); Group #Lead { Anchor: (Width: 0, Height: 1); } }
     }
-
-    Label { Anchor: (Height: 22); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 10, LetterSpacing: 2.5, RenderBold: true, RenderUppercase: true, TextColor: #96896c, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "Found inside"; }
-    Group #FoundRow0 { Visible: false; LayoutMode: Left; Anchor: (Height: 56); Group #Lead { Anchor: (Width: 0, Height: 1); } }
-    Group #FoundRow1 { Visible: false; LayoutMode: Left; Anchor: (Height: 56); Group #Lead { Anchor: (Width: 0, Height: 1); } }
-    Group #FoundRow2 { Visible: false; LayoutMode: Left; Anchor: (Height: 56); Group #Lead { Anchor: (Width: 0, Height: 1); } }
-    Group #FoundRow3 { Visible: false; LayoutMode: Left; Anchor: (Height: 56); Group #Lead { Anchor: (Width: 0, Height: 1); } }
+    Group { LayoutMode: Center; Anchor: (Height: 56);
+      Group #FoundRow2 { Visible: false; LayoutMode: Left; Anchor: (Width: 548, Height: 56); Group #Lead { Anchor: (Width: 0, Height: 1); } }
+    }
+    Group { LayoutMode: Center; Anchor: (Height: 56);
+      Group #FoundRow3 { Visible: false; LayoutMode: Left; Anchor: (Width: 548, Height: 56); Group #Lead { Anchor: (Width: 0, Height: 1); } }
+    }
     Group {
       LayoutMode: Left;
-      Anchor: (Height: 28, Top: 6);
+      Anchor: (Height: 24);
       Group { FlexWeight: 1; }
-      Group { Anchor: (Width: 8, Height: 8, Top: 10, Right: 6); Background: #b8b2a2; }
-      Label { Anchor: (Width: 78); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, VerticalAlignment: Center); Text: "Common"; }
-      Group { Anchor: (Width: 8, Height: 8, Top: 10, Right: 6); Background: #6fb3ee; }
-      Label { Anchor: (Width: 92); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, VerticalAlignment: Center); Text: "Uncommon"; }
-      Group { Anchor: (Width: 8, Height: 8, Top: 10, Right: 6); Background: #b78cf0; }
-      Label { Anchor: (Width: 56); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, VerticalAlignment: Center); Text: "Rare"; }
-      Group { Anchor: (Width: 8, Height: 8, Top: 10, Right: 6); Background: #f0c060; }
-      Label { Anchor: (Width: 84); Style: (...$C.@DefaultLabelStyle, FontName: "Secondary", FontSize: 12, TextColor: #beb08c, VerticalAlignment: Center); Text: "Legendary"; }
+      Group { Anchor: (Width: 8, Height: 8, Top: 8, Right: 6); Background: #b8b2a2; }
+      Label { Anchor: (Width: 78); Style: @GeoLegend; Text: "Common"; }
+      Group { Anchor: (Width: 8, Height: 8, Top: 8, Right: 6); Background: #6fb3ee; }
+      Label { Anchor: (Width: 92); Style: @GeoLegend; Text: "Uncommon"; }
+      Group { Anchor: (Width: 8, Height: 8, Top: 8, Right: 6); Background: #b78cf0; }
+      Label { Anchor: (Width: 56); Style: @GeoLegend; Text: "Rare"; }
+      Group { Anchor: (Width: 8, Height: 8, Top: 8, Right: 6); Background: #f0c060; }
+      Label { Anchor: (Width: 84); Style: @GeoLegend; Text: "Legendary"; }
       Group { FlexWeight: 1; }
     }
-  
-}
-}
-}
 
-$C.@BackButton {}
+    Group { FlexWeight: 1; }
+    Group #GeodeFooter { Anchor: (Height: 44); LayoutMode: Left;
+      Group { Anchor: (Width: 44, Height: 44); LayoutMode: Middle; Background: #050608(0.55);
+        ItemIcon #LeftIcon { Anchor: (Width: 36, Height: 36); ItemId: "Aetherhaven_Geode"; }
+      }
+      Group { Anchor: (Width: 220, Left: 10); LayoutMode: Top;
+        Label #LeftText { Anchor: (Height: 24); Text: ""; Style: (...@WLbl, FontSize: 15, RenderBold: true, TextColor: #f3e5c5, VerticalAlignment: Center); }
+        Label #FeeText { Anchor: (Height: 20); Text: ""; Style: (...@WLbl, FontSize: 12, TextColor: #d6b46a, VerticalAlignment: Center); }
+      }
+      Group { FlexWeight: 1; }
+      Button #CrackButton { Anchor: (Width: 180, Height: 40, Top: 2); Style: @GeoBtn;
+        Label #CrackText { Text: ""; Style: @WBtnLbl; HitTestVisible: false; }
+      }
+      Button #DoneButton { Anchor: (Width: 100, Height: 40, Top: 2, Left: 10); Style: @GeoBtnGhost;
+        Label #DoneText { Text: ""; Style: @WBtnLbl; HitTestVisible: false; }
+      }
+    }
+  }
+}

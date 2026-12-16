@@ -459,7 +459,7 @@ Group #TreeClimbLeaderboardRow {
       FlexWeight: 1;
       Text: "";
     }
-    Label #ScoreLabel {
+    Label #TimeLabel {
       Anchor: (Width: 160);
       Style: @FsScore;
       Text: "";

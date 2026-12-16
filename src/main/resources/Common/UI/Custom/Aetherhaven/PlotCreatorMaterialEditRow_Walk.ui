@@ -413,6 +413,6 @@ Group #Row {
   TextButton #RemoveButton {
   Style: @WkSmallGhost;
     Text: "";
-    Anchor: (Width: 36);
+    Anchor: (Width: 84);
   }
 }

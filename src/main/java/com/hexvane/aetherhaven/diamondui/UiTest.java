@@ -121,7 +121,8 @@ final class UiTest {
          String var6 = var4 + "[" + var5 + "]";
          var0.set(var6 + " #RankLabel.TextSpans", Message.raw("#" + (var5 + 1)));
          var0.set(var6 + " #NameLabel.TextSpans", Message.raw(NAMES[var5]));
-         var0.set(var6 + " #ScoreLabel.TextSpans", Message.raw(var5 == 0 ? var3 : "2:" + (10 + var5 * 7) + ".0"));
+         // The tree climb row shows a time, the other rows a score.
+         var0.set(var6 + ("TreeClimb".equals(var1) ? " #TimeLabel.TextSpans" : " #ScoreLabel.TextSpans"), Message.raw(var5 == 0 ? var3 : "2:" + (10 + var5 * 7) + ".0"));
       }
 
    }
