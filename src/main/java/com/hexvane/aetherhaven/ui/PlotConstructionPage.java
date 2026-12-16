@@ -2990,10 +2990,12 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
                     commandBuilder.set(cell + " #IconBox #Icon.AssetPath", iconPath);
                 }
                 boolean ok = completed || creativeBypass || deposited >= line.getCount();
-                commandBuilder.set(
-                    cell + ".TooltipTextSpans",
-                    Message.raw(UiMaterialLabels.displayLabelFor(line) + "\n" + deposited + " / " + line.getCount())
-                );
+                boolean clickable = !completed && !creativeBypass && !viewOnly && deposited < line.getCount();
+                Message tooltip = Message.raw(UiMaterialLabels.displayLabelFor(line) + "\n" + deposited + " / " + line.getCount());
+                if (clickable) {
+                    tooltip = tooltip.insert("\n").insert(Message.translation("aetherhaven_ui_shell.aetherhaven.ui.plotConstruction.depositOneHint"));
+                }
+                commandBuilder.set(cell + ".TooltipTextSpans", tooltip);
                 commandBuilder.set(cell + " #Count.TextSpans", Message.raw(deposited + " / " + line.getCount()));
                 commandBuilder.set(cell + " #Count.Style.TextColor", ok ? "#3d913f" : "#c8a060");
                 if (!completed && !creativeBypass && !viewOnly) {
@@ -3550,7 +3552,8 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
                 d -> d.workplaceWorkerUuid
             )
             .add()
-            .append(new KeyedCodec<>("MaterialIndex", Codec.INTEGER), (d, v) -> d.materialIndex = v, d -> d.materialIndex)
+            // Event values arrive as text; an integer codec here rejected every click on a material.
+            .append(new KeyedCodec<>("MaterialIndex", Codec.STRING), (d, v) -> d.materialIndex = parseIndex(v), d -> d.materialIndex == null ? null : String.valueOf(d.materialIndex))
             .add()
             .append(new KeyedCodec<>("UpgradeBranch", Codec.STRING), (d, v) -> d.upgradeBranch = v, d -> d.upgradeBranch)
             .add()
@@ -3601,6 +3604,24 @@ public final class PlotConstructionPage extends AetherhavenInteractiveCustomUIPa
         private String workplaceWorkerUuid;
         @Nullable
         private Integer materialIndex;
+
+        @Nullable
+        static Integer parseIndex(@Nullable String value) {
+            if (value == null) {
+                return null;
+            }
+            try {
+                return Integer.parseInt(value.trim());
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+
+        /** The material a cell click names, or null. */
+        @Nullable
+        Integer materialIndex() {
+            return materialIndex;
+        }
         @Nullable
         private String upgradeBranch;
         @Nullable

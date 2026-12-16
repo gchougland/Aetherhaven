@@ -8,8 +8,8 @@ Button #DepositCell {
   TextTooltipShowDelay: 0.1;
   Style: (
     Default: (Background: PatchStyle(Color: #000000(0))),
-    Hovered: (Background: PatchStyle(Color: #d6b46a(0.10))),
-    Pressed: (Background: PatchStyle(Color: #d6b46a(0.18))),
+    Hovered: (Background: PatchStyle(Color: #d6b46a(0.22))),
+    Pressed: (Background: PatchStyle(Color: #d6b46a(0.34))),
     Disabled: (Background: PatchStyle(Color: #000000(0)))
   );
 

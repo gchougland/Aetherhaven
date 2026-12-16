@@ -17,7 +17,7 @@ public final class FloatingGiftSounds {
     public static final String SOUND_EVENT_NEARBY = "Aetherhaven_FloatingGift_Nearby";
 
     /** Seconds between ambient wind cues while floating. */
-    public static final float NEARBY_AMBIENT_INTERVAL_SEC = 5.5f;
+    public static final float NEARBY_AMBIENT_INTERVAL_SEC = 8.0f;
 
     private static volatile int popIndexResolved = Integer.MIN_VALUE;
     private static volatile int nearbyIndexResolved = Integer.MIN_VALUE;
@@ -60,7 +60,7 @@ public final class FloatingGiftSounds {
     public static void playNearbyAmbient3d(@Nonnull Vector3d position, @Nonnull Store<EntityStore> store) {
         int idx = getNearbyAmbientSoundEventIndex();
         if (idx != 0) {
-            SoundUtil.playSoundEvent3d(idx, SoundCategory.Ambient, position.x, position.y, position.z, 1.35F, 1.0F, store);
+            SoundUtil.playSoundEvent3d(idx, SoundCategory.Ambient, position.x, position.y, position.z, 1.0F, 1.0F, store);
         }
     }
 }

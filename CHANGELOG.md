@@ -2,8 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **Floating gifts** The wind around floating gifts is quieter and less frequent.
+
 ### Fixed
 
+- **Moving the charter** Outposts no longer stop you moving your town charter, and when a building would end up outside your land the message names it.
+- **Plot signs** Clicking one material on a plot sign deposits just that material again; the Deposit button still hands in everything.
 - **Staff controls** Scrolling away from a staff no longer leaves its controls on your next item, so tools like pickaxes work again straight away.
 - **Build materials menu** The plot creator's build materials menu fits inside its frame again, with every button reachable.
 - **Geodes and tree climb leaderboard** Cracking geodes and viewing the tree climb leaderboard no longer disconnect you, and the geode screen now matches the rest of the town menus.

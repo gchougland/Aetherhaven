@@ -56,6 +56,7 @@ aetherhaven.ui.plotConstruction.updatedHome=가정 학습 배정이 업데이트
 aetherhaven.ui.plotConstruction.plotRemoved=플롯이 제거되었고 플롯 토큰이 반환되었습니다.
 aetherhaven.ui.plotConstruction.materialLine={item} x{need} ({have}를 가짐)
 aetherhaven.ui.plotConstruction.materialsProgress={ready}의 {total} 재료 준비 완료
+aetherhaven.ui.plotConstruction.depositOneHint=클릭하면 이것만 넣습니다
 aetherhaven.ui.plotConstruction.treasuryGold=금화: {available} / {required}
 aetherhaven.ui.plotConstruction.couldNotLoadMembers=플레이어 데이터를 불러올 수 없습니다.
 

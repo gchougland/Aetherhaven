@@ -1,18 +1,20 @@
 {
   "Layers": [
     {
-      "Files": ["Sounds/Environments/Global/Wind/Emit_Wind_Grass_01.ogg"],
+      "Files": [
+        "Sounds/Environments/Global/Wind/Emit_Wind_Grass_01.ogg"
+      ],
       "RandomSettings": {
-        "MinVolume": 0,
-        "MaxVolume": 4,
+        "MinVolume": -2,
+        "MaxVolume": 0,
         "MinPitch": -4,
         "MaxPitch": 4
       }
     }
   ],
-  "Volume": 4,
+  "Volume": -3,
   "MaxDistance": 120,
-  "StartAttenuationDistance": 28,
+  "StartAttenuationDistance": 16,
   "MaxInstance": 8,
   "PreventSoundInterruption": true
 }

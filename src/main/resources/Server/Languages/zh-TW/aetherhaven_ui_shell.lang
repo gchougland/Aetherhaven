@@ -56,6 +56,7 @@ aetherhaven.ui.plotConstruction.updatedHome=家庭作業已更新。
 aetherhaven.ui.plotConstruction.plotRemoved=已移除圖塊並返回圖塊標記。
 aetherhaven.ui.plotConstruction.materialLine={item} x{need}（有 {have}）
 aetherhaven.ui.plotConstruction.materialsProgress={ready} 的 {total} 材料已準備就緒
+aetherhaven.ui.plotConstruction.depositOneHint=點擊只存入這一項
 aetherhaven.ui.plotConstruction.treasuryGold=金幣：{available} / {required}
 aetherhaven.ui.plotConstruction.couldNotLoadMembers=無法載入玩家資料。
 

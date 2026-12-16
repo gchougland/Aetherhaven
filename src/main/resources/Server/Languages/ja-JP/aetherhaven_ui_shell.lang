@@ -56,6 +56,7 @@ aetherhaven.ui.plotConstruction.updatedHome=自宅学習の割り当てが更新
 aetherhaven.ui.plotConstruction.plotRemoved=プロットが削除され、プロットトークンが返されました。
 aetherhaven.ui.plotConstruction.materialLine={item} x{need} ({have}あり)
 aetherhaven.ui.plotConstruction.materialsProgress={ready} の {total} の材料が準備できました
+aetherhaven.ui.plotConstruction.depositOneHint=クリックでこれだけを納める
 aetherhaven.ui.plotConstruction.treasuryGold=金貨：{available} / {required}
 aetherhaven.ui.plotConstruction.couldNotLoadMembers=プレイヤーデータを読み込めませんでした。
 

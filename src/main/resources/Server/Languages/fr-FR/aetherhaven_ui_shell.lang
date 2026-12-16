@@ -56,6 +56,7 @@ aetherhaven.ui.plotConstruction.updatedHome=Devoirs à domicile mis à jour.
 aetherhaven.ui.plotConstruction.plotRemoved=Tracé supprimé et jeton de tracé renvoyé.
 aetherhaven.ui.plotConstruction.materialLine={item} x{need} (ont {have})
 aetherhaven.ui.plotConstruction.materialsProgress=Matériaux {ready} de {total} prêts
+aetherhaven.ui.plotConstruction.depositOneHint=Cliquez pour déposer seulement ceci
 aetherhaven.ui.plotConstruction.treasuryGold=Pièces d'or : {available} / {required}
 aetherhaven.ui.plotConstruction.couldNotLoadMembers=Impossible de charger les données du joueur.
 

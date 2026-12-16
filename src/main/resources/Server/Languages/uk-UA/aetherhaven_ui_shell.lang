@@ -56,6 +56,7 @@ aetherhaven.ui.plotConstruction.updatedHome=Домашнє завдання он
 aetherhaven.ui.plotConstruction.plotRemoved=Ділянку видалено, а жетон ділянки повернуто.
 aetherhaven.ui.plotConstruction.materialLine={item} x{need} (мати {have})
 aetherhaven.ui.plotConstruction.materialsProgress={ready} з {total} матеріалів готові
+aetherhaven.ui.plotConstruction.depositOneHint=Натисніть, щоб внести лише це
 aetherhaven.ui.plotConstruction.treasuryGold=Золоті монети: {available} / {required}
 aetherhaven.ui.plotConstruction.couldNotLoadMembers=Не вдалося завантажити дані гравця.
 

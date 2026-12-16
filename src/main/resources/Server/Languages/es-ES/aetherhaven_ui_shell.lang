@@ -56,6 +56,7 @@ aetherhaven.ui.plotConstruction.updatedHome=Tarea para casa actualizada.
 aetherhaven.ui.plotConstruction.plotRemoved=Se eliminó la parcela y se devolvió el token de la parcela.
 aetherhaven.ui.plotConstruction.materialLine={item} x{need} (tienen {have})
 aetherhaven.ui.plotConstruction.materialsProgress={ready} de materiales {total} listos
+aetherhaven.ui.plotConstruction.depositOneHint=Haz clic para depositar solo esto
 aetherhaven.ui.plotConstruction.treasuryGold=Monedas de oro: {available} / {required}
 aetherhaven.ui.plotConstruction.couldNotLoadMembers=No se pudieron cargar los datos del jugador.
 

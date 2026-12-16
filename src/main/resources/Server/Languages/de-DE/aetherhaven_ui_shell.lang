@@ -56,6 +56,7 @@ aetherhaven.ui.plotConstruction.updatedHome=Hausaufgaben aktualisiert.
 aetherhaven.ui.plotConstruction.plotRemoved=Plot entfernt und Plot-Token zurückgegeben.
 aetherhaven.ui.plotConstruction.materialLine={item} x{need} (haben {have})
 aetherhaven.ui.plotConstruction.materialsProgress={ready} von {total} Materialien bereit
+aetherhaven.ui.plotConstruction.depositOneHint=Klicken, um nur dies einzulagern
 aetherhaven.ui.plotConstruction.treasuryGold=Goldmünzen: {available} / {required}
 aetherhaven.ui.plotConstruction.couldNotLoadMembers=Spielerdaten konnten nicht geladen werden.
 

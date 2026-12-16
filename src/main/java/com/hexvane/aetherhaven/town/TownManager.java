@@ -541,8 +541,21 @@ public final class TownManager {
      * {@code deltaChunkX}/{@code deltaChunkZ} with the charter (plots stay fixed in the world).
      */
     public boolean allPlotFootprintsFitAfterClaimShift(@Nonnull TownRecord town, int deltaChunkX, int deltaChunkZ) {
+        return firstPlotOutsideAfterClaimShift(town, deltaChunkX, deltaChunkZ) == null;
+    }
+
+    /**
+     * The first building that would lie outside the town's land once its claimed chunks move by the delta, or null
+     * when all fit. An outpost's own buildings are skipped: the outpost's ring never moves with the charter, and its
+     * fort or a started upgrade may reach past the ring until the upgrade widens it.
+     */
+    @Nullable
+    public static PlotInstance firstPlotOutsideAfterClaimShift(@Nonnull TownRecord town, int deltaChunkX, int deltaChunkZ) {
         TownTerritoryClaims.migrateIfNeeded(town);
         for (PlotInstance plot : town.getPlotInstances()) {
+            if (plot.getOutpostId() != null) {
+                continue;
+            }
             PlotFootprintRecord fp = plot.toFootprint();
             for (int x = fp.getMinX(); x <= fp.getMaxX(); x++) {
                 for (int z = fp.getMinZ(); z <= fp.getMaxZ(); z++) {
@@ -551,12 +564,12 @@ public final class TownManager {
                     // Claimed chunks move with the charter; an outpost ring stays where it is.
                     if (!TownTerritoryClaims.containsClaimedChunk(town, bx - deltaChunkX, bz - deltaChunkZ)
                         && !com.hexvane.aetherhaven.outpost.OutpostTerritory.containsBlock(town, x, z)) {
-                        return false;
+                        return plot;
                     }
                 }
             }
         }
-        return true;
+        return null;
     }
 
     /** @deprecated use {@link #allPlotFootprintsFitAfterClaimShift} with charter chunk delta */

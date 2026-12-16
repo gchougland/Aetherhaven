@@ -5,6 +5,7 @@ import com.hexvane.aetherhaven.world.ChunkSectionBlockUtil;
 
 import com.hexvane.aetherhaven.AetherhavenConstants;
 import com.hexvane.aetherhaven.AetherhavenPlugin;
+import com.hexvane.aetherhaven.construction.ConstructionDefinition;
 import com.hexvane.aetherhaven.map.TownMapMarkerCache;
 import com.hexvane.aetherhaven.plot.CharterBlock;
 import com.hexvane.aetherhaven.plot.PlotBlockRotationUtil;
@@ -92,11 +93,12 @@ public final class CharterRelocationService {
             sendError(store, ref, "Choose a different block than the current charter position.");
             return false;
         }
-        if (!tm.allPlotFootprintsFitAfterClaimShift(town, deltaCx, deltaCz)) {
+        PlotInstance outside = tm.firstPlotOutsideAfterClaimShift(town, deltaCx, deltaCz);
+        if (outside != null) {
             sendError(
                 store,
                 ref,
-                "Moving the charter here would leave one or more buildings outside your territory. Try a position closer to your buildings."
+                "Moving the charter here would leave " + describe(outside) + " outside your territory. Try a position closer to it."
             );
             return false;
         }
@@ -541,6 +543,15 @@ public final class CharterRelocationService {
     private static boolean isReplaceableForCharter(@Nonnull World world, int x, int y, int z) {
         BlockType t = ChunkSectionBlockUtil.blockType(world, x, y, z);
         return t == null || t.getMaterial() == BlockMaterial.Empty;
+    }
+
+    /** A building as the charter's error names it: "the Bakery at 120, -40". */
+    @Nonnull
+    public static String describe(@Nonnull PlotInstance plot) {
+        AetherhavenPlugin plugin = AetherhavenPlugin.get();
+        ConstructionDefinition def = plugin == null ? null : plugin.getConstructionCatalog().get(plot.getConstructionId());
+        String name = def == null || def.getDisplayName() == null || def.getDisplayName().isBlank() ? plot.getConstructionId() : def.getDisplayName();
+        return "the " + name + " at " + plot.getSignX() + ", " + plot.getSignZ();
     }
 
     private static void sendError(@Nonnull Store<EntityStore> store, @Nonnull Ref<EntityStore> ref, @Nonnull String text) {

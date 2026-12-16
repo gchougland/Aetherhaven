@@ -486,17 +486,18 @@ public final class CharterRelocationPage extends AetherhavenInteractiveCustomUIP
         PlotFootprintRecord fp = new PlotFootprintRecord(anchor.x, anchor.y, anchor.z, anchor.x, anchor.y, anchor.z);
 
         String placementErr = null;
+        com.hexvane.aetherhaven.town.PlotInstance outside;
         if (town == null) {
             placementErr = "Town not found.";
         } else if (!town.isOwner(uc.getUuid())) {
             placementErr = "Only the town owner can move the charter.";
-        } else if (!tm.allPlotFootprintsFitAfterClaimShift(
+        } else if ((outside = tm.firstPlotOutsideAfterClaimShift(
             town,
             ChunkUtil.chunkCoordinate(anchor.x) - ChunkUtil.chunkCoordinate(town.getCharterX()),
             ChunkUtil.chunkCoordinate(anchor.z) - ChunkUtil.chunkCoordinate(town.getCharterZ())
-        )) {
-            placementErr =
-                "Territory from this spot would not cover all your buildings. Move closer to your town.";
+        )) != null) {
+            placementErr = "Territory from this spot would not cover "
+                + com.hexvane.aetherhaven.placement.CharterRelocationService.describe(outside) + ". Move closer to it.";
         } else if (!isReplaceable(world, anchor.x, anchor.y, anchor.z)) {
             placementErr = "That cell is not clear for the charter.";
         } else {
