@@ -1,6 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [5.0.4] - 12/16/2026
+
+### Added
+
+- **Add-on hunts and museum rooms** Add-ons can now add their own Monster Hunter families, and large museum rooms at the end of a hall.
 
 ### Changed
 
@@ -8,6 +12,7 @@
 
 ### Fixed
 
+- **Boss quests** Kills in dungeons and other worlds now count for town quests, and some quests remember a boss you beat before they began.
 - **Moving the charter** Outposts no longer stop you moving your town charter, and when a building would end up outside your land the message names it.
 - **Plot signs** Clicking one material on a plot sign deposits just that material again; the Deposit button still hands in everything.
 - **Staff controls** Scrolling away from a staff no longer leaves its controls on your next item, so tools like pickaxes work again straight away.
