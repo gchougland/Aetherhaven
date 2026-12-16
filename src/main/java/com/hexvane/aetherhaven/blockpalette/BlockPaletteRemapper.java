@@ -131,6 +131,13 @@ public final class BlockPaletteRemapper {
             case BlockPaletteConstants.CATEGORY_PLANKS -> suffix.equals("Planks")
                 ? ""
                 : suffix.startsWith("Planks_") ? "_" + suffix.substring("Planks_".length()) : tail;
+            // A trunk set made of one block: trunks become it, half and stair trunks its shapes; branches and roots stay.
+            case BlockPaletteConstants.CATEGORY_TRUNKS -> switch (suffix) {
+                case "Trunk", "Trunk_Full" -> "";
+                case "Trunk_Half" -> "_Half";
+                case "Trunk_Stairs" -> "_Stairs";
+                default -> null;
+            };
             default -> null;
         };
     }

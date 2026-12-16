@@ -88,6 +88,15 @@ public final class BlockPaletteIntoGroupTest {
     }
 
     @Test
+    void vanillaTrunksBecomeCandyStripeBlocksAndBranchesStay() {
+        assertEquals("Aetherhaven_Candy_Stripe_Block", into("Wood_Oak_Trunk", "trunks_candy_stripe"));
+        assertEquals("Aetherhaven_Candy_Stripe_Block", into("Wood_Birch_Trunk_Full", "trunks_candy_stripe"));
+        assertNull(into("Wood_Oak_Trunk_Half", "trunks_candy_stripe"));
+        assertNull(into("Wood_Oak_Branch_Long", "trunks_candy_stripe"));
+        assertNull(into("Wood_Oak_Roots", "trunks_candy_stripe"));
+    }
+
+    @Test
     void aShapeTheCandySetLacksKeepsTheOriginalBlock() {
         assertNull(into("Wood_Softwood_Beam", "planks_wafer"));
         assertNull(into("Wood_Softwood_Fence", "planks_wafer"));

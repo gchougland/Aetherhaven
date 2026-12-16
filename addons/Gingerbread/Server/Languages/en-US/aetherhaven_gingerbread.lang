@@ -1,6 +1,6 @@
-dialogue.santa.about.body = Use a palette to unlock it for your town. When you place a building, pick it for that kind of block, and its bricks, cobble, planks or roof come out in gingerbread, chocolate, frosting or wafer. I only stay until evening, and I visit on winter days.
+dialogue.santa.about.body = Use a palette to unlock it for your town. When you place a building, pick it for that kind of block, and its bricks, cobble, planks, trunks or roof come out in gingerbread, chocolate, frosting, wafer or candy stripes. I only stay until evening, and I visit on winter days.
 dialogue.santa.about.c_back = Got it.
-dialogue.santa.main_hub.body = Ho there! I bake my own towns up north, and I've brought the makings. Palettes turn your buildings' bricks, planks or roofs sweeter, and my sack has candy blocks and gingerbread furniture for building your own.
+dialogue.santa.main_hub.body = Ho there! I bake my own towns up north, and I've brought the makings. Palettes turn your buildings' bricks, planks, trunks or roofs sweeter, and my sack has candy blocks and gingerbread furniture for building your own.
 dialogue.santa.main_hub.c_about = How do the palettes work?
 dialogue.santa.main_hub.c_furniture = Show me the gingerbread furniture.
 dialogue.santa.main_hub.c_goodbye = Safe travels.
@@ -18,6 +18,8 @@ items.Aetherhaven_Block_Palette_Roofs_Frosted.description = Use this to unlock f
 items.Aetherhaven_Block_Palette_Roofs_Frosted.name = Block Palette: Frosted Roofs
 items.Aetherhaven_Block_Palette_Roofs_Gingerbread.description = Use this to unlock gingerbread shingle roof looks for your town's buildings.
 items.Aetherhaven_Block_Palette_Roofs_Gingerbread.name = Block Palette: Gingerbread Roofs
+items.Aetherhaven_Block_Palette_Trunks_Candy_Stripe.description = Use this to unlock candy stripe trunk looks for your town's buildings.
+items.Aetherhaven_Block_Palette_Trunks_Candy_Stripe.name = Block Palette: Candy Stripe Trunks
 items.Aetherhaven_Candy_Cane.name = Candy Cane
 items.Aetherhaven_Candy_Cane_Beam.name = Candy Cane Post
 items.Aetherhaven_Candy_Lamp.name = Candy Lamp

@@ -73,6 +73,22 @@
       "Type": "Fixed",
       "Trade": {
         "Output": {
+          "ItemId": "Aetherhaven_Block_Palette_Trunks_Candy_Stripe",
+          "Quantity": 1
+        },
+        "Input": [
+          {
+            "ItemId": "Aetherhaven_Gold_Coin",
+            "Quantity": 48
+          }
+        ],
+        "Stock": 3
+      }
+    },
+    {
+      "Type": "Fixed",
+      "Trade": {
+        "Output": {
           "ItemId": "Aetherhaven_Block_Palette_Roofs_Gingerbread",
           "Quantity": 1
         },

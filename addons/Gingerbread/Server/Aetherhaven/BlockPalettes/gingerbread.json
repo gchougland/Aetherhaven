@@ -46,6 +46,19 @@
       ]
     },
     {
+      "id": "gingerbread_trunks",
+      "category": "trunks",
+      "soldByFurnitureMerchant": false,
+      "variants": [
+        {
+          "id": "trunks_candy_stripe",
+          "displayName": "Candy Stripe",
+          "iconBlockId": "Aetherhaven_Candy_Stripe_Block",
+          "blockPrefix": "Aetherhaven_Candy_Stripe_Block"
+        }
+      ]
+    },
+    {
       "id": "gingerbread_roofs",
       "category": "roofs",
       "soldByFurnitureMerchant": false,
