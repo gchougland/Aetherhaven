@@ -41,8 +41,19 @@ public record HuntFamily(String id,String name,String description,String role,St
     public static synchronized void register(HuntFamily family) {
         if(FAMILIES.putIfAbsent(family.id(),family)!=null)throw new IllegalArgumentException("Duplicate hunt family: "+family.id());
     }
-    public static synchronized HuntFamily get(String id) { return FAMILIES.get(id); }
+    /** Families declared as data by packs ({@link HuntFamilyData}); replaced whole on every catalog reload. */
+    private static Map<String,HuntFamily> DATA=Map.of();
+    static synchronized void replaceData(List<HuntFamily> families) {
+        var next=new LinkedHashMap<String,HuntFamily>();
+        for(var f:families)next.putIfAbsent(f.id(),f);
+        DATA=Collections.unmodifiableMap(next);
+    }
+    static synchronized boolean builtIn(String id) { return FAMILIES.containsKey(id); }
+    public static synchronized HuntFamily get(String id) { var f=FAMILIES.get(id);return f!=null?f:DATA.get(id); }
     /** Keep the retired definition resolvable only for already-running saved encounters. */
-    public static synchronized List<HuntFamily> all() { return FAMILIES.values().stream().filter(f->!"incandescent".equals(f.id())).toList(); }
+    public static synchronized List<HuntFamily> all() {
+        var out=new ArrayList<>(FAMILIES.values().stream().filter(f->!"incandescent".equals(f.id())).toList());
+        out.addAll(DATA.values());return List.copyOf(out);
+    }
     public static String activeId(String id) { return "incandescent".equals(id) ? "cinder" : id; }
 }
